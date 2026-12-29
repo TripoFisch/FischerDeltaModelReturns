@@ -1,0 +1,142 @@
+{
+  "id": "strait-reversal-20261229",
+  "title": "Does a closer water-level forecast improve the direction of the current at Martinez?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A better tide predicted the direction of the current more often while making the local velocity error larger.",
+  "question": "Does a closer water-level forecast improve the direction of the current at Martinez?",
+  "method": [
+    "Record the flood-oriented discharge and cross-sectional area at the east end of the strait with each 900-second hydraulic step. Interpolate only the modeled depth-average velocity to the actual meter minute. Do not move, smooth, resample or interpolate measured current. Use both the original extension and each geometry and weather treatment from the two-shore study.",
+    "Use the original extended route as the comparison for geometry changes, then each unchanged hydraulic parent for its own weather variant. Keep the NOAA published current at the native minute as a nominal reference only. Compare any 35-day sensor-trained baseline on its own supported starts with the same target coverage."
+  ],
+  "measured": [
+    "Use hourly subsamples at their actual meter clock from the side-looking Martinez profiler, s06010 bin 16. Compute the signed component on the repository’s 60° flood axis. The meter is at the southern pier, about 1.15 km from the fixed model section. Its beam range does not establish a depth. Report velocity errors against that component as a diagnostic, without a model win or a whole-section observation claim.",
+    "Use the same 25 water-level dates, including the separate shifted set. Require at least 70% of observed hours and at least four supported starts per year. Score point-projected RMSE, signed bias, MAE and wrong direction when the observed speed on the flood axis exceeds 0.1 m/s. Use a delayed measurement start only for methods consuming recent point velocities, and compare those methods on separately matched starts. The primary trial concerns a hydraulic current calculated without current observations. Report all outages and explicitly withhold support for incomplete arms. Require 1% or more whole-run and second-week improvement in both years, no first-48-hour or last-day increase and no increase in wrong direction over the full period."
+  ],
+  "results": [
+    "At the Martinez pier the mapped route raised the 14-day signed velocity error from 27.35 to 38.80 cm/s in 2023 and from 29.18 to 40.83 cm/s in 2024. Five and twelve windows met the observation requirement.",
+    "Wrong directions above 10 cm/s fell from 6.24% to 5.27% and from 5.97% to 5.66%. Adding atmospheric pressure left most of the velocity discrepancy."
+  ],
+  "limitations": [
+    "The gauge location and measurement support differ from the hydraulic sections. Velocity errors against a side-facing beam cannot validate section discharge. Two prior years and one reduced corridor do not establish regional transfer.",
+    "Historical measurements can have been revised. First receipt is unverified. No deployment."
+  ],
+  "reproduction": [
+    "Use the supplementary replay guide with the original station, terrain and forecast receipts. Check paired support and timing in the registered plan before reading the reported comparisons."
+  ],
+  "physics": "The section average and side-looking beam have different spatial support. The meter samples near one shore, about 1.15 km from the modeled endpoint.",
+  "prediction": "No raw hydraulic variant met both seasonal current tests. The nominal published current lacks an aligned beam depth.",
+  "decision": "Reject a direct point-velocity substitution. Test local gradients and the response of the individual instrument.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject a direct point-velocity substitution. Test local gradients and the response of the individual instrument."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_strait_20261229/strait-reversal-plan.md"
+    },
+    {
+      "label": "Earlier water-level plan",
+      "path": "tools/validation/bay_strait_20261229/strait-corridor-plan.md"
+    },
+    {
+      "label": "Clock and provider checks",
+      "path": "tools/validation/bay_strait_20261229/strait-river-support-plan.md"
+    },
+    {
+      "label": "Pressure calculation",
+      "path": "tools/validation/bay_strait_20261229/strait-pressure-reliability-plan.md"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_strait_20261229/README.md"
+    },
+    {
+      "label": "pier.md",
+      "path": "tools/validation/bay_strait_20261229/pier.md"
+    },
+    {
+      "label": "pier.py",
+      "path": "tools/validation/bay_strait_20261229/pier.py"
+    },
+    {
+      "label": "inland.py",
+      "path": "tools/validation/bay_strait_20261229/inland.py"
+    },
+    {
+      "label": "inland-drivers.json",
+      "path": "tools/validation/bay_strait_20261229/inland-drivers.json"
+    },
+    {
+      "label": "inland-audit.json",
+      "path": "tools/validation/bay_strait_20261229/inland-audit.json"
+    },
+    {
+      "label": "pier-all-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-all-2023.json"
+    },
+    {
+      "label": "pier-all-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-all-2024.json"
+    },
+    {
+      "label": "pier-audit.json",
+      "path": "tools/validation/bay_strait_20261229/pier-audit.json"
+    },
+    {
+      "label": "pier-original-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-original-2023.json"
+    },
+    {
+      "label": "pier-original-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-original-2024.json"
+    },
+    {
+      "label": "pier-shifted-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-shifted-2023.json"
+    },
+    {
+      "label": "pier-shifted-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-shifted-2024.json"
+    },
+    {
+      "label": "Shoreline, depths and meters",
+      "path": "tools/validation/bay_strait_20261229/shore.md"
+    },
+    {
+      "label": "supplement.md",
+      "path": "tools/validation/bay_strait_20261229/supplement.md"
+    },
+    {
+      "label": "supplement.json",
+      "path": "tools/validation/bay_strait_20261229/supplement.json"
+    },
+    {
+      "label": "supplement-checks.txt",
+      "path": "tools/validation/bay_strait_20261229/supplement-checks.txt"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_strait_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_strait_20261229/receipts.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_strait_20261229/checks.txt"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "delta-meter-location-20261229",
+  "title": "Does a one-endpoint sampling assumption change the inferred borrowing between sites?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A location error at Emmaton mattered for geometry even though it left these estimates unchanged.",
+  "question": "The first station-distance matrix used the Emmaton output endpoint. The existing replay samples at a distance along 495 inferred from the earlier survey. Does that alter the unassisted conclusions?",
+  "method": [
+    "Recreate the modeled coordinates using the exact replay operator for every station, check the prior location, rerun all nearest, median and scaled methods with no further changes. Compare prediction hashes and nearest-neighbor orders and describe only the corrected set as aligned. Preserve the earlier comparison as a sensitivity."
+  ],
+  "measured": [
+    "Verify a last-sample reconstruction against the existing hold. Compare by equal station-start RMSE and relative changes, MAE, bias and lost support. Require more wins against persistence, lower mean and median individual changes over the prior solver and across both weeks, no more than 5% deterioration in any supported station band, no fewer matched full-period DSM2 wins, pre-issue-only observations and out-of-window transfer before recommending use. Require at least 24 measurements for scoring. Report the legacy solver and all holds unchanged. A point estimate cannot replace a hydraulic concentration or feed the transported tracer. Investigate aggregate gains that fail the station rule as research only."
+  ],
+  "results": [
+    "The initial graph placed EMM at the end of channel 495. The replay places the station at 78.761% of its length, a shift of about 356 m on the map.",
+    "Rebuilding donor relationships from the exact operator changed none of 120 case and method prediction arrays. The rerun includes both zero and exposed controls. Meter-specific station results are attached separately."
+  ],
+  "limitations": [
+    "Six reused 2026 starts from August 19 to November 19. CDEC timestamps in the original snapshots and the existing paired panels. No assessment of actual reporting delay. Use each meter only in the meter-specific trials, identify the eight previously excluded sites separately as assisted and report the score on unchanged exclusions. No access to protected challenge cases. QUAL supported at three issues and five better matched or seven nominal locations in historical replay only. No correction for multiple comparisons. All trials are developmental."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A meaningful change in a station coordinate need not change the winning neighbor or the value of a weighted median.",
+  "prediction": "The graph methods fail the same site checks after the independent location correction.",
+  "decision": "Use the replay operator for all subsequent meter locations. Keep the original approximation as evidence of the sensitivity test.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-meter-location-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Study methods",
+      "path": "tools/validation/bay_reaches_20261229/meter-transfer.md"
+    },
+    {
+      "label": "Donor estimate",
+      "path": "tools/validation/bay_reaches_20261229/transfer_meter.py"
+    },
+    {
+      "label": "Exact sampler",
+      "path": "tools/validation/bay_reaches_20261229/aligned_graph.py"
+    },
+    {
+      "label": "Differences",
+      "path": "tools/validation/bay_reaches_20261229/distance-difference.csv"
+    },
+    {
+      "label": "Groups",
+      "path": "tools/validation/bay_reaches_20261229/meter_check.py"
+    },
+    {
+      "label": "Model profiles",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "graph · locations.csv",
+      "path": "tools/validation/bay_reaches_20261229/graph-locations.csv"
+    },
+    {
+      "label": "graph · edges.csv",
+      "path": "tools/validation/bay_reaches_20261229/graph-edges.csv"
+    },
+    {
+      "label": "graph · proof.json",
+      "path": "tools/validation/bay_reaches_20261229/graph-proof.json"
+    },
+    {
+      "label": "aligned · locations.csv",
+      "path": "tools/validation/bay_reaches_20261229/aligned-locations.csv"
+    },
+    {
+      "label": "aligned · edges.csv",
+      "path": "tools/validation/bay_reaches_20261229/aligned-edges.csv"
+    },
+    {
+      "label": "aligned · proof.json",
+      "path": "tools/validation/bay_reaches_20261229/aligned-proof.json"
+    },
+    {
+      "label": "near · ec.csv",
+      "path": "tools/validation/bay_reaches_20261229/near-ec.csv"
+    },
+    {
+      "label": "near · qual.json",
+      "path": "tools/validation/bay_reaches_20261229/near-qual.json"
+    },
+    {
+      "label": "near · extended.json",
+      "path": "tools/validation/bay_reaches_20261229/near-extended.json"
+    },
+    {
+      "label": "near · review.json",
+      "path": "tools/validation/bay_reaches_20261229/near-review.json"
+    },
+    {
+      "label": "near · meter.json",
+      "path": "tools/validation/bay_reaches_20261229/near-meter.json"
+    },
+    {
+      "label": "dynamic · ec.csv",
+      "path": "tools/validation/bay_reaches_20261229/dynamic-ec.csv"
+    },
+    {
+      "label": "dynamic · qual.json",
+      "path": "tools/validation/bay_reaches_20261229/dynamic-qual.json"
+    },
+    {
+      "label": "dynamic · extended.json",
+      "path": "tools/validation/bay_reaches_20261229/dynamic-extended.json"
+    },
+    {
+      "label": "dynamic · review.json",
+      "path": "tools/validation/bay_reaches_20261229/dynamic-review.json"
+    },
+    {
+      "label": "dynamic · meter.json",
+      "path": "tools/validation/bay_reaches_20261229/dynamic-meter.json"
+    },
+    {
+      "label": "renear · ec.csv",
+      "path": "tools/validation/bay_reaches_20261229/renear-ec.csv"
+    },
+    {
+      "label": "renear · qual.json",
+      "path": "tools/validation/bay_reaches_20261229/renear-qual.json"
+    },
+    {
+      "label": "renear · extended.json",
+      "path": "tools/validation/bay_reaches_20261229/renear-extended.json"
+    },
+    {
+      "label": "renear · review.json",
+      "path": "tools/validation/bay_reaches_20261229/renear-review.json"
+    },
+    {
+      "label": "renear · meter.json",
+      "path": "tools/validation/bay_reaches_20261229/renear-meter.json"
+    },
+    {
+      "label": "redynamic · ec.csv",
+      "path": "tools/validation/bay_reaches_20261229/redynamic-ec.csv"
+    },
+    {
+      "label": "redynamic · qual.json",
+      "path": "tools/validation/bay_reaches_20261229/redynamic-qual.json"
+    },
+    {
+      "label": "redynamic · extended.json",
+      "path": "tools/validation/bay_reaches_20261229/redynamic-extended.json"
+    },
+    {
+      "label": "redynamic · review.json",
+      "path": "tools/validation/bay_reaches_20261229/redynamic-review.json"
+    },
+    {
+      "label": "redynamic · meter.json",
+      "path": "tools/validation/bay_reaches_20261229/redynamic-meter.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

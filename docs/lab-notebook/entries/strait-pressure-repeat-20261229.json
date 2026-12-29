@@ -1,0 +1,123 @@
+{
+  "id": "strait-pressure-repeat-20261229",
+  "title": "Does weather help away from the April pressure swing?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A second weather calendar confirmed a smaller average improvement and another final-day loss at Richmond.",
+  "question": "Can a pressure forecast improve both weeks on a calendar with every launch shifted, while preserving accuracy on individual shores?",
+  "method": [
+    "The original six-station improvement in 2024 depended on the April 2 start. Preserve it in the first test and repeat on the following unsampled launches of the original calendar. Shift all six dates 18 days forward in each year to April 20, May 26, July 1, August 6, September 11 and October 17. Add November 22, 2024 alone as the next 36-day step. These dates have no forecast-hour overlap with the original pressure study. They have been used in the astronomical tide analysis, so this is a mechanism check.",
+    "Follow the original GEFS field, UTC cutoff, interpolation, support and water-level plan for pressure. Use only the shelf grid pressure and the Bay grid pressure on the recorded 00 UTC forecast, at 12-hour spacing through hour 348. Retain the 24-hour response initialized from measured barometric pressure and the immediate response.",
+    "Two separate physical alternatives start the pressure anomaly at zero and subtract model pressure at launch, relaxing for 24 hours from a zero pressure difference. This tests reliance on absolute pressure and weather-station height. The second alternative keeps the actual measured pressure anchor, adds a local atmospheric head slope by blending pressure linearly from the shelf to the Bay according to station distance from Point Reyes, and uses the same 24-hour response. The pressure field spans only two points. Cap the linear weight at 1 at and beyond the distance between them."
+  ],
+  "measured": [
+    "First check the complete six-station overlap and the original seven-gauge requirement. Also report every independently available site with four eligible starts. Apply all earlier weather thresholds separately to the new dates and to both calendars together. For the primary 24-hour method report 14-day, daily, subperiod and per-shore errors, with each launch removed in turn. Never replace an absent launch. Report the raw NOAA harmonic prediction on precisely the same measurement times. No selection from this analysis.",
+    "Check whether pressure level or slope differs between the observing post and forecast support. Record coastal and Bay pressure at the meteorological initialization time 00 UTC against the preceding six-minute hourly mean, and the modeled 00–08 UTC change against measured change. This test admits no observed pressure after 08 UTC. Any future operational test needs source-vintage proof."
+  ],
+  "results": [
+    "Thirteen shifted starts supplied their own 14-day weather forecasts. Across available stations the tide error went from 7.60 to 6.32 cm in 2023 and from 6.67 to 6.33 cm in 2024.",
+    "On the later calendar, Richmond’s last day went from 7.11 to 7.62 cm. Using the pressure model’s own starting value or adding a spatial pressure gradient gave 6.36 and 6.38 cm overall and did not clear all guards."
+  ],
+  "limitations": [
+    "An inverse barometer approximation neglects shelf waves, wind and local runup. A shifted seasonal sample has no value as a test on unseen gauge errors. No protected period is opened.",
+    "Historical measurements can have been revised. First receipt is unverified. No deployment."
+  ],
+  "reproduction": [
+    "Use the supplementary replay guide with the original station, terrain and forecast receipts. Check paired support and timing in the registered plan before reading the reported comparisons."
+  ],
+  "physics": "The choice of pressure reference matters. The shifted starts separate target hours, while the sites and seasons remain related.",
+  "prediction": "Deleting a single shifted start no longer undoes the aggregate gain. The final day remains a concern.",
+  "decision": "Test a decreasing dependence on weather at distant leads.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Test a decreasing dependence on weather at distant leads."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_strait_20261229/strait-pressure-repeat-plan.md"
+    },
+    {
+      "label": "Original meteorological plan",
+      "path": "tools/validation/bay_strait_20261229/strait-weather-plan.md"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_strait_20261229/README.md"
+    },
+    {
+      "label": "Pressure and winds",
+      "path": "tools/validation/bay_strait_20261229/weather.md"
+    },
+    {
+      "label": "atmos.py",
+      "path": "tools/validation/bay_strait_20261229/atmos.py"
+    },
+    {
+      "label": "barometer.py",
+      "path": "tools/validation/bay_strait_20261229/barometer.py"
+    },
+    {
+      "label": "develop-weather.json",
+      "path": "tools/validation/bay_strait_20261229/develop-weather.json"
+    },
+    {
+      "label": "transfer-weather.json",
+      "path": "tools/validation/bay_strait_20261229/transfer-weather.json"
+    },
+    {
+      "label": "repeat_pressure.py",
+      "path": "tools/validation/bay_strait_20261229/repeat_pressure.py"
+    },
+    {
+      "label": "repeat-2023.json",
+      "path": "tools/validation/bay_strait_20261229/repeat-2023.json"
+    },
+    {
+      "label": "repeat-2024.json",
+      "path": "tools/validation/bay_strait_20261229/repeat-2024.json"
+    },
+    {
+      "label": "combined-2023.json",
+      "path": "tools/validation/bay_strait_20261229/combined-2023.json"
+    },
+    {
+      "label": "combined-2024.json",
+      "path": "tools/validation/bay_strait_20261229/combined-2024.json"
+    },
+    {
+      "label": "supplement.md",
+      "path": "tools/validation/bay_strait_20261229/supplement.md"
+    },
+    {
+      "label": "supplement.json",
+      "path": "tools/validation/bay_strait_20261229/supplement.json"
+    },
+    {
+      "label": "supplement-checks.txt",
+      "path": "tools/validation/bay_strait_20261229/supplement-checks.txt"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_strait_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_strait_20261229/receipts.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_strait_20261229/checks.txt"
+    }
+  ]
+}

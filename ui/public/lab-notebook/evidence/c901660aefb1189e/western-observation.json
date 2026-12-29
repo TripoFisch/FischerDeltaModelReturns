@@ -1,0 +1,737 @@
+{
+ "log": {
+  "requests": {
+   "aug19-check-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=E&Start=2026-08-19T01%3A00&End=2026-09-02T01%3A00",
+   "aug19-check-H.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=H&Start=2026-08-19T01%3A00&End=2026-09-02T01%3A00",
+   "sep03-check-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=E&Start=2026-09-03T01%3A00&End=2026-09-17T01%3A00",
+   "sep03-check-H.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=H&Start=2026-09-03T01%3A00&End=2026-09-17T01%3A00",
+   "oct03-check-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=E&Start=2026-10-03T01%3A00&End=2026-10-17T01%3A00",
+   "oct03-check-H.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=H&Start=2026-10-03T01%3A00&End=2026-10-17T01%3A00",
+   "oct18-check-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=E&Start=2026-10-18T01%3A00&End=2026-11-01T01%3A00",
+   "oct18-check-H.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=H&Start=2026-10-18T01%3A00&End=2026-11-01T01%3A00",
+   "nov02-check-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+   "nov02-check-H.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=H&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+   "nov19-check-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+   "nov19-check-H.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SNC,CYG&SensorNums=1,100&dur_code=H&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00"
+  },
+  "hashes": {
+   "aug19-check-E.json": "96f4f97970902824adfa7e21e9f6b07c5e0c349e2ae979486160a4a5a88eb5bf",
+   "aug19-check-H.json": "91f4c89df14f9f52c019e8bc88af018d015d80a4d0f0a9ce5d76e33340964c6b",
+   "sep03-check-E.json": "746650c4efe4913f4a3739389cf336051c0ca148f8e7295a7c7639e4bcb13d55",
+   "sep03-check-H.json": "5ae47d83faf6d0640bd0ebdae0f56745e9b8976f9ad1bc05dc4192f02e302687",
+   "oct03-check-E.json": "19f33cd63e14106d36ffcb0f9a89c87a0a9d8a4bf352f195fa2f957e12905cf7",
+   "oct03-check-H.json": "e07266b93d0231619fe807bc87a0984810f2fb13ddb17020b680a9cf6a7d60ca",
+   "oct18-check-E.json": "3a8989774f0112a0c268400d9cf0380b2df24324700bddb841b2f6010fd27abd",
+   "oct18-check-H.json": "59fa14e122173a4461e49460f8a022c3f19e822215b974db0e90ce2c87f3b9f2",
+   "nov02-check-E.json": "3038af9da08035fe4981194511285f7256a7a914dc120c2cd02270670c8df401",
+   "nov02-check-H.json": "335504c2fd49cf10abff68798f4f5a1d54eceee77c59b5fccd942fc6d088f132",
+   "nov19-check-E.json": "51bd0e700748aaa8f2f531005ddc0534604dc5e8a09ff9a90a939c76eb7aec44",
+   "nov19-check-H.json": "a7c6dd114ef7ea6a00346606d3510f630545d32ac4a975bbda260d1021b6003f"
+  },
+  "frozen": "16f81b01cd85589f73332fa11f160bb3dd9bc6f8714543e3062262bea0dd953c"
+ },
+ "support": {
+  "aug19": {
+   "SNC": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {},
+      "spikes_removed": 1,
+      "usable": 1343,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 0,
+      "good": 1345,
+      "discarded": {}
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {},
+      "spikes_removed": 12,
+      "usable": 324,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 0,
+      "good": 337,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 324,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   },
+   "CYG": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {},
+      "spikes_removed": 0,
+      "usable": 1344,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 0,
+      "good": 1345,
+      "discarded": {}
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {},
+      "spikes_removed": 1,
+      "usable": 335,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 0,
+      "good": 337,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 335,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   }
+  },
+  "sep03": {
+   "SNC": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {},
+      "spikes_removed": 4,
+      "usable": 1340,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 0,
+      "good": 1345,
+      "discarded": {}
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {},
+      "spikes_removed": 16,
+      "usable": 320,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 0,
+      "good": 337,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 318,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   },
+   "CYG": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {},
+      "spikes_removed": 0,
+      "usable": 1344,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 0,
+      "good": 1345,
+      "discarded": {}
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {},
+      "spikes_removed": 3,
+      "usable": 333,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 0,
+      "good": 337,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 333,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   }
+  },
+  "oct03": {
+   "SNC": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {},
+      "spikes_removed": 14,
+      "usable": 1330,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 0,
+      "good": 1345,
+      "discarded": {}
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {},
+      "spikes_removed": 38,
+      "usable": 298,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 0,
+      "good": 337,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 295,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   },
+   "CYG": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {},
+      "spikes_removed": 0,
+      "usable": 1344,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 0,
+      "good": 1345,
+      "discarded": {}
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {},
+      "spikes_removed": 0,
+      "usable": 336,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 0,
+      "good": 337,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   }
+  },
+  "oct18": {
+   "SNC": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {
+       "outside": 1
+      },
+      "spikes_removed": 12,
+      "usable": 1331,
+      "absent_after_issue": 1
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 1,
+      "good": 1344,
+      "discarded": {
+       "outside": 1
+      }
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {
+       "null_sentinel_range": 1,
+       "outside": 1
+      },
+      "spikes_removed": 34,
+      "usable": 300,
+      "absent_after_issue": 1
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 1,
+      "good": 335,
+      "discarded": {
+       "range": 1,
+       "outside": 1
+      }
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 298,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 334,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   },
+   "CYG": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {
+       "outside": 1
+      },
+      "spikes_removed": 0,
+      "usable": 1343,
+      "absent_after_issue": 1
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 1,
+      "good": 1344,
+      "discarded": {
+       "outside": 1
+      }
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {
+       "outside": 1
+      },
+      "spikes_removed": 3,
+      "usable": 332,
+      "absent_after_issue": 1
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 1,
+      "good": 336,
+      "discarded": {
+       "outside": 1
+      }
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 332,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 335,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   }
+  },
+  "nov02": {
+   "SNC": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {},
+      "spikes_removed": 2,
+      "usable": 1342,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 0,
+      "good": 1345,
+      "discarded": {}
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {},
+      "spikes_removed": 52,
+      "usable": 284,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 0,
+      "good": 337,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 284,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   },
+   "CYG": {
+    "E": {
+     "ec": {
+      "returned": 1345,
+      "units": {
+       "uS/cm": 1345
+      },
+      "discarded": {
+       "null_sentinel_range": 1
+      },
+      "spikes_removed": 0,
+      "usable": 1343,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1345,
+      "missing": 0,
+      "good": 1344,
+      "discarded": {
+       "range": 1
+      }
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 337,
+      "units": {
+       "uS/cm": 337
+      },
+      "discarded": {},
+      "spikes_removed": 4,
+      "usable": 332,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 337,
+      "missing": 0,
+      "good": 337,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 332,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 336,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   }
+  },
+  "nov19": {
+   "SNC": {
+    "E": {
+     "ec": {
+      "returned": 1329,
+      "units": {
+       "uS/cm": 1329
+      },
+      "discarded": {
+       "null_sentinel_range": 2
+      },
+      "spikes_removed": 2,
+      "usable": 1324,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1329,
+      "missing": 0,
+      "good": 1327,
+      "discarded": {
+       "range": 2
+      }
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 333,
+      "units": {
+       "uS/cm": 333
+      },
+      "discarded": {},
+      "spikes_removed": 31,
+      "usable": 301,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 333,
+      "missing": 0,
+      "good": 333,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 301,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 332,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   },
+   "CYG": {
+    "E": {
+     "ec": {
+      "returned": 1329,
+      "units": {
+       "uS/cm": 1329
+      },
+      "discarded": {
+       "null_sentinel_range": 2
+      },
+      "spikes_removed": 2,
+      "usable": 1324,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 1329,
+      "missing": 0,
+      "good": 1327,
+      "discarded": {
+       "range": 2
+      }
+     }
+    },
+    "H": {
+     "ec": {
+      "returned": 333,
+      "units": {
+       "uS/cm": 333
+      },
+      "discarded": {},
+      "spikes_removed": 1,
+      "usable": 331,
+      "absent_after_issue": 0
+     },
+     "stage": {
+      "rows": 333,
+      "missing": 0,
+      "good": 333,
+      "discarded": {}
+     }
+    },
+    "overlap": {
+     "ec": {
+      "n": 331,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     },
+     "stage": {
+      "n": 332,
+      "different": 0,
+      "rmse": 0.0,
+      "bias": 0.0,
+      "worst": 0.0
+     }
+    },
+    "datum": "CDEC card, zero at NAVD 88"
+   }
+  }
+ }
+}

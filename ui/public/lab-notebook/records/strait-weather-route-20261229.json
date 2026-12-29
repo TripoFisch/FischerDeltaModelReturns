@@ -1,0 +1,146 @@
+{
+  "id": "strait-weather-route-20261229",
+  "title": "Does the offshore weather correction travel through the inlet?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A forecast pressure change imposed only at San Francisco improved inland water levels but did little for their difference.",
+  "question": "Does the offshore weather correction travel through the inlet?",
+  "method": [
+    "Inject a common pressure correction at San Francisco only after launch and run the native hydraulics. Use the independently registered seven-day damping on a 24-hour pressure response, linearly interpolating between hourly values on the 900-second solver clock. Ramp from zero correction at issue to the calculated first-hour value. Leave both earlier spinup periods unchanged.",
+    "Compare the pressure addition against each exact unforced geometry from the two-shore trial. Test the complete undamped pressure correction and a linearly fading correction on the original extended geometry separately as alternatives to the exponential weight. The forward pressure field comes only from the recorded forecast. Keep public references and the measured pressure check distinct."
+  ],
+  "measured": [
+    "Retain the original 12 seasonal launches plus the 13 shifted GEFS starts, no overlapping 14-day targets. Keep DWR hourly Freeport and Vernalis flows under a fixed PST interpretation and the same checks as the separate archive comparison. Require exact UTC overlap, a common valid 90% of each target band for stage, no clipping or interpolating observed records, at least four usable launches per year and one decision per year. Keep original and shifted calendar summaries. Every comparison on previously viewed years is developmental.",
+    "Compute absolute and centered RMSE, MAE and signed bias for both stations. Derive matched head difference on NAVD88, positive from Martinez to Port Chicago. Require 1% station-mean gain over the designated parent on all 14 days and week two, no increase in the first 48 hours or day 14, no 5% station or band increase and a full-period gain with each launch removed. Reject a transferred improvement if any arm fails hydraulically. Keep non-matching cases visible. Compare to each independently reconstructed local 56-line tide and the published harmonic, with no absolute rival claim where support differs."
+  ],
+  "results": [
+    "On the mapped route, the weighted pressure response brought two-station 14-day RMSE from 12.49 to 11.90 cm in 2023 and from 12.24 to 11.63 cm in 2024.",
+    "Head RMSE changed from 4.06 to 4.05 cm and 4.01 to 4.00 cm. Full pressure and linear weighting also improved the earlier route’s water levels."
+  ],
+  "limitations": [
+    "The gauge location and measurement support differ from the hydraulic sections. Velocity errors against a side-facing beam cannot validate section discharge. Two prior years and one reduced corridor do not establish regional transfer.",
+    "Historical measurements can have been revised. First receipt is unverified. No deployment."
+  ],
+  "reproduction": [
+    "Use the supplementary replay guide with the original station, terrain and forecast receipts. Check paired support and timing in the registered plan before reading the reported comparisons."
+  ],
+  "physics": "A broad atmospheric disturbance can move both stations together. The unchanged head offers little evidence of improved flow.",
+  "prediction": "The mapped inlet treatment passed both seasonal water-level tests and did not resolve current errors.",
+  "decision": "Preserve the atmospheric inlet trial for a new season. Do not infer better salt transport from the water levels.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Preserve the atmospheric inlet trial for a new season. Do not infer better salt transport from the water levels."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_strait_20261229/strait-weather-route-plan.md"
+    },
+    {
+      "label": "Earlier water-level plan",
+      "path": "tools/validation/bay_strait_20261229/strait-corridor-plan.md"
+    },
+    {
+      "label": "Clock and provider checks",
+      "path": "tools/validation/bay_strait_20261229/strait-river-support-plan.md"
+    },
+    {
+      "label": "Pressure calculation",
+      "path": "tools/validation/bay_strait_20261229/strait-pressure-reliability-plan.md"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_strait_20261229/README.md"
+    },
+    {
+      "label": "pier.md",
+      "path": "tools/validation/bay_strait_20261229/pier.md"
+    },
+    {
+      "label": "pier.py",
+      "path": "tools/validation/bay_strait_20261229/pier.py"
+    },
+    {
+      "label": "inland.py",
+      "path": "tools/validation/bay_strait_20261229/inland.py"
+    },
+    {
+      "label": "inland-drivers.json",
+      "path": "tools/validation/bay_strait_20261229/inland-drivers.json"
+    },
+    {
+      "label": "inland-audit.json",
+      "path": "tools/validation/bay_strait_20261229/inland-audit.json"
+    },
+    {
+      "label": "pier-all-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-all-2023.json"
+    },
+    {
+      "label": "pier-all-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-all-2024.json"
+    },
+    {
+      "label": "pier-audit.json",
+      "path": "tools/validation/bay_strait_20261229/pier-audit.json"
+    },
+    {
+      "label": "pier-original-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-original-2023.json"
+    },
+    {
+      "label": "pier-original-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-original-2024.json"
+    },
+    {
+      "label": "pier-shifted-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-shifted-2023.json"
+    },
+    {
+      "label": "pier-shifted-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-shifted-2024.json"
+    },
+    {
+      "label": "Pressure and winds",
+      "path": "tools/validation/bay_strait_20261229/weather.md"
+    },
+    {
+      "label": "reliability.py",
+      "path": "tools/validation/bay_strait_20261229/reliability.py"
+    },
+    {
+      "label": "supplement.md",
+      "path": "tools/validation/bay_strait_20261229/supplement.md"
+    },
+    {
+      "label": "supplement.json",
+      "path": "tools/validation/bay_strait_20261229/supplement.json"
+    },
+    {
+      "label": "supplement-checks.txt",
+      "path": "tools/validation/bay_strait_20261229/supplement-checks.txt"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_strait_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_strait_20261229/receipts.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_strait_20261229/checks.txt"
+    }
+  ]
+}

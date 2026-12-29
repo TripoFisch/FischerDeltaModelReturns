@@ -1,0 +1,101 @@
+{
+  "id": "strait-weather-support-20261229",
+  "title": "Can the weather test survive two simultaneous gauge outages?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Separating gauge outages preserved useful measurements, but the full pressure response made the last day worse at Richmond.",
+  "question": "What weather information remains usable if one gauge has no recent verified stage and another has too little history?",
+  "method": [
+    "The one-gauge follow-up revealed two starts in 2024 also lacked enough history at Richmond and another had only 87% of Port Chicago targets. Record a separate diagnostic using every gauge’s pre-registered input cutoffs independently before the weather scores are inspected. Preserve the seven- and six-site panels and the fixed twelve dates. Do not change the meteorological issue, data, coefficients or any station eligibility threshold.",
+    "Use every eligible gauge at the same launch for reference and alternatives, requiring four complete 14-day starts with 90% valid paired targets per station per year before including that gauge in a station-mean comparison. Report all below-threshold stations and keep the held-out year descriptive. Do not represent this panel as rescuing any failed original gate."
+  ],
+  "measured": [
+    "Compare RMSE, MAE and bias per site, per period and on every matched forecast. Record each site's count, all adverse changes and each deletion of a launch. Without enough evidence keep it inconclusive."
+  ],
+  "results": [
+    "The 2024 station calendars contain six starts at Point Reyes, Alameda, Redwood City and Martinez, five at Port Chicago, four at Richmond and one at San Francisco.",
+    "At sites with sufficient starts, adding pressure reduced the 14-day average from 7.79 to 6.37 cm. At Richmond the last day went from 3.75 to 4.68 cm."
+  ],
+  "limitations": [
+    "Coverage varies across weather regimes. Overlapping failure mechanisms cannot be separated by a shorter sample.",
+    "Historical measurements can have been revised. First receipt is unverified. No deployment."
+  ],
+  "reproduction": [
+    "Use the supplementary replay guide with the original station, terrain and forecast receipts. Check paired support and timing in the registered plan before reading the reported comparisons."
+  ],
+  "physics": "A pressure sensor at San Francisco and a water-level gauge there can have different outages. The archive does not tell us exactly when revised observations became available.",
+  "prediction": "The favorable average concealed a site-specific loss above the 5% guardrail.",
+  "decision": "Check the same method on additional dates with no shared target hours.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Check the same method on additional dates with no shared target hours."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_strait_20261229/strait-weather-support-plan.md"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_strait_20261229/README.md"
+    },
+    {
+      "label": "Pressure and winds",
+      "path": "tools/validation/bay_strait_20261229/weather.md"
+    },
+    {
+      "label": "atmos.py",
+      "path": "tools/validation/bay_strait_20261229/atmos.py"
+    },
+    {
+      "label": "barometer.py",
+      "path": "tools/validation/bay_strait_20261229/barometer.py"
+    },
+    {
+      "label": "develop-weather.json",
+      "path": "tools/validation/bay_strait_20261229/develop-weather.json"
+    },
+    {
+      "label": "transfer-weather.json",
+      "path": "tools/validation/bay_strait_20261229/transfer-weather.json"
+    },
+    {
+      "label": "Ocean boundary and missing gauges",
+      "path": "tools/validation/bay_strait_20261229/boundary.md"
+    },
+    {
+      "label": "supplement.md",
+      "path": "tools/validation/bay_strait_20261229/supplement.md"
+    },
+    {
+      "label": "supplement.json",
+      "path": "tools/validation/bay_strait_20261229/supplement.json"
+    },
+    {
+      "label": "supplement-checks.txt",
+      "path": "tools/validation/bay_strait_20261229/supplement-checks.txt"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_strait_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_strait_20261229/receipts.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_strait_20261229/checks.txt"
+    }
+  ]
+}

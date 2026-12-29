@@ -1,0 +1,169 @@
+{
+  "id": "sherman-overbank-20261229",
+  "title": "Can the lake carry throughflow only at higher stages?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Moving only the upper part of the section improved several averages but hurt more station windows.",
+  "question": "A constant fraction can send deep channel flow across dry shallows. Would preserving the transverse low-flow section and only reallocating elevated shoal capacity reduce the conflict?",
+  "method": [
+    "At each surveyed knot, transfer 35% of the width and perimeter above a low bench. Apply a linear 0.5 m transition starting at model stages 0 m and 0.5 m. Linearly interpolate the fractional share times width at the section knots, retaining the complement on 297. Maintain total reference volume at every level and transfer restart salt by the share of original inventory moved at initial stage. Separately try a velocity-restricted shoal whose moving width follows the active depth of a second section under a common water surface. Do not infer datum alignment from percent wet area."
+  ],
+  "measured": [
+    "First check each against a physically identical no-change rerun. Require stable convergence, verified operations, nonnegative concentrations, a bounded water ledger and full-trace salt residual below 1e-6. Require channel water balance across the changed area, common timestamps and the same forcings. Require lower mean and non-worse median relative conductivity error overall and in week two, no 5% site loss in any of the seven bands, no loss in held-reading wins overall or at excluded sites, no loss of matched DSM2 full-period win counts, and no flow station more than 5% worse. Compare against both the guarded restart and any revised numerical control. A rough geometry estimate can justify a survey, never promotion on its own. Treat changed adaptive time steps and forcing operations as possible confounds."
+  ],
+  "results": [
+    "A 35% width ramp beginning at 0 or 0.5 m improved average relative error by 0.599% and 0.438%. Mean conductivity RMSE changed from 433.93 to 433.76 and 433.24 µS/cm. Flow changed from 265.82 to 261.42 and 263.72 m³/s.",
+    "The two alternatives beat holding in 99 and 98 of 231 cases. They beat QUAL in 13 of 15 each, at 585.52 and 590.75 µS/cm against 616.17. Losses over 5% appeared in 115 and 30 station windows. Restored maximum losses were 21.18% and 14.89%.",
+    "The three-section check preserved the combined storage curve to below a millionth of a cubic meter. The separate perimeter tests are recorded under parallel conveyance. Restricted moving widths have their own screened experiment."
+  ],
+  "limitations": [
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A wide upper bench changes travel time and storage together. The pressure response is different from adding resistance to a narrow path.",
+  "prediction": "The smaller average error failed to protect the more vulnerable gauges. The same-stage volume identity does not remove the initial effect of different stages on the two paths.",
+  "decision": "Reject both 35% bench transfers, retain the storage tests.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/sherman-overbank-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Bench construction",
+      "path": "tools/validation/bay_reaches_20261229/overbank.py"
+    },
+    {
+      "label": "Section checks",
+      "path": "tools/validation/bay_reaches_20261229/gradient-probe.json"
+    },
+    {
+      "label": "Hydraulic and restart checks",
+      "path": "tools/validation/bay_reaches_20261229/hydraulic.md"
+    },
+    {
+      "label": "Build isolated math library",
+      "path": "tools/validation/bay_reaches_20261229/marsh_build.py"
+    },
+    {
+      "label": "One-way endpoint audit",
+      "path": "tools/validation/bay_reaches_20261229/strip_trial.py"
+    },
+    {
+      "label": "Vegetation classification",
+      "path": "tools/validation/bay_reaches_20261229/habitat.json"
+    },
+    {
+      "label": "Parallel storage transfer",
+      "path": "tools/validation/bay_reaches_20261229/axial.py"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/levee-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/levee-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/levee-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/levee-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/levee-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/levee-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Full water replay",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "Discharge by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/levee-q.csv"
+    },
+    {
+      "label": "Paired control · Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/leveemin-review.json"
+    },
+    {
+      "label": "Paired control · Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/leveemin-ec.csv"
+    },
+    {
+      "label": "Paired control · Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/leveemin-qual.json"
+    },
+    {
+      "label": "Paired control · Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/leveemin-receipts.json"
+    },
+    {
+      "label": "Paired control · Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/leveemin-extended.json"
+    },
+    {
+      "label": "Paired control · Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/leveemin-extended.csv"
+    },
+    {
+      "label": "Paired control · Discharge by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/leveemin-q.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

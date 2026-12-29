@@ -1,0 +1,833 @@
+{
+  "comparisons": {
+    "whole5": {
+      "prior": {
+        "n": 15,
+        "wins": 10,
+        "mean": 607.9352027041774,
+        "other": 616.1671632477378,
+        "win_pct": 8.091807171656251,
+        "loss_pct": 0.3966416572882103,
+        "stable_wins": 10
+      },
+      "contact": {
+        "n": 15,
+        "wins": 13,
+        "mean": 570.8357012463214,
+        "other": 616.1671632477378,
+        "win_pct": 13.162819966445616,
+        "loss_pct": 5.4619658407179745,
+        "stable_wins": 13
+      },
+      "contacthalf": {
+        "n": 15,
+        "wins": 12,
+        "mean": 587.9130663806279,
+        "other": 616.1671632477378,
+        "win_pct": 9.496547076605472,
+        "loss_pct": 1.1710606075409968,
+        "stable_wins": 11
+      }
+    },
+    "whole7": {
+      "prior": {
+        "n": 21,
+        "wins": 14,
+        "mean": 853.0790476223327,
+        "other": 859.4089386472555,
+        "win_pct": 6.281402762890881,
+        "loss_pct": 0.3966416572882103,
+        "stable_wins": 14
+      },
+      "contact": {
+        "n": 21,
+        "wins": 17,
+        "mean": 838.7101806889164,
+        "other": 859.4089386472555,
+        "win_pct": 10.593428496485203,
+        "loss_pct": 4.445765093458753,
+        "stable_wins": 17
+      },
+      "contacthalf": {
+        "n": 21,
+        "wins": 16,
+        "mean": 844.7524072565055,
+        "other": 859.4089386472555,
+        "win_pct": 7.997328701027362,
+        "loss_pct": 1.9035007525830316,
+        "stable_wins": 15
+      }
+    },
+    "five5": {
+      "prior": {
+        "n": 15,
+        "wins": 10,
+        "mean": 593.3217903231327,
+        "other": 606.8567734208486,
+        "win_pct": 13.336362041789052,
+        "loss_pct": 0.49550901061459207,
+        "stable_wins": 10
+      },
+      "contact": {
+        "n": 15,
+        "wins": 12,
+        "mean": 543.9906382502801,
+        "other": 606.8567734208486,
+        "win_pct": 22.627995363139803,
+        "loss_pct": 0.8561182302464942,
+        "stable_wins": 12
+      },
+      "contacthalf": {
+        "n": 15,
+        "wins": 12,
+        "mean": 566.5776925575666,
+        "other": 606.8567734208486,
+        "win_pct": 18.352148793425886,
+        "loss_pct": 1.141574882978258,
+        "stable_wins": 12
+      }
+    },
+    "five7": {
+      "prior": {
+        "n": 21,
+        "wins": 14,
+        "mean": 851.0161944951377,
+        "other": 860.9058381432869,
+        "win_pct": 8.606067253755084,
+        "loss_pct": 0.49550901061459207,
+        "stable_wins": 14
+      },
+      "contact": {
+        "n": 21,
+        "wins": 15,
+        "mean": 833.4276632119092,
+        "other": 860.9058381432869,
+        "win_pct": 17.390581894527337,
+        "loss_pct": 3.4394956506653918,
+        "stable_wins": 15
+      },
+      "contacthalf": {
+        "n": 21,
+        "wins": 15,
+        "mean": 840.5753154250242,
+        "other": 860.9058381432869,
+        "win_pct": 8.726951316057008,
+        "loss_pct": 2.393475558116498,
+        "stable_wins": 15
+      }
+    },
+    "week25": {
+      "prior": {
+        "n": 15,
+        "wins": 10,
+        "mean": 626.9698380836624,
+        "other": 631.6795037519443,
+        "win_pct": 4.397485325547268,
+        "loss_pct": 0.4324874122922484,
+        "stable_wins": 10
+      },
+      "contact": {
+        "n": 15,
+        "wins": 13,
+        "mean": 593.0604746767549,
+        "other": 631.6795037519443,
+        "win_pct": 10.486035647190484,
+        "loss_pct": 6.274458179347919,
+        "stable_wins": 13
+      },
+      "contacthalf": {
+        "n": 15,
+        "wins": 12,
+        "mean": 609.2086258406456,
+        "other": 631.6795037519443,
+        "win_pct": 7.4479772825015385,
+        "loss_pct": 1.9347191268158426,
+        "stable_wins": 12
+      }
+    },
+    "week27": {
+      "prior": {
+        "n": 21,
+        "wins": 14,
+        "mean": 851.6372352815398,
+        "other": 855.608380138963,
+        "win_pct": 2.8539026897169197,
+        "loss_pct": 0.3009577223263227,
+        "stable_wins": 14
+      },
+      "contact": {
+        "n": 21,
+        "wins": 17,
+        "mean": 834.6195780452978,
+        "other": 855.608380138963,
+        "win_pct": 7.467669631100716,
+        "loss_pct": 4.04598673061246,
+        "stable_wins": 17
+      },
+      "contacthalf": {
+        "n": 21,
+        "wins": 16,
+        "mean": 842.5151773305241,
+        "other": 855.608380138963,
+        "win_pct": 5.789401088762036,
+        "loss_pct": 1.7787623907954186,
+        "stable_wins": 16
+      }
+    }
+  },
+  "control": "prior",
+  "arms": {
+    "contact": {
+      "worse5": 87,
+      "whole": {
+        "eligible": 233,
+        "before": 433.9251806554227,
+        "after": 412.81452999477835,
+        "mean_pct": -7.689822619565415,
+        "median_pct": -6.044668762078054,
+        "better": 205,
+        "worse": 28,
+        "above5": 8,
+        "worst_pct": 14.763013641374133,
+        "worst": [
+          "oct18",
+          "Sacramento R at Mallard Island",
+          "whole"
+        ],
+        "hold": {
+          "all": {
+            "n": 231,
+            "before": 96,
+            "after": 108,
+            "rmse": 601.7088956653748
+          },
+          "excluded": {
+            "n": 48,
+            "before": 23,
+            "after": 26,
+            "rmse": 1110.630797335162
+          }
+        }
+      },
+      "antioch_whole": {
+        "eligible": 6,
+        "before": 1278.1580844361506,
+        "after": 1172.119450811513,
+        "mean_pct": -7.855951559427058,
+        "median_pct": -9.047520141268727,
+        "better": 6,
+        "worse": 0,
+        "above5": 0,
+        "worst_pct": -0.9992285931238909,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "whole"
+        ]
+      },
+      "d1-2": {
+        "eligible": 229,
+        "before": 408.59643061948,
+        "after": 355.2846006825118,
+        "mean_pct": -16.323457744221436,
+        "median_pct": -12.864036924181221,
+        "better": 201,
+        "worse": 28,
+        "above5": 9,
+        "worst_pct": 89.56317356528172,
+        "worst": [
+          "aug19",
+          "Doughty Cut above Grant Line Canal",
+          "d1-2"
+        ],
+        "hold": {
+          "all": {
+            "n": 229,
+            "before": 65,
+            "after": 80,
+            "rmse": 529.1347701279469
+          },
+          "excluded": {
+            "n": 47,
+            "before": 20,
+            "after": 20,
+            "rmse": 1147.113025313744
+          }
+        }
+      },
+      "antioch_d1-2": {
+        "eligible": 6,
+        "before": 1153.9425147719112,
+        "after": 1026.4621913070089,
+        "mean_pct": -10.097337186933679,
+        "median_pct": -12.10593598969858,
+        "better": 6,
+        "worse": 0,
+        "above5": 0,
+        "worst_pct": -0.4694811770709628,
+        "worst": [
+          "nov02",
+          "San Joaquin R at Antioch",
+          "d1-2"
+        ]
+      },
+      "d3-5": {
+        "eligible": 230,
+        "before": 371.9257816531681,
+        "after": 343.03492620442626,
+        "mean_pct": -9.734559204149722,
+        "median_pct": -6.934522809513016,
+        "better": 186,
+        "worse": 32,
+        "above5": 9,
+        "worst_pct": 16.652771444551597,
+        "worst": [
+          "oct18",
+          "Sacramento R at Mallard Island",
+          "d3-5"
+        ],
+        "hold": {
+          "all": {
+            "n": 230,
+            "before": 88,
+            "after": 97,
+            "rmse": 530.323035346633
+          },
+          "excluded": {
+            "n": 48,
+            "before": 20,
+            "after": 21,
+            "rmse": 1053.3489768284242
+          }
+        }
+      },
+      "antioch_d3-5": {
+        "eligible": 6,
+        "before": 1180.3125682043183,
+        "after": 1039.0442253759988,
+        "mean_pct": -11.357732882397663,
+        "median_pct": -14.020223740333087,
+        "better": 6,
+        "worse": 0,
+        "above5": 0,
+        "worst_pct": -2.2760398350995414,
+        "worst": [
+          "nov02",
+          "San Joaquin R at Antioch",
+          "d3-5"
+        ]
+      },
+      "d6-10": {
+        "eligible": 233,
+        "before": 415.46281463617885,
+        "after": 401.67254627723827,
+        "mean_pct": -6.485855645877027,
+        "median_pct": -3.5208390318468896,
+        "better": 170,
+        "worse": 49,
+        "above5": 15,
+        "worst_pct": 56.39063887029299,
+        "worst": [
+          "sep03",
+          "Doughty Cut above Grant Line Canal",
+          "d6-10"
+        ],
+        "hold": {
+          "all": {
+            "n": 231,
+            "before": 105,
+            "after": 110,
+            "rmse": 605.5796540294727
+          },
+          "excluded": {
+            "n": 48,
+            "before": 26,
+            "after": 26,
+            "rmse": 1107.5316727006395
+          }
+        }
+      },
+      "antioch_d6-10": {
+        "eligible": 6,
+        "before": 1247.9630698618348,
+        "after": 1140.3172094843546,
+        "mean_pct": -8.44757250400626,
+        "median_pct": -8.608264424116097,
+        "better": 6,
+        "worse": 0,
+        "above5": 0,
+        "worst_pct": -1.950829561051537,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "d6-10"
+        ]
+      },
+      "d11-14": {
+        "eligible": 233,
+        "before": 482.05649006767436,
+        "after": 470.06914541974425,
+        "mean_pct": -4.383355619003229,
+        "median_pct": -1.8210369556155515,
+        "better": 158,
+        "worse": 59,
+        "above5": 14,
+        "worst_pct": 36.78045224987323,
+        "worst": [
+          "nov02",
+          "Rough and Ready Island",
+          "d11-14"
+        ],
+        "hold": {
+          "all": {
+            "n": 231,
+            "before": 105,
+            "after": 113,
+            "rmse": 644.7127895950086
+          },
+          "excluded": {
+            "n": 48,
+            "before": 22,
+            "after": 26,
+            "rmse": 1128.2959435033777
+          }
+        }
+      },
+      "antioch_d11-14": {
+        "eligible": 6,
+        "before": 1433.1479151886097,
+        "after": 1357.0546436302136,
+        "mean_pct": -5.283020867035401,
+        "median_pct": -5.552321099736412,
+        "better": 5,
+        "worse": 1,
+        "above5": 0,
+        "worst_pct": 0.9313439320184136,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "d11-14"
+        ]
+      },
+      "week2": {
+        "eligible": 233,
+        "before": 462.8755966908538,
+        "after": 451.07769925092316,
+        "mean_pct": -4.651140276742283,
+        "median_pct": -2.1787864740445917,
+        "better": 162,
+        "worse": 56,
+        "above5": 17,
+        "worst_pct": 37.1952466796714,
+        "worst": [
+          "aug19",
+          "Doughty Cut above Grant Line Canal",
+          "week2"
+        ],
+        "hold": {
+          "all": {
+            "n": 231,
+            "before": 104,
+            "after": 111,
+            "rmse": 640.6368208749046
+          },
+          "excluded": {
+            "n": 48,
+            "before": 23,
+            "after": 25,
+            "rmse": 1126.9176516969544
+          }
+        }
+      },
+      "antioch_week2": {
+        "eligible": 6,
+        "before": 1370.3351604869056,
+        "after": 1286.2495385670375,
+        "mean_pct": -6.041770909602962,
+        "median_pct": -6.6008994109137635,
+        "better": 5,
+        "worse": 1,
+        "above5": 0,
+        "worst_pct": 0.5289207370799076,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "week2"
+        ]
+      },
+      "d14": {
+        "eligible": 220,
+        "before": 434.73157394779884,
+        "after": 423.673426736126,
+        "mean_pct": -4.442878937650469,
+        "median_pct": -1.8955604580063956,
+        "better": 146,
+        "worse": 60,
+        "above5": 15,
+        "worst_pct": 30.95041773204501,
+        "worst": [
+          "sep03",
+          "Old R at Tracy Wildlife Association",
+          "d14"
+        ],
+        "hold": {
+          "all": {
+            "n": 218,
+            "before": 113,
+            "after": 119,
+            "rmse": 637.3020766625024
+          },
+          "excluded": {
+            "n": 44,
+            "before": 22,
+            "after": 22,
+            "rmse": 1142.6587121925613
+          }
+        }
+      },
+      "antioch_d14": {
+        "eligible": 6,
+        "before": 1425.8388697520393,
+        "after": 1357.5239402496204,
+        "mean_pct": -4.802589268056484,
+        "median_pct": -4.872710569755878,
+        "better": 5,
+        "worse": 1,
+        "above5": 0,
+        "worst_pct": 0.7986527878052874,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "d14"
+        ]
+      },
+      "eligible_for_followup": false
+    },
+    "contacthalf": {
+      "worse5": 32,
+      "whole": {
+        "eligible": 233,
+        "before": 433.9251806554227,
+        "after": 422.33357739435036,
+        "mean_pct": -4.202699164037919,
+        "median_pct": -3.1111390622475477,
+        "better": 206,
+        "worse": 27,
+        "above5": 2,
+        "worst_pct": 7.134041702555449,
+        "worst": [
+          "oct18",
+          "Sacramento R at Mallard Island",
+          "whole"
+        ],
+        "hold": {
+          "all": {
+            "n": 231,
+            "before": 96,
+            "after": 104,
+            "rmse": 601.7088956653748
+          },
+          "excluded": {
+            "n": 48,
+            "before": 23,
+            "after": 25,
+            "rmse": 1110.630797335162
+          }
+        }
+      },
+      "antioch_whole": {
+        "eligible": 6,
+        "before": 1278.1580844361506,
+        "after": 1224.2981980863349,
+        "mean_pct": -4.002941906572324,
+        "median_pct": -4.671191781647038,
+        "better": 6,
+        "worse": 0,
+        "above5": 0,
+        "worst_pct": -0.5038750897474409,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "whole"
+        ]
+      },
+      "d1-2": {
+        "eligible": 229,
+        "before": 408.59643061948,
+        "after": 379.61843132811947,
+        "mean_pct": -9.146213894894807,
+        "median_pct": -6.903358926615521,
+        "better": 201,
+        "worse": 28,
+        "above5": 4,
+        "worst_pct": 22.697198216720583,
+        "worst": [
+          "aug19",
+          "Doughty Cut above Grant Line Canal",
+          "d1-2"
+        ],
+        "hold": {
+          "all": {
+            "n": 229,
+            "before": 65,
+            "after": 70,
+            "rmse": 529.1347701279469
+          },
+          "excluded": {
+            "n": 47,
+            "before": 20,
+            "after": 20,
+            "rmse": 1147.113025313744
+          }
+        }
+      },
+      "antioch_d1-2": {
+        "eligible": 6,
+        "before": 1153.9425147719112,
+        "after": 1088.8812857625642,
+        "mean_pct": -5.173512353898858,
+        "median_pct": -6.347651631137441,
+        "better": 6,
+        "worse": 0,
+        "above5": 0,
+        "worst_pct": -0.23720217098456287,
+        "worst": [
+          "nov02",
+          "San Joaquin R at Antioch",
+          "d1-2"
+        ]
+      },
+      "d3-5": {
+        "eligible": 230,
+        "before": 371.9257816531681,
+        "after": 356.4104249842246,
+        "mean_pct": -5.31808552096155,
+        "median_pct": -3.6408400900464266,
+        "better": 189,
+        "worse": 29,
+        "above5": 1,
+        "worst_pct": 7.928666030383358,
+        "worst": [
+          "oct18",
+          "Sacramento R at Mallard Island",
+          "d3-5"
+        ],
+        "hold": {
+          "all": {
+            "n": 230,
+            "before": 88,
+            "after": 93,
+            "rmse": 530.323035346633
+          },
+          "excluded": {
+            "n": 48,
+            "before": 20,
+            "after": 21,
+            "rmse": 1053.3489768284242
+          }
+        }
+      },
+      "antioch_d3-5": {
+        "eligible": 6,
+        "before": 1180.3125682043183,
+        "after": 1108.8810549231218,
+        "mean_pct": -5.754667994138619,
+        "median_pct": -7.169603023894794,
+        "better": 6,
+        "worse": 0,
+        "above5": 0,
+        "worst_pct": -1.1457644953680957,
+        "worst": [
+          "nov02",
+          "San Joaquin R at Antioch",
+          "d3-5"
+        ]
+      },
+      "d6-10": {
+        "eligible": 233,
+        "before": 415.46281463617885,
+        "after": 408.0936516879877,
+        "mean_pct": -3.501147341780781,
+        "median_pct": -1.8074231999903545,
+        "better": 172,
+        "worse": 47,
+        "above5": 5,
+        "worst_pct": 25.993816929684254,
+        "worst": [
+          "sep03",
+          "Doughty Cut above Grant Line Canal",
+          "d6-10"
+        ],
+        "hold": {
+          "all": {
+            "n": 231,
+            "before": 105,
+            "after": 107,
+            "rmse": 605.5796540294727
+          },
+          "excluded": {
+            "n": 48,
+            "before": 26,
+            "after": 26,
+            "rmse": 1107.5316727006395
+          }
+        }
+      },
+      "antioch_d6-10": {
+        "eligible": 6,
+        "before": 1247.9630698618348,
+        "after": 1193.3543371041853,
+        "mean_pct": -4.308678381080407,
+        "median_pct": -4.492042265730528,
+        "better": 6,
+        "worse": 0,
+        "above5": 0,
+        "worst_pct": -0.9770414785647885,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "d6-10"
+        ]
+      },
+      "d11-14": {
+        "eligible": 233,
+        "before": 482.05649006767436,
+        "after": 475.784433747902,
+        "mean_pct": -2.4222740803682763,
+        "median_pct": -0.997656468124597,
+        "better": 159,
+        "worse": 58,
+        "above5": 7,
+        "worst_pct": 17.045351491923032,
+        "worst": [
+          "nov02",
+          "Rough and Ready Island",
+          "d11-14"
+        ],
+        "hold": {
+          "all": {
+            "n": 231,
+            "before": 105,
+            "after": 107,
+            "rmse": 644.7127895950086
+          },
+          "excluded": {
+            "n": 48,
+            "before": 22,
+            "after": 23,
+            "rmse": 1128.2959435033777
+          }
+        }
+      },
+      "antioch_d11-14": {
+        "eligible": 6,
+        "before": 1433.1479151886097,
+        "after": 1394.8353810260799,
+        "mean_pct": -2.6641355288255455,
+        "median_pct": -2.7799490892421064,
+        "better": 5,
+        "worse": 1,
+        "above5": 0,
+        "worst_pct": 0.4653715593237795,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "d11-14"
+        ]
+      },
+      "week2": {
+        "eligible": 233,
+        "before": 462.8755966908538,
+        "after": 456.61792471377447,
+        "mean_pct": -2.549236425522435,
+        "median_pct": -1.2971144489494324,
+        "better": 163,
+        "worse": 55,
+        "above5": 6,
+        "worst_pct": 9.507545115862936,
+        "worst": [
+          "aug19",
+          "Doughty Cut above Grant Line Canal",
+          "week2"
+        ],
+        "hold": {
+          "all": {
+            "n": 231,
+            "before": 104,
+            "after": 105,
+            "rmse": 640.6368208749046
+          },
+          "excluded": {
+            "n": 48,
+            "before": 23,
+            "after": 23,
+            "rmse": 1126.9176516969544
+          }
+        }
+      },
+      "antioch_week2": {
+        "eligible": 6,
+        "before": 1370.3351604869056,
+        "after": 1327.8348221837005,
+        "mean_pct": -3.0617744583896673,
+        "median_pct": -3.3083911903353194,
+        "better": 5,
+        "worse": 1,
+        "above5": 0,
+        "worst_pct": 0.262587151646243,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "week2"
+        ]
+      },
+      "d14": {
+        "eligible": 220,
+        "before": 434.73157394779884,
+        "after": 428.99807150567557,
+        "mean_pct": -2.381764339763246,
+        "median_pct": -0.980299723392497,
+        "better": 147,
+        "worse": 59,
+        "above5": 7,
+        "worst_pct": 15.414033042222597,
+        "worst": [
+          "sep03",
+          "Old R at Tracy Wildlife Association",
+          "d14"
+        ],
+        "hold": {
+          "all": {
+            "n": 218,
+            "before": 113,
+            "after": 117,
+            "rmse": 637.3020766625024
+          },
+          "excluded": {
+            "n": 44,
+            "before": 22,
+            "after": 22,
+            "rmse": 1142.6587121925613
+          }
+        }
+      },
+      "antioch_d14": {
+        "eligible": 6,
+        "before": 1425.8388697520393,
+        "after": 1391.4459257951219,
+        "mean_pct": -2.421870935614014,
+        "median_pct": -2.438697291012626,
+        "better": 5,
+        "worse": 1,
+        "above5": 0,
+        "worst_pct": 0.39914026358616184,
+        "worst": [
+          "nov19",
+          "San Joaquin R at Antioch",
+          "d14"
+        ]
+      },
+      "eligible_for_followup": false
+    }
+  }
+}

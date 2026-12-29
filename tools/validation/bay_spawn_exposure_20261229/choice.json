@@ -1,0 +1,72 @@
+{
+ "selected": {
+  "policy": "weekly",
+  "riffle": "relax",
+  "mixing": "climate",
+  "blend": "branch_blend",
+  "memory": "memory_1",
+  "hysteresis": "weather_range",
+  "outlet": "half_heat",
+  "weather": "air_level",
+  "profile": "harmonic",
+  "hybrid": "cycle_branch_blend"
+ },
+ "loss": {
+  "policy": {
+   "weekly": 0.7448574016520271,
+   "servo": 0.8772680538179689,
+   "integral": 0.8903464893205958
+  },
+  "riffle": {
+   "air_departure": 1.1091132410395843,
+   "recurrent": 0.9840226324251445,
+   "relax": 0.9095022553575389
+  },
+  "mixing": {
+   "contrast": 1.4518850571769113,
+   "climate": 1.3705353840879742,
+   "minimum": 1.4509314032379206,
+   "twice_minimum": 1.4482209181515897
+  },
+  "blend": {
+   "season_blend": 1.1252451218966548,
+   "branch_blend": 1.0047329107674081,
+   "variable_blend": 1.2382367124130724
+  },
+  "memory": {
+   "memory_1": 1.1933977522067123,
+   "memory_3": 1.2536258394720559,
+   "memory_7": 1.232253988897044
+  },
+  "hysteresis": {
+   "root_response": 1.1927650022652114,
+   "range_response": 1.194679008746697,
+   "weather_range": 1.1886900835731538
+  },
+  "outlet": {
+   "carry_heat": 1.2000126669432871,
+   "half_heat": 1.1913939803688627,
+   "reinforced": 1.205882739078916
+  },
+  "weather": {
+   "air_level": 1.5130298245564446,
+   "air_shift": 1.514153643494967,
+   "air_half": 1.5140477234641883,
+   "air_reach": 1.5140065788958343
+  },
+  "profile": {
+   "yesterday": 1.1940301978668801,
+   "three": 1.184097959769015,
+   "harmonic": 1.17809106677136,
+   "sky": 1.1799134004283904,
+   "moving": 1.1782669466719797
+  },
+  "hybrid": {
+   "cycle_process": 1.0934050871192533,
+   "cycle_branch_blend": 1.070679009888496,
+   "cycle_memory_1": 1.2441266519399719,
+   "cycle_weather_range": 1.2392858691182111,
+   "cycle_half_heat": 1.2434030751955378
+  }
+ }
+}

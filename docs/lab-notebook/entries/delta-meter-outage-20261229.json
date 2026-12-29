@@ -1,0 +1,149 @@
+{
+  "id": "delta-meter-outage-20261229",
+  "title": "What survives a real reporting outage or a missing local meter?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The week-long point correction survived delayed readings on average but still failed local checks.",
+  "question": "The seven-day return toward the hydraulic solver reduced average point error but used data at the very sites it predicted. Is that gain robust to delayed or absent readings?",
+  "method": [
+    "Compare the same four point bridges with no data at any of the original eight excluded sites, then use local estimates with 1, 6 and 24 hours missing everywhere. Repeat the latter with excluded sites unchanged. Keep the legacy hold primary and a separately calculated last available hold for each delayed trial. Check the independent late November stations as additional vetoes. Forecast clocks do not change."
+  ],
+  "measured": [
+    "Verify a last-sample reconstruction against the existing hold. Compare by equal station-start RMSE and relative changes, MAE, bias and lost support. Require more wins against persistence, lower mean and median individual changes over the prior solver and across both weeks, no more than 5% deterioration in any supported station band, no fewer matched full-period DSM2 wins, pre-issue-only observations and out-of-window transfer before recommending use. Require at least 24 measurements for scoring. Report the legacy solver and all holds unchanged. A point estimate cannot replace a hydraulic concentration or feed the transported tracer. Investigate aggregate gains that fail the station rule as research only."
+  ],
+  "results": [
+    "With all sites assisted, whole-run mean RMSE was 376.90 µS/cm against 433.93 for the solver. Delaying the local meter by one, six or 24 hours yielded 377.27, 380.85 and 384.83. Wins over the corresponding available reading were 131, 129 and 129, compared with 132 from immediate data.",
+    "Preserving all eight exclusions gave 401.25 µS/cm without delays and 401.66, 403.65 and 406.88 with the same delays. The immediate guarded method beat persistence 125 times in 231 but lost by over 5% against the solver on 19 of 233 whole runs. The other guarded methods had 48 to 50 such losses."
+  ],
+  "limitations": [
+    "Only the extra point data were delayed. This does not simulate an outage in the entire initialization network.",
+    "Six reused 2026 starts from August 19 to November 19. CDEC timestamps in the original snapshots and the existing paired panels. No assessment of actual reporting delay. Use each meter only in the meter-specific trials, identify the eight previously excluded sites separately as assisted and report the score on unchanged exclusions. No access to protected challenge cases. QUAL supported at three issues and five better matched or seven nominal locations in historical replay only. No correction for multiple comparisons. All trials are developmental."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Latency shifts a sampled tide. The physical forecast and verified observations remain identical for a delay in the extra point layer.",
+  "prediction": "Mean errors tolerate these delays better than individual locations do.",
+  "decision": "Keep both holding controls. Withhold operational use.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-meter-outage-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Scoring and exclusions",
+      "path": "tools/validation/bay_reaches_20261229/meter-transfer.md"
+    },
+    {
+      "label": "Original forecasts",
+      "path": "tools/validation/bay_reaches_20261229/meter.md"
+    },
+    {
+      "label": "Local tide and background",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "Perturbed histories and correction rules",
+      "path": "tools/validation/bay_reaches_20261229/meter_bridge.py"
+    },
+    {
+      "label": "Point comparison",
+      "path": "tools/validation/bay_reaches_20261229/bridge_score.py"
+    },
+    {
+      "label": "Unperturbed individual errors",
+      "path": "tools/validation/bay_reaches_20261229/point-plain-errors.csv"
+    },
+    {
+      "label": "Prediction receipts · plain",
+      "path": "tools/validation/bay_reaches_20261229/meter-bridge-plain.json"
+    },
+    {
+      "label": "Summary · plain",
+      "path": "tools/validation/bay_reaches_20261229/point-plain-summary.csv"
+    },
+    {
+      "label": "Matched DSM2 errors · plain",
+      "path": "tools/validation/bay_reaches_20261229/point-plain-pairs.json"
+    },
+    {
+      "label": "Additional sites · plain",
+      "path": "tools/validation/bay_reaches_20261229/point-plain-extended.json"
+    },
+    {
+      "label": "Prediction receipts · delay1",
+      "path": "tools/validation/bay_reaches_20261229/meter-bridge-delay1.json"
+    },
+    {
+      "label": "Summary · delay1",
+      "path": "tools/validation/bay_reaches_20261229/point-delay1-summary.csv"
+    },
+    {
+      "label": "Matched DSM2 errors · delay1",
+      "path": "tools/validation/bay_reaches_20261229/point-delay1-pairs.json"
+    },
+    {
+      "label": "Additional sites · delay1",
+      "path": "tools/validation/bay_reaches_20261229/point-delay1-extended.json"
+    },
+    {
+      "label": "Prediction receipts · delay6",
+      "path": "tools/validation/bay_reaches_20261229/meter-bridge-delay6.json"
+    },
+    {
+      "label": "Summary · delay6",
+      "path": "tools/validation/bay_reaches_20261229/point-delay6-summary.csv"
+    },
+    {
+      "label": "Matched DSM2 errors · delay6",
+      "path": "tools/validation/bay_reaches_20261229/point-delay6-pairs.json"
+    },
+    {
+      "label": "Additional sites · delay6",
+      "path": "tools/validation/bay_reaches_20261229/point-delay6-extended.json"
+    },
+    {
+      "label": "Prediction receipts · delay24",
+      "path": "tools/validation/bay_reaches_20261229/meter-bridge-delay24.json"
+    },
+    {
+      "label": "Summary · delay24",
+      "path": "tools/validation/bay_reaches_20261229/point-delay24-summary.csv"
+    },
+    {
+      "label": "Matched DSM2 errors · delay24",
+      "path": "tools/validation/bay_reaches_20261229/point-delay24-pairs.json"
+    },
+    {
+      "label": "Additional sites · delay24",
+      "path": "tools/validation/bay_reaches_20261229/point-delay24-extended.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

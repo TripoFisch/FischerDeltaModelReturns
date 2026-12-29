@@ -1,0 +1,148 @@
+{
+  "id": "delta-meter-risk-20261229",
+  "title": "Does the size of the correction reveal the risk of applying it?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Stress tests show where local estimates can be fragile even when the region improves.",
+  "question": "Some launches lose skill from trusting a measured start. Can dependence on a single recent sample be reduced without suppressing true changes?",
+  "method": [
+    "Compute the root mean square of recent independent daily changes over 21 days, amplitude of the forecast and last two same-phase residuals. Limit the offset by recent variation or predicted tidal amplitude. Separately shrink the offset and tidal terms by prelaunch predictability. Evaluate ±3% input stress and a raw latest-reading gap, holding all actual verification records fixed. Stress the original seven-day fade beside the new estimates."
+  ],
+  "measured": [
+    "Verify a last-sample reconstruction against the existing hold. Compare by equal station-start RMSE and relative changes, MAE, bias and lost support. Require more wins against persistence, lower mean and median individual changes over the prior solver and across both weeks, no more than 5% deterioration in any supported station band, no fewer matched full-period DSM2 wins, pre-issue-only observations and out-of-window transfer before recommending use. Require at least 24 measurements for scoring. Report the legacy solver and all holds unchanged. A point estimate cannot replace a hydraulic concentration or feed the transported tracer. Investigate aggregate gains that fail the station rule as research only."
+  ],
+  "results": [
+    "Limiting the correction by prior daily changes, simulated waves or recent phase agreement gave assisted errors of 414.91, 393.33 and 397.20 µS/cm. Whole-run losses above 5% numbered 16, 12 and nine, despite 13 of 15 matched wins for phase agreement.",
+    "With exclusions intact, the same limits gave 422.07, 415.91 and 413.11. All retained at least six whole-run losses above 5%. Shifting local meter histories by +3% and −3% changed the assisted seven-day estimate from 376.90 to 377.17 and 379.85. Removing only the last sample gave 376.87."
+  ],
+  "limitations": [
+    "Six reused 2026 starts from August 19 to November 19. CDEC timestamps in the original snapshots and the existing paired panels. No assessment of actual reporting delay. Use each meter only in the meter-specific trials, identify the eight previously excluded sites separately as assisted and report the score on unchanged exclusions. No access to protected challenge cases. QUAL supported at three issues and five better matched or seven nominal locations in historical replay only. No correction for multiple comparisons. All trials are developmental."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A short history of inconsistent readings may indicate unresolved dynamics, timing, location or sensor problems. The stress levels have no calibration meaning.",
+  "prediction": "None of the volatility controls protects all sites. The error of a particular gauge is unknown.",
+  "decision": "Retain the stress tests and all original readings. Do not automatically discount a disagreeing meter.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-meter-risk-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Scoring and exclusions",
+      "path": "tools/validation/bay_reaches_20261229/meter-transfer.md"
+    },
+    {
+      "label": "Original forecasts",
+      "path": "tools/validation/bay_reaches_20261229/meter.md"
+    },
+    {
+      "label": "Local tide and background",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "Perturbed histories and correction rules",
+      "path": "tools/validation/bay_reaches_20261229/meter_bridge.py"
+    },
+    {
+      "label": "Point comparison",
+      "path": "tools/validation/bay_reaches_20261229/bridge_score.py"
+    },
+    {
+      "label": "Unperturbed individual errors",
+      "path": "tools/validation/bay_reaches_20261229/point-plain-errors.csv"
+    },
+    {
+      "label": "Prediction receipts · plain",
+      "path": "tools/validation/bay_reaches_20261229/meter-bridge-plain.json"
+    },
+    {
+      "label": "Summary · plain",
+      "path": "tools/validation/bay_reaches_20261229/point-plain-summary.csv"
+    },
+    {
+      "label": "Matched DSM2 errors · plain",
+      "path": "tools/validation/bay_reaches_20261229/point-plain-pairs.json"
+    },
+    {
+      "label": "Additional sites · plain",
+      "path": "tools/validation/bay_reaches_20261229/point-plain-extended.json"
+    },
+    {
+      "label": "Prediction receipts · cabove",
+      "path": "tools/validation/bay_reaches_20261229/meter-bridge-cabove.json"
+    },
+    {
+      "label": "Summary · cabove",
+      "path": "tools/validation/bay_reaches_20261229/point-cabove-summary.csv"
+    },
+    {
+      "label": "Matched DSM2 errors · cabove",
+      "path": "tools/validation/bay_reaches_20261229/point-cabove-pairs.json"
+    },
+    {
+      "label": "Additional sites · cabove",
+      "path": "tools/validation/bay_reaches_20261229/point-cabove-extended.json"
+    },
+    {
+      "label": "Prediction receipts · cbelow",
+      "path": "tools/validation/bay_reaches_20261229/meter-bridge-cbelow.json"
+    },
+    {
+      "label": "Summary · cbelow",
+      "path": "tools/validation/bay_reaches_20261229/point-cbelow-summary.csv"
+    },
+    {
+      "label": "Matched DSM2 errors · cbelow",
+      "path": "tools/validation/bay_reaches_20261229/point-cbelow-pairs.json"
+    },
+    {
+      "label": "Additional sites · cbelow",
+      "path": "tools/validation/bay_reaches_20261229/point-cbelow-extended.json"
+    },
+    {
+      "label": "Prediction receipts · nodata",
+      "path": "tools/validation/bay_reaches_20261229/meter-bridge-nodata.json"
+    },
+    {
+      "label": "Summary · nodata",
+      "path": "tools/validation/bay_reaches_20261229/point-nodata-summary.csv"
+    },
+    {
+      "label": "Matched DSM2 errors · nodata",
+      "path": "tools/validation/bay_reaches_20261229/point-nodata-pairs.json"
+    },
+    {
+      "label": "Additional sites · nodata",
+      "path": "tools/validation/bay_reaches_20261229/point-nodata-extended.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

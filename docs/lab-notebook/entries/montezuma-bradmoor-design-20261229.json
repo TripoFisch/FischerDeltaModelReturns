@@ -1,0 +1,108 @@
+{
+  "id": "montezuma-bradmoor-design-20261229",
+  "title": "Where did the project plan put the five Bradmoor openings?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "A readable DWR engineering drawing places the five cuts in two northern, two southern and one southwestern locations. The closest earlier simulation choices missed their intended positions by hundreds of metres.",
+  "results": [
+    "Ten landmarks tied the 2016 figure to the 2022 orthophoto. The largest position error on an omitted landmark was 13.52 m, below the 60 m registration limit. The five design positions are separated by at least 403 m.",
+    "Three positions coincide with independently mapped 2024 contacts. EB1 lies 29 m from A, EB2 lies 8 m from B, and EB8 lies 17 m from C. EB5 and EB6 both face Little Honker Bay and have no comparable mapped contact.",
+    "The nearest trial opening was 131–443 m away in the original rim layout and 140–611 m in the alternate. The old grid has five distinct candidate edges, but the nearest one for EB5 is 200 m inland, facing nearly along the levee. Only EB2 has an edge within one 60 m grid cell."
+  ],
+  "physics": "The earlier layouts exaggerated access from the east and west sides. Three independent contacts support the registration. The existing grid misses the southern bank, and the true bed elevation remains unknown.",
+  "prediction": "The registration measures geometry only. The earlier model scores stand.",
+  "decision": "Keep the five registered positions for a separate post-construction check. Do not connect the nearest old grid edges directly to the river model.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recovered the plan from the second public host, checked the withheld landmark distances and compared all five locations with the earlier layouts and 2024 survey."
+    }
+  ],
+  "question": "Can an alternate copy of the restoration plan identify five distinct design cuts on the same 60 m terrain grid used in the pressure study?",
+  "method": [
+    "Locate the levee openings on the plan independently of river flow and earlier model guesses. Tie the figure to aerial imagery with a test of its accuracy. Compare against the two older layouts and the later tidal habitat map."
+  ],
+  "measured": [
+    "Count identified design cuts, measure position uncertainty, and check the bank, active cells and coincident water paths for each."
+  ],
+  "limitations": [
+    "A design plan cannot establish the present channel depth, sill or exact as-built opening."
+  ],
+  "reproduction": [
+    "Follow design-guide.md. Fetch the alternate public copy, inspect page 11 at original resolution and verify the ten landmark errors and nearest eligible edges."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/bradmoor-design-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Tidal-ground protocol",
+      "path": "tools/validation/bay_montezuma_20261229/bradmoor-ground-plan.md"
+    },
+    {
+      "label": "June 2024 map method",
+      "path": "tools/validation/bay_montezuma_20261229/map-method.md"
+    },
+    {
+      "label": "Earlier candidate layouts",
+      "path": "tools/validation/bay_montezuma_20261229/bradmoor-grid.json"
+    },
+    {
+      "label": "Registration details and sources",
+      "path": "tools/validation/bay_montezuma_20261229/design-guide.md"
+    },
+    {
+      "label": "Engineering sources",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_design.py"
+    },
+    {
+      "label": "Registration and distances",
+      "path": "tools/validation/bay_montezuma_20261229/design_location.py"
+    },
+    {
+      "label": "Landmarks, design coordinates and source receipts",
+      "path": "tools/validation/bay_montezuma_20261229/design-location.json"
+    },
+    {
+      "label": "Existing grid alignment",
+      "path": "tools/validation/bay_montezuma_20261229/design_snap.py"
+    },
+    {
+      "label": "Five edge offsets",
+      "path": "tools/validation/bay_montezuma_20261229/design-snap.json"
+    },
+    {
+      "label": "Independent map classification",
+      "path": "tools/validation/bay_montezuma_20261229/map-method.md"
+    },
+    {
+      "label": "Contact positions",
+      "path": "tools/validation/bay_montezuma_20261229/map-comparison.json"
+    },
+    {
+      "label": "Grid definition",
+      "path": "tools/validation/bay_montezuma_20261229/bradmoor.py"
+    }
+  ]
+}

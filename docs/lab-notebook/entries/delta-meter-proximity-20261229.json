@@ -1,0 +1,129 @@
+{
+  "id": "delta-meter-proximity-20261229",
+  "title": "Can adjacent gauges predict corrections for a site they never observe?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The closest water path did not reliably predict the error at another meter.",
+  "question": "Directly correcting a local observation point cannot benefit a site with no history. Are the errors shared along waterways?",
+  "method": [
+    "Compute water-path distances from native channel lengths and mapped station fractions. Correct only the eight excluded locations using departures of the nearest eligible station from its own forecast. Alternatives use a weighted three-neighbor median and a concentration-scaled offset. Compare connected-path and straight-line neighbors if georeferencing supports both. Include a strict zero control and a separately assisted upper reference, keeping all station inputs outside the eight excluded meters. Predict whole and 7 day fades. Record nearest connections, initial mismatches and all losses. No channel alterations."
+  ],
+  "measured": [
+    "Verify a last-sample reconstruction against the existing hold. Compare by equal station-start RMSE and relative changes, MAE, bias and lost support. Require more wins against persistence, lower mean and median individual changes over the prior solver and across both weeks, no more than 5% deterioration in any supported station band, no fewer matched full-period DSM2 wins, pre-issue-only observations and out-of-window transfer before recommending use. Require at least 24 measurements for scoring. Report the legacy solver and all holds unchanged. A point estimate cannot replace a hydraulic concentration or feed the transported tracer. Investigate aggregate gains that fail the station rule as research only."
+  ],
+  "results": [
+    "At eight omitted gauges over six starts the solver averaged 818.7 µS/cm and won 23 of 48 against holding. The seven-day nearest path method gave 818.8 with 28 wins. Straight-line distance gave 776.4 and also won 28. Using each site's own earlier readings for an explicitly assisted control gave about 722.5 and 29 wins.",
+    "On the matched five-site QUAL comparison the two spatial methods each won 12 of 15, averaging about 638.8 and 609.6 µS/cm respectively against 616.2. A permanent nearest straight-line shift averaged 760.0 at the excluded sites but cost 14 whole-run losses above 5%."
+  ],
+  "limitations": [
+    "Exclusions apply to the correction. Other stations can already inform the initial solver.",
+    "Six reused 2026 starts from August 19 to November 19. CDEC timestamps in the original snapshots and the existing paired panels. No assessment of actual reporting delay. Use each meter only in the meter-specific trials, identify the eight previously excluded sites separately as assisted and report the score on unchanged exclusions. No access to protected challenge cases. QUAL supported at three issues and five better matched or seven nominal locations in historical replay only. No correction for multiple comparisons. All trials are developmental."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Shortest distance can cross a dry barrier. Network distance can miss reversing tides and inlet storage. Neither encodes the source of an error.",
+  "prediction": "Increased win counts can coexist with higher mean error. The donor controls do not establish that a correction travels with the water.",
+  "decision": "Reject direct transfer by proximity. Preserve donor identities and aligned locations for review.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-meter-proximity-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Study methods",
+      "path": "tools/validation/bay_reaches_20261229/meter-transfer.md"
+    },
+    {
+      "label": "Donor estimate",
+      "path": "tools/validation/bay_reaches_20261229/transfer_meter.py"
+    },
+    {
+      "label": "Exact sampler",
+      "path": "tools/validation/bay_reaches_20261229/aligned_graph.py"
+    },
+    {
+      "label": "Differences",
+      "path": "tools/validation/bay_reaches_20261229/distance-difference.csv"
+    },
+    {
+      "label": "Groups",
+      "path": "tools/validation/bay_reaches_20261229/meter_check.py"
+    },
+    {
+      "label": "Model profiles",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "graph · locations.csv",
+      "path": "tools/validation/bay_reaches_20261229/graph-locations.csv"
+    },
+    {
+      "label": "graph · edges.csv",
+      "path": "tools/validation/bay_reaches_20261229/graph-edges.csv"
+    },
+    {
+      "label": "graph · proof.json",
+      "path": "tools/validation/bay_reaches_20261229/graph-proof.json"
+    },
+    {
+      "label": "aligned · locations.csv",
+      "path": "tools/validation/bay_reaches_20261229/aligned-locations.csv"
+    },
+    {
+      "label": "aligned · edges.csv",
+      "path": "tools/validation/bay_reaches_20261229/aligned-edges.csv"
+    },
+    {
+      "label": "aligned · proof.json",
+      "path": "tools/validation/bay_reaches_20261229/aligned-proof.json"
+    },
+    {
+      "label": "renear · ec.csv",
+      "path": "tools/validation/bay_reaches_20261229/renear-ec.csv"
+    },
+    {
+      "label": "renear · qual.json",
+      "path": "tools/validation/bay_reaches_20261229/renear-qual.json"
+    },
+    {
+      "label": "renear · extended.json",
+      "path": "tools/validation/bay_reaches_20261229/renear-extended.json"
+    },
+    {
+      "label": "renear · review.json",
+      "path": "tools/validation/bay_reaches_20261229/renear-review.json"
+    },
+    {
+      "label": "renear · meter.json",
+      "path": "tools/validation/bay_reaches_20261229/renear-meter.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

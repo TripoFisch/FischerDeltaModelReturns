@@ -1,0 +1,142 @@
+{
+  "id": "strait-head-current-20261229",
+  "title": "Can a pressure-gradient calculation infer flow with no current meter history?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A local pressure-gradient calculation could not recover the measured velocity at Martinez.",
+  "question": "Can a pressure-gradient calculation infer flow with no current meter history?",
+  "method": [
+    "Use the recent mean offset at each gauge and the 2022 astronomical tide to infer level along the channel from Martinez to Port Chicago. Refer the two series to NAVD88. Use the independently measured channel length, average depth and C100C friction. Integrate acceleration g times the instantaneous head difference divided by mapped length. Oppose it with the quadratic Manning term based on the hydraulic depth approximation. Use the same two-day forcing before the forecast for spinup, and RK4 at a one-minute step. Verify at half the time step. No current target enters prediction.",
+    "First alternative omits inertia and computes the instantaneous steady velocity. The second adds an entrance correction for local storage, proportional to reach length times mean surface rise rate divided by twice mean depth. Reconstruct the predicted hourly stages to integration points using cubic splines. Never interpolate observed targets. Compare the signed velocity and direction to the original extended route, on the same clocks. The slope includes a persistent hydraulic component as well as tide. Do not center the pressure signal using later observations."
+  ],
+  "measured": [
+    "Use hourly subsamples at their actual meter clock from the side-looking Martinez profiler, s06010 bin 16. Compute the signed component on the repository’s 60° flood axis. The meter is at the southern pier, about 1.15 km from the fixed model section. Its beam range does not establish a depth. Report velocity errors against that component as a diagnostic, without a model win or a whole-section observation claim.",
+    "Use the same 25 water-level dates, including the separate shifted set. Require at least 70% of observed hours and at least four supported starts per year. Score point-projected RMSE, signed bias, MAE and wrong direction when the observed speed on the flood axis exceeds 0.1 m/s. Use a delayed measurement start only for methods consuming recent point velocities, and compare those methods on separately matched starts. The primary trial concerns a hydraulic current calculated without current observations. Report all outages and explicitly withhold support for incomplete arms. Require 1% or more whole-run and second-week improvement in both years, no first-48-hour or last-day increase and no increase in wrong direction over the full period."
+  ],
+  "results": [
+    "Integrating the momentum equation gave 36.74 and 39.79 cm/s error in the two years, compared with 27.35 and 29.18 cm/s for the earlier route.",
+    "Instantaneous balance gave 51.23 and 52.44 cm/s. Allowing water storage gave 35.59 and 38.58 cm/s. Halving the one-minute step changed velocity by less than a millionth of a metre per second."
+  ],
+  "limitations": [
+    "The gauge location and measurement support differ from the hydraulic sections. Velocity errors against a side-facing beam cannot validate section discharge. Two prior years and one reduced corridor do not establish regional transfer.",
+    "Historical measurements can have been revised. First receipt is unverified. No deployment."
+  ],
+  "reproduction": [
+    "Use the supplementary replay guide with the original station, terrain and forecast receipts. Check paired support and timing in the registered plan before reading the reported comparisons."
+  ],
+  "physics": "The two gauges determine a head gradient across a reach. That quantity alone cannot supply the velocity at the pier sampled by this side beam.",
+  "prediction": "Both alternatives missed the 14-day skill and direction criteria. Time-step error cannot explain the discrepancy.",
+  "decision": "Reject this standalone pressure-to-pier predictor. Leave direct reach discharge validation open.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject this standalone pressure-to-pier predictor. Leave direct reach discharge validation open."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_strait_20261229/strait-head-current-plan.md"
+    },
+    {
+      "label": "Earlier water-level plan",
+      "path": "tools/validation/bay_strait_20261229/strait-corridor-plan.md"
+    },
+    {
+      "label": "Clock and provider checks",
+      "path": "tools/validation/bay_strait_20261229/strait-river-support-plan.md"
+    },
+    {
+      "label": "Pressure calculation",
+      "path": "tools/validation/bay_strait_20261229/strait-pressure-reliability-plan.md"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_strait_20261229/README.md"
+    },
+    {
+      "label": "pier.md",
+      "path": "tools/validation/bay_strait_20261229/pier.md"
+    },
+    {
+      "label": "pier.py",
+      "path": "tools/validation/bay_strait_20261229/pier.py"
+    },
+    {
+      "label": "inland.py",
+      "path": "tools/validation/bay_strait_20261229/inland.py"
+    },
+    {
+      "label": "inland-drivers.json",
+      "path": "tools/validation/bay_strait_20261229/inland-drivers.json"
+    },
+    {
+      "label": "inland-audit.json",
+      "path": "tools/validation/bay_strait_20261229/inland-audit.json"
+    },
+    {
+      "label": "pier-all-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-all-2023.json"
+    },
+    {
+      "label": "pier-all-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-all-2024.json"
+    },
+    {
+      "label": "pier-audit.json",
+      "path": "tools/validation/bay_strait_20261229/pier-audit.json"
+    },
+    {
+      "label": "pier-original-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-original-2023.json"
+    },
+    {
+      "label": "pier-original-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-original-2024.json"
+    },
+    {
+      "label": "pier-shifted-2023.json",
+      "path": "tools/validation/bay_strait_20261229/pier-shifted-2023.json"
+    },
+    {
+      "label": "pier-shifted-2024.json",
+      "path": "tools/validation/bay_strait_20261229/pier-shifted-2024.json"
+    },
+    {
+      "label": "head_current.py",
+      "path": "tools/validation/bay_strait_20261229/head_current.py"
+    },
+    {
+      "label": "supplement.md",
+      "path": "tools/validation/bay_strait_20261229/supplement.md"
+    },
+    {
+      "label": "supplement.json",
+      "path": "tools/validation/bay_strait_20261229/supplement.json"
+    },
+    {
+      "label": "supplement-checks.txt",
+      "path": "tools/validation/bay_strait_20261229/supplement-checks.txt"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_strait_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_strait_20261229/receipts.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_strait_20261229/checks.txt"
+    }
+  ]
+}

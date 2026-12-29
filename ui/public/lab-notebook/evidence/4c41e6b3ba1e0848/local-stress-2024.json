@@ -1,0 +1,2070 @@
+{
+ "main": {
+  "hold": {
+   "n": 378,
+   "rmse": 1.2300486651707125,
+   "mae": 0.8551358322896165,
+   "p90": 2.1879629629629647,
+   "week": 1.4554070137518247,
+   "week_mae": 1.0304813238589405,
+   "last": 1.265140752996298,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 378,
+   "rmse": 1.2102841414932148,
+   "mae": 0.7899903296441142,
+   "p90": 1.9527777777777782,
+   "week": 1.4527640118233685,
+   "week_mae": 0.9975472654619195,
+   "last": 1.2362109693896528,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 378,
+   "rmse": 1.258037541194394,
+   "mae": 0.9869035137855725,
+   "p90": 2.2537256181952268,
+   "week": 1.5056872352211246,
+   "week_mae": 1.2358358130481006,
+   "last": 1.3214112030848484,
+   "day": {
+    "n": 378,
+    "hits": 105,
+    "miss": 19,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.05026455026455026
+   },
+   "three": {
+    "n": 27,
+    "hits": 8,
+    "miss": 1,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.037037037037037035
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 378,
+   "rmse": 1.0985183020025002,
+   "mae": 0.7183895990838047,
+   "p90": 2.0347715926451233,
+   "week": 1.301470120111327,
+   "week_mae": 0.8677964945311237,
+   "last": 1.0382257026822603,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 378,
+   "rmse": 0.8541310211461806,
+   "mae": 0.6396688468501267,
+   "p90": 1.4958280208417574,
+   "week": 0.9990870886970453,
+   "week_mae": 0.7636834458086588,
+   "last": 0.7627548102325112,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 7,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.018518518518518517
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 378,
+   "rmse": 1.0829089029466195,
+   "mae": 0.7147492950506275,
+   "p90": 1.8655395396742425,
+   "week": 1.2759142327265414,
+   "week_mae": 0.8572751574438082,
+   "last": 1.0146455226824909,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "day-brier",
+     "last-miss",
+     "last-brier",
+     "three-miss",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 378,
+   "rmse": 0.8377002321059609,
+   "mae": 0.6488989176408294,
+   "p90": 1.4127742391725109,
+   "week": 0.9783232341175304,
+   "week_mae": 0.7861045664453246,
+   "last": 0.7617659049062455,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 7,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.018518518518518517
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  }
+ },
+ "warm": {
+  "hold": {
+   "n": 378,
+   "rmse": 1.1817146080060752,
+   "mae": 0.8352798652114273,
+   "p90": 2.0696759259259245,
+   "week": 1.4202452645360306,
+   "week_mae": 1.0421607281309375,
+   "last": 1.2165249593591951,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 378,
+   "rmse": 1.200358876402586,
+   "mae": 0.8786342645843456,
+   "p90": 2.060092592592591,
+   "week": 1.4498463169349898,
+   "week_mae": 1.1005699971883551,
+   "last": 1.224832007098511,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 378,
+   "rmse": 1.287316631246902,
+   "mae": 1.0538146016540106,
+   "p90": 2.131391382158668,
+   "week": 1.5302885825855304,
+   "week_mae": 1.2926918981848186,
+   "last": 1.3433245598355976,
+   "day": {
+    "n": 378,
+    "hits": 112,
+    "miss": 12,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.031746031746031744
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 378,
+   "rmse": 1.104514944746854,
+   "mae": 0.8276284549698891,
+   "p90": 2.0184882656512766,
+   "week": 1.3084095096101263,
+   "week_mae": 0.9948052854176886,
+   "last": 1.0450203754831844,
+   "day": {
+    "n": 378,
+    "hits": 92,
+    "miss": 32,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.08465608465608465
+   },
+   "three": {
+    "n": 27,
+    "hits": 7,
+    "miss": 2,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.07407407407407407
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 378,
+   "rmse": 0.8639848748886831,
+   "mae": 0.680146251067207,
+   "p90": 1.4491216330671048,
+   "week": 1.005726573036547,
+   "week_mae": 0.7913582525423347,
+   "last": 0.7681701565177786,
+   "day": {
+    "n": 378,
+    "hits": 121,
+    "miss": 3,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.007936507936507936
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "CCR25",
+     "RDB25"
+    ],
+    "mean": [
+     "CCR25"
+    ],
+    "seasonal": [],
+    "prior": []
+   }
+  },
+  "air_level": {
+   "n": 378,
+   "rmse": 1.0927638378867175,
+   "mae": 0.826917042244303,
+   "p90": 1.9331563689917128,
+   "week": 1.2873980191969168,
+   "week_mae": 0.9896997060574428,
+   "last": 1.0301180545856796,
+   "day": {
+    "n": 378,
+    "hits": 93,
+    "miss": 31,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.082010582010582
+   },
+   "three": {
+    "n": 27,
+    "hits": 7,
+    "miss": 2,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.07407407407407407
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "CCR25",
+     "RDB25",
+     "degree-mae"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "day-brier",
+     "last-miss",
+     "last-brier",
+     "three-miss",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 378,
+   "rmse": 0.8613343865294579,
+   "mae": 0.6996359586077291,
+   "p90": 1.3671873670160692,
+   "week": 1.0008687217804473,
+   "week_mae": 0.823757631153731,
+   "last": 0.7859416270244147,
+   "day": {
+    "n": 378,
+    "hits": 121,
+    "miss": 3,
+    "false": 1,
+    "clear": 253,
+    "brier": 0.010582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "CCR25",
+     "RDB25",
+     "FRA25",
+     "day-false"
+    ],
+    "mean": [
+     "CCR25",
+     "day-false"
+    ],
+    "seasonal": [
+     "day-false"
+    ],
+    "prior": [
+     "day-false"
+    ]
+   }
+  }
+ },
+ "cold": {
+  "hold": {
+   "n": 378,
+   "rmse": 1.3452100291781768,
+   "mae": 0.9622984987518,
+   "p90": 2.309953703703703,
+   "week": 1.5489746737500223,
+   "week_mae": 1.0869975249001016,
+   "last": 1.3788507073067007,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 378,
+   "rmse": 1.2917871241584102,
+   "mae": 0.8215893890209514,
+   "p90": 2.0507870370370376,
+   "week": 1.5162427923549384,
+   "week_mae": 0.9891110514701498,
+   "last": 1.317657647519128,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 378,
+   "rmse": 1.254640057630061,
+   "mae": 0.9482825179116677,
+   "p90": 2.2963381514327166,
+   "week": 1.4927343921418426,
+   "week_mae": 1.1832931810233007,
+   "last": 1.3084877566168995,
+   "day": {
+    "n": 378,
+    "hits": 99,
+    "miss": 25,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.06613756613756613
+   },
+   "three": {
+    "n": 27,
+    "hits": 8,
+    "miss": 1,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.037037037037037035
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 378,
+   "rmse": 1.1635081546412547,
+   "mae": 0.7054266244519891,
+   "p90": 1.7602138554086089,
+   "week": 1.353725082658805,
+   "week_mae": 0.8245863596963304,
+   "last": 1.1022438126633878,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 378,
+   "rmse": 0.8789270541118027,
+   "mae": 0.6369688841718202,
+   "p90": 1.592901964747306,
+   "week": 1.002866186480743,
+   "week_mae": 0.7428333717653052,
+   "last": 0.7633674720913766,
+   "day": {
+    "n": 378,
+    "hits": 112,
+    "miss": 12,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.031746031746031744
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [],
+    "mean": [
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [
+     "KWK25"
+    ],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 378,
+   "rmse": 1.1448998701665267,
+   "mae": 0.6885749654333705,
+   "p90": 1.6494980685237266,
+   "week": 1.324447422708865,
+   "week_mae": 0.7863255155135774,
+   "last": 1.0707691303345686,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "day-brier",
+     "last-miss",
+     "last-brier",
+     "three-miss",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 378,
+   "rmse": 0.8494265111621936,
+   "mae": 0.6378277027956029,
+   "p90": 1.5093299764521642,
+   "week": 0.9661402207132279,
+   "week_mae": 0.7536940790961311,
+   "last": 0.7430731609995485,
+   "day": {
+    "n": 378,
+    "hits": 114,
+    "miss": 10,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.026455026455026454
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [],
+    "mean": [
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [
+     "KWK25"
+    ],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  }
+ },
+ "embargo": {
+  "hold": {
+   "n": 378,
+   "rmse": 1.2073602940873647,
+   "mae": 0.8456806098714315,
+   "p90": 2.1750201288244746,
+   "week": 1.4387636776179082,
+   "week_mae": 1.0336412297966249,
+   "last": 1.2452149082471176,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 378,
+   "rmse": 1.2129910647042796,
+   "mae": 0.7926235845921836,
+   "p90": 1.9576489533011292,
+   "week": 1.4556255531825752,
+   "week_mae": 1.0000612384871645,
+   "last": 1.2384377186521176,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 378,
+   "rmse": 1.2598687204119703,
+   "mae": 0.9898670615985325,
+   "p90": 2.25168284866722,
+   "week": 1.5073280521307229,
+   "week_mae": 1.2385283972951833,
+   "last": 1.3225645572223417,
+   "day": {
+    "n": 378,
+    "hits": 105,
+    "miss": 19,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.05026455026455026
+   },
+   "three": {
+    "n": 27,
+    "hits": 8,
+    "miss": 1,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.037037037037037035
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 378,
+   "rmse": 1.1009886756581169,
+   "mae": 0.7225997840487749,
+   "p90": 2.0133846337855625,
+   "week": 1.3039574409956252,
+   "week_mae": 0.8721776416891927,
+   "last": 1.0399701815444449,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 378,
+   "rmse": 0.8511332009685326,
+   "mae": 0.6373331751582209,
+   "p90": 1.4848001605095276,
+   "week": 0.9938826396870587,
+   "week_mae": 0.7586754427830261,
+   "last": 0.7550812686442653,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 7,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.018518518518518517
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 378,
+   "rmse": 1.0854564814317809,
+   "mae": 0.7189646521808706,
+   "p90": 1.8593998908822125,
+   "week": 1.2785194973093699,
+   "week_mae": 0.8619585561192413,
+   "last": 1.0166320449180102,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "day-brier",
+     "last-miss",
+     "last-brier",
+     "three-miss",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 378,
+   "rmse": 0.8350834088983319,
+   "mae": 0.6469570467877547,
+   "p90": 1.4130742173128374,
+   "week": 0.9735698626578654,
+   "week_mae": 0.7819398622458078,
+   "last": 0.7547056389984735,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 7,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.018518518518518517
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  }
+ },
+ "civil": {
+  "hold": {
+   "n": 378,
+   "rmse": 1.2322604666526105,
+   "mae": 0.8561981869147729,
+   "p90": 2.1675925925925936,
+   "week": 1.4550976585246203,
+   "week_mae": 1.029073371162743,
+   "last": 1.26198859614953,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 378,
+   "rmse": 1.2101888484449108,
+   "mae": 0.7944809745333095,
+   "p90": 1.9470309983896936,
+   "week": 1.4498848060549245,
+   "week_mae": 0.9990334969199706,
+   "last": 1.2296912172919472,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 378,
+   "rmse": 1.2582360023697476,
+   "mae": 0.9866938458912242,
+   "p90": 2.2293738686139233,
+   "week": 1.5026771000766668,
+   "week_mae": 1.230243470827011,
+   "last": 1.318302114662618,
+   "day": {
+    "n": 378,
+    "hits": 105,
+    "miss": 19,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.05026455026455026
+   },
+   "three": {
+    "n": 27,
+    "hits": 8,
+    "miss": 1,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.037037037037037035
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 378,
+   "rmse": 1.098507018827319,
+   "mae": 0.7220546021577209,
+   "p90": 2.037959144631575,
+   "week": 1.2984935819586243,
+   "week_mae": 0.8671050139131707,
+   "last": 1.0328999660787561,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 378,
+   "rmse": 0.8510536483722148,
+   "mae": 0.6389392973387398,
+   "p90": 1.4793170797530315,
+   "week": 0.9911177634938798,
+   "week_mae": 0.7572713900208602,
+   "last": 0.7532859902025589,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 7,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.018518518518518517
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 378,
+   "rmse": 1.0825212191373546,
+   "mae": 0.7187383354392372,
+   "p90": 1.8513306991008476,
+   "week": 1.2721373859622769,
+   "week_mae": 0.8571352371245167,
+   "last": 1.0092655649060795,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 40,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.10582010582010581
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "day-brier",
+     "last-miss",
+     "last-brier",
+     "three-miss",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 378,
+   "rmse": 0.8360075923620399,
+   "mae": 0.6496446022421742,
+   "p90": 1.4161430250253653,
+   "week": 0.9721099989968073,
+   "week_mae": 0.7823056163109917,
+   "last": 0.7555151864789329,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 7,
+    "false": 0,
+    "clear": 254,
+    "brier": 0.018518518518518517
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  }
+ },
+ "quality": {
+  "hold": {
+   "n": 369,
+   "rmse": 1.2290267282935123,
+   "mae": 0.8530688547626216,
+   "p90": 2.187037037037039,
+   "week": 1.4685539707159265,
+   "week_mae": 1.0406673750252984,
+   "last": 1.265140752996298,
+   "day": {
+    "n": 369,
+    "hits": 78,
+    "miss": 39,
+    "false": 0,
+    "clear": 252,
+    "brier": 0.10569105691056911
+   },
+   "three": {
+    "n": 21,
+    "hits": 3,
+    "miss": 2,
+    "false": 0,
+    "clear": 16,
+    "brier": 0.09523809523809523
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 369,
+   "rmse": 1.2068450589281579,
+   "mae": 0.7828151661146243,
+   "p90": 1.9523148148148153,
+   "week": 1.463731623961081,
+   "week_mae": 0.999165148755313,
+   "last": 1.2362109693896528,
+   "day": {
+    "n": 369,
+    "hits": 78,
+    "miss": 39,
+    "false": 0,
+    "clear": 252,
+    "brier": 0.10569105691056911
+   },
+   "three": {
+    "n": 21,
+    "hits": 3,
+    "miss": 2,
+    "false": 0,
+    "clear": 16,
+    "brier": 0.09523809523809523
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 369,
+   "rmse": 1.2587023834863227,
+   "mae": 0.9874332370492982,
+   "p90": 2.2458559353449723,
+   "week": 1.5168054727840636,
+   "week_mae": 1.2480055596781905,
+   "last": 1.3214112030848484,
+   "day": {
+    "n": 369,
+    "hits": 99,
+    "miss": 18,
+    "false": 0,
+    "clear": 252,
+    "brier": 0.04878048780487805
+   },
+   "three": {
+    "n": 21,
+    "hits": 5,
+    "miss": 0,
+    "false": 0,
+    "clear": 16,
+    "brier": 0.0
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 369,
+   "rmse": 1.0970185843927769,
+   "mae": 0.713916187842314,
+   "p90": 2.033758667140904,
+   "week": 1.315011531342033,
+   "week_mae": 0.8734021529476977,
+   "last": 1.0382257026822603,
+   "day": {
+    "n": 369,
+    "hits": 78,
+    "miss": 39,
+    "false": 0,
+    "clear": 252,
+    "brier": 0.10569105691056911
+   },
+   "three": {
+    "n": 21,
+    "hits": 3,
+    "miss": 2,
+    "false": 0,
+    "clear": 16,
+    "brier": 0.09523809523809523
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 369,
+   "rmse": 0.8522884746608641,
+   "mae": 0.636179711644749,
+   "p90": 1.481575354031856,
+   "week": 1.003811155310052,
+   "week_mae": 0.7654983918400643,
+   "last": 0.7627548102325112,
+   "day": {
+    "n": 369,
+    "hits": 110,
+    "miss": 7,
+    "false": 0,
+    "clear": 252,
+    "brier": 0.018970189701897018
+   },
+   "three": {
+    "n": 21,
+    "hits": 5,
+    "miss": 0,
+    "false": 0,
+    "clear": 16,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 369,
+   "rmse": 1.0810701834681722,
+   "mae": 0.7100534490676849,
+   "p90": 1.8624926008438976,
+   "week": 1.2889993194638014,
+   "week_mae": 0.8622663693804861,
+   "last": 1.0146455226824909,
+   "day": {
+    "n": 369,
+    "hits": 78,
+    "miss": 39,
+    "false": 0,
+    "clear": 252,
+    "brier": 0.10569105691056911
+   },
+   "three": {
+    "n": 21,
+    "hits": 3,
+    "miss": 2,
+    "false": 0,
+    "clear": 16,
+    "brier": 0.09523809523809523
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "day-brier",
+     "last-miss",
+     "last-brier",
+     "three-miss",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 369,
+   "rmse": 0.834494448813258,
+   "mae": 0.6433589851061353,
+   "p90": 1.3984849328881572,
+   "week": 0.9792324052822751,
+   "week_mae": 0.7827366570981001,
+   "last": 0.7617659049062455,
+   "day": {
+    "n": 369,
+    "hits": 110,
+    "miss": 7,
+    "false": 0,
+    "clear": 252,
+    "brier": 0.018970189701897018
+   },
+   "three": {
+    "n": 21,
+    "hits": 5,
+    "miss": 0,
+    "false": 0,
+    "clear": 16,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  }
+ },
+ "sensor_high": {
+  "hold": {
+   "n": 378,
+   "rmse": 1.3452100291781768,
+   "mae": 0.9622984987518,
+   "p90": 2.309953703703703,
+   "week": 1.5489746737500223,
+   "week_mae": 1.0869975249001016,
+   "last": 1.3788507073067007,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 52,
+    "false": 0,
+    "clear": 242,
+    "brier": 0.13756613756613756
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 4,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.14814814814814814
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 378,
+   "rmse": 1.2917871241584107,
+   "mae": 0.8215893890209514,
+   "p90": 2.0507870370370376,
+   "week": 1.5162427923549386,
+   "week_mae": 0.9891110514701498,
+   "last": 1.3176576475191284,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 52,
+    "false": 0,
+    "clear": 242,
+    "brier": 0.13756613756613756
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 4,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.14814814814814814
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 378,
+   "rmse": 1.2036812242707335,
+   "mae": 0.8902633014919419,
+   "p90": 2.1193056920243274,
+   "week": 1.4185767327214993,
+   "week_mae": 1.0931822427878146,
+   "last": 1.2110163594456436,
+   "day": {
+    "n": 378,
+    "hits": 105,
+    "miss": 31,
+    "false": 0,
+    "clear": 242,
+    "brier": 0.082010582010582
+   },
+   "three": {
+    "n": 27,
+    "hits": 8,
+    "miss": 2,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.07407407407407407
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 378,
+   "rmse": 1.16570080939586,
+   "mae": 0.7104072185126561,
+   "p90": 1.811780901225847,
+   "week": 1.3535240572793463,
+   "week_mae": 0.8271436584277546,
+   "last": 1.1098173902516448,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 52,
+    "false": 0,
+    "clear": 242,
+    "brier": 0.13756613756613756
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 4,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.14814814814814814
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 378,
+   "rmse": 0.8872612114050719,
+   "mae": 0.6141460326462883,
+   "p90": 1.6355163518979787,
+   "week": 1.0080507259902176,
+   "week_mae": 0.7046655376808717,
+   "last": 0.7793951054739265,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 19,
+    "false": 0,
+    "clear": 242,
+    "brier": 0.05026455026455026
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 1,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.037037037037037035
+   },
+   "passed": false,
+   "failed": {
+    "hold": [],
+    "mean": [],
+    "seasonal": [
+     "KWK25"
+    ],
+    "prior": [
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 378,
+   "rmse": 1.1445093436963736,
+   "mae": 0.6899041437435447,
+   "p90": 1.6601552351650832,
+   "week": 1.3205091920483365,
+   "week_mae": 0.7831375807550119,
+   "last": 1.0715073315017423,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 52,
+    "false": 0,
+    "clear": 242,
+    "brier": 0.13756613756613756
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 4,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.14814814814814814
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "day-brier",
+     "last-miss",
+     "last-brier",
+     "three-miss",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 378,
+   "rmse": 0.8423254642532937,
+   "mae": 0.6029485383905048,
+   "p90": 1.486071322342084,
+   "week": 0.9469190606447437,
+   "week_mae": 0.6914500704709408,
+   "last": 0.7088888889338495,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 19,
+    "false": 0,
+    "clear": 242,
+    "brier": 0.05026455026455026
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 1,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.037037037037037035
+   },
+   "passed": false,
+   "failed": {
+    "hold": [],
+    "mean": [],
+    "seasonal": [
+     "KWK25"
+    ],
+    "prior": [
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  }
+ },
+ "sensor_low": {
+  "hold": {
+   "n": 378,
+   "rmse": 1.1817146080060754,
+   "mae": 0.8352798652114273,
+   "p90": 2.0696759259259245,
+   "week": 1.4202452645360308,
+   "week_mae": 1.0421607281309375,
+   "last": 1.2165249593591951,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 38,
+    "false": 0,
+    "clear": 256,
+    "brier": 0.10052910052910052
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 378,
+   "rmse": 1.2003588764025865,
+   "mae": 0.8786342645843456,
+   "p90": 2.0600925925925933,
+   "week": 1.4498463169349902,
+   "week_mae": 1.1005699971883554,
+   "last": 1.2248320070985113,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 38,
+    "false": 0,
+    "clear": 256,
+    "brier": 0.10052910052910052
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 378,
+   "rmse": 1.3771232408346692,
+   "mae": 1.1375736612213179,
+   "p90": 2.339780808982398,
+   "week": 1.6437238679282067,
+   "week_mae": 1.4064682668261541,
+   "last": 1.485158076580171,
+   "day": {
+    "n": 378,
+    "hits": 105,
+    "miss": 17,
+    "false": 0,
+    "clear": 256,
+    "brier": 0.04497354497354497
+   },
+   "three": {
+    "n": 27,
+    "hits": 8,
+    "miss": 1,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.037037037037037035
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 378,
+   "rmse": 1.1111374994314382,
+   "mae": 0.8324764686288721,
+   "p90": 2.0329895872598045,
+   "week": 1.3174299121589892,
+   "week_mae": 1.0012342603948403,
+   "last": 1.0507761796477766,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 38,
+    "false": 0,
+    "clear": 256,
+    "brier": 0.10052910052910052
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 378,
+   "rmse": 0.9229556572796115,
+   "mae": 0.7534105355433306,
+   "p90": 1.4305435392238945,
+   "week": 1.0771182643669504,
+   "week_mae": 0.8886970072790518,
+   "last": 0.8579819757016789,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 5,
+    "false": 0,
+    "clear": 256,
+    "brier": 0.013227513227513227
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "RDB25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ],
+    "seasonal": [],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 378,
+   "rmse": 1.1024888871792762,
+   "mae": 0.8378177840191259,
+   "p90": 1.9430195087081872,
+   "week": 1.3008342447307295,
+   "week_mae": 1.0076484940032757,
+   "last": 1.0444534991742167,
+   "day": {
+    "n": 378,
+    "hits": 84,
+    "miss": 38,
+    "false": 0,
+    "clear": 256,
+    "brier": 0.10052910052910052
+   },
+   "three": {
+    "n": 27,
+    "hits": 6,
+    "miss": 3,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.1111111111111111
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "all-mae",
+     "KWK25",
+     "CCR25",
+     "RDB25",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "FRA25",
+     "day-miss",
+     "day-brier",
+     "last-miss",
+     "last-brier",
+     "three-miss",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "all-mae",
+     "week2-mae",
+     "FRA25",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 378,
+   "rmse": 0.9348642521838321,
+   "mae": 0.783414825391019,
+   "p90": 1.373121295371984,
+   "week": 1.094338610036238,
+   "week_mae": 0.9396702615314702,
+   "last": 0.9154513263420374,
+   "day": {
+    "n": 378,
+    "hits": 117,
+    "miss": 5,
+    "false": 0,
+    "clear": 256,
+    "brier": 0.013227513227513227
+   },
+   "three": {
+    "n": 27,
+    "hits": 9,
+    "miss": 0,
+    "false": 0,
+    "clear": 18,
+    "brier": 0.0
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "RDB25",
+     "FRA25"
+    ],
+    "mean": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25"
+    ],
+    "seasonal": [
+     "FRA25"
+    ],
+    "prior": [
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "FRA25"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Can recent heating rates describe a delayed response to a heat wave?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+In 2023 the prior forecasts often missed warm days at the new Feather station. Is there a slower thermal response than the daily heating calculation implies?
+
+Use bounded change in local water temperature per degree change in an exponentially weighted air signal. Fit separate one-day, three-day and seven-day exposure memories on the 2021–22 warm-season archive by absolute water response over one-, three- and seven-day changes. Anchor the trajectory at the last daily mean. Use the latest issued starting air proxy as the initial exposure and the dated future sequence as the only atmospheric driver. Compare all nine thermometers and preserve each station's own coefficient.
+
+Score only matched issue, gauge, target and clock. Compare raw hold, daily mean hold, seasonal control and the previous fortnight temperature and local_average flow estimates. Report support, missed and false daily excursions, cumulative degree-days, run lengths and week-two and final-day error. Require lower full and week-two MAE and RMSE, no worse final RMSE, upper-tail error, weekly count or alert score, neither more false alarms nor misses, no gauge RMSE 5% worse, and transfer to each river and year without reversing under time or measurement sensitivity. Empty event classes cannot validate prediction. Keep all failed alternatives visible. No promotion on historical replays.
+
+Sturgeon 2.1.3 retrospective research. Daily 08 UTC starts May 26 to June 16 and July 1 to July 17, each covering the next 14 days. Fit 2021 and 2022. Develop on 2023. Use 2024 and 2026 as already studied calendar replays except where a new gauge is locked in advance. No 2025 or protected dates. Gauge labels through cutoff only, regional GEFS cycle initialized 20 hours earlier. Check field timestamps, flags and a one-hour embargo. Received times and revisions remain unknown. No water forecast issued at a matching site and clock has been identified. Ecological screens refer solely to water conditions, without inferring fish presence, survival or biological harm. No production change.

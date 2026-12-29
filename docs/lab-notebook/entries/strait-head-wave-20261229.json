@@ -1,0 +1,122 @@
+{
+  "id": "strait-head-wave-20261229",
+  "title": "Does a deeper division between the channel and shoal still help at Martinez?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A deeper hydraulic division improved both water-level gauges but weakened agreement in the head between them.",
+  "question": "Does a deeper division between the channel and shoal still help at Martinez?",
+  "method": [
+    "Repeat the 25 seasonal hydraulic dates and ten December starts with the measured Carquinez profiles, all six mapped route lengths and a 4 m depth division. The parent has the same lengths and profiles divided at 1.6 m. Preserve the 24-hour smooth startup and solve on the 900-second grid. Retain the uniform-section extended reference. For seasonal starts repeat all three hydraulics with the earlier seven-day weighted pressure change imposed at the Gate, with the same interpolation as the two-shore test. December has no weather correction.",
+    "Evaluate both stations separately and as a pair at native hours. Retain local gauge tide and published tide. Score the archived SFBOFS water levels only as a centered first-48-hour comparison, on the same simultaneous 40 of 48 or more readings. No claim of a dated external win from seasonal harmonic comparisons. No measured inland water level or current is assimilated into these hydraulic runs."
+  ],
+  "measured": [
+    "Retain the original 12 seasonal launches plus the 13 shifted GEFS starts, no overlapping 14-day targets. Keep DWR hourly Freeport and Vernalis flows under a fixed PST interpretation and the same checks as the separate archive comparison. Require exact UTC overlap, a common valid 90% of each target band for stage, no clipping or interpolating observed records, at least four usable launches per year and one decision per year. Keep original and shifted calendar summaries. Every comparison on previously viewed years is developmental.",
+    "Compute absolute and centered RMSE, MAE and signed bias for both stations. Derive matched head difference on NAVD88, positive from Martinez to Port Chicago. Require 1% station-mean gain over the designated parent on all 14 days and week two, no increase in the first 48 hours or day 14, no 5% station or band increase and a full-period gain with each launch removed. Reject a transferred improvement if any arm fails hydraulically. Keep non-matching cases visible. Compare to each independently reconstructed local 56-line tide and the published harmonic, with no absolute rival claim where support differs."
+  ],
+  "results": [
+    "Moving the split from 1.6 to 4 m reduced two-station error from 12.49 to 12.04 cm and from 12.24 to 11.64 cm. Head error increased from 4.06 to 4.18 cm and from 4.01 to 4.21 cm.",
+    "The final-day head error increased 5.73% in 2024. Nine matched December shape comparisons gave 11.65 cm before and 10.45 cm after the change, against 7.70 cm for the 48-hour SFBOFS forecasts."
+  ],
+  "limitations": [
+    "A local pier can see a jet or eddy far from the section center. The barotropic solver has no vertical coordinate at a current meter. A three-day observation operator cannot remove limitations of the physical network.",
+    "Historical measurements can have been revised. First receipt is unverified. No deployment."
+  ],
+  "reproduction": [
+    "Use the supplementary replay guide with the original station, terrain and forecast receipts. Check paired support and timing in the registered plan before reading the reported comparisons."
+  ],
+  "physics": "Redistributing momentum between the main channel and banks can improve stage at both ends and still distort their difference.",
+  "prediction": "The level gains passed the registered seasonal criteria. The head deterioration and 48-hour loss rule out a general improvement claim.",
+  "decision": "Retain both partitions as research controls. Do not replace the existing route.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retain both partitions as research controls. Do not replace the existing route."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_strait_20261229/strait-head-wave-plan.md"
+    },
+    {
+      "label": "Physical geometry and time controls",
+      "path": "tools/validation/bay_strait_20261229/bed.md"
+    },
+    {
+      "label": "Original two-station comparison",
+      "path": "tools/validation/bay_strait_20261229/strait-inland-plan.md"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_strait_20261229/README.md"
+    },
+    {
+      "label": "pier.md",
+      "path": "tools/validation/bay_strait_20261229/pier.md"
+    },
+    {
+      "label": "response.py",
+      "path": "tools/validation/bay_strait_20261229/response.py"
+    },
+    {
+      "label": "response-audit.json",
+      "path": "tools/validation/bay_strait_20261229/response-audit.json"
+    },
+    {
+      "label": "operators.py",
+      "path": "tools/validation/bay_strait_20261229/operators.py"
+    },
+    {
+      "label": "operators-audit.json",
+      "path": "tools/validation/bay_strait_20261229/operators-audit.json"
+    },
+    {
+      "label": "operators-2023.json",
+      "path": "tools/validation/bay_strait_20261229/operators-2023.json"
+    },
+    {
+      "label": "operators-2024.json",
+      "path": "tools/validation/bay_strait_20261229/operators-2024.json"
+    },
+    {
+      "label": "operators-archive.json",
+      "path": "tools/validation/bay_strait_20261229/operators-archive.json"
+    },
+    {
+      "label": "bed.md",
+      "path": "tools/validation/bay_strait_20261229/bed.md"
+    },
+    {
+      "label": "supplement.md",
+      "path": "tools/validation/bay_strait_20261229/supplement.md"
+    },
+    {
+      "label": "supplement.json",
+      "path": "tools/validation/bay_strait_20261229/supplement.json"
+    },
+    {
+      "label": "supplement-checks.txt",
+      "path": "tools/validation/bay_strait_20261229/supplement-checks.txt"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_strait_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_strait_20261229/receipts.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_strait_20261229/checks.txt"
+    }
+  ]
+}

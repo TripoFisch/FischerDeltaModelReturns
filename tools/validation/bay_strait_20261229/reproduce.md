@@ -67,3 +67,6 @@ python -m pytest -q tests_strait.py margins.py
 ```
 
 Replaying now is a retrospective reproduction. In the original sequence the development evidence, first fifteen plans and numerical code were locked before transfer errors were available. The primary water and current comparisons and additional alternatives are listed in [the transfer record](strait-transfer-plan.md). The six short San Francisco outage queries have their original URLs under `9414290-check-1` through `9414290-check-6` in the receipt. They verify a gap and never supply model inputs. The core tests are listed in [checks.txt](checks.txt). Repeated errors in overlapping forecast windows share observations. A 15-day subset and launch deletions help separate repeated exposure from independent support.
+
+
+The [supplementary guide](supplement.md) covers NOAA, USGS and DWR source credits, the local archive hashes and independent checks for later pressure, cross-section, hydraulic and current experiments.

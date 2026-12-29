@@ -1,0 +1,108 @@
+{
+  "id": "spawn-exposure-outlet-20261229",
+  "title": "Can a forecast of downstream warming distinguish redirected and gradual release changes?",
+  "date": "2026-12-29",
+  "phase": "Spawning-season exposure",
+  "status": "completed",
+  "summary": "Removing the estimated air response at the outlet did not recover the correct downstream behavior.",
+  "question": "In 2023 relaxing toward a downstream control temperature worsened average Sacramento errors. In the Feather the inferred cold-branch gain caused extra alarms. Can each station distinguish gradual equilibration from a persistent release change?",
+  "method": [
+    "Compare the selected memory response with three ways of transferring an outlet signal to the next stations. Forecast KWK from recent stable water instead of applying a permanent target, project mixed FTA separately, then pass on changes in air-driven heat gain relative to each upstream reference. Repeat by coupling the regulated outlet change half as strongly. Test a control which uses the slope of the previous seven water days only when the issued future air reinforces the trend. All candidates use issue-only data. The coupled pathways adjust gradients and never add discharge."
+  ],
+  "measured": [
+    "Score only matched issue, gauge, target and clock. Compare raw hold, daily mean hold, seasonal control and the previous fortnight temperature and local_average flow estimates. Report support, missed and false daily excursions, cumulative degree-days, run lengths and week-two and final-day error. Require lower full and week-two MAE and RMSE, no worse final RMSE, upper-tail error, weekly count or alert score, neither more false alarms nor misses, no gauge RMSE 5% worse, and transfer to each river and year without reversing under time or measurement sensitivity. Empty event classes cannot validate prediction. Keep all failed alternatives visible. No promotion on historical replays."
+  ],
+  "results": [
+    "Transferring the full outlet correction gave 0.752°C RMSE and half the correction gave 0.734. Carrying a recent trend only when the forecast reinforced it gave 0.733. The previous forecast scored 0.678.",
+    "All three worsened final-day RMSE. The trend alternative reduced warm misses from 325 to 234 but increased false alarms from 208 to 315."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 retrospective research. Daily 08 UTC starts May 26 to June 16 and July 1 to July 17, each covering the next 14 days. Fit 2021 and 2022. Develop on 2023. Use 2024 and 2026 as already studied calendar replays except where a new gauge is locked in advance. No 2025 or protected dates. Gauge labels through cutoff only, regional GEFS cycle initialized 20 hours earlier. Check field timestamps, flags and a one-hour embargo. Received times and revisions remain unknown. No water forecast issued at a matching site and clock has been identified. Ecological screens refer solely to water conditions, without inferring fish presence, survival or biological harm. No production change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_spawn.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A stable release assumption misses changes in the source. A coincident air trend is insufficient to identify release timing.",
+  "prediction": "No proposed treatment improved both continuous temperatures and sustained events.",
+  "decision": "Reject these outlet adjustments. Seek independent operating information.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_spawn_exposure_20261229/outlet-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_thermal_source_20261229/receipts.json"
+    },
+    {
+      "label": "Previous thermal-exposure checks",
+      "path": "tools/validation/bay_thermal_source_20261229/intervals.md"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/memory_spawn.py",
+      "label": "memory_spawn.py"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/memory-fits.json",
+      "label": "memory-fits.json"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/point-2023.json",
+      "label": "point-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/point-2024.json",
+      "label": "point-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/point-2026.json",
+      "label": "point-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/comparison.md",
+      "label": "comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/choice.json",
+      "label": "choice.json"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_spawn_exposure_20261229/verify_spawn.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

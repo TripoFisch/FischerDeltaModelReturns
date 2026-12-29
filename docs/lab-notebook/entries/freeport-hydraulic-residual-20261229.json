@@ -1,0 +1,96 @@
+{
+  "id": "freeport-hydraulic-residual-20261229",
+  "title": "Is the model wrong about the river trend, the tidal wave or the observation point?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Replacing the modeled tide with four fixed frequencies weakened the regional result.",
+  "question": "One can predict a gauge’s local oscillation while keeping the solver’s low-frequency water transport. Would that diagnose missing tidal flow without another water source?",
+  "method": [
+    "On the four gauges with prior water histories, extract the initial 21-day observed tidal component and replace only the model oscillation for the 14-day target. Smooth the solver over 25 hours using only its forward predictions with explicit incomplete edges. Separate constant, linear and observed harmonic alternatives, and compare the standard channel output. Preserve the original verification grid and direction. Filter the observations after the run for a separate mean/tide error partition. Reject any interpretation as conservative feedback."
+  ],
+  "measured": [
+    "Require 80% of a full 14 days per site and ≥90% of 21-day fit readings with no gaps longer than 12 h. Show exception counts. Score raw RMSE and bias by station and start, day 14, both weeks and the full window. Compare against persistence, a 25-hour level alone and available paired solver or issued references with exact support. Require lower mean and median, no individual weekly loss over 5% against the reference and gains in both periods before follow-up. Check 15-minute clock offsets, ±3% observation scale, and the original USGS quality flags. A gauge-output win cannot establish a change to hydraulic transport."
+  ],
+  "results": [
+    "The four-site solver gave 265.82 m³/s. A 25-hour smoothed projection alone gave 808.09. Restoring the empirical tide on that background gave 280.50, winning 13 of 24 but losing by over 5% in ten starts.",
+    "Using a line or a constant for the solver background gave 280.20 and 280.45. On the final day, the filtered background plus gauge tide gave 306.62 versus 258.46 for the full hydrodynamic estimate."
+  ],
+  "limitations": [
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A fixed approximation misses the strength and timing of parts of the oscillation. The calculated tidal component of the hydraulic model carries useful information.",
+  "prediction": "All three substitutes lost accuracy on the paired cases.",
+  "decision": "Reject direct tide replacement. Test a correction to modeled amplitude and phase.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-hydraulic-residual-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Methods and scope",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "Discharge collection",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "Frozen receipts",
+      "path": "tools/validation/bay_reaches_20261229/flow-frozen.sha256"
+    },
+    {
+      "label": "Checks and predictions",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "Matched aggregation",
+      "path": "tools/validation/bay_reaches_20261229/meter_pair.py"
+    },
+    {
+      "label": "Sources and checksums",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Meter clock and availability",
+      "path": "tools/validation/bay_reaches_20261229/meter-support-2026.json"
+    },
+    {
+      "label": "Absolute and relative changes",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-2026.csv"
+    },
+    {
+      "label": "Station and issue errors",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-2026.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

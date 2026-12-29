@@ -1,0 +1,11 @@
+# Can prior readings and tide amplitudes route a correction through the marsh, without seeing the target?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Channel lengths can join sites that are separated by weak exchange or different water masses. Can local tidal properties and modeled exchange distinguish a shared source from mere proximity?
+
+Use only prior-day and forward hydraulic simulation features, never held-out meter history. Build a matrix of modeled station anomalies, modeled tidal variance and 25-hour mean differences over the first 48 hours. Independently test diffusion along native connectivity weighted by mean gross discharge, and dynamic similarity of modeled concentration and tidal time course. Use the same three-neighbor median and seven-day offset decay, compare with distance-based proxies. Evaluate the eight untouched sites first, then a leave-one-meter-out point layer for the other sites, which are still used in the underlying legacy solver.
+
+Verify a last-sample reconstruction against the existing hold. Compare by equal station-start RMSE and relative changes, MAE, bias and lost support. Require more wins against persistence, lower mean and median individual changes over the prior solver and across both weeks, no more than 5% deterioration in any supported station band, no fewer matched full-period DSM2 wins, pre-issue-only observations and out-of-window transfer before recommending use. Require at least 24 measurements for scoring. Report the legacy solver and all holds unchanged. A point estimate cannot replace a hydraulic concentration or feed the transported tracer. Investigate aggregate gains that fail the station rule as research only.
+
+Six reused 2026 starts from August 19 to November 19. CDEC timestamps in the original snapshots and the existing paired panels. No assessment of actual reporting delay. Use each meter only in the meter-specific trials, identify the eight previously excluded sites separately as assisted and report the score on unchanged exclusions. No access to protected challenge cases. QUAL supported at three issues and five better matched or seven nominal locations in historical replay only. No correction for multiple comparisons. All trials are developmental.

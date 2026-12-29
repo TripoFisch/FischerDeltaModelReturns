@@ -1,0 +1,132 @@
+{
+  "id": "freeport-current-check-20261229",
+  "title": "Are the changes supported across locations and meter uncertainty?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Current estimates retained much of their advantage away from slack, but timing is material.",
+  "question": "Large flows can dominate the average and errors near slack can be smaller than timing uncertainty.",
+  "method": [
+    "Report all four stations separately against all 24 starts. Stress observation time by plus or minus 15 minutes, amplitude by 3 percent, and examine quality flags. Count false reversals outside near-zero times separately at one and five percent of the prelaunch absolute flow RMS. Preserve all primary scores including exact zeros. Compare mean flow and tide errors per tidal day. Retain the meter's stated limitations and avoid interpreting a clock shift as field evidence."
+  ],
+  "measured": [
+    "Require 80% of a full 14 days per site and ≥90% of 21-day fit readings with no gaps longer than 12 h. Show exception counts. Score raw RMSE and bias by station and start, day 14, both weeks and the full window. Compare against persistence, a 25-hour level alone and available paired solver or issued references with exact support. Require lower mean and median, no individual weekly loss over 5% against the reference and gains in both periods before follow-up. Check 15-minute clock offsets, ±3% observation scale, and the original USGS quality flags. A gauge-output win cannot establish a change to hydraulic transport."
+  ],
+  "results": [
+    "The original model disagreed on direction on 4.98% of readings outside 5% of recent flow RMS. The seven-day response reduced this to 2.78% and the three-day response to 2.73%. At the 1% threshold the original and three-day values were 5.70% and 3.38%.",
+    "The seven-day mean changed from 114.78 to 169.2 and 144.8 m³/s under earlier and later verification clocks. The contemporaneous solver controls were 343.7 and 204.4. With later readings the correction won only 18 of 24 and lost the local margin in six. Shifting verification amplitude up or down 3% gave 121.5 and 113.7."
+  ],
+  "limitations": [
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A 15-minute change is long enough to move a sampled discharge appreciably on a steep tide. A simulated timing stress cannot determine the instrument's actual clock.",
+  "prediction": "The signal persists away from slack. Several site conclusions change under the later target clock.",
+  "decision": "Retain native timestamps. Require separate tests for training-time and joint clock offsets before accepting an operational result.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-current-check-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Methods and scope",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "Discharge collection",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "Frozen receipts",
+      "path": "tools/validation/bay_reaches_20261229/flow-frozen.sha256"
+    },
+    {
+      "label": "Checks and predictions",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "Matched aggregation",
+      "path": "tools/validation/bay_reaches_20261229/meter_pair.py"
+    },
+    {
+      "label": "Sources and checksums",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Meter clock and availability",
+      "path": "tools/validation/bay_reaches_20261229/meter-support-2026.json"
+    },
+    {
+      "label": "Absolute and relative changes",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-2026.csv"
+    },
+    {
+      "label": "Station and issue errors",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-2026.csv"
+    },
+    {
+      "label": "Scale, phase and integrated discharge",
+      "path": "tools/validation/bay_reaches_20261229/current.py"
+    },
+    {
+      "label": "Comparison by gauge",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-prism.csv"
+    },
+    {
+      "label": "Point comparisons",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-prism.csv"
+    },
+    {
+      "label": "Calibration and volume · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-current-check.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

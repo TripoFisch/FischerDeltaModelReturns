@@ -1,0 +1,2822 @@
+{
+ "main": {
+  "hold": {
+   "n": 365,
+   "rmse": 1.6473284179207395,
+   "mae": 0.9806002524560199,
+   "p90": 3.335185185185186,
+   "week": 1.9242380146518123,
+   "week_mae": 1.1712827196698168,
+   "last": 1.8673505817080949,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 365,
+   "rmse": 1.5814014220822437,
+   "mae": 0.8866008838586764,
+   "p90": 3.1106481481481523,
+   "week": 1.8599026164016506,
+   "week_mae": 1.083126716098705,
+   "last": 1.8078060903442523,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 365,
+   "rmse": 1.4978753901725959,
+   "mae": 1.151628787244808,
+   "p90": 2.6090592579774596,
+   "week": 1.8539897362610496,
+   "week_mae": 1.598035846481928,
+   "last": 1.980139235714094,
+   "day": {
+    "n": 365,
+    "hits": 43,
+    "miss": 34,
+    "false": 5,
+    "clear": 283,
+    "brier": 0.10684931506849316
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 1,
+    "clear": 16,
+    "brier": 0.17391304347826086
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 365,
+   "rmse": 1.5142075366118624,
+   "mae": 0.8753101846033453,
+   "p90": 3.022728696300314,
+   "week": 1.790103827841554,
+   "week_mae": 1.1160980796555593,
+   "last": 1.744463998610909,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 365,
+   "rmse": 1.201810119291096,
+   "mae": 0.8505660294468956,
+   "p90": 2.0591892379256636,
+   "week": 1.4875902351175336,
+   "week_mae": 1.1914068800397744,
+   "last": 1.680516596191012,
+   "day": {
+    "n": 365,
+    "hits": 46,
+    "miss": 31,
+    "false": 12,
+    "clear": 276,
+    "brier": 0.1178082191780822
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.2608695652173913
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "week2-mae",
+     "KWK25",
+     "BSF25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 365,
+   "rmse": 1.5130298245564446,
+   "mae": 0.8692890468618436,
+   "p90": 3.034075859229125,
+   "week": 1.7868623877393501,
+   "week_mae": 1.1001864640908052,
+   "last": 1.7423046260198434,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "all-rmse",
+     "tail",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "last-miss",
+     "first-count"
+    ],
+    "prior": [
+     "tail",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 365,
+   "rmse": 1.2152900882627349,
+   "mae": 0.8513045202404702,
+   "p90": 2.0200737437012406,
+   "week": 1.500221381199887,
+   "week_mae": 1.1690306699745676,
+   "last": 1.7423400051568039,
+   "day": {
+    "n": 365,
+    "hits": 48,
+    "miss": 29,
+    "false": 14,
+    "clear": 274,
+    "brier": 0.1178082191780822
+   },
+   "three": {
+    "n": 23,
+    "hits": 4,
+    "miss": 2,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "BSF25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  }
+ },
+ "warm": {
+  "hold": {
+   "n": 365,
+   "rmse": 1.5561492119778229,
+   "mae": 0.9502181172932614,
+   "p90": 3.035185185185185,
+   "week": 1.8371085670904004,
+   "week_mae": 1.1748056968311766,
+   "last": 1.8086628983947552,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 365,
+   "rmse": 1.497344508519842,
+   "mae": 0.8782701870993516,
+   "p90": 2.81064814814815,
+   "week": 1.7801375074179775,
+   "week_mae": 1.1019077095037437,
+   "last": 1.7560647494050154,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 365,
+   "rmse": 1.5174190984437983,
+   "mae": 1.2323475860639346,
+   "p90": 2.5518370731564413,
+   "week": 1.8729559005551635,
+   "week_mae": 1.633886022351613,
+   "last": 2.0107068736923495,
+   "day": {
+    "n": 365,
+    "hits": 44,
+    "miss": 33,
+    "false": 6,
+    "clear": 282,
+    "brier": 0.10684931506849316
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 1,
+    "clear": 16,
+    "brier": 0.17391304347826086
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 365,
+   "rmse": 1.446391058930113,
+   "mae": 0.8886931572377698,
+   "p90": 2.7158626994583175,
+   "week": 1.734055864928362,
+   "week_mae": 1.1605588296179075,
+   "last": 1.7289310535570357,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 365,
+   "rmse": 1.2151763992007603,
+   "mae": 0.9121361373890918,
+   "p90": 1.9677833295392706,
+   "week": 1.5088185388095805,
+   "week_mae": 1.2211321959592194,
+   "last": 1.7120038853990263,
+   "day": {
+    "n": 365,
+    "hits": 48,
+    "miss": 29,
+    "false": 14,
+    "clear": 274,
+    "brier": 0.1178082191780822
+   },
+   "three": {
+    "n": 23,
+    "hits": 4,
+    "miss": 2,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "all-mae",
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "all-mae",
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 365,
+   "rmse": 1.44844399122383,
+   "mae": 0.8916900640791925,
+   "p90": 2.7269363965883024,
+   "week": 1.7338964016330782,
+   "week_mae": 1.1523357085307793,
+   "last": 1.73003528983629,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "all-mae",
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "FRA25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "tail",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "last-miss",
+     "first-count"
+    ],
+    "prior": [
+     "all-mae",
+     "all-rmse",
+     "day14",
+     "tail",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 365,
+   "rmse": 1.236159082923234,
+   "mae": 0.9156789874039744,
+   "p90": 1.9252113607219392,
+   "week": 1.5295251602665692,
+   "week_mae": 1.2040388997720832,
+   "last": 1.778538819666733,
+   "day": {
+    "n": 365,
+    "hits": 50,
+    "miss": 27,
+    "false": 15,
+    "clear": 273,
+    "brier": 0.11506849315068493
+   },
+   "three": {
+    "n": 23,
+    "hits": 4,
+    "miss": 2,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "all-mae",
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "FRA25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "all-mae",
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  }
+ },
+ "cold": {
+  "hold": {
+   "n": 365,
+   "rmse": 1.784875755630989,
+   "mae": 1.1179735787304783,
+   "p90": 3.6351851851851866,
+   "week": 2.05192982014136,
+   "week_mae": 1.2772791614131032,
+   "last": 1.970465658158347,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 365,
+   "rmse": 1.7145321047833884,
+   "mae": 1.026339579416312,
+   "p90": 3.4106481481481508,
+   "week": 1.982318324507726,
+   "week_mae": 1.1735104505918361,
+   "last": 1.9059282033876932,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 365,
+   "rmse": 1.5002281118158662,
+   "mae": 1.1227602705155564,
+   "p90": 2.7079902112930925,
+   "week": 1.8446601418909119,
+   "week_mae": 1.576041079570849,
+   "last": 1.9553430902817708,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 4,
+    "clear": 284,
+    "brier": 0.10684931506849316
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 1,
+    "clear": 16,
+    "brier": 0.17391304347826086
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 365,
+   "rmse": 1.632089495008659,
+   "mae": 0.9862637667762459,
+   "p90": 3.3286918347269814,
+   "week": 1.8882688589716787,
+   "week_mae": 1.1540863331658016,
+   "last": 1.8051490375339225,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 365,
+   "rmse": 1.2136228757322611,
+   "mae": 0.8425947676949855,
+   "p90": 2.103763306100888,
+   "week": 1.4733007195463839,
+   "week_mae": 1.1647874492369443,
+   "last": 1.6510238152945271,
+   "day": {
+    "n": 365,
+    "hits": 45,
+    "miss": 32,
+    "false": 10,
+    "clear": 278,
+    "brier": 0.11506849315068493
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 2,
+    "clear": 15,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "KWK25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 365,
+   "rmse": 1.628139872958021,
+   "mae": 0.9750800272422454,
+   "p90": 3.340333778249524,
+   "week": 1.882448106006563,
+   "week_mae": 1.1361173435732363,
+   "last": 1.8002030427317977,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 288,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "all-rmse",
+     "week2-rmse",
+     "tail",
+     "KWK25",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "FRA25",
+     "first-count"
+    ],
+    "prior": [
+     "tail",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 365,
+   "rmse": 1.2192573418843098,
+   "mae": 0.8396721228859508,
+   "p90": 2.0981825696081975,
+   "week": 1.4775691034347431,
+   "week_mae": 1.136294243660014,
+   "last": 1.7078952827469625,
+   "day": {
+    "n": 365,
+    "hits": 46,
+    "miss": 31,
+    "false": 13,
+    "clear": 275,
+    "brier": 0.12054794520547946
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.2608695652173913
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "KWK25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  }
+ },
+ "embargo": {
+  "hold": {
+   "n": 356,
+   "rmse": 1.6701730290109071,
+   "mae": 1.001804891203503,
+   "p90": 3.4618055555555554,
+   "week": 1.9609717910996947,
+   "week_mae": 1.2112193508234317,
+   "last": 1.9106337847217942,
+   "day": {
+    "n": 356,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 279,
+    "brier": 0.09831460674157304
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 356,
+   "rmse": 1.5981250339615292,
+   "mae": 0.8995862089286409,
+   "p90": 3.3591485507246386,
+   "week": 1.892872104828358,
+   "week_mae": 1.1141323917313717,
+   "last": 1.8385740384314004,
+   "day": {
+    "n": 356,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 279,
+    "brier": 0.09831460674157304
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 356,
+   "rmse": 1.4930216165135848,
+   "mae": 1.1415871186693525,
+   "p90": 2.6237376019925094,
+   "week": 1.8540735854059784,
+   "week_mae": 1.5893715743087538,
+   "last": 1.9947291548021004,
+   "day": {
+    "n": 356,
+    "hits": 43,
+    "miss": 34,
+    "false": 5,
+    "clear": 274,
+    "brier": 0.10955056179775281
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 1,
+    "clear": 16,
+    "brier": 0.17391304347826086
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 356,
+   "rmse": 1.5297010315081856,
+   "mae": 0.8868901443140966,
+   "p90": 3.224841432159824,
+   "week": 1.8210648395399807,
+   "week_mae": 1.145806053547501,
+   "last": 1.775469098110962,
+   "day": {
+    "n": 356,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 279,
+    "brier": 0.09831460674157304
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 356,
+   "rmse": 1.2079223472312668,
+   "mae": 0.8522655088051858,
+   "p90": 2.0751809597154693,
+   "week": 1.5031730700767139,
+   "week_mae": 1.2022778207798606,
+   "last": 1.705549019808513,
+   "day": {
+    "n": 356,
+    "hits": 48,
+    "miss": 29,
+    "false": 12,
+    "clear": 267,
+    "brier": 0.1151685393258427
+   },
+   "three": {
+    "n": 23,
+    "hits": 4,
+    "miss": 2,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "BSF25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 356,
+   "rmse": 1.528471197109755,
+   "mae": 0.880469392941557,
+   "p90": 3.227982359536485,
+   "week": 1.817805441852947,
+   "week_mae": 1.1296745476738315,
+   "last": 1.7733405477389892,
+   "day": {
+    "n": 356,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 279,
+    "brier": 0.09831460674157304
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "RDB25",
+     "FRA25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "all-rmse",
+     "tail",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "last-miss",
+     "first-count"
+    ],
+    "prior": [
+     "tail",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 356,
+   "rmse": 1.2219494732178013,
+   "mae": 0.8533250140150889,
+   "p90": 2.032567663253767,
+   "week": 1.5165943731986828,
+   "week_mae": 1.1796342757625893,
+   "last": 1.7690797226273385,
+   "day": {
+    "n": 356,
+    "hits": 48,
+    "miss": 29,
+    "false": 14,
+    "clear": 265,
+    "brier": 0.12078651685393259
+   },
+   "three": {
+    "n": 23,
+    "hits": 4,
+    "miss": 2,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "BSF25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  }
+ },
+ "civil": {
+  "hold": {
+   "n": 364,
+   "rmse": 1.652511379991283,
+   "mae": 0.9859530673777566,
+   "p90": 3.4023148148148143,
+   "week": 1.9264560548603922,
+   "week_mae": 1.1732477887807482,
+   "last": 1.8548237527884703,
+   "day": {
+    "n": 364,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 287,
+    "brier": 0.09615384615384616
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 364,
+   "rmse": 1.5819827334123424,
+   "mae": 0.8883159855921242,
+   "p90": 3.159349838969402,
+   "week": 1.8570940526128674,
+   "week_mae": 1.0803139862377045,
+   "last": 1.7896324176687253,
+   "day": {
+    "n": 364,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 287,
+    "brier": 0.09615384615384616
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 364,
+   "rmse": 1.4990063413120691,
+   "mae": 1.1544388146371787,
+   "p90": 2.6085009076590304,
+   "week": 1.8532274339889494,
+   "week_mae": 1.5977295555575781,
+   "last": 1.9771743570076736,
+   "day": {
+    "n": 364,
+    "hits": 44,
+    "miss": 33,
+    "false": 5,
+    "clear": 282,
+    "brier": 0.1043956043956044
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 1,
+    "clear": 16,
+    "brier": 0.17391304347826086
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 364,
+   "rmse": 1.5152431626423093,
+   "mae": 0.8786810944739755,
+   "p90": 3.0868949486090873,
+   "week": 1.7888617103187703,
+   "week_mae": 1.117861095554789,
+   "last": 1.7278660151164105,
+   "day": {
+    "n": 364,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 287,
+    "brier": 0.09615384615384616
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 364,
+   "rmse": 1.1990415856983947,
+   "mae": 0.8481707308427987,
+   "p90": 2.037247387542482,
+   "week": 1.4784322490291302,
+   "week_mae": 1.1815107088093595,
+   "last": 1.6626156597010795,
+   "day": {
+    "n": 364,
+    "hits": 45,
+    "miss": 32,
+    "false": 12,
+    "clear": 275,
+    "brier": 0.12087912087912088
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.2608695652173913
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "week2-mae",
+     "KWK25",
+     "BSF25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 364,
+   "rmse": 1.5141354038797323,
+   "mae": 0.8719130796460965,
+   "p90": 3.099299590109484,
+   "week": 1.7857591949659244,
+   "week_mae": 1.1015574410350135,
+   "last": 1.7258468991326466,
+   "day": {
+    "n": 364,
+    "hits": 42,
+    "miss": 35,
+    "false": 0,
+    "clear": 287,
+    "brier": 0.09615384615384616
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "all-rmse",
+     "tail",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "FRA25",
+     "day-miss",
+     "last-miss",
+     "first-count"
+    ],
+    "prior": [
+     "tail",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 364,
+   "rmse": 1.2123094183130683,
+   "mae": 0.8492355071742096,
+   "p90": 2.034335948590666,
+   "week": 1.4908562292546264,
+   "week_mae": 1.1597262604618694,
+   "last": 1.7243764757661062,
+   "day": {
+    "n": 364,
+    "hits": 48,
+    "miss": 29,
+    "false": 14,
+    "clear": 273,
+    "brier": 0.11813186813186813
+   },
+   "three": {
+    "n": 23,
+    "hits": 4,
+    "miss": 2,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "BSF25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  }
+ },
+ "quality": {
+  "hold": {
+   "n": 344,
+   "rmse": 1.622131638037529,
+   "mae": 0.9727538221360899,
+   "p90": 3.1692129629629577,
+   "week": 1.866180167753201,
+   "week_mae": 1.143837803320562,
+   "last": 1.631514521778358,
+   "day": {
+    "n": 344,
+    "hits": 39,
+    "miss": 31,
+    "false": 0,
+    "clear": 274,
+    "brier": 0.09011627906976744
+   },
+   "three": {
+    "n": 15,
+    "hits": 1,
+    "miss": 1,
+    "false": 0,
+    "clear": 13,
+    "brier": 0.06666666666666667
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 344,
+   "rmse": 1.5567904495235136,
+   "mae": 0.8746617800718114,
+   "p90": 3.0092592592592586,
+   "week": 1.8043222728931374,
+   "week_mae": 1.0491460218263489,
+   "last": 1.5996142944943597,
+   "day": {
+    "n": 344,
+    "hits": 39,
+    "miss": 31,
+    "false": 0,
+    "clear": 274,
+    "brier": 0.09011627906976744
+   },
+   "three": {
+    "n": 15,
+    "hits": 1,
+    "miss": 1,
+    "false": 0,
+    "clear": 13,
+    "brier": 0.06666666666666667
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 344,
+   "rmse": 1.509226328380787,
+   "mae": 1.162915692397959,
+   "p90": 2.6230812469494937,
+   "week": 1.864870696657286,
+   "week_mae": 1.6054625832283675,
+   "last": 2.0263641517640893,
+   "day": {
+    "n": 344,
+    "hits": 39,
+    "miss": 31,
+    "false": 5,
+    "clear": 269,
+    "brier": 0.10465116279069768
+   },
+   "three": {
+    "n": 15,
+    "hits": 1,
+    "miss": 1,
+    "false": 0,
+    "clear": 13,
+    "brier": 0.06666666666666667
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 344,
+   "rmse": 1.4942081247327295,
+   "mae": 0.8664174662416184,
+   "p90": 2.900997617782102,
+   "week": 1.743293368984617,
+   "week_mae": 1.0890101539632095,
+   "last": 1.5718309657183542,
+   "day": {
+    "n": 344,
+    "hits": 39,
+    "miss": 31,
+    "false": 0,
+    "clear": 274,
+    "brier": 0.09011627906976744
+   },
+   "three": {
+    "n": 15,
+    "hits": 1,
+    "miss": 1,
+    "false": 0,
+    "clear": 13,
+    "brier": 0.06666666666666667
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 344,
+   "rmse": 1.2172960268820057,
+   "mae": 0.8596663822993325,
+   "p90": 2.073484142664745,
+   "week": 1.5070842062670347,
+   "week_mae": 1.2041021714684383,
+   "last": 1.724659658239003,
+   "day": {
+    "n": 344,
+    "hits": 42,
+    "miss": 28,
+    "false": 12,
+    "clear": 262,
+    "brier": 0.11627906976744186
+   },
+   "three": {
+    "n": 15,
+    "hits": 1,
+    "miss": 1,
+    "false": 1,
+    "clear": 12,
+    "brier": 0.13333333333333333
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "BSF25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 344,
+   "rmse": 1.4933339481178927,
+   "mae": 0.8607270555039418,
+   "p90": 2.9142599489911096,
+   "week": 1.740677545261126,
+   "week_mae": 1.0745072420827635,
+   "last": 1.56895192353938,
+   "day": {
+    "n": 344,
+    "hits": 39,
+    "miss": 31,
+    "false": 0,
+    "clear": 274,
+    "brier": 0.09011627906976744
+   },
+   "three": {
+    "n": 15,
+    "hits": 1,
+    "miss": 1,
+    "false": 0,
+    "clear": 13,
+    "brier": 0.06666666666666667
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "tail",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "first-count"
+    ],
+    "prior": [
+     "tail",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 344,
+   "rmse": 1.232737976862731,
+   "mae": 0.8609393523223428,
+   "p90": 2.031367434357116,
+   "week": 1.5232504463046521,
+   "week_mae": 1.183469796462623,
+   "last": 1.790060836903914,
+   "day": {
+    "n": 344,
+    "hits": 43,
+    "miss": 27,
+    "false": 14,
+    "clear": 260,
+    "brier": 0.11918604651162791
+   },
+   "three": {
+    "n": 15,
+    "hits": 1,
+    "miss": 1,
+    "false": 1,
+    "clear": 12,
+    "brier": 0.13333333333333333
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "BSF25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "last-brier",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  }
+ },
+ "sensor_high": {
+  "hold": {
+   "n": 365,
+   "rmse": 1.784875755630989,
+   "mae": 1.1179735787304783,
+   "p90": 3.6351851851851866,
+   "week": 2.05192982014136,
+   "week_mae": 1.2772791614131032,
+   "last": 1.970465658158347,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 43,
+    "false": 0,
+    "clear": 280,
+    "brier": 0.1178082191780822
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 365,
+   "rmse": 1.714532104783389,
+   "mae": 1.0263395794163126,
+   "p90": 3.410648148148153,
+   "week": 1.9823183245077267,
+   "week_mae": 1.1735104505918368,
+   "last": 1.9059282033876939,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 43,
+    "false": 0,
+    "clear": 280,
+    "brier": 0.1178082191780822
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 365,
+   "rmse": 1.449537584857244,
+   "mae": 1.0643362358032031,
+   "p90": 2.665239300236964,
+   "week": 1.771951781993514,
+   "week_mae": 1.5008228667780483,
+   "last": 1.848623634818957,
+   "day": {
+    "n": 365,
+    "hits": 43,
+    "miss": 42,
+    "false": 5,
+    "clear": 275,
+    "brier": 0.12876712328767123
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 1,
+    "clear": 16,
+    "brier": 0.17391304347826086
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 365,
+   "rmse": 1.631981655314442,
+   "mae": 0.9924305288998649,
+   "p90": 3.322728696300315,
+   "week": 1.8917248529598227,
+   "week_mae": 1.1709223039241947,
+   "last": 1.8098331133872783,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 43,
+    "false": 0,
+    "clear": 280,
+    "brier": 0.1178082191780822
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 365,
+   "rmse": 1.1906550885659384,
+   "mae": 0.7971161597055644,
+   "p90": 2.2246004004539763,
+   "week": 1.428148225571114,
+   "week_mae": 1.0704382444489005,
+   "last": 1.5577621459583095,
+   "day": {
+    "n": 365,
+    "hits": 46,
+    "miss": 39,
+    "false": 12,
+    "clear": 268,
+    "brier": 0.13972602739726028
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.2608695652173913
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 365,
+   "rmse": 1.6271519310150873,
+   "mae": 0.9804776983359951,
+   "p90": 3.3340758592291255,
+   "week": 1.8844468525300826,
+   "week_mae": 1.1512689543475434,
+   "last": 1.80299511595679,
+   "day": {
+    "n": 365,
+    "hits": 42,
+    "miss": 43,
+    "false": 0,
+    "clear": 280,
+    "brier": 0.1178082191780822
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "KWK25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "all-rmse",
+     "week2-rmse",
+     "tail",
+     "KWK25",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "FRA25",
+     "day-miss",
+     "last-miss",
+     "first-count"
+    ],
+    "prior": [
+     "tail",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 365,
+   "rmse": 1.1874055811962487,
+   "mae": 0.7886845621642102,
+   "p90": 2.146462136533216,
+   "week": 1.4198837985049024,
+   "week_mae": 1.0356620090467077,
+   "last": 1.601413756949611,
+   "day": {
+    "n": 365,
+    "hits": 48,
+    "miss": 37,
+    "false": 14,
+    "clear": 266,
+    "brier": 0.13972602739726028
+   },
+   "three": {
+    "n": 23,
+    "hits": 4,
+    "miss": 2,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  }
+ },
+ "sensor_low": {
+  "hold": {
+   "n": 365,
+   "rmse": 1.5561492119778229,
+   "mae": 0.9502181172932614,
+   "p90": 3.035185185185185,
+   "week": 1.8371085670904004,
+   "week_mae": 1.1748056968311766,
+   "last": 1.8086628983947552,
+   "day": {
+    "n": 365,
+    "hits": 39,
+    "miss": 28,
+    "false": 3,
+    "clear": 295,
+    "brier": 0.08493150684931507
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "mean": {
+   "n": 365,
+   "rmse": 1.4973445085198425,
+   "mae": 0.8782701870993513,
+   "p90": 2.8106481481481516,
+   "week": 1.780137507417978,
+   "week_mae": 1.1019077095037437,
+   "last": 1.7560647494050157,
+   "day": {
+    "n": 365,
+    "hits": 39,
+    "miss": 28,
+    "false": 3,
+    "clear": 295,
+    "brier": 0.08493150684931507
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "seasonal": {
+   "n": 365,
+   "rmse": 1.6019057896941509,
+   "mae": 1.3193744112675534,
+   "p90": 2.6655241986056275,
+   "week": 1.9785708899639263,
+   "week_mae": 1.7348422553517002,
+   "last": 2.1458083424242576,
+   "day": {
+    "n": 365,
+    "hits": 40,
+    "miss": 27,
+    "false": 8,
+    "clear": 290,
+    "brier": 0.0958904109589041
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 1,
+    "clear": 16,
+    "brier": 0.17391304347826086
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "prior": {
+   "n": 365,
+   "rmse": 1.4499257927843971,
+   "mae": 0.8880764142942777,
+   "p90": 2.7227286963003134,
+   "week": 1.7350275241621116,
+   "week_mae": 1.1510098489209553,
+   "last": 1.7293968273898372,
+   "day": {
+    "n": 365,
+    "hits": 39,
+    "miss": 28,
+    "false": 3,
+    "clear": 295,
+    "brier": 0.08493150684931507
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": null,
+   "failed": {}
+  },
+  "process": {
+   "n": 365,
+   "rmse": 1.2849262958368448,
+   "mae": 0.9941433107677705,
+   "p90": 1.9350285562660077,
+   "week": 1.6019494564536538,
+   "week_mae": 1.3283982547925244,
+   "last": 1.8443560276601194,
+   "day": {
+    "n": 365,
+    "hits": 43,
+    "miss": 24,
+    "false": 15,
+    "clear": 283,
+    "brier": 0.10684931506849316
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.2608695652173913
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "all-mae",
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "all-mae",
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "all-mae",
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "air_level": {
+   "n": 365,
+   "rmse": 1.4528919758152994,
+   "mae": 0.8930942406870597,
+   "p90": 2.734075859229124,
+   "week": 1.7362645090609343,
+   "week_mae": 1.1464639856516667,
+   "last": 1.7321834289520999,
+   "day": {
+    "n": 365,
+    "hits": 39,
+    "miss": 28,
+    "false": 3,
+    "clear": 295,
+    "brier": 0.08493150684931507
+   },
+   "three": {
+    "n": 23,
+    "hits": 3,
+    "miss": 3,
+    "false": 0,
+    "clear": 17,
+    "brier": 0.13043478260869565
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "all-mae",
+     "week2-mae",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "FRA25",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "tail",
+     "FTA25",
+     "FOW25",
+     "GRL25",
+     "day-miss",
+     "last-miss",
+     "first-count"
+    ],
+    "prior": [
+     "all-mae",
+     "all-rmse",
+     "week2-rmse",
+     "day14",
+     "tail",
+     "degree-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  },
+  "process_air_level": {
+   "n": 365,
+   "rmse": 1.3129843803348504,
+   "mae": 1.0033998336464245,
+   "p90": 1.8867738348507292,
+   "week": 1.6325619081559768,
+   "week_mae": 1.3234321619624043,
+   "last": 1.9201487875141752,
+   "day": {
+    "n": 365,
+    "hits": 45,
+    "miss": 22,
+    "false": 17,
+    "clear": 281,
+    "brier": 0.10684931506849316
+   },
+   "three": {
+    "n": 23,
+    "hits": 4,
+    "miss": 2,
+    "false": 3,
+    "clear": 14,
+    "brier": 0.21739130434782608
+   },
+   "passed": false,
+   "failed": {
+    "hold": [
+     "all-mae",
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "RDB25",
+     "FRA25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "mean": [
+     "all-mae",
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "FRA25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "seasonal": [
+     "KWK25",
+     "GRL25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ],
+    "prior": [
+     "all-mae",
+     "week2-mae",
+     "day14",
+     "KWK25",
+     "CCR25",
+     "BSF25",
+     "BND25",
+     "RDB25",
+     "day-false",
+     "day-brier",
+     "last-false",
+     "three-false",
+     "three-brier",
+     "days-mae",
+     "degree-mae",
+     "run-mae",
+     "first-count",
+     "second-count"
+    ]
+   }
+  }
+ }
+}

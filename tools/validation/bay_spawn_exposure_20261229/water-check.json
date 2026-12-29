@@ -1,0 +1,410 @@
+{
+ "S2A_10SFJ_20220524_0_L2A": {
+  "metadata": {
+   "scene": "S2A_10SFJ_20220524_0_L2A",
+   "affine": [
+    10.0,
+    0.0,
+    615320.0,
+    0.0,
+    -10.0,
+    4371020.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "crs": 32610,
+   "bands": {
+    "green": {
+     "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FJ/2022/5/S2A_10SFJ_20220524_0_L2A/B03.tif",
+     "shape": [
+      1378,
+      686
+     ],
+     "band": {
+      "nodata": 0,
+      "data_type": "uint16",
+      "bits_per_sample": 15,
+      "spatial_resolution": 10,
+      "scale": 0.0001,
+      "offset": -0.1
+     }
+    },
+    "nir": {
+     "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FJ/2022/5/S2A_10SFJ_20220524_0_L2A/B08.tif",
+     "shape": [
+      1378,
+      686
+     ],
+     "band": {
+      "nodata": 0,
+      "data_type": "uint16",
+      "bits_per_sample": 15,
+      "spatial_resolution": 10,
+      "scale": 0.0001,
+      "offset": -0.1
+     }
+    },
+    "scl": {
+     "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FJ/2022/5/S2A_10SFJ_20220524_0_L2A/SCL.tif",
+     "shape": [
+      689,
+      343
+     ],
+     "band": {
+      "nodata": 0,
+      "data_type": "uint8",
+      "spatial_resolution": 20
+     }
+    }
+   },
+   "sha256": "c2c0c29f952b85565bbde9a55c9aa31bd4be3f6cea27ad6b46ecbaf87ba9422f"
+  },
+  "sites": {
+   "FRA": {
+    "x": 620686.1947567862,
+    "y": 4369652.485947361,
+    "scl": 4,
+    "index": -1.9788583509513744,
+    "within50": 78,
+    "usable": 78,
+    "index0": {
+     "distance_m": 629.4956741019263,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 1981.2342783806932,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 318.1926216729041,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 97.49326836603639,
+     "center": false,
+     "cells": 0
+    }
+   },
+   "THA": {
+    "x": 617619.6529362294,
+    "y": 4367607.144712414,
+    "scl": 4,
+    "index": -2.1806451612903226,
+    "within50": 79,
+    "usable": 79,
+    "index0": {
+     "distance_m": 693.8880589645614,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 693.8880589645614,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 693.8880589645614,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 444.7385088646036,
+     "center": false,
+     "cells": 0
+    }
+   },
+   "FTA": {
+    "x": 617052.1052381153,
+    "y": 4367923.156232895,
+    "scl": 4,
+    "index": -1.8672566371681414,
+    "within50": 79,
+    "usable": 51,
+    "index0": {
+     "distance_m": 289.5586227408139,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 363.6975998548632,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 289.5586227408139,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 72.91807586163794,
+     "center": false,
+     "cells": 0
+    }
+   },
+   "FOW": {
+    "x": 618870.5607066555,
+    "y": 4362353.1645405935,
+    "scl": 5,
+    "index": null,
+    "within50": 79,
+    "usable": 36,
+    "index0": {
+     "distance_m": 545.5634441246426,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 568.2921129353224,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 483.853159246089,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 59.930017309717314,
+     "center": false,
+     "cells": 0
+    }
+   },
+   "GRL": {
+    "x": 616522.0565093299,
+    "y": 4358329.79927553,
+    "scl": 5,
+    "index": -0.5506172839506175,
+    "within50": 80,
+    "usable": 45,
+    "index0": {
+     "distance_m": 161.3312528454761,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 1035.773103307455,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 141.2343768884849,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 23.440068466964586,
+     "center": false,
+     "cells": 16
+    }
+   }
+  }
+ },
+ "S2A_10SFJ_20220713_0_L2A": {
+  "metadata": {
+   "scene": "S2A_10SFJ_20220713_0_L2A",
+   "affine": [
+    10.0,
+    0.0,
+    615320.0,
+    0.0,
+    -10.0,
+    4371020.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "crs": 32610,
+   "bands": {
+    "green": {
+     "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FJ/2022/7/S2A_10SFJ_20220713_0_L2A/B03.tif",
+     "shape": [
+      1378,
+      686
+     ],
+     "band": {
+      "nodata": 0,
+      "data_type": "uint16",
+      "bits_per_sample": 15,
+      "spatial_resolution": 10,
+      "scale": 0.0001,
+      "offset": -0.1
+     }
+    },
+    "nir": {
+     "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FJ/2022/7/S2A_10SFJ_20220713_0_L2A/B08.tif",
+     "shape": [
+      1378,
+      686
+     ],
+     "band": {
+      "nodata": 0,
+      "data_type": "uint16",
+      "bits_per_sample": 15,
+      "spatial_resolution": 10,
+      "scale": 0.0001,
+      "offset": -0.1
+     }
+    },
+    "scl": {
+     "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FJ/2022/7/S2A_10SFJ_20220713_0_L2A/SCL.tif",
+     "shape": [
+      689,
+      343
+     ],
+     "band": {
+      "nodata": 0,
+      "data_type": "uint8",
+      "spatial_resolution": 20
+     }
+    }
+   },
+   "sha256": "058651364f6c9cea8fa85a6ca12940eba4bfdffd781c6732eabda66b678e1dde"
+  },
+  "sites": {
+   "FRA": {
+    "x": 620686.1947567862,
+    "y": 4369652.485947361,
+    "scl": 4,
+    "index": -1.8274470232088802,
+    "within50": 78,
+    "usable": 78,
+    "index0": {
+     "distance_m": 633.4939010442507,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 2597.554019440466,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 318.1926216729041,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 97.49326836603639,
+     "center": false,
+     "cells": 0
+    }
+   },
+   "THA": {
+    "x": 617619.6529362294,
+    "y": 4367607.144712414,
+    "scl": 4,
+    "index": -2.2583237657864523,
+    "within50": 79,
+    "usable": 79,
+    "index0": {
+     "distance_m": 470.54004727886655,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 666.7685576127435,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 470.54004727886655,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 250.1482165404215,
+     "center": false,
+     "cells": 0
+    }
+   },
+   "FTA": {
+    "x": 617052.1052381153,
+    "y": 4367923.156232895,
+    "scl": 5,
+    "index": -1.6021328958162426,
+    "within50": 79,
+    "usable": 51,
+    "index0": {
+     "distance_m": 289.5586227408139,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 361.24363528758374,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 289.5586227408139,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 13.025911146611344,
+     "center": false,
+     "cells": 25
+    }
+   },
+   "FOW": {
+    "x": 618870.5607066555,
+    "y": 4362353.1645405935,
+    "scl": 5,
+    "index": null,
+    "within50": 79,
+    "usable": 37,
+    "index0": {
+     "distance_m": 483.853159246089,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 599.9463896847074,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 483.853159246089,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 75.1701504038053,
+     "center": false,
+     "cells": 0
+    }
+   },
+   "GRL": {
+    "x": 616522.0565093299,
+    "y": 4358329.79927553,
+    "scl": 5,
+    "index": -0.4962962962962963,
+    "within50": 80,
+    "usable": 45,
+    "index0": {
+     "distance_m": 141.2343768884849,
+     "center": false,
+     "cells": 0
+    },
+    "index_high": {
+     "distance_m": 838.5824035677557,
+     "center": false,
+     "cells": 0
+    },
+    "index_low": {
+     "distance_m": 141.2343768884849,
+     "center": false,
+     "cells": 0
+    },
+    "scene_water": {
+     "distance_m": 23.440068466964586,
+     "center": false,
+     "cells": 16
+    }
+   }
+  }
+ }
+}
