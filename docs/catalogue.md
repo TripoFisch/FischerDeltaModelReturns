@@ -560,6 +560,17 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_delta_signal_20261228/delta-daily-change-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-daily-change-plan.md)
 - [`tools/validation/bay_delta_signal_20261228/delta-tidal-change-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-tidal-change-plan.md)
 
+## Validation archive / bay_depth_supply_20261229
+
+- [`tools/validation/bay_depth_supply_20261229/README.md`](../tools/validation/bay_depth_supply_20261229/README.md)
+- [`tools/validation/bay_depth_supply_20261229/depth-supply-displacement-plan.md`](../tools/validation/bay_depth_supply_20261229/depth-supply-displacement-plan.md)
+- [`tools/validation/bay_depth_supply_20261229/depth-supply-distortion-plan.md`](../tools/validation/bay_depth_supply_20261229/depth-supply-distortion-plan.md)
+- [`tools/validation/bay_depth_supply_20261229/depth-supply-ends-plan.md`](../tools/validation/bay_depth_supply_20261229/depth-supply-ends-plan.md)
+- [`tools/validation/bay_depth_supply_20261229/depth-supply-lag-plan.md`](../tools/validation/bay_depth_supply_20261229/depth-supply-lag-plan.md)
+- [`tools/validation/bay_depth_supply_20261229/depth-supply-outlet-plan.md`](../tools/validation/bay_depth_supply_20261229/depth-supply-outlet-plan.md)
+- [`tools/validation/bay_depth_supply_20261229/depth-supply-spacing-plan.md`](../tools/validation/bay_depth_supply_20261229/depth-supply-spacing-plan.md)
+- [`tools/validation/bay_depth_supply_20261229/reproduce.md`](../tools/validation/bay_depth_supply_20261229/reproduce.md)
+
 ## Validation archive / bay_depth_test_20261229
 
 - [`tools/validation/bay_depth_test_20261229/README.md`](../tools/validation/bay_depth_test_20261229/README.md)
@@ -634,6 +645,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_emmaton_20261227/emmaton-exact-point-plan.md`](../tools/validation/bay_emmaton_20261227/emmaton-exact-point-plan.md)
 - [`tools/validation/bay_emmaton_20261227/emmaton-initial-memory-plan.md`](../tools/validation/bay_emmaton_20261227/emmaton-initial-memory-plan.md)
 - [`tools/validation/bay_emmaton_20261227/emmaton-tide-at-bank-plan.md`](../tools/validation/bay_emmaton_20261227/emmaton-tide-at-bank-plan.md)
+
+## Validation archive / bay_energy_flux_20261229
+
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-confidence-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-confidence-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-depth-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-depth-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-drift-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-drift-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-envelope-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-envelope-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-heading-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-heading-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-neighbours-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-neighbours-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-rank-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-rank-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-residual-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-residual-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-setup-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-setup-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-spread-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-spread-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-weather-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-weather-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/energy-flux-work-plan.md`](../tools/validation/bay_energy_flux_20261229/energy-flux-work-plan.md)
+- [`tools/validation/bay_energy_flux_20261229/reproduce.md`](../tools/validation/bay_energy_flux_20261229/reproduce.md)
 
 ## Validation archive / bay_exchange_20261228
 
@@ -1414,6 +1441,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_keswick_orders_20261229/transfer-plan.md`](../tools/validation/bay_keswick_orders_20261229/transfer-plan.md)
 - [`tools/validation/bay_keswick_orders_20261229/travel-plan.md`](../tools/validation/bay_keswick_orders_20261229/travel-plan.md)
 - [`tools/validation/bay_keswick_orders_20261229/wetness-plan.md`](../tools/validation/bay_keswick_orders_20261229/wetness-plan.md)
+
+## Validation archive / bay_lake_banks_20261229
+
+- [`tools/validation/bay_lake_banks_20261229/banks-plan.md`](../tools/validation/bay_lake_banks_20261229/banks-plan.md)
+- [`tools/validation/bay_lake_banks_20261229/delta-plan.md`](../tools/validation/bay_lake_banks_20261229/delta-plan.md)
+- [`tools/validation/bay_lake_banks_20261229/excursion-plan.md`](../tools/validation/bay_lake_banks_20261229/excursion-plan.md)
+- [`tools/validation/bay_lake_banks_20261229/pair-plan.md`](../tools/validation/bay_lake_banks_20261229/pair-plan.md)
+- [`tools/validation/bay_lake_banks_20261229/reproduce.md`](../tools/validation/bay_lake_banks_20261229/reproduce.md)
+- [`tools/validation/bay_lake_banks_20261229/transfer-plan.md`](../tools/validation/bay_lake_banks_20261229/transfer-plan.md)
+- [`tools/validation/bay_lake_banks_20261229/wave-plan.md`](../tools/validation/bay_lake_banks_20261229/wave-plan.md)
 
 ## Validation archive / bay_lake_exchange_20261229
 

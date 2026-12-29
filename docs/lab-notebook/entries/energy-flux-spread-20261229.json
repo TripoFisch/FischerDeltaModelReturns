@@ -1,0 +1,125 @@
+{
+  "id": "energy-flux-spread-20261229",
+  "title": "Should forecast ranges widen as the tide strengthens?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Allowing more scatter at faster speeds modestly improved the six newest external sites. No increase in spread was supported at the four Bay instruments.",
+  "question": "A small sample of similar tides produced narrow ranges. Can we use the entire week and scale its paired errors by current strength?",
+  "method": [
+    "For the signed and interacting tide fits, estimate a nonnegative intercept and slope for squared two-layer forecast error as a function of squared mean horizontal speed during the final pre-launch week. Use the nonnegative least-squares solution. Keep half the overall error variance as a stabilizing prior, with half from the fitted line. Standardize paired errors by this spread, then multiply them by the predicted spread at the target velocity. Separately rescale by predicted layer contrast instead of current strength. Use the same scoring rules as the unscaled week."
+  ],
+  "measured": [
+    "Keep lower and upper errors paired. Use signed opposing currents, one layer at least 2 cm/s in each direction. Report 1 and 4 cm/s too. Use the sum of squared probability errors for three exclusive outcomes, namely lower layer positive, upper positive or no opposition. Compare to the prior observed rate at the instrument, no reversals, last reading when valid, sharp turning predictions and the joint control. Show station mean scores per earlier group, five-day and day-14 skill, pooled reliability by probability, hit and false calls at equal costs, and interval coverage. To retain for further tests, require lower mean probability error than history and direct calls across every group without a regression over 5% at any site against history. At least 80% coverage for nominal 90% ranges overall in each group. Separate a better probability estimate from a go or no-go warning. Require equal or more correct directional calls without more false calls to retain a warning. No deployment. Require lower signed probability error and improved 90% interval score against the entire week approach in every group. Keep point forecasts unchanged."
+  ],
+  "results": [
+    "All 16 nonnegative slopes were zero for the two velocity fits and two spread rules across the four latest Bay sites. The signed estimate retained a probability error of 0.03523 and an interval score of 0.4050 m/s.",
+    "Speed scaling lowered the external error from 0.04748 to 0.04718 and the interval score from 0.4426 to 0.4332 m/s. Shear scaling improved the interval score further to 0.4282 but worsened the probability score to 0.04785.",
+    "The six earlier transfer sites worsened from 0.07516 to 0.07527 and 0.07529 respectively. The interaction model also failed to improve every group."
+  ],
+  "limitations": [
+    "Reopen the same thirty six-minute NOAA survey instruments from the four previously examined groups. This is development only. Retain the two-layer orientation, raw units and tidal clocks. Forecast only with 28 days before each historical issue and test 14 days. Simulated launch assumes archived observations available immediately. Exclude missing readings in pairs. Reject unsupported cases below 80% history or target and require the last seven training days at 80%. No matched two-layer DSM2 forecast, no new experimental holdout, no evidence about performance with future weather or about any discharge or salinity model."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The relationship between flow strength and recent errors was inconsistent across instruments. A nonnegative slope can reduce to the unscaled control.",
+  "prediction": "No law reduced both probability and range scores across every group.",
+  "decision": "Reject this rescaling. Keep the simpler paired-week distribution for independent evaluation.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "7d2ad8bfe660f3e9c5b095b9cf7d23e50b2e7735",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_energy_flux_20261229/energy-flux-spread-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_energy_flux_20261229/reproduce.md"
+    },
+    {
+      "label": "Probability and speed tests",
+      "path": "tools/validation/bay_energy_flux_20261229/reliability.py"
+    },
+    {
+      "label": "Per-site speed",
+      "path": "tools/validation/bay_energy_flux_20261229/envelope.csv"
+    },
+    {
+      "label": "Grouped speed",
+      "path": "tools/validation/bay_energy_flux_20261229/velocity.csv"
+    },
+    {
+      "label": "Per-site probability errors",
+      "path": "tools/validation/bay_energy_flux_20261229/event.csv"
+    },
+    {
+      "label": "Grouped uncertainty",
+      "path": "tools/validation/bay_energy_flux_20261229/uncertainty.csv"
+    },
+    {
+      "label": "Probability bins",
+      "path": "tools/validation/bay_energy_flux_20261229/reliability.csv"
+    },
+    {
+      "label": "Pooled counts",
+      "path": "tools/validation/bay_energy_flux_20261229/pooled.csv"
+    },
+    {
+      "label": "Residual and ranking tests",
+      "path": "tools/validation/bay_energy_flux_20261229/residual.py"
+    },
+    {
+      "label": "Warning counts",
+      "path": "tools/validation/bay_energy_flux_20261229/budget.csv"
+    },
+    {
+      "label": "Slow components",
+      "path": "tools/validation/bay_energy_flux_20261229/slow.csv"
+    },
+    {
+      "label": "Grouped slow components",
+      "path": "tools/validation/bay_energy_flux_20261229/lowpass.csv"
+    },
+    {
+      "label": "Fitted spreads",
+      "path": "tools/validation/bay_energy_flux_20261229/variance.csv"
+    },
+    {
+      "label": "Adjusted probability scores",
+      "path": "tools/validation/bay_energy_flux_20261229/scaled.csv"
+    },
+    {
+      "label": "Calibration by bin",
+      "path": "tools/validation/bay_energy_flux_20261229/bins.csv"
+    },
+    {
+      "label": "Grouped spread",
+      "path": "tools/validation/bay_energy_flux_20261229/stability.csv"
+    },
+    {
+      "label": "Result checksums",
+      "path": "tools/validation/bay_energy_flux_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_turn_transfer_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_turn_transfer_20261229/reproduce.md"
+    }
+  ]
+}

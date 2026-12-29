@@ -1,0 +1,11 @@
+# What are the odds that two layers flow in opposite directions?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Can paired current errors from a week before launch distinguish a near miss from evidence for a reversal?
+
+Withhold the last seven pre-launch days from a 21-day tide fit. Record the paired residual velocities for the joint slack model, signed turning model and interaction between daily and twice-daily tides. Add every residual pair to the corresponding 28-day forecast. Count three outcomes with equal sample weights. Take the 5th and 95th marginal percentiles as the 90% ranges, scoring width plus twenty times either tail miss. Retain biases rather than centring the residuals. Primary method is signed turning.
+
+Keep lower and upper errors paired. Use signed opposing currents, one layer at least 2 cm/s in each direction. Report 1 and 4 cm/s too. Use the sum of squared probability errors for three exclusive outcomes, namely lower layer positive, upper positive or no opposition. Compare to the prior observed rate at the instrument, no reversals, last reading when valid, sharp turning predictions and the joint control. Show station mean scores per earlier group, five-day and day-14 skill, pooled reliability by probability, hit and false calls at equal costs, and interval coverage. To retain for further tests, require lower mean probability error than history and direct calls across every group without a regression over 5% at any site against history. At least 80% coverage for nominal 90% ranges overall in each group. Separate a better probability estimate from a go or no-go warning. Require equal or more correct directional calls without more false calls to retain a warning. No deployment.
+
+Reopen the same thirty six-minute NOAA survey instruments from the four previously examined groups. This is development only. Retain the two-layer orientation, raw units and tidal clocks. Forecast only with 28 days before each historical issue and test 14 days. Simulated launch assumes archived observations available immediately. Exclude missing readings in pairs. Reject unsupported cases below 80% history or target and require the last seven training days at 80%. No matched two-layer DSM2 forecast, no new experimental holdout, no evidence about performance with future weather or about any discharge or salinity model.

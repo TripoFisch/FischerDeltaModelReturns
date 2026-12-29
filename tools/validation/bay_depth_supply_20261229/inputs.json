@@ -1,0 +1,89 @@
+{
+  "base": "7d2ad8bfe660f3e9c5b095b9cf7d23e50b2e7735",
+  "date": "2026-12-29",
+  "hours": {
+    "oct03": {
+      "begin": "2026-09-26T08:00:00Z",
+      "issue": "2026-10-03T08:00:00Z",
+      "first": "2026-10-03T08:15:00Z",
+      "last": "2026-10-17T08:00:00Z",
+      "hours": 336,
+      "n": 1344
+    },
+    "oct18": {
+      "begin": "2026-10-11T08:00:00Z",
+      "issue": "2026-10-18T08:00:00Z",
+      "first": "2026-10-18T08:15:00Z",
+      "last": "2026-11-01T08:00:00Z",
+      "hours": 336,
+      "n": 1344
+    },
+    "nov02": {
+      "begin": "2026-10-26T08:00:00Z",
+      "issue": "2026-11-02T08:00:00Z",
+      "first": "2026-11-02T08:15:00Z",
+      "last": "2026-11-16T08:00:00Z",
+      "hours": 336,
+      "n": 1344
+    },
+    "aug19": {
+      "begin": "2026-08-12T08:00:00Z",
+      "issue": "2026-08-19T08:00:00Z",
+      "first": "2026-08-19T08:15:00Z",
+      "last": "2026-09-02T08:00:00Z",
+      "hours": 336,
+      "n": 1344
+    },
+    "sep03": {
+      "begin": "2026-08-27T08:00:00Z",
+      "issue": "2026-09-03T08:00:00Z",
+      "first": "2026-09-03T08:15:00Z",
+      "last": "2026-09-17T08:00:00Z",
+      "hours": 336,
+      "n": 1344
+    },
+    "nov19": {
+      "begin": "2026-11-12T12:00:00Z",
+      "issue": "2026-11-19T12:00:00Z",
+      "first": "2026-11-19T12:15:00Z",
+      "last": "2026-12-03T08:00:00Z",
+      "hours": 332,
+      "n": 1328
+    }
+  },
+  "conductance": {
+    "receipts": "../bay_depth_test_20261229/launches.json",
+    "guides": [
+      "../bay_depth_test_20261229/inputs.json",
+      "../bay_channels_20261229/reproduce.md"
+    ],
+    "station_order": "../bay_reaches_20261229/aligned-locations.csv",
+    "earlier": "../bay_depth_test_20261229/transfer.json",
+    "unit": "µS/cm",
+    "qual": "../bay_channels_20261229/physical-matched.csv",
+    "scope": "Only the earlier published QUAL aggregates for the two October and November 2 starts. No new competitor packages. No physical model, gate or vertical-profile holdouts opened."
+  },
+  "flow": {
+    "provider": "USGS Water Data continuous, parameter 00060, statistic 00011, recorded signs preserved",
+    "archive": "../bay_reaches_20261229/discharge-archive-2026.json",
+    "verified": "discharge.json",
+    "station_ids": [
+      "11455420",
+      "11337080",
+      "11337190",
+      "11313433"
+    ],
+    "geometry": "../bay_outlet_20261229/sources.md",
+    "interval_s": 900,
+    "unit": "ft^3/s × 0.3048³ = m³/s",
+    "method": "Only the twelve public snapshots dated August 4, September 18 and November 2 for the four stations. The source index contains original URLs and hashes. Trim to the six authorized periods. Unqualified provisional and approved rows only. Separate fully approved and strict filters. No claim of as-issued data."
+  },
+  "geometry": {
+    "extract": "input/extract.zip",
+    "file": "geometry.json",
+    "sha256": "f6688061a9652f22e9724947c50f14d38b72a279355635c71a6ad5d2491c406b",
+    "restrictions": "No direct redistribution of the network package. Consult the source provider for original access terms.",
+    "method": "reservoir.py"
+  },
+  "research": "Fingerprints, derived scores and small station summaries only. Original station records and hydraulic inputs remain private in the designated research archive. No new online requests. Consult original source terms when obtaining records."
+}

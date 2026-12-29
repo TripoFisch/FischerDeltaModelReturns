@@ -1,0 +1,209 @@
+{
+  "id": "depth-supply-distortion-20261229",
+  "title": "How reliable is the extra tidal response when the river or gauge changes?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Adding two tidal interactions improved the average at Port Chicago on every start. Combining them with a midpoint estimate helped more there but caused new large errors elsewhere.",
+  "question": "The earlier tide products reduced average error on six opened dates. Do they still help under long reporting delays, altered gauge scale and changes in the underlying salt level?",
+  "method": [
+    "Keep the earlier compound tide adjustment independent of the closing-level rule. Compare frozen travel, fading with products, products over the full graph, a less complex twice-daily square alone and the cross-product alone. Use the earlier astronomical coefficients, rank checks, offsets and matched time support. Reproduce the preceding product estimates. For each split of the extra nonlinear terms use a simultaneous fit with the base tide and linear drift.",
+    "Consider two explanations for the large November salt correction. A short-lived high reading can shift the whole estimate, or the actual seasonal salt source may be changing. Compare the midpoint of prior high/low levels against an end-window robust estimate. At a saline end only, require that the initial correction persist in each of three daily windows and keep only its supported part after the five-day offset decays. Test the opposite rule of placing equal weight on every level regardless of strength. Keep the pure products and earlier controls visible.",
+    "Check the six starts, Port Chicago, seven and five QUAL geography groups, the 35 other gauges, all delays and ±3% scale, late leads, all adverse changes and counts over five percent. A small improvement over the earlier product is insufficient if created by one date."
+  ],
+  "measured": [
+    "Require both credible physical support and no hidden regional harm before an independent trial. Do not declare skill on earlier development targets. Separately display the controls, including the original fade and held reading.",
+    "Reject a clock overlap or unknown digest. Preserve adverse and missing results. No promotion or post hoc choice of a model from these dates. Any promising candidate needs independent dates and archived issue-time inputs. Document the six starts, the three dates with concurrent QUAL scores and the other three dates separately. Use the prior 24-reading minimum and original coverage rules for each scoring band."
+  ],
+  "results": [
+    "The extra tide terms reduced 14-day or available-window error from 374.49 to 369.16 µS/cm. Of 231 station periods, 179 improved and three worsened by more than 5%, all on November 19. The cross term alone scored 371.25 and the twice-daily square 372.48. The product estimate stayed below its baseline under each earlier cutoff and both 3% scale changes.",
+    "Adding the midpoint correction reduced the regional mean to 366.57 and Port Chicago from 1,854 to 1,661 over six starts. It improved every start there. However, 10 cases in the region deteriorated by more than 5% over the whole window and 36 over five days. The 35 other locations rose from 225.60 to 227.75 over five days. The midpoint lost to products alone with records cut off six or 24 hours early.",
+    "For the 21 historical QUAL comparisons the midpoint averaged 558 against 859 and won all 21. Over five days it won 20 of 21. On the full regional set it beat a last reading 122 of 231 times. Retaining only salt offsets supported by three cycles yielded 371.18, median correction 370.31 and full retention 370.06."
+  ],
+  "limitations": [
+    "The six starts were already studied by multiple prior methods. The extra products were a frozen diagnostic this round, while combining them with new salt controls is exploratory.",
+    "The study base is 7d2ad8bfe660f3e9c5b095b9cf7d23e50b2e7735. The six open, previously examined historical starts span August 19, September 3, October 3, October 18, November 2 and November 19, 2026. Retain the prior seven-day observation histories through the issue and the exact 336-hour targets, with November 19 limited to 332 hours. The first scored quarter hour follows launch. September 2026 and November have different data availability. Use only the earlier local historical snapshots. No reserved periods, 2022 profile data, competitor runs, network retrieval or solver changes."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "The two astronomical products allow asymmetric tidal mixing. A robust central level helps separate this response from the current salt supply. Neither fit measures incoming salt flux.",
+  "prediction": "These are station reconstructions on already opened dates. The compound response was carried over from earlier work. Its combination with the robust midpoint is exploratory. None is an archived issued forecast.",
+  "decision": "Retain the component trials for independent evaluation. The regional short-lead regressions and lack of untouched cases rule out a recommendation to change the model.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retain the component trials for independent evaluation. The regional short-lead regressions and lack of untouched cases rule out a recommendation to change the model."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_depth_supply_20261229/depth-supply-distortion-plan.md"
+    },
+    {
+      "label": "Earlier matched controls",
+      "path": "tools/validation/bay_depth_test_20261229/README.md"
+    },
+    {
+      "label": "Gauge and simulation identities",
+      "path": "tools/validation/bay_depth_test_20261229/launches.json"
+    },
+    {
+      "label": "Discharge locations and physical interpretation",
+      "path": "tools/validation/bay_outlet_20261229/sources.md"
+    },
+    {
+      "label": "Original six issue discharge receipts",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Nominal source and flow paths",
+      "path": "tools/validation/bay_depth_travel_20261229/paths.py"
+    },
+    {
+      "label": "Earlier paired QUAL comparisons",
+      "path": "tools/validation/bay_channels_20261229/physical-matched.csv"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_depth_supply_20261229/README.md"
+    },
+    {
+      "label": "registration.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/registration.sha256"
+    },
+    {
+      "label": "discharge.py",
+      "path": "tools/validation/bay_depth_supply_20261229/discharge.py"
+    },
+    {
+      "label": "discharge.json",
+      "path": "tools/validation/bay_depth_supply_20261229/discharge.json"
+    },
+    {
+      "label": "discharge.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/discharge.sha256"
+    },
+    {
+      "label": "filtering.py",
+      "path": "tools/validation/bay_depth_supply_20261229/filtering.py"
+    },
+    {
+      "label": "filtering.json",
+      "path": "tools/validation/bay_depth_supply_20261229/filtering.json"
+    },
+    {
+      "label": "filtering.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/filtering.sha256"
+    },
+    {
+      "label": "reservoir.py",
+      "path": "tools/validation/bay_depth_supply_20261229/reservoir.py"
+    },
+    {
+      "label": "forecast.py",
+      "path": "tools/validation/bay_depth_supply_20261229/forecast.py"
+    },
+    {
+      "label": "gauge.json",
+      "path": "tools/validation/bay_depth_supply_20261229/gauge.json"
+    },
+    {
+      "label": "hydraulic.json",
+      "path": "tools/validation/bay_depth_supply_20261229/hydraulic.json"
+    },
+    {
+      "label": "forecast.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/forecast.sha256"
+    },
+    {
+      "label": "paired.py",
+      "path": "tools/validation/bay_depth_supply_20261229/paired.py"
+    },
+    {
+      "label": "paired.json",
+      "path": "tools/validation/bay_depth_supply_20261229/paired.json"
+    },
+    {
+      "label": "challenge.json",
+      "path": "tools/validation/bay_depth_supply_20261229/challenge.json"
+    },
+    {
+      "label": "sequence.py",
+      "path": "tools/validation/bay_depth_supply_20261229/sequence.py"
+    },
+    {
+      "label": "sequence.json",
+      "path": "tools/validation/bay_depth_supply_20261229/sequence.json"
+    },
+    {
+      "label": "observed.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/observed.sha256"
+    },
+    {
+      "label": "scores.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/scores.sha256"
+    },
+    {
+      "label": "further.py",
+      "path": "tools/validation/bay_depth_supply_20261229/further.py"
+    },
+    {
+      "label": "further.json",
+      "path": "tools/validation/bay_depth_supply_20261229/further.json"
+    },
+    {
+      "label": "further.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/further.sha256"
+    },
+    {
+      "label": "hourly.py",
+      "path": "tools/validation/bay_depth_supply_20261229/hourly.py"
+    },
+    {
+      "label": "probes.py",
+      "path": "tools/validation/bay_depth_supply_20261229/probes.py"
+    },
+    {
+      "label": "probes.json",
+      "path": "tools/validation/bay_depth_supply_20261229/probes.json"
+    },
+    {
+      "label": "probes.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/probes.sha256"
+    },
+    {
+      "label": "disturb.json",
+      "path": "tools/validation/bay_depth_supply_20261229/disturb.json"
+    },
+    {
+      "label": "suite.sha256",
+      "path": "tools/validation/bay_depth_supply_20261229/suite.sha256"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_depth_supply_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_depth_supply_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_depth_supply_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_depth_supply_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "7d2ad8bfe660f3e9c5b095b9cf7d23e50b2e7735"
+}

@@ -1,0 +1,301 @@
+// Face-flux experiment for the laboratory records only. Reuse the frozen
+// column operator, including its boundary stresses and sampling weights.
+#include "../wake-transport/transport.cpp.txt"
+
+// Negative definite, shear-dependent diffusion with the same pressure constraint.
+// Storage is allocated once per trajectory. Lengths and speeds are in SI units.
+#include <cstdlib>
+struct Stress : Column {
+    std::vector<double> below,energy,decay;
+    double ledger=0.,stored=0.,input=0.,spent=0.;
+    std::vector<Pair> before;
+    double dz, nu, gain, worst=0., loss=0., high=0.;
+    int variant;
+    bool dual=false;
+    Stress(int m,double a,const double *w,double spacing,double molecular,int law,int cells):
+        Column(m,a,w),below(m),energy(m*cells),decay(m),before(m),dz(spacing),nu(molecular),gain(a/molecular),variant(law) {}
+    static double dot(Pair a,Pair b) {return a.x*b.x+a.y*b.y;}
+    static double length(Pair a) {return std::sqrt(dot(a,a));}
+    Pair solve(Pair *x,Pair target,int cell) {
+        if(variant==0) return Column::solve(x,target);
+        double dt=gain*dz*dz;
+        double *k=&energy[m*cell];
+        const double depth=m*dz;
+        below[0]=2.*alpha;
+        for(int j=1;j<m;j++) {
+            double z=dz*j;
+            double l=variant==4 ? .4*std::min(z,depth-z) : .4*z*(1.-z/depth);
+            double shear=length(x[j]-x[j-1])/dz;
+            double extra=l*l*shear;
+            if(variant>1) {
+                // Predictor for w = sqrt(k), before vertical diffusion.
+                // (1 + dt*r/2)*w + dt*w*w/(2*l) = w0 + dt*l*S*S/2.
+                double r=variant>=3 ? nu/(l*l) : 0.;
+                double c=std::sqrt(k[j]/(dual && (j==1 || j==m-1) ? 1.5 : 1.))+.5*dt*l*shear*shear;
+                double b=1.+.5*dt*r;
+                double w=2.*c/(b+std::sqrt(b*b+2.*dt*c/l));
+                extra=l*w;
+                decay[j]=dt*(r+w/l);
+            }
+            high=std::max(high,extra/nu);
+            below[j]=alpha+gain*extra;
+        }
+        // Thomas elimination for both velocities and the unit pressure response.
+        for(int j=0;j<m;j++) {
+            double a=below[j],b=(j+1==m ? 0. : below[j+1]);
+            double diag=1.+a+b;
+            before[j]=x[j];
+            if(j) {
+                diag-=a*up[j-1];
+                x[j]=x[j]+x[j-1]*a;
+            }
+            scale[j]=1./diag;
+            x[j]=x[j]*scale[j];
+            up[j]=b*scale[j];
+            p[j]=(1.+(j ? a*p[j-1] : 0.))*scale[j];
+        }
+        for(int j=m-2;j>=0;j--) {
+            x[j]=x[j]+x[j+1]*up[j];
+            p[j]+=p[j+1]*up[j];
+        }
+        Pair f=(target-average(x,mean))*(1./std::inner_product(p.begin(),p.end(),mean,0.));
+        double balance=0.,heat=0.;
+        for(int j=0;j<m;j++) {
+            x[j]=x[j]+f*p[j];
+            Pair d=x[j]-before[j],e=j ? x[j]-x[j-1] : x[j];
+            heat+=below[j]*dot(e,e);
+            if(variant>1 && j>0) {
+                // Only the work of the eddy stress on the new velocity can
+                // enter the budget. Molecular loss goes directly to heat.
+                double work=(below[j]-alpha)*dot(e,e);
+                double next=(k[j]+work)/(1.+decay[j]);
+                double release=next*decay[j];
+                if(!(std::isfinite(next) && next>=0. && work>=0. && release>=0.))
+                    std::abort();
+                ledger=std::max(ledger,std::abs(next-k[j]-work+release));
+                stored+=next-k[j];
+                input+=work;
+                spent+=release;
+                k[j]=next;
+            }
+            balance+=.5*(dot(x[j],x[j])-dot(before[j],before[j])+dot(d,d))-dot(f,x[j]);
+        }
+        worst=std::max(worst,std::abs(balance+heat)/m);
+        loss+=heat/m;
+        return f;
+    }
+};
+
+struct Wake {
+    int m;
+    bool dual,capture;
+    std::vector<double> eflux,load,production,water,depth;
+    double current=0.,exported=0.,gross=0.,supply=0.,drift=0.,worst=0.,lower=0.;
+    Wake(int m,int n,bool dual,bool capture):
+        m(m),dual(dual),capture(capture),eflux(n),load(n),production(n),water(n),depth(n,1.) {
+        if(dual) for(int k=0;k<n;k+=m) depth[k+1]=depth[k+m-1]=1.5;
+    }
+    void begin(){
+        current=0.;
+        for(auto *v:{&eflux,&load,&water}) std::fill(v->begin(),v->end(),0.);
+        if(capture) std::fill(production.begin(),production.end(),0.);
+    }
+    // Store energy per horizontal area divided by one water-layer thickness.
+    // Interface volumes are 1.5 layers at either end and one layer inside.
+    void move(const double *e,int left,int right,double u,bool open){
+        int donor=u>0 ? left : right;
+        double flux=u*e[donor]/depth[donor];
+        eflux[left]-=flux;
+        water[left]-=u;
+        if(open) {
+            current+=flux;
+            gross+=std::abs(flux);
+        } else {
+            eflux[right]+=flux;
+            water[right]+=u;
+        }
+        if(u>0 || !open) load[donor]+=std::abs(u)/depth[donor];
+    }
+    void kinetic(const std::vector<Pair> &q,int a,int b,double u,bool open) {
+        if(open) return;
+        // Compute the second moment around the old receiver velocity
+        // to retain precision as the donor and receiver become equal.
+        int k=u>0 ? b : a;
+        Pair jump=q[a]-q[b];
+        production[k]+=.5*std::abs(u)*Stress::dot(jump,jump);
+    }
+    void mix(int k,int z,double work){
+        // A donor average loses the difference between transported kinetic
+        // energy and kinetic energy at the transported mean velocity.
+        lower=std::min(lower,work);
+        if(work < -1.e-12) std::abort();
+        work=std::max(0.,work);
+        supply+=work;
+        if(z==0) eflux[k+1]+=work;
+        else if(z==m-1) eflux[k]+=work;
+        else {
+            eflux[k]+=.5*work;
+            eflux[k+1]+=.5*work;
+        }
+    }
+    void advance(std::vector<double>& e,double h){
+        double total=0.;
+        for(size_t k=0;k<e.size();k++) {
+            drift=std::max(drift,std::abs(h*water[k])/depth[k]);
+            double step=eflux[k]*h;
+            e[k]+=step;
+            total+=step;
+            if(!(std::isfinite(e[k]) && e[k]>=0.)) std::abort();
+            eflux[k]=0.;
+        }
+        worst=std::max(worst,std::abs(total+h*current)/e.size());
+        exported+=h*current;
+    }
+};
+extern "C" int transport(int mode,int n,int cells,int m,int sub,int edges,
+                         double dt,double dz,double nu,double spacing,double limit,
+                         const Pair* speed,const double* wt,const int* face,
+                         const double* through,Pair* output,double* audit) {
+    if(mode<0 || mode>9 || m%2 || cells<1 || n<1 || sub<1) return 1;
+    const int size=cells*m;
+    const bool slab=mode==6, moving=mode!=0 && mode<8;
+    const bool carry=mode==3 || mode>=5;
+    Wake wake(m,size,mode>=4,mode==7 || mode==8);
+    std::vector<double> speeds(m);
+    const double diffusivity=0.;
+    Stress column(m,nu*dt/sub/(dz*dz),wt,dz,nu,mode<2?0:3,cells);
+    column.dual=wake.dual;
+    std::vector<Pair> q(size),change(size),bar(cells),contrast(cells);
+    std::vector<double> load(size),div(size);
+    double cfl=0.,peak=0.,top=0.,mass=0.,momentum=0.,vertical=0.,mean_error=0.;
+    double pressure=0.,drag=0.,throughput=0.,external=0.;
+    int inner=0;
+    for(int a=0;a<cells;a++) {
+        auto x=&q[a*m];
+        column.solve(x,speed[a],a);
+        output[a]=column.average(x,column.lower)-speed[a];
+    }
+    for(int t=1;t<n;t++) {
+        for(int j=0;j<sub;j++) {
+            double left=dt/sub;
+            while(left>1.e-12) {
+                if(++inner>n*sub*100) return 2;
+                std::fill(div.begin(),div.end(),0.);
+                std::fill(change.begin(),change.end(),Pair{});
+                std::fill(load.begin(),load.end(),0.);
+                if(moving) for(int a=0;a<cells;a++) {
+                    auto x=&q[a*m];
+                    if(slab) contrast[a]=column.average(x,column.lower)-column.average(x,column.mean);
+                    else bar[a]=std::accumulate(x,x+m,Pair{})*(1./m);
+                }
+                if(carry) wake.begin();
+                Pair export_rate{};
+                double volume_rate=0.,open_rate=0.;
+                for(int f=0;f<edges;f++) {
+                    const int a=face[4*f],b=face[4*f+1],axis=face[4*f+2],sgn=face[4*f+3];
+                    const double frac=(j+1-left*sub/dt)/sub;
+                    const double u0=through[(t-1)*edges+f]*(1-frac)+through[t*edges+f]*frac;
+                    for(int z=0;z<m;z++) {
+                        int l=a*m+z,r=(b<0?a:b)*m+z;
+                        double u=u0;
+                        if(moving) {
+                            auto anomaly=[&](int cell,int k) {
+                                return slab ? contrast[cell]*(z<m/2 ? 1. : -1.) : q[k]-bar[cell];
+                            };
+                            auto delta=(anomaly(a,l)+anomaly(b<0?a:b,r))*.5;
+                            u+=sgn*delta.component(axis)/spacing;
+                        }
+                        if(carry) speeds[z]=u;
+                        if(wake.capture) wake.kinetic(q,l,r,u,b<0);
+                        // Exterior inflow uses the closest simulated state.
+                        Pair flux=q[u>0 ? l : r]*u+(q[l]-q[r])*diffusivity;
+                        change[l]=change[l]-flux;
+                        div[l]+=u;
+                        load[l]+=std::max(0.,u);
+                        if(b<0) {
+                            export_rate=export_rate+flux;
+                            volume_rate+=u;
+                            open_rate+=std::abs(u);
+                        } else {
+                            change[r]=change[r]+flux;
+                            div[r]-=u;
+                            load[r]+=std::max(0.,-u)+diffusivity;
+                            load[l]+=diffusivity;
+                        }
+                    }
+                    if(carry) for(int z=1;z<m;z++) {
+                        double v=mode==3 ? u0 : .5*(speeds[z-1]+speeds[z])
+                            +(z==1 ? .5*speeds[0] : z==m-1 ? .5*speeds[m-1] : 0.);
+                        wake.move(column.energy.data(),a*m+z,(b<0?a:b)*m+z,v,b<0);
+                    }
+                }
+                double up=0.;
+                for(int l=0;l<size;l++) {
+                    double below=up;
+                    up-=div[l];
+                    if(wake.dual && carry && l%m>0 && l%m<m-1)
+                        wake.move(column.energy.data(),l,l+1,.5*(up+below),false);
+                    if((l+1)%m==0) {
+                        top=std::max(top,std::abs(up));
+                        up=0.;
+                    } else {
+                        if(wake.capture) wake.kinetic(q,l,l+1,up,false);
+                        Pair flux=q[up>0 ? l : l+1]*up;
+                        change[l]=change[l]-flux;
+                        change[l+1]=change[l+1]+flux;
+                        load[up>0 ? l : l+1]+=std::abs(up);
+                    }
+                }
+                double c=*std::max_element(load.begin(),load.end());
+                if(carry) c=std::max(c,*std::max_element(wake.load.begin(),wake.load.end()));
+                double h=std::min(left,.8/std::max(c,1.e-12));
+                cfl=std::max(cfl,h*c);
+                if(carry) wake.advance(column.energy,h);
+                Pair delta{};
+                for(int k=0;k<size;k++) {
+                    Pair before=q[k];
+                    q[k]=before+change[k]*h;
+                    delta=delta+(q[k]-before);
+                    if(wake.capture) wake.mix(k,k%m,h*(wake.production[k]-.5*h*Stress::dot(change[k],change[k])));
+                }
+                if(wake.capture) for(int k=0;k<size;k++) column.energy[k]+=wake.eflux[k];
+                mass=std::max(mass,std::abs(volume_rate)/size);
+                momentum=std::max(momentum,(delta+export_rate*h).norm()/size);
+                throughput+=open_rate*h/size;
+                external+=export_rate.norm()*h/size;
+                left-=h;
+            }
+            for(int a=0;a<cells;a++) {
+                auto x=&q[a*m];
+                const double frac=double(j+1)/sub;
+                Pair target=speed[(t-1)*cells+a]*(1-frac)+speed[t*cells+a]*frac;
+                Pair before=std::accumulate(x,x+m,Pair{});
+                Pair impulse=column.solve(x,target,a);
+                Pair after=std::accumulate(x,x+m,Pair{});
+                Pair traction=x[0]*(-2.*column.alpha);
+                vertical=std::max(vertical,(after-before-impulse*m-traction).norm()/m);
+                mean_error=std::max(mean_error,(column.average(x,column.mean)-target).norm());
+                pressure+=impulse.norm()/cells;
+                drag+=traction.norm()/size;
+                for(int z=0;z<m;z++) {
+                    if(!std::isfinite(x[z].x)||!std::isfinite(x[z].y)) return 3;
+                    peak=std::max(peak,x[z].norm());
+                }
+                if(peak>limit) {
+                    audit[0]=peak; audit[1]=t;
+                    return 4;
+                }
+                if(j==sub-1) output[t*cells+a]=column.average(x,column.lower)-target;
+            }
+        }
+    }
+    audit[0]=peak; audit[1]=inner; audit[2]=top; audit[3]=mass; audit[4]=momentum;
+    audit[5]=vertical; audit[6]=mean_error; audit[7]=cfl; audit[8]=throughput;
+    audit[9]=external; audit[10]=pressure; audit[11]=drag;
+    audit[12]=column.worst; audit[13]=column.loss/cells; audit[14]=column.high;
+    audit[15]=column.ledger; audit[16]=column.input/size; audit[17]=column.stored/size; audit[18]=column.spent/size;
+    audit[19]=wake.exported/size; audit[20]=wake.supply/size; audit[21]=wake.drift;
+    audit[22]=wake.worst; audit[23]=std::accumulate(column.energy.begin(),column.energy.end(),0.)/size;
+    audit[24]=wake.lower;
+    return 0;
+}
