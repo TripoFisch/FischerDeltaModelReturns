@@ -1,0 +1,5454 @@
+{
+ "observed": {
+  "Cow": {
+   "max_hour": "2024-11-22T16:00:00+00:00",
+   "peak_hourly": 605.9805170688,
+   "peak_day_pst": "2024-11-22",
+   "peak_daily": 407.7625909248,
+   "peak_00_23": 408.94245953280006,
+   "peak_01_24": 408.94245953280006,
+   "mean_abs_00": 2.30411483876572,
+   "mean_abs_01": 2.4170451198171454,
+   "volume_Mm3": 114.94011912988263
+  },
+  "Cottonwood": {
+   "max_hour": "2024-11-23T04:00:00+00:00",
+   "peak_hourly": 407.7625909248,
+   "peak_day_pst": "2024-11-22",
+   "peak_daily": 342.6338437632,
+   "peak_00_23": 341.60735807424,
+   "peak_01_24": 344.49803616384,
+   "mean_abs_00": 1.8424491077211442,
+   "mean_abs_01": 1.9801566295405704,
+   "volume_Mm3": 75.86830766746829
+  },
+  "Battle": {
+   "max_hour": "2024-11-22T11:00:00+00:00",
+   "peak_hourly": 297.326889216,
+   "peak_day_pst": "2024-11-22",
+   "peak_daily": 168.4852372224,
+   "peak_00_23": 167.28177124223998,
+   "peak_01_24": 169.35833999232,
+   "mean_abs_00": 1.179362950025149,
+   "mean_abs_01": 1.177003212809142,
+   "volume_Mm3": 34.225145306682165
+  },
+  "BND": {
+   "max_hour": "2024-11-22T19:00:00+00:00",
+   "peak_hourly": 1594.2384631296,
+   "peak_day_pst": "2024-11-22",
+   "peak_daily": 1396.0205369856,
+   "peak_00_23": 1399.4421559488,
+   "peak_01_24": 1389.6492465024,
+   "mean_abs_00": 6.733678698514301,
+   "mean_abs_01": 7.744994648228555,
+   "volume_Mm3": 381.42112755105796
+  }
+ },
+ "issued": {
+  "20241111": {
+   "Cow": {
+    "hefs": {
+     "peak_error_hours": 49,
+     "peak": 23.947119538861617,
+     "available_hours": 120,
+     "rmse": 282.56228229095285,
+     "lead_to_peak_at_source_h": 263.3980555555556,
+     "lead_to_peak_at_launch_h": 248
+    },
+    "det": {
+     "incomplete_hours": 115
+    },
+    "NOAA-mean": {
+     "peak_bias": -389.10188260570476,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13601472654345,
+     "days": 5
+    },
+    "NOAA-median": {
+     "peak_bias": -402.7184402492506,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -100.58054031807318,
+     "days": 5
+    },
+    "adjust-anchor": {
+     "peak_bias": -389.10188260570476,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13601472654345,
+     "days": 5
+    },
+    "adjust-base": {
+     "peak_bias": -389.1088290247493,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.14010615626707,
+     "days": 5
+    },
+    "adjust-gradual": {
+     "peak_bias": -389.1041802833653,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13755884173138,
+     "days": 5
+    },
+    "adjust-ratio": {
+     "peak_bias": -389.10331876519217,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.1369064399355,
+     "days": 5
+    },
+    "hold": {
+     "peak_bias": -405.256550001408,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -101.47783719050035,
+     "days": 5
+    },
+    "hybrid-geometric": {
+     "peak_bias": -400.1077816509747,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -99.99420200421228,
+     "days": 5
+    },
+    "hybrid-half": {
+     "peak_bias": -397.2882115836269,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -98.77659063636035,
+     "days": 5
+    },
+    "hybrid-state": {
+     "peak_bias": -397.103792565033,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -98.7171045811182,
+     "days": 5
+    },
+    "prior": {
+     "peak_bias": -405.2622133707264,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -101.48028376604591,
+     "days": 5
+    },
+    "rain-centroid": {
+     "peak_bias": -399.45154413814265,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.50802336219198,
+     "days": 5
+    },
+    "rain-committee-mean": {
+     "peak_bias": -402.22921668904905,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.41716654617728,
+     "days": 5
+    },
+    "rain-committee-median": {
+     "peak_bias": -401.46570431305383,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.69707827667965,
+     "days": 5
+    },
+    "rain-curve59.2": {
+     "peak_bias": -407.32612589309326,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -102.3736013890219,
+     "days": 5
+    },
+    "rain-curve77": {
+     "peak_bias": -407.12579488912894,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -102.34360491320535,
+     "days": 5
+    },
+    "rain-curve89.3": {
+     "peak_bias": -406.86524260946345,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -102.29276059607027,
+     "days": 5
+    },
+    "rain-dynamic": {
+     "peak_bias": -406.86122201619276,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -102.32535479075646,
+     "days": 5
+    },
+    "rain-linear": {
+     "peak_bias": -399.12423611389573,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.4673594287794,
+     "days": 5
+    },
+    "rain-linear-12h": {
+     "peak_bias": -378.7661935513102,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -99.84969096596382,
+     "days": 5
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -399.32577661699116,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.48963301159931,
+     "days": 5
+    },
+    "rain-linear-equal": {
+     "peak_bias": -399.3554353572431,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.49291079644748,
+     "days": 5
+    },
+    "rain-linear-mapped": {
+     "peak_bias": -379.9018029794304,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -99.7705441761794,
+     "days": 5
+    },
+    "rain-linear-vary": {
+     "peak_bias": -379.74484278921324,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -99.85699703606748,
+     "days": 5
+    },
+    "rain-shape-joint": {
+     "peak_bias": -402.47016752480687,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -100.37219121269136,
+     "days": 5
+    },
+    "rain-shape-mean": {
+     "peak_bias": -402.1196491972487,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -100.2551735513719,
+     "days": 5
+    },
+    "rain-shape-median": {
+     "peak_bias": -402.5108327331642,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -100.4264703598925,
+     "days": 5
+    },
+    "rain-shape-volume": {
+     "peak_bias": -402.1079004153779,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -100.25179263042418,
+     "days": 5
+    },
+    "rain-tank": {
+     "peak_bias": -400.30442031509585,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.62415933474908,
+     "days": 5
+    },
+    "rain-tank-12h": {
+     "peak_bias": -386.5635023210515,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -100.53985311369524,
+     "days": 5
+    },
+    "rain-tank-elevation": {
+     "peak_bias": -400.5133098097738,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.64642535286366,
+     "days": 5
+    },
+    "rain-tank-equal": {
+     "peak_bias": -400.5439117666452,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -101.64968739677371,
+     "days": 5
+    },
+    "rain-tank-mapped": {
+     "peak_bias": -387.3409683919393,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -100.48112833853688,
+     "days": 5
+    },
+    "rain-tank-vary": {
+     "peak_bias": -387.1779236785358,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -100.56209085459112,
+     "days": 5
+    },
+    "route-blend": {
+     "peak_bias": -389.10188260570476,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13601472654345,
+     "days": 5
+    },
+    "route-carry": {
+     "peak_bias": -389.10188260570476,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13601472654345,
+     "days": 5
+    },
+    "route-fitted": {
+     "peak_bias": -389.10188260570476,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13601472654345,
+     "days": 5
+    },
+    "route-max": {
+     "peak_bias": -389.10188260570476,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13601472654345,
+     "days": 5
+    },
+    "route-quiet": {
+     "peak_bias": -389.10188260570476,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13601472654345,
+     "days": 5
+    },
+    "route-sum": {
+     "peak_bias": -389.10188260570476,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -96.13601472654345,
+     "days": 5
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 5
+    }
+   },
+   "Cottonwood": {
+    "hefs": {
+     "peak_error_hours": 41,
+     "peak": 10.833188871995345,
+     "available_hours": 120,
+     "rmse": 189.42106400289472,
+     "lead_to_peak_at_source_h": 275.3980555555556,
+     "lead_to_peak_at_launch_h": 260
+    },
+    "det": {
+     "incomplete_hours": 115
+    },
+    "NOAA-mean": {
+     "peak_bias": -334.01772185882135,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45698118078622,
+     "days": 5
+    },
+    "NOAA-median": {
+     "peak_bias": -339.27418559994913,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -65.61719690787793,
+     "days": 5
+    },
+    "adjust-anchor": {
+     "peak_bias": -334.01772185882135,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45698118078622,
+     "days": 5
+    },
+    "adjust-base": {
+     "peak_bias": -334.0161629307217,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45605929536391,
+     "days": 5
+    },
+    "adjust-gradual": {
+     "peak_bias": -334.0172037880165,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45663302011425,
+     "days": 5
+    },
+    "adjust-ratio": {
+     "peak_bias": -334.01757886683396,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45693228258864,
+     "days": 5
+    },
+    "hold": {
+     "peak_bias": -340.3486742432256,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -65.97557944904173,
+     "days": 5
+    },
+    "hybrid-geometric": {
+     "peak_bias": -335.5164818751756,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.82004951940299,
+     "days": 5
+    },
+    "hybrid-half": {
+     "peak_bias": -335.4448905573728,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.72608463419476,
+     "days": 5
+    },
+    "hybrid-state": {
+     "peak_bias": -335.47127261951186,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.71906953302539,
+     "days": 5
+    },
+    "prior": {
+     "peak_bias": -340.3515059278848,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -65.97680273681449,
+     "days": 5
+    },
+    "rain-centroid": {
+     "peak_bias": -333.54435904086495,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.73216839637637,
+     "days": 5
+    },
+    "rain-committee-mean": {
+     "peak_bias": -334.4328589617832,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.99518808760331,
+     "days": 5
+    },
+    "rain-committee-median": {
+     "peak_bias": -333.8151664083226,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.87333899093836,
+     "days": 5
+    },
+    "rain-curve59.2": {
+     "peak_bias": -341.89442853806145,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -66.64991477399775,
+     "days": 5
+    },
+    "rain-curve77": {
+     "peak_bias": -341.1976761471938,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -66.48226644607955,
+     "days": 5
+    },
+    "rain-curve89.3": {
+     "peak_bias": -336.6004656697072,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -65.37611358641173,
+     "days": 5
+    },
+    "rain-dynamic": {
+     "peak_bias": -340.53067576057094,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -66.3575409064526,
+     "days": 5
+    },
+    "rain-linear": {
+     "peak_bias": -329.57042726991654,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.22055447041153,
+     "days": 5
+    },
+    "rain-linear-12h": {
+     "peak_bias": -295.4375847254867,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -62.12186176732312,
+     "days": 5
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -330.75000743376364,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.45258929044704,
+     "days": 5
+    },
+    "rain-linear-equal": {
+     "peak_bias": -330.73961348700124,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.45054470065112,
+     "days": 5
+    },
+    "rain-linear-mapped": {
+     "peak_bias": -295.84295927006156,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -62.0718961794012,
+     "days": 5
+    },
+    "rain-linear-vary": {
+     "peak_bias": -299.3429493175778,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -62.25167363657161,
+     "days": 5
+    },
+    "rain-shape-joint": {
+     "peak_bias": -337.86557471523093,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -64.96971412955257,
+     "days": 5
+    },
+    "rain-shape-mean": {
+     "peak_bias": -337.0962768704127,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.77846944605639,
+     "days": 5
+    },
+    "rain-shape-median": {
+     "peak_bias": -338.4096536241457,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -65.22833894017538,
+     "days": 5
+    },
+    "rain-shape-volume": {
+     "peak_bias": -337.03789079811435,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.73759575593972,
+     "days": 5
+    },
+    "rain-tank": {
+     "peak_bias": -330.5924420185309,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.6650612176094,
+     "days": 5
+    },
+    "rain-tank-12h": {
+     "peak_bias": -303.57187522273387,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -62.9271842532424,
+     "days": 5
+    },
+    "rain-tank-elevation": {
+     "peak_bias": -331.87129187785456,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.88379649711283,
+     "days": 5
+    },
+    "rain-tank-equal": {
+     "peak_bias": -331.8601888706918,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -64.88189351935524,
+     "days": 5
+    },
+    "rain-tank-mapped": {
+     "peak_bias": -303.88208669465064,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -62.8852186341131,
+     "days": 5
+    },
+    "rain-tank-vary": {
+     "peak_bias": -306.1376920732177,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -63.059909647628096,
+     "days": 5
+    },
+    "route-blend": {
+     "peak_bias": -334.01772185882135,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45698118078622,
+     "days": 5
+    },
+    "route-carry": {
+     "peak_bias": -334.01772185882135,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45698118078622,
+     "days": 5
+    },
+    "route-fitted": {
+     "peak_bias": -334.01772185882135,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45698118078622,
+     "days": 5
+    },
+    "route-max": {
+     "peak_bias": -334.01772185882135,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45698118078622,
+     "days": 5
+    },
+    "route-quiet": {
+     "peak_bias": -334.01772185882135,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45698118078622,
+     "days": 5
+    },
+    "route-sum": {
+     "peak_bias": -334.01772185882135,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -64.45698118078622,
+     "days": 5
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 5
+    }
+   },
+   "Battle": {
+    "hefs": {
+     "peak_error_hours": 29,
+     "peak": 12.786073068506534,
+     "available_hours": 120,
+     "rmse": 93.77083344162415,
+     "lead_to_peak_at_source_h": 258.3980555555556,
+     "lead_to_peak_at_launch_h": 243
+    },
+    "det": {
+     "incomplete_hours": 115
+    },
+    "NOAA-mean": {
+     "peak_bias": -157.10135325848327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.11875177704416,
+     "days": 5
+    },
+    "NOAA-median": {
+     "peak_bias": -160.38309128995007,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.07405885545928,
+     "days": 5
+    },
+    "adjust-anchor": {
+     "peak_bias": -157.10135325848327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.11875177704416,
+     "days": 5
+    },
+    "adjust-base": {
+     "peak_bias": -157.0922971877932,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.114591006921536,
+     "days": 5
+    },
+    "adjust-gradual": {
+     "peak_bias": -157.09809964124779,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.117185054020347,
+     "days": 5
+    },
+    "adjust-ratio": {
+     "peak_bias": -157.10106695001124,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.118667828294196,
+     "days": 5
+    },
+    "hold": {
+     "peak_bias": -162.227214125568,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -28.715457178106266,
+     "days": 5
+    },
+    "hybrid-geometric": {
+     "peak_bias": -159.64808044123816,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -27.812897366873383,
+     "days": 5
+    },
+    "hybrid-half": {
+     "peak_bias": -159.4924186610392,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.749189624385526,
+     "days": 5
+    },
+    "hybrid-state": {
+     "peak_bias": -159.24138519122215,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.68300113780004,
+     "days": 5
+    },
+    "prior": {
+     "peak_bias": -162.000679352832,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -28.617594156284316,
+     "days": 5
+    },
+    "rain-centroid": {
+     "peak_bias": -160.2627542243744,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.585993015773628,
+     "days": 5
+    },
+    "rain-committee-mean": {
+     "peak_bias": -160.3364533790255,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.379627471726895,
+     "days": 5
+    },
+    "rain-committee-median": {
+     "peak_bias": -159.93470583129394,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.550900056255102,
+     "days": 5
+    },
+    "rain-curve59.2": {
+     "peak_bias": -162.7465407991782,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -28.951030084143184,
+     "days": 5
+    },
+    "rain-curve77": {
+     "peak_bias": -161.83078064601818,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -28.774061068624196,
+     "days": 5
+    },
+    "rain-curve89.3": {
+     "peak_bias": -160.60018225998834,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -28.460451857142033,
+     "days": 5
+    },
+    "rain-dynamic": {
+     "peak_bias": -162.10765822327463,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.870764482456174,
+     "days": 5
+    },
+    "rain-linear": {
+     "peak_bias": -159.41942137338023,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.452786067026107,
+     "days": 5
+    },
+    "rain-linear-12h": {
+     "peak_bias": -148.3196131599211,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -27.688445919417873,
+     "days": 5
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -159.92369603301145,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.528564892282514,
+     "days": 5
+    },
+    "rain-linear-equal": {
+     "peak_bias": -159.93598407248209,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.53041145184684,
+     "days": 5
+    },
+    "rain-linear-mapped": {
+     "peak_bias": -148.1372815519544,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -27.616368958830567,
+     "days": 5
+    },
+    "rain-linear-vary": {
+     "peak_bias": -148.27499878207826,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -27.65423260917878,
+     "days": 5
+    },
+    "rain-shape-joint": {
+     "peak_bias": -159.27614707344205,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -27.562076254020443,
+     "days": 5
+    },
+    "rain-shape-mean": {
+     "peak_bias": -159.33683752797157,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -27.543902923702532,
+     "days": 5
+    },
+    "rain-shape-median": {
+     "peak_bias": -159.5356321041175,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.60141754865613,
+     "days": 5
+    },
+    "rain-shape-volume": {
+     "peak_bias": -159.36874363023955,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -27.545945291941184,
+     "days": 5
+    },
+    "rain-tank": {
+     "peak_bias": -160.44999028920765,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.649014045484105,
+     "days": 5
+    },
+    "rain-tank-12h": {
+     "peak_bias": -154.17658935600397,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.20377206066294,
+     "days": 5
+    },
+    "rain-tank-elevation": {
+     "peak_bias": -160.9089963545229,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.709338508459783,
+     "days": 5
+    },
+    "rain-tank-equal": {
+     "peak_bias": -160.9197534503301,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.710753848212967,
+     "days": 5
+    },
+    "rain-tank-mapped": {
+     "peak_bias": -154.0264011988331,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.158887547323406,
+     "days": 5
+    },
+    "rain-tank-vary": {
+     "peak_bias": -154.11608681755206,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -28.191289744470723,
+     "days": 5
+    },
+    "route-blend": {
+     "peak_bias": -157.10135325848327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.11875177704416,
+     "days": 5
+    },
+    "route-carry": {
+     "peak_bias": -157.10135325848327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.11875177704416,
+     "days": 5
+    },
+    "route-fitted": {
+     "peak_bias": -157.10135325848327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.11875177704416,
+     "days": 5
+    },
+    "route-max": {
+     "peak_bias": -157.10135325848327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.11875177704416,
+     "days": 5
+    },
+    "route-quiet": {
+     "peak_bias": -157.10135325848327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.11875177704416,
+     "days": 5
+    },
+    "route-sum": {
+     "peak_bias": -157.10135325848327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.11875177704416,
+     "days": 5
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 5
+    }
+   },
+   "BND": {
+    "hefs": {
+     "peak_error_hours": 51,
+     "peak": 192.38115475410575,
+     "available_hours": 120,
+     "rmse": 735.433461913982,
+     "lead_to_peak_at_source_h": 266.3980555555556,
+     "lead_to_peak_at_launch_h": 251
+    },
+    "det": {
+     "incomplete_hours": 115
+    },
+    "NOAA-mean": {
+     "peak_bias": -1215.171493624938,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -251.08919807183614,
+     "days": 5
+    },
+    "NOAA-median": {
+     "peak_bias": -1249.1793345498827,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -261.47399880122026,
+     "days": 5
+    },
+    "adjust-anchor": {
+     "peak_bias": -1215.171493624938,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -251.08919807183614,
+     "days": 5
+    },
+    "adjust-base": {
+     "peak_bias": -1215.1680054521685,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -251.08714107430797,
+     "days": 5
+    },
+    "adjust-gradual": {
+     "peak_bias": -1215.1703397399635,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -251.08842262306678,
+     "days": 5
+    },
+    "adjust-ratio": {
+     "peak_bias": -1215.1714699695558,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -251.08918558128335,
+     "days": 5
+    },
+    "hold": {
+     "peak_bias": -1211.1115287398402,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -244.53522577760256,
+     "days": 5
+    },
+    "hybrid-geometric": {
+     "peak_bias": -1218.5892025874728,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -249.63528722031455,
+     "days": 5
+    },
+    "hybrid-half": {
+     "peak_bias": -1218.5569084311546,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -249.5755849320233,
+     "days": 5
+    },
+    "hybrid-state": {
+     "peak_bias": -1217.9338318053206,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -249.85416142026958,
+     "days": 5
+    },
+    "prior": {
+     "peak_bias": -1208.27984408064,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -243.31193800482816,
+     "days": 5
+    },
+    "rain-centroid": {
+     "peak_bias": -1205.3830228008528,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -248.00258357179922,
+     "days": 5
+    },
+    "rain-committee-mean": {
+     "peak_bias": -1210.2061223121182,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -248.06197179221058,
+     "days": 5
+    },
+    "rain-committee-median": {
+     "peak_bias": -1207.9067500126912,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -248.34668833793472,
+     "days": 5
+    },
+    "rain-curve59.2": {
+     "peak_bias": -1226.9171504477029,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -251.40099933506505,
+     "days": 5
+    },
+    "rain-curve77": {
+     "peak_bias": -1225.104306899711,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -251.02638551581128,
+     "days": 5
+    },
+    "rain-curve89.3": {
+     "peak_bias": -1219.015945756529,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -249.5557791275262,
+     "days": 5
+    },
+    "rain-dynamic": {
+     "peak_bias": -1224.5180682776588,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -250.98011326756745,
+     "days": 5
+    },
+    "rain-linear": {
+     "peak_bias": -1198.7483603595413,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -247.18835500537577,
+     "days": 5
+    },
+    "rain-linear-12h": {
+     "peak_bias": -1114.1597775167525,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -241.0662360371356,
+     "days": 5
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -1201.179847369353,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -247.56562455491937,
+     "days": 5
+    },
+    "rain-linear-equal": {
+     "peak_bias": -1201.2205392615965,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -247.56949392425804,
+     "days": 5
+    },
+    "rain-linear-mapped": {
+     "peak_bias": -1115.9119541181926,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -240.85646215286965,
+     "days": 5
+    },
+    "rain-linear-vary": {
+     "peak_bias": -1120.400875464407,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -241.24863482938483,
+     "days": 5
+    },
+    "rain-shape-joint": {
+     "peak_bias": -1213.775692578526,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -245.95806590740105,
+     "days": 5
+    },
+    "rain-shape-mean": {
+     "peak_bias": -1212.8637675109355,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -245.53708040243063,
+     "days": 5
+    },
+    "rain-shape-median": {
+     "peak_bias": -1215.0505667113323,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -246.4123365548095,
+     "days": 5
+    },
+    "rain-shape-volume": {
+     "peak_bias": -1212.8306668034907,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -245.4826416761651,
+     "days": 5
+    },
+    "rain-tank": {
+     "peak_bias": -1202.9174770218435,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -248.06679017303279,
+     "days": 5
+    },
+    "rain-tank-12h": {
+     "peak_bias": -1142.2592627833465,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -243.62230941905574,
+     "days": 5
+    },
+    "rain-tank-elevation": {
+     "peak_bias": -1205.4280837533674,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -248.4168335510011,
+     "days": 5
+    },
+    "rain-tank-equal": {
+     "peak_bias": -1205.467103252675,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -248.4203651193144,
+     "days": 5
+    },
+    "rain-tank-mapped": {
+     "peak_bias": -1143.4682894690907,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -243.50019533415804,
+     "days": 5
+    },
+    "rain-tank-vary": {
+     "peak_bias": -1146.282608257667,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -243.84286212528013,
+     "days": 5
+    },
+    "route-blend": {
+     "peak_bias": -1197.32233551763,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -241.45631171847444,
+     "days": 5
+    },
+    "route-carry": {
+     "peak_bias": -1177.6889739631556,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -234.2018363173075,
+     "days": 5
+    },
+    "route-fitted": {
+     "peak_bias": -1189.4214449928818,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -239.26193744525543,
+     "days": 5
+    },
+    "route-max": {
+     "peak_bias": -1189.4214449928818,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -239.26193744525543,
+     "days": 5
+    },
+    "route-quiet": {
+     "peak_bias": -1195.898867884923,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -241.138200772276,
+     "days": 5
+    },
+    "route-sum": {
+     "peak_bias": -1200.5278708160545,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -243.14625639541853,
+     "days": 5
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 5
+    }
+   }
+  },
+  "20241114": {
+   "Cow": {
+    "hefs": {
+     "peak_error_hours": 28,
+     "peak": 14.810798391951012,
+     "available_hours": 168,
+     "rmse": 246.91119295302073,
+     "lead_to_peak_at_source_h": 191.60944444444445,
+     "lead_to_peak_at_launch_h": 176
+    },
+    "det": {
+     "incomplete_hours": 91
+    },
+    "NOAA-mean": {
+     "peak_bias": -394.6231635654668,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06284845569517,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -403.5411803276381,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -112.84706610511707,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -394.6231635654668,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06284845569517,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -394.6755554437298,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.09063121079372,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -394.6474629151775,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.07587514888735,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -394.63598347645683,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06634650278133,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -403.883182941696,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -112.59385318170135,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -404.39288618035204,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -112.9021217004405,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -394.6231635654668,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06284845569517,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -394.6231635654668,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06284845569517,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -394.6231635654668,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06284845569517,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -394.6231635654668,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06284845569517,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -394.6231635654668,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06284845569517,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -394.6231635654668,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -109.06284845569517,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Cottonwood": {
+    "hefs": {
+     "peak_error_hours": 104,
+     "peak": 4.596306875403055,
+     "available_hours": 168,
+     "rmse": 163.13270878672432,
+     "lead_to_peak_at_source_h": 203.60944444444445,
+     "lead_to_peak_at_launch_h": 188
+    },
+    "det": {
+     "incomplete_hours": 91
+    },
+    "NOAA-mean": {
+     "peak_bias": -338.16809471231124,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209922832129,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -339.57353006448477,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -74.07148244183509,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -338.16809471231124,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209922832129,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -338.1680846621611,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46208458068097,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -338.1680913482151,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209238657069,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -338.16809447384134,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209869326597,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -340.01170376878076,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -74.28243739884354,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -340.113644416512,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -74.34409110259139,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -338.16809471231124,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209922832129,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -338.16809471231124,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209922832129,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -338.16809471231124,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209922832129,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -338.16809471231124,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209922832129,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -338.16809471231124,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209922832129,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -338.16809471231124,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -73.46209922832129,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Battle": {
+    "hefs": {
+     "peak_error_hours": 140,
+     "peak": 9.949626030561513,
+     "available_hours": 168,
+     "rmse": 80.44821017007278,
+     "lead_to_peak_at_source_h": 186.60944444444445,
+     "lead_to_peak_at_launch_h": 171
+    },
+    "det": {
+     "incomplete_hours": 91
+    },
+    "NOAA-mean": {
+     "peak_bias": -159.24253456320886,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08261117913578,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -160.92909318633122,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.981533518359363,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -159.24253456320886,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08261117913578,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -159.22764236920685,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.061065362143957,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -159.23760952646663,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.07259485621908,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -159.2423277949703,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08218124953988,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -161.4060255744,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.94363810197177,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -161.434342420992,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.960764130790604,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -159.24253456320886,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08261117913578,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -159.24253456320886,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08261117913578,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -159.24253456320886,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08261117913578,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -159.24253456320886,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08261117913578,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -159.24253456320886,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08261117913578,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -159.24253456320886,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -29.08261117913578,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "BND": {
+    "hefs": {
+     "peak_error_hours": 132,
+     "peak": 166.67942043005255,
+     "available_hours": 168,
+     "rmse": 640.7965711517634,
+     "lead_to_peak_at_source_h": 194.60944444444445,
+     "lead_to_peak_at_launch_h": 179
+    },
+    "det": {
+     "incomplete_hours": 91
+    },
+    "NOAA-mean": {
+     "peak_bias": -1233.020428208053,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -286.9863216380234,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -1250.2864642581994,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -294.15168915296863,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -1233.020428208053,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -286.9863216380234,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -1232.9969058059146,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -286.9523047163829,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -1233.012647053692,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -286.97049666882515,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -1233.020333784108,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -286.9861638610125,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -1222.15509891072,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -276.26731060337056,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -1220.1729196492802,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -275.06848858605156,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -1223.7298655161835,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -279.13983855990057,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -1206.391385613117,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -269.87435394807795,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -1218.9518664661439,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -277.47459160711554,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -1218.9518664661439,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -277.47459160711554,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -1222.0318206104948,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -278.6551784430436,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -1226.7842597638169,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -281.5257948038459,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   }
+  },
+  "20241116": {
+   "Cow": {
+    "hefs": {
+     "peak_error_hours": -25,
+     "peak": 56.19134542635125,
+     "available_hours": 168,
+     "rmse": 226.93970360565856,
+     "lead_to_peak_at_source_h": 143.69944444444445,
+     "lead_to_peak_at_launch_h": 128
+    },
+    "det": {
+     "incomplete_hours": 43
+    },
+    "NOAA-mean": {
+     "peak_bias": -356.5197040031542,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.76171233597348,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -373.21932991597635,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -105.1686625642165,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -356.5197040031542,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.76171233597348,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -356.6325734292924,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.7982125195908,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -356.59256976607594,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.78176783141893,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -356.8791719142951,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.81897389411458,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -403.968133481472,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -112.64523126815786,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -403.17526177689604,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -112.1657024612303,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -356.5197040031542,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.76171233597348,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -356.5197040031542,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.76171233597348,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -356.5197040031542,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.76171233597348,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -356.5197040031542,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.76171233597348,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -356.5197040031542,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.76171233597348,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -356.5197040031542,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -96.76171233597348,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Cottonwood": {
+    "hefs": {
+     "peak_error_hours": 118,
+     "peak": 21.43016375823779,
+     "available_hours": 168,
+     "rmse": 156.0809447864214,
+     "lead_to_peak_at_source_h": 155.69944444444445,
+     "lead_to_peak_at_launch_h": 140
+    },
+    "det": {
+     "incomplete_hours": 43
+    },
+    "NOAA-mean": {
+     "peak_bias": -323.7368117842017,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20548131638755,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -331.53758655962974,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -71.31222434750039,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -323.7368117842017,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20548131638755,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -323.7301479415111,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.19584312593793,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -323.73421049547125,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20019092988133,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -323.7349822923279,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20060502203948,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -339.207505325568,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -73.79605818038846,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -338.980970552832,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -73.65904994983772,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -323.7368117842017,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20548131638755,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -323.7368117842017,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20548131638755,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -323.7368117842017,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20548131638755,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -323.7368117842017,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20548131638755,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -323.7368117842017,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20548131638755,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -323.7368117842017,
+     "max_day_offset": 5,
+     "volume_bias_Mm3": -67.20548131638755,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Battle": {
+    "hefs": {
+     "peak_error_hours": 35,
+     "peak": 15.298498153675636,
+     "available_hours": 168,
+     "rmse": 77.62247351071703,
+     "lead_to_peak_at_source_h": 138.69944444444445,
+     "lead_to_peak_at_launch_h": 123
+    },
+    "det": {
+     "incomplete_hours": 43
+    },
+    "NOAA-mean": {
+     "peak_bias": -154.51720959182492,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.286356228886557,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -156.94203399143328,
+     "max_day_offset": 3,
+     "volume_bias_Mm3": -27.752839287129124,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -154.51720959182492,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.286356228886557,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -154.4861886529855,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.26518296304874,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -154.50166043734396,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.27472270893715,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -154.51346079764684,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.283216693982222,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -161.12285710848,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.772377813783347,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -161.12285710848,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.772377813783347,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -154.51720959182492,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.286356228886557,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -154.51720959182492,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.286356228886557,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -154.51720959182492,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.286356228886557,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -154.51720959182492,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.286356228886557,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -154.51720959182492,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.286356228886557,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -154.51720959182492,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -26.286356228886557,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "BND": {
+    "hefs": {
+     "peak_error_hours": -21,
+     "peak": 241.85109119608776,
+     "available_hours": 168,
+     "rmse": 590.7683769641951,
+     "lead_to_peak_at_source_h": 146.69944444444445,
+     "lead_to_peak_at_launch_h": 131
+    },
+    "det": {
+     "incomplete_hours": 43
+    },
+    "NOAA-mean": {
+     "peak_bias": -1163.7917089620735,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -249.886633743834,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -1199.6580309191395,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -270.2817288713652,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -1163.7917089620735,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -249.886633743834,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -1163.955177834325,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -249.93938871430746,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -1163.896916472259,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -249.91559094755692,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -1163.8123894363107,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -249.89066856031752,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -1233.1986690816,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -282.9464618427187,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -1230.65015288832,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -281.405119249023,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -1190.869503224335,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -266.42193856816004,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -1153.5387869701763,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -249.65071257994057,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -1166.5389711107919,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -257.9687634419384,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -1166.5389711107919,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -257.9687634419384,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -1184.194605684214,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -265.3043953236344,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -1189.9684908340942,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -268.34090156852864,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   }
+  },
+  "20241118": {
+   "Cow": {
+    "hefs": {
+     "peak_error_hours": 15,
+     "peak": 207.73873214680742,
+     "available_hours": 168,
+     "rmse": 141.19312889025784,
+     "lead_to_peak_at_source_h": 96.19611111111111,
+     "lead_to_peak_at_launch_h": 80
+    },
+    "det": {
+     "peak_error_hours": 12,
+     "peak": 238.5159136975411,
+     "available_hours": 168,
+     "rmse": 134.76184852051634,
+     "lead_to_peak_at_source_h": 96.47416666666666,
+     "lead_to_peak_at_launch_h": 80
+    },
+    "NOAA-det": {
+     "peak_bias": -179.3108856613824,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -19.63507869035246,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -212.21605490428473,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.36356604512479,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -239.7493719377165,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -59.24590642467792,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -212.21605490428473,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.36356604512479,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -212.28898327725597,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.393775015233615,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -212.26707001052606,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.38316231904366,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -213.6057290778453,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.74668718383699,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -404.676054646272,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -113.0733819886289,
+     "days": 7
+    },
+    "hybrid-geometric": {
+     "peak_bias": -186.79352883688165,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -40.454915604901664,
+     "days": 7
+    },
+    "hybrid-half": {
+     "peak_bias": -185.1409686719192,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -39.35268307753767,
+     "days": 7
+    },
+    "hybrid-state": {
+     "peak_bias": -185.88829315896095,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -39.518595015614906,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -404.619420953088,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -113.03912993099122,
+     "days": 7
+    },
+    "rain-centroid": {
+     "peak_bias": -220.38373154711604,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -51.949602032350676,
+     "days": 7
+    },
+    "rain-committee-mean": {
+     "peak_bias": -151.83995529316525,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -33.34180010995054,
+     "days": 7
+    },
+    "rain-committee-median": {
+     "peak_bias": -165.79938290049316,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -34.83962554238344,
+     "days": 7
+    },
+    "rain-curve59.2": {
+     "peak_bias": -64.38188387892785,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -16.8372792603596,
+     "days": 7
+    },
+    "rain-curve77": {
+     "peak_bias": 109.88753236632459,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 40.08397689501855,
+     "days": 7
+    },
+    "rain-curve89.3": {
+     "peak_bias": 208.46486080763572,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 79.18154829379166,
+     "days": 7
+    },
+    "rain-dynamic": {
+     "peak_bias": -36.43497853257759,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -13.195827023464462,
+     "days": 7
+    },
+    "rain-linear": {
+     "peak_bias": -205.93790189720013,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -47.18115297284197,
+     "days": 7
+    },
+    "rain-linear-12h": {
+     "peak_bias": -115.77244751528463,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -51.77376489319203,
+     "days": 7
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -210.88252471867463,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -48.838144574612954,
+     "days": 7
+    },
+    "rain-linear-equal": {
+     "peak_bias": -211.6101763899448,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -49.081987786085605,
+     "days": 7
+    },
+    "rain-linear-mapped": {
+     "peak_bias": -131.12052665685883,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -56.82069641792406,
+     "days": 7
+    },
+    "rain-linear-vary": {
+     "peak_bias": -151.95145341616367,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -58.49046679384286,
+     "days": 7
+    },
+    "rain-shape-joint": {
+     "peak_bias": -215.78622608889944,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -39.138844522385696,
+     "days": 7
+    },
+    "rain-shape-mean": {
+     "peak_bias": -237.91069370833472,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -50.90631268708756,
+     "days": 7
+    },
+    "rain-shape-median": {
+     "peak_bias": -243.52052656591002,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -66.50628101294659,
+     "days": 7
+    },
+    "rain-shape-volume": {
+     "peak_bias": -187.84889233953265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.263920374834704,
+     "days": 7
+    },
+    "rain-tank": {
+     "peak_bias": -129.8589938011802,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -27.726300068661043,
+     "days": 7
+    },
+    "rain-tank-12h": {
+     "peak_bias": -14.717618223582349,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.1417646824827,
+     "days": 7
+    },
+    "rain-tank-elevation": {
+     "peak_bias": -138.4933051340144,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -30.387225901010083,
+     "days": 7
+    },
+    "rain-tank-equal": {
+     "peak_bias": -139.75895317846977,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -30.77732889324985,
+     "days": 7
+    },
+    "rain-tank-mapped": {
+     "peak_bias": -22.279767779648466,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -37.26499459954003,
+     "days": 7
+    },
+    "rain-tank-vary": {
+     "peak_bias": -46.63294825414516,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -39.14543851809201,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -212.21605490428473,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.36356604512479,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -212.21605490428473,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.36356604512479,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -212.21605490428473,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.36356604512479,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -212.21605490428473,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.36356604512479,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -212.21605490428473,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.36356604512479,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -212.21605490428473,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -45.36356604512479,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Cottonwood": {
+    "hefs": {
+     "peak_error_hours": -3,
+     "peak": 208.03620062025632,
+     "available_hours": 168,
+     "rmse": 68.0617540560492,
+     "lead_to_peak_at_source_h": 108.19611111111111,
+     "lead_to_peak_at_launch_h": 92
+    },
+    "det": {
+     "peak_error_hours": -7,
+     "peak": 366.38658102150146,
+     "available_hours": 168,
+     "rmse": 97.65174314934403,
+     "lead_to_peak_at_source_h": 108.47416666666666,
+     "lead_to_peak_at_launch_h": 92
+    },
+    "NOAA-det": {
+     "peak_bias": 3.066856070146571,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 47.68303972058609,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -157.37813434480265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342332354016312,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -187.65136505264832,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -28.376411758410587,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -157.37813434480265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342332354016312,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -157.37774796931674,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342172896379456,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -157.37786406609408,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342228532697536,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -157.3698551859732,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.340618127462205,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -339.9097631210496,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -74.22078369509573,
+     "days": 7
+    },
+    "hybrid-geometric": {
+     "peak_bias": -48.42606399083297,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 33.50682715964406,
+     "days": 7
+    },
+    "hybrid-half": {
+     "peak_bias": -0.8616858449674965,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 52.77384569073407,
+     "days": 7
+    },
+    "hybrid-state": {
+     "peak_bias": -6.850925884868218,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 50.69857687873067,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -339.802159104,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -74.15570478558412,
+     "days": 7
+    },
+    "rain-centroid": {
+     "peak_bias": -16.65836826357304,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 54.133608051860705,
+     "days": 7
+    },
+    "rain-committee-mean": {
+     "peak_bias": 192.83606480097097,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 119.89002373548443,
+     "days": 7
+    },
+    "rain-committee-median": {
+     "peak_bias": 187.65638190906697,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 120.7048723223558,
+     "days": 7
+    },
+    "rain-curve59.2": {
+     "peak_bias": 442.57712611932385,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 216.89462746480763,
+     "days": 7
+    },
+    "rain-curve77": {
+     "peak_bias": 762.249819981352,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 350.188566390275,
+     "days": 7
+    },
+    "rain-curve89.3": {
+     "peak_bias": 953.478848178097,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 437.54040875535884,
+     "days": 7
+    },
+    "rain-dynamic": {
+     "peak_bias": 399.3622778651887,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 186.95439660524588,
+     "days": 7
+    },
+    "rain-linear": {
+     "peak_bias": -3.3307824794386534,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 62.07686551715786,
+     "days": 7
+    },
+    "rain-linear-12h": {
+     "peak_bias": 287.00646839668633,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": 55.450332496829844,
+     "days": 7
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -35.64666682090194,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 48.95529469217171,
+     "days": 7
+    },
+    "rain-linear-equal": {
+     "peak_bias": -35.36191331985083,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 49.070916260569,
+     "days": 7
+    },
+    "rain-linear-mapped": {
+     "peak_bias": 284.4451061509396,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": 52.909265580334264,
+     "days": 7
+    },
+    "rain-linear-vary": {
+     "peak_bias": 266.093016775668,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": 37.115589355031155,
+     "days": 7
+    },
+    "rain-shape-joint": {
+     "peak_bias": -135.06779242751773,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": 15.916501861800402,
+     "days": 7
+    },
+    "rain-shape-mean": {
+     "peak_bias": -79.76880239591924,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 21.12124937819752,
+     "days": 7
+    },
+    "rain-shape-median": {
+     "peak_bias": -313.59210606967065,
+     "max_day_offset": 4,
+     "volume_bias_Mm3": -63.279230159147396,
+     "days": 7
+    },
+    "rain-shape-volume": {
+     "peak_bias": 120.45795190421717,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 79.5364074593989,
+     "days": 7
+    },
+    "rain-tank": {
+     "peak_bias": 254.85481191391676,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 150.99242536013517,
+     "days": 7
+    },
+    "rain-tank-12h": {
+     "peak_bias": 634.0869467425102,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 143.4056122978765,
+     "days": 7
+    },
+    "rain-tank-elevation": {
+     "peak_bias": 184.1660920764205,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 124.33620193859129,
+     "days": 7
+    },
+    "rain-tank-equal": {
+     "peak_bias": 184.7815789276804,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 124.56826853587317,
+     "days": 7
+    },
+    "rain-tank-mapped": {
+     "peak_bias": 619.1654522737983,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 140.14098581363976,
+     "days": 7
+    },
+    "rain-tank-vary": {
+     "peak_bias": 648.6323743291669,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": 117.01055830715589,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -157.37813434480265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342332354016312,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -157.37813434480265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342332354016312,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -157.37813434480265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342332354016312,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -157.37813434480265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342332354016312,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -157.37813434480265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342332354016312,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -157.37813434480265,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.342332354016312,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Battle": {
+    "hefs": {
+     "peak_error_hours": 16,
+     "peak": 44.444500627771106,
+     "available_hours": 168,
+     "rmse": 65.20245356370796,
+     "lead_to_peak_at_source_h": 91.19611111111111,
+     "lead_to_peak_at_launch_h": 75
+    },
+    "det": {
+     "peak_error_hours": 18,
+     "peak": 65.88877132412928,
+     "available_hours": 168,
+     "rmse": 58.49934128969302,
+     "lead_to_peak_at_source_h": 91.47416666666666,
+     "lead_to_peak_at_launch_h": 75
+    },
+    "NOAA-det": {
+     "peak_bias": -109.88131684595905,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -9.06471224901047,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -128.73509350102825,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.51413720654716,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -133.69802658018625,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -19.715754009263698,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -128.73509350102825,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.51413720654716,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -128.67752355362316,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.490285188813278,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -128.69482197345232,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.49866783004962,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -128.6624079955018,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.495360826308737,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -161.292758188032,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.875133986696397,
+     "days": 7
+    },
+    "hybrid-geometric": {
+     "peak_bias": -106.05662652500953,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -9.663138172738936,
+     "days": 7
+    },
+    "hybrid-half": {
+     "peak_bias": -99.58730570962528,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -7.568642611970584,
+     "days": 7
+    },
+    "hybrid-state": {
+     "peak_bias": -103.05013924518018,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -8.750193419745354,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -161.26444134144,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.858007957877557,
+     "days": 7
+    },
+    "rain-centroid": {
+     "peak_bias": -103.06705013573607,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -8.286328742377234,
+     "days": 7
+    },
+    "rain-committee-mean": {
+     "peak_bias": -70.13522932466705,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 2.376851982605995,
+     "days": 7
+    },
+    "rain-committee-median": {
+     "peak_bias": -71.30825717340485,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 1.2277733690068406,
+     "days": 7
+    },
+    "rain-curve59.2": {
+     "peak_bias": 125.03275831291197,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 64.2873953583997,
+     "days": 7
+    },
+    "rain-curve77": {
+     "peak_bias": 265.4985346796142,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 113.79428522286253,
+     "days": 7
+    },
+    "rain-curve89.3": {
+     "peak_bias": 348.3823461301689,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 146.66663286006542,
+     "days": 7
+    },
+    "rain-dynamic": {
+     "peak_bias": -30.307876494739247,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 12.359816117986842,
+     "days": 7
+    },
+    "rain-linear": {
+     "peak_bias": -86.68621086854488,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -3.3549476372547327,
+     "days": 7
+    },
+    "rain-linear-12h": {
+     "peak_bias": -24.721583101026965,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -3.01386929485489,
+     "days": 7
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -98.05170021070613,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -7.448620471318307,
+     "days": 7
+    },
+    "rain-linear-equal": {
+     "peak_bias": -98.32865162789932,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -7.548374072662463,
+     "days": 7
+    },
+    "rain-linear-mapped": {
+     "peak_bias": -29.20977325326112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -4.66397933052233,
+     "days": 7
+    },
+    "rain-linear-vary": {
+     "peak_bias": -44.69090252463609,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -5.438387993937631,
+     "days": 7
+    },
+    "rain-shape-joint": {
+     "peak_bias": -96.68736313594712,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -4.1672626132989015,
+     "days": 7
+    },
+    "rain-shape-mean": {
+     "peak_bias": -94.09325952411142,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -8.001749736026108,
+     "days": 7
+    },
+    "rain-shape-median": {
+     "peak_bias": -100.94919126630865,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -12.88108721848286,
+     "days": 7
+    },
+    "rain-shape-volume": {
+     "peak_bias": -65.6244641472665,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -1.521390823925144,
+     "days": 7
+    },
+    "rain-tank": {
+     "peak_bias": -65.27906555167327,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 2.0239302736170135,
+     "days": 7
+    },
+    "rain-tank-12h": {
+     "peak_bias": 8.340937679247816,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.6654237735150548,
+     "days": 7
+    },
+    "rain-tank-elevation": {
+     "peak_bias": -84.43414154708348,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -4.357710634088772,
+     "days": 7
+    },
+    "rain-tank-equal": {
+     "peak_bias": -84.88757927529177,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -4.508886320443179,
+     "days": 7
+    },
+    "rain-tank-mapped": {
+     "peak_bias": 11.303015920320263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 1.4007559990265157,
+     "days": 7
+    },
+    "rain-tank-vary": {
+     "peak_bias": -4.443084534704553,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.8229042610493646,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -128.73509350102825,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.51413720654716,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -128.73509350102825,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.51413720654716,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -128.73509350102825,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.51413720654716,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -128.73509350102825,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.51413720654716,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -128.73509350102825,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.51413720654716,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -128.73509350102825,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.51413720654716,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "BND": {
+    "hefs": {
+     "peak_error_hours": 10,
+     "peak": 788.4670062173205,
+     "available_hours": 168,
+     "rmse": 312.8769113605071,
+     "lead_to_peak_at_source_h": 99.19611111111111,
+     "lead_to_peak_at_launch_h": 83
+    },
+    "det": {
+     "peak_error_hours": 9,
+     "peak": 1017.2895098607822,
+     "available_hours": 168,
+     "rmse": 297.19800856738556,
+     "lead_to_peak_at_source_h": 99.47416666666666,
+     "lead_to_peak_at_launch_h": 83
+    },
+    "NOAA-det": {
+     "peak_bias": -425.85706769577405,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 36.444065978311194,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -647.7829014540107,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -75.1268264727217,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -716.434483143652,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -118.05750797198127,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -647.7829014540107,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -75.1268264727217,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -647.8043452934804,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -75.13571022203547,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -647.7979019223359,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -75.13258855591371,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -647.8086863929914,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -75.13311908006894,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -1247.92342930944,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -291.85199682851635,
+     "days": 7
+    },
+    "hybrid-geometric": {
+     "peak_bias": -457.8520325677225,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.8576274224183692,
+     "days": 7
+    },
+    "hybrid-half": {
+     "peak_bias": -424.77642797168255,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 11.952750725102488,
+     "days": 7
+    },
+    "hybrid-state": {
+     "peak_bias": -466.4967226740929,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -1.371596517279618,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -1244.8085761843201,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -289.96813365844383,
+     "days": 7
+    },
+    "rain-centroid": {
+     "peak_bias": -524.6570645553398,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -23.519097426131086,
+     "days": 7
+    },
+    "rain-committee-mean": {
+     "peak_bias": -123.61672142745283,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 99.03232792292667,
+     "days": 7
+    },
+    "rain-committee-median": {
+     "peak_bias": -158.54745745480795,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 96.66963030327177,
+     "days": 7
+    },
+    "rain-curve59.2": {
+     "peak_bias": 562.946843988494,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 325.2610863618828,
+     "days": 7
+    },
+    "rain-curve77": {
+     "peak_bias": 1381.106575871852,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 634.4170110075585,
+     "days": 7
+    },
+    "rain-curve89.3": {
+     "peak_bias": 1861.7438669586265,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 839.8852158805461,
+     "days": 7
+    },
+    "rain-dynamic": {
+     "peak_bias": 342.92267471709465,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 224.3770063558985,
+     "days": 7
+    },
+    "rain-linear": {
+     "peak_bias": -467.7138361401637,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -0.7658117992369505,
+     "days": 7
+    },
+    "rain-linear-12h": {
+     "peak_bias": 2.6841119897646877,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.580026794832897,
+     "days": 7
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -530.4240153661661,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -25.104259145549893,
+     "days": 7
+    },
+    "rain-linear-equal": {
+     "peak_bias": -531.3523643952221,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -25.398265838762665,
+     "days": 7
+    },
+    "rain-linear-mapped": {
+     "peak_bias": -31.96552989452539,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -26.49050794748948,
+     "days": 7
+    },
+    "rain-linear-vary": {
+     "peak_bias": -20.526777115913546,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -50.02742021924114,
+     "days": 7
+    },
+    "rain-shape-joint": {
+     "peak_bias": -663.403801814917,
+     "max_day_offset": 2,
+     "volume_bias_Mm3": -50.97209376459889,
+     "days": 7
+    },
+    "rain-shape-mean": {
+     "peak_bias": -652.0225468924949,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -64.3807806735248,
+     "days": 7
+    },
+    "rain-shape-median": {
+     "peak_bias": -969.0672491685305,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -199.63826862076655,
+     "days": 7
+    },
+    "rain-shape-volume": {
+     "peak_bias": -360.6513625555717,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 26.58794496102386,
+     "days": 7
+    },
+    "rain-tank": {
+     "peak_bias": -9.024361731170984,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 145.93017217402118,
+     "days": 7
+    },
+    "rain-tank-12h": {
+     "peak_bias": 723.8101647050623,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 131.4930701014946,
+     "days": 7
+    },
+    "rain-tank-elevation": {
+     "peak_bias": -136.02596980214366,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 99.8914749732233,
+     "days": 7
+    },
+    "rain-tank-equal": {
+     "peak_bias": -137.4492184989101,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": 99.49270175659821,
+     "days": 7
+    },
+    "rain-tank-mapped": {
+     "peak_bias": 698.6343127522903,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 119.04950772665401,
+     "days": 7
+    },
+    "rain-tank-vary": {
+     "peak_bias": 553.5635377427889,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": 86.0354879670548,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -882.9092298236877,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -158.03959345198925,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -723.0914342484135,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -111.82772723293493,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -728.3789317736006,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -115.23556272381258,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -728.3789317736006,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -115.23556272381258,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -845.6616336293893,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -155.3105682546613,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -851.1005575932518,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -158.39007248036083,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   }
+  },
+  "20241119": {
+   "Cow": {
+    "hefs": {
+     "peak_error_hours": 14,
+     "peak": 274.5784411003186,
+     "available_hours": 168,
+     "rmse": 125.77697244223381,
+     "lead_to_peak_at_source_h": 71.69222222222223,
+     "lead_to_peak_at_launch_h": 56
+    },
+    "det": {
+     "peak_error_hours": 14,
+     "peak": 333.42435574608385,
+     "available_hours": 168,
+     "rmse": 113.2292282618452,
+     "lead_to_peak_at_source_h": 72.43416666666667,
+     "lead_to_peak_at_launch_h": 56
+    },
+    "NOAA-det": {
+     "peak_bias": -111.11426774263293,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -15.075005413432352,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -164.60221910950753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.484092597145896,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -197.78444831676381,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -44.013456739044145,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -164.60221910950753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.484092597145896,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -164.54764635563092,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.461485767598134,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -164.56072663387772,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.468154221673984,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -162.91729387577342,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.054018221425686,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -404.50615356672,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -112.97062581571585,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -404.64773779968,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -113.05625595981004,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -164.60221910950753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.484092597145896,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -164.60221910950753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.484092597145896,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -164.60221910950753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.484092597145896,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -164.60221910950753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.484092597145896,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -164.60221910950753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.484092597145896,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -164.60221910950753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -32.484092597145896,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Cottonwood": {
+    "hefs": {
+     "peak_error_hours": -4,
+     "peak": 285.28778238235566,
+     "available_hours": 168,
+     "rmse": 51.28696842190096,
+     "lead_to_peak_at_source_h": 83.69222222222223,
+     "lead_to_peak_at_launch_h": 68
+    },
+    "det": {
+     "peak_error_hours": -5,
+     "peak": 460.29515521688063,
+     "available_hours": 168,
+     "rmse": 60.665815688890554,
+     "lead_to_peak_at_source_h": 84.43416666666667,
+     "lead_to_peak_at_launch_h": 68
+    },
+    "NOAA-det": {
+     "peak_bias": 61.724967811753004,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 29.706626095996718,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -107.84830777227859,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.679011794979463,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -150.5839049425555,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -24.731490258367785,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -107.84830777227859,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.679011794979463,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -107.82636532513297,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.670342258490127,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -107.83161648094566,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.672600221210077,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -107.07358935295096,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.543094636219212,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -340.01170376878076,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -74.28243739884354,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -339.96356512957436,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -74.25332314985151,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -107.84830777227859,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.679011794979463,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -107.84830777227859,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.679011794979463,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -107.84830777227859,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.679011794979463,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -107.84830777227859,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.679011794979463,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -107.84830777227859,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.679011794979463,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -107.84830777227859,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.679011794979463,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Battle": {
+    "hefs": {
+     "peak_error_hours": 12,
+     "peak": 57.97953498169518,
+     "available_hours": 168,
+     "rmse": 60.76764470930474,
+     "lead_to_peak_at_source_h": 66.69222222222223,
+     "lead_to_peak_at_launch_h": 51
+    },
+    "det": {
+     "peak_error_hours": 12,
+     "peak": 88.42190199971328,
+     "available_hours": 168,
+     "rmse": 52.515320524004316,
+     "lead_to_peak_at_source_h": 67.43416666666667,
+     "lead_to_peak_at_launch_h": 51
+    },
+    "NOAA-det": {
+     "peak_bias": -90.56872012671359,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -7.508225352687775,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -117.14099878287112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.798757425215397,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -124.86797840805984,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -17.098899863964135,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -117.14099878287112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.798757425215397,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -117.02738823161897,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.7517661199324,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -117.05461899269638,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.76557662536933,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -116.88019974123293,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.73819346527045,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -161.292758188032,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.875133986696397,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -161.151173955072,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.78950384260219,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -117.14099878287112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.798757425215397,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -117.14099878287112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.798757425215397,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -117.14099878287112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.798757425215397,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -117.14099878287112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.798757425215397,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -117.14099878287112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.798757425215397,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -117.14099878287112,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -14.798757425215397,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "BND": {
+    "hefs": {
+     "peak_error_hours": 10,
+     "peak": 991.601097325921,
+     "available_hours": 168,
+     "rmse": 269.01880453130775,
+     "lead_to_peak_at_source_h": 74.69222222222223,
+     "lead_to_peak_at_launch_h": 59
+    },
+    "det": {
+     "peak_error_hours": 9,
+     "peak": 1264.0620496876186,
+     "available_hours": 168,
+     "rmse": 213.25972565052462,
+     "lead_to_peak_at_source_h": 75.43416666666667,
+     "lead_to_peak_at_launch_h": 59
+    },
+    "NOAA-det": {
+     "peak_bias": -263.68222793771565,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 12.090645038997023,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -523.2628764882246,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -52.698620602875714,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -635.0013263664202,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -96.45244308443021,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -523.2628764882246,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -52.698620602875714,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -523.0423529509687,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -52.607423942017064,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -523.0952091662477,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -52.63421507653695,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -522.8390961744847,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -52.60352463145721,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -1247.3570923776,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -291.5094762521395,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -1247.92342930944,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -291.85199682851635,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -797.667436543225,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -137.97281190060855,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -582.3601632976334,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -86.69013883343665,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -586.9040018221458,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -89.76934519290094,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -586.9040018221458,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -89.76934519290094,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -735.6818410432369,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -135.4223472276888,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -741.5982456498093,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -138.66949591390457,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   }
+  },
+  "20241120": {
+   "Cow": {
+    "hefs": {
+     "peak_error_hours": 12,
+     "peak": 299.49325669322707,
+     "available_hours": 168,
+     "rmse": 122.34308637358052,
+     "lead_to_peak_at_source_h": 48.10138888888889,
+     "lead_to_peak_at_launch_h": 32
+    },
+    "det": {
+     "peak_error_hours": 12,
+     "peak": 345.9766475033856,
+     "available_hours": 168,
+     "rmse": 109.05752786421422,
+     "lead_to_peak_at_source_h": 48.81888888888889,
+     "lead_to_peak_at_launch_h": 32
+    },
+    "NOAA-det": {
+     "peak_bias": -97.09890351535296,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -15.908804475794264,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -137.97454776742,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.382620229108785,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -163.2336538468781,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -34.225275281008024,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -137.97454776742,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.382643590507218,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -137.9833068677995,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.386249399001247,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -137.98178619423703,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.385400703464313,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -138.37200496400806,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.476546305581028,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -404.704371492864,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -113.09050801744776,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -404.64773779968,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -113.05625595981004,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -137.97454776742,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.382620229108785,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -137.97454776742,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.382620229108785,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -137.97454776742,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.382620229108785,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -137.97454776742,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.382620229108785,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -137.97454776742,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.382620229108785,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -137.97454776742,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -25.382620229108785,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Cottonwood": {
+    "hefs": {
+     "peak_error_hours": -4,
+     "peak": 214.73579276145585,
+     "available_hours": 168,
+     "rmse": 76.78215997820871,
+     "lead_to_peak_at_source_h": 60.10138888888889,
+     "lead_to_peak_at_launch_h": 44
+    },
+    "det": {
+     "peak_error_hours": -6,
+     "peak": 369.18938249717763,
+     "available_hours": 168,
+     "rmse": 43.52745820673494,
+     "lead_to_peak_at_source_h": 60.81888888888889,
+     "lead_to_peak_at_launch_h": 44
+    },
+    "NOAA-det": {
+     "peak_bias": -29.474521871483546,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 9.211688236096368,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -166.41090673669973,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.320046190988137,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -195.61577902314335,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -29.75749295010487,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -166.41090673669973,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.320199526712432,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -166.46835247069916,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.343088268226445,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -166.45841713817174,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.3382962135763,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -168.1751255440366,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.63257431187664,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -339.9097631210496,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -74.22078369509573,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -339.986218606848,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -74.2670239729066,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -166.41090673669973,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.320046190988137,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -166.41090673669973,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.320046190988137,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -166.41090673669973,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.320046190988137,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -166.41090673669973,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.320046190988137,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -166.41090673669973,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.320046190988137,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -166.41090673669973,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -20.320046190988137,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "Battle": {
+    "hefs": {
+     "peak_error_hours": 12,
+     "peak": 62.666783984187234,
+     "available_hours": 168,
+     "rmse": 59.15760477934031,
+     "lead_to_peak_at_source_h": 43.10138888888889,
+     "lead_to_peak_at_launch_h": 27
+    },
+    "det": {
+     "peak_error_hours": 11,
+     "peak": 86.78915262521856,
+     "available_hours": 168,
+     "rmse": 53.09041598364145,
+     "lead_to_peak_at_source_h": 43.81888888888889,
+     "lead_to_peak_at_launch_h": 27
+    },
+    "NOAA-det": {
+     "peak_bias": -92.49949251290303,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -8.325490661394149,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -111.76519294095593,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.328794321774252,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -119.0970404686685,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -15.788668441849515,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -111.76519294095593,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.328541169165721,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -111.67027614411603,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.28964105337511,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -111.686754715811,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.298664090576086,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -111.45274124015776,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.264868999306442,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -161.292758188032,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.875133986696397,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -161.179490801664,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -29.80662987142103,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -111.76519294095593,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.328794321774252,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -111.76519294095593,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.328794321774252,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -111.76519294095593,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.328794321774252,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -111.76519294095593,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.328794321774252,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -111.76519294095593,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.328794321774252,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -111.76519294095593,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -13.328794321774252,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   },
+   "BND": {
+    "hefs": {
+     "peak_error_hours": 9,
+     "peak": 969.1398142129173,
+     "available_hours": 168,
+     "rmse": 294.8303683692463,
+     "lead_to_peak_at_source_h": 51.10138888888889,
+     "lead_to_peak_at_launch_h": 35
+    },
+    "det": {
+     "peak_error_hours": 8,
+     "peak": 1161.3038945953074,
+     "available_hours": 168,
+     "rmse": 230.85309838961118,
+     "lead_to_peak_at_source_h": 51.81888888888889,
+     "lead_to_peak_at_launch_h": 35
+    },
+    "NOAA-det": {
+     "peak_bias": -369.70786395827736,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -21.367186895773486,
+     "days": 7
+    },
+    "NOAA-mean": {
+     "peak_bias": -560.109543763423,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -54.954828290571974,
+     "days": 7
+    },
+    "NOAA-median": {
+     "peak_bias": -672.9504019984398,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -91.07833143000768,
+     "days": 7
+    },
+    "adjust-anchor": {
+     "peak_bias": -560.109543763423,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -54.9509847033998,
+     "days": 7
+    },
+    "adjust-base": {
+     "peak_bias": -558.668432866436,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -54.358829275243295,
+     "days": 7
+    },
+    "adjust-gradual": {
+     "peak_bias": -558.9186251403755,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -54.49736442796762,
+     "days": 7
+    },
+    "adjust-ratio": {
+     "peak_bias": -556.6892067035132,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -54.21690774862619,
+     "days": 7
+    },
+    "hold": {
+     "peak_bias": -1250.1887770368,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -293.2220791340237,
+     "days": 7
+    },
+    "prior": {
+     "peak_bias": -1248.20659777536,
+     "max_day_offset": -1,
+     "volume_bias_Mm3": -292.0232571167048,
+     "days": 7
+    },
+    "route-blend": {
+     "peak_bias": -821.2035316775681,
+     "max_day_offset": 1,
+     "volume_bias_Mm3": -143.8131101515257,
+     "days": 7
+    },
+    "route-carry": {
+     "peak_bias": -619.3473579247882,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -89.72391405388738,
+     "days": 7
+    },
+    "route-fitted": {
+     "peak_bias": -625.3428879962088,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -94.23522825276069,
+     "days": 7
+    },
+    "route-max": {
+     "peak_bias": -625.3428879962087,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -94.23522825276066,
+     "days": 7
+    },
+    "route-quiet": {
+     "peak_bias": -766.4280617513507,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -139.57842837552832,
+     "days": 7
+    },
+    "route-sum": {
+     "peak_bias": -774.5286579134277,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -143.59245132267435,
+     "days": 7
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 7
+    }
+   }
+  },
+  "20241122": {
+   "Cow": {
+    "hefs": {
+     "peak_error_hours": -5,
+     "peak": 331.7517439743639,
+     "available_hours": 120,
+     "rmse": 74.13810632571403,
+     "lead_to_peak_at_source_h": 19.93638888888889,
+     "lead_to_peak_at_launch_h": 5
+    },
+    "det": {
+     "peak_error_hours": -5,
+     "peak": 344.4605635368499,
+     "available_hours": 120,
+     "rmse": 67.53874653440789,
+     "lead_to_peak_at_source_h": 20.36138888888889,
+     "lead_to_peak_at_launch_h": 5
+    },
+    "NOAA-det": {
+     "peak_bias": -69.11804810685311,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.708661018053452,
+     "days": 5
+    },
+    "NOAA-mean": {
+     "peak_bias": -60.78273412672263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.669163623225513,
+     "days": 5
+    },
+    "NOAA-median": {
+     "peak_bias": -74.89982313940891,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.826732244178403,
+     "days": 5
+    },
+    "adjust-anchor": {
+     "peak_bias": -62.96666108789228,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.480472333780455,
+     "days": 5
+    },
+    "adjust-base": {
+     "peak_bias": -74.25773767467638,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 7.913816359547141,
+     "days": 5
+    },
+    "adjust-gradual": {
+     "peak_bias": -142.3522347684502,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -8.494718623569126,
+     "days": 5
+    },
+    "adjust-ratio": {
+     "peak_bias": -91.19789426138558,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 7.117712651632154,
+     "days": 5
+    },
+    "hold": {
+     "peak_bias": 68.80993721855998,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 98.8905835510825,
+     "days": 5
+    },
+    "hybrid-geometric": {
+     "peak_bias": -49.04619123942496,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 7.3399260324539695,
+     "days": 5
+    },
+    "hybrid-half": {
+     "peak_bias": -48.72290528164032,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 8.182952428650749,
+     "days": 5
+    },
+    "hybrid-state": {
+     "peak_bias": -57.8774805028132,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 10.829323536201231,
+     "days": 5
+    },
+    "prior": {
+     "peak_bias": 80.13667585536001,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 103.78373464218011,
+     "days": 5
+    },
+    "rain-centroid": {
+     "peak_bias": -108.18441287809506,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -12.683345883568627,
+     "days": 5
+    },
+    "rain-committee-mean": {
+     "peak_bias": -36.663076436558015,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.6967412340759855,
+     "days": 5
+    },
+    "rain-committee-median": {
+     "peak_bias": -28.229336325703684,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.213445377263875,
+     "days": 5
+    },
+    "rain-curve59.2": {
+     "peak_bias": -190.10191044486436,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -24.37166562667535,
+     "days": 5
+    },
+    "rain-curve77": {
+     "peak_bias": -124.16107078520301,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -0.127005151109414,
+     "days": 5
+    },
+    "rain-curve89.3": {
+     "peak_bias": -25.424370802346232,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 24.215181141108236,
+     "days": 5
+    },
+    "rain-dynamic": {
+     "peak_bias": 10.636418833355549,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.763243272913589,
+     "days": 5
+    },
+    "rain-linear": {
+     "peak_bias": -100.8300519281801,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.984612441133121,
+     "days": 5
+    },
+    "rain-linear-12h": {
+     "peak_bias": 1.2884984117555405,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -6.973493656133745,
+     "days": 5
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -103.26655140916634,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -11.646989736550188,
+     "days": 5
+    },
+    "rain-linear-equal": {
+     "peak_bias": -103.62510715414422,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -11.744465310203323,
+     "days": 5
+    },
+    "rain-linear-mapped": {
+     "peak_bias": -43.91111741998765,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -11.894193208196132,
+     "days": 5
+    },
+    "rain-linear-vary": {
+     "peak_bias": -81.84999776444747,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -15.073917627821128,
+     "days": 5
+    },
+    "rain-shape-joint": {
+     "peak_bias": -68.18530352114195,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 18.678501045020695,
+     "days": 5
+    },
+    "rain-shape-mean": {
+     "peak_bias": -47.422856363996004,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 17.319016298248336,
+     "days": 5
+    },
+    "rain-shape-median": {
+     "peak_bias": -44.88496320845957,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.217318388534437,
+     "days": 5
+    },
+    "rain-shape-volume": {
+     "peak_bias": -33.554482038887414,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 17.526592787547536,
+     "days": 5
+    },
+    "rain-tank": {
+     "peak_bias": -22.904190612519983,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.481741316975955,
+     "days": 5
+    },
+    "rain-tank-12h": {
+     "peak_bias": 95.99222890765105,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.142845329497335,
+     "days": 5
+    },
+    "rain-tank-elevation": {
+     "peak_bias": -27.981596418908822,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.267308879339086,
+     "days": 5
+    },
+    "rain-tank-equal": {
+     "peak_bias": -28.72856043809375,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.088682363511392,
+     "days": 5
+    },
+    "rain-tank-mapped": {
+     "peak_bias": 14.956410445439246,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -3.660812128041956,
+     "days": 5
+    },
+    "rain-tank-vary": {
+     "peak_bias": -61.254586963308185,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -10.173924226057421,
+     "days": 5
+    },
+    "route-blend": {
+     "peak_bias": -60.78273412672263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.669163623225513,
+     "days": 5
+    },
+    "route-carry": {
+     "peak_bias": -60.78273412672263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.669163623225513,
+     "days": 5
+    },
+    "route-fitted": {
+     "peak_bias": -60.78273412672263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.669163623225513,
+     "days": 5
+    },
+    "route-max": {
+     "peak_bias": -60.78273412672263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.669163623225513,
+     "days": 5
+    },
+    "route-quiet": {
+     "peak_bias": -60.78273412672263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.669163623225513,
+     "days": 5
+    },
+    "route-sum": {
+     "peak_bias": -60.78273412672263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.669163623225513,
+     "days": 5
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 5
+    }
+   },
+   "Cottonwood": {
+    "hefs": {
+     "peak_error_hours": 0,
+     "peak": 201.4241911984366,
+     "available_hours": 120,
+     "rmse": 38.424900120774794,
+     "lead_to_peak_at_source_h": 14.936388888888889,
+     "lead_to_peak_at_launch_h": 0
+    },
+    "det": {
+     "peak_error_hours": 0,
+     "peak": 218.01989696578562,
+     "available_hours": 120,
+     "rmse": 38.83126919711204,
+     "lead_to_peak_at_source_h": 15.36138888888889,
+     "lead_to_peak_at_launch_h": 0
+    },
+    "NOAA-det": {
+     "peak_bias": -48.36526836862461,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.400400509752481,
+     "days": 5
+    },
+    "NOAA-mean": {
+     "peak_bias": -54.4394891203348,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.6650968357183197,
+     "days": 5
+    },
+    "NOAA-median": {
+     "peak_bias": -67.37211393679297,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -4.576019342741463,
+     "days": 5
+    },
+    "adjust-anchor": {
+     "peak_bias": -54.43054669950996,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.6658694608775857,
+     "days": 5
+    },
+    "adjust-base": {
+     "peak_bias": -54.067523215442094,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.7687599730339693,
+     "days": 5
+    },
+    "adjust-gradual": {
+     "peak_bias": -54.10538715930164,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.7476959015876165,
+     "days": 5
+    },
+    "adjust-ratio": {
+     "peak_bias": -54.331128191656376,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.680716874482127,
+     "days": 5
+    },
+    "hold": {
+     "peak_bias": 103.92282699264001,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 87.6608017970135,
+     "days": 5
+    },
+    "hybrid-geometric": {
+     "peak_bias": -10.147671129317501,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 14.341306437789884,
+     "days": 5
+    },
+    "hybrid-half": {
+     "peak_bias": -2.6295735916716296,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 17.03246895777879,
+     "days": 5
+    },
+    "hybrid-state": {
+     "peak_bias": -42.61906571368178,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.399309998640176,
+     "days": 5
+    },
+    "prior": {
+     "peak_bias": -79.00400199167998,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 8.636411675787269,
+     "days": 5
+    },
+    "rain-centroid": {
+     "peak_bias": 26.3781405253263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 23.990801624047364,
+     "days": 5
+    },
+    "rain-committee-mean": {
+     "peak_bias": 49.18034193699154,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 33.39984107983926,
+     "days": 5
+    },
+    "rain-committee-median": {
+     "peak_bias": 42.80556211574975,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 33.353286552771415,
+     "days": 5
+    },
+    "rain-curve59.2": {
+     "peak_bias": -33.49366510364533,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 1.7958366768381564,
+     "days": 5
+    },
+    "rain-curve77": {
+     "peak_bias": -21.009850458615034,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 19.03067334217238,
+     "days": 5
+    },
+    "rain-curve89.3": {
+     "peak_bias": 35.13260977234427,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 46.58320428229533,
+     "days": 5
+    },
+    "rain-dynamic": {
+     "peak_bias": 92.37881719769126,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 39.440293117121485,
+     "days": 5
+    },
+    "rain-linear": {
+     "peak_bias": 18.731426318775334,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 21.573991667436765,
+     "days": 5
+    },
+    "rain-linear-12h": {
+     "peak_bias": 114.96394659122433,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 29.880455367155008,
+     "days": 5
+    },
+    "rain-linear-elevation": {
+     "peak_bias": 13.743265578826083,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 19.461158685831144,
+     "days": 5
+    },
+    "rain-linear-equal": {
+     "peak_bias": 13.78721907920064,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 19.479776050044087,
+     "days": 5
+    },
+    "rain-linear-mapped": {
+     "peak_bias": 109.44848261856606,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 29.157223362031782,
+     "days": 5
+    },
+    "rain-linear-vary": {
+     "peak_bias": 82.4528469209618,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 26.47844165028557,
+     "days": 5
+    },
+    "rain-shape-joint": {
+     "peak_bias": 28.210138065951753,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 35.97324669899717,
+     "days": 5
+    },
+    "rain-shape-mean": {
+     "peak_bias": 5.16676493538867,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 33.817167006988655,
+     "days": 5
+    },
+    "rain-shape-median": {
+     "peak_bias": 10.687759564656176,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 30.90831212064766,
+     "days": 5
+    },
+    "rain-shape-volume": {
+     "peak_bias": 21.76701806495271,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 35.398334466554964,
+     "days": 5
+    },
+    "rain-tank": {
+     "peak_bias": 63.84410616654682,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 37.18674506824383,
+     "days": 5
+    },
+    "rain-tank-12h": {
+     "peak_bias": 203.82495510191967,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 42.07385103427687,
+     "days": 5
+    },
+    "rain-tank-elevation": {
+     "peak_bias": 52.69016540602033,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 32.81459322249099,
+     "days": 5
+    },
+    "rain-tank-equal": {
+     "peak_bias": 52.7883228231407,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 32.85303449107458,
+     "days": 5
+    },
+    "rain-tank-mapped": {
+     "peak_bias": 193.37350033931205,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 40.70963950240959,
+     "days": 5
+    },
+    "rain-tank-vary": {
+     "peak_bias": 122.98741656388319,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 33.54665221699097,
+     "days": 5
+    },
+    "route-blend": {
+     "peak_bias": -54.4394891203348,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.6650968357183197,
+     "days": 5
+    },
+    "route-carry": {
+     "peak_bias": -54.4394891203348,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.6650968357183197,
+     "days": 5
+    },
+    "route-fitted": {
+     "peak_bias": -54.4394891203348,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.6650968357183197,
+     "days": 5
+    },
+    "route-max": {
+     "peak_bias": -54.4394891203348,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.6650968357183197,
+     "days": 5
+    },
+    "route-quiet": {
+     "peak_bias": -54.4394891203348,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.6650968357183197,
+     "days": 5
+    },
+    "route-sum": {
+     "peak_bias": -54.4394891203348,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.6650968357183197,
+     "days": 5
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 5
+    }
+   },
+   "Battle": {
+    "hefs": {
+     "peak_error_hours": 0,
+     "peak": 95.06003371251423,
+     "available_hours": 120,
+     "rmse": 33.19436743604222,
+     "lead_to_peak_at_source_h": 14.936388888888889,
+     "lead_to_peak_at_launch_h": 0
+    },
+    "det": {
+     "peak_error_hours": 0,
+     "peak": 107.11583461435393,
+     "available_hours": 120,
+     "rmse": 31.830635935927727,
+     "lead_to_peak_at_source_h": 15.36138888888889,
+     "lead_to_peak_at_launch_h": 0
+    },
+    "NOAA-det": {
+     "peak_bias": -28.3084695248832,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.004555944767578,
+     "days": 5
+    },
+    "NOAA-mean": {
+     "peak_bias": -28.37982556492743,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.2988299123762115,
+     "days": 5
+    },
+    "NOAA-median": {
+     "peak_bias": -34.854988194400306,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.682274628387886,
+     "days": 5
+    },
+    "adjust-anchor": {
+     "peak_bias": -28.557956228020238,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.283439423084993,
+     "days": 5
+    },
+    "adjust-base": {
+     "peak_bias": -35.789288235561045,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.2339014998991304,
+     "days": 5
+    },
+    "adjust-gradual": {
+     "peak_bias": -35.035048465463376,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.653478316604772,
+     "days": 5
+    },
+    "adjust-ratio": {
+     "peak_bias": -29.272211845415868,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.165712542194207,
+     "days": 5
+    },
+    "hold": {
+     "peak_bias": 174.99811193856004,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 100.89922207397807,
+     "days": 5
+    },
+    "hybrid-geometric": {
+     "peak_bias": 3.3985280111983514,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.667919481956355,
+     "days": 5
+    },
+    "hybrid-half": {
+     "peak_bias": 11.331481132347363,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 12.847089865238923,
+     "days": 5
+    },
+    "hybrid-state": {
+     "peak_bias": -21.767124325961035,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 7.389241946245167,
+     "days": 5
+    },
+    "prior": {
+     "peak_bias": -31.714868183039997,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.59921466144686,
+     "days": 5
+    },
+    "rain-centroid": {
+     "peak_bias": 36.89699065459267,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 15.393168363021115,
+     "days": 5
+    },
+    "rain-committee-mean": {
+     "peak_bias": 51.042787829622156,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 19.395349818101636,
+     "days": 5
+    },
+    "rain-committee-median": {
+     "peak_bias": 49.650250345539845,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 18.99021735574805,
+     "days": 5
+    },
+    "rain-curve59.2": {
+     "peak_bias": 31.707356609884386,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 24.135577639796423,
+     "days": 5
+    },
+    "rain-curve77": {
+     "peak_bias": 95.00124884421912,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 47.19423455742913,
+     "days": 5
+    },
+    "rain-curve89.3": {
+     "peak_bias": 171.39214904308932,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 68.24528966063414,
+     "days": 5
+    },
+    "rain-dynamic": {
+     "peak_bias": 75.1862707348646,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 23.614061870350696,
+     "days": 5
+    },
+    "rain-linear": {
+     "peak_bias": 46.294131199512165,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 18.075159128955075,
+     "days": 5
+    },
+    "rain-linear-12h": {
+     "peak_bias": 116.74637834657325,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 24.334524034759447,
+     "days": 5
+    },
+    "rain-linear-elevation": {
+     "peak_bias": 40.99704101268274,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 16.387562855425035,
+     "days": 5
+    },
+    "rain-linear-equal": {
+     "peak_bias": 40.86796283662913,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 16.34643992921099,
+     "days": 5
+    },
+    "rain-linear-mapped": {
+     "peak_bias": 94.3476642140756,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 22.041652673629407,
+     "days": 5
+    },
+    "rain-linear-vary": {
+     "peak_bias": 73.5300664971768,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 20.270930348341345,
+     "days": 5
+    },
+    "rain-shape-joint": {
+     "peak_bias": 29.634682969200767,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 19.258536640211002,
+     "days": 5
+    },
+    "rain-shape-mean": {
+     "peak_bias": 28.68888602204079,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 16.780541175726412,
+     "days": 5
+    },
+    "rain-shape-median": {
+     "peak_bias": 22.79209282573578,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 15.353477040634786,
+     "days": 5
+    },
+    "rain-shape-volume": {
+     "peak_bias": 29.684379892544385,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 16.61357641304497,
+     "days": 5
+    },
+    "rain-tank": {
+     "peak_bias": 53.006369491567526,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 19.278601860055797,
+     "days": 5
+    },
+    "rain-tank-12h": {
+     "peak_bias": 138.72989520711423,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 24.464691854739236,
+     "days": 5
+    },
+    "rain-tank-elevation": {
+     "peak_bias": 43.38352304981727,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 16.43773619821479,
+     "days": 5
+    },
+    "rain-tank-equal": {
+     "peak_bias": 43.15045740283084,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 16.369068636423975,
+     "days": 5
+    },
+    "rain-tank-mapped": {
+     "peak_bias": 104.77524982061705,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 20.966999793803453,
+     "days": 5
+    },
+    "rain-tank-vary": {
+     "peak_bias": 70.32926994858447,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 18.00171825295013,
+     "days": 5
+    },
+    "route-blend": {
+     "peak_bias": -28.37982556492743,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.2988299123762115,
+     "days": 5
+    },
+    "route-carry": {
+     "peak_bias": -28.37982556492743,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.2988299123762115,
+     "days": 5
+    },
+    "route-fitted": {
+     "peak_bias": -28.37982556492743,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.2988299123762115,
+     "days": 5
+    },
+    "route-max": {
+     "peak_bias": -28.37982556492743,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.2988299123762115,
+     "days": 5
+    },
+    "route-quiet": {
+     "peak_bias": -28.37982556492743,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.2988299123762115,
+     "days": 5
+    },
+    "route-sum": {
+     "peak_bias": -28.37982556492743,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.2988299123762115,
+     "days": 5
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 5
+    }
+   },
+   "BND": {
+    "hefs": {
+     "peak_error_hours": -6,
+     "peak": 1134.7435419974097,
+     "available_hours": 120,
+     "rmse": 176.47735726677482,
+     "lead_to_peak_at_source_h": 20.93638888888889,
+     "lead_to_peak_at_launch_h": 6
+    },
+    "det": {
+     "peak_error_hours": -6,
+     "peak": 1196.2038416830158,
+     "available_hours": 120,
+     "rmse": 163.11849741700254,
+     "lead_to_peak_at_source_h": 21.36138888888889,
+     "lead_to_peak_at_launch_h": 6
+    },
+    "NOAA-det": {
+     "peak_bias": -168.6529909410856,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 23.441143888702836,
+     "days": 5
+    },
+    "NOAA-mean": {
+     "peak_bias": -166.99460328989085,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 31.141614336271132,
+     "days": 5
+    },
+    "NOAA-median": {
+     "peak_bias": -253.24375338244795,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 10.7989311355428,
+     "days": 5
+    },
+    "adjust-anchor": {
+     "peak_bias": -165.9138485610821,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 31.23499154484021,
+     "days": 5
+    },
+    "adjust-base": {
+     "peak_bias": -122.03989599703254,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 43.67003679055189,
+     "days": 5
+    },
+    "adjust-gradual": {
+     "peak_bias": -126.61602109551768,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 41.1242949528963,
+     "days": 5
+    },
+    "adjust-ratio": {
+     "peak_bias": -153.30563161005682,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 33.02144859603145,
+     "days": 5
+    },
+    "hold": {
+     "peak_bias": 501.2081846784,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 422.2789391617229,
+     "days": 5
+    },
+    "hybrid-geometric": {
+     "peak_bias": -51.201143004376604,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 55.07574038352564,
+     "days": 5
+    },
+    "hybrid-half": {
+     "peak_bias": -42.49788001495756,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 57.67272262833976,
+     "days": 5
+    },
+    "hybrid-state": {
+     "peak_bias": -121.80112192551064,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 40.77265615514746,
+     "days": 5
+    },
+    "prior": {
+     "peak_bias": -223.7030880768,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 109.11726933147652,
+     "days": 5
+    },
+    "rain-centroid": {
+     "peak_bias": -57.887882545889056,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 44.494034024649785,
+     "days": 5
+    },
+    "rain-committee-mean": {
+     "peak_bias": 81.99884325997573,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 84.20383092040842,
+     "days": 5
+    },
+    "rain-committee-median": {
+     "peak_bias": 82.85829081023246,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 82.99803677582172,
+     "days": 5
+    },
+    "rain-curve59.2": {
+     "peak_bias": -247.4382498238001,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 12.071278371376788,
+     "days": 5
+    },
+    "rain-curve77": {
+     "peak_bias": -64.671908939064,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 95.3024612531828,
+     "days": 5
+    },
+    "rain-curve89.3": {
+     "peak_bias": 233.58392087343498,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 189.3764707485266,
+     "days": 5
+    },
+    "rain-dynamic": {
+     "peak_bias": 229.84539877350778,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 100.09954077817615,
+     "days": 5
+    },
+    "rain-linear": {
+     "peak_bias": -46.14595675105181,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 47.02678242188592,
+     "days": 5
+    },
+    "rain-linear-12h": {
+     "peak_bias": 300.51437814761323,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 70.98441381375862,
+     "days": 5
+    },
+    "rain-linear-elevation": {
+     "peak_bias": -62.55247395334197,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 41.27135489852826,
+     "days": 5
+    },
+    "rain-linear-equal": {
+     "peak_bias": -63.124663331415604,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 41.11662205886649,
+     "days": 5
+    },
+    "rain-linear-mapped": {
+     "peak_bias": 206.2236807591256,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 60.74877096298761,
+     "days": 5
+    },
+    "rain-linear-vary": {
+     "peak_bias": 95.6340618446992,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 50.90978938400745,
+     "days": 5
+    },
+    "rain-shape-joint": {
+     "peak_bias": -13.306470337779388,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 105.37764505959817,
+     "days": 5
+    },
+    "rain-shape-mean": {
+     "peak_bias": -17.46779117859387,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 97.64809208897375,
+     "days": 5
+    },
+    "rain-shape-median": {
+     "peak_bias": -14.679460884239461,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 76.44943339017509,
+     "days": 5
+    },
+    "rain-shape-volume": {
+     "peak_bias": 23.109694719994877,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 99.73960837121466,
+     "days": 5
+    },
+    "rain-tank": {
+     "peak_bias": 121.18623629745218,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 89.94939211035705,
+     "days": 5
+    },
+    "rain-tank-12h": {
+     "peak_bias": 565.5982610798304,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 102.50316457438063,
+     "days": 5
+    },
+    "rain-tank-elevation": {
+     "peak_bias": 87.8435555536845,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 79.08098972341233,
+     "days": 5
+    },
+    "rain-tank-equal": {
+     "peak_bias": 86.70625512249183,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 78.81164414640068,
+     "days": 5
+    },
+    "rain-tank-mapped": {
+     "peak_bias": 403.8229605418886,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 84.87946852115968,
+     "days": 5
+    },
+    "rain-tank-vary": {
+     "peak_bias": 170.34203218151185,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 63.41802700148185,
+     "days": 5
+    },
+    "route-blend": {
+     "peak_bias": 102.19528279287317,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 64.0829310806777,
+     "days": 5
+    },
+    "route-carry": {
+     "peak_bias": -132.43591515523713,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 75.60029224547834,
+     "days": 5
+    },
+    "route-fitted": {
+     "peak_bias": -185.16632533046163,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 34.08979508625054,
+     "days": 5
+    },
+    "route-max": {
+     "peak_bias": -185.16632533046163,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 34.08979508625054,
+     "days": 5
+    },
+    "route-quiet": {
+     "peak_bias": -143.4711796879991,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 32.74385294865965,
+     "days": 5
+    },
+    "route-sum": {
+     "peak_bias": -384.46514592353685,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -16.893633125594064,
+     "days": 5
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 5
+    }
+   }
+  },
+  "20241125": {
+   "Cow": {
+    "hefs": {
+     "peak_error_hours": -2,
+     "peak": 191.83395100065619,
+     "available_hours": 48,
+     "rmse": 34.484850308468,
+     "lead_to_peak_at_source_h": 16.80972222222222,
+     "lead_to_peak_at_launch_h": 2
+    },
+    "det": {
+     "peak_error_hours": -2,
+     "peak": 171.46048829382144,
+     "available_hours": 48,
+     "rmse": 19.34524196455424,
+     "lead_to_peak_at_source_h": 18.355555555555554,
+     "lead_to_peak_at_launch_h": 2
+    },
+    "NOAA-det": {
+     "peak_bias": 14.585736309759369,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 3.1428515770889214,
+     "days": 2
+    },
+    "NOAA-mean": {
+     "peak_bias": 39.74937761123242,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.90075659467163,
+     "days": 2
+    },
+    "NOAA-median": {
+     "peak_bias": 27.544127043248622,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.547096742167163,
+     "days": 2
+    },
+    "adjust-anchor": {
+     "peak_bias": 39.83433798324681,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.908097170813673,
+     "days": 2
+    },
+    "adjust-base": {
+     "peak_bias": 43.28336044155448,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.443888717872656,
+     "days": 2
+    },
+    "adjust-gradual": {
+     "peak_bias": 42.923621751185564,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.371523363465689,
+     "days": 2
+    },
+    "adjust-ratio": {
+     "peak_bias": 47.30076807008639,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 6.7206529963267805,
+     "days": 2
+    },
+    "hold": {
+     "peak_bias": -53.8020085248,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -4.061315405611008,
+     "days": 2
+    },
+    "prior": {
+     "peak_bias": -5.94653778432,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.208109938343936,
+     "days": 2
+    },
+    "route-blend": {
+     "peak_bias": 39.74937761123242,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.90075659467163,
+     "days": 2
+    },
+    "route-carry": {
+     "peak_bias": 39.74937761123242,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.90075659467163,
+     "days": 2
+    },
+    "route-fitted": {
+     "peak_bias": 39.74937761123242,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.90075659467163,
+     "days": 2
+    },
+    "route-max": {
+     "peak_bias": 39.74937761123242,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.90075659467163,
+     "days": 2
+    },
+    "route-quiet": {
+     "peak_bias": 39.74937761123242,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.90075659467163,
+     "days": 2
+    },
+    "route-sum": {
+     "peak_bias": 39.74937761123242,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.90075659467163,
+     "days": 2
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 2
+    }
+   },
+   "Cottonwood": {
+    "hefs": {
+     "peak_error_hours": -1,
+     "peak": 101.24200033365888,
+     "available_hours": 48,
+     "rmse": 18.612616941728582,
+     "lead_to_peak_at_source_h": 18.80972222222222,
+     "lead_to_peak_at_launch_h": 4
+    },
+    "det": {
+     "peak_error_hours": -1,
+     "peak": 101.46011084453376,
+     "available_hours": 48,
+     "rmse": 17.590950079761967,
+     "lead_to_peak_at_source_h": 20.355555555555554,
+     "lead_to_peak_at_launch_h": 4
+    },
+    "NOAA-det": {
+     "peak_bias": 19.67794303371263,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 1.68540715588243,
+     "days": 2
+    },
+    "NOAA-mean": {
+     "peak_bias": 22.65165491290457,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.1345399723510496,
+     "days": 2
+    },
+    "NOAA-median": {
+     "peak_bias": 18.074354111864643,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 1.555603070906862,
+     "days": 2
+    },
+    "adjust-anchor": {
+     "peak_bias": 22.81391142710057,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.1485589351775842,
+     "days": 2
+    },
+    "adjust-base": {
+     "peak_bias": 29.400821867816,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 3.1718085596817858,
+     "days": 2
+    },
+    "adjust-gradual": {
+     "peak_bias": 28.71379632241463,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 3.0336058908817654,
+     "days": 2
+    },
+    "adjust-ratio": {
+     "peak_bias": 28.874703308319432,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.826143980392635,
+     "days": 2
+    },
+    "hold": {
+     "peak_bias": 2.8316846592000005,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 1.614739860062208,
+     "days": 2
+    },
+    "prior": {
+     "peak_bias": 25.768330398720003,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 5.578192243851265,
+     "days": 2
+    },
+    "route-blend": {
+     "peak_bias": 22.65165491290457,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.1345399723510496,
+     "days": 2
+    },
+    "route-carry": {
+     "peak_bias": 22.65165491290457,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.1345399723510496,
+     "days": 2
+    },
+    "route-fitted": {
+     "peak_bias": 22.65165491290457,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.1345399723510496,
+     "days": 2
+    },
+    "route-max": {
+     "peak_bias": 22.65165491290457,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.1345399723510496,
+     "days": 2
+    },
+    "route-quiet": {
+     "peak_bias": 22.65165491290457,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.1345399723510496,
+     "days": 2
+    },
+    "route-sum": {
+     "peak_bias": 22.65165491290457,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.1345399723510496,
+     "days": 2
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 2
+    }
+   },
+   "Battle": {
+    "hefs": {
+     "peak_error_hours": -10,
+     "peak": 44.16050196339421,
+     "available_hours": 48,
+     "rmse": 16.404786136779684,
+     "lead_to_peak_at_source_h": 24.80972222222222,
+     "lead_to_peak_at_launch_h": 10
+    },
+    "det": {
+     "peak_error_hours": -10,
+     "peak": 40.98637009419264,
+     "available_hours": 48,
+     "rmse": 13.557241317637104,
+     "lead_to_peak_at_source_h": 26.355555555555554,
+     "lead_to_peak_at_launch_h": 10
+    },
+    "NOAA-det": {
+     "peak_bias": 14.694048247973768,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.306835305638872,
+     "days": 2
+    },
+    "NOAA-mean": {
+     "peak_bias": 19.182085821323476,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.7573691573005794,
+     "days": 2
+    },
+    "NOAA-median": {
+     "peak_bias": 15.39396990361152,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.385443268214115,
+     "days": 2
+    },
+    "adjust-anchor": {
+     "peak_bias": 19.210992602219477,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.759866703169994,
+     "days": 2
+    },
+    "adjust-base": {
+     "peak_bias": 20.38448247925043,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.9421635609819834,
+     "days": 2
+    },
+    "adjust-gradual": {
+     "peak_bias": 20.262085563420698,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.9175420887037182,
+     "days": 2
+    },
+    "adjust-ratio": {
+     "peak_bias": 20.238299783461244,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.8766440148126837,
+     "days": 2
+    },
+    "hold": {
+     "peak_bias": 0.28316846591999933,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.32050139646689285,
+     "days": 2
+    },
+    "prior": {
+     "peak_bias": 7.022577954815997,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 1.4850713561481212,
+     "days": 2
+    },
+    "route-blend": {
+     "peak_bias": 19.182085821323476,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.7573691573005794,
+     "days": 2
+    },
+    "route-carry": {
+     "peak_bias": 19.182085821323476,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.7573691573005794,
+     "days": 2
+    },
+    "route-fitted": {
+     "peak_bias": 19.182085821323476,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.7573691573005794,
+     "days": 2
+    },
+    "route-max": {
+     "peak_bias": 19.182085821323476,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.7573691573005794,
+     "days": 2
+    },
+    "route-quiet": {
+     "peak_bias": 19.182085821323476,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.7573691573005794,
+     "days": 2
+    },
+    "route-sum": {
+     "peak_bias": 19.182085821323476,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 2.7573691573005794,
+     "days": 2
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 2
+    }
+   },
+   "BND": {
+    "hefs": {
+     "peak_error_hours": -5,
+     "peak": 620.3581191930691,
+     "available_hours": 48,
+     "rmse": 114.4996014863979,
+     "lead_to_peak_at_source_h": 20.80972222222222,
+     "lead_to_peak_at_launch_h": 6
+    },
+    "det": {
+     "peak_error_hours": -6,
+     "peak": 591.7685749327411,
+     "available_hours": 48,
+     "rmse": 84.23321126387918,
+     "lead_to_peak_at_source_h": 22.355555555555554,
+     "lead_to_peak_at_launch_h": 6
+    },
+    "NOAA-det": {
+     "peak_bias": 94.61227143056254,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 11.974650853569619,
+     "days": 2
+    },
+    "NOAA-mean": {
+     "peak_bias": 140.5209369793822,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 17.520465959978278,
+     "days": 2
+    },
+    "NOAA-median": {
+     "peak_bias": 101.68194384086678,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 13.024665010362904,
+     "days": 2
+    },
+    "adjust-anchor": {
+     "peak_bias": 140.67993902266778,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 17.53420373651815,
+     "days": 2
+    },
+    "adjust-base": {
+     "peak_bias": 147.13473206566312,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 18.536929463085023,
+     "days": 2
+    },
+    "adjust-gradual": {
+     "peak_bias": 146.46148658119353,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 18.40149880357891,
+     "days": 2
+    },
+    "adjust-ratio": {
+     "peak_bias": 145.94069563936444,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 18.110299784290614,
+     "days": 2
+    },
+    "hold": {
+     "peak_bias": -76.45548579839999,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -3.6698633183231966,
+     "days": 2
+    },
+    "prior": {
+     "peak_bias": 31.148531251199984,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 14.92411082784768,
+     "days": 2
+    },
+    "route-blend": {
+     "peak_bias": -31.892590253540448,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 3.645422036733481,
+     "days": 2
+    },
+    "route-carry": {
+     "peak_bias": 94.12595559088595,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 12.990699982428705,
+     "days": 2
+    },
+    "route-fitted": {
+     "peak_bias": 85.25899706118236,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 10.993823245840009,
+     "days": 2
+    },
+    "route-max": {
+     "peak_bias": 85.25899706118236,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 10.993823245840003,
+     "days": 2
+    },
+    "route-quiet": {
+     "peak_bias": 34.24254661902978,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 4.390716147645995,
+     "days": 2
+    },
+    "route-sum": {
+     "peak_bias": -3.6222730498675446,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": -1.0218475851318962,
+     "days": 2
+    },
+    "observed": {
+     "peak_bias": 0.0,
+     "max_day_offset": 0,
+     "volume_bias_Mm3": 0.0,
+     "days": 2
+    }
+   }
+  }
+ }
+}

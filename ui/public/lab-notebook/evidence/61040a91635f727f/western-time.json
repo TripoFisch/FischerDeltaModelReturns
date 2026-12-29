@@ -1,0 +1,1906 @@
+{
+ "cases": {
+  "aug19": {
+   "proof": {
+    "control_max_ft": {
+     "NSL": 8.881784197001252e-16,
+     "CSE": 8.881784197001252e-16
+    },
+    "locations_ft": {
+     "MAL": [
+      437,
+      9033.0
+     ],
+     "GZL": [
+      572,
+      11607.0
+     ],
+     "HUN": [
+      528,
+      1220.0
+     ],
+     "BDL": [
+      517,
+      7876.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ]
+    }
+   },
+   "sha256": {
+    "aug19-west-E-stage.json": "56a068f2efee9a688d727bc5ba2ea615de8de6b04b43b6520248e4157da4e36a",
+    "aug19-west-E-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "aug19-west-H-stage.json": "4fe3715b442285a4e59740d2280be9deb435af653d151decfe05d741f0cf1899",
+    "aug19-west-H-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+   },
+   "E": {
+    "gauges": {
+     "MAL": {
+      "n": 1344,
+      "minutes": -0.47949549108203254,
+      "amp_ratio": 0.8787233028322975,
+      "demeaned_rmse_ft": 0.15305747703276396
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 1344,
+      "minutes": -0.5643028201099036,
+      "amp_ratio": 1.0586189481220143,
+      "demeaned_rmse_ft": 0.12925904209952715
+     },
+     "BDL": {
+      "n": 1344,
+      "minutes": -16.25117495887629,
+      "amp_ratio": 1.0472081481631672,
+      "demeaned_rmse_ft": 0.23799236065657803
+     },
+     "NSL": {
+      "n": 1344,
+      "minutes": -26.341221976653717,
+      "amp_ratio": 0.9654097797400237,
+      "demeaned_rmse_ft": 0.4082239654354276
+     },
+     "marsh_side": {
+      "n": 1344,
+      "minutes": -26.047176136584874,
+      "amp_ratio": 0.974560905903885,
+      "demeaned_rmse_ft": 0.38863251871559384
+     },
+     "CSE": {
+      "n": 1344,
+      "minutes": -3.406299234872216,
+      "amp_ratio": 0.9936926203371211,
+      "demeaned_rmse_ft": 0.0930299669194517
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 600,
+      "observed_min": 31.485392932520263,
+      "simulated_min": 32.337815738272575,
+      "added_miss_min": 0.8524228057523118
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 600,
+      "observed_min": 16.89033889318384,
+      "simulated_min": 17.294457790443023,
+      "added_miss_min": 0.40411889725918115
+     },
+     "MAL_CSE": {
+      "n": 1344,
+      "observed_min": 21.432863676425736,
+      "simulated_min": 18.506059932635555,
+      "added_miss_min": -2.926803743790181
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 1344,
+      "observed_min": 24.936559239372922,
+      "simulated_min": 9.249687100606533,
+      "added_miss_min": -15.68687213876639
+     },
+     "HUN_NSL": {
+      "n": 1344,
+      "observed_min": 49.154019076723024,
+      "simulated_min": 23.377099920179212,
+      "added_miss_min": -25.776919156543812
+     },
+     "BDL_NSL": {
+      "n": 1344,
+      "observed_min": 24.217459837350106,
+      "simulated_min": 14.127412819572678,
+      "added_miss_min": -10.090047017777428
+     },
+     "BDL_marsh_side": {
+      "n": 1344,
+      "observed_min": 27.12309504507113,
+      "simulated_min": 17.327093867362546,
+      "added_miss_min": -9.796001177708582
+     },
+     "NSL_marsh_side": {
+      "n": 1344,
+      "observed_min": 2.9056352077210206,
+      "simulated_min": 3.1996810477898654,
+      "added_miss_min": 0.2940458400688448
+     },
+     "CSE_NSL": {
+      "n": 1344,
+      "observed_min": 12.914316061723659,
+      "simulated_min": -10.020606680057845,
+      "added_miss_min": -22.934922741781506
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "BDL_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   },
+   "H": {
+    "gauges": {
+     "MAL": {
+      "n": 336,
+      "minutes": -0.47347304442919314,
+      "amp_ratio": 0.8781843035666175,
+      "demeaned_rmse_ft": 0.15266659836289181
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 336,
+      "minutes": -0.6532744822428886,
+      "amp_ratio": 1.0581880687986154,
+      "demeaned_rmse_ft": 0.12921586512940778
+     },
+     "BDL": {
+      "n": 336,
+      "minutes": -16.1920033478409,
+      "amp_ratio": 1.0479094883417583,
+      "demeaned_rmse_ft": 0.23794750071124096
+     },
+     "NSL": {
+      "n": 336,
+      "minutes": -26.223619355561123,
+      "amp_ratio": 0.96542647671117,
+      "demeaned_rmse_ft": 0.40724512458684303
+     },
+     "marsh_side": {
+      "n": 336,
+      "minutes": -26.165158851145808,
+      "amp_ratio": 0.9750118950821606,
+      "demeaned_rmse_ft": 0.3907181456635463
+     },
+     "CSE": {
+      "n": 336,
+      "minutes": -3.4751753292636005,
+      "amp_ratio": 0.9941611252247422,
+      "demeaned_rmse_ft": 0.09351114158598643
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 300,
+      "observed_min": 31.560311004685882,
+      "simulated_min": 32.3073540326076,
+      "added_miss_min": 0.7470430279217162
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 300,
+      "observed_min": 16.89853928668234,
+      "simulated_min": 17.027660905134844,
+      "added_miss_min": 0.1291216184525048
+     },
+     "MAL_CSE": {
+      "n": 336,
+      "observed_min": 21.469727143385096,
+      "simulated_min": 18.46802485855074,
+      "added_miss_min": -3.001702284834355
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 336,
+      "observed_min": 24.77476843290068,
+      "simulated_min": 9.236039567302667,
+      "added_miss_min": -15.538728865598012
+     },
+     "HUN_NSL": {
+      "n": 336,
+      "observed_min": 49.04506396796638,
+      "simulated_min": 23.474719094648194,
+      "added_miss_min": -25.570344873318184
+     },
+     "BDL_NSL": {
+      "n": 336,
+      "observed_min": 24.270295535065692,
+      "simulated_min": 14.238679527345527,
+      "added_miss_min": -10.031616007720165
+     },
+     "BDL_marsh_side": {
+      "n": 336,
+      "observed_min": 27.314903626578243,
+      "simulated_min": 17.341748123273383,
+      "added_miss_min": -9.97315550330486
+     },
+     "NSL_marsh_side": {
+      "n": 336,
+      "observed_min": 3.0446080915125444,
+      "simulated_min": 3.1030685959278568,
+      "added_miss_min": 0.058460504415312364
+     },
+     "CSE_NSL": {
+      "n": 336,
+      "observed_min": 12.863873153129838,
+      "simulated_min": -9.884570873167684,
+      "added_miss_min": -22.74844402629752
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "BDL_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   }
+  },
+  "sep03": {
+   "proof": {
+    "control_max_ft": {
+     "NSL": 8.881784197001252e-16,
+     "CSE": 8.881784197001252e-16
+    },
+    "locations_ft": {
+     "MAL": [
+      437,
+      9033.0
+     ],
+     "GZL": [
+      572,
+      11607.0
+     ],
+     "HUN": [
+      528,
+      1220.0
+     ],
+     "BDL": [
+      517,
+      7876.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ]
+    }
+   },
+   "sha256": {
+    "sep03-west-E-stage.json": "3a48282e0d5749e47281b4475d7d821d551c0e6e3c6be0b354e8aa59f86ebee8",
+    "sep03-west-E-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "sep03-west-H-stage.json": "a09edbed60d802e6b34e765b92ca238d38852dce30458e9e96510eb9907c2a75",
+    "sep03-west-H-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+   },
+   "E": {
+    "gauges": {
+     "MAL": {
+      "n": 1344,
+      "minutes": -1.0060809582007928,
+      "amp_ratio": 0.8922161466657913,
+      "demeaned_rmse_ft": 0.14935719527594063
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 1344,
+      "minutes": -0.015727097445416442,
+      "amp_ratio": 1.0699827053530335,
+      "demeaned_rmse_ft": 0.14667184920564857
+     },
+     "BDL": {
+      "n": 1344,
+      "minutes": -15.574680466937046,
+      "amp_ratio": 1.077983157745439,
+      "demeaned_rmse_ft": 0.270210990491573
+     },
+     "NSL": {
+      "n": 1344,
+      "minutes": -25.216227534448738,
+      "amp_ratio": 1.0483366974411616,
+      "demeaned_rmse_ft": 0.44097246446309174
+     },
+     "marsh_side": {
+      "n": 1344,
+      "minutes": -24.598067070555494,
+      "amp_ratio": 1.0686595892305821,
+      "demeaned_rmse_ft": 0.4155255007012726
+     },
+     "CSE": {
+      "n": 1344,
+      "minutes": -4.586253764675246,
+      "amp_ratio": 1.0077430618996086,
+      "demeaned_rmse_ft": 0.09221895289819268
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 632,
+      "observed_min": 31.300961159112816,
+      "simulated_min": 31.692816790666555,
+      "added_miss_min": 0.3918556315537387
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 632,
+      "observed_min": 16.76677131660214,
+      "simulated_min": 18.352661202385164,
+      "added_miss_min": 1.5858898857830255
+     },
+     "MAL_CSE": {
+      "n": 1344,
+      "observed_min": 21.610767173286206,
+      "simulated_min": 18.030594366811755,
+      "added_miss_min": -3.580172806474451
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 1344,
+      "observed_min": 24.868688625231,
+      "simulated_min": 9.309735255739374,
+      "added_miss_min": -15.558953369491627
+     },
+     "HUN_NSL": {
+      "n": 1344,
+      "observed_min": 46.97137730590347,
+      "simulated_min": 21.770876868900146,
+      "added_miss_min": -25.20050043700332
+     },
+     "BDL_NSL": {
+      "n": 1344,
+      "observed_min": 22.102688680672465,
+      "simulated_min": 12.46114161316077,
+      "added_miss_min": -9.641547067511695
+     },
+     "BDL_marsh_side": {
+      "n": 1344,
+      "observed_min": 23.883922247590665,
+      "simulated_min": 14.860535643972213,
+      "added_miss_min": -9.023386603618452
+     },
+     "NSL_marsh_side": {
+      "n": 1344,
+      "observed_min": 1.7812335669181996,
+      "simulated_min": 2.399394030811442,
+      "added_miss_min": 0.6181604638932423
+     },
+     "CSE_NSL": {
+      "n": 1344,
+      "observed_min": 10.875648018146155,
+      "simulated_min": -9.754325751627336,
+      "added_miss_min": -20.629973769773493
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "BDL_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   },
+   "H": {
+    "gauges": {
+     "MAL": {
+      "n": 336,
+      "minutes": -1.0759598942830522,
+      "amp_ratio": 0.8926275669614517,
+      "demeaned_rmse_ft": 0.14700010680315453
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 336,
+      "minutes": -0.0656862161679322,
+      "amp_ratio": 1.0702927789350267,
+      "demeaned_rmse_ft": 0.14666377432141678
+     },
+     "BDL": {
+      "n": 336,
+      "minutes": -15.564485040967865,
+      "amp_ratio": 1.0778303017331117,
+      "demeaned_rmse_ft": 0.2704256032201316
+     },
+     "NSL": {
+      "n": 336,
+      "minutes": -25.432131678530904,
+      "amp_ratio": 1.0499536829277858,
+      "demeaned_rmse_ft": 0.44130628784654047
+     },
+     "marsh_side": {
+      "n": 336,
+      "minutes": -24.553677774385747,
+      "amp_ratio": 1.0688162159333503,
+      "demeaned_rmse_ft": 0.41305355863125887
+     },
+     "CSE": {
+      "n": 336,
+      "minutes": -4.511509898215108,
+      "amp_ratio": 1.0076069510067547,
+      "demeaned_rmse_ft": 0.09188139751168645
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 318,
+      "observed_min": 31.602859950591547,
+      "simulated_min": 31.843417401165805,
+      "added_miss_min": 0.24055745057425781
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 318,
+      "observed_min": 16.974044898841218,
+      "simulated_min": 18.420830342524003,
+      "added_miss_min": 1.446785443682785
+     },
+     "MAL_CSE": {
+      "n": 336,
+      "observed_min": 21.548333811717544,
+      "simulated_min": 18.112783807785487,
+      "added_miss_min": -3.4355500039320575
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 336,
+      "observed_min": 24.8444020674382,
+      "simulated_min": 9.345603242638262,
+      "added_miss_min": -15.498798824799938
+     },
+     "HUN_NSL": {
+      "n": 336,
+      "observed_min": 47.10198326140154,
+      "simulated_min": 21.735537799038582,
+      "added_miss_min": -25.36644546236296
+     },
+     "BDL_NSL": {
+      "n": 336,
+      "observed_min": 22.257581193963354,
+      "simulated_min": 12.38993455640032,
+      "added_miss_min": -9.867646637563034
+     },
+     "BDL_marsh_side": {
+      "n": 336,
+      "observed_min": 23.978065178607196,
+      "simulated_min": 14.988872445189315,
+      "added_miss_min": -8.98919273341788
+     },
+     "NSL_marsh_side": {
+      "n": 336,
+      "observed_min": 1.7204839846438469,
+      "simulated_min": 2.5989378887889982,
+      "added_miss_min": 0.8784539041451513
+     },
+     "CSE_NSL": {
+      "n": 336,
+      "observed_min": 11.02525983492931,
+      "simulated_min": -9.895361945386481,
+      "added_miss_min": -20.92062178031579
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "BDL_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   }
+  },
+  "oct03": {
+   "proof": {
+    "control_max_ft": {
+     "NSL": 8.881784197001252e-16,
+     "CSE": 8.881784197001252e-16
+    },
+    "locations_ft": {
+     "MAL": [
+      437,
+      9033.0
+     ],
+     "GZL": [
+      572,
+      11607.0
+     ],
+     "HUN": [
+      528,
+      1220.0
+     ],
+     "BDL": [
+      517,
+      7876.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ]
+    }
+   },
+   "sha256": {
+    "oct03-west-E-stage.json": "96de7a6a65cb90fbbd8548642277becb98317cda1a4fb63bdc1b1db61c456eea",
+    "oct03-west-E-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "oct03-west-H-stage.json": "f843a5cd92416d1c2f263c50d14d13732917bcfbfe1184d852be570598334072",
+    "oct03-west-H-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+   },
+   "E": {
+    "gauges": {
+     "MAL": {
+      "n": 1344,
+      "minutes": -1.1498321313031097,
+      "amp_ratio": 0.9101585822708598,
+      "demeaned_rmse_ft": 0.13222448375286405
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 1344,
+      "minutes": -1.647092842676762,
+      "amp_ratio": 1.072223214649674,
+      "demeaned_rmse_ft": 0.14902395483870573
+     },
+     "BDL": {
+      "n": 1344,
+      "minutes": -16.893283223381797,
+      "amp_ratio": 1.0743708922799537,
+      "demeaned_rmse_ft": 0.27627271969141187
+     },
+     "NSL": {
+      "n": 1344,
+      "minutes": -21.701861348581385,
+      "amp_ratio": 1.0047113851345877,
+      "demeaned_rmse_ft": 0.3579890445675006
+     },
+     "marsh_side": {
+      "n": 1344,
+      "minutes": -20.01503127709756,
+      "amp_ratio": 1.017462638446689,
+      "demeaned_rmse_ft": 0.2649714860185366
+     },
+     "CSE": {
+      "n": 1344,
+      "minutes": -4.972867797956939,
+      "amp_ratio": 1.0263974736516248,
+      "demeaned_rmse_ft": 0.10301156624523526
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 672,
+      "observed_min": 31.208963778462014,
+      "simulated_min": 31.608219655967197,
+      "added_miss_min": 0.3992558775051833
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 672,
+      "observed_min": 16.277225472860675,
+      "simulated_min": 16.256389973318527,
+      "added_miss_min": -0.020835499542148028
+     },
+     "MAL_CSE": {
+      "n": 1344,
+      "observed_min": 21.820127856764074,
+      "simulated_min": 17.997092190110244,
+      "added_miss_min": -3.82303566665383
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 1344,
+      "observed_min": 24.74301617221247,
+      "simulated_min": 9.496825791507435,
+      "added_miss_min": -15.246190380705036
+     },
+     "HUN_NSL": {
+      "n": 1344,
+      "observed_min": 45.61591905669865,
+      "simulated_min": 25.561150550794025,
+      "added_miss_min": -20.054768505904626
+     },
+     "BDL_NSL": {
+      "n": 1344,
+      "observed_min": 20.87290288448618,
+      "simulated_min": 16.064324759286592,
+      "added_miss_min": -4.808578125199588
+     },
+     "BDL_marsh_side": {
+      "n": 1344,
+      "observed_min": 23.362828725589164,
+      "simulated_min": 20.241080671873405,
+      "added_miss_min": -3.121748053715759
+     },
+     "NSL_marsh_side": {
+      "n": 1344,
+      "observed_min": 2.4899258411029845,
+      "simulated_min": 4.176755912586809,
+      "added_miss_min": 1.6868300714838242
+     },
+     "CSE_NSL": {
+      "n": 1344,
+      "observed_min": 8.937019255742465,
+      "simulated_min": -7.791974294881981,
+      "added_miss_min": -16.728993550624445
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "BDL_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   },
+   "H": {
+    "gauges": {
+     "MAL": {
+      "n": 336,
+      "minutes": -1.1608366872539042,
+      "amp_ratio": 0.9096127318928834,
+      "demeaned_rmse_ft": 0.13470344704258033
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 336,
+      "minutes": -1.614043115779112,
+      "amp_ratio": 1.0719238035823775,
+      "demeaned_rmse_ft": 0.14905543458458922
+     },
+     "BDL": {
+      "n": 336,
+      "minutes": -16.9217699977513,
+      "amp_ratio": 1.0748898432966152,
+      "demeaned_rmse_ft": 0.27648220527961787
+     },
+     "NSL": {
+      "n": 336,
+      "minutes": -21.57762829356569,
+      "amp_ratio": 1.004676386060061,
+      "demeaned_rmse_ft": 0.3572401104193184
+     },
+     "marsh_side": {
+      "n": 336,
+      "minutes": -20.016611611224413,
+      "amp_ratio": 1.0171436536304235,
+      "demeaned_rmse_ft": 0.2646555497076784
+     },
+     "CSE": {
+      "n": 336,
+      "minutes": -4.9416190067088674,
+      "amp_ratio": 1.0256151127527655,
+      "demeaned_rmse_ft": 0.10221119667281266
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 336,
+      "observed_min": 31.144470127738224,
+      "simulated_min": 31.59278421463116,
+      "added_miss_min": 0.4483140868929354
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 336,
+      "observed_min": 16.262367259153546,
+      "simulated_min": 16.257474917521268,
+      "added_miss_min": -0.004892341632277919
+     },
+     "MAL_CSE": {
+      "n": 336,
+      "observed_min": 21.782418296200806,
+      "simulated_min": 18.001635976745845,
+      "added_miss_min": -3.7807823194549606
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 336,
+      "observed_min": 24.76506753739193,
+      "simulated_min": 9.45734065541974,
+      "added_miss_min": -15.307726881972188
+     },
+     "HUN_NSL": {
+      "n": 336,
+      "observed_min": 45.558224905694885,
+      "simulated_min": 25.5946397279083,
+      "added_miss_min": -19.963585177786584
+     },
+     "BDL_NSL": {
+      "n": 336,
+      "observed_min": 20.79315736830295,
+      "simulated_min": 16.13729907248856,
+      "added_miss_min": -4.65585829581439
+     },
+     "BDL_marsh_side": {
+      "n": 336,
+      "observed_min": 23.382820243215715,
+      "simulated_min": 20.2879786297426,
+      "added_miss_min": -3.0948416134731147
+     },
+     "NSL_marsh_side": {
+      "n": 336,
+      "observed_min": 2.5896628749127637,
+      "simulated_min": 4.150679557254042,
+      "added_miss_min": 1.5610166823412785
+     },
+     "CSE_NSL": {
+      "n": 336,
+      "observed_min": 8.893703740909391,
+      "simulated_min": -7.742305545947431,
+      "added_miss_min": -16.636009286856822
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "BDL_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   }
+  },
+  "oct18": {
+   "proof": {
+    "control_max_ft": {
+     "NSL": 1.7763568394002505e-15,
+     "CSE": 8.881784197001252e-16
+    },
+    "locations_ft": {
+     "MAL": [
+      437,
+      9033.0
+     ],
+     "GZL": [
+      572,
+      11607.0
+     ],
+     "HUN": [
+      528,
+      1220.0
+     ],
+     "BDL": [
+      517,
+      7876.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ]
+    }
+   },
+   "sha256": {
+    "oct18-west-E-stage.json": "ee257f74677f1fe0869bbe6c986b69d566924144c856276358a3959a0e021aa9",
+    "oct18-west-E-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "oct18-west-H-stage.json": "c923837da5fa1528f45e6372a0cbec2e0e9a7134dfe964284a706c09b40e436b",
+    "oct18-west-H-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+   },
+   "E": {
+    "gauges": {
+     "MAL": {
+      "n": 1343,
+      "minutes": -1.4031156800591353,
+      "amp_ratio": 0.917007847562951,
+      "demeaned_rmse_ft": 0.1184051243703521
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 1342,
+      "minutes": -2.3046405207695075,
+      "amp_ratio": 1.0742386251130407,
+      "demeaned_rmse_ft": 0.1481806880691476
+     },
+     "BDL": {
+      "n": 1343,
+      "minutes": -19.633291636159527,
+      "amp_ratio": 1.0736002176391892,
+      "demeaned_rmse_ft": 0.3023700647470919
+     },
+     "NSL": {
+      "n": 1343,
+      "minutes": -28.07762769875215,
+      "amp_ratio": 0.9873511356456136,
+      "demeaned_rmse_ft": 0.4450893816139577
+     },
+     "marsh_side": {
+      "n": 1343,
+      "minutes": -26.354821466116356,
+      "amp_ratio": 0.9883149831925568,
+      "demeaned_rmse_ft": 0.37876803979226553
+     },
+     "CSE": {
+      "n": 1343,
+      "minutes": -5.1525541200947504,
+      "amp_ratio": 1.0249753159859316,
+      "demeaned_rmse_ft": 0.09862483771305233
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 671,
+      "observed_min": 30.81607896083024,
+      "simulated_min": 31.486068082903802,
+      "added_miss_min": 0.669989122073563
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 671,
+      "observed_min": 16.44751194463042,
+      "simulated_min": 16.14019111029897,
+      "added_miss_min": -0.3073208343314491
+     },
+     "MAL_CSE": {
+      "n": 1343,
+      "observed_min": 21.944812302151853,
+      "simulated_min": 18.195373862116238,
+      "added_miss_min": -3.7494384400356147
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 1342,
+      "observed_min": 26.52407615830509,
+      "simulated_min": 9.193569932716896,
+      "added_miss_min": -17.330506225588195
+     },
+     "HUN_NSL": {
+      "n": 1342,
+      "observed_min": 49.391097118714356,
+      "simulated_min": 23.61750923631258,
+      "added_miss_min": -25.773587882401777
+     },
+     "BDL_NSL": {
+      "n": 1343,
+      "observed_min": 22.868537066060924,
+      "simulated_min": 14.424201003468303,
+      "added_miss_min": -8.44433606259262
+     },
+     "BDL_marsh_side": {
+      "n": 1343,
+      "observed_min": 24.559838695367883,
+      "simulated_min": 17.838308865411054,
+      "added_miss_min": -6.721529829956829
+     },
+     "NSL_marsh_side": {
+      "n": 1343,
+      "observed_min": 1.6913016293069567,
+      "simulated_min": 3.4141078619427514,
+      "added_miss_min": 1.7228062326357947
+     },
+     "CSE_NSL": {
+      "n": 1343,
+      "observed_min": 13.002386878531851,
+      "simulated_min": -9.922686700125547,
+      "added_miss_min": -22.925073578657397
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 1343,
+      "usable": 1343
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 1343,
+      "usable": 1342
+     },
+     "BDL_stage": {
+      "returned": 1343,
+      "usable": 1343
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   },
+   "H": {
+    "gauges": {
+     "MAL": {
+      "n": 335,
+      "minutes": -1.3269800272452805,
+      "amp_ratio": 0.9181035581268703,
+      "demeaned_rmse_ft": 0.11709530404001944
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 335,
+      "minutes": -2.3947314830286976,
+      "amp_ratio": 1.0743653276818066,
+      "demeaned_rmse_ft": 0.14755242277238742
+     },
+     "BDL": {
+      "n": 335,
+      "minutes": -19.797359086926985,
+      "amp_ratio": 1.0753437249647566,
+      "demeaned_rmse_ft": 0.3029899627390052
+     },
+     "NSL": {
+      "n": 335,
+      "minutes": -28.11474753221861,
+      "amp_ratio": 0.9890226129855676,
+      "demeaned_rmse_ft": 0.4447189375756417
+     },
+     "marsh_side": {
+      "n": 335,
+      "minutes": -26.348276198612506,
+      "amp_ratio": 0.9875963341989602,
+      "demeaned_rmse_ft": 0.3783380462571685
+     },
+     "CSE": {
+      "n": 335,
+      "minutes": -5.298452087799508,
+      "amp_ratio": 1.0256291669343613,
+      "demeaned_rmse_ft": 0.09865088306741827
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 335,
+      "observed_min": 30.709204072076954,
+      "simulated_min": 31.301107790812964,
+      "added_miss_min": 0.5919037187360097
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 335,
+      "observed_min": 16.450650792817722,
+      "simulated_min": 15.974803055770314,
+      "added_miss_min": -0.4758477370474079
+     },
+     "MAL_CSE": {
+      "n": 335,
+      "observed_min": 22.131913184408464,
+      "simulated_min": 18.160441123854238,
+      "added_miss_min": -3.971472060554227
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 335,
+      "observed_min": 26.582683361818166,
+      "simulated_min": 9.18005575791988,
+      "added_miss_min": -17.40262760389829
+     },
+     "HUN_NSL": {
+      "n": 335,
+      "observed_min": 49.34571683326033,
+      "simulated_min": 23.62570078407042,
+      "added_miss_min": -25.720016049189912
+     },
+     "BDL_NSL": {
+      "n": 335,
+      "observed_min": 22.763033471442167,
+      "simulated_min": 14.44564502615054,
+      "added_miss_min": -8.317388445291627
+     },
+     "BDL_marsh_side": {
+      "n": 335,
+      "observed_min": 24.411341309280388,
+      "simulated_min": 17.860424197594867,
+      "added_miss_min": -6.550917111685521
+     },
+     "NSL_marsh_side": {
+      "n": 335,
+      "observed_min": 1.6483078378382228,
+      "simulated_min": 3.4147791714443283,
+      "added_miss_min": 1.7664713336061055
+     },
+     "CSE_NSL": {
+      "n": 335,
+      "observed_min": 12.955250369592688,
+      "simulated_min": -9.861045074826412,
+      "added_miss_min": -22.8162954444191
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 335,
+      "usable": 335
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 335,
+      "usable": 335
+     },
+     "BDL_stage": {
+      "returned": 335,
+      "usable": 335
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   }
+  },
+  "nov02": {
+   "proof": {
+    "control_max_ft": {
+     "NSL": 1.7763568394002505e-15,
+     "CSE": 8.881784197001252e-16
+    },
+    "locations_ft": {
+     "MAL": [
+      437,
+      9033.0
+     ],
+     "GZL": [
+      572,
+      11607.0
+     ],
+     "HUN": [
+      528,
+      1220.0
+     ],
+     "BDL": [
+      517,
+      7876.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ]
+    }
+   },
+   "sha256": {
+    "nov02-west-E-stage.json": "a21eecdc94d23bd305641474583a6c67b0975edf190ba5cbae23e323768897ee",
+    "nov02-west-E-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "nov02-west-H-stage.json": "67e55d66adeb87ebb75373acd3542ef3548577d66dcef1074fc000026cf5e708",
+    "nov02-west-H-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+   },
+   "E": {
+    "gauges": {
+     "MAL": {
+      "n": 1344,
+      "minutes": 0.21690528636527773,
+      "amp_ratio": 0.8891284640001799,
+      "demeaned_rmse_ft": 0.17914436631089733
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 1344,
+      "minutes": 0.7920057518144017,
+      "amp_ratio": 1.0838117637919324,
+      "demeaned_rmse_ft": 0.17397043986457292
+     },
+     "BDL": {
+      "n": 1344,
+      "minutes": -17.137735312402473,
+      "amp_ratio": 1.1042456889753187,
+      "demeaned_rmse_ft": 0.32228287985201776
+     },
+     "NSL": {
+      "n": 1344,
+      "minutes": -31.403902901891904,
+      "amp_ratio": 1.0941144005583365,
+      "demeaned_rmse_ft": 0.5522486288774793
+     },
+     "marsh_side": {
+      "n": 1344,
+      "minutes": -32.533306221683944,
+      "amp_ratio": 1.1331614324664383,
+      "demeaned_rmse_ft": 0.5856261224509451
+     },
+     "CSE": {
+      "n": 1344,
+      "minutes": -5.394540098086057,
+      "amp_ratio": 1.0219873748594472,
+      "demeaned_rmse_ft": 0.09793400613957684
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 672,
+      "observed_min": 29.069322594866616,
+      "simulated_min": 31.512669622563063,
+      "added_miss_min": 2.443347027696447
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 672,
+      "observed_min": 16.5335231600578,
+      "simulated_min": 19.388452311459638,
+      "added_miss_min": 2.854929151401837
+     },
+     "MAL_CSE": {
+      "n": 1344,
+      "observed_min": 23.840515456503923,
+      "simulated_min": 18.229070072052586,
+      "added_miss_min": -5.611445384451336
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 1344,
+      "observed_min": 27.068256685881817,
+      "simulated_min": 9.13851562166494,
+      "added_miss_min": -17.929741064216877
+     },
+     "HUN_NSL": {
+      "n": 1344,
+      "observed_min": 50.375835171668335,
+      "simulated_min": 18.17992651796202,
+      "added_miss_min": -32.19590865370631
+     },
+     "BDL_NSL": {
+      "n": 1344,
+      "observed_min": 23.307578485786514,
+      "simulated_min": 9.041410896297084,
+      "added_miss_min": -14.26616758948943
+     },
+     "BDL_marsh_side": {
+      "n": 1344,
+      "observed_min": 25.579699996057812,
+      "simulated_min": 10.184129086776343,
+      "added_miss_min": -15.395570909281469
+     },
+     "NSL_marsh_side": {
+      "n": 1344,
+      "observed_min": 2.272121510271297,
+      "simulated_min": 1.1427181904792605,
+      "added_miss_min": -1.1294033197920366
+     },
+     "CSE_NSL": {
+      "n": 1344,
+      "observed_min": 13.802446215125249,
+      "simulated_min": -12.2069165886806,
+      "added_miss_min": -26.00936280380585
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "BDL_stage": {
+      "returned": 1344,
+      "usable": 1344
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   },
+   "H": {
+    "gauges": {
+     "MAL": {
+      "n": 336,
+      "minutes": 0.2751713661165496,
+      "amp_ratio": 0.8899023290173436,
+      "demeaned_rmse_ft": 0.18014685769303526
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 336,
+      "minutes": 0.8373230988965756,
+      "amp_ratio": 1.0843652198960816,
+      "demeaned_rmse_ft": 0.17400228202716164
+     },
+     "BDL": {
+      "n": 336,
+      "minutes": -17.169659416313035,
+      "amp_ratio": 1.1039190157125405,
+      "demeaned_rmse_ft": 0.3227174959822928
+     },
+     "NSL": {
+      "n": 336,
+      "minutes": -31.50902170327289,
+      "amp_ratio": 1.0949901751951487,
+      "demeaned_rmse_ft": 0.5523846958321792
+     },
+     "marsh_side": {
+      "n": 336,
+      "minutes": -32.54668729743715,
+      "amp_ratio": 1.134779991392453,
+      "demeaned_rmse_ft": 0.5845485044568
+     },
+     "CSE": {
+      "n": 336,
+      "minutes": -5.460622009962734,
+      "amp_ratio": 1.0211021726858962,
+      "demeaned_rmse_ft": 0.097941409358619
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 336,
+      "observed_min": 29.067058797028597,
+      "simulated_min": 31.31862604098311,
+      "added_miss_min": 2.2515672439545114
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 336,
+      "observed_min": 16.43633120478247,
+      "simulated_min": 19.250050181517008,
+      "added_miss_min": 2.8137189767345383
+     },
+     "MAL_CSE": {
+      "n": 336,
+      "observed_min": 23.92387651471616,
+      "simulated_min": 18.188083138636877,
+      "added_miss_min": -5.7357933760792825
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 336,
+      "observed_min": 27.122700836472305,
+      "simulated_min": 9.115718321262694,
+      "added_miss_min": -18.00698251520961
+     },
+     "HUN_NSL": {
+      "n": 336,
+      "observed_min": 50.46956117787715,
+      "simulated_min": 18.123216375707685,
+      "added_miss_min": -32.34634480216946
+     },
+     "BDL_NSL": {
+      "n": 336,
+      "observed_min": 23.346860341404845,
+      "simulated_min": 9.00749805444499,
+      "added_miss_min": -14.339362286959854
+     },
+     "BDL_marsh_side": {
+      "n": 336,
+      "observed_min": 25.481535338629072,
+      "simulated_min": 10.10450745750496,
+      "added_miss_min": -15.377027881124112
+     },
+     "NSL_marsh_side": {
+      "n": 336,
+      "observed_min": 2.1346749972242254,
+      "simulated_min": 1.0970094030599686,
+      "added_miss_min": -1.0376655941642567
+     },
+     "CSE_NSL": {
+      "n": 336,
+      "observed_min": 13.914957070914868,
+      "simulated_min": -12.133442622395293,
+      "added_miss_min": -26.04839969331016
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "BDL_stage": {
+      "returned": 336,
+      "usable": 336
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   }
+  },
+  "nov19": {
+   "proof": {
+    "control_max_ft": {
+     "NSL": 1.7763568394002505e-15,
+     "CSE": 1.7763568394002505e-15
+    },
+    "locations_ft": {
+     "MAL": [
+      437,
+      9033.0
+     ],
+     "GZL": [
+      572,
+      11607.0
+     ],
+     "HUN": [
+      528,
+      1220.0
+     ],
+     "BDL": [
+      517,
+      7876.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ]
+    }
+   },
+   "sha256": {
+    "nov19-west-E-stage.json": "c5198bf8623b7b7efcfb14f1666b33b9d6648c3e8a7eeff7cc492467a2322b5a",
+    "nov19-west-E-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "nov19-west-H-stage.json": "99787e97709e94771067886ba4721512f9518a964e8fd68e17734a1de19a2450",
+    "nov19-west-H-support.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+   },
+   "E": {
+    "gauges": {
+     "MAL": {
+      "n": 1326,
+      "minutes": -8.038336832547957,
+      "amp_ratio": 0.8849568519873766,
+      "demeaned_rmse_ft": 0.3113468749745774
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 1326,
+      "minutes": -7.835375026084454,
+      "amp_ratio": 1.051119763382358,
+      "demeaned_rmse_ft": 0.3529990862230401
+     },
+     "BDL": {
+      "n": 1325,
+      "minutes": -26.947375125098358,
+      "amp_ratio": 1.0677451616052986,
+      "demeaned_rmse_ft": 0.5140828397094928
+     },
+     "NSL": {
+      "n": 1325,
+      "minutes": -37.94632955576636,
+      "amp_ratio": 1.0063454939139005,
+      "demeaned_rmse_ft": 0.6630490070886297
+     },
+     "marsh_side": {
+      "n": 1325,
+      "minutes": -37.582783490322576,
+      "amp_ratio": 1.0329419679188436,
+      "demeaned_rmse_ft": 0.6499316635096913
+     },
+     "CSE": {
+      "n": 1323,
+      "minutes": -11.322345217921264,
+      "amp_ratio": 1.0132975341428716,
+      "demeaned_rmse_ft": 0.32639516269536184
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 547,
+      "observed_min": 31.450944830124666,
+      "simulated_min": 31.526473993576243,
+      "added_miss_min": 0.07552916345157712
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 547,
+      "observed_min": 16.53021141832814,
+      "simulated_min": 16.57826191663339,
+      "added_miss_min": 0.04805049830525121
+     },
+     "MAL_CSE": {
+      "n": 1323,
+      "observed_min": 21.09612912251026,
+      "simulated_min": 17.855049041371995,
+      "added_miss_min": -3.2410800811382643
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 1325,
+      "observed_min": 28.113805079166273,
+      "simulated_min": 9.004576351452092,
+      "added_miss_min": -19.109228727714182
+     },
+     "HUN_NSL": {
+      "n": 1325,
+      "observed_min": 51.09167404262012,
+      "simulated_min": 20.987283308236552,
+      "added_miss_min": -30.104390734383568
+     },
+     "BDL_NSL": {
+      "n": 1324,
+      "observed_min": 22.965711641958755,
+      "simulated_min": 11.982746004565806,
+      "added_miss_min": -10.98296563739295
+     },
+     "BDL_marsh_side": {
+      "n": 1324,
+      "observed_min": 24.83506629990126,
+      "simulated_min": 14.186223644372678,
+      "added_miss_min": -10.648842655528583
+     },
+     "NSL_marsh_side": {
+      "n": 1324,
+      "observed_min": 1.8674965262842766,
+      "simulated_min": 2.2045916180104834,
+      "added_miss_min": 0.3370950917262068
+     },
+     "CSE_NSL": {
+      "n": 1323,
+      "observed_min": 14.568187215367814,
+      "simulated_min": -12.106472778712966,
+      "added_miss_min": -26.67465999408078
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 1328,
+      "usable": 1326
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 1328,
+      "usable": 1326
+     },
+     "BDL_stage": {
+      "returned": 1328,
+      "usable": 1325
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   },
+   "H": {
+    "gauges": {
+     "MAL": {
+      "n": 332,
+      "minutes": -7.813135207093445,
+      "amp_ratio": 0.8837979189295841,
+      "demeaned_rmse_ft": 0.312142561499957
+     },
+     "GZL": {
+      "n": 0
+     },
+     "HUN": {
+      "n": 332,
+      "minutes": -7.890682137598036,
+      "amp_ratio": 1.0501607446484826,
+      "demeaned_rmse_ft": 0.35227005654992055
+     },
+     "BDL": {
+      "n": 332,
+      "minutes": -26.96126113152737,
+      "amp_ratio": 1.0660880767021048,
+      "demeaned_rmse_ft": 0.513545129963436
+     },
+     "NSL": {
+      "n": 332,
+      "minutes": -38.10803486083536,
+      "amp_ratio": 1.007013248594743,
+      "demeaned_rmse_ft": 0.6624209947924061
+     },
+     "marsh_side": {
+      "n": 331,
+      "minutes": -37.53098363615188,
+      "amp_ratio": 1.0350415364501444,
+      "demeaned_rmse_ft": 0.6484121046250635
+     },
+     "CSE": {
+      "n": 332,
+      "minutes": -11.419355948340627,
+      "amp_ratio": 1.011906285417358,
+      "demeaned_rmse_ft": 0.32595122134915056
+     }
+    },
+    "differences": {
+     "port_MAL": {
+      "n": 275,
+      "observed_min": 31.076864134810656,
+      "simulated_min": 31.523291850587565,
+      "added_miss_min": 0.44642771577690965
+     },
+     "port_GZL": {
+      "n": 0
+     },
+     "port_HUN": {
+      "n": 275,
+      "observed_min": 16.511523792379045,
+      "simulated_min": 16.602631677779403,
+      "added_miss_min": 0.09110788540035841
+     },
+     "MAL_CSE": {
+      "n": 332,
+      "observed_min": 21.474150979028927,
+      "simulated_min": 17.867930237781746,
+      "added_miss_min": -3.6062207412471814
+     },
+     "GZL_HUN": {
+      "n": 0
+     },
+     "HUN_BDL": {
+      "n": 332,
+      "observed_min": 28.07441435931238,
+      "simulated_min": 9.003835365383049,
+      "added_miss_min": -19.07057899392933
+     },
+     "HUN_NSL": {
+      "n": 332,
+      "observed_min": 51.17626832097474,
+      "simulated_min": 20.95891559773742,
+      "added_miss_min": -30.217352723237322
+     },
+     "BDL_NSL": {
+      "n": 332,
+      "observed_min": 23.10185396166236,
+      "simulated_min": 11.955080232354371,
+      "added_miss_min": -11.14677372930799
+     },
+     "BDL_marsh_side": {
+      "n": 331,
+      "observed_min": 24.77341599588682,
+      "simulated_min": 14.168477417453563,
+      "added_miss_min": -10.604938578433256
+     },
+     "NSL_marsh_side": {
+      "n": 331,
+      "observed_min": 1.7004470762094894,
+      "simulated_min": 2.2341722084954507,
+      "added_miss_min": 0.5337251322859613
+     },
+     "CSE_NSL": {
+      "n": 332,
+      "observed_min": 14.574562901995103,
+      "simulated_min": -12.114116010499627,
+      "added_miss_min": -26.68867891249473
+     }
+    },
+    "support": {
+     "MAL_stage": {
+      "returned": 332,
+      "usable": 332
+     },
+     "GZL_stage": {
+      "returned": 0,
+      "usable": 0
+     },
+     "HUN_stage": {
+      "returned": 332,
+      "usable": 332
+     },
+     "BDL_stage": {
+      "returned": 332,
+      "usable": 332
+     },
+     "BDL_support": {
+      "returned": 0,
+      "usable": 0
+     }
+    }
+   }
+  }
+ },
+ "requests": {
+  "aug19-west-E-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=E&Start=2026-08-19T01%3A00&End=2026-09-02T01%3A00",
+  "aug19-west-E-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=E&Start=2026-08-19T01%3A00&End=2026-09-02T01%3A00",
+  "aug19-west-H-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=H&Start=2026-08-19T01%3A00&End=2026-09-02T01%3A00",
+  "aug19-west-H-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=H&Start=2026-08-19T01%3A00&End=2026-09-02T01%3A00",
+  "sep03-west-E-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=E&Start=2026-09-03T01%3A00&End=2026-09-17T01%3A00",
+  "sep03-west-E-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=E&Start=2026-09-03T01%3A00&End=2026-09-17T01%3A00",
+  "sep03-west-H-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=H&Start=2026-09-03T01%3A00&End=2026-09-17T01%3A00",
+  "sep03-west-H-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=H&Start=2026-09-03T01%3A00&End=2026-09-17T01%3A00",
+  "oct03-west-E-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=E&Start=2026-10-03T01%3A00&End=2026-10-17T01%3A00",
+  "oct03-west-E-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=E&Start=2026-10-03T01%3A00&End=2026-10-17T01%3A00",
+  "oct03-west-H-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=H&Start=2026-10-03T01%3A00&End=2026-10-17T01%3A00",
+  "oct03-west-H-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=H&Start=2026-10-03T01%3A00&End=2026-10-17T01%3A00",
+  "oct18-west-E-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=E&Start=2026-10-18T01%3A00&End=2026-11-01T01%3A00",
+  "oct18-west-E-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=E&Start=2026-10-18T01%3A00&End=2026-11-01T01%3A00",
+  "oct18-west-H-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=H&Start=2026-10-18T01%3A00&End=2026-11-01T01%3A00",
+  "oct18-west-H-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=H&Start=2026-10-18T01%3A00&End=2026-11-01T01%3A00",
+  "nov02-west-E-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-west-E-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-west-H-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=H&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-west-H-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=H&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov19-west-E-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-west-E-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-west-H-stage.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=GZL,HUN,BDL,MAL&SensorNums=1&dur_code=H&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-west-H-support.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BDL&SensorNums=100&dur_code=H&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00"
+ },
+ "E": {
+  "port_MAL": {
+   "windows": 6,
+   "observed_min": 31.254962468787415,
+   "simulated_min": 31.567346824771718,
+   "added_miss_min": 0.5346224997893732
+  },
+  "port_HUN": {
+   "windows": 6,
+   "observed_min": 16.53186728919297,
+   "simulated_min": 16.936359853538207,
+   "added_miss_min": 0.22608469778221618
+  },
+  "MAL_CSE": {
+   "windows": 6,
+   "observed_min": 21.71544751502514,
+   "simulated_min": 18.112984114464,
+   "added_miss_min": -3.664805623255033
+  },
+  "HUN_BDL": {
+   "windows": 6,
+   "observed_min": 25.730317698839006,
+   "simulated_min": 9.221628516661713,
+   "added_miss_min": -16.508689182177292
+  },
+  "HUN_NSL": {
+   "windows": 6,
+   "observed_min": 49.27255809771869,
+   "simulated_min": 22.57398839453968,
+   "added_miss_min": -25.775253519472795
+  },
+  "BDL_NSL": {
+   "windows": 6,
+   "observed_min": 22.91712435400984,
+   "simulated_min": 13.294277216366723,
+   "added_miss_min": -9.865797042644562
+  },
+  "BDL_marsh_side": {
+   "windows": 6,
+   "observed_min": 24.697452497634572,
+   "simulated_min": 16.09381475566738,
+   "added_miss_min": -9.409693890663517
+  },
+  "NSL_marsh_side": {
+   "windows": 6,
+   "observed_min": 2.0698090182777866,
+   "simulated_min": 2.799537539300654,
+   "added_miss_min": 0.47762777780972454
+  },
+  "CSE_NSL": {
+   "windows": 6,
+   "observed_min": 12.958351470127756,
+   "simulated_min": -9.971646690091696,
+   "added_miss_min": -22.92999816021945
+  }
+ },
+ "H": {
+  "port_MAL": {
+   "windows": 6,
+   "observed_min": 31.11066713127444,
+   "simulated_min": 31.55803803260936,
+   "added_miss_min": 0.5201089028144725
+  },
+  "port_HUN": {
+   "windows": 6,
+   "observed_min": 16.48108729259838,
+   "simulated_min": 16.815146291457125,
+   "added_miss_min": 0.11011475192643161
+  },
+  "MAL_CSE": {
+   "windows": 6,
+   "observed_min": 21.665376053959175,
+   "simulated_min": 18.136612465819862,
+   "added_miss_min": -3.693501530351071
+  },
+  "HUN_BDL": {
+   "windows": 6,
+   "observed_min": 25.713542714628183,
+   "simulated_min": 9.208047662611273,
+   "added_miss_min": -16.47067823474815
+  },
+  "HUN_NSL": {
+   "windows": 6,
+   "observed_min": 49.195390400613356,
+   "simulated_min": 22.605128446843388,
+   "added_miss_min": -25.64518046125405
+  },
+  "BDL_NSL": {
+   "windows": 6,
+   "observed_min": 22.932443716552264,
+   "simulated_min": 13.314307041872922,
+   "added_miss_min": -9.9496313226416
+  },
+  "BDL_marsh_side": {
+   "windows": 6,
+   "observed_min": 24.592378652583605,
+   "simulated_min": 16.16531028423135,
+   "added_miss_min": -9.48117411836137
+  },
+  "NSL_marsh_side": {
+   "windows": 6,
+   "observed_min": 1.9275794909340362,
+   "simulated_min": 2.8510032423584275,
+   "added_miss_min": 0.7060895182155563
+  },
+  "CSE_NSL": {
+   "windows": 6,
+   "observed_min": 12.909561761361264,
+   "simulated_min": -9.889966409277083,
+   "added_miss_min": -22.78236973535831
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "montezuma-western-path-20261229",
+  "title": "Is the marsh tide arriving too soon from the west?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The western-route timing error grows fastest between Hunter Cut and Beldon Landing. That station does report water level even though its expected conductivity series is empty.",
+  "results": [
+    "The measured 12.42-hour tide took a median 25.7 minutes from Hunter Cut to Beldon Landing. The matched DSM2 calculation gave 9.2 minutes. The modeled lead was 15.2–19.1 minutes on all six starts.",
+    "From Beldon Landing to National Steel the median observed delay was 22.9 minutes and the simulated delay 13.3 minutes. The relative error was 4.8–14.3 minutes early. From National Steel back to the marsh side of the gates the timing difference was within two minutes each time.",
+    "Port Chicago to Hunter Cut was within three minutes on each start. The hourly replay confirmed the quarter-hour pattern. Grizzly Bay did not return the requested level records. Every direct DSM2 extraction passed the National Steel and Collinsville identity check.",
+    "CDEC BDL reported no sensor 100 conductivity values in either requested duration. Its station table identifies sensor 324 for modern specific conductance. A separate registered test checks this code."
+  ],
+  "physics": "The tide arriving in the western slough is close in phase at Hunter Cut. The larger discrepancies grow along the marsh route. The pairwise delays measure wave timing and cannot be interpreted as water-particle travel times.",
+  "prediction": "The western route uses historical DSM2 hydraulic records only. Earlier Sturgeon checks agree closely at Collinsville and National Steel, but a copied western-stage error cannot be assigned to Sturgeon without an independent run.",
+  "decision": "Preserve the model clocks and test the intervening bends and marsh storage. Check the Beldon Landing conductivity code separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Matched all six western and eastern gauges where supported. Recorded missing GZL and BDL series and initiated the separate conductivity-code check."
+    }
+  ],
+  "question": "How does the observed tide through Grizzly Bay and Hunter Cut compare with the eastern route through Collinsville?",
+  "method": [
+    "Use the archived DSM2 instantaneous water levels and the same UTC pairing test as on the eastern route. Verify direct interpolation against previously archived traces."
+  ],
+  "measured": [
+    "Compare measured and simulated 12.42-hour delay between stations relative to both ends. Count station support before estimating any phases."
+  ],
+  "limitations": [
+    "This is a separate check on the matched historical DSM2 hydraulics. It cannot independently verify every Sturgeon stage or prove a physical cause."
+  ],
+  "reproduction": [
+    "After the six pressure-path runs, retrieve fetch_west.py sources and execute west_path.py against the archived tidefiles."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/western-path-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Earlier pressure check",
+      "path": "tools/validation/bay_montezuma_20261229/path-summary.json"
+    },
+    {
+      "label": "Phase algorithm",
+      "path": "tools/validation/bay_montezuma_20261229/gate_clock.py"
+    },
+    {
+      "label": "Sensor clocks",
+      "path": "tools/validation/bay_montezuma_20261229/clocks.md"
+    },
+    {
+      "label": "Exact requests, coverage, checks and scores",
+      "path": "tools/validation/bay_montezuma_20261229/western-time.json"
+    },
+    {
+      "label": "Additional gauge retrieval",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_west.py"
+    },
+    {
+      "label": "Direct DSM2 comparison",
+      "path": "tools/validation/bay_montezuma_20261229/west_path.py"
+    },
+    {
+      "label": "Station card references",
+      "path": "tools/validation/bay_montezuma_20261229/audit.json"
+    },
+    {
+      "label": "Alternate-code plan",
+      "path": "tools/validation/bay_montezuma_20261229/beldon-ec-plan.md"
+    }
+  ]
+}

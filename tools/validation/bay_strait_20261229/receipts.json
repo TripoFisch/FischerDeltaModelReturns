@@ -1,0 +1,2415 @@
+{
+ "python": "3.13.5",
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "utide": "0.3.1",
+  "h5py": "3.16.0",
+  "pyproj": "3.8.0",
+  "shapely": "2.2.0",
+  "rasterio": "1.5.2",
+  "pytest": "9.2.0",
+  "ruff": "0.17.6"
+ },
+ "files": {
+  "python/fdmr_plugins/fvcom/extend.py": "491aae16bf127da9bd6c9dacb550f990c206b561699f535a083505619a6ee853",
+  "regions/sf-bay-delta/display_water.json": "aa9fb3a371adcf3548bbeca270f217b3030b1ff962c54c48114583913117b838",
+  "regions/sf-bay-delta/shoreline_esi.json": "aba1b0b708f3413d315f55b7d42868438252b6df8a2bc85c8f91944570281934",
+  "regions/sf-bay-delta/marsh_storage.json": "8b89c1744af03e2006049885b6be25671aea32c17f067381a12a7e14f2607872",
+  "regions/sf-bay-delta/marsh.toml": "d7a357e41529e5a8a177dad1dbc4d0bd1d3c26d0087ff2d84895a2afb47a9171",
+  "regions/sf-bay-delta/bay.toml": "f6eed3e399d3d0cf19a789d56940959495b6c1bb1996043f51df0ab5f613dff6"
+ },
+ "raw": {
+  "9414290-check-1": {
+   "name": "9414290-check-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20240101&end_date=20240131&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:02:24.886592+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "9414290-check-2": {
+   "name": "9414290-check-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20240201&end_date=20240229&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:02:25.581619+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "9414290-check-3": {
+   "name": "9414290-check-3",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20240301&end_date=20240331&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:02:26.299207+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "9414290-check-4": {
+   "name": "9414290-check-4",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20240401&end_date=20240430&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:02:26.997941+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "9414290-check-5": {
+   "name": "9414290-check-5",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20240501&end_date=20240531&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:02:27.692913+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "9414290-check-6": {
+   "name": "9414290-check-6",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20240601&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:02:28.385985+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "9414290-datum": {
+   "name": "9414290-datum",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414290/datums.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:20.396256+00:00",
+   "modified": null,
+   "bytes": 2224,
+   "sha256": "7b5d1b79efb7656499fd91508fec05bce539f1eec177f42456ac6aa4b1b4c79f"
+  },
+  "9414290-develop-hourly_height": {
+   "name": "9414290-develop-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:45.856945+00:00",
+   "modified": null,
+   "bytes": 405226,
+   "sha256": "44c2ce2eb0c53e49715cab02ba8f77355eb068748af2a3e0ac462674e0350e54"
+  },
+  "9414290-develop-predictions": {
+   "name": "9414290-develop-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=predictions&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:46.929540+00:00",
+   "modified": null,
+   "bytes": 248656,
+   "sha256": "d57b3b3d122b51b3c444f7f979755baca055f8904260ffeed86d8c3fa4a0f661"
+  },
+  "9414290-fit-hourly_height": {
+   "name": "9414290-fit-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:27.885527+00:00",
+   "modified": null,
+   "bytes": 537449,
+   "sha256": "ef2a99b8f061bd37a10254a31e15b6a882c832e362b52d6a3838482558c28551"
+  },
+  "9414290-fit-predictions": {
+   "name": "9414290-fit-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=predictions&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:29.200685+00:00",
+   "modified": null,
+   "bytes": 329709,
+   "sha256": "0a1e6dfbc4cf0b736e3c5cd5f389aa292f584daffdcacaca1e2583916c7a914e"
+  },
+  "9414290-transfer-hourly_height-1": {
+   "name": "9414290-transfer-hourly_height-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:08.438885+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "9414290-transfer-hourly_height-2": {
+   "name": "9414290-transfer-hourly_height-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=hourly_height&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:09.669010+00:00",
+   "modified": null,
+   "bytes": 267465,
+   "sha256": "36acbebaaa52e3aa8e68ac51ce112534bc1bbb9e78623870a23f322cac355d16"
+  },
+  "9414290-transfer-predictions-1": {
+   "name": "9414290-transfer-predictions-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=predictions&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:10.822858+00:00",
+   "modified": null,
+   "bytes": 165806,
+   "sha256": "af101c4701f8d5082f40f5722d413d2306eab1dc370014736332838704ca0bd0"
+  },
+  "9414290-transfer-predictions-2": {
+   "name": "9414290-transfer-predictions-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414290&product=predictions&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:11.831682+00:00",
+   "modified": null,
+   "bytes": 167543,
+   "sha256": "29de0a607d8724e02fc06c29997743c13c5fbbf217f81a4034b1d660c39d0786"
+  },
+  "9414523-datum": {
+   "name": "9414523-datum",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414523/datums.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:22.506808+00:00",
+   "modified": null,
+   "bytes": 2233,
+   "sha256": "2701ef7edb3eb1caee0ff6faf0a93e6d71315a04fcb52acda1b854e3aeb78146"
+  },
+  "9414523-develop-hourly_height": {
+   "name": "9414523-develop-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414523&product=hourly_height&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:53.008229+00:00",
+   "modified": null,
+   "bytes": 405149,
+   "sha256": "f805d37e8718be150c82b2e656f127fc9b9b4f5b59f806d030070920714d5a97"
+  },
+  "9414523-develop-predictions": {
+   "name": "9414523-develop-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414523&product=predictions&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:54.191704+00:00",
+   "modified": null,
+   "bytes": 248522,
+   "sha256": "0536d6783a44206ffb812ef5fc8d97ddcc6879c818ace8bd5c35d584635c2214"
+  },
+  "9414523-fit-hourly_height": {
+   "name": "9414523-fit-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414523&product=hourly_height&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:36.118263+00:00",
+   "modified": null,
+   "bytes": 537554,
+   "sha256": "05a3bb9f1981b426ab1f035fa6dd83a3c8a2669fb61df7a6edc2446aeaedb2f0"
+  },
+  "9414523-fit-predictions": {
+   "name": "9414523-fit-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414523&product=predictions&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:37.318320+00:00",
+   "modified": null,
+   "bytes": 329551,
+   "sha256": "09dd8f8e0457ee6bf6042976c3c69a4eda4909b01d8f52b09884537322cdd814"
+  },
+  "9414523-transfer-hourly_height-1": {
+   "name": "9414523-transfer-hourly_height-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414523&product=hourly_height&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:21.822940+00:00",
+   "modified": null,
+   "bytes": 270089,
+   "sha256": "413387d296ce05a3d0cb613a610632cd02f3bf2b88457216179cef94e5a2111d"
+  },
+  "9414523-transfer-hourly_height-2": {
+   "name": "9414523-transfer-hourly_height-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414523&product=hourly_height&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:23.039825+00:00",
+   "modified": null,
+   "bytes": 273210,
+   "sha256": "3b5e0e63c3adf840272271e290323cbfa43061dc84d11fd7cb92f8d8c86ff69c"
+  },
+  "9414523-transfer-predictions-1": {
+   "name": "9414523-transfer-predictions-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414523&product=predictions&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:24.013013+00:00",
+   "modified": null,
+   "bytes": 165722,
+   "sha256": "2bd329a8dc9957145ecd64608306d5e17d4681178fd2799d8a4d728bcb10cd02"
+  },
+  "9414523-transfer-predictions-2": {
+   "name": "9414523-transfer-predictions-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414523&product=predictions&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:24.999074+00:00",
+   "modified": null,
+   "bytes": 167493,
+   "sha256": "2a34425db098b43c0b344fd56559ba63d21268d3c952a504992f98994729bcb8"
+  },
+  "9414750-datum": {
+   "name": "9414750-datum",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414750/datums.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:21.106923+00:00",
+   "modified": null,
+   "bytes": 2226,
+   "sha256": "4e041d9e3d3b911a50ab194e4ed4cec1acb8daeffeffc31a0f2732985a1a71ed"
+  },
+  "9414750-develop-hourly_height": {
+   "name": "9414750-develop-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414750&product=hourly_height&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:48.186955+00:00",
+   "modified": null,
+   "bytes": 405714,
+   "sha256": "4360e18e4b518225ecb27812db33a46b7077571ea90fae34789618cd1da7bb41"
+  },
+  "9414750-develop-predictions": {
+   "name": "9414750-develop-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414750&product=predictions&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:49.259725+00:00",
+   "modified": null,
+   "bytes": 248621,
+   "sha256": "99222382738a48da62ecc88861a18f6848da08909ad263a8f701d76be3a5d4e1"
+  },
+  "9414750-fit-hourly_height": {
+   "name": "9414750-fit-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414750&product=hourly_height&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:30.599425+00:00",
+   "modified": null,
+   "bytes": 537927,
+   "sha256": "e360d2392804c257b4c983ca32fd3c7ecb414cc24f9d2487a8aad2c71f6895b4"
+  },
+  "9414750-fit-predictions": {
+   "name": "9414750-fit-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414750&product=predictions&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:31.829547+00:00",
+   "modified": null,
+   "bytes": 329650,
+   "sha256": "955c3d5467a2645b735481a3aaae4d2875e27f838713c040ec52cea43479b91c"
+  },
+  "9414750-transfer-hourly_height-1": {
+   "name": "9414750-transfer-hourly_height-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414750&product=hourly_height&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:12.999946+00:00",
+   "modified": null,
+   "bytes": 270612,
+   "sha256": "52b3e6f119d0f2363d9b3114d924b7e7574c661b4c066600228fad8acc7ac0de"
+  },
+  "9414750-transfer-hourly_height-2": {
+   "name": "9414750-transfer-hourly_height-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414750&product=hourly_height&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:14.155345+00:00",
+   "modified": null,
+   "bytes": 273565,
+   "sha256": "d69f0fba6de2d0a7cbd66b5c89ee003b44b2fdf8225811a36e619de98b9b7ff3"
+  },
+  "9414750-transfer-predictions-1": {
+   "name": "9414750-transfer-predictions-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414750&product=predictions&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:15.136461+00:00",
+   "modified": null,
+   "bytes": 165821,
+   "sha256": "1191bef761d34a1daf901491eaa9ebd26bb6dc07c116999856f1107d2992c85a"
+  },
+  "9414750-transfer-predictions-2": {
+   "name": "9414750-transfer-predictions-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414750&product=predictions&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:16.131245+00:00",
+   "modified": null,
+   "bytes": 167582,
+   "sha256": "8fbfa402fae140a2f993882b01b94ef28b6f5a459b62f72c8b8e03886b092185"
+  },
+  "9414863-datum": {
+   "name": "9414863-datum",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9414863/datums.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:21.818010+00:00",
+   "modified": null,
+   "bytes": 2309,
+   "sha256": "528de231a6798120c38b7ea421cda73c06a4dff4381abe803e068463bf62d2f6"
+  },
+  "9414863-develop-hourly_height": {
+   "name": "9414863-develop-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414863&product=hourly_height&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:50.621276+00:00",
+   "modified": null,
+   "bytes": 405069,
+   "sha256": "aa652b2459873e2661d15576ebe34cae021fa9a1674a26ab3fa9b6ba385a371a"
+  },
+  "9414863-develop-predictions": {
+   "name": "9414863-develop-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414863&product=predictions&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:51.728223+00:00",
+   "modified": null,
+   "bytes": 248550,
+   "sha256": "9f26356fcd0ac28697b97190ce093ab63314371e06985262f04cdcdf6ad025ca"
+  },
+  "9414863-fit-hourly_height": {
+   "name": "9414863-fit-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414863&product=hourly_height&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:33.556709+00:00",
+   "modified": null,
+   "bytes": 537395,
+   "sha256": "0563a7ff94e0b8084dc9168c99fff2f8efc6744ac39af247ffdfd8f203e42676"
+  },
+  "9414863-fit-predictions": {
+   "name": "9414863-fit-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414863&product=predictions&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:34.695609+00:00",
+   "modified": null,
+   "bytes": 329650,
+   "sha256": "cdc19749c3af692bedc7faaa01f925385a42e571a0187352a4f5fcc41e2e4156"
+  },
+  "9414863-transfer-hourly_height-1": {
+   "name": "9414863-transfer-hourly_height-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414863&product=hourly_height&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:17.448608+00:00",
+   "modified": null,
+   "bytes": 269608,
+   "sha256": "6fe05ccca09c30cdde1917a5025474fe58c02fc31f291816e689e2c68f11d25d"
+  },
+  "9414863-transfer-hourly_height-2": {
+   "name": "9414863-transfer-hourly_height-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414863&product=hourly_height&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:18.681695+00:00",
+   "modified": null,
+   "bytes": 273107,
+   "sha256": "b5bcfed78b89430532af09d4b6aa7bbece973a51d11159fd9b74ec35667fae6f"
+  },
+  "9414863-transfer-predictions-1": {
+   "name": "9414863-transfer-predictions-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414863&product=predictions&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:19.694488+00:00",
+   "modified": null,
+   "bytes": 165817,
+   "sha256": "0949b5c01f9d61717735633e42c955de248d8140a501b02980317c9ce3644348"
+  },
+  "9414863-transfer-predictions-2": {
+   "name": "9414863-transfer-predictions-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9414863&product=predictions&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:20.667272+00:00",
+   "modified": null,
+   "bytes": 167543,
+   "sha256": "447adf3f84e10f6a596e2d52dc985e1e54e95069ec90e7e0240b3a08820c9cbb"
+  },
+  "9415020-datum": {
+   "name": "9415020-datum",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9415020/datums.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:19.666932+00:00",
+   "modified": null,
+   "bytes": 2218,
+   "sha256": "f3f9c849cae99593d241553e3983bb4707cf0d561d27a96014c352ed9f9c6b61"
+  },
+  "9415020-develop-hourly_height": {
+   "name": "9415020-develop-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415020&product=hourly_height&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:43.559213+00:00",
+   "modified": null,
+   "bytes": 405202,
+   "sha256": "ffc895d667f815d99398de6b0e7b4000338542b33da79efb04e2aef5eb839a65"
+  },
+  "9415020-develop-predictions": {
+   "name": "9415020-develop-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415020&product=predictions&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:44.624508+00:00",
+   "modified": null,
+   "bytes": 248618,
+   "sha256": "8be611ed78bb1d5640ebea6dbaf04787d728d9f8209080b3c535b8b4021efaa0"
+  },
+  "9415020-fit-hourly_height": {
+   "name": "9415020-fit-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415020&product=hourly_height&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:25.332999+00:00",
+   "modified": null,
+   "bytes": 537359,
+   "sha256": "1ef9fc713b93c2e0bd2defb76842060b2beacccb3373e5422be4bcc4501805fa"
+  },
+  "9415020-fit-predictions": {
+   "name": "9415020-fit-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415020&product=predictions&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:26.435686+00:00",
+   "modified": null,
+   "bytes": 329657,
+   "sha256": "62942bcd3780434b098ef75d9f25508bbe2e0ffcaa90851e71abaf70d744cecc"
+  },
+  "9415020-transfer-hourly_height-1": {
+   "name": "9415020-transfer-hourly_height-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415020&product=hourly_height&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:04.549149+00:00",
+   "modified": null,
+   "bytes": 270242,
+   "sha256": "5985ecff14b3e0ca7881045a308c09202ec533f17c0393d1f29b1ad974725d2b"
+  },
+  "9415020-transfer-hourly_height-2": {
+   "name": "9415020-transfer-hourly_height-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415020&product=hourly_height&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:05.719938+00:00",
+   "modified": null,
+   "bytes": 273176,
+   "sha256": "f919dbc5f36d5b38d3a2b82798b959e91816b39fd9efeb69ba2283683ccdf274"
+  },
+  "9415020-transfer-predictions-1": {
+   "name": "9415020-transfer-predictions-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415020&product=predictions&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:06.761771+00:00",
+   "modified": null,
+   "bytes": 165821,
+   "sha256": "8ff3b68d391d6d26d4d73a7f6907bb35ef2d0472fd78607b4ebed47a8e8ea953"
+  },
+  "9415020-transfer-predictions-2": {
+   "name": "9415020-transfer-predictions-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415020&product=predictions&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:07.753363+00:00",
+   "modified": null,
+   "bytes": 167592,
+   "sha256": "bc2484462b87a3f704f4a01f3833be646ff5747215b57f270239717e578282f6"
+  },
+  "9415102-datum": {
+   "name": "9415102-datum",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9415102/datums.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:23.216563+00:00",
+   "modified": null,
+   "bytes": 2284,
+   "sha256": "bb84090a6595b70cfdf8ab704b7b148dc2ec26b0fa99b40edc07093b3faad9b9"
+  },
+  "9415102-develop-hourly_height": {
+   "name": "9415102-develop-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415102&product=hourly_height&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:55.456866+00:00",
+   "modified": null,
+   "bytes": 405056,
+   "sha256": "fd41ff8a94bcc699bb32d16d4ddd029c12e2a21e87059b9032534df9875788eb"
+  },
+  "9415102-develop-predictions": {
+   "name": "9415102-develop-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415102&product=predictions&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:56.663574+00:00",
+   "modified": null,
+   "bytes": 248487,
+   "sha256": "52dc87c25dc4547f1bd9beb68c1dfd36cbe43e4cb6cbfae5ba78ec6d9fbcddc7"
+  },
+  "9415102-fit-hourly_height": {
+   "name": "9415102-fit-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415102&product=hourly_height&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:38.637211+00:00",
+   "modified": null,
+   "bytes": 537235,
+   "sha256": "134f2677c03de79003420f21f3f81ef0f441558089da6db5b22c7eaa26cf3f30"
+  },
+  "9415102-fit-predictions": {
+   "name": "9415102-fit-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415102&product=predictions&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:39.863708+00:00",
+   "modified": null,
+   "bytes": 329567,
+   "sha256": "f26c126303b16c81a1aae565a3c0badb488806ca7f8083e75121b391a63c7f9a"
+  },
+  "9415102-transfer-hourly_height-1": {
+   "name": "9415102-transfer-hourly_height-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415102&product=hourly_height&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:26.127994+00:00",
+   "modified": null,
+   "bytes": 270105,
+   "sha256": "955e3f90d8c4dd4ceba0b86b83ca7a06819b2ae97ef1e60cc3076fe4344c1ede"
+  },
+  "9415102-transfer-hourly_height-2": {
+   "name": "9415102-transfer-hourly_height-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415102&product=hourly_height&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:27.256915+00:00",
+   "modified": null,
+   "bytes": 273095,
+   "sha256": "3062d8c5095d42541085d3a0600da32cc822506abaf4752d3b1f7a0ff151bedc"
+  },
+  "9415102-transfer-predictions-1": {
+   "name": "9415102-transfer-predictions-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415102&product=predictions&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:28.237959+00:00",
+   "modified": null,
+   "bytes": 165755,
+   "sha256": "ea99fd8e677fc2ae7a79abfb08f6aca1d9cf5b37d607f7ac3fe285ee0cf8f698"
+  },
+  "9415102-transfer-predictions-2": {
+   "name": "9415102-transfer-predictions-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415102&product=predictions&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:29.247539+00:00",
+   "modified": null,
+   "bytes": 167466,
+   "sha256": "101cf09b84c8bf9df282829b138e8141be591529bd0aff6cf701dd16f4da20b5"
+  },
+  "9415144-datum": {
+   "name": "9415144-datum",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9415144/datums.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:23.938013+00:00",
+   "modified": null,
+   "bytes": 2224,
+   "sha256": "afd372bafaab72743144f3c824f228cf8f507760634453bb34a336f7e55ed32b"
+  },
+  "9415144-develop-hourly_height": {
+   "name": "9415144-develop-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=hourly_height&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:58.001530+00:00",
+   "modified": null,
+   "bytes": 405360,
+   "sha256": "40fdbff5bacd8103fb17bd072e9818e9a736390fba42aa30cf66dae1b56d71f8"
+  },
+  "9415144-develop-predictions": {
+   "name": "9415144-develop-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=predictions&begin_date=20230201&end_date=20231031&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:59.043621+00:00",
+   "modified": null,
+   "bytes": 248431,
+   "sha256": "557fb205b9f23c2d251cf622117d8f072afa12b1936a78ff6aa748f2a23a68d2"
+  },
+  "9415144-fit-hourly_height": {
+   "name": "9415144-fit-hourly_height",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=hourly_height&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:41.251636+00:00",
+   "modified": null,
+   "bytes": 537802,
+   "sha256": "1b5daef3afb5fd54c50f29c4e6ad942ceeb1228baa3168dfbb67ba9aba3d2c07"
+  },
+  "9415144-fit-predictions": {
+   "name": "9415144-fit-predictions",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=predictions&begin_date=20220101&end_date=20221228&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:42.365950+00:00",
+   "modified": null,
+   "bytes": 329475,
+   "sha256": "a664724f456e449fb12cf10824725fc7995f881ffe2a4726e7f0382b57dcd663"
+  },
+  "9415144-transfer-hourly_height-1": {
+   "name": "9415144-transfer-hourly_height-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=hourly_height&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:30.456033+00:00",
+   "modified": null,
+   "bytes": 269848,
+   "sha256": "026fb41abd3cd6cc98235e3a10a8cf8a06bf436a96c52e36a46db99d79c9e796"
+  },
+  "9415144-transfer-hourly_height-2": {
+   "name": "9415144-transfer-hourly_height-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=hourly_height&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:31.764230+00:00",
+   "modified": null,
+   "bytes": 273017,
+   "sha256": "8402eccd0b216334cff786d4e090ddc76d90b67b73ec843ed301037da9c09697"
+  },
+  "9415144-transfer-predictions-1": {
+   "name": "9415144-transfer-predictions-1",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=predictions&begin_date=20240101&end_date=20240630&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:32.915118+00:00",
+   "modified": null,
+   "bytes": 165695,
+   "sha256": "7cbe2d449a9a1450562326031769a8e3cdaf4abac75ec309a297af3ef109cab5"
+  },
+  "9415144-transfer-predictions-2": {
+   "name": "9415144-transfer-predictions-2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=predictions&begin_date=20240701&end_date=20241231&format=json&time_zone=gmt&units=metric&datum=MLLW&interval=h",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:33.908311+00:00",
+   "modified": null,
+   "bytes": 167521,
+   "sha256": "5c50dadbf4d998ba9e32068bfcf642f810a89966c96a681aa97de7552337f9a5"
+  },
+  "curr": {
+   "name": "curr",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=currents",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29 preliminary catalog request",
+   "bytes": 102316,
+   "sha256": "fc82d292693c2cab16882894e51067a729209258ccc086a6189f78d35c43da3a"
+  },
+  "currpred": {
+   "name": "currpred",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=currentpredictions",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29 preliminary catalog request",
+   "bytes": 3770454,
+   "sha256": "670e453a1620e44375991b4444d32fdbbf054b737b54f2960532fc4e85f32576"
+  },
+  "forecast-20241128.nc": {
+   "name": "forecast-20241128.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/11/28/sfbofs.t09z.20241128.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T01:38:52.475945+00:00",
+   "modified": "Thu, 28 Nov 2024 10:27:57 GMT",
+   "bytes": 49877099,
+   "sha256": "9cdc135344e7bf1d9f680cb419ad42182a1291b1a75effeee206f46177d8dd44"
+  },
+  "forecast-20241201.nc": {
+   "name": "forecast-20241201.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/01/sfbofs.t09z.20241201.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:17.129235+00:00",
+   "modified": "Sun, 01 Dec 2024 10:29:08 GMT",
+   "bytes": 49877099,
+   "sha256": "9778211051dcec3dcf4945c2233c84e3ee3f0d9f494a98bce4968c96df8f55a6"
+  },
+  "forecast-20241202.nc": {
+   "name": "forecast-20241202.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/02/sfbofs.t09z.20241202.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:20.670199+00:00",
+   "modified": "Mon, 02 Dec 2024 10:34:20 GMT",
+   "bytes": 49877099,
+   "sha256": "5324309f1126edc48f043e1a6c45cf16a1506de571085616c41b944c99290186"
+  },
+  "forecast-20241203.nc": {
+   "name": "forecast-20241203.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/03/sfbofs.t09z.20241203.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:25.836541+00:00",
+   "modified": "Tue, 03 Dec 2024 10:34:00 GMT",
+   "bytes": 49877099,
+   "sha256": "2eb75b4eb41984f07f09aadb13e69762246cbf361a75dc026c2664f94f65ede2"
+  },
+  "forecast-20241204.nc": {
+   "name": "forecast-20241204.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/04/sfbofs.t09z.20241204.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:28.549003+00:00",
+   "modified": "Wed, 04 Dec 2024 10:28:03 GMT",
+   "bytes": 49877099,
+   "sha256": "bf946fef6556a8311ed397cb97f42f6c086f91045a30c526a3bb3db34ed9725d"
+  },
+  "forecast-20241205.nc": {
+   "name": "forecast-20241205.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/05/sfbofs.t09z.20241205.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:31.099969+00:00",
+   "modified": "Thu, 05 Dec 2024 10:38:36 GMT",
+   "bytes": 49877099,
+   "sha256": "2b1fb2b34f285411d9ccd49e8f3210d688f9b43c848686b6bdbc6178a5def28e"
+  },
+  "forecast-20241206.nc": {
+   "name": "forecast-20241206.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/06/sfbofs.t09z.20241206.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:33.565075+00:00",
+   "modified": "Fri, 06 Dec 2024 10:31:27 GMT",
+   "bytes": 49877099,
+   "sha256": "62644592b8193702a021cef1c4a1063773c6ef9f71e6b6822382b295d4a9b474"
+  },
+  "forecast-20241207.nc": {
+   "name": "forecast-20241207.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/07/sfbofs.t09z.20241207.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:36.120999+00:00",
+   "modified": "Sat, 07 Dec 2024 10:32:14 GMT",
+   "bytes": 49877099,
+   "sha256": "62928d56386dd3fe1eac8ab8e73ae8e5d88a3a5aeca8b5ac3f382dbb1907a100"
+  },
+  "forecast-20241208.nc": {
+   "name": "forecast-20241208.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/08/sfbofs.t09z.20241208.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:40.217583+00:00",
+   "modified": "Sun, 08 Dec 2024 10:36:22 GMT",
+   "bytes": 49877099,
+   "sha256": "cd935a967859dc2c07a881eccdb7dcbcd34138ff2645bfdf413236ac61bba727"
+  },
+  "forecast-20241209.nc": {
+   "name": "forecast-20241209.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/09/sfbofs.t09z.20241209.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:42.813963+00:00",
+   "modified": "Mon, 09 Dec 2024 10:35:44 GMT",
+   "bytes": 49877099,
+   "sha256": "7e468ab5c39aadd82a0e72723f636ad1e6e6c8d637f31b6d61c800b33bff6874"
+  },
+  "forecast-20241210.nc": {
+   "name": "forecast-20241210.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/10/sfbofs.t09z.20241210.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:45.435462+00:00",
+   "modified": "Tue, 10 Dec 2024 10:30:53 GMT",
+   "bytes": 49877099,
+   "sha256": "2135b8a2974a27552e2a32dc09e786495e0c0ca90b319d014cfd91d364cf06d4"
+  },
+  "forecast-20241211.nc": {
+   "name": "forecast-20241211.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/11/sfbofs.t09z.20241211.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:50.533673+00:00",
+   "modified": "Wed, 11 Dec 2024 10:26:45 GMT",
+   "bytes": 49877099,
+   "sha256": "51dc37f1a4ceca81c4d68a93d6f8b7f853ed3695819e906edb69db8d37875674"
+  },
+  "forecast-20241212.nc": {
+   "name": "forecast-20241212.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/12/sfbofs.t09z.20241212.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:53.068872+00:00",
+   "modified": "Thu, 12 Dec 2024 10:31:02 GMT",
+   "bytes": 49877099,
+   "sha256": "38e4660abeb4abc8032166b52e378dccfbe969f2acb667059af5573e858655cd"
+  },
+  "forecast-20241213.nc": {
+   "name": "forecast-20241213.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/13/sfbofs.t09z.20241213.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:56.052633+00:00",
+   "modified": "Fri, 13 Dec 2024 10:30:47 GMT",
+   "bytes": 49877099,
+   "sha256": "4e24dc5983c46f00f65823e706337672b459856bf8fe319521db9b237f7aa7a8"
+  },
+  "forecast-20241214.nc": {
+   "name": "forecast-20241214.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/14/sfbofs.t09z.20241214.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:01:58.875167+00:00",
+   "modified": "Sat, 14 Dec 2024 10:30:53 GMT",
+   "bytes": 49877099,
+   "sha256": "14f0784c7095a9edd12ffcb0f0e4c10fda178b3ec2204622f5c96226e2fe4d45"
+  },
+  "forecast-20241215.nc": {
+   "name": "forecast-20241215.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/12/15/sfbofs.t09z.20241215.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "retrieved": "2026-12-29T02:02:01.398342+00:00",
+   "modified": "Sun, 15 Dec 2024 10:30:40 GMT",
+   "bytes": 49877099,
+   "sha256": "509cb36eb072725f4882b251eab09445382a6187481c39333adaaa947b389e92"
+  },
+  "s06010-202308-pred-04": {
+   "name": "s06010-202308-pred-04",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20230801+00%3A04&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:40:54.877583+00:00",
+   "modified": null,
+   "bytes": 63706,
+   "sha256": "29bb3b4ed6aaa0485ec3c2523cc02131362a2ffaca3b2f71384872ed9cb90af5"
+  },
+  "s06010-202308": {
+   "name": "s06010-202308",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20230801&end_date=20230831&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:00.191494+00:00",
+   "modified": null,
+   "bytes": 434342,
+   "sha256": "414a1b89b2c1e206e1e1efb4fbd761067db286649999fcc2f99b009d6c59c733"
+  },
+  "s06010-202309-pred-04": {
+   "name": "s06010-202309-pred-04",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20230901+00%3A04&end_date=20230930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:40:58.376237+00:00",
+   "modified": null,
+   "bytes": 61617,
+   "sha256": "2b45298e9b341a66f2fc3687ea3e98c627cecfe9b153ceec877a492814895969"
+  },
+  "s06010-202309": {
+   "name": "s06010-202309",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20230901&end_date=20230930&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:08.706097+00:00",
+   "modified": null,
+   "bytes": 420557,
+   "sha256": "e6b561e48c0cb07e13fa4b60577115600b22a94b57d9ee434eb79796f6714681"
+  },
+  "s06010-202310-pred-04": {
+   "name": "s06010-202310-pred-04",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20231001+00%3A04&end_date=20231031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:41:01.090634+00:00",
+   "modified": null,
+   "bytes": 63692,
+   "sha256": "8b76f187d49fb1610c6ffdb0729075abbf458a7d0b6fb8bca4e0066bdfdecb10"
+  },
+  "s06010-202310": {
+   "name": "s06010-202310",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20231001&end_date=20231031&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:15.844879+00:00",
+   "modified": null,
+   "bytes": 434700,
+   "sha256": "1bf7f97e43a014e5097d00df090a71854f72761bab49e93938123d61839147b9"
+  },
+  "s06010-202404-pred-00": {
+   "name": "s06010-202404-pred-00",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20240401+00%3A00&end_date=20240430+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:36.046249+00:00",
+   "modified": null,
+   "bytes": 61625,
+   "sha256": "95a7148c221c4d5c78b0e0267574b78f47ae6decc487f3abe18fd5b78ae8ab13"
+  },
+  "s06010-202404": {
+   "name": "s06010-202404",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20240401&end_date=20240430&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:35.164728+00:00",
+   "modified": null,
+   "bytes": 421578,
+   "sha256": "f9688de529e0fe455ebf7d1496179c7e70e6f0ad97b89b8937ab49822e3232b2"
+  },
+  "s06010-202405-pred-00": {
+   "name": "s06010-202405-pred-00",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20240501+00%3A00&end_date=20240531+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:46.194801+00:00",
+   "modified": null,
+   "bytes": 63688,
+   "sha256": "6e24ed8e40a5161ddd616d72e489b9e27af5b697032d68c102c7b5f17527988d"
+  },
+  "s06010-202405": {
+   "name": "s06010-202405",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20240501&end_date=20240531&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:45.294022+00:00",
+   "modified": null,
+   "bytes": 435585,
+   "sha256": "4accb9dac01abe3ae6cf21e3dd1c3f8155822bb29d1c361ca60f2c5ff5c6b6a1"
+  },
+  "s06010-202406-pred-00": {
+   "name": "s06010-202406-pred-00",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20240601+00%3A00&end_date=20240630+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:55.798076+00:00",
+   "modified": null,
+   "bytes": 61661,
+   "sha256": "517a2d37e5e3e75a88d0308d8049bdb90b3266bd039201ce66f9e4cd0d0dc174"
+  },
+  "s06010-202406": {
+   "name": "s06010-202406",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20240601&end_date=20240630&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:54.932076+00:00",
+   "modified": null,
+   "bytes": 357171,
+   "sha256": "96cf48026b638411bdf51ae8ef47155b6c6ba6c0de8c10522f10d63e01e600bb"
+  },
+  "s06010-202407-pred-02": {
+   "name": "s06010-202407-pred-02",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20240701+00%3A02&end_date=20240731+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:05.582716+00:00",
+   "modified": null,
+   "bytes": 63704,
+   "sha256": "c78e878dca0cb32575469942b48f45e1873a1d314f3d1678a756bb8547c2f1bc"
+  },
+  "s06010-202407": {
+   "name": "s06010-202407",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20240701&end_date=20240731&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:04.712598+00:00",
+   "modified": null,
+   "bytes": 435189,
+   "sha256": "fe3d3a6a9e4ce83d4aa649fd64ce9c17be5dd15df6f67ff8045d3bf37720ddf8"
+  },
+  "s06010-202408-pred-02": {
+   "name": "s06010-202408-pred-02",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20240801+00%3A02&end_date=20240831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:15.187262+00:00",
+   "modified": null,
+   "bytes": 63689,
+   "sha256": "df40efd2fb7b39bad6dc12746713f5248d604eff0412629f62d09c0133fd6d0c"
+  },
+  "s06010-202408": {
+   "name": "s06010-202408",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20240801&end_date=20240831&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:14.298654+00:00",
+   "modified": null,
+   "bytes": 434841,
+   "sha256": "6c3f3376e250e67b59a983c3d0c374e629ee019b99d8660ef516da725baadc87"
+  },
+  "s06010-202409-pred-02": {
+   "name": "s06010-202409-pred-02",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20240901+00%3A02&end_date=20240930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:29.691955+00:00",
+   "modified": null,
+   "bytes": 61621,
+   "sha256": "0c49c2e8407648307d8929b1da80d794133d4f5235a89b963b7e30f71cf7222c"
+  },
+  "s06010-202409": {
+   "name": "s06010-202409",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20240901&end_date=20240930&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:28.794856+00:00",
+   "modified": null,
+   "bytes": 421027,
+   "sha256": "4c318532cae3f1bf65d6679cff2bfa5203f4dedda8965737555c462251d45bd9"
+  },
+  "s06010-202410-pred-02": {
+   "name": "s06010-202410-pred-02",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20241001+00%3A02&end_date=20241031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:37.547424+00:00",
+   "modified": null,
+   "bytes": 63671,
+   "sha256": "3628b5e4d3188df2bbd5306a57ec6f6688897d647bc0ee74fc1e8b9b7e5040bb"
+  },
+  "s06010-202410": {
+   "name": "s06010-202410",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20241001&end_date=20241031&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:36.653866+00:00",
+   "modified": null,
+   "bytes": 434296,
+   "sha256": "ce4cc78d0d4a8bb27e6dba3f29a02ce6d8319acf38e198ff533eb32bb2f6a4c3"
+  },
+  "s06010-202411-pred-03": {
+   "name": "s06010-202411-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20241101+00%3A03&end_date=20241130+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:45.988695+00:00",
+   "modified": null,
+   "bytes": 61616,
+   "sha256": "05821c7d4875407b7bab67e3d91bc05e0d308d026d954f0eb2a4048e430d1545"
+  },
+  "s06010-202411": {
+   "name": "s06010-202411",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20241101&end_date=20241130&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:45.097348+00:00",
+   "modified": null,
+   "bytes": 421101,
+   "sha256": "245af9bfcfa092748ce3b8fc7b78b7c33950af9f7c59fd3483f4a7079e263b0b"
+  },
+  "s06010-202412-pred-03": {
+   "name": "s06010-202412-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents_predictions&begin_date=20241201+00%3A03&end_date=20241231+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=16",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:54.304518+00:00",
+   "modified": null,
+   "bytes": 63680,
+   "sha256": "31039a8afab388d1753c3a5eedf46a6a67a63b5b46c80b785a3a3b631ecdb4fa"
+  },
+  "s06010-202412": {
+   "name": "s06010-202412",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s06010&product=currents&begin_date=20241201&end_date=20241231&format=json&time_zone=gmt&units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:53.427272+00:00",
+   "modified": null,
+   "bytes": 435602,
+   "sha256": "84d1813a8904554ed5ca9df1b1858153793ea85ec00261f9ba90d673839c4ec1"
+  },
+  "s06010-bins": {
+   "name": "s06010-bins",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/s06010/bins.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:14.051955+00:00",
+   "modified": null,
+   "bytes": 4806,
+   "sha256": "cbdf3e49c22cbcb533d9595328337c7dcaae1fefec68dc359e537af9d3e80ebc"
+  },
+  "s06010-deployments": {
+   "name": "s06010-deployments",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/s06010/deployments.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:14.751082+00:00",
+   "modified": null,
+   "bytes": 2518,
+   "sha256": "0487f6202ac855f202f9857c4b4910dbace730cd525e04af68cf8d0110ae7f5a"
+  },
+  "s08010-202308-b2-pred-03": {
+   "name": "s08010-202308-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:37.188480+00:00",
+   "modified": null,
+   "bytes": 63025,
+   "sha256": "a445f79159debaa2d45b1bb9de9ab28d37589e33ef90e42db76f41bfef8621ca"
+  },
+  "s08010-202308-b2": {
+   "name": "s08010-202308-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20230801&end_date=20230831&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:36.308525+00:00",
+   "modified": null,
+   "bytes": 224367,
+   "sha256": "bf0ccfec4449e7f8d8612c14dc8492d67acfd9ef30d0bcd400c07bc3dfda6bce"
+  },
+  "s08010-202308-pred-03": {
+   "name": "s08010-202308-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:40:55.726025+00:00",
+   "modified": null,
+   "bytes": 62971,
+   "sha256": "21d3f16a880de0ded75c27b9df3629b13fa13653b173e7ec67e23442cc49db63"
+  },
+  "s08010-202308-published": {
+   "name": "s08010-202308-published",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:02.423467+00:00",
+   "modified": null,
+   "bytes": 62971,
+   "sha256": "21d3f16a880de0ded75c27b9df3629b13fa13653b173e7ec67e23442cc49db63"
+  },
+  "s08010-202308": {
+   "name": "s08010-202308",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20230801&end_date=20230831&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:01.534647+00:00",
+   "modified": null,
+   "bytes": 224053,
+   "sha256": "2161e0232ecc3b4a298c9fbda62f64860de05bb3aaf1fc212df752d381c79961"
+  },
+  "s08010-202309-b2-pred-03": {
+   "name": "s08010-202309-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20230901+00%3A03&end_date=20230930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:44.770886+00:00",
+   "modified": null,
+   "bytes": 60949,
+   "sha256": "50c372c0bc257a6451c62bfe524da7f29b65d8b6574197c765f6c02728d9acb9"
+  },
+  "s08010-202309-b2": {
+   "name": "s08010-202309-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20230901&end_date=20230930&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:43.889222+00:00",
+   "modified": null,
+   "bytes": 254967,
+   "sha256": "8bf6245f5ab125a797d8fc340c8d45b026d72f0d4425341b0c13e4b2ed66c89b"
+  },
+  "s08010-202309-pred-03": {
+   "name": "s08010-202309-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20230901+00%3A03&end_date=20230930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:40:59.320700+00:00",
+   "modified": null,
+   "bytes": 60935,
+   "sha256": "ac9fbec6bb03acf305064630b89922ce64538404012e995c5f799cd9967cea7d"
+  },
+  "s08010-202309-published": {
+   "name": "s08010-202309-published",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20230901+00%3A03&end_date=20230930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:11.372261+00:00",
+   "modified": null,
+   "bytes": 60935,
+   "sha256": "ac9fbec6bb03acf305064630b89922ce64538404012e995c5f799cd9967cea7d"
+  },
+  "s08010-202309": {
+   "name": "s08010-202309",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20230901&end_date=20230930&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:10.502658+00:00",
+   "modified": null,
+   "bytes": 254585,
+   "sha256": "4a86af70929e00ec8bdf3be2480746b6adeb16118e8b8d7094c8d2b470f0766c"
+  },
+  "s08010-202310-b2-pred-03": {
+   "name": "s08010-202310-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20231001+00%3A03&end_date=20231031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:49.963358+00:00",
+   "modified": null,
+   "bytes": 63018,
+   "sha256": "703507c570836867ce96dbd5b7b402be857c51855baa1a906988f22e51b947d5"
+  },
+  "s08010-202310-b2": {
+   "name": "s08010-202310-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20231001&end_date=20231031&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:49.058164+00:00",
+   "modified": null,
+   "bytes": 44969,
+   "sha256": "060b5e2a8a1b158f8f4b8d53bbc5c143da438f20286eac9d629f441d0afd4d8d"
+  },
+  "s08010-202310-pred-03": {
+   "name": "s08010-202310-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20231001+00%3A03&end_date=20231031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:41:01.950116+00:00",
+   "modified": null,
+   "bytes": 62991,
+   "sha256": "2af93518bf96116bf3ba3319aa88f9d9e6c6f7917be951476b0f7033a4a5bdee"
+  },
+  "s08010-202310-published": {
+   "name": "s08010-202310-published",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20231001+00%3A15&end_date=20231031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:17.874174+00:00",
+   "modified": null,
+   "bytes": 62977,
+   "sha256": "67165d5db2e442d54131fa94e39472ebc0f059f308ad9fa5b35c05a1b9d7e230"
+  },
+  "s08010-202310": {
+   "name": "s08010-202310",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20231001&end_date=20231031&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:16.993943+00:00",
+   "modified": null,
+   "bytes": 44903,
+   "sha256": "db80c69949fef4954ad361225df5db4227571d13cf7ccb713c1923e45df9b927"
+  },
+  "s08010-202404-b2-pred-03": {
+   "name": "s08010-202404-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240401+00%3A03&end_date=20240430+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:06.820309+00:00",
+   "modified": null,
+   "bytes": 60953,
+   "sha256": "07fa51fa900e9ece1e6eed532bce80be6a21772106fd153562fc191dd372623b"
+  },
+  "s08010-202404-b2": {
+   "name": "s08010-202404-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240401&end_date=20240430&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:04.528967+00:00",
+   "modified": null,
+   "bytes": 412864,
+   "sha256": "19324ca0b6c7ed269fcd51496bdd6814b046a8de55714576559b743629c1eafe"
+  },
+  "s08010-202404-pred-03": {
+   "name": "s08010-202404-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240401+00%3A03&end_date=20240430+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:38.689126+00:00",
+   "modified": null,
+   "bytes": 60914,
+   "sha256": "9f7f1b325be52e90f325c25d0fb9df4021007aa65100fe9ae17a123d272b6aa6"
+  },
+  "s08010-202404": {
+   "name": "s08010-202404",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240401&end_date=20240430&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:37.793695+00:00",
+   "modified": null,
+   "bytes": 411953,
+   "sha256": "21df6780d3fb82c7535667847cd1be1098c08048b8ba0d1d87edd26b9f94a9ed"
+  },
+  "s08010-202405-b2-pred-03": {
+   "name": "s08010-202405-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240501+00%3A03&end_date=20240531+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:17.291642+00:00",
+   "modified": null,
+   "bytes": 63024,
+   "sha256": "5f980b3d32fd564ed66ce0dc432823e433fc6ff79344dca0df07c2ec12e032b7"
+  },
+  "s08010-202405-b2": {
+   "name": "s08010-202405-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240501&end_date=20240531&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:15.335254+00:00",
+   "modified": null,
+   "bytes": 428548,
+   "sha256": "88659d627c96cbe7917ae5fa3a06311d6b8de958b6da948e7b95431d066aaf7d"
+  },
+  "s08010-202405-pred-03": {
+   "name": "s08010-202405-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240501+00%3A03&end_date=20240531+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:48.766307+00:00",
+   "modified": null,
+   "bytes": 62989,
+   "sha256": "b15ff19ce8e49be160ac6c341ef06bbd003b882b4bb6a7b0e730dab3b0df7489"
+  },
+  "s08010-202405": {
+   "name": "s08010-202405",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240501&end_date=20240531&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:47.872145+00:00",
+   "modified": null,
+   "bytes": 427492,
+   "sha256": "0f342e97c547d802fff6f1a9fbe9febc5a4252a818e4a29b1d419e8cb7ef9e87"
+  },
+  "s08010-202406-b2-pred-03": {
+   "name": "s08010-202406-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240601+00%3A03&end_date=20240630+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:26.994693+00:00",
+   "modified": null,
+   "bytes": 61001,
+   "sha256": "99e465d72827209334496d49aa007e860cc06977e62bf885c83f7a5a89a1d89c"
+  },
+  "s08010-202406-b2": {
+   "name": "s08010-202406-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240601&end_date=20240630&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:25.130286+00:00",
+   "modified": null,
+   "bytes": 415474,
+   "sha256": "4f2b04078d0e5e79b1c937fc36ca687ad7d39749cdefd8652819166b1d990139"
+  },
+  "s08010-202406-pred-03": {
+   "name": "s08010-202406-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240601+00%3A03&end_date=20240630+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:58.351240+00:00",
+   "modified": null,
+   "bytes": 60955,
+   "sha256": "b66183b50231b77e8f39445d6396acbde5e268fe984d847fa7ea7d9d22d3c565"
+  },
+  "s08010-202406": {
+   "name": "s08010-202406",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240601&end_date=20240630&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:57.477830+00:00",
+   "modified": null,
+   "bytes": 414879,
+   "sha256": "45e0e18c339429fa8f1de3895f1b5f70c7a3512ac528a7f8a95669a90c1d6f6e"
+  },
+  "s08010-202407-b2-pred-03": {
+   "name": "s08010-202407-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240701+00%3A03&end_date=20240731+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:35.295518+00:00",
+   "modified": null,
+   "bytes": 63019,
+   "sha256": "fecbab922050220ac05940a0114464dee6c7afb64f0c1c02221d5eec5285de51"
+  },
+  "s08010-202407-b2": {
+   "name": "s08010-202407-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240701&end_date=20240731&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:34.338056+00:00",
+   "modified": null,
+   "bytes": 429335,
+   "sha256": "4eeb976d1001e98379854af67de941ffaec6e4069647f0ebb9e8a724063f3239"
+  },
+  "s08010-202407-pred-03": {
+   "name": "s08010-202407-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240701+00%3A03&end_date=20240731+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:08.062817+00:00",
+   "modified": null,
+   "bytes": 62978,
+   "sha256": "b663a626e871493bc847ffcea4b6e7f02329929dac86a54094c024232e751935"
+  },
+  "s08010-202407": {
+   "name": "s08010-202407",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240701&end_date=20240731&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:07.190176+00:00",
+   "modified": null,
+   "bytes": 428779,
+   "sha256": "e488cadb8aa403fd0f1e9a3a433a57a1495d0df7aa7020a16025c1de1151fdf9"
+  },
+  "s08010-202408-b2-pred-03": {
+   "name": "s08010-202408-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240801+00%3A03&end_date=20240831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:43.140211+00:00",
+   "modified": null,
+   "bytes": 63013,
+   "sha256": "30229d07c30b6520a8fd8a56e788b787140f8f1055b06f66628c462a6d7c62f9"
+  },
+  "s08010-202408-b2": {
+   "name": "s08010-202408-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240801&end_date=20240831&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:41.775384+00:00",
+   "modified": null,
+   "bytes": 428511,
+   "sha256": "eeb426d235a28949f627d4ede8af561fd9871ea0496bfd8264a53c2a183c740c"
+  },
+  "s08010-202408-pred-03": {
+   "name": "s08010-202408-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240801+00%3A03&end_date=20240831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:22.683242+00:00",
+   "modified": null,
+   "bytes": 62981,
+   "sha256": "6b74b4923a8bbafb7b20b0e0764c13d8d0d5a195b914bc873ea3335e72b53463"
+  },
+  "s08010-202408": {
+   "name": "s08010-202408",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240801&end_date=20240831&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:16.810070+00:00",
+   "modified": null,
+   "bytes": 427795,
+   "sha256": "c23044333bdf4d96eebba2c78020e318bd4a05c0220c179314b30ddfb9cfca97"
+  },
+  "s08010-202409-b2-pred-03": {
+   "name": "s08010-202409-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240901+00%3A03&end_date=20240930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:50.060358+00:00",
+   "modified": null,
+   "bytes": 60951,
+   "sha256": "9d7bae9a56132b72b7f446efd0659eb1e3fce2d7e07b03e15ebe845ee7b6b2fc"
+  },
+  "s08010-202409-b2": {
+   "name": "s08010-202409-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240901&end_date=20240930&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:48.613703+00:00",
+   "modified": null,
+   "bytes": 415449,
+   "sha256": "47ef825790931d6180ee8d4cb628763af8ab206466ee9b94b7ab5ae386bb94ad"
+  },
+  "s08010-202409-pred-03": {
+   "name": "s08010-202409-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20240901+00%3A03&end_date=20240930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:32.181770+00:00",
+   "modified": null,
+   "bytes": 60924,
+   "sha256": "1341e7d0425655ac49ac3e923355ca39c48e38edb564d72ebb42209618f9b437"
+  },
+  "s08010-202409": {
+   "name": "s08010-202409",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20240901&end_date=20240930&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:31.302956+00:00",
+   "modified": null,
+   "bytes": 414885,
+   "sha256": "116788798f57ede2257e634c28d9192b6fbb19732c202d1c197e05c0901b2011"
+  },
+  "s08010-202410-b2-pred-03": {
+   "name": "s08010-202410-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20241001+00%3A03&end_date=20241031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:55.332617+00:00",
+   "modified": null,
+   "bytes": 62977,
+   "sha256": "d033ace2c75aa00d00cde984cb4d567e2ac374f344a78f40414b3e670e499ecf"
+  },
+  "s08010-202410-b2": {
+   "name": "s08010-202410-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20241001&end_date=20241031&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:53.983425+00:00",
+   "modified": null,
+   "bytes": 427155,
+   "sha256": "8e0b1ba8d18aff927f67f66e884bb0aeabf1e4c45b3c24b06727b29e5e07a9eb"
+  },
+  "s08010-202410-pred-03": {
+   "name": "s08010-202410-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20241001+00%3A03&end_date=20241031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:40.127062+00:00",
+   "modified": null,
+   "bytes": 62968,
+   "sha256": "320c98a77276eefadf5c01306f87219e6cff81e11cebbcdf286054fc0de64701"
+  },
+  "s08010-202410": {
+   "name": "s08010-202410",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20241001&end_date=20241031&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:39.252334+00:00",
+   "modified": null,
+   "bytes": 426592,
+   "sha256": "f16e04d9d28f39b8e54eed37258882624888957844e492494923b704480559d4"
+  },
+  "s08010-202411-b2-pred-03": {
+   "name": "s08010-202411-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20241101+00%3A03&end_date=20241130+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:00.700718+00:00",
+   "modified": null,
+   "bytes": 60983,
+   "sha256": "c4963047694b7a49907e66d84b9364b09f8b9e280a1ec3d90f0cce1d18dc9dc1"
+  },
+  "s08010-202411-b2": {
+   "name": "s08010-202411-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20241101&end_date=20241130&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:59.778142+00:00",
+   "modified": null,
+   "bytes": 414145,
+   "sha256": "d415e519934112fca725eafe8941ae5d5abec2849182b89898557ec39fe7f40d"
+  },
+  "s08010-202411-pred-03": {
+   "name": "s08010-202411-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20241101+00%3A03&end_date=20241130+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:48.525864+00:00",
+   "modified": null,
+   "bytes": 60952,
+   "sha256": "854dda73857d5781292e7fb01d0c6cc68406baba2004bad20e60dd69a4901cbd"
+  },
+  "s08010-202411": {
+   "name": "s08010-202411",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20241101&end_date=20241130&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:47.637554+00:00",
+   "modified": null,
+   "bytes": 413727,
+   "sha256": "f8d00bc80cf9f5ec53e6ed10047f8c870af7d0a1efe01bdb5ca5157c81f3b606"
+  },
+  "s08010-202412-b2-pred-03": {
+   "name": "s08010-202412-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20241201+00%3A03&end_date=20241231+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:06.560367+00:00",
+   "modified": null,
+   "bytes": 63024,
+   "sha256": "bbf72bd6c5683984ed9f37055e78d8448398ea42fd1c402b58564f4e333f5c33"
+  },
+  "s08010-202412-b2": {
+   "name": "s08010-202412-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20241201&end_date=20241231&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:04.876400+00:00",
+   "modified": null,
+   "bytes": 338003,
+   "sha256": "6c8011aaa8df6416f9e72fe9c584a2815f5a08c33692d355e2f6d5be7ae3528f"
+  },
+  "s08010-202412-pred-03": {
+   "name": "s08010-202412-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents_predictions&begin_date=20241201+00%3A03&end_date=20241231+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:56.762668+00:00",
+   "modified": null,
+   "bytes": 62990,
+   "sha256": "68384c06e40960cb25bab5db1c52ebcd603cc5c69ad53f6327b9bfbba9041d50"
+  },
+  "s08010-202412": {
+   "name": "s08010-202412",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s08010&product=currents&begin_date=20241201&end_date=20241231&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:55.884434+00:00",
+   "modified": null,
+   "bytes": 337303,
+   "sha256": "6e7cd7fb8b0baffe47c72852a16f434d903b2fdf37ed083749b97e3e51b65360"
+  },
+  "s08010-bins": {
+   "name": "s08010-bins",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/s08010/bins.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:15.445953+00:00",
+   "modified": null,
+   "bytes": 1654,
+   "sha256": "5fadb32a85bb166d85b9ec07e6116a50544ba0a7763c31a5089e20e175460184"
+  },
+  "s08010-deployments": {
+   "name": "s08010-deployments",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/s08010/deployments.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:16.137106+00:00",
+   "modified": null,
+   "bytes": 8090,
+   "sha256": "6d9bb4e05b14ddb8754e6017bbe976d87fc1402a7e2959944c3e85afa4c6ffde"
+  },
+  "s09010-202308-b2-pred-03": {
+   "name": "s09010-202308-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:39.756641+00:00",
+   "modified": null,
+   "bytes": 63183,
+   "sha256": "e44e3f1bb7aaf2aa76f2259615d8dde23ec3ca79af2ddf012c233cf2a8aa58f3"
+  },
+  "s09010-202308-b2": {
+   "name": "s09010-202308-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20230801&end_date=20230831&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:38.866942+00:00",
+   "modified": null,
+   "bytes": 417244,
+   "sha256": "2f41df36b8a82d346591f447768b7798d3f99da00ad3fa7a2349303841853103"
+  },
+  "s09010-202308-pred-03": {
+   "name": "s09010-202308-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:40:56.600210+00:00",
+   "modified": null,
+   "bytes": 63093,
+   "sha256": "3a684d348ca411405b6cde99cfc73a707249daca831f919b4f8bd409988e349d"
+  },
+  "s09010-202308-published": {
+   "name": "s09010-202308-published",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:05.110982+00:00",
+   "modified": null,
+   "bytes": 63093,
+   "sha256": "3a684d348ca411405b6cde99cfc73a707249daca831f919b4f8bd409988e349d"
+  },
+  "s09010-202308": {
+   "name": "s09010-202308",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20230801&end_date=20230831&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:04.129468+00:00",
+   "modified": null,
+   "bytes": 417056,
+   "sha256": "231187c161a57e3754d9815171d1977e1e51d500095d6e495f2022c70fe2feec"
+  },
+  "s09010-202309-b2": {
+   "name": "s09010-202309-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20230901&end_date=20230930&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:45.485362+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202309": {
+   "name": "s09010-202309",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20230901&end_date=20230930&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:12.075734+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202310-b2": {
+   "name": "s09010-202310-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20231001&end_date=20231031&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:50.679805+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202310": {
+   "name": "s09010-202310",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20231001&end_date=20231031&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:18.573151+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202404-b2-pred-03": {
+   "name": "s09010-202404-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240401+00%3A03&end_date=20240430+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:10.321082+00:00",
+   "modified": null,
+   "bytes": 61007,
+   "sha256": "36a441f0760ee14bef8fe6e601699bf5bc86ee9a7f4ad974e98a574703f031bc"
+  },
+  "s09010-202404-b2": {
+   "name": "s09010-202404-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240401&end_date=20240430&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:08.282204+00:00",
+   "modified": null,
+   "bytes": 411161,
+   "sha256": "23d0a34dd33a650b765569764c0c9730963602c0070f97fb16d9ac0c4ce2bccc"
+  },
+  "s09010-202404-pred-03": {
+   "name": "s09010-202404-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240401+00%3A03&end_date=20240430+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:41.460692+00:00",
+   "modified": null,
+   "bytes": 60945,
+   "sha256": "3c7b1afad75e22a244460294c3117b184f1c8573f0bdc0e0627e699dcbaef896"
+  },
+  "s09010-202404": {
+   "name": "s09010-202404",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240401&end_date=20240430&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:40.465298+00:00",
+   "modified": null,
+   "bytes": 410391,
+   "sha256": "17382b8de67e148e3a2f5cc9640c5466e23835fc31e7bf06fd815bdb2300cb23"
+  },
+  "s09010-202405-b2-pred-03": {
+   "name": "s09010-202405-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240501+00%3A03&end_date=20240531+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:20.002517+00:00",
+   "modified": null,
+   "bytes": 63062,
+   "sha256": "9920e56a385c5dd5b70ef63c8f25ae46a015b54558ab1da54bf0cb4f9e49b8b9"
+  },
+  "s09010-202405-b2": {
+   "name": "s09010-202405-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240501&end_date=20240531&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:18.993077+00:00",
+   "modified": null,
+   "bytes": 426451,
+   "sha256": "4f43d108324da6acb5142b142c2c368678d625c310e78add4bc5a8a3db703ed8"
+  },
+  "s09010-202405-pred-03": {
+   "name": "s09010-202405-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240501+00%3A03&end_date=20240531+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:51.280120+00:00",
+   "modified": null,
+   "bytes": 62979,
+   "sha256": "92971593fc955a18205dd4d2647f995d8f1a627c89f240f32b599a90b270b36f"
+  },
+  "s09010-202405": {
+   "name": "s09010-202405",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240501&end_date=20240531&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:50.392161+00:00",
+   "modified": null,
+   "bytes": 425666,
+   "sha256": "07e6a80527c367bd2b1e86ee6b45d04a99dc003500613c2522b1578636ef72ac"
+  },
+  "s09010-202406-b2-pred-03": {
+   "name": "s09010-202406-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240601+00%3A03&end_date=20240630+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:29.679438+00:00",
+   "modified": null,
+   "bytes": 61047,
+   "sha256": "471e4d9d47dace9f9befc86dc08c35c064cf13f2e30eb8dd14d7e1d3a748e86f"
+  },
+  "s09010-202406-b2": {
+   "name": "s09010-202406-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240601&end_date=20240630&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:28.041548+00:00",
+   "modified": null,
+   "bytes": 404202,
+   "sha256": "5a067f060d661b95d79e8b49839319379f22f7f70ce5c12b7fe70d0dcbab7896"
+  },
+  "s09010-202406-pred-03": {
+   "name": "s09010-202406-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240601+00%3A03&end_date=20240630+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:00.911413+00:00",
+   "modified": null,
+   "bytes": 60972,
+   "sha256": "0c0f4cc20616abc0dbe7dd0457ea2c234677dafb9ae53e7712f84107673abdbe"
+  },
+  "s09010-202406": {
+   "name": "s09010-202406",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240601&end_date=20240630&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:59.961192+00:00",
+   "modified": null,
+   "bytes": 403783,
+   "sha256": "79ae261f71902cb93f4ee4f88dd352e450ac3165b43ca05871a125a037abc4d1"
+  },
+  "s09010-202407-b2-pred-03": {
+   "name": "s09010-202407-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240701+00%3A03&end_date=20240731+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:37.334866+00:00",
+   "modified": null,
+   "bytes": 63135,
+   "sha256": "98d1550bf89d5c285433f70b5f21a5a951a72810c803e79fdbcdfec7a8bbbfc2"
+  },
+  "s09010-202407-b2": {
+   "name": "s09010-202407-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240701&end_date=20240731&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:36.369803+00:00",
+   "modified": null,
+   "bytes": 413250,
+   "sha256": "b0c9f164288a11c693b997b7bdd43a01b6d5de717f2321a981c6e3dd43bc660a"
+  },
+  "s09010-202407-pred-03": {
+   "name": "s09010-202407-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240701+00%3A03&end_date=20240731+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:10.613474+00:00",
+   "modified": null,
+   "bytes": 63033,
+   "sha256": "9a7b6e2f67ef0aa00512eaa9721f36b1b4fbdbef55e3fe4b180e67d4fd8240bd"
+  },
+  "s09010-202407": {
+   "name": "s09010-202407",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240701&end_date=20240731&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:09.732152+00:00",
+   "modified": null,
+   "bytes": 413717,
+   "sha256": "6a6af91b9b51690aebad7e7417fba0859ed148653741baa4eadfbe07a8590b4a"
+  },
+  "s09010-202408-b2-pred-03": {
+   "name": "s09010-202408-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240801+00%3A03&end_date=20240831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:44.930547+00:00",
+   "modified": null,
+   "bytes": 63168,
+   "sha256": "82354606e6c39243dc3deed5cb2b42843ae86fd3dcb73452a94f70f011e7f265"
+  },
+  "s09010-202408-b2": {
+   "name": "s09010-202408-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240801&end_date=20240831&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:44.043045+00:00",
+   "modified": null,
+   "bytes": 76698,
+   "sha256": "b6d65d7a74ad3a74fe6c5950ca70738ad4c14e229e18c83661eb5be6bb869e9a"
+  },
+  "s09010-202408-pred-03": {
+   "name": "s09010-202408-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20240801+00%3A03&end_date=20240831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:25.030091+00:00",
+   "modified": null,
+   "bytes": 63088,
+   "sha256": "7eb5674215e6eeaefb8d9e9c7181aad9cf2d5b1ceb3e8f68bcce3dfaf4e2d3a4"
+  },
+  "s09010-202408": {
+   "name": "s09010-202408",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240801&end_date=20240831&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:24.108706+00:00",
+   "modified": null,
+   "bytes": 76955,
+   "sha256": "79504aaa6b406002ce282186459d030602490a8781dfd22b872663bca44ea7e0"
+  },
+  "s09010-202409-b2": {
+   "name": "s09010-202409-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240901&end_date=20240930&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:50.769901+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202409": {
+   "name": "s09010-202409",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20240901&end_date=20240930&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:32.961833+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202410-b2": {
+   "name": "s09010-202410-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20241001&end_date=20241031&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:56.049948+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202410": {
+   "name": "s09010-202410",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20241001&end_date=20241031&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:41.170180+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202411-b2": {
+   "name": "s09010-202411-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20241101&end_date=20241130&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:01.412497+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202411": {
+   "name": "s09010-202411",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20241101&end_date=20241130&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:49.763525+00:00",
+   "modified": null,
+   "bytes": 115,
+   "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f"
+  },
+  "s09010-202412-b2-pred-03": {
+   "name": "s09010-202412-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20241201+00%3A03&end_date=20241231+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:09.542061+00:00",
+   "modified": null,
+   "bytes": 63159,
+   "sha256": "98a9697381b745cfb4841e7c8c466e6371483d3305663e89f00f8507c41bdd76"
+  },
+  "s09010-202412-b2": {
+   "name": "s09010-202412-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20241201&end_date=20241231&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:07.953722+00:00",
+   "modified": null,
+   "bytes": 353363,
+   "sha256": "1c565f45f197409c3bbbf2950c08db71b160d5d19eae50d1933cad349e86d508"
+  },
+  "s09010-202412-pred-03": {
+   "name": "s09010-202412-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents_predictions&begin_date=20241201+00%3A03&end_date=20241231+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:59.226245+00:00",
+   "modified": null,
+   "bytes": 63061,
+   "sha256": "bf2432089ea2ad378f6c9f7ff93065bd544b9435b022bcd3a46ca19517433697"
+  },
+  "s09010-202412": {
+   "name": "s09010-202412",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s09010&product=currents&begin_date=20241201&end_date=20241231&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:58.367751+00:00",
+   "modified": null,
+   "bytes": 352559,
+   "sha256": "be831bc739e217eb7aa0924a79a2d0a709bc71dfe83c40bc6a210bef6713399b"
+  },
+  "s09010-bins": {
+   "name": "s09010-bins",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/s09010/bins.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:16.860098+00:00",
+   "modified": null,
+   "bytes": 1508,
+   "sha256": "e1a085aa9462e216aa636280ebe64d4f0aa3483a46afcd2b37ec4fde10da5112"
+  },
+  "s09010-deployments": {
+   "name": "s09010-deployments",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/s09010/deployments.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:17.555592+00:00",
+   "modified": null,
+   "bytes": 7720,
+   "sha256": "97c9f815e3f9764d87924b159dd98fa6be776ef8240579062c0a908dfa567ce1"
+  },
+  "s10010-202308-b2-pred-03": {
+   "name": "s10010-202308-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:42.192806+00:00",
+   "modified": null,
+   "bytes": 63208,
+   "sha256": "11d2b53316835239a21e90c5dcbb43c3e725d501fbed381e1b49c2e3ce2d0157"
+  },
+  "s10010-202308-b2": {
+   "name": "s10010-202308-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20230801&end_date=20230831&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:41.298874+00:00",
+   "modified": null,
+   "bytes": 319300,
+   "sha256": "768da3212a7c7f2c0fdf2269fd869b95d8de623ab380be5c0215be190249226a"
+  },
+  "s10010-202308-pred-03": {
+   "name": "s10010-202308-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:40:57.504427+00:00",
+   "modified": null,
+   "bytes": 63174,
+   "sha256": "7cbc6ec8a0fa7bb073e65ded118aea6aabf567e8e9356f9cda2e3faa9360eeeb"
+  },
+  "s10010-202308-published": {
+   "name": "s10010-202308-published",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20230801+00%3A03&end_date=20230831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:07.548033+00:00",
+   "modified": null,
+   "bytes": 63174,
+   "sha256": "7cbc6ec8a0fa7bb073e65ded118aea6aabf567e8e9356f9cda2e3faa9360eeeb"
+  },
+  "s10010-202308": {
+   "name": "s10010-202308",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20230801&end_date=20230831&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:06.558357+00:00",
+   "modified": null,
+   "bytes": 319213,
+   "sha256": "cc573cd575a1b6e603a2796cd87ac45129d256e8b62b0b0844611559aadded7e"
+  },
+  "s10010-202309-b2-pred-03": {
+   "name": "s10010-202309-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20230901+00%3A03&end_date=20230930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:47.945339+00:00",
+   "modified": null,
+   "bytes": 61165,
+   "sha256": "4a1f04b89b5c7d4289f0d29ec5e5e303c6e7faa074c5b106be67675ce163ed0a"
+  },
+  "s10010-202309-b2": {
+   "name": "s10010-202309-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20230901&end_date=20230930&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:47.050927+00:00",
+   "modified": null,
+   "bytes": 415991,
+   "sha256": "cc66a20c6afedd249973c0d68be923ab77c629cb6009d6fb288f89c8345db651"
+  },
+  "s10010-202309-pred-03": {
+   "name": "s10010-202309-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20230901+00%3A03&end_date=20230930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:41:00.199408+00:00",
+   "modified": null,
+   "bytes": 61142,
+   "sha256": "b8c49c2e6fe35a801271b0612c4e0f2d6c3f94b100d4f04d95e1842b4b03f699"
+  },
+  "s10010-202309-published": {
+   "name": "s10010-202309-published",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20230901+00%3A03&end_date=20230930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:14.754657+00:00",
+   "modified": null,
+   "bytes": 61142,
+   "sha256": "b8c49c2e6fe35a801271b0612c4e0f2d6c3f94b100d4f04d95e1842b4b03f699"
+  },
+  "s10010-202309": {
+   "name": "s10010-202309",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20230901&end_date=20230930&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:13.803899+00:00",
+   "modified": null,
+   "bytes": 415741,
+   "sha256": "0ba43b4b965090fdfcac0567b8498a8d9cb518b1e78a6c4170e52a68480c6b94"
+  },
+  "s10010-202310-b2-pred-03": {
+   "name": "s10010-202310-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20231001+00%3A03&end_date=20231031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:53.349150+00:00",
+   "modified": null,
+   "bytes": 63199,
+   "sha256": "f4fa4dd02e3d9c4662b57c9a7ad270af96daea0c99edc112c572d4892f02bd29"
+  },
+  "s10010-202310-b2": {
+   "name": "s10010-202310-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20231001&end_date=20231031&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:49:52.437851+00:00",
+   "modified": null,
+   "bytes": 428062,
+   "sha256": "41a2029df3e30c5dfe4677871d8a4baded5b17f81200fbea99a2ff313b61d09f"
+  },
+  "s10010-202310-pred-03": {
+   "name": "s10010-202310-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20231001+00%3A03&end_date=20231031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:41:02.817401+00:00",
+   "modified": null,
+   "bytes": 63182,
+   "sha256": "ebe1f95fd33241c0126cbcab2965c1a41b5f64caaab05101832ed965fedfcde1"
+  },
+  "s10010-202310-published": {
+   "name": "s10010-202310-published",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20231001+00%3A03&end_date=20231031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:21.166698+00:00",
+   "modified": null,
+   "bytes": 63182,
+   "sha256": "ebe1f95fd33241c0126cbcab2965c1a41b5f64caaab05101832ed965fedfcde1"
+  },
+  "s10010-202310": {
+   "name": "s10010-202310",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20231001&end_date=20231031&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:38:20.289052+00:00",
+   "modified": null,
+   "bytes": 427899,
+   "sha256": "be1dfab6bcb95ebab56fe3da3ef0b0a1e39e903f9808f6dc97068024704562dd"
+  },
+  "s10010-202404-b2-pred-03": {
+   "name": "s10010-202404-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240401+00%3A03&end_date=20240430+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:13.865899+00:00",
+   "modified": null,
+   "bytes": 61168,
+   "sha256": "f739bb62f0da0eb0e7b54f256de94aca941f845752371f5d9d5445201f781afd"
+  },
+  "s10010-202404-b2": {
+   "name": "s10010-202404-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240401&end_date=20240430&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:12.194388+00:00",
+   "modified": null,
+   "bytes": 407010,
+   "sha256": "a1e4f7ae81f100bce577bec9f5d1a489fc465d7fe1e9d9cc837b686a6fd0a662"
+  },
+  "s10010-202404-pred-03": {
+   "name": "s10010-202404-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240401+00%3A03&end_date=20240430+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:44.099796+00:00",
+   "modified": null,
+   "bytes": 61136,
+   "sha256": "14774285501ac79b6828711f1b03ad83aefb9ebba1dea799f8bee185221c26df"
+  },
+  "s10010-202404": {
+   "name": "s10010-202404",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240401&end_date=20240430&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:43.155929+00:00",
+   "modified": null,
+   "bytes": 406688,
+   "sha256": "9ef7cc28a622a691af74b6f43d2ad99e35abff1bc6487e783c0f18b6ec3954c4"
+  },
+  "s10010-202405-b2-pred-03": {
+   "name": "s10010-202405-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240501+00%3A03&end_date=20240531+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:23.899097+00:00",
+   "modified": null,
+   "bytes": 63204,
+   "sha256": "e721541bf4225ca5de82c7ee8ddaf85ebb106f4e7f2ed1aa741ea52a43b35a75"
+  },
+  "s10010-202405-b2": {
+   "name": "s10010-202405-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240501&end_date=20240531&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:22.323946+00:00",
+   "modified": null,
+   "bytes": 412832,
+   "sha256": "20e3f8f2d9a726151582200c86204e68fb80471e7a8be0760a9e0977fdf7c399"
+  },
+  "s10010-202405-pred-03": {
+   "name": "s10010-202405-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240501+00%3A03&end_date=20240531+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:53.800066+00:00",
+   "modified": null,
+   "bytes": 63181,
+   "sha256": "6ee4c66ace50dc020d21bd0337541335ea756a5df5638f3beb74da24079d2fc1"
+  },
+  "s10010-202405": {
+   "name": "s10010-202405",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240501&end_date=20240531&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:58:52.883767+00:00",
+   "modified": null,
+   "bytes": 412523,
+   "sha256": "e39ecd8c7370ad5efb83e32e2cd7fdc24d9b77129dc36aaac7b2aad983e23ed9"
+  },
+  "s10010-202406-b2-pred-03": {
+   "name": "s10010-202406-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240601+00%3A03&end_date=20240630+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:32.598736+00:00",
+   "modified": null,
+   "bytes": 61177,
+   "sha256": "9ccce36f8fba8d13a0c5e99b5220fe732256bc6faa69ee0e9e67daaacbf26d21"
+  },
+  "s10010-202406-b2": {
+   "name": "s10010-202406-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240601&end_date=20240630&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:30.968781+00:00",
+   "modified": null,
+   "bytes": 405311,
+   "sha256": "144923e7bb0890a25566e58bc822b188fa7ee4a73dfa8a8c968c88d25a0e90e3"
+  },
+  "s10010-202406-pred-03": {
+   "name": "s10010-202406-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240601+00%3A03&end_date=20240630+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:03.473928+00:00",
+   "modified": null,
+   "bytes": 61150,
+   "sha256": "f086160db13e1ebee703a33c0c8e7ac9e9f31448397b1142524cec0a1b108f8f"
+  },
+  "s10010-202406": {
+   "name": "s10010-202406",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240601&end_date=20240630&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:02.582267+00:00",
+   "modified": null,
+   "bytes": 405181,
+   "sha256": "08f323065c049a2f83b4631aa8eea225b1ed732abaaf6b704db1f07f0f3c02d7"
+  },
+  "s10010-202407-b2-pred-03": {
+   "name": "s10010-202407-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240701+00%3A03&end_date=20240731+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:40.486255+00:00",
+   "modified": null,
+   "bytes": 63197,
+   "sha256": "8b531616125f4f66e3428f4456a2be6d3689beea450174a4893fd7f8d67f897b"
+  },
+  "s10010-202407-b2": {
+   "name": "s10010-202407-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240701&end_date=20240731&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:39.056267+00:00",
+   "modified": null,
+   "bytes": 397755,
+   "sha256": "1ce612f8cc87389d3d03fcb369d40aaf510297b32b674ab363b9307212accacf"
+  },
+  "s10010-202407-pred-03": {
+   "name": "s10010-202407-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240701+00%3A03&end_date=20240731+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:13.132408+00:00",
+   "modified": null,
+   "bytes": 63185,
+   "sha256": "5c3fe0f2bb7627163871e3b35b51c96573993fe7b3a9bfc64bb83c8c0178465d"
+  },
+  "s10010-202407": {
+   "name": "s10010-202407",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240701&end_date=20240731&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:12.238402+00:00",
+   "modified": null,
+   "bytes": 397774,
+   "sha256": "7ee5d4c1a890022eeaa63c8cb4b9a75f7bf34c9a0634dfb159d29220f4074b41"
+  },
+  "s10010-202408-b2-pred-03": {
+   "name": "s10010-202408-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240801+00%3A03&end_date=20240831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:47.139570+00:00",
+   "modified": null,
+   "bytes": 63199,
+   "sha256": "de7ba338a21647499fbaf5bf31f5bb9dcb38de7a4cd0cd84643e8e92b9276955"
+  },
+  "s10010-202408-b2": {
+   "name": "s10010-202408-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240801&end_date=20240831&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:46.243088+00:00",
+   "modified": null,
+   "bytes": 396097,
+   "sha256": "c9889a75beb1a187bf89cc9bfcda071c399dbd306f9f26fa8b64039e444e0869"
+  },
+  "s10010-202408-pred-03": {
+   "name": "s10010-202408-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240801+00%3A03&end_date=20240831+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:27.593074+00:00",
+   "modified": null,
+   "bytes": 63165,
+   "sha256": "3215b50656b71bf893f4f568067e49917336b61fe5eabb5c625b02011ea00f93"
+  },
+  "s10010-202408": {
+   "name": "s10010-202408",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240801&end_date=20240831&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:26.726104+00:00",
+   "modified": null,
+   "bytes": 396363,
+   "sha256": "e28b99b174666a3066127693f7e206f689903acc18df2ea03a94c10292844551"
+  },
+  "s10010-202409-b2-pred-03": {
+   "name": "s10010-202409-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240901+00%3A03&end_date=20240930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:52.900494+00:00",
+   "modified": null,
+   "bytes": 61159,
+   "sha256": "b5af86213113a1b08443fdf9e4546275577be0885efc0dbaf01a36337b1e43d6"
+  },
+  "s10010-202409-b2": {
+   "name": "s10010-202409-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240901&end_date=20240930&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:52.027996+00:00",
+   "modified": null,
+   "bytes": 402112,
+   "sha256": "cdd9daad752566cb54eee71ed5b542de874fcc11c9c9f0c0b8b1b1cf429af038"
+  },
+  "s10010-202409-pred-03": {
+   "name": "s10010-202409-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20240901+00%3A03&end_date=20240930+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:35.549262+00:00",
+   "modified": null,
+   "bytes": 61139,
+   "sha256": "a1d35689239f589d326da69f294f1b088f2a14a265be6ec393a6f408c08b004d"
+  },
+  "s10010-202409": {
+   "name": "s10010-202409",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20240901&end_date=20240930&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:34.638362+00:00",
+   "modified": null,
+   "bytes": 402950,
+   "sha256": "37e3ace4b24ab9a7dfe085a847addbd35473a74db6191458846c6b1699ff6d58"
+  },
+  "s10010-202410-b2-pred-03": {
+   "name": "s10010-202410-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20241001+00%3A03&end_date=20241031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:58.333901+00:00",
+   "modified": null,
+   "bytes": 63202,
+   "sha256": "0e637a64c9e40d2cdf0785fd9529e968e7a1ccfc8691af0df21c910ecfbf2268"
+  },
+  "s10010-202410-b2": {
+   "name": "s10010-202410-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20241001&end_date=20241031&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:57.140147+00:00",
+   "modified": null,
+   "bytes": 424134,
+   "sha256": "d5f1763857ff49579100cecfdbbe4258955fb17a9a193c85b6576ef1bcbf53da"
+  },
+  "s10010-202410-pred-03": {
+   "name": "s10010-202410-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20241001+00%3A03&end_date=20241031+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:43.751475+00:00",
+   "modified": null,
+   "bytes": 63175,
+   "sha256": "551546441fb076545ab5298412143b23db6027e029e6731b5b67c8c3dbf41418"
+  },
+  "s10010-202410": {
+   "name": "s10010-202410",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20241001&end_date=20241031&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:42.858068+00:00",
+   "modified": null,
+   "bytes": 424387,
+   "sha256": "2a899daf4ed53f144e23fe46a2955be088fcebdb6e2400142933a3ae3af0107f"
+  },
+  "s10010-202411-b2-pred-03": {
+   "name": "s10010-202411-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20241101+00%3A03&end_date=20241130+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:03.435277+00:00",
+   "modified": null,
+   "bytes": 61159,
+   "sha256": "d84437efbd69641e67daa86954b189abb89f45e72ff6f6d3da4e1f39f2c61256"
+  },
+  "s10010-202411-b2": {
+   "name": "s10010-202411-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20241101&end_date=20241130&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:02.503790+00:00",
+   "modified": null,
+   "bytes": 405835,
+   "sha256": "bc2dfeafa1e589335f10641209c58da0536431750fc3f52d7c131fb8ce3f12ef"
+  },
+  "s10010-202411-pred-03": {
+   "name": "s10010-202411-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20241101+00%3A03&end_date=20241130+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:52.248720+00:00",
+   "modified": null,
+   "bytes": 61140,
+   "sha256": "c64558d29610733b8efa20bfa676387552409a93fbb24187a0f52edc1d1c3167"
+  },
+  "s10010-202411": {
+   "name": "s10010-202411",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20241101&end_date=20241130&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:59:51.382949+00:00",
+   "modified": null,
+   "bytes": 405694,
+   "sha256": "53157dcf9e1a438922f99c95a5dcaf787152fb56bf16eb67315f07758d5b2ad1"
+  },
+  "s10010-202412-b2-pred-03": {
+   "name": "s10010-202412-b2-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20241201+00%3A03&end_date=20241231+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:12.094766+00:00",
+   "modified": null,
+   "bytes": 63208,
+   "sha256": "30cff95f364fa090ae8a2c4ec68625e4e470f043bb09ee9d37c005867b3c1d15"
+  },
+  "s10010-202412-b2": {
+   "name": "s10010-202412-b2",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20241201&end_date=20241231&format=json&time_zone=gmt&units=metric&bin=2",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:01:11.013100+00:00",
+   "modified": null,
+   "bytes": 422442,
+   "sha256": "5ccc7342b1b8c82ced0c579c939690d72ba9b7ad31a788bfba192de9a4d33742"
+  },
+  "s10010-202412-pred-03": {
+   "name": "s10010-202412-pred-03",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents_predictions&begin_date=20241201+00%3A03&end_date=20241231+23%3A59&format=json&time_zone=gmt&units=metric&interval=60&vel_type=speed_dir&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:02.345779+00:00",
+   "modified": null,
+   "bytes": 63183,
+   "sha256": "908d089049013059fb1c94deb7dcbf978dfbde84505310d0e3f59c86ddff3344"
+  },
+  "s10010-202412": {
+   "name": "s10010-202412",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=s10010&product=currents&begin_date=20241201&end_date=20241231&format=json&time_zone=gmt&units=metric&bin=4",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T02:00:00.965487+00:00",
+   "modified": null,
+   "bytes": 422080,
+   "sha256": "308533f8e215d3cd7fbd14ed2f3e9721b41a6b3bf1aad86c7c7c419b9e464904"
+  },
+  "s10010-bins": {
+   "name": "s10010-bins",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/s10010/bins.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:18.254625+00:00",
+   "modified": null,
+   "bytes": 1225,
+   "sha256": "03398b79c18abfd51c8a1570724f9c9fb702b23100bcdfe97b878d27a5201c28"
+  },
+  "s10010-deployments": {
+   "name": "s10010-deployments",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/s10010/deployments.json?units=metric",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29T01:37:18.949339+00:00",
+   "modified": null,
+   "bytes": 3228,
+   "sha256": "55082ab5d55558200452f6be190e2a579c66c6f80b137bcb553c396d9a7c23da"
+  },
+  "stations": {
+   "name": "stations",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/portsstation.json?ports=sf",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29 preliminary catalog request",
+   "bytes": 14559,
+   "sha256": "498e868d7ecf490251e409815f7f2fd7797a7c1fa341881c892b6e7ca5550ba8"
+  },
+  "water": {
+   "name": "water",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=waterlevels",
+   "provider": "NOAA",
+   "retrieved": "2026-12-29 preliminary catalog request",
+   "bytes": 777372,
+   "sha256": "b23d483888b4f7557eaf69bc270ff62fb17d728849db1ecf801a38b71ce97432"
+  },
+  "forecast-20241001.nc.unavailable": {
+   "name": "forecast-20241001.nc",
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sfbofs/netcdf/2024/10/01/sfbofs.t09z.20241001.stations.forecast.nc",
+   "provider": "NOAA SFBOFS AWS",
+   "failure": "HTTP Error 404: Not Found"
+  },
+  "october-files-0.json": {
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/?list-type=2&prefix=sfbofs/netcdf/2024/10/",
+   "response_sha256": "47969f2361d700c74c2157ba8a6f1b9f51a0c0663f936f8ffc6d7f31202f2103",
+   "keys": []
+  },
+  "october-files-1.json": {
+   "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/?list-type=2&prefix=sfbofs/netcdf/202410/",
+   "response_sha256": "e793b9264f578ded3c63b0a8ce2340efed0e4f825a1f786e46ded928c28d223b",
+   "keys": []
+  }
+ },
+ "traces": {
+  "develop-inputs.npz": "91d94a0b75d4e66b22595622e702cc5322935c782faa3135a87d16dd3765a6c9",
+  "develop-levels.npz": "5a0727a35493670612dd0cb79ee96cb59ae56201555d4894f668018698a3a6b1",
+  "develop-s06010.npz": "be1183f5da3bb10db3ba4bbf554750648840e4504c36165abc72e8b0e7768d03",
+  "develop-s08010.npz": "fbeba1bd0f8e88584795a16db8de6695623ec7d19cb1b0afe88147edfe99d087",
+  "develop-s08010_b2.npz": "037d0af3ae2a1e7a079a2958611b80d3184903f50d88834d1579a30eacee16a8",
+  "develop-s10010.npz": "7c7a3f22246491ee2c83e14caf450d2f34295ecb4f7d58324e59a8f4cb55c36f",
+  "develop-s10010_b2.npz": "9ace2e26ba6f0b498e7563c6e9d00976c945a704ab067a5aaddf61a4d1956ae8",
+  "fit-inputs.npz": "57b8f1119da9841a36c7b13ff7e3211e667df094a965f71dcc54316023f6bd79",
+  "forecasts.npz": "6ccf06ae8b06430368243c001389b1412dd1e7e7212f83ce2696b9364ac2e374",
+  "transfer-inputs.npz": "ae54eef8d2e7f4d504353f51002cc008195cdc83b3835bd203cc6c8d4506f207",
+  "transfer-levels.npz": "3b3f62160f1668ba2e2a141dd1b3224acb5f4d0a03f27df30c70d256df81ac4b",
+  "transfer-s06010.npz": "f0c9262a5b7ccbc755507b912ba9896a483466f3a8b17b8175b00eecd869a439",
+  "transfer-s08010.npz": "abdccc7557557d758ff9e99ea8c9d3fffa6016991ce743ed6caf51419f4e3a12",
+  "transfer-s08010_b2.npz": "57d0941da9470aa105c2591bc72e3728de5ef4ab25700bee1964b5880bde7619",
+  "transfer-s09010.npz": "32aa6adf341d9ae51a5afa518c3d5b27837eb5135a5400e469d3b6022b004f94",
+  "transfer-s09010_b2.npz": "cd63a5c96d09a08a82f8acae245eda31ef566d60d8f62f4c33dac64cbbd35bf5",
+  "transfer-s10010.npz": "a8ac487f19182106b57e829e2646c0f73ce0b1757c0e796d8bc4a111e12cabc5",
+  "transfer-s10010_b2.npz": "e21a53850644483aba6fe68335a763a44969b3851a360546eee2a16d5b250d63"
+ },
+ "locked": "689cf202e3d0068ba3d48c83430413d9838e66338239f04790198e82a45d5774"
+}

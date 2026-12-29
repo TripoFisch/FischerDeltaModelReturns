@@ -1,0 +1,121 @@
+{
+  "id": "montezuma-gate-sensors-20261229",
+  "title": "Are the gate sensors too far upstream in the simulation?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Moving the water-level reading to the gate itself helped on four starts, by just 0.02 m³/s in mean flow error. Moving the velocity reading did essentially nothing. Neither correction made the forecast control competitive.",
+  "results": [
+    "The original November 2 test stopped after recording zero calls. The corrected wrapper verified the requested triggers in all 12 reruns. The two fully open October cases use the same gate setting under every trigger rule.",
+    "Compared with holding the gate regime at issue, changing velocity alone altered one five-minute step across the four active starts. It left the reported mean National Steel discharge error at 70.57 m³/s. Changing the head location altered five steps and both changes together altered six.",
+    "With the revised head location, discharge RMSE moved from 70.569 to 70.548 m³/s and mean absolute bias from 33.250 to 33.220 m³/s on the four active runs. Both measures improved each time. Adding the velocity move gave the same averages. The head change did not change a single counted reversal at the gate or National Steel.",
+    "Across six dates the head test scored 1,465 µS/cm in the marsh and 444.93 regionally, versus 1,402 and 433.93 for the untouched reference. It won 13 of 21 matching DSM2 cases. No sensor choice met the regional conductivity and competitor checks."
+  ],
+  "physics": "The operator sees almost the same threshold crossings along this short section. The difference in pressure sample location has a repeatable but tiny effect.",
+  "prediction": "Holding a gate schedule forward already misses important changes. Moving its sensors cannot compensate for them. These comparisons use reconstructed boundary conditions.",
+  "decision": "Reject the sensor change as a standalone fix. Keep surface levels at both real faces in the phase diagnostics.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Separated the failed initial receiver instrumentation from 12 verified trials. Compared four active starts, two exact identities and the six-date reference."
+    }
+  ],
+  "question": "The channel is longer than the distance named in the control equations. Does moving the simulated velocity and head readings to the documented positions improve closure and flow?",
+  "method": [
+    "At a fixed schedule, move velocity only, head only and both to the documented physical sections. Use modeled water exclusively. Confirm open-period identities."
+  ],
+  "measured": [
+    "Require lower flow error and absolute net bias on most active starts and check regional salt and flow safeguards. Retain adverse changes."
+  ],
+  "limitations": [
+    "The available siting description is historical and does not certify the live controller. The original issue-time gate ledger lacks delivery timestamps."
+  ],
+  "reproduction": [
+    "Reproduce the gate schedule tests and follow the sensor commands in recheck-guide.md. Verify the receiver counters for every active case."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/gate-sensors-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Operations guide",
+      "path": "tools/validation/bay_montezuma_20261229/operations.md"
+    },
+    {
+      "label": "Gate replay",
+      "path": "tools/validation/bay_montezuma_20261229/gate-replay-plan.md"
+    },
+    {
+      "label": "Research instrument changes",
+      "path": "tools/validation/bay_montezuma_20261229/gate_sensors.py"
+    },
+    {
+      "label": "Rejected initial monitor",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-rejected-monitor.json"
+    },
+    {
+      "label": "Sensor checks",
+      "path": "tools/validation/bay_montezuma_20261229/sensor_receipts.py"
+    },
+    {
+      "label": "Step and call counts",
+      "path": "tools/validation/bay_montezuma_20261229/sensor-activity.json"
+    },
+    {
+      "label": "Flow and bias on matched gate settings",
+      "path": "tools/validation/bay_montezuma_20261229/sensor-change.json"
+    },
+    {
+      "label": "Reproduction and corrections",
+      "path": "tools/validation/bay_montezuma_20261229/recheck-guide.md"
+    },
+    {
+      "label": "Station comparison",
+      "path": "tools/validation/bay_montezuma_20261229/followup.py"
+    },
+    {
+      "label": "Corrected scoring",
+      "path": "tools/validation/bay_montezuma_20261229/recheck.py"
+    },
+    {
+      "label": "sensors comparison",
+      "path": "tools/validation/bay_montezuma_20261229/sensors-summary.json"
+    },
+    {
+      "label": "sensors water verification",
+      "path": "tools/validation/bay_montezuma_20261229/sensors-water.json"
+    },
+    {
+      "label": "sensors regional safeguards",
+      "path": "tools/validation/bay_montezuma_20261229/sensors-checks.json"
+    },
+    {
+      "label": "sensors regional stations",
+      "path": "tools/validation/bay_montezuma_20261229/sensors-regional.json"
+    },
+    {
+      "label": "sensors matched DSM2",
+      "path": "tools/validation/bay_montezuma_20261229/sensors-competitor.json"
+    }
+  ]
+}

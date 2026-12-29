@@ -1,0 +1,100 @@
+{
+  "id": "tributary-route-delays-20261229",
+  "title": "How far does the Bend Bridge pulse travel in a day?",
+  "date": "2026-12-29",
+  "phase": "Tributary routing",
+  "status": "completed",
+  "summary": "The two reaches have very different travel times. The November upper transit was slower than its historical average.",
+  "question": "Can historical clocks and the actual mapped channel length explain a later flood crest in Colusa and Wilkins Slough?",
+  "method": [
+    "Read the gauge chainages and channel coordinates from the region's NHDPlus river map. Estimate one-to-four-day response weights and bounded speed pulses using only full historical CDEC means in 2018–22. Diagnose prior peak timing, hourly lag and flow loss on the old evaluation dates. Compare at the three river gauges. Report active weir heights and spill magnitudes separately on their supported days. Do not assume missing telemetry is zero."
+  ],
+  "measured": [
+    "Leave any overflow record unscored below its reporting threshold. No direct inference of river speed from crest lags alone. Separate timing of a common surge and local inflow at intervening tributaries."
+  ],
+  "results": [
+    "NHDPlus places Colusa 187 km below Bend and Wilkins 40.5 km farther. Daily 2018–22 flow-change fits assign mean delays of 33.2 and 11.5 hours.",
+    "In November 2024 the recorded crest times were 54 hours apart for the first pair and eight hours apart for the second. The mainstem peaks reached roughly 1,587, 1,284 and 740 m³/s. Nearby Colusa and Tisdale weirs reported separate maxima near 742 and 446."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. The Jan–Feb 2023 and November 2024 issues already evaluated upstream are development. Additional December 2023 and January–February 2024 windows are a precommitted test of transfer after a code lock, exploratory in any year previously studied. Exclude 2025 and protected dates. Use pre-2023 discharge relations. 12 UTC nominal forecast, 20 h publication allowance, no measurements after 10 UTC on issue day. Public archives cannot establish actual live receipt. No changes to production.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_route.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Individual peak times need not trace one parcel. Tributaries, storage and spill can change their order and magnitude. A single travel speed is unlikely to explain all events.",
+  "prediction": "The mapped path and historical timing support predictive tests but do not prove which transfer is reliable.",
+  "decision": "Retain separate channel and lateral-flow hypotheses and score each against all available stations.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tributary_route_20261229/delays-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_tributary_rain_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier winter comparison",
+      "path": "tools/validation/bay_tributary_rain_20261229/results-check.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/fit_route.py",
+      "label": "fit_route.py"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/prior-clocks.json",
+      "label": "prior-clocks.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/cdec-fit.json",
+      "label": "cdec-fit.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/lag-fit.json",
+      "label": "lag-fit.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/weir-dev.json",
+      "label": "weir-dev.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/weir-check.json",
+      "label": "weir-check.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/verify_route.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

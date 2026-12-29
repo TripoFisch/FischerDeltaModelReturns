@@ -1,0 +1,120 @@
+{
+  "id": "delta-meter-log-20261229",
+  "title": "Does nonlinear mixing at a salt front make clock-time estimates fail?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Nonlinear transformations did not explain the missing forecast skill.",
+  "question": "An abrupt salty pulse can occupy a small share of each tide. Do multiplicative or square-root departures retain the shape and stay nonnegative?",
+  "method": [
+    "Apply the 21-day harmonic method to the square root and log of one plus conductivity. On inversion compare a recent-mean-preserving scale against direct inversion. Contrast with the same linear calculation. Preserve weak and zero measurements and report sign and extreme changes."
+  ],
+  "measured": [
+    "Verify a last-sample reconstruction against the existing hold. Compare by equal station-start RMSE and relative changes, MAE, bias and lost support. Require more wins against persistence, lower mean and median individual changes over the prior solver and across both weeks, no more than 5% deterioration in any supported station band, no fewer matched full-period DSM2 wins, pre-issue-only observations and out-of-window transfer before recommending use. Require at least 24 measurements for scoring. Report the legacy solver and all holds unchanged. A point estimate cannot replace a hydraulic concentration or feed the transported tracer. Investigate aggregate gains that fail the station rule as research only."
+  ],
+  "results": [
+    "Square-root and logarithmic departures averaged 449.55 and 458.72 µS/cm, or 445.94 and 454.20 with mean restoration. The 21-day linear version averaged 446.09 and the solver 433.93.",
+    "The four alternatives won 131–133 of 231 against a held reading and nine of 15 against matched QUAL. Week-two mean relative losses ranged from 9.46% to 10.63%."
+  ],
+  "limitations": [
+    "Six reused 2026 starts from August 19 to November 19. CDEC timestamps in the original snapshots and the existing paired panels. No assessment of actual reporting delay. Use each meter only in the meter-specific trials, identify the eight previously excluded sites separately as assisted and report the score on unchanged exclusions. No access to protected challenge cases. QUAL supported at three issues and five better matched or seven nominal locations in historical replay only. No correction for multiple comparisons. All trials are developmental."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A skewed conductivity cycle is compatible with salt pulses. Transforming its amplitude cannot move the underlying front.",
+  "prediction": "The smallest measured-unit gain against the linear candidate was only about 0.15 µS/cm, leaving many local regressions.",
+  "decision": "Reject the transformed stationary alternatives.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-meter-log-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "How to read and run the point trials",
+      "path": "tools/validation/bay_reaches_20261229/meter.md"
+    },
+    {
+      "label": "Station history clocks",
+      "path": "tools/validation/bay_reaches_20261229/station-clocks.csv"
+    },
+    {
+      "label": "Local prediction methods",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "Blank, constant, tidal and exclusion checks",
+      "path": "tools/validation/bay_reaches_20261229/meter_check.py"
+    },
+    {
+      "label": "Availability and prediction hashes",
+      "path": "tools/validation/bay_reaches_20261229/meter-ec-receipts.json"
+    },
+    {
+      "label": "Station assistance and independent groups",
+      "path": "tools/validation/bay_reaches_20261229/eccurves-meter.json"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/eccurves-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/eccurves-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/eccurves-qual.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/eccurves-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/eccurves-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "delta-meter-background-20261229",
+  "title": "Can moving the salt background separately from the tide beat either a stationary meter or the solver?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Fading a local meter forecast back to the hydraulic model reduced average error but left substantial local losses.",
+  "question": "Can the transport model predict changes relative to the start more reliably than absolute conductivity?",
+  "method": [
+    "Subtract the forecast day-one mean from each trailing or centered 25-hour model mean. Advance the 25-hour meter background by that change, then restore its prior harmonic swing. Compare a 50% transport contribution, the full anomaly, the raw first-day-corrected model with its own oscillations, and seven-day relaxation to the original model. Constrain negative readings to zero and report activations. Keep the solver trajectory fixed. These are point estimates conditional on modeled forcing, not new mass-conserving simulations."
+  ],
+  "measured": [
+    "Verify a last-sample reconstruction against the existing hold. Compare by equal station-start RMSE and relative changes, MAE, bias and lost support. Require more wins against persistence, lower mean and median individual changes over the prior solver and across both weeks, no more than 5% deterioration in any supported station band, no fewer matched full-period DSM2 wins, pre-issue-only observations and out-of-window transfer before recommending use. Require at least 24 measurements for scoring. Report the legacy solver and all holds unchanged. A point estimate cannot replace a hydraulic concentration or feed the transported tracer. Investigate aggregate gains that fail the station rule as research only."
+  ],
+  "results": [
+    "The seven-day return reduced mean RMSE from 433.93 to 376.90 µS/cm. It improved 197 of 233 station starts. The mean of relative changes was −18.81% and the median −17.02%. Wins against holding increased from 96 to 132 of 231. Day 14 averaged 411.83 µS/cm.",
+    "On the five better aligned sites the result won 12 of 15 comparisons at 529.91 versus 616.17 µS/cm for QUAL. The median winning margin was 28.45%, the median losing margin 8.28%. The wider panel gave 18 of 21 wins at 673.67 versus 859.41. It had access to local meter history and is a point diagnostic.",
+    "The half-strength forecast improved the holding count further to 168 but had mean error 406.22 and 60 whole-case losses over 5%. The seven-day rule lost over 5% in 25 whole cases and 209 overlapping windows, including a 52.76% whole-case loss at Port Chicago. Preserving all eight meter exclusions instead gave 401.25 µS/cm and 125 wins over holding."
+  ],
+  "limitations": [
+    "Six reused 2026 starts from August 19 to November 19. CDEC timestamps in the original snapshots and the existing paired panels. No assessment of actual reporting delay. Use each meter only in the meter-specific trials, identify the eight previously excluded sites separately as assisted and report the score on unchanged exclusions. No access to protected challenge cases. QUAL supported at three issues and five better matched or seven nominal locations in historical replay only. No correction for multiple comparisons. All trials are developmental."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A point sensor and a modeled section can have different local levels and tidal swings even when their longer-term changes are related. The improved estimates do not correct salt fluxes.",
+  "prediction": "The main result is a promising assisted historical comparison. The information available to the competitor may differ. No independent year was tested.",
+  "decision": "Carry forward the two complementary hypotheses, then challenge start accuracy, fading and spatial transfer. Leave public results and solver intact.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-meter-background-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "How to read and run the point trials",
+      "path": "tools/validation/bay_reaches_20261229/meter.md"
+    },
+    {
+      "label": "Station history clocks",
+      "path": "tools/validation/bay_reaches_20261229/station-clocks.csv"
+    },
+    {
+      "label": "Local prediction methods",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "Blank, constant, tidal and exclusion checks",
+      "path": "tools/validation/bay_reaches_20261229/meter_check.py"
+    },
+    {
+      "label": "Availability and prediction hashes",
+      "path": "tools/validation/bay_reaches_20261229/meter-ec-receipts.json"
+    },
+    {
+      "label": "Station assistance and independent groups",
+      "path": "tools/validation/bay_reaches_20261229/eccarry-meter.json"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/eccarry-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/eccarry-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/eccarry-qual.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/eccarry-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/eccarry-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

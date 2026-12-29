@@ -1,0 +1,1315 @@
+{
+ "USGS": {
+  "KWK": {
+   "Approved None": 68
+  },
+  "Clear": {
+   "Approved None": 68
+  },
+  "Cow": {
+   "Approved None": 68
+  },
+  "Cottonwood": {
+   "Approved None": 68
+  },
+  "Battle": {
+   "Approved None": 68
+  },
+  "BND": {
+   "Approved None": 68
+  }
+ },
+ "20241111": {
+  "observation_clock": {
+   "KWK": [
+    "2024-11-11T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Clear": [
+    "2024-11-11T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cow": [
+    "2024-11-11T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cottonwood": [
+    "2024-11-11T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Battle": [
+    "2024-11-11T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "BND": [
+    "2024-11-11T10:00:00+00:00",
+    "Approved",
+    null
+   ]
+  },
+  "targets": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "estimated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hefs": {
+   "native_members": 44,
+   "published_hours": 4.601944444444444,
+   "native_valid_end": "2024-12-11T12:00:00+00:00",
+   "origin": "2024-11-12T08:00:00+00:00",
+   "supported_days_by_point": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "status": "ok"
+  },
+  "det": {
+   "native_members": 1,
+   "published_hours": 4.3125,
+   "native_valid_end": "2024-11-21T12:00:00+00:00",
+   "origin": "2024-11-12T08:00:00+00:00",
+   "supported_days_by_point": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "status": "ok"
+  },
+  "rain": {
+   "status": "ok",
+   "latest_source_offset_h": 5.904444444444445,
+   "rain_mm_through_356": [
+    [
+     47.96218129013215,
+     43.27966646933193,
+     54.54926505026672
+    ],
+    [
+     46.00000111013652,
+     35.40000126510858,
+     46.00000111013652
+    ]
+   ],
+   "centroid_grid": [
+    [
+     -122.0,
+     40.5
+    ],
+    [
+     -122.5,
+     40.5
+    ],
+    [
+     -122.0,
+     40.5
+    ]
+   ]
+  },
+  "analog": {
+   "median": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.04259376304994648,
+    "beyond_neighbour_rain": 0
+   },
+   "mean": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.04259376304994648,
+    "beyond_neighbour_rain": 0
+   },
+   "volume": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.04259376304994648,
+    "beyond_neighbour_rain": 0
+   },
+   "joint": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.0831717841395109,
+    "beyond_neighbour_rain": 0
+   },
+   "physical": {
+    "linear-12h": {
+     "Cow": {
+      "runoff_mm": 14.363835614708657,
+      "before_mm": 3.7909197326611324,
+      "window_mm": 10.497244549124195,
+      "tail_mm": 0.07567133292332838,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Cottonwood": {
+      "runoff_mm": 10.248804618113319,
+      "before_mm": 2.0661746984533766,
+      "window_mm": 8.09931571102711,
+      "tail_mm": 0.08331420863284074,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Battle": {
+      "runoff_mm": 7.345904389339144,
+      "before_mm": 1.6796321939883567,
+      "window_mm": 5.581256542703274,
+      "tail_mm": 0.08501565264752253,
+      "min_h": 12,
+      "max_h": 12
+     }
+    },
+    "linear-mapped": {
+     "Cow": {
+      "runoff_mm": 14.363835614708657,
+      "before_mm": 4.972555566671976,
+      "window_mm": 9.387511647766235,
+      "tail_mm": 0.0037684002704440212,
+      "min_h": 5.69615774319233,
+      "max_h": 5.69615774319233
+     },
+     "Cottonwood": {
+      "runoff_mm": 10.248804618113319,
+      "before_mm": 2.2225893514716826,
+      "window_mm": 7.963712084275787,
+      "tail_mm": 0.06250318236585538,
+      "min_h": 11.01076145232609,
+      "max_h": 11.01076145232609
+     },
+     "Battle": {
+      "runoff_mm": 7.345904389339144,
+      "before_mm": 2.2971649110353005,
+      "window_mm": 5.041676402866242,
+      "tail_mm": 0.007063075437609772,
+      "min_h": 6.102444201250048,
+      "max_h": 6.102444201250048
+     }
+    },
+    "linear-vary": {
+     "Cow": {
+      "runoff_mm": 14.363835614708657,
+      "before_mm": 4.860093841137119,
+      "window_mm": 9.421433053736482,
+      "tail_mm": 0.08230871983505457,
+      "min_h": 3.1973661843248253,
+      "max_h": 44.05071616863245
+     },
+     "Cottonwood": {
+      "runoff_mm": 10.248804618113319,
+      "before_mm": 2.406430402068807,
+      "window_mm": 7.7049924314448255,
+      "tail_mm": 0.13738178459969208,
+      "min_h": 5.239112276442849,
+      "max_h": 48.37029533598384
+     },
+     "Battle": {
+      "runoff_mm": 7.345904389339144,
+      "before_mm": 2.2870788688317756,
+      "window_mm": 5.010812201008864,
+      "tail_mm": 0.04801331949851248,
+      "min_h": 3.2999188097428034,
+      "max_h": 15.350175516836787
+     }
+    },
+    "tank-12h": {
+     "Cow": {
+      "runoff_mm": 12.798758294742111,
+      "before_mm": 3.417003322492457,
+      "window_mm": 9.325630988381581,
+      "tail_mm": 0.05612398386807366,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Cottonwood": {
+      "runoff_mm": 10.26394282055162,
+      "before_mm": 2.111872797455417,
+      "window_mm": 8.082190232620698,
+      "tail_mm": 0.0698797904755056,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Battle": {
+      "runoff_mm": 4.773664829313349,
+      "before_mm": 1.0116627521972983,
+      "window_mm": 3.7090627334370194,
+      "tail_mm": 0.05293934367903137,
+      "min_h": 12,
+      "max_h": 12
+     }
+    },
+    "tank-mapped": {
+     "Cow": {
+      "runoff_mm": 12.798758294742111,
+      "before_mm": 4.507791461757228,
+      "window_mm": 8.28819287840756,
+      "tail_mm": 0.0027739545773236406,
+      "min_h": 5.69615774319233,
+      "max_h": 5.69615774319233
+     },
+     "Cottonwood": {
+      "runoff_mm": 10.26394282055162,
+      "before_mm": 2.2727488941203937,
+      "window_mm": 7.938793117757654,
+      "tail_mm": 0.05240080867357263,
+      "min_h": 11.01076145232609,
+      "max_h": 11.01076145232609
+     },
+     "Battle": {
+      "runoff_mm": 4.773664829313349,
+      "before_mm": 1.4029340706641067,
+      "window_mm": 3.3663348533050037,
+      "tail_mm": 0.004395905344239135,
+      "min_h": 6.102444201250048,
+      "max_h": 6.102444201250048
+     }
+    },
+    "tank-vary": {
+     "Cow": {
+      "runoff_mm": 12.798758294742111,
+      "before_mm": 4.3917695420547584,
+      "window_mm": 8.330662322322816,
+      "tail_mm": 0.0763264303645361,
+      "min_h": 3.303295076563486,
+      "max_h": 44.05071616863245
+     },
+     "Cottonwood": {
+      "runoff_mm": 10.26394282055162,
+      "before_mm": 2.464427436179127,
+      "window_mm": 7.674354513782948,
+      "tail_mm": 0.12516087058954622,
+      "min_h": 5.081967548878009,
+      "max_h": 48.37029533598384
+     },
+     "Battle": {
+      "runoff_mm": 4.773664829313349,
+      "before_mm": 1.3737669971500417,
+      "window_mm": 3.3604583462585724,
+      "tail_mm": 0.03943948590473485,
+      "min_h": 4.108105891266706,
+      "max_h": 15.350175516836787
+     }
+    },
+    "equal": {
+     "snow_mm": [
+      1.3509885021106334,
+      4.097333953008352,
+      8.351693694756165
+     ]
+    },
+    "elevation": {
+     "snow_mm": [
+      1.177680767676248,
+      4.133758835848357,
+      8.153022861677833
+     ]
+    }
+   }
+  },
+  "unchanged_cases_future_removed": 49
+ },
+ "20241114": {
+  "observation_clock": {
+   "KWK": [
+    "2024-11-14T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Clear": [
+    "2024-11-14T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cow": [
+    "2024-11-14T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cottonwood": [
+    "2024-11-14T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Battle": [
+    "2024-11-14T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "BND": [
+    "2024-11-14T10:00:00+00:00",
+    "Approved",
+    null
+   ]
+  },
+  "targets": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "estimated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hefs": {
+   "native_members": 44,
+   "published_hours": 4.390555555555555,
+   "native_valid_end": "2024-12-14T12:00:00+00:00",
+   "origin": "2024-11-15T08:00:00+00:00",
+   "supported_days_by_point": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "status": "ok"
+  },
+  "det": {
+   "native_members": 1,
+   "published_hours": 3.9627777777777777,
+   "native_valid_end": "2024-11-24T12:00:00+00:00",
+   "origin": "2024-11-15T08:00:00+00:00",
+   "supported_days_by_point": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "status": "ok"
+  },
+  "analog": {},
+  "unchanged_cases_future_removed": 21
+ },
+ "20241116": {
+  "observation_clock": {
+   "KWK": [
+    "2024-11-16T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Clear": [
+    "2024-11-16T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cow": [
+    "2024-11-16T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cottonwood": [
+    "2024-11-16T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Battle": [
+    "2024-11-16T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "BND": [
+    "2024-11-16T10:00:00+00:00",
+    "Approved",
+    null
+   ]
+  },
+  "targets": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "estimated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hefs": {
+   "native_members": 44,
+   "published_hours": 4.3005555555555555,
+   "native_valid_end": "2024-12-16T12:00:00+00:00",
+   "origin": "2024-11-17T08:00:00+00:00",
+   "supported_days_by_point": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "status": "ok"
+  },
+  "det": {
+   "native_members": 1,
+   "published_hours": 3.9780555555555557,
+   "native_valid_end": "2024-11-26T12:00:00+00:00",
+   "origin": "2024-11-17T08:00:00+00:00",
+   "supported_days_by_point": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "status": "ok"
+  },
+  "analog": {},
+  "unchanged_cases_future_removed": 21
+ },
+ "20241118": {
+  "observation_clock": {
+   "KWK": [
+    "2024-11-18T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Clear": [
+    "2024-11-18T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cow": [
+    "2024-11-18T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cottonwood": [
+    "2024-11-18T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Battle": [
+    "2024-11-18T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "BND": [
+    "2024-11-18T10:00:00+00:00",
+    "Approved",
+    null
+   ]
+  },
+  "targets": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "estimated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hefs": {
+   "native_members": 44,
+   "published_hours": 3.803888888888889,
+   "native_valid_end": "2024-12-18T12:00:00+00:00",
+   "origin": "2024-11-19T08:00:00+00:00",
+   "supported_days_by_point": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "status": "ok"
+  },
+  "det": {
+   "native_members": 1,
+   "published_hours": 3.5258333333333334,
+   "native_valid_end": "2024-11-28T12:00:00+00:00",
+   "origin": "2024-11-19T08:00:00+00:00",
+   "supported_days_by_point": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "status": "ok"
+  },
+  "rain": {
+   "status": "ok",
+   "latest_source_offset_h": 5.9425,
+   "rain_mm_through_356": [
+    [
+     217.43880436102793,
+     288.558780952609,
+     244.77334295346088
+    ],
+    [
+     201.5800029784441,
+     272.1700033769011,
+     201.5800029784441
+    ]
+   ],
+   "centroid_grid": [
+    [
+     -122.0,
+     40.5
+    ],
+    [
+     -122.5,
+     40.5
+    ],
+    [
+     -122.0,
+     40.5
+    ]
+   ]
+  },
+  "analog": {
+   "median": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.22949633564253688,
+    "beyond_neighbour_rain": 5
+   },
+   "mean": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.3136478359628901,
+    "beyond_neighbour_rain": 5
+   },
+   "volume": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.38544034371208397,
+    "beyond_neighbour_rain": 5
+   },
+   "joint": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.22924882979819936,
+    "beyond_neighbour_rain": 3
+   },
+   "physical": {
+    "linear-12h": {
+     "Cow": {
+      "runoff_mm": 65.11912423681174,
+      "before_mm": 0.031446154770599644,
+      "window_mm": 65.08767808204108,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Cottonwood": {
+      "runoff_mm": 68.33191676557543,
+      "before_mm": 0.04751884705381877,
+      "window_mm": 68.28439791852153,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Battle": {
+      "runoff_mm": 32.96252612639468,
+      "before_mm": 0.0302871942519395,
+      "window_mm": 32.932238932142745,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     }
+    },
+    "linear-mapped": {
+     "Cow": {
+      "runoff_mm": 65.11912423681174,
+      "before_mm": 0.06279507930078106,
+      "window_mm": 65.05632915751089,
+      "tail_mm": 0.0,
+      "min_h": 5.69615774319233,
+      "max_h": 5.69615774319233
+     },
+     "Cottonwood": {
+      "runoff_mm": 68.33191676557543,
+      "before_mm": 0.05429833106886327,
+      "window_mm": 68.27761843450648,
+      "tail_mm": 0.0,
+      "min_h": 11.01076145232609,
+      "max_h": 11.01076145232609
+     },
+     "Battle": {
+      "runoff_mm": 32.96252612639468,
+      "before_mm": 0.05767508520217823,
+      "window_mm": 32.90485104119251,
+      "tail_mm": 0.0,
+      "min_h": 6.102444201250048,
+      "max_h": 6.102444201250048
+     }
+    },
+    "linear-vary": {
+     "Cow": {
+      "runoff_mm": 65.11912423681174,
+      "before_mm": 0.011253961371459044,
+      "window_mm": 65.10787027544022,
+      "tail_mm": 0.0,
+      "min_h": 2.3309504335681313,
+      "max_h": 44.05071616863245
+     },
+     "Cottonwood": {
+      "runoff_mm": 68.33191676557543,
+      "before_mm": 0.01709310263833419,
+      "window_mm": 68.31482366293702,
+      "tail_mm": 0.0,
+      "min_h": 3.8864326157535136,
+      "max_h": 48.37029533598384
+     },
+     "Battle": {
+      "runoff_mm": 32.96252612639468,
+      "before_mm": 0.026598302254634176,
+      "window_mm": 32.93592782414006,
+      "tail_mm": 0.0,
+      "min_h": 1.9102400916910074,
+      "max_h": 15.350175516836787
+     }
+    },
+    "tank-12h": {
+     "Cow": {
+      "runoff_mm": 82.53076016552602,
+      "before_mm": 0.028479261055927796,
+      "window_mm": 82.50228090447011,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Cottonwood": {
+      "runoff_mm": 107.51969954716319,
+      "before_mm": 0.048988574767734654,
+      "window_mm": 107.47071097239548,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Battle": {
+      "runoff_mm": 38.21491865416673,
+      "before_mm": 0.019287029929829464,
+      "window_mm": 38.1956316242369,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     }
+    },
+    "tank-mapped": {
+     "Cow": {
+      "runoff_mm": 82.53076016552602,
+      "before_mm": 0.05681857912344828,
+      "window_mm": 82.47394158640259,
+      "tail_mm": 0.0,
+      "min_h": 5.69615774319233,
+      "max_h": 5.69615774319233
+     },
+     "Cottonwood": {
+      "runoff_mm": 107.51969954716319,
+      "before_mm": 0.05597074135064502,
+      "window_mm": 107.46372880581256,
+      "tail_mm": 0.0,
+      "min_h": 11.01076145232609,
+      "max_h": 11.01076145232609
+     },
+     "Battle": {
+      "runoff_mm": 38.21491865416673,
+      "before_mm": 0.03670031733535209,
+      "window_mm": 38.17821833683137,
+      "tail_mm": 0.0,
+      "min_h": 6.102444201250048,
+      "max_h": 6.102444201250048
+     }
+    },
+    "tank-vary": {
+     "Cow": {
+      "runoff_mm": 82.53076016552602,
+      "before_mm": 0.009461956498379654,
+      "window_mm": 82.52129820902766,
+      "tail_mm": 0.0,
+      "min_h": 1.9858732990508015,
+      "max_h": 44.05071616863245
+     },
+     "Cottonwood": {
+      "runoff_mm": 107.51969954716319,
+      "before_mm": 0.01795117565820145,
+      "window_mm": 107.50174837150503,
+      "tail_mm": 0.0,
+      "min_h": 3.8735566228641707,
+      "max_h": 48.37029533598384
+     },
+     "Battle": {
+      "runoff_mm": 38.21491865416673,
+      "before_mm": 0.015299001898599668,
+      "window_mm": 38.19961965226812,
+      "tail_mm": 0.0,
+      "min_h": 1.5918591851421349,
+      "max_h": 15.350175516836787
+     }
+    },
+    "equal": {
+     "snow_mm": [
+      6.1247699062609255,
+      27.318179345804833,
+      37.47570170019755
+     ]
+    },
+    "elevation": {
+     "snow_mm": [
+      5.339071142187305,
+      27.561035186574777,
+      36.584226372067626
+     ]
+    }
+   }
+  },
+  "unchanged_cases_future_removed": 49
+ },
+ "20241119": {
+  "observation_clock": {
+   "KWK": [
+    "2024-11-19T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Clear": [
+    "2024-11-19T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cow": [
+    "2024-11-19T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cottonwood": [
+    "2024-11-19T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Battle": [
+    "2024-11-19T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "BND": [
+    "2024-11-19T10:00:00+00:00",
+    "Approved",
+    null
+   ]
+  },
+  "targets": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "estimated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hefs": {
+   "native_members": 44,
+   "published_hours": 4.307777777777778,
+   "native_valid_end": "2024-12-19T12:00:00+00:00",
+   "origin": "2024-11-20T08:00:00+00:00",
+   "supported_days_by_point": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "status": "ok"
+  },
+  "det": {
+   "native_members": 1,
+   "published_hours": 3.5658333333333334,
+   "native_valid_end": "2024-11-29T12:00:00+00:00",
+   "origin": "2024-11-20T08:00:00+00:00",
+   "supported_days_by_point": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "status": "ok"
+  },
+  "analog": {},
+  "unchanged_cases_future_removed": 21
+ },
+ "20241120": {
+  "observation_clock": {
+   "KWK": [
+    "2024-11-20T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Clear": [
+    "2024-11-20T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cow": [
+    "2024-11-20T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cottonwood": [
+    "2024-11-20T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Battle": [
+    "2024-11-20T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "BND": [
+    "2024-11-20T10:00:00+00:00",
+    "Approved",
+    null
+   ]
+  },
+  "targets": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "estimated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hefs": {
+   "native_members": 44,
+   "published_hours": 3.8986111111111112,
+   "native_valid_end": "2024-12-20T12:00:00+00:00",
+   "origin": "2024-11-21T08:00:00+00:00",
+   "supported_days_by_point": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "status": "ok"
+  },
+  "det": {
+   "native_members": 1,
+   "published_hours": 3.181111111111111,
+   "native_valid_end": "2024-11-30T12:00:00+00:00",
+   "origin": "2024-11-21T08:00:00+00:00",
+   "supported_days_by_point": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "status": "ok"
+  },
+  "analog": {},
+  "unchanged_cases_future_removed": 21
+ },
+ "20241122": {
+  "observation_clock": {
+   "KWK": [
+    "2024-11-22T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Clear": [
+    "2024-11-22T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cow": [
+    "2024-11-22T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cottonwood": [
+    "2024-11-22T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Battle": [
+    "2024-11-22T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "BND": [
+    "2024-11-22T10:00:00+00:00",
+    "Approved",
+    null
+   ]
+  },
+  "targets": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "estimated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hefs": {
+   "native_members": 44,
+   "published_hours": 5.063611111111111,
+   "native_valid_end": "2024-12-22T12:00:00+00:00",
+   "origin": "2024-11-23T08:00:00+00:00",
+   "supported_days_by_point": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "status": "ok"
+  },
+  "det": {
+   "native_members": 1,
+   "published_hours": 4.6386111111111115,
+   "native_valid_end": "2024-12-02T12:00:00+00:00",
+   "origin": "2024-11-23T08:00:00+00:00",
+   "supported_days_by_point": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "status": "ok"
+  },
+  "rain": {
+   "status": "ok",
+   "latest_source_offset_h": 5.924166666666666,
+   "rain_mm_through_356": [
+    [
+     93.71535735700503,
+     55.16197504032294,
+     116.07079861320649
+    ],
+    [
+     87.77999928593636,
+     60.89999958127737,
+     87.77999928593636
+    ]
+   ],
+   "centroid_grid": [
+    [
+     -122.0,
+     40.5
+    ],
+    [
+     -122.5,
+     40.5
+    ],
+    [
+     -122.0,
+     40.5
+    ]
+   ]
+  },
+  "analog": {
+   "median": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.37129278987209285,
+    "beyond_neighbour_rain": 1
+   },
+   "mean": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.37129278987209285,
+    "beyond_neighbour_rain": 1
+   },
+   "volume": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.37129278987209285,
+    "beyond_neighbour_rain": 1
+   },
+   "joint": {
+    "queries": 15,
+    "maximum_nearest_distance": 0.3900119514322528,
+    "beyond_neighbour_rain": 0
+   },
+   "physical": {
+    "linear-12h": {
+     "Cow": {
+      "runoff_mm": 28.06611274634939,
+      "before_mm": 5.573391592863466,
+      "window_mm": 22.492721153485903,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Cottonwood": {
+      "runoff_mm": 13.062584595889117,
+      "before_mm": 3.403011479537191,
+      "window_mm": 9.659573116351925,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Battle": {
+      "runoff_mm": 15.63073284710892,
+      "before_mm": 3.262786439978154,
+      "window_mm": 12.367946407130763,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     }
+    },
+    "linear-mapped": {
+     "Cow": {
+      "runoff_mm": 28.06611274634939,
+      "before_mm": 10.043727401310841,
+      "window_mm": 18.022385345038526,
+      "tail_mm": 0.0,
+      "min_h": 5.69615774319233,
+      "max_h": 5.69615774319233
+     },
+     "Cottonwood": {
+      "runoff_mm": 13.062584595889117,
+      "before_mm": 3.704242804569613,
+      "window_mm": 9.358341791319503,
+      "tail_mm": 0.0,
+      "min_h": 11.01076145232609,
+      "max_h": 11.01076145232609
+     },
+     "Battle": {
+      "runoff_mm": 15.63073284710892,
+      "before_mm": 5.742569582253962,
+      "window_mm": 9.888163264854954,
+      "tail_mm": 0.0,
+      "min_h": 6.102444201250048,
+      "max_h": 6.102444201250048
+     }
+    },
+    "linear-vary": {
+     "Cow": {
+      "runoff_mm": 28.06611274634939,
+      "before_mm": 12.928596032384595,
+      "window_mm": 15.137516713964775,
+      "tail_mm": 0.0,
+      "min_h": 2.6252033166931414,
+      "max_h": 44.05071616863245
+     },
+     "Cottonwood": {
+      "runoff_mm": 13.062584595889117,
+      "before_mm": 4.814269289773562,
+      "window_mm": 8.248315306115554,
+      "tail_mm": 0.0,
+      "min_h": 5.029034236463345,
+      "max_h": 48.37029533598384
+     },
+     "Battle": {
+      "runoff_mm": 15.63073284710892,
+      "before_mm": 7.657638803466903,
+      "window_mm": 7.9730940436420115,
+      "tail_mm": 0.0,
+      "min_h": 2.1952803238142415,
+      "max_h": 15.350175516836787
+     }
+    },
+    "tank-12h": {
+     "Cow": {
+      "runoff_mm": 49.27633164658902,
+      "before_mm": 9.979688558131468,
+      "window_mm": 39.29664308845755,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Cottonwood": {
+      "runoff_mm": 24.104348437844088,
+      "before_mm": 6.414741833162077,
+      "window_mm": 17.689606604682005,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     },
+     "Battle": {
+      "runoff_mm": 23.946891586933596,
+      "before_mm": 4.90397337128234,
+      "window_mm": 19.042918215651262,
+      "tail_mm": 0.0,
+      "min_h": 12,
+      "max_h": 12
+     }
+    },
+    "tank-mapped": {
+     "Cow": {
+      "runoff_mm": 49.27633164658902,
+      "before_mm": 17.977597140306106,
+      "window_mm": 31.298734506282916,
+      "tail_mm": 0.0,
+      "min_h": 5.69615774319233,
+      "max_h": 5.69615774319233
+     },
+     "Cottonwood": {
+      "runoff_mm": 24.104348437844088,
+      "before_mm": 6.982945735171199,
+      "window_mm": 17.12140270267288,
+      "tail_mm": 0.0,
+      "min_h": 11.01076145232609,
+      "max_h": 11.01076145232609
+     },
+     "Battle": {
+      "runoff_mm": 23.946891586933596,
+      "before_mm": 8.686792571966036,
+      "window_mm": 15.260099014967563,
+      "tail_mm": 0.0,
+      "min_h": 6.102444201250048,
+      "max_h": 6.102444201250048
+     }
+    },
+    "tank-vary": {
+     "Cow": {
+      "runoff_mm": 49.27633164658902,
+      "before_mm": 23.89105357808136,
+      "window_mm": 25.385278068507663,
+      "tail_mm": 0.0,
+      "min_h": 2.0335828521359,
+      "max_h": 44.05071616863245
+     },
+     "Cottonwood": {
+      "runoff_mm": 24.104348437844088,
+      "before_mm": 9.961265307430503,
+      "window_mm": 14.14308313041358,
+      "tail_mm": 0.0,
+      "min_h": 3.9974145933201743,
+      "max_h": 48.37029533598384
+     },
+     "Battle": {
+      "runoff_mm": 23.946891586933596,
+      "before_mm": 11.893799864989948,
+      "window_mm": 12.053091721943652,
+      "tail_mm": 0.0,
+      "min_h": 1.6931308123782232,
+      "max_h": 15.350175516836787
+     }
+    },
+    "equal": {
+     "snow_mm": [
+      2.6397542158190284,
+      5.222245264017244,
+      17.770867417369338
+     ]
+    },
+    "elevation": {
+     "snow_mm": [
+      2.301120821165793,
+      5.268670494199891,
+      17.34813244128298
+     ]
+    }
+   }
+  },
+  "unchanged_cases_future_removed": 49
+ },
+ "20241125": {
+  "observation_clock": {
+   "KWK": [
+    "2024-11-25T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Clear": [
+    "2024-11-25T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cow": [
+    "2024-11-25T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Cottonwood": [
+    "2024-11-25T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "Battle": [
+    "2024-11-25T10:00:00+00:00",
+    "Approved",
+    null
+   ],
+   "BND": [
+    "2024-11-25T10:00:00+00:00",
+    "Approved",
+    null
+   ]
+  },
+  "targets": [
+   14,
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "estimated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hefs": {
+   "native_members": 44,
+   "published_hours": 5.190277777777778,
+   "native_valid_end": "2024-12-25T12:00:00+00:00",
+   "origin": "2024-11-26T08:00:00+00:00",
+   "supported_days_by_point": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "status": "ok"
+  },
+  "det": {
+   "native_members": 1,
+   "published_hours": 3.6444444444444444,
+   "native_valid_end": "2024-12-05T12:00:00+00:00",
+   "origin": "2024-11-26T08:00:00+00:00",
+   "supported_days_by_point": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "status": "ok"
+  },
+  "analog": {},
+  "unchanged_cases_future_removed": 21
+ }
+}

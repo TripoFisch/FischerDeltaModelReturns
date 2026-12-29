@@ -1,0 +1,149 @@
+{
+  "id": "freeport-as-issued-20261229",
+  "title": "Can we resolve the tidal swing without knowing a full extra day of the storm?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The Freeport point-flow gain persisted with a shorter publication allowance and earlier meter cutoff.",
+  "question": "The original 24-hour launch delay is unlike an operational handoff. How does the signal perform six hours after the file time?",
+  "method": [
+    "Preserve the previous 13 development products. Lock another file schedule May 1 every 15 days through November 15, 2026 at 12 UTC. Simulate publication at 18 UTC that day only with an earlier or equal source timestamp. Derive the prior tidal residual solely from measurements ending at product reference time, and separately at launch time. Compare the unfiltered CNRFC forecast, the runner filter with a 24-hour offset taper and the tidal alternatives through the common native horizon and out to 14 days, with explicit endpoint hold. Gauge data only as observed by timestamp. Raw vendor and runner outputs have different assimilation cutoffs."
+  ],
+  "measured": [
+    "For point discharge compare RMSE, direction and mean bias at native leads and each day through day 14 with the same observed time and site, and also the 25-hour mean. Require lower paired mean and median, no more than 5% weekly degradation on any start, weekly improvement, stable sign at a 15-minute clock shift and source/input supports. Report the native direct product only on its own horizon. A conditional signal is eligible only as an experimental gauge forecast."
+  ],
+  "results": [
+    "For 14 alternate starts, the 234 shared hours gave 91.31 m³/s for the direct NOAA input and 92.36 for the smoothed reconstruction. Restoring a tide using meter history only through the source reference time gave 60.97. The tidal variant was closer in all 14 comparisons.",
+    "With the last NOAA value held after its horizon, the smoothed 14-day result changed from 97.01 to 67.28 m³/s. Weeks one and two moved from 86.50 and 104.91 to 50.78 and 78.79. Day 14 dropped from 106.48 to 74.72. With six additional hours of readings and flow scaling, 14-day error fell from 96.51 to 66.56.",
+    "At Verona the issue-time tide changed the whole score by only 0.05 m³/s on 12 launches. One first week was more than 5% worse."
+  ],
+  "limitations": [
+    "2026 April to November on USGS Freeport and Verona. The 13 earlier starts are development, the following 14 forecast files have different dates with overlapping verification, so they are a sensitivity to launch, never independent seasons. Historical measurement timestamps and later snapshots cannot prove ingestion time. Six hours of weather-product publication allowance. Do not cross any reserved periods. Preserve the original hydrodynamic flows and model calibration."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The signal depends on the quantity and place being predicted. A prior tidal residual appears repeatable at Freeport across launch conventions.",
+  "prediction": "These hindcasts use NOAA as the river input. This is an added local observation estimate with shared information. The overlapping launches do not prove independent forecast skill.",
+  "decision": "Retain the Freeport-only point calculation for a separate-year test. No change in river forcing.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-as-issued-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Gauge forecast guide",
+      "path": "tools/validation/bay_reaches_20261229/freshwater.md"
+    },
+    {
+      "label": "Input guide",
+      "path": "tools/validation/bay_reaches_20261229/river.md"
+    },
+    {
+      "label": "Original series archive",
+      "path": "tools/validation/bay_reaches_20261229/freeport-wide.json"
+    },
+    {
+      "label": "Point and discharge inputs",
+      "path": "tools/validation/bay_reaches_20261229/freeport.py"
+    },
+    {
+      "label": "Source product downloader",
+      "path": "tools/validation/bay_reaches_20261229/issued_flow.py"
+    },
+    {
+      "label": "Extension assumptions",
+      "path": "tools/validation/bay_reaches_20261229/river_tail.py"
+    },
+    {
+      "label": "Prior product downloader",
+      "path": "tools/validation/bay_reaches_20261229/earlier_file.py"
+    },
+    {
+      "label": "Earlier issues",
+      "path": "tools/validation/bay_reaches_20261229/freeport-previous.json"
+    },
+    {
+      "label": "Issue handoff methods",
+      "path": "tools/validation/bay_reaches_20261229/join_flow.py"
+    },
+    {
+      "label": "Gauge comparisons",
+      "path": "tools/validation/bay_reaches_20261229/phase_pairs.py"
+    },
+    {
+      "label": "Development tests",
+      "path": "tools/validation/bay_reaches_20261229/phase-scores.csv"
+    },
+    {
+      "label": "Paired development scores",
+      "path": "tools/validation/bay_reaches_20261229/phase-pairs.csv"
+    },
+    {
+      "label": "Launch and target checks",
+      "path": "tools/validation/bay_reaches_20261229/phase-receipts.json"
+    },
+    {
+      "label": "Alternate launch downloader",
+      "path": "tools/validation/bay_reaches_20261229/get_transfer.py"
+    },
+    {
+      "label": "Alternate NOAA files",
+      "path": "tools/validation/bay_reaches_20261229/freeport-challenge.json"
+    },
+    {
+      "label": "Six-hour allowance",
+      "path": "tools/validation/bay_reaches_20261229/join_issue.py"
+    },
+    {
+      "label": "Common targets",
+      "path": "tools/validation/bay_reaches_20261229/paired_issue.py"
+    },
+    {
+      "label": "Coverage and hashes",
+      "path": "tools/validation/bay_reaches_20261229/join-support.json"
+    },
+    {
+      "label": "Scores by launch",
+      "path": "tools/validation/bay_reaches_20261229/join-comparison.csv"
+    },
+    {
+      "label": "Matched errors",
+      "path": "tools/validation/bay_reaches_20261229/join-pairs.csv"
+    },
+    {
+      "label": "Past-error intervals",
+      "path": "tools/validation/bay_reaches_20261229/discharge-bands.csv"
+    },
+    {
+      "label": "Coverage on alternate launches",
+      "path": "tools/validation/bay_reaches_20261229/band-transfer.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

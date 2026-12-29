@@ -1,0 +1,11 @@
+# Were the forecast ranges honest about this risk?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+Can missing initial-state and water-routing uncertainty be quantified alongside HEFS weather uncertainty?
+
+Retain unaltered central 80% HEFS member ranges and compare (i) forecast ranges anchored to the last measured pre-issue value over 24 hours, (ii) the envelope of anchored and native ranges, (iii) the union with a no-change path and (iv) a hydrology floor bracket from historical one-day and lead-dependent recession errors. Keep the native member order and never claim member identity between stations. Report absolute width, central interval score with miss penalty ten and actual coverage for each lead, site and storm days. November 2024 issues on 11, 14, 16, 18, 19, 20, 22 and 25. Challenge issues each Tuesday from January 3 through February 21 of 2023, eight in all. If an archive is unavailable keep its issue as missing. If one or more challenge forecast archives lack HEFS or GEFS, also examine the same January and February day numbers in 2024, separately as further development after locking the tests. Rain messages only on November 11, 18 and 22 and challenge January 3, January 10 and February 21. No late substitution. The fixed limited samples include overlapping storms. None are independent weather realizations.
+
+Require no wider intervals at comparable 80% or greater coverage, lower mean interval score by site, over all days and at day 14, with no reduction below baseline coverage at high flow. Do not fit uncertainty on the scoring window. Small samples cannot establish a calibrated warning.
+
+Sturgeon 2.1.3, Bend Bridge and the contributing rivers. Exploratory flood forecasting. Nov 2024 is the known failure. Fit only pre-2023 USGS approved daily observations. Reserve Jan-Feb 2023 station comparisons until code freeze. Do not consult 2025 or protected records. The 12 UTC forecast day starts at 08 UTC the following morning, a 20-hour allowance to receive the forecasts. Require source updates before launch. Hold observations to 10 UTC of the nominal issue day or earlier. Archived times cannot prove live receipt or historic observation revisions. No operational changes.

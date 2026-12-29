@@ -1,0 +1,120 @@
+{
+  "id": "delta-meter-coherence-20261229",
+  "title": "Can a tide forecast turn itself off where the salt swings are unpredictable?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Earlier agreement did not protect against changes in the salt background.",
+  "question": "Can a second prelaunch test separate a real tidal signal from noise or a change in sensor?",
+  "method": [
+    "Predict the final seven days before issue using the previous 21-day harmonic estimate. Compare with zero on the same supported centered anomalies. Test an on-off switch and attenuation using the fraction of prelaunch variance explained. Repeat using two earlier seven-day blocks for agreement. Otherwise use a slowly varying background alone. Never use a negative skill weight."
+  ],
+  "measured": [
+    "Verify a last-sample reconstruction against the existing hold. Compare by equal station-start RMSE and relative changes, MAE, bias and lost support. Require more wins against persistence, lower mean and median individual changes over the prior solver and across both weeks, no more than 5% deterioration in any supported station band, no fewer matched full-period DSM2 wins, pre-issue-only observations and out-of-window transfer before recommending use. Require at least 24 measurements for scoring. Report the legacy solver and all holds unchanged. A point estimate cannot replace a hydraulic concentration or feed the transported tracer. Investigate aggregate gains that fail the station rule as research only."
+  ],
+  "results": [
+    "Testing an on-off gate, a continuous weight and two earlier agreement periods yielded 134, 135 and 134 wins over 231 holds. Mean station error was 446.36, 453.54 and 446.70 µS/cm.",
+    "All three won nine of 15 tighter QUAL comparisons. Each lost over 9% on average relative to the solver in week two. More than 550 station windows exceeded the 5% rule in every variant."
+  ],
+  "limitations": [
+    "Six reused 2026 starts from August 19 to November 19. CDEC timestamps in the original snapshots and the existing paired panels. No assessment of actual reporting delay. Use each meter only in the meter-specific trials, identify the eight previously excluded sites separately as assisted and report the score on unchanged exclusions. No access to protected challenge cases. QUAL supported at three issues and five better matched or seven nominal locations in historical replay only. No correction for multiple comparisons. All trials are developmental."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Earlier harmonic agreement tests regularity of the tide. It is less informative about a shift in the water mass.",
+  "prediction": "The gates did little to improve on a stationary harmonic estimate.",
+  "decision": "Reject these switches as sufficient protection for a fixed-background forecast.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-meter-coherence-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "How to read and run the point trials",
+      "path": "tools/validation/bay_reaches_20261229/meter.md"
+    },
+    {
+      "label": "Station history clocks",
+      "path": "tools/validation/bay_reaches_20261229/station-clocks.csv"
+    },
+    {
+      "label": "Local prediction methods",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "Blank, constant, tidal and exclusion checks",
+      "path": "tools/validation/bay_reaches_20261229/meter_check.py"
+    },
+    {
+      "label": "Availability and prediction hashes",
+      "path": "tools/validation/bay_reaches_20261229/meter-ec-receipts.json"
+    },
+    {
+      "label": "Station assistance and independent groups",
+      "path": "tools/validation/bay_reaches_20261229/ecweights-meter.json"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/ecweights-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/ecweights-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/ecweights-qual.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/ecweights-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/ecweights-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

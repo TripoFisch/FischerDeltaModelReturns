@@ -1,0 +1,89 @@
+{
+  "id": "montezuma-western-gauges-20261229",
+  "title": "Which western Suisun gauges could independently test the marsh?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Chadbourne and Cordelia Sloughs have two additional current station cards near modeled channels. The other three proposed comparisons have either inconsistent positions or expired measurements.",
+  "results": [
+    "Chadbourne Slough at Sunrise Duck Club (SNC) projected to reach 476 in both sources. The positions differed by 30 m. Cordelia Slough at Cygnus (CYG) projected to 474 with 45 m between the published points. Both have event-level water height and conductivity sensors listed.",
+    "The two Volanti coordinates differ by 265 m. One sits 181 m away from the closest centerline. The Goodyear coordinates differ by 149 m and selected different reaches. Neither passed the fixed screen.",
+    "Roaring River ROR lies closest to channel 529 at the controlled intake. Its CDEC stage sensor ended in 2011 and reported conductivity ended in 2021. The current station schedule alone cannot establish available observations.",
+    "The two eligible site codes are absent from the 43-site score and position lists on all six dates. Their channel endpoints have no direct stage or discharge boundary. Neither candidate's observed time series was read in this study."
+  ],
+  "physics": "The aerial photographs and published channel positions agree well enough to propose two slough samples. A surface image cannot identify intake depth or the device’s exact position.",
+  "prediction": "No new verification reading entered this geographic test. An independent check can now preserve both coordinate sources and compare the resulting prediction errors.",
+  "decision": "Register a separate supplemental test for SNC and CYG. Set aside the three unsupported locations. Leave all earlier comparison sets intact.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Two of five sites passed the fixed geographic and instrument filters. Their observed records remain unread."
+    }
+  ],
+  "question": "Can additional public measurement sites be mapped unambiguously to represented sloughs without examining their observed values?",
+  "method": [
+    "Check the monitoring table, CDEC cards, centerlines, section widths and a California aerial photograph. Keep the named waterway and any alternative position separate."
+  ],
+  "measured": [
+    "Survey coordinates, centerline and node distances, modeled channel widths and support in the observation network."
+  ],
+  "limitations": [
+    "A listed gauge can lack current data. A good geographic match alone cannot prove that a measurement is independent of model forcing."
+  ],
+  "reproduction": [
+    "Follow western-gauges.md with only the instrument cards and original geometry. Map to both coordinate sources before retrieving any observations."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/western-gauges-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Instrument card retrieval",
+      "path": "tools/validation/bay_montezuma_20261229/site_cards.py"
+    },
+    {
+      "label": "Established station order",
+      "path": "tools/validation/bay_reaches_20261229/station-clocks.csv"
+    },
+    {
+      "label": "Aerial links and assumptions",
+      "path": "tools/validation/bay_montezuma_20261229/western-gauges.md"
+    },
+    {
+      "label": "Channel and position checks",
+      "path": "tools/validation/bay_montezuma_20261229/west_geometry.py"
+    },
+    {
+      "label": "Instrument card receipts and projected coordinates",
+      "path": "tools/validation/bay_montezuma_20261229/west-gauge-map.json"
+    },
+    {
+      "label": "Original channel orientation",
+      "path": "tools/validation/bay_tidal_reach_20261228/flow_truth.py"
+    },
+    {
+      "label": "Restart reference",
+      "path": "tools/validation/bay_tidal_reach_20261228/research_start.py"
+    }
+  ]
+}

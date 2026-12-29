@@ -1,0 +1,92 @@
+{
+  "id": "tributary-route-revisions-20261229",
+  "title": "Does the Cottonwood gauge disagree with its other record?",
+  "date": "2026-12-29",
+  "phase": "Tributary routing",
+  "status": "completed",
+  "summary": "Cottonwood’s two public records disagree by more than can be explained by a change in the startup sample.",
+  "question": "An apparent 10.97 m³/s mean difference between DWR hourly averages and previously retrieved USGS Cottonwood daily means could affect starting flow. Is it confined to one storm?",
+  "method": [
+    "Compare CWA and the other five overlapping CDEC gauges against the same USGS sites at the preceding six research issues. Cross-check DWR hourly against the DWR daily archive, compare CDEC with USGS on paired launch hours, then swap raw versus previous-day-only startup inputs without changing verification days or modelling coefficients. No private hardware health claim."
+  ],
+  "measured": [
+    "Report full overlap and the worst discrepancy including dates and flags. Distinguish independent sensors from agency mirrors. Use a ±5% perturbation as a scenario only. Keep the supplemental dates outside this diagnostic."
+  ],
+  "results": [
+    "Across 68 winter days the CDEC hourly averages and USGS daily means differed by 14.35 m³/s on average. On January 5 the two values were 410.67 and 356.79. CDEC's own reported daily mean was 410.57. Both series appeared unflagged on that date.",
+    "Replacing the latest CDEC startup readings with time-matched USGS values changed the three-issue winter Bend RMSE from 293.23 to 292.86 for the direct linear rule and 289.21 to 291.58 for the soil alternative. Using previous means or ±5% input changes also left large misses."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. The Jan–Feb 2023 and November 2024 issues already evaluated upstream are development. Additional December 2023 and January–February 2024 windows are a precommitted test of transfer after a code lock, exploratory in any year previously studied. Exclude 2025 and protected dates. Use pre-2023 discharge relations. 12 UTC nominal forecast, 20 h publication allowance, no measurements after 10 UTC on issue day. Public archives cannot establish actual live receipt. No changes to production.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_route.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The difference is consistent with distinct archives or rating revisions and is not evidence of broken hardware. A small launch sensitivity does not establish a small verification uncertainty.",
+  "prediction": "The station discrepancy deserves review. It cannot rescue the missed forecast pulses by changing initialization alone.",
+  "decision": "Keep both source histories, flags, and raw clocks. Apply no retrospective correction to gauge values.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tributary_route_20261229/revisions-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_tributary_rain_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier winter comparison",
+      "path": "tools/validation/bay_tributary_rain_20261229/results-check.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/revisions.py",
+      "label": "revisions.py"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/revisions.json",
+      "label": "revisions.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/revision-receipt.json",
+      "label": "revision-receipt.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/prior-clocks.json",
+      "label": "prior-clocks.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/verify_route.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

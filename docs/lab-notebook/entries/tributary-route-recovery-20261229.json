@@ -1,0 +1,140 @@
+{
+  "id": "tributary-route-recovery-20261229",
+  "title": "Can the missing clock hours be recovered without inventing flows?",
+  "date": "2026-12-29",
+  "phase": "Tributary routing",
+  "status": "completed",
+  "summary": "Earlier reported daily readings restored all six launches without filling any target observations.",
+  "question": "The new CDEC hourly sample has incomplete histories for four of six supplemental issues. Can subhourly station records recover the missing coverage while preserving the original no-fill score?",
+  "method": [
+    "This support follow-up was registered after inspecting gap dates but before inspecting transfer accuracy. Follow the original gauge plan. Fetch targeted CDEC sensor 20 event observations for the missing November, December and January dates at the eight non-weir gauges. Fill only absent hourly samples with exact on-hour readings. For incomplete history use prior daily sensor 41 as an explicitly secondary sensitivity. Never use daily estimates to create target readings. Report the original complete-case comparison unchanged, plus the two fallbacks with exact support counts and timing. Keep missing spill data unknown."
+  ],
+  "measured": [
+    "Use the sealed model and scoring code without changes. Require that accepted launch times, forecast windows and 18-hour target rules are preserved and that later observations do not change predictions. Neither rescue variant can erase an originally failed criterion or justify promotion."
+  ],
+  "results": [
+    "Exact event-hour matches raised support from 84 to 123 matched gauge days. Replacing 27 missing history slots with earlier daily means yielded 243 of 252 mainstem pairs and 120 of 126 with weather. All 4,926 originally finite forecast and interval values remained unchanged for each alternative.",
+    "Across the 243 pairs holding scored 271.33 m³/s, the provider mean 129.95 and winter routing 143.46. Across the 120 weather pairs the corresponding hold and provider values were 328.51 and 134.10. Independent forecasts scored 240.37 and agreement-based adjustment 141.67."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. The Jan–Feb 2023 and November 2024 issues already evaluated upstream are development. Additional December 2023 and January–February 2024 windows are a precommitted test of transfer after a code lock, exploratory in any year previously studied. Exclude 2025 and protected dates. Use pre-2023 discharge relations. 12 UTC nominal forecast, 20 h publication allowance, no measurements after 10 UTC on issue day. Public archives cannot establish actual live receipt. No changes to production.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_route.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Limited recovery improves support while preserving observed targets. Historical timestamps cannot establish live arrival of the earlier daily reports.",
+  "prediction": "The broader replay leaves the provider ahead. Keep the strict primary comparison visible.",
+  "decision": "Use the expanded support for sensitivity studies only. Check publication delays before considering any live recovery.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tributary_route_20261229/recovery-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_tributary_rain_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier winter comparison",
+      "path": "tools/validation/bay_tributary_rain_20261229/results-check.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/recovery.py",
+      "label": "recovery.py"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/support-test.json",
+      "label": "support-test.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/recovery-inputs.json",
+      "label": "recovery-inputs.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/events-coverage.json",
+      "label": "events-coverage.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/history-coverage.json",
+      "label": "history-coverage.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/events-support-test.json",
+      "label": "events-support-test.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/history-support-test.json",
+      "label": "history-support-test.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/events-score-test-rain-14.json",
+      "label": "events-score-test-rain-14.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/history-score-test-rain-14.json",
+      "label": "history-score-test-rain-14.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/history-score-test-full-14.json",
+      "label": "history-score-test-full-14.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/evaluate_route.py",
+      "label": "evaluate_route.py"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/results-dev.md",
+      "label": "results-dev.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/results-check.md",
+      "label": "results-check.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/results-test.md",
+      "label": "results-test.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/score-test-rain-14.json",
+      "label": "score-test-rain-14.json"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/transfer-summary.md",
+      "label": "transfer-summary.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_tributary_route_20261229/verify_route.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

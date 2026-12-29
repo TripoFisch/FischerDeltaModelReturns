@@ -1,0 +1,112 @@
+{
+  "id": "freeport-offseason-20261229",
+  "title": "Can the upstream station test how often a fast decline is safe?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A bounded slope helped on the early Verona dates and lost some later seasons.",
+  "question": "Freeport was absent from seven early CNRFC files. Can nearby Verona challenge the extension choices during wet weather using its own forecasts and measurements?",
+  "method": [
+    "Apply all fixed Freeport single-product extensions without fitting at USGS Verona with CNRFC VONC1 in the same 20 files. Use the same measurement clock, launch cutoff and lead rules. Score the first seven separately and all months. If a short antecedent gap blocks an issue, add a separate 80% coverage check without bridging a gap longer than an hour."
+  ],
+  "measured": [
+    "Require 80% shared 15-minute targets per band. Evaluate each forecast independently at the same point, with the same issue, target and horizon as its references. Compare centered and instantaneous discharge separately. Retain whole, days 1–2, 3–5, 6–10, 11–14 and day 14, native product window and extended window. Require lower paired mean and median, non-worse late days and no case more than 5% worse than the current reconstruction by week. Check leave-one-issue-out, ±15 minute sensitivity, excluded targets and bias. Require a second independent window before promotion."
+  ],
+  "results": [
+    "Nineteen of 20 issues were scorable. During the first seven the slope rule lowered average days 11–14 error from 176.63 to 167.09 m³/s. Four improved, with no loss above 5%. Day 14 changed from 183.61 to 169.62 m³/s.",
+    "Over all 19 the same rule lowered overall error from 76.55 to 75.86 m³/s. Only nine improved and two exceeded the 5% limit. Both fixed recession rules increased error to 103.37 and 93.73 m³/s."
+  ],
+  "limitations": [
+    "2026 UTC 12:00 source files already collected for Freeport and adjacent basins every 15 days Jan 8–Oct 20. Launch 24 hours after product reference time, allowing its first day to elapse. USGS discharge at 11447650 and 11425500, provisional/approved only. Require file modification by launch and no later measurements. Historical availability by measurement time only, records could be revised. No access to protected dates. No site can be substituted for a missing product. Earlier Freeport outcomes informed hypotheses. This is research only."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Recent river slopes can contain information about continuing flood drainage. They are not dependable at a reservoir transition.",
+  "prediction": "Short gaps needed interpolation. The experiment quantifies the station's own hydrograph with no direct substitution for missing Freeport issues.",
+  "decision": "Reject a transferable end-slope adjustment.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-offseason-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Gauge forecast guide",
+      "path": "tools/validation/bay_reaches_20261229/freshwater.md"
+    },
+    {
+      "label": "Input guide",
+      "path": "tools/validation/bay_reaches_20261229/river.md"
+    },
+    {
+      "label": "Original series archive",
+      "path": "tools/validation/bay_reaches_20261229/freeport-wide.json"
+    },
+    {
+      "label": "Point and discharge inputs",
+      "path": "tools/validation/bay_reaches_20261229/freeport.py"
+    },
+    {
+      "label": "Source product downloader",
+      "path": "tools/validation/bay_reaches_20261229/issued_flow.py"
+    },
+    {
+      "label": "Extension assumptions",
+      "path": "tools/validation/bay_reaches_20261229/river_tail.py"
+    },
+    {
+      "label": "Prior product downloader",
+      "path": "tools/validation/bay_reaches_20261229/earlier_file.py"
+    },
+    {
+      "label": "Earlier issues",
+      "path": "tools/validation/bay_reaches_20261229/freeport-previous.json"
+    },
+    {
+      "label": "Issue handoff methods",
+      "path": "tools/validation/bay_reaches_20261229/join_flow.py"
+    },
+    {
+      "label": "Gauge comparisons",
+      "path": "tools/validation/bay_reaches_20261229/phase_pairs.py"
+    },
+    {
+      "label": "Development tests",
+      "path": "tools/validation/bay_reaches_20261229/phase-scores.csv"
+    },
+    {
+      "label": "Paired development scores",
+      "path": "tools/validation/bay_reaches_20261229/phase-pairs.csv"
+    },
+    {
+      "label": "Launch and target checks",
+      "path": "tools/validation/bay_reaches_20261229/phase-receipts.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

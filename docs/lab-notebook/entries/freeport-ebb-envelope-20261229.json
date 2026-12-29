@@ -1,0 +1,148 @@
+{
+  "id": "freeport-ebb-envelope-20261229",
+  "title": "Could a biased river background be mistaken for poor tidal timing?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Past errors gave bands that were too broad in week one.",
+  "question": "A one-sided positive flow error can mask genuine sign and amplitude skill. How much uncertainty should a forecast display?",
+  "method": [
+    "Estimate an 80% empirical interval from fully elapsed forecasts at the same station and day only, using six-hour issue allowance and the earlier as-issued methods. Exclude the last 14 days of possible overlapping launches, use at least five historical starts, and compare an all-past-level interval with an interval based on one absolute RMSE per prior verified launch. Test both wells separately for coverage and sharpness over the 14 reserved file dates. These dates overlap earlier development target dates. Do not treat them as fully blind."
+  ],
+  "measured": [
+    "No verification before a prediction cutoff, separate counts by lead day and issue, 75–85% overall and each week, at least five eligible issues per day, report station failure rates and interval widths. No operational confidence claims with inadequate coverage."
+  ],
+  "results": [
+    "Freeport had eleven supported launches. For flow-scaled local predictions, the reading-based and launch-based 80% intervals contained 86.0% and 85.5% of readings. Mean full widths were 194.4 and 183.8 m³/s, falling outside the coverage criterion in the first week at 88.2% and 87.8%.",
+    "In week two coverage fell to 83.8% and 83.3% with mean widths of 246.1 and 227.5 m³/s. At Verona eight launches gave 82.5% and 79.9% overall, but the reading-based first week reached 86.3%. The smaller day groups varied more."
+  ],
+  "limitations": [
+    "2026 April to November on USGS Freeport and Verona. The 13 earlier starts are development, the following 14 forecast files have different dates with overlapping verification, so they are a sensitivity to launch, never independent seasons. Historical measurement timestamps and later snapshots cannot prove ingestion time. Six hours of weather-product publication allowance. Do not cross any reserved periods. Preserve the original hydrodynamic flows and model calibration."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A reading-level interval and a launch-level score describe different risks. Adjacent quarter hours share forecast errors.",
+  "prediction": "No single rule demonstrates stable 80% coverage at both stations across lead times.",
+  "decision": "Withhold public uncertainty claims pending longer, separate seasons.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-ebb-envelope-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Gauge forecast guide",
+      "path": "tools/validation/bay_reaches_20261229/freshwater.md"
+    },
+    {
+      "label": "Input guide",
+      "path": "tools/validation/bay_reaches_20261229/river.md"
+    },
+    {
+      "label": "Original series archive",
+      "path": "tools/validation/bay_reaches_20261229/freeport-wide.json"
+    },
+    {
+      "label": "Point and discharge inputs",
+      "path": "tools/validation/bay_reaches_20261229/freeport.py"
+    },
+    {
+      "label": "Source product downloader",
+      "path": "tools/validation/bay_reaches_20261229/issued_flow.py"
+    },
+    {
+      "label": "Extension assumptions",
+      "path": "tools/validation/bay_reaches_20261229/river_tail.py"
+    },
+    {
+      "label": "Prior product downloader",
+      "path": "tools/validation/bay_reaches_20261229/earlier_file.py"
+    },
+    {
+      "label": "Earlier issues",
+      "path": "tools/validation/bay_reaches_20261229/freeport-previous.json"
+    },
+    {
+      "label": "Issue handoff methods",
+      "path": "tools/validation/bay_reaches_20261229/join_flow.py"
+    },
+    {
+      "label": "Gauge comparisons",
+      "path": "tools/validation/bay_reaches_20261229/phase_pairs.py"
+    },
+    {
+      "label": "Development tests",
+      "path": "tools/validation/bay_reaches_20261229/phase-scores.csv"
+    },
+    {
+      "label": "Paired development scores",
+      "path": "tools/validation/bay_reaches_20261229/phase-pairs.csv"
+    },
+    {
+      "label": "Launch and target checks",
+      "path": "tools/validation/bay_reaches_20261229/phase-receipts.json"
+    },
+    {
+      "label": "Alternate launch downloader",
+      "path": "tools/validation/bay_reaches_20261229/get_transfer.py"
+    },
+    {
+      "label": "Alternate NOAA files",
+      "path": "tools/validation/bay_reaches_20261229/freeport-challenge.json"
+    },
+    {
+      "label": "Six-hour allowance",
+      "path": "tools/validation/bay_reaches_20261229/join_issue.py"
+    },
+    {
+      "label": "Common targets",
+      "path": "tools/validation/bay_reaches_20261229/paired_issue.py"
+    },
+    {
+      "label": "Coverage and hashes",
+      "path": "tools/validation/bay_reaches_20261229/join-support.json"
+    },
+    {
+      "label": "Scores by launch",
+      "path": "tools/validation/bay_reaches_20261229/join-comparison.csv"
+    },
+    {
+      "label": "Matched errors",
+      "path": "tools/validation/bay_reaches_20261229/join-pairs.csv"
+    },
+    {
+      "label": "Past-error intervals",
+      "path": "tools/validation/bay_reaches_20261229/discharge-bands.csv"
+    },
+    {
+      "label": "Coverage on alternate launches",
+      "path": "tools/validation/bay_reaches_20261229/band-transfer.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}
