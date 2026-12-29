@@ -1,0 +1,117 @@
+{
+  "study": "bay_depth_test_20261229",
+  "source": "91c11d00f5442a68cefbb9db9ae2d5b19077a6e7",
+  "issues": {
+    "oct03": {
+      "use": "development",
+      "begin": "2026-09-26T08:00:00Z",
+      "issue": "2026-10-03T08:00:00Z",
+      "first": "2026-10-03T08:15:00Z",
+      "last": "2026-10-17T08:00:00Z",
+      "hours": 336,
+      "samples": 1344
+    },
+    "oct18": {
+      "use": "development",
+      "begin": "2026-10-11T08:00:00Z",
+      "issue": "2026-10-18T08:00:00Z",
+      "first": "2026-10-18T08:15:00Z",
+      "last": "2026-11-01T08:00:00Z",
+      "hours": 336,
+      "samples": 1344
+    },
+    "nov02": {
+      "use": "development",
+      "begin": "2026-10-26T08:00:00Z",
+      "issue": "2026-11-02T08:00:00Z",
+      "first": "2026-11-02T08:15:00Z",
+      "last": "2026-11-16T08:00:00Z",
+      "hours": 336,
+      "samples": 1344
+    },
+    "aug19": {
+      "use": "transfer",
+      "begin": "2026-08-12T08:00:00Z",
+      "issue": "2026-08-19T08:00:00Z",
+      "first": "2026-08-19T08:15:00Z",
+      "last": "2026-09-02T08:00:00Z",
+      "hours": 336,
+      "samples": 1344
+    },
+    "sep03": {
+      "use": "transfer",
+      "begin": "2026-08-27T08:00:00Z",
+      "issue": "2026-09-03T08:00:00Z",
+      "first": "2026-09-03T08:15:00Z",
+      "last": "2026-09-17T08:00:00Z",
+      "hours": 336,
+      "samples": 1344
+    },
+    "nov19": {
+      "use": "transfer",
+      "begin": "2026-11-12T12:00:00Z",
+      "issue": "2026-11-19T12:00:00Z",
+      "first": "2026-11-19T12:15:00Z",
+      "last": "2026-12-03T08:00:00Z",
+      "hours": 332,
+      "samples": 1328
+    }
+  },
+  "source_notes": "Reused only the previously authorized six 2026 station archives on the offline research guest. No release of instrument series, hydraulic trajectories, protected windows, vendor bundles or new observations. Follow the original provider terms and permissions when recreating these archives. Receipts and computed scores do not convey permission to redistribute source data.",
+  "frequency": "Seven days of historical records on five-minute timestamps ending at launch, sampled every third row. Targets every 15 minutes after launch. Time in UTC, specific conductance in µS/cm.",
+  "stations": {
+    "identity": "launches.json",
+    "index": "../bay_reaches_20261229/aligned-locations.csv",
+    "count": 43,
+    "fields": [
+      "time",
+      "values",
+      "names",
+      "t",
+      "actual",
+      "hold"
+    ],
+    "quality": "Retain the existing provider and ingest masks. At least 24 finite quarter hours per site and band. No sensor rescaling except separately marked development diagnostics. Exact acquisition or revision times unavailable.",
+    "observation_order": "../bay_franks_20261228/reproduce.md",
+    "operator": "../bay_tidal_reach_20261228",
+    "reference": "../bay_channels_20261229/levels-stations.csv"
+  },
+  "source_inputs": {
+    "checksums": [
+      "../bay_channels_20261229/case-inputs.json",
+      "../bay_channels_20261229/source-receipts.json",
+      "launches.json"
+    ],
+    "locations": [
+      "hypothesis/<case>/<case>-warm.json",
+      "hypothesis/<case>/<case>-truth.npz",
+      "bay_franks_20261228/<case>-observed.npz",
+      "bay_tidal_reach_20261228/<case>-margin.npz"
+    ],
+    "replay": "../bay_channels_20261229/reproduce.md"
+  },
+  "geometry": {
+    "sha256": "f6688061a9652f22e9724947c50f14d38b72a279355635c71a6ad5d2491c406b",
+    "archive": "input/extract.zip",
+    "member": "geometry.json",
+    "check": "../bay_reaches_20261229/aligned-edges.csv",
+    "paths": "../bay_depth_travel_20261229/paths.py"
+  },
+  "competitor": {
+    "name": "DSM2 QUAL reconstruction",
+    "scope": "Development only, seven matched gauges, stricter five locations. No day 14 and no transfer comparison.",
+    "controls": [
+      "../bay_channels_20261229/physical-matched.csv",
+      "../bay_depth_travel_20261229/flushing.json"
+    ]
+  },
+  "astronomy": {
+    "sources": [
+      "../bay_tide_supply_20261229/port.py",
+      "../bay_tide_supply_20261229/envelope.py",
+      "../bay_forecast_layers_20261229/sky.py"
+    ],
+    "geometry_and_tide": "../bay_depth_travel_20261229/README.md"
+  },
+  "dates_excluded": "No new acoustic records, protected years, gate checks or outside API requests. In particular no June or September 2022 observations."
+}

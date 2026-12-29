@@ -32,6 +32,16 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a pressure-driven vertical velocity split transfer from the flume to real river channels?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-impedance-20261229.html) · 2026-12-29 · completed
 - [Can a local velocity-gradient estimate keep the vertical return from treating every image edge as a wall?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-edge-20261229.html) · 2026-12-29 · completed
 - [Can a vertical return flow stop the unstable layer response around the faster island wake?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-continuity-20261229.html) · 2026-12-29 · completed
+- [Does signed turning predict measured velocities at new stations?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-velocity-20261229.html) · 2026-12-29 · completed
+- [Do the new turning estimates recover the direction of two-way exchange?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-turns-20261229.html) · 2026-12-29 · completed
+- [Can a seven-day rehearsal choose a safe turning forecast?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-trial-20261229.html) · 2026-12-29 · completed
+- [Can the earlier transverse tide identify where a rotating fit is trustworthy?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-signal-20261229.html) · 2026-12-29 · completed
+- [Would changing bin support or deployment direction erase a gain?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-sensor-20261229.html) · 2026-12-29 · completed
+- [Which new channel surveys can test a turning tide?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-scope-20261229.html) · 2026-12-29 · completed
+- [Is the extra reversal noise short-lived enough to distinguish from persistent shear?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-persistence-20261229.html) · 2026-12-29 · completed
+- [Does a turbulent wake keep mixing after the tide changes direction?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-memory-20261229.html) · 2026-12-29 · completed
+- [Does dissipating small eddies by molecular diffusion restore suppressed reversals?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-loss-20261229.html) · 2026-12-29 · completed
+- [Does turbulence memory work better with a common or two-slab carrier?](https://tripofisch.com/sturgeon/lab-notebook/turn-transfer-carrier-20261229.html) · 2026-12-29 · completed
 - [Can a travel-and-storage rule carry over to new river episodes?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-transfer-20261229.html) · 2026-12-29 · completed
 - [Can a real hydrology component improve forecast coverage without an excessive range?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-spread-20261229.html) · 2026-12-29 · completed
 - [Does the Cottonwood gauge disagree with its other record?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-revisions-20261229.html) · 2026-12-29 · completed
@@ -791,6 +801,12 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How much support does a cross-section improvement really have?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-confidence-20261229.html) · 2026-12-29 · completed
 - [Can a strip solver exactly represent a surveyed channel?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-cells-20261229.html) · 2026-12-29 · completed
 - [Can a lateral velocity calculation conserve momentum and dissipate energy?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-balance-20261229.html) · 2026-12-29 · completed
+- [Do Grant Line’s width changes create additional mixing?](https://tripofisch.com/sturgeon/lab-notebook/lake-pressure-width-20261229.html) · 2026-12-29 · completed
+- [Can Sherman Lake spread salt less when its current reverses?](https://tripofisch.com/sturgeon/lab-notebook/lake-pressure-shoal-20261229.html) · 2026-12-29 · completed
+- [Can slow bank filling and shear memory improve the South Delta together?](https://tripofisch.com/sturgeon/lab-notebook/lake-pressure-joint-20261229.html) · 2026-12-29 · completed
+- [Which side of the Grant Line barrier matters for spreading?](https://tripofisch.com/sturgeon/lab-notebook/lake-pressure-isolate-20261229.html) · 2026-12-29 · completed
+- [Does a narrow entrance keep the bank draining after the tide turns?](https://tripofisch.com/sturgeon/lab-notebook/lake-pressure-delay-20261229.html) · 2026-12-29 · completed
+- [Does shear dispersion continue through every Grant Line reversal?](https://tripofisch.com/sturgeon/lab-notebook/lake-pressure-canal-20261229.html) · 2026-12-29 · completed
 - [Do a connected cut and a blind arm need different return rules?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-south-20261229.html) · 2026-12-29 · completed
 - [Does a rising Sherman Lake carry a different salt signal back on the falling tide?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-sherman-20261229.html) · 2026-12-29 · completed
 - [Which tide returns first from the blind residential fingers?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-lagoon-20261229.html) · 2026-12-29 · completed
@@ -1177,6 +1193,12 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does denser saline water carry the low-frequency anomaly inland first?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-intrusion-20261229.html) · 2026-12-29 · completed
 - [How long should a launch correction last inside a moving salt front?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-flushing-20261229.html) · 2026-12-29 · completed
 - [Can observed tidal phase improve the simulated tide without shifting the salt supply?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-admittance-20261229.html) · 2026-12-29 · completed
+- [Is a turning salt front different from a steady offset?](https://tripofisch.com/sturgeon/lab-notebook/depth-test-turn-20261229.html) · 2026-12-29 · completed
+- [Does a tide arriving at launch invalidate a full-cycle level correction?](https://tripofisch.com/sturgeon/lab-notebook/depth-test-transition-20261229.html) · 2026-12-29 · completed
+- [Does the frozen salt-front estimate work on three other historical starts?](https://tripofisch.com/sturgeon/lab-notebook/depth-test-transfer-20261229.html) · 2026-12-29 · completed
+- [Can the Collinsville correction recover faster without losing the surrounding stations?](https://tripofisch.com/sturgeon/lab-notebook/depth-test-mechanism-20261229.html) · 2026-12-29 · completed
+- [What information was available before the forecast clock?](https://tripofisch.com/sturgeon/lab-notebook/depth-test-cutoff-20261229.html) · 2026-12-29 · completed
+- [What explains the five-day miss at Collinsville?](https://tripofisch.com/sturgeon/lab-notebook/depth-test-collinsville-20261229.html) · 2026-12-29 · completed
 - [Can a forecast survive a one-hour uncertainty in the last reading?](https://tripofisch.com/sturgeon/lab-notebook/delta-start-uncertainty-20261229.html) · 2026-12-29 · completed
 - [Can the physical Bay Model test transport in the numerical model?](https://tripofisch.com/sturgeon/lab-notebook/delta-sausalito-record-20261229.html) · 2026-12-29 · completed
 - [Where should a Chipps Island flow restriction appear in a useful model?](https://tripofisch.com/sturgeon/lab-notebook/delta-sausalito-pulse-20261229.html) · 2026-12-29 · completed

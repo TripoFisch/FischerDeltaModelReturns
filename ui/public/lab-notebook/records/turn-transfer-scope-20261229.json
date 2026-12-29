@@ -1,0 +1,81 @@
+{
+  "id": "turn-transfer-scope-20261229",
+  "title": "Which new channel surveys can test a turning tide?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Four Bay instruments and six instruments elsewhere qualified without using their measured current speeds for selection.",
+  "question": "Can we find new Bay and non-Bay velocity instruments without selecting on accuracy?",
+  "method": [
+    "Use the previous NOAA survey inventory in ascending ID order for SFB12 after SFB1204, PUG16, DEB21 and SAV23. Skip missing dates and deployments shorter than 43 days. Check at most eight station metadata records per group until the first four Bay or two per other group qualify. Use the previous upward-looking instrument screen including six-minute cadence, axis and depth order, six to sixty good bins, with 42 full days beginning at the first midnight after the first good reading."
+  ],
+  "measured": [
+    "Log every screen result. Require two or more Bay and two other estuary groups to interpret a cross-region check. Do not use velocities to find a substitute instrument."
+  ],
+  "results": [
+    "The Bay instruments were north of Pier 35, at Pier 23 and on two parts of the Bay Bridge. All four have the same 18 June 2012 forecast clock.",
+    "The other instruments were at Hazel Point and South Point in Puget Sound, the Delaware Bay entrance and Cape Henlopen, and the Savannah River approach and Fort Pulaski. Two additional Savannah deployments were too short.",
+    "All ten instruments passed the historical coverage screen at all four heading and depth choices. A first attempt to assemble the forecasts stopped before the first prediction because two auxiliary fits were missing from the calculation. They were restored before any target queries. Only the originally specified estimates entered the comparison."
+  ],
+  "limitations": [
+    "Use only raw weekly records for 28 historical days before each launch, the deployment metadata and tide times computed from the clock. Predict every minute in the next 14 days and save the predictions and their digests before requesting any target week. No later reading enters a fit. This is a replay with a historical instrument survey, not a contemporary issued forecast. There is no comparable DSM2 profile or USGS transverse channel here. Do not use previously opened profile sites or the reserved UWA or USGS periods."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "These instruments sample different depths and tidal environments. Nearby stations share tides and should not be counted as independent events.",
+  "prediction": "The sample was sufficient for the planned comparison. Instrument coverage by itself says nothing about the accuracy of the model.",
+  "decision": "Keep the full selected panel. Use the registered earlier clocks for the blind replay.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "91c11d00f5442a68cefbb9db9ae2d5b19077a6e7",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_turn_transfer_20261229/turn-transfer-scope-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_turn_transfer_20261229/reproduce.md"
+    },
+    {
+      "label": "Survey screen and input requests",
+      "path": "tools/validation/bay_turn_transfer_20261229/retrieve.py"
+    },
+    {
+      "label": "Public observation receipts",
+      "path": "tools/validation/bay_turn_transfer_20261229/receipts.json"
+    },
+    {
+      "label": "Screen",
+      "path": "tools/validation/bay_turn_transfer_20261229/screen.json"
+    },
+    {
+      "label": "Histories",
+      "path": "tools/validation/bay_turn_transfer_20261229/histories.json"
+    },
+    {
+      "label": "Pre-target checksums",
+      "path": "tools/validation/bay_turn_transfer_20261229/sealed.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_tidal_vector_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_tidal_vector_20261229/reproduce.md"
+    }
+  ]
+}

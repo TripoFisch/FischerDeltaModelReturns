@@ -560,6 +560,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_delta_signal_20261228/delta-daily-change-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-daily-change-plan.md)
 - [`tools/validation/bay_delta_signal_20261228/delta-tidal-change-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-tidal-change-plan.md)
 
+## Validation archive / bay_depth_test_20261229
+
+- [`tools/validation/bay_depth_test_20261229/README.md`](../tools/validation/bay_depth_test_20261229/README.md)
+- [`tools/validation/bay_depth_test_20261229/boundary.md`](../tools/validation/bay_depth_test_20261229/boundary.md)
+- [`tools/validation/bay_depth_test_20261229/depth-test-collinsville-plan.md`](../tools/validation/bay_depth_test_20261229/depth-test-collinsville-plan.md)
+- [`tools/validation/bay_depth_test_20261229/depth-test-cutoff-plan.md`](../tools/validation/bay_depth_test_20261229/depth-test-cutoff-plan.md)
+- [`tools/validation/bay_depth_test_20261229/depth-test-mechanism-plan.md`](../tools/validation/bay_depth_test_20261229/depth-test-mechanism-plan.md)
+- [`tools/validation/bay_depth_test_20261229/depth-test-transfer-plan.md`](../tools/validation/bay_depth_test_20261229/depth-test-transfer-plan.md)
+- [`tools/validation/bay_depth_test_20261229/depth-test-transition-plan.md`](../tools/validation/bay_depth_test_20261229/depth-test-transition-plan.md)
+- [`tools/validation/bay_depth_test_20261229/depth-test-turn-plan.md`](../tools/validation/bay_depth_test_20261229/depth-test-turn-plan.md)
+- [`tools/validation/bay_depth_test_20261229/reproduce.md`](../tools/validation/bay_depth_test_20261229/reproduce.md)
+
 ## Validation archive / bay_depth_travel_20261229
 
 - [`tools/validation/bay_depth_travel_20261229/README.md`](../tools/validation/bay_depth_travel_20261229/README.md)
@@ -1420,6 +1432,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_lake_motion_20261229/reproduce.md`](../tools/validation/bay_lake_motion_20261229/reproduce.md)
 - [`tools/validation/bay_lake_motion_20261229/sherman-plan.md`](../tools/validation/bay_lake_motion_20261229/sherman-plan.md)
 - [`tools/validation/bay_lake_motion_20261229/south-plan.md`](../tools/validation/bay_lake_motion_20261229/south-plan.md)
+
+## Validation archive / bay_lake_pressure_20261229
+
+- [`tools/validation/bay_lake_pressure_20261229/canal-plan.md`](../tools/validation/bay_lake_pressure_20261229/canal-plan.md)
+- [`tools/validation/bay_lake_pressure_20261229/delay-plan.md`](../tools/validation/bay_lake_pressure_20261229/delay-plan.md)
+- [`tools/validation/bay_lake_pressure_20261229/isolate-plan.md`](../tools/validation/bay_lake_pressure_20261229/isolate-plan.md)
+- [`tools/validation/bay_lake_pressure_20261229/joint-plan.md`](../tools/validation/bay_lake_pressure_20261229/joint-plan.md)
+- [`tools/validation/bay_lake_pressure_20261229/reproduce.md`](../tools/validation/bay_lake_pressure_20261229/reproduce.md)
+- [`tools/validation/bay_lake_pressure_20261229/shoal-plan.md`](../tools/validation/bay_lake_pressure_20261229/shoal-plan.md)
+- [`tools/validation/bay_lake_pressure_20261229/width-plan.md`](../tools/validation/bay_lake_pressure_20261229/width-plan.md)
 
 ## Validation archive / bay_lateral_rivers_20261229
 
@@ -3264,6 +3286,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_tributary_route_20261229/spread-plan.md`](../tools/validation/bay_tributary_route_20261229/spread-plan.md)
 - [`tools/validation/bay_tributary_route_20261229/transfer-plan.md`](../tools/validation/bay_tributary_route_20261229/transfer-plan.md)
 - [`tools/validation/bay_tributary_route_20261229/transfer-summary.md`](../tools/validation/bay_tributary_route_20261229/transfer-summary.md)
+
+## Validation archive / bay_turn_transfer_20261229
+
+- [`tools/validation/bay_turn_transfer_20261229/reproduce.md`](../tools/validation/bay_turn_transfer_20261229/reproduce.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-carrier-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-carrier-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-loss-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-loss-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-memory-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-memory-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-persistence-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-persistence-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-scope-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-scope-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-sensor-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-sensor-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-signal-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-signal-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-trial-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-trial-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-turns-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-turns-plan.md)
+- [`tools/validation/bay_turn_transfer_20261229/turn-transfer-velocity-plan.md`](../tools/validation/bay_turn_transfer_20261229/turn-transfer-velocity-plan.md)
 
 ## Validation archive / bay_wake_transport_20261229
 

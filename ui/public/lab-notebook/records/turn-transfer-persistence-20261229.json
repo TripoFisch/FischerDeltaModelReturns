@@ -1,0 +1,145 @@
+{
+  "id": "turn-transfer-persistence-20261229",
+  "title": "Is the extra reversal noise short-lived enough to distinguish from persistent shear?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Requiring a neighbor for each opposing call helped in three groups. The six newest external instruments still missed four earlier detections and added four false alarms.",
+  "question": "Both the first and second survey groups contain isolated signs. Can local time support improve a declaration without changing predicted velocities?",
+  "method": [
+    "On the already frozen fortnight of forecast currents, test vetoing isolated opposition calls (no adjacent same sign) and requiring a majority of oriented predictions within 12 minutes to either side. Test the two rolling filters on joint, spin and the cross-band interaction; no future observations. Also flag calls where joint and spin disagree. Count original orientation separately. Never replace the measured outcome or velocity errors with smoothed values."
+  ],
+  "measured": [
+    "Keep a 2 cm/s signed threshold for the primary comparison, also show 1 and 4. Require at least as many correct and sustained detections as the original joint rule and fewer false calls on each of the old 14, more recent six, four new Bay and six new non-Bay instruments separately. Include boundary times and treat missing adjacent forecasts as no evidence."
+  ],
+  "results": [
+    "With the cross-band estimate and one adjacent confirming prediction, signed detections and false alarms were 590 and 414 in the original 14 and 285 and 178 in the next six. The earlier joint calculation gave 582 and 509, then 277 and 203.",
+    "The four new Bay records improved from 74 correct and 221 false calls to 83 and 173. The six other records fell from 245 to 241 correct and raised false calls from 278 to 282. Sustained correct detections fell from 238 to 235 there.",
+    "Requiring three of five clock positions cut the interaction estimate to 60 Bay detections and 88 false alarms. Requiring agreement between the two initial estimates gave 69 and 184 when applied to their common signs. All velocity predictions and measured pairs stayed unchanged."
+  ],
+  "limitations": [
+    "Reopen all 30 primary NOAA records for development only. Keep the previously sealed comparisons as the test record. No USGS, flume or DSM2 comparison here. Forecasts use history from before launch only. Reject retrospective fixes for release."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Some short sign changes disappear with a neighboring-sample rule. Real brief reversals can disappear with them. The score is sensitive to instrument support and clock cadence.",
+  "prediction": "The neighbor check missed the external group. It is a classification experiment only.",
+  "decision": "Keep the event definition unchanged. Investigate the predicted duration of opposing flow relative to sampling cadence.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "91c11d00f5442a68cefbb9db9ae2d5b19077a6e7",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_turn_transfer_20261229/turn-transfer-persistence-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_turn_transfer_20261229/reproduce.md"
+    },
+    {
+      "label": "Survey screen and input requests",
+      "path": "tools/validation/bay_turn_transfer_20261229/retrieve.py"
+    },
+    {
+      "label": "Forecast generator",
+      "path": "tools/validation/bay_turn_transfer_20261229/seal.py"
+    },
+    {
+      "label": "Scoring rules",
+      "path": "tools/validation/bay_turn_transfer_20261229/judge.py"
+    },
+    {
+      "label": "Public observation receipts",
+      "path": "tools/validation/bay_turn_transfer_20261229/receipts.json"
+    },
+    {
+      "label": "Screen",
+      "path": "tools/validation/bay_turn_transfer_20261229/screen.json"
+    },
+    {
+      "label": "Histories",
+      "path": "tools/validation/bay_turn_transfer_20261229/histories.json"
+    },
+    {
+      "label": "Precomputed forecast hashes",
+      "path": "tools/validation/bay_turn_transfer_20261229/predictions.json"
+    },
+    {
+      "label": "History digests",
+      "path": "tools/validation/bay_turn_transfer_20261229/before.json"
+    },
+    {
+      "label": "Pre-target checksums",
+      "path": "tools/validation/bay_turn_transfer_20261229/sealed.sha256"
+    },
+    {
+      "label": "Common",
+      "path": "tools/validation/bay_turn_transfer_20261229/common.csv"
+    },
+    {
+      "label": "Coverage",
+      "path": "tools/validation/bay_turn_transfer_20261229/coverage.csv"
+    },
+    {
+      "label": "Cuts",
+      "path": "tools/validation/bay_turn_transfer_20261229/cuts.csv"
+    },
+    {
+      "label": "Days",
+      "path": "tools/validation/bay_turn_transfer_20261229/days.csv"
+    },
+    {
+      "label": "Scores",
+      "path": "tools/validation/bay_turn_transfer_20261229/scores.csv"
+    },
+    {
+      "label": "Summary",
+      "path": "tools/validation/bay_turn_transfer_20261229/summary.csv"
+    },
+    {
+      "label": "Development alternatives",
+      "path": "tools/validation/bay_turn_transfer_20261229/alternatives.py"
+    },
+    {
+      "label": "Extra fit",
+      "path": "tools/validation/bay_turn_transfer_20261229/extra-fit.csv"
+    },
+    {
+      "label": "Extra scores",
+      "path": "tools/validation/bay_turn_transfer_20261229/extra-scores.csv"
+    },
+    {
+      "label": "Extra summary",
+      "path": "tools/validation/bay_turn_transfer_20261229/extra-summary.csv"
+    },
+    {
+      "label": "Extra events",
+      "path": "tools/validation/bay_turn_transfer_20261229/extra-events.csv"
+    },
+    {
+      "label": "Numerical result digests",
+      "path": "tools/validation/bay_turn_transfer_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_tidal_vector_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_tidal_vector_20261229/reproduce.md"
+    }
+  ]
+}
