@@ -1,0 +1,89 @@
+{
+  "id": "paired-survey-covariance-20261229",
+  "title": "Does preserving the link between two depths improve the forecast?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Keeping errors at both depths together greatly reduced false estimates of opposing currents, especially outside the Bay.",
+  "question": "Is a paired week better than equally broad error ranges with no link between the depths?",
+  "method": [
+    "Use the exact empirical frequency of each marginal velocity exceeding each positive or negative threshold. Multiply the two separate chances of opposing directions as though the two errors were independent, keeping the same tide forecast, paired clocks and marginal distributions. Also preserve each paired error but reverse the sign of the upper-layer deviation around its median as a stress check. Compare against unmodified pairs. Report observed frequency, predicted frequency and signed probability scores at 1, 2 and 4 cm/s."
+  ],
+  "measured": [
+    "Require the real pairs to have lower probability error than the independent and reflected controls averaged in both geographic groups at the primary 2 cm/s. Require the same direction of change at both secondary thresholds, and report all sites. No selection from the held outcomes."
+  ],
+  "results": [
+    "The Bay recorded 259 opposing profiles. The paired method expected 223, the independent method 415 and the reflected method 547. Their probability errors were 0.040789, 0.044850 and 0.055295.",
+    "Outside the Bay, the totals were 217 observed, 265 paired, 2,253 independent and 3,252 reflected. Probability errors were 0.019895, 0.064001 and 0.125707. The Texas sites were particularly sensitive to breaking the connection.",
+    "Keeping pairs beat both alternatives at every station at 2 cm/s and in both regional means at 1 and 4 cm/s. This result refers to probability scores. The independent estimate made more correct calls but also more false calls in the Bay."
+  ],
+  "limitations": [
+    "Use only raw weekly records for 28 historical days before each launch, the deployment metadata and tide times computed from the clock. Predict every minute in the next 14 days and save the predictions and their digests before requesting any target week. No later reading enters a fit. This is a replay with a historical instrument survey, not a contemporary issued forecast. There is no comparable DSM2 profile or USGS transverse channel here. Do not use previously opened profile sites or the reserved UWA or USGS periods. Use previously unseen instruments only. Sensor heading and depth-bin filters change the measurement support but give no independent calibration of sensor drift."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Separating two errors from one water column permits unrealistic combinations of lower and upper speeds. The reflection stress test can also change the shape of the upper error distribution.",
+  "prediction": "The independent control preserves both marginal distributions and isolates their dependence. It confirms the need for a joint error estimate on these records.",
+  "decision": "Preserve paired errors in further uncertainty experiments. Do not infer a new friction or vertical mixing coefficient from the correlation.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "17a83e937d5fdd7b732e168197863c0315de07a4",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_paired_survey_20261229/paired-survey-covariance-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_paired_survey_20261229/reproduce.md"
+    },
+    {
+      "label": "Signed probabilities and calls",
+      "path": "tools/validation/bay_paired_survey_20261229/opposition.csv"
+    },
+    {
+      "label": "Sampling and forecast code",
+      "path": "tools/validation/bay_paired_survey_20261229/seal.py"
+    },
+    {
+      "label": "Scoring code",
+      "path": "tools/validation/bay_paired_survey_20261229/judge.py"
+    },
+    {
+      "label": "Profile support",
+      "path": "tools/validation/bay_paired_survey_20261229/coverage.csv"
+    },
+    {
+      "label": "Prediction file checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/sealed.sha256"
+    },
+    {
+      "label": "Prediction arrays by digest",
+      "path": "tools/validation/bay_paired_survey_20261229/predictions.json"
+    },
+    {
+      "label": "Score file checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_energy_flux_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_energy_flux_20261229/reproduce.md"
+    }
+  ]
+}

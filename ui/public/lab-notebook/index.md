@@ -653,6 +653,23 @@ Research results can describe a rejected trial. Check the decision before using 
 - [What does the Bay miss between hourly crossing inputs?](https://tripofisch.com/sturgeon/lab-notebook/passage-cadence-20261229.html) · 2026-12-29 · completed
 - [Does a backward parcel on the Bay advance too far on its first step?](https://tripofisch.com/sturgeon/lab-notebook/passage-backdate-20261229.html) · 2026-12-29 · completed
 - [How much of the five-minute transfer delay is real motion and how much is sampling?](https://tripofisch.com/sturgeon/lab-notebook/passage-arrival-20261229.html) · 2026-12-29 · completed
+- [Do the new profile results depend on instrument heading or outer bins?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-support-20261229.html) · 2026-12-29 · completed
+- [Is the turning forecast closer to measured velocity in the new estuaries?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-speed-20261229.html) · 2026-12-29 · completed
+- [Which new estuaries will challenge the Bay uncertainty estimate?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-sites-20261229.html) · 2026-12-29 · completed
+- [Does a sharper vertical interface help a reversing wake?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-shear-20261229.html) · 2026-12-29 · completed
+- [Can we test uncertainty at new instruments on several coasts?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-scope-20261229.html) · 2026-12-29 · completed
+- [Do hourly probabilities point to the right tides at a fixed warning count?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-priority-20261229.html) · 2026-12-29 · completed
+- [Do the three extra Bay warnings carry to other tidal entrances?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-portability-20261229.html) · 2026-12-29 · completed
+- [What if the uncertain part of the tide is the clock of reversal?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-phase-20261229.html) · 2026-12-29 · completed
+- [Does the sequence of tidal errors matter over an hour?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-order-20261229.html) · 2026-12-29 · completed
+- [Can a transverse velocity near zero invalidate a sharp momentum flux?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-limits-20261229.html) · 2026-12-29 · completed
+- [Can we flag a sustained opposing current in the coming hour?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-hour-20261229.html) · 2026-12-29 · completed
+- [Could a one-reading shift or losing a single day reverse the result?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-gaps-20261229.html) · 2026-12-29 · completed
+- [Do numerical mixing losses hide the actual return current?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-flux-20261229.html) · 2026-12-29 · completed
+- [What if the direction sensor moves after launch?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-drift-20261229.html) · 2026-12-29 · completed
+- [Does preserving the link between two depths improve the forecast?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-covariance-20261229.html) · 2026-12-29 · completed
+- [How well can we predict the chance of an opposing current at new sites?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-chance-20261229.html) · 2026-12-29 · completed
+- [Can an hourly forecast catch more reversals where the direct estimate never warns?](https://tripofisch.com/sturgeon/lab-notebook/paired-survey-capacity-20261229.html) · 2026-12-29 · completed
 - [Can prior hydrographs identify when floodwater should drain?](https://tripofisch.com/sturgeon/lab-notebook/outlet-recession-20261229.html) · 2026-12-29 · completed
 - [What changes if Dutch Slough's provisional readings are kept separate?](https://tripofisch.com/sturgeon/lab-notebook/outlet-provisional-20261229.html) · 2026-12-29 · completed
 - [Can we anticipate net discharge before a tidal filter catches up?](https://tripofisch.com/sturgeon/lab-notebook/outlet-nowcast-20261229.html) · 2026-12-29 · completed
@@ -1023,6 +1040,13 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can we observe the intake pulses next to Grant Line Canal?](https://tripofisch.com/sturgeon/lab-notebook/gate-transfer-clifton-20261229.html) · 2026-12-29 · completed
 - [Does hourly pumping at Banks reveal the pulses that daily totals miss?](https://tripofisch.com/sturgeon/lab-notebook/gate-transfer-banks-20261229.html) · 2026-12-29 · completed
 - [Can two branches reconstruct flow into Clifton Court?](https://tripofisch.com/sturgeon/lab-notebook/gate-transfer-balance-20261229.html) · 2026-12-29 · completed
+- [What happens when a station reports once an hour?](https://tripofisch.com/sturgeon/lab-notebook/front-cadence-spacing-20261229.html) · 2026-12-29 · completed
+- [Does the midpoint correction work with a different background?](https://tripofisch.com/sturgeon/lab-notebook/front-cadence-restore-20261229.html) · 2026-12-29 · completed
+- [Can the extra tides predict salt without a water simulation?](https://tripofisch.com/sturgeon/lab-notebook/front-cadence-products-20261229.html) · 2026-12-29 · completed
+- [Do the new gauge forecasts beat our earlier station method on identical readings?](https://tripofisch.com/sturgeon/lab-notebook/front-cadence-legacy-20261229.html) · 2026-12-29 · completed
+- [Can the longer tide forecast take over as the starting salt level fades?](https://tripofisch.com/sturgeon/lab-notebook/front-cadence-horizon-20261229.html) · 2026-12-29 · completed
+- [Is the next salt level already visible farther along the channel?](https://tripofisch.com/sturgeon/lab-notebook/front-cadence-front-20261229.html) · 2026-12-29 · completed
+- [Can we test the salt forecasts against older measurements?](https://tripofisch.com/sturgeon/lab-notebook/front-cadence-archive-20261229.html) · 2026-12-29 · completed
 - [Can coherence determine whether to add tidal motion to a river reading?](https://tripofisch.com/sturgeon/lab-notebook/freeport-wave-engagement-20261229.html) · 2026-12-29 · completed
 - [Does allowing uncertain gauges improve transfer without implausible head?](https://tripofisch.com/sturgeon/lab-notebook/freeport-uncertain-drive-20261229.html) · 2026-12-29 · completed
 - [Will the same tide calculation transfer across seasons in another year?](https://tripofisch.com/sturgeon/lab-notebook/freeport-tributary-challenge-20261229.html) · 2026-12-29 · completed
@@ -1620,6 +1644,11 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can one explicit flooded bench account for an overbank width jump?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-compound-20261229.html) · 2026-12-29 · completed
 - [Can a historical publication use the correct survey clock without changing live behavior?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-censor-20261229.html) · 2026-12-29 · completed
 - [How accurate is the original hydraulic geometry at later measured flows?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-baseline-20261229.html) · 2026-12-29 · completed
+- [Is one large tidal margin driving the result?](https://tripofisch.com/sturgeon/lab-notebook/bank-excursion-volume-20261229.html) · 2026-12-29 · completed
+- [Does the shape of the flooded edge matter as a tide rises?](https://tripofisch.com/sturgeon/lab-notebook/bank-excursion-surface-20261229.html) · 2026-12-29 · completed
+- [Is the apparent success of short tidal travel a survey spacing effect?](https://tripofisch.com/sturgeon/lab-notebook/bank-excursion-scale-20261229.html) · 2026-12-29 · completed
+- [How much of Doughty Cut really belongs in bank storage?](https://tripofisch.com/sturgeon/lab-notebook/bank-excursion-link-20261229.html) · 2026-12-29 · completed
+- [Does the location of the western lagoon divide change the South Delta gain?](https://tripofisch.com/sturgeon/lab-notebook/bank-excursion-lagoon-20261229.html) · 2026-12-29 · completed
 - [What past weather inputs could drive Alviso water temperature?](https://tripofisch.com/sturgeon/lab-notebook/alviso-weather-20261229.html) · 2026-12-29 · completed
 - [Could a single A8 opening ever close the measured water budget?](https://tripofisch.com/sturgeon/lab-notebook/alviso-volume-20261229.html) · 2026-12-29 · completed
 - [Does the tide change how strongly daily heating reaches the bed?](https://tripofisch.com/sturgeon/lab-notebook/alviso-tidalheating-20261229.html) · 2026-12-29 · completed

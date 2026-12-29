@@ -1,0 +1,213 @@
+{
+  "id": "front-cadence-horizon-20261229",
+  "title": "Can the longer tide forecast take over as the starting salt level fades?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Letting a longer history take over reduced fourteen-day error in both years. The blend from launch lost to the longer method at every eligible gauge in April 2018.",
+  "question": "Our earlier gauge forecast wins in week two and the restored tide wins in days one through five. Do two different time scales help on the same readings?",
+  "method": [
+    "This is a further diagnostic prompted by the preceding results. For each April 1 and September 1 launch only, pair the two existing sealed 15-day histories, deduplicating the one-day overlap. Use up to 28 preceding days to reproduce the historical normalfull control. Require its scores and sample counts to agree with the earlier published rows. The other four launches lack a full month so leave them out. No new dates, downloads or fitting to scores.",
+    "Start at the recent compound estimate and move continuously toward the earlier normalfull estimate with a five-day exponential. Test a slower switch that begins only after the first five days, a sharp switch after five days, a constant half blend, a faster one-day blend and the reverse choice. Compare both endpoints on common support in the first five days, fortnight, second week and final day. Require the prior calendar fit, both earlier weeks for restoration and the same measured rows as the earlier published results.",
+    "Keep all controls. Check the range under removing each site or issue from the fortnight comparisons. Compare both calendar years separately. Because the different lead performance is already known, these cases can motivate an independent design but cannot validate it."
+  ],
+  "measured": [
+    "A useful follow-up needs lower aggregate fortnight error than both endpoints in both years and fewer large losses than the unmodified short estimate against the older method. Report unfavorable individual starts, week two and day 14. No promotion."
+  ],
+  "results": [
+    "Recreated the historical detailed tide directly from up to 28 prelaunch days. The 467 older station and lead scores agreed within 0.0001 µS/cm. At 117 common fourteen-day starts the older estimate averaged 216.50, the recent correction 210.42 and holding 308.01. Switching gradually from launch with a five-day decay scored 196.45, a 9.3% reduction from the older method.",
+    "The gradual blend beat the older estimate on 73 of 117 starts and holding on 84. Losses above 5% against the older method fell from 60 for the recent correction to 28. The fourteen-day score improved from the older 109.22 to 97.34 in 2017 and from 382.08 to 349.44 in 2018. Omitting any single launch or station still left a lower mean error than either component.",
+    "The gradual blend reached 180.11 in days 1–5, better than the older 208.36 but worse than the recent correction at 170.36. In week two it scored 196.77 versus 206.83 for the longer estimate. On day fourteen it scored 195.64 versus 196.29. On April 1, 2018, over all fourteen days, it lost at all ten qualifying stations and scored 86.05 against 78.30 for longer history and 79.02 for holding.",
+    "Starting the transition after five days reached 188.21 over fourteen days, with 45 large losses, and 196.47 on day fourteen. A constant half blend reached 192.36, an abrupt switch 203.73, faster one-day decay 215.12 and the reverse transition 205.15. The mean gain alone cannot determine the right transition."
+  ],
+  "limitations": [
+    "All four launches and endpoint outcomes were known before this test. The transition is a station forecast calculation without any new physical supply or mass balance.",
+    "The base is 17a83e937d5fdd7b732e168197863c0315de07a4. Only the 2017 and 2018 CDEC spring and late summer conductivity archives are in scope. Use the April 1 and September 1 issue clocks and the same archive 14 days earlier, March 18 and August 18. The two target intervals meet without overlap. Use a fixed eight-hour shift from local labels to UTC and test one hour earlier as a convention check. Forecast quarter hours 1 through 1344. No other field windows, 2022 or 2023 sensors, protected data, outside requests or solver runs. All later weeks were used in other studies. The earlier weeks may have supplied history there. Treat the eight as calendar transfers for this method, not untouched observations."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Two different estimates can partially cancel each other's errors. The constant and reverse blends also improved the mean, so this test cannot identify a particular physical residence time or a unique rule.",
+  "prediction": "The gradual and delayed variants met the exploratory two-year mean and large-loss criteria. The four launch periods and endpoint outcomes informed the test design. No independent calendar or comparable external forecast has confirmed the result.",
+  "decision": "Preserve the from-launch and five-day-delayed rules without tuning. Require a new calendar including wet spring conditions and real publication cutoffs before considering a forecast change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Preserve the from-launch and five-day-delayed rules without tuning. Require a new calendar including wet spring conditions and real publication cutoffs before considering a forecast change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_front_cadence_20261229/front-cadence-horizon-plan.md"
+    },
+    {
+      "label": "Previous salt supply experiment",
+      "path": "tools/validation/bay_depth_supply_20261229/README.md"
+    },
+    {
+      "label": "Tidal corrections with no change to the solver",
+      "path": "tools/validation/bay_depth_supply_20261229/further.py"
+    },
+    {
+      "label": "Historical station forecast",
+      "path": "tools/validation/bay_tide_supply_20261229/envelope.py"
+    },
+    {
+      "label": "2017 source identities",
+      "path": "tools/validation/bay_reaches_20261229/gauge-records.json"
+    },
+    {
+      "label": "2018 source identities",
+      "path": "tools/validation/bay_reaches_20261229/confirm-records.json"
+    },
+    {
+      "label": "Earlier calendar and support thresholds",
+      "path": "tools/validation/bay_reaches_20261229/forecasts-guide.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_front_cadence_20261229/README.md"
+    },
+    {
+      "label": "catalog.py",
+      "path": "tools/validation/bay_front_cadence_20261229/catalog.py"
+    },
+    {
+      "label": "catalog.json",
+      "path": "tools/validation/bay_front_cadence_20261229/catalog.json"
+    },
+    {
+      "label": "catalog.sha256",
+      "path": "tools/validation/bay_front_cadence_20261229/catalog.sha256"
+    },
+    {
+      "label": "clockfit.py",
+      "path": "tools/validation/bay_front_cadence_20261229/clockfit.py"
+    },
+    {
+      "label": "freeze.py",
+      "path": "tools/validation/bay_front_cadence_20261229/freeze.py"
+    },
+    {
+      "label": "freeze.json",
+      "path": "tools/validation/bay_front_cadence_20261229/freeze.json"
+    },
+    {
+      "label": "Frozen methods, evidence and data receipts",
+      "path": "tools/validation/bay_front_cadence_20261229/freeze.sha256"
+    },
+    {
+      "label": "review.py",
+      "path": "tools/validation/bay_front_cadence_20261229/review.py"
+    },
+    {
+      "label": "review.json",
+      "path": "tools/validation/bay_front_cadence_20261229/review.json"
+    },
+    {
+      "label": "review.sha256",
+      "path": "tools/validation/bay_front_cadence_20261229/review.sha256"
+    },
+    {
+      "label": "bias.json",
+      "path": "tools/validation/bay_front_cadence_20261229/bias.json"
+    },
+    {
+      "label": "hourly.json",
+      "path": "tools/validation/bay_front_cadence_20261229/hourly.json"
+    },
+    {
+      "label": "variations.json",
+      "path": "tools/validation/bay_front_cadence_20261229/variations.json"
+    },
+    {
+      "label": "metrics.sha256",
+      "path": "tools/validation/bay_front_cadence_20261229/metrics.sha256"
+    },
+    {
+      "label": "front.py",
+      "path": "tools/validation/bay_front_cadence_20261229/front.py"
+    },
+    {
+      "label": "front.json",
+      "path": "tools/validation/bay_front_cadence_20261229/front.json"
+    },
+    {
+      "label": "front.sha256",
+      "path": "tools/validation/bay_front_cadence_20261229/front.sha256"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/bay_front_cadence_20261229/compare.py"
+    },
+    {
+      "label": "compare.sha256",
+      "path": "tools/validation/bay_front_cadence_20261229/compare.sha256"
+    },
+    {
+      "label": "changes.json",
+      "path": "tools/validation/bay_front_cadence_20261229/changes.json"
+    },
+    {
+      "label": "cycles.json",
+      "path": "tools/validation/bay_front_cadence_20261229/cycles.json"
+    },
+    {
+      "label": "front-delay.json",
+      "path": "tools/validation/bay_front_cadence_20261229/front-delay.json"
+    },
+    {
+      "label": "Calibrated clock and unit comparisons",
+      "path": "tools/validation/bay_front_cadence_20261229/comparison.json"
+    },
+    {
+      "label": "follow.sha256",
+      "path": "tools/validation/bay_front_cadence_20261229/follow.sha256"
+    },
+    {
+      "label": "horizon.py",
+      "path": "tools/validation/bay_front_cadence_20261229/horizon.py"
+    },
+    {
+      "label": "horizon.sha256",
+      "path": "tools/validation/bay_front_cadence_20261229/horizon.sha256"
+    },
+    {
+      "label": "decisions.json",
+      "path": "tools/validation/bay_front_cadence_20261229/decisions.json"
+    },
+    {
+      "label": "decisions.sha256",
+      "path": "tools/validation/bay_front_cadence_20261229/decisions.sha256"
+    },
+    {
+      "label": "handoff.json",
+      "path": "tools/validation/bay_front_cadence_20261229/handoff.json"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_front_cadence_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_front_cadence_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_front_cadence_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_front_cadence_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "17a83e937d5fdd7b732e168197863c0315de07a4"
+}

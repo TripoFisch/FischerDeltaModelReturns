@@ -1,0 +1,113 @@
+{
+  "id": "paired-survey-phase-20261229",
+  "title": "What if the uncertain part of the tide is the clock of reversal?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A common clock shift plus layer offsets made the 14-day probability error worse in all four groups compared with the unmodified path.",
+  "question": "Can uncertain timing explain the gap between the full residual path and the simpler fixed offset through the hour?",
+  "method": [
+    "Use the model velocity vector along the channel in both layers. For every prelaunch ten-reading error path, project its deviations onto the two predicted local time derivatives over that hour to estimate a common shift in minutes. Bound its magnitude at half an hour. Remove that derivative term and take the mean residual by layer. Forecast each hour by moving the full predicted tidal curve by each inferred shift, interpolating once per minute and adding the remaining pair of offsets. Clamp outside the original forecast. Also test only the time shift and only the path mean. Keep the original hour and its outcome fixed. Use the frequency budget from the capacity test."
+  ],
+  "measured": [
+    "Use the same primary sustained hourly event and 2 cm/s threshold. Compare average station Brier errors and all matched signed hits and false alarms separately in the Bay and elsewhere. Require no loss in either count compared to the direct point rule at matched budget in either group, no campaign with fewer correct warnings, probability error lower than the historical frequency with no site loss over 5%, and retention under each campaign omission. Keep five-day and day-14 scores separate. Treat any material deficit in warning count as a comparison failure. Require at least 80% full hours in history and in targets and 1,000 complete ten-reading paths. Apply to earlier 30 and later nine separately. A phase correction must beat both averaged offsets alone and time shifts alone in each group and beat the original path Brier error at both sets of sites. A fitted shift is a sensitivity test and cannot identify an instrument clock error."
+  ],
+  "results": [
+    "The estimated shift and offset scored 0.068061 on earlier Bay sites and 0.096703 elsewhere, against 0.066814 and 0.092318 for whole paths. Simple hourly mean offsets scored 0.065730 and 0.092514.",
+    "The new Bay stations scored 0.084519 with the shift, 0.078970 for whole paths and 0.079151 for mean offsets. Shifts alone scored 0.083670. The other new sites scored 0.045416 with the combined correction against 0.043756 for paths and 0.043530 for mean offsets.",
+    "Shift plus offset improved the earlier Bay first five days from 0.083356 to 0.080407 but lost 13 of the 208 correct calls in the fortnight at a fixed allowance. Shifts alone supplied only 24 of 55 allocated alerts at the newer sites outside the Bay."
+  ],
+  "limitations": [
+    "Development study at the 30 previously opened NOAA deployments from the earlier uncertainty work and nine in this study. Use the earlier 30 as a separate transfer check. Reconstruct inputs only from the first 28 days, with no observed verification time controlling a forecast. Keep the same nominal six-minute grid, sustained two-reading event and support as the hourly study. Report exclusions. No new survey retrieval or reserved tests. The records are short and correlated. No deployment."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Moving two layers together can explain a common timing error. A current that changes direction at only one depth cannot be described by just moving the clock.",
+  "prediction": "The timing experiment fails on the full period. Its shifts represent an approximation to the model residual and do not identify a faulty instrument.",
+  "decision": "Reject the common clock correction. Check whether recent changes in vertical shear vary with river discharge and wind before changing the physics.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "17a83e937d5fdd7b732e168197863c0315de07a4",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_paired_survey_20261229/paired-survey-phase-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_paired_survey_20261229/reproduce.md"
+    },
+    {
+      "label": "Hourly transfer and phase code",
+      "path": "tools/validation/bay_paired_survey_20261229/step.py"
+    },
+    {
+      "label": "Earlier and later hours",
+      "path": "tools/validation/bay_paired_survey_20261229/transfer-support.csv"
+    },
+    {
+      "label": "All transfer scores",
+      "path": "tools/validation/bay_paired_survey_20261229/transfer.csv"
+    },
+    {
+      "label": "Campaign omission checks",
+      "path": "tools/validation/bay_paired_survey_20261229/transfer-check.csv"
+    },
+    {
+      "label": "Hour reconstruction",
+      "path": "tools/validation/bay_paired_survey_20261229/hourly.py"
+    },
+    {
+      "label": "Hours available and warning counts",
+      "path": "tools/validation/bay_paired_survey_20261229/hour-support.csv"
+    },
+    {
+      "label": "Hourly outcomes",
+      "path": "tools/validation/bay_paired_survey_20261229/hour.csv"
+    },
+    {
+      "label": "Sampling and forecast code",
+      "path": "tools/validation/bay_paired_survey_20261229/seal.py"
+    },
+    {
+      "label": "Scoring code",
+      "path": "tools/validation/bay_paired_survey_20261229/judge.py"
+    },
+    {
+      "label": "Profile support",
+      "path": "tools/validation/bay_paired_survey_20261229/coverage.csv"
+    },
+    {
+      "label": "Prediction file checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/sealed.sha256"
+    },
+    {
+      "label": "Prediction arrays by digest",
+      "path": "tools/validation/bay_paired_survey_20261229/predictions.json"
+    },
+    {
+      "label": "Score file checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_energy_flux_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_energy_flux_20261229/reproduce.md"
+    }
+  ]
+}

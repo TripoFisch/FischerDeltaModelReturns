@@ -1,0 +1,135 @@
+{
+  "id": "bank-excursion-scale-20261229",
+  "title": "Is the apparent success of short tidal travel a survey spacing effect?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "The apparent advantage of short tidal travel depended on the length chosen for comparison. Using the local channel width erased the regional improvement.",
+  "results": [
+    "Halving the survey interval changed the mean station root mean square error from 433.925 to 433.921 µS/cm across 233 station periods. 116 had a smaller numerical error. The mean fell on four of six starts. The eight sites withheld during initialization averaged 818.707 against 818.707 before.",
+    "Doubling the interval changed the mean station root mean square error from 433.925 to 433.891 µS/cm across 233 station periods. 108 had a smaller numerical error. The mean fell on five of six starts. The eight sites withheld during initialization averaged 818.720 against 818.707 before.",
+    "Using local width changed the mean station root mean square error from 433.925 to 433.926 µS/cm across 233 station periods. 58 had a smaller numerical error. The mean fell on one of six starts. The eight sites withheld during initialization averaged 818.707 against 818.707 before.",
+    "Emmaton averaged 861.396 before and 861.396, 861.418, 861.398 µS/cm in the order above. Collinsville averaged 1399.468 before and 1399.469, 1399.534, 1399.474 µS/cm in the order above. Antioch averaged 1278.158 before and 1278.158, 1278.230, 1278.166 µS/cm in the order above.",
+    "Doughty Cut averaged 99.023 before and 99.020, 99.016, 99.023 µS/cm in the order above. Grant Line East averaged 134.423 before and 134.426, 134.419, 134.423 µS/cm in the order above. Grant Line Canal averaged 132.060 before and 132.061, 132.063, 132.060 µS/cm in the order above.",
+    "Bacon Island averaged 94.254 before and 94.254, 94.254, 94.254 µS/cm in the order above. Victoria Canal averaged 61.144 before and 61.144, 61.151, 61.144 µS/cm in the order above.",
+    "No station lost more than 5% in any of seven overlapping windows.",
+    "On 231 matched periods Sturgeon averaged 436.117 before and 436.113, 436.083, 436.118 µS/cm after, against 601.709 for the last reading. All four versions beat the last reading 96 times.",
+    "On 21 matched periods the mean was 853.079 before and 853.079, 853.088, 853.078 µS/cm after, against 859.409 for DSM2 QUAL. All four versions beat DSM2 QUAL 14 times. These are historical replays.",
+    "The three alternatives covered 22–34, 65–91, 2–4 reaches per start. Peak occupied volumes ranged over 502.59–689.72, 2055.03–2938.58, 99.67–289.41 thousand m³.",
+    "The earlier short-excursion wedge averaged 433.90653 µS/cm. The three new averages were 433.92078, 433.89138, 433.92581. The alternatives improved 114, 103, 97 of 233 station periods compared with that wedge.",
+    "The nominal spacing and capped median together gave 433.91066 µS/cm over the same 233 periods."
+  ],
+  "physics": "Section spacing reflects where surveys were taken. It can correlate with the scale of a bend or shoal but does not measure the distance between sheltered banks. Using local width tested a different physical length with the same storage law.",
+  "prediction": "Twice the section interval gave the largest improvement among these three tests. The width rule left the mean just above its original value. The data do not support transfer of a universal distance threshold. Doubling the threshold increased the error across the eight withheld sites and on the most recent start.",
+  "decision": "Do not set a cutoff from these errors. Compare actual distances between side openings with local travel before treating different survey densities as different physical regimes.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recomputed all six development starts from unchanged water. Checked the section integration, the original station masks, matched competitors and budgets. Reproduced the public score summaries and checked their file digests."
+    }
+  ],
+  "question": "Does bank storage still help when an alternative length defines what counts as a short excursion?",
+  "method": [
+    "Keep the same reconstructed section response while replacing mean survey spacing by half spacing, double spacing or local width."
+  ],
+  "measured": [
+    "Report reach counts, storage volumes and matched conductivity on every admissible station and window."
+  ],
+  "limitations": [
+    "Hypothetical spacing tests do not create new bathymetry. Width-based travel is a physical alternative with no measured threshold.",
+    "The same six historical starts have been studied before. Tiny numerical changes in either direction may be smaller than field measurement uncertainty. These results do not establish future forecast skill."
+  ],
+  "source_commit": "17a83e937d5fdd7b732e168197863c0315de07a4",
+  "reproduction": [
+    "Use the guide and public ledgers to reproduce scores. The underlying development restarts require private water histories."
+  ],
+  "evidence": [
+    {
+      "label": "Registered method",
+      "path": "tools/validation/bay_bank_excursion_20261229/scale-plan.md"
+    },
+    {
+      "label": "Earlier short-excursion tests",
+      "path": "tools/validation/bay_lake_banks_20261229/reproduce.md"
+    },
+    {
+      "label": "Earlier pressure and width tests",
+      "path": "tools/validation/bay_lake_pressure_20261229/reproduce.md"
+    },
+    {
+      "label": "Earlier moving margins",
+      "path": "tools/validation/bay_lake_motion_20261229/reproduce.md"
+    },
+    {
+      "label": "Earlier stationary-margin model",
+      "path": "tools/validation/bay_lake_exchange_20261229/reproduce.md"
+    },
+    {
+      "label": "Unchanged development controls",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "West and east Discovery Bay",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Sherman Lake image evidence",
+      "path": "tools/validation/bay_sherman_followup_20261229/README.md"
+    },
+    {
+      "label": "Grant Line controls and gates",
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md"
+    },
+    {
+      "label": "eligible.py",
+      "path": "tools/validation/bay_bank_excursion_20261229/eligible.py"
+    },
+    {
+      "label": "section trial.py",
+      "path": "tools/validation/bay_bank_excursion_20261229/section_trial.py"
+    },
+    {
+      "label": "local water.py",
+      "path": "tools/validation/bay_bank_excursion_20261229/local_water.py"
+    },
+    {
+      "label": "verify case.py",
+      "path": "tools/validation/bay_bank_excursion_20261229/verify_case.py"
+    },
+    {
+      "label": "benchcase.py",
+      "path": "tools/validation/bay_bank_excursion_20261229/benchcase.py"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_bank_excursion_20261229/reproduce.md"
+    },
+    {
+      "label": "exchange records.json",
+      "path": "tools/validation/bay_bank_excursion_20261229/exchange-records.json"
+    },
+    {
+      "label": "exchange summary.json",
+      "path": "tools/validation/bay_bank_excursion_20261229/exchange-summary.json"
+    },
+    {
+      "label": "response.json",
+      "path": "tools/validation/bay_bank_excursion_20261229/response.json"
+    },
+    {
+      "label": "profiles.json",
+      "path": "tools/validation/bay_bank_excursion_20261229/profiles.json"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_bank_excursion_20261229/receipts.json"
+    }
+  ]
+}

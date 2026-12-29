@@ -298,6 +298,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_arrivals_20261227/sacramento-wave-against-provider-plan.md`](../tools/validation/bay_arrivals_20261227/sacramento-wave-against-provider-plan.md)
 - [`tools/validation/bay_arrivals_20261227/sacramento-wave-relay-plan.md`](../tools/validation/bay_arrivals_20261227/sacramento-wave-relay-plan.md)
 
+## Validation archive / bay_bank_excursion_20261229
+
+- [`tools/validation/bay_bank_excursion_20261229/lagoon-plan.md`](../tools/validation/bay_bank_excursion_20261229/lagoon-plan.md)
+- [`tools/validation/bay_bank_excursion_20261229/link-plan.md`](../tools/validation/bay_bank_excursion_20261229/link-plan.md)
+- [`tools/validation/bay_bank_excursion_20261229/reproduce.md`](../tools/validation/bay_bank_excursion_20261229/reproduce.md)
+- [`tools/validation/bay_bank_excursion_20261229/scale-plan.md`](../tools/validation/bay_bank_excursion_20261229/scale-plan.md)
+- [`tools/validation/bay_bank_excursion_20261229/surface-plan.md`](../tools/validation/bay_bank_excursion_20261229/surface-plan.md)
+- [`tools/validation/bay_bank_excursion_20261229/volume-plan.md`](../tools/validation/bay_bank_excursion_20261229/volume-plan.md)
+
 ## Validation archive / bay_bed_density_20261229
 
 - [`tools/validation/bay_bed_density_20261229/README.md`](../tools/validation/bay_bed_density_20261229/README.md)
@@ -894,6 +903,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_freeport_heat_20261227/freeport-heat-anchor-plan.md`](../tools/validation/bay_freeport_heat_20261227/freeport-heat-anchor-plan.md)
 - [`tools/validation/bay_freeport_heat_20261227/freeport-thermal-warning-plan.md`](../tools/validation/bay_freeport_heat_20261227/freeport-thermal-warning-plan.md)
 - [`tools/validation/bay_freeport_heat_20261227/freeport-thermometer-crosscheck-plan.md`](../tools/validation/bay_freeport_heat_20261227/freeport-thermometer-crosscheck-plan.md)
+
+## Validation archive / bay_front_cadence_20261229
+
+- [`tools/validation/bay_front_cadence_20261229/README.md`](../tools/validation/bay_front_cadence_20261229/README.md)
+- [`tools/validation/bay_front_cadence_20261229/front-cadence-archive-plan.md`](../tools/validation/bay_front_cadence_20261229/front-cadence-archive-plan.md)
+- [`tools/validation/bay_front_cadence_20261229/front-cadence-front-plan.md`](../tools/validation/bay_front_cadence_20261229/front-cadence-front-plan.md)
+- [`tools/validation/bay_front_cadence_20261229/front-cadence-horizon-plan.md`](../tools/validation/bay_front_cadence_20261229/front-cadence-horizon-plan.md)
+- [`tools/validation/bay_front_cadence_20261229/front-cadence-legacy-plan.md`](../tools/validation/bay_front_cadence_20261229/front-cadence-legacy-plan.md)
+- [`tools/validation/bay_front_cadence_20261229/front-cadence-products-plan.md`](../tools/validation/bay_front_cadence_20261229/front-cadence-products-plan.md)
+- [`tools/validation/bay_front_cadence_20261229/front-cadence-restore-plan.md`](../tools/validation/bay_front_cadence_20261229/front-cadence-restore-plan.md)
+- [`tools/validation/bay_front_cadence_20261229/front-cadence-spacing-plan.md`](../tools/validation/bay_front_cadence_20261229/front-cadence-spacing-plan.md)
+- [`tools/validation/bay_front_cadence_20261229/reproduce.md`](../tools/validation/bay_front_cadence_20261229/reproduce.md)
 
 ## Validation archive / bay_fvcom_20261229
 
@@ -1829,6 +1850,27 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_outlet_20261229/recession-correction.md`](../tools/validation/bay_outlet_20261229/recession-correction.md)
 - [`tools/validation/bay_outlet_20261229/reproduce.md`](../tools/validation/bay_outlet_20261229/reproduce.md)
 - [`tools/validation/bay_outlet_20261229/sources.md`](../tools/validation/bay_outlet_20261229/sources.md)
+
+## Validation archive / bay_paired_survey_20261229
+
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-capacity-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-capacity-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-chance-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-chance-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-covariance-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-covariance-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-drift-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-drift-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-flux-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-flux-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-gaps-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-gaps-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-hour-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-hour-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-limits-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-limits-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-order-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-order-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-phase-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-phase-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-portability-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-portability-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-priority-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-priority-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-scope-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-scope-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-shear-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-shear-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-sites-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-sites-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-speed-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-speed-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/paired-survey-support-plan.md`](../tools/validation/bay_paired_survey_20261229/paired-survey-support-plan.md)
+- [`tools/validation/bay_paired_survey_20261229/reproduce.md`](../tools/validation/bay_paired_survey_20261229/reproduce.md)
 
 ## Validation archive / bay_passage_20261229
 

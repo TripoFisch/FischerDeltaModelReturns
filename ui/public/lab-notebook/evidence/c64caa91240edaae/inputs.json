@@ -1,0 +1,52 @@
+{
+  "base": "17a83e937d5fdd7b732e168197863c0315de07a4",
+  "date": "2026-12-29",
+  "provider": "California Department of Water Resources, California Data Exchange Center",
+  "website": "https://cdec.water.ca.gov/",
+  "quantity": "Electrical conductivity at event times, sensor 100, µS/cm",
+  "allowed": [
+    "2017-04-01",
+    "2017-09-01",
+    "2018-04-01",
+    "2018-09-01"
+  ],
+  "other_issues": "Each record also supplies a forecast starting 14 days earlier. Target ticks follow issue by 900 through 1,209,600 seconds.",
+  "archives": {
+    "archive": "input/research-archive-b.tgz",
+    "sha256": "f44ec41057ebbacc7d33071f710a538e454ab9d0d0b51cf2d5083c2c612c5c6a",
+    "members": [
+      "./antecedent/2017-{04,09}-01-{0..8}.json",
+      "./confirmation/2018-{04,09}-01-{0..8}.json"
+    ],
+    "members_used": 36,
+    "individual_receipts": [
+      "../bay_reaches_20261229/gauge-records.json",
+      "../bay_reaches_20261229/confirm-records.json"
+    ],
+    "direct_option": "Place identical individual files in ST/files using only the basename. Source URLs, sizes and hashes are in individual_receipts. Extracted receipt summaries in catalog.json include the exact issue and measurement clocks.",
+    "availability": "Historical snapshots retrieved after the fact. First publication timestamps for individual readings are unavailable. No as-issued forecast claim.",
+    "limits": "This study distributes derived statistics and retrieval instructions only. Check source terms before republishing any observations."
+  },
+  "geometry": {
+    "path": "input/extract.zip",
+    "sha256": "f6688061a9652f22e9724947c50f14d38b72a279355635c71a6ad5d2491c406b",
+    "member": "geometry.json",
+    "dependencies": [
+      "../bay_depth_travel_20261229/paths.py",
+      "../bay_reaches_20261229/aligned-locations.csv",
+      "../bay_reaches_20261229/aligned-edges.csv"
+    ],
+    "scope": "Fixed present-day nominal channel lengths and station placement only. No historic flow, gate or profile data."
+  },
+  "previous": [
+    "../bay_reaches_20261229/confidence-error-current.csv",
+    "../bay_reaches_20261229/confirm-error-current.csv",
+    "../bay_reaches_20261229/confidence.py",
+    "../bay_reaches_20261229/gauge_predict.py",
+    "../bay_reaches_20261229/meter_tides.py",
+    "../bay_tide_supply_20261229/envelope.py",
+    "../bay_depth_travel_20261229/admittance.py",
+    "../bay_depth_supply_20261229/further.py"
+  ],
+  "held_out": "No other calendar years of measurements, no protected profiles or gate tests, no external calls, no model or deployment action."
+}

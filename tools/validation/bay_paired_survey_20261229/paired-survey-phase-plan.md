@@ -1,0 +1,11 @@
+# What if the uncertain part of the tide is the clock of reversal?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Can uncertain timing explain the gap between the full residual path and the simpler fixed offset through the hour?
+
+Use the model velocity vector along the channel in both layers. For every prelaunch ten-reading error path, project its deviations onto the two predicted local time derivatives over that hour to estimate a common shift in minutes. Bound its magnitude at half an hour. Remove that derivative term and take the mean residual by layer. Forecast each hour by moving the full predicted tidal curve by each inferred shift, interpolating once per minute and adding the remaining pair of offsets. Clamp outside the original forecast. Also test only the time shift and only the path mean. Keep the original hour and its outcome fixed. Use the frequency budget from the capacity test.
+
+Use the same primary sustained hourly event and 2 cm/s threshold. Compare average station Brier errors and all matched signed hits and false alarms separately in the Bay and elsewhere. Require no loss in either count compared to the direct point rule at matched budget in either group, no campaign with fewer correct warnings, probability error lower than the historical frequency with no site loss over 5%, and retention under each campaign omission. Keep five-day and day-14 scores separate. Treat any material deficit in warning count as a comparison failure. Require at least 80% full hours in history and in targets and 1,000 complete ten-reading paths. Apply to earlier 30 and later nine separately. A phase correction must beat both averaged offsets alone and time shifts alone in each group and beat the original path Brier error at both sets of sites. A fitted shift is a sensitivity test and cannot identify an instrument clock error.
+
+Development study at the 30 previously opened NOAA deployments from the earlier uncertainty work and nine in this study. Use the earlier 30 as a separate transfer check. Reconstruct inputs only from the first 28 days, with no observed verification time controlling a forecast. Keep the same nominal six-minute grid, sustained two-reading event and support as the hourly study. Report exclusions. No new survey retrieval or reserved tests. The records are short and correlated. No deployment.

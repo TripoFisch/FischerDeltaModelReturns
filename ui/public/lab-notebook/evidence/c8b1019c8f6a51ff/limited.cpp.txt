@@ -1,0 +1,238 @@
+// Face-flux experiment for the laboratory records only. Reuse the frozen
+// column operator, including its boundary stresses and sampling weights.
+#include "../wake-transport/transport.cpp.txt"
+
+
+// Return only the part of the donor mixing loss which can be avoided
+// without exceeding old face extrema or the net energy available.
+struct Edge {int a,b; double rate;};
+struct Budget {Pair lo,hi,pos,neg,delta;};
+inline double sq(Pair a){return a.x*a.x+a.y*a.y;}
+inline double dot(Pair a,Pair b){return a.x*b.x+a.y*b.y;}
+struct Limit {
+    std::vector<Edge> edges;
+    std::vector<Budget> cells;
+    double worst=0.,excess=0.,lost=0.,avoided=0.,min_fraction=1.;
+    Limit(int n):cells(n){edges.reserve(3*n);}
+    void begin(const std::vector<Pair>& q){
+        edges.clear();
+        for(size_t k=0;k<q.size();++k)
+            cells[k]=Budget{q[k],q[k],{},{},{}};
+    }
+    void bound(int k,Pair x) {
+        auto &b=cells[k];
+        b.lo.x=std::min(b.lo.x,x.x); b.lo.y=std::min(b.lo.y,x.y);
+        b.hi.x=std::max(b.hi.x,x.x); b.hi.y=std::max(b.hi.y,x.y);
+    }
+    void add(int a,int b,double u,const std::vector<Pair>& q,bool active){
+        bound(a,q[b]);bound(b,q[a]);
+        if(active && u!=0.)edges.push_back(Edge{a,b,std::abs(u)});
+    }
+    static void charge(Budget& b,Pair d) {
+        b.pos.x+=std::max(0.,d.x); b.pos.y+=std::max(0.,d.y);
+        b.neg.x+=std::max(0.,-d.x); b.neg.y+=std::max(0.,-d.y);
+    }
+    static double ratio(double room,double demand) {
+        return demand>0 ? std::max(0.,std::min(1.,room/demand)) : 1.;
+    }
+    static double factor(const Budget& b,Pair d) {
+        // If almost all transport is axial, choose the more restrictive
+        // side continuously as the tiny transverse component changes sign.
+        double span=std::max(std::abs(d.x),std::abs(d.y));
+        if(span==0.) return 1.;
+        auto safe=[&](double x,double pos,double neg) {
+            double w=std::min(1.,std::abs(x)/span);
+            double limit=x>0 ? pos : neg;
+            return w*limit+(1.-w)*std::min(pos,neg);
+        };
+        return std::min(safe(d.x,b.pos.x,b.neg.x),safe(d.y,b.pos.y,b.neg.y));
+    }
+    void adjust(const std::vector<Pair>& q,std::vector<Pair>& change,double h,double net,bool separate) {
+        for(auto& e:edges) {
+            e.rate*=.5*h*(1.-h*e.rate);
+            Pair d=(q[e.a]-q[e.b])*e.rate;
+            charge(cells[e.a],d); charge(cells[e.b],d*(-1.));
+        }
+        double dissipated=-net*h;
+        for(size_t i=0;i<q.size();i++){
+            Pair d=change[i]*h;
+            Pair low=q[i]+d;
+            dissipated-=dot(q[i],d)+.5*sq(d);
+            auto &c=cells[i];
+            // A single continuous scale for both components keeps a
+            // near-zero transverse capacity from acting as a switch.
+            double floor=separate ? 0. : std::max({c.pos.x,c.pos.y,c.neg.x,c.neg.y});
+            c.pos.x=std::max(c.pos.x,floor); c.pos.y=std::max(c.pos.y,floor);
+            c.neg.x=std::max(c.neg.x,floor); c.neg.y=std::max(c.neg.y,floor);
+            c.pos={ratio(c.hi.x-low.x,c.pos.x),ratio(c.hi.y-low.y,c.pos.y)};
+            c.neg={ratio(low.x-c.lo.x,c.neg.x),ratio(low.y-c.lo.y,c.neg.y)};
+        }
+        for(auto e:edges){
+            Pair d=(q[e.a]-q[e.b])*e.rate;
+            double r=std::min(factor(cells[e.a],d),factor(cells[e.b],d*(-1.)));
+            if(separate){
+                auto &l=cells[e.a],&u=cells[e.b];
+                d.x*=d.x>0 ? std::min(l.pos.x,u.neg.x) : std::min(l.neg.x,u.pos.x);
+                d.y*=d.y>0 ? std::min(l.pos.y,u.neg.y) : std::min(l.neg.y,u.pos.y);
+            }else d=d*r;
+            cells[e.a].delta=cells[e.a].delta+d;
+            cells[e.b].delta=cells[e.b].delta-d;
+        }
+        // At scale x the change to resolved energy is x*(b+a*x).
+        double a=0.,b=0.;
+        for(size_t i=0;i<q.size();i++){
+            Pair d=cells[i].delta;
+            a+=.5*sq(d);
+            b+=dot(q[i]+change[i]*h,d);
+        }
+        double x=1.,limit=std::max(0.,dissipated);
+        if(a+b>limit) {
+            double s=std::sqrt(b*b+4*a*limit);
+            x=b>0. ? 2.*limit/(s+b) : (s-b)/(2.*a);
+            x=std::min(1.,x);
+        }
+        min_fraction=std::min(min_fraction,x);
+        double cost=x*(b+x*a);
+        lost+=dissipated/q.size(); avoided+=cost/q.size();
+        excess=std::max(excess,(cost-dissipated)/q.size());
+        for(size_t i=0;i<q.size();i++){
+            const auto &c=cells[i];
+            change[i]=change[i]+c.delta*(x/h);
+            Pair y=q[i]+change[i]*h;
+            worst=std::max({worst,c.lo.x-y.x,c.lo.y-y.y,y.x-c.hi.x,y.y-c.hi.y});
+        }
+    }
+};
+
+extern "C" int transport(int mode,int n,int cells,int m,int sub,int edges,
+                         double dt,double dz,double nu,double spacing,double limit,
+                         const Pair* speed,const double* wt,const int* face,
+                         const double* through,Pair* output,double* audit) {
+    if(mode<0 || mode>6 || m%2 || cells<1 || n<1 || sub<1) return 1;
+    const int size=cells*m;
+    const bool slab=false, moving=mode!=0 && mode!=2;
+    const bool horizontal=mode==2 || mode==3 || mode>=5, vertical_only=mode>=4;
+    Limit limiter(size);
+    const double diffusivity=0.;
+    Column column(m,nu*dt/sub/(dz*dz),wt);
+    std::vector<Pair> q(size),change(size),bar(cells),contrast(cells);
+    std::vector<double> load(size),div(size);
+    double cfl=0.,peak=0.,top=0.,mass=0.,momentum=0.,vertical=0.,mean_error=0.;
+    double pressure=0.,drag=0.,throughput=0.,external=0.;
+    int inner=0;
+    for(int a=0;a<cells;a++) {
+        auto x=&q[a*m];
+        column.solve(x,speed[a]);
+        output[a]=column.average(x,column.lower)-speed[a];
+    }
+    for(int t=1;t<n;t++) {
+        for(int j=0;j<sub;j++) {
+            double left=dt/sub;
+            while(left>1.e-12) {
+                if(++inner>n*sub*100) return 2;
+                std::fill(div.begin(),div.end(),0.);
+                std::fill(change.begin(),change.end(),Pair{});
+                std::fill(load.begin(),load.end(),0.);
+                if(moving) for(int a=0;a<cells;a++) {
+                    auto x=&q[a*m];
+                    if(slab) contrast[a]=column.average(x,column.lower)-column.average(x,column.mean);
+                    else bar[a]=std::accumulate(x,x+m,Pair{})*(1./m);
+                }
+                limiter.begin(q);
+                double energy_out=0.;
+                Pair export_rate{};
+                double volume_rate=0.,open_rate=0.;
+                for(int f=0;f<edges;f++) {
+                    const int a=face[4*f],b=face[4*f+1],axis=face[4*f+2],sgn=face[4*f+3];
+                    const double frac=(j+1-left*sub/dt)/sub;
+                    const double u0=through[(t-1)*edges+f]*(1-frac)+through[t*edges+f]*frac;
+                    for(int z=0;z<m;z++) {
+                        int l=a*m+z,r=(b<0?a:b)*m+z;
+                        double u=u0;
+                        if(moving) {
+                            auto anomaly=[&](int cell,int k) {
+                                return slab ? contrast[cell]*(z<m/2 ? 1. : -1.) : q[k]-bar[cell];
+                            };
+                            auto delta=(anomaly(a,l)+anomaly(b<0?a:b,r))*.5;
+                            u+=sgn*delta.component(axis)/spacing;
+                        }
+                        // Exterior inflow uses the closest simulated state.
+                        Pair flux=q[u>0 ? l : r]*u+(q[l]-q[r])*diffusivity;
+                        change[l]=change[l]-flux;
+                        div[l]+=u;
+                        load[l]+=std::max(0.,u);
+                        if(b<0) {
+                            export_rate=export_rate+flux;
+                            energy_out+=.5*sq(q[l])*u;
+                            volume_rate+=u;
+                            open_rate+=std::abs(u);
+                        } else {
+                            limiter.add(l,r,u,q,horizontal);
+                            change[r]=change[r]+flux;
+                            div[r]-=u;
+                            load[r]+=std::max(0.,-u)+diffusivity;
+                            load[l]+=diffusivity;
+                        }
+                    }
+                }
+                double up=0.;
+                for(int l=0;l<size;l++) {
+                    up-=div[l];
+                    if((l+1)%m==0) {
+                        top=std::max(top,std::abs(up));
+                        up=0.;
+                    } else {
+                        if(moving)limiter.add(l,l+1,up,q,vertical_only);
+                        Pair flux=q[up>0 ? l : l+1]*up;
+                        change[l]=change[l]-flux;
+                        change[l+1]=change[l+1]+flux;
+                        load[up>0 ? l : l+1]+=std::abs(up);
+                    }
+                }
+                double c=*std::max_element(load.begin(),load.end());
+                double h=std::min(left,.8/std::max(c,1.e-12));
+                cfl=std::max(cfl,h*c);
+                limiter.adjust(q,change,h,energy_out,mode==6);
+                Pair delta{};
+                for(int k=0;k<size;k++) {
+                    Pair before=q[k];
+                    q[k]=before+change[k]*h;
+                    delta=delta+(q[k]-before);
+                }
+                mass=std::max(mass,std::abs(volume_rate)/size);
+                momentum=std::max(momentum,(delta+export_rate*h).norm()/size);
+                throughput+=open_rate*h/size;
+                external+=export_rate.norm()*h/size;
+                left-=h;
+            }
+            for(int a=0;a<cells;a++) {
+                auto x=&q[a*m];
+                const double frac=double(j+1)/sub;
+                Pair target=speed[(t-1)*cells+a]*(1-frac)+speed[t*cells+a]*frac;
+                Pair before=std::accumulate(x,x+m,Pair{});
+                Pair impulse=column.solve(x,target);
+                Pair after=std::accumulate(x,x+m,Pair{});
+                Pair traction=x[0]*(-2.*column.alpha);
+                vertical=std::max(vertical,(after-before-impulse*m-traction).norm()/m);
+                mean_error=std::max(mean_error,(column.average(x,column.mean)-target).norm());
+                pressure+=impulse.norm()/cells;
+                drag+=traction.norm()/size;
+                for(int z=0;z<m;z++) {
+                    if(!std::isfinite(x[z].x)||!std::isfinite(x[z].y)) return 3;
+                    peak=std::max(peak,x[z].norm());
+                }
+                if(peak>limit) {
+                    audit[0]=peak; audit[1]=t;
+                    return 4;
+                }
+                if(j==sub-1) output[t*cells+a]=column.average(x,column.lower)-target;
+            }
+        }
+    }
+    audit[0]=peak; audit[1]=inner; audit[2]=top; audit[3]=mass; audit[4]=momentum;
+    audit[5]=vertical; audit[6]=mean_error; audit[7]=cfl; audit[8]=throughput;
+    audit[9]=external; audit[10]=pressure; audit[11]=drag;
+    audit[12]=limiter.worst; audit[13]=limiter.excess; audit[14]=limiter.lost;
+    audit[15]=limiter.avoided; audit[16]=limiter.min_fraction;
+    return 0;
+}

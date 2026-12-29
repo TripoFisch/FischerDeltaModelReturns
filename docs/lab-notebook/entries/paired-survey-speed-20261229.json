@@ -1,0 +1,89 @@
+{
+  "id": "paired-survey-speed-20261229",
+  "title": "Is the turning forecast closer to measured velocity in the new estuaries?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The turning estimate beat holding at all nine instruments. The Bay lost accuracy in the first five days against a simpler tidal fit.",
+  "question": "Does greater directional detail still help speed when we move to new tidal entrances?",
+  "method": [
+    "Compare the previously fixed signed, joint, interaction, seven-period and held predictions. On the same paired profiles compute the two-layer along-channel RMS and full horizontal distance, 14-day, first-five-day and day-14 errors. Record each daily score separately. Keep checks against the latest valid issuance sample only if the final scheduled sample is valid."
+  ],
+  "measured": [
+    "Require lower mean signed-fit axial and full-vector error than the joint model in both groups at 14 days, no mean day-14 or first-five-day regression, no individual axial loss above 5% and gains over holding the last reading at every supported site. This tests measured velocity rather than flow over an entire cross section."
+  ],
+  "results": [
+    "Mean Bay axial RMS changed from 8.994 to 8.989 cm/s over 14 days. Holding gave 61.15 cm/s. Horizontal vector error fell from 12.096 to 11.910 cm/s. The interaction alternative did better at 8.896 and 11.750 cm/s.",
+    "The first five Bay days worsened from 8.549 to 8.865 cm/s along the channel and 11.273 to 11.508 cm/s in the plane. Day 14 improved from 10.291 to 9.834 cm/s along the channel.",
+    "Elsewhere full-period axial RMS fell from 10.186 to 9.953 cm/s versus 37.88 cm/s holding. Horizontal vector error fell from 11.025 to 10.727 cm/s. Five-day and last-day means also improved. The largest individual axial loss was 2.34% at the Charles River entrance."
+  ],
+  "limitations": [
+    "Use only raw weekly records for 28 historical days before each launch, the deployment metadata and tide times computed from the clock. Predict every minute in the next 14 days and save the predictions and their digests before requesting any target week. No later reading enters a fit. This is a replay with a historical instrument survey, not a contemporary issued forecast. There is no comparable DSM2 profile or USGS transverse channel here. Do not use previously opened profile sites or the reserved UWA or USGS periods. Use previously unseen instruments only. Sensor heading and depth-bin filters change the measurement support but give no independent calibration of sensor drift."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The signed turning term allows tidal rotation to modify the fitted current. Three instruments in one Bay period cannot establish a sustained improvement of 0.005 cm/s.",
+  "prediction": "The early Bay loss violates the required forecast comparison. The earlier all-site gain on development records did not repeat.",
+  "decision": "Reject a general replacement. Keep the turning fit as one diagnostic input for probability experiments.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "17a83e937d5fdd7b732e168197863c0315de07a4",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_paired_survey_20261229/paired-survey-speed-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_paired_survey_20261229/reproduce.md"
+    },
+    {
+      "label": "All velocity errors",
+      "path": "tools/validation/bay_paired_survey_20261229/velocity.csv"
+    },
+    {
+      "label": "Sampling and forecast code",
+      "path": "tools/validation/bay_paired_survey_20261229/seal.py"
+    },
+    {
+      "label": "Scoring code",
+      "path": "tools/validation/bay_paired_survey_20261229/judge.py"
+    },
+    {
+      "label": "Profile support",
+      "path": "tools/validation/bay_paired_survey_20261229/coverage.csv"
+    },
+    {
+      "label": "Prediction file checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/sealed.sha256"
+    },
+    {
+      "label": "Prediction arrays by digest",
+      "path": "tools/validation/bay_paired_survey_20261229/predictions.json"
+    },
+    {
+      "label": "Score file checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_energy_flux_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_energy_flux_20261229/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "paired-survey-hour-20261229",
+  "title": "Can we flag a sustained opposing current in the coming hour?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Sustained hourly opposition was easier to forecast in aggregate. Two stations lost more than 5% against their own event frequency.",
+  "question": "Instantaneous forecasts often miss an opposing current. Does a path that retains the evolution of the two currents help?",
+  "method": [
+    "Treat the full hour as a prediction issued at the original launch. Use the same signed turning estimates at the start of every six-minute slot. Form all complete ten-reading paths of paired residuals from the final prelaunch week at six-minute spacing. Add each path to each future hour. Compare the resulting outcomes with the measured prelaunch hourly rate, direct turning forecast, interaction fit, joint tide estimate and no opposition. Do not move a path to match the test tide. Report five days, the last day and fourteen days where supported."
+  ],
+  "measured": [
+    "Keep 2 cm/s in each layer for at least two consecutive readings in opposite directions. Use the first qualifying pair in each fixed UTC hour and preserve both directions and neither. Use all ten valid six-minute slots in an hour, otherwise omit the entire hour. Require 80% of hours per station, report every failure. Require a lower three-way probability error than both historical frequency and point calls for the Bay and the other sites, with no station worse by over 5% than the past rate. For any warning claim require at least as many signed hits with no extra false calls in both groups. A wrong direction counts as false and misses the correct direction. No promotion."
+  ],
+  "results": [
+    "Only complete hours counted. We scored 1,008 in the Bay and 2,007 elsewhere, with 72 and 51 sustained events respectively.",
+    "The sequence forecast scored 0.078970 against 0.130323 for historical frequency and 0.113095 for direct calls in the Bay. The corresponding scores elsewhere were 0.043756, 0.048859 and 0.052696. Losses against history reached 10.24% at Hilton Railroad Bridge and 6.06% at the Charles River entrance.",
+    "Bay errors improved over history at five days and day 14. Outside the Bay the first five days improved from 0.048577 to 0.044074, but day 14 worsened from 0.015477 to 0.018237. The most likely class identified 17 of 72 Bay events and none of 51 elsewhere."
+  ],
+  "limitations": [
+    "Development replay on the nine already scored instruments. Use only historical paired errors, history profiles and sealed point predictions as inputs. Derive the target from the measured profiles only during scoring. This is a new hourly question, not a replacement for the six-minute result. Threshold and support are diagnostic, without independent evidence of gauge accuracy, warning costs or an operational forecast. No further retrieval, no use of the reserved experiments."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "An hour containing a sustained reversal tolerates some uncertainty in its exact start. A longer interval also changes the frequency and the observations needed.",
+  "prediction": "The group mean improved, but the site limit and the warning requirement both failed. This question was chosen after seeing the earlier time-step results.",
+  "decision": "Reject the automatic hourly alert. Preserve its probabilities for a matched-count ranking experiment.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "17a83e937d5fdd7b732e168197863c0315de07a4",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_paired_survey_20261229/paired-survey-hour-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_paired_survey_20261229/reproduce.md"
+    },
+    {
+      "label": "Hour reconstruction",
+      "path": "tools/validation/bay_paired_survey_20261229/hourly.py"
+    },
+    {
+      "label": "Hours available and warning counts",
+      "path": "tools/validation/bay_paired_survey_20261229/hour-support.csv"
+    },
+    {
+      "label": "Hourly outcomes",
+      "path": "tools/validation/bay_paired_survey_20261229/hour.csv"
+    },
+    {
+      "label": "Sampling and forecast code",
+      "path": "tools/validation/bay_paired_survey_20261229/seal.py"
+    },
+    {
+      "label": "Scoring code",
+      "path": "tools/validation/bay_paired_survey_20261229/judge.py"
+    },
+    {
+      "label": "Profile support",
+      "path": "tools/validation/bay_paired_survey_20261229/coverage.csv"
+    },
+    {
+      "label": "Prediction file checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/sealed.sha256"
+    },
+    {
+      "label": "Prediction arrays by digest",
+      "path": "tools/validation/bay_paired_survey_20261229/predictions.json"
+    },
+    {
+      "label": "Score file checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_energy_flux_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_energy_flux_20261229/reproduce.md"
+    }
+  ]
+}
