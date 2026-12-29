@@ -1,0 +1,118 @@
+{
+  "id": "river-mouth-eventsouth-20261229",
+  "title": "Are improved turn counts a property of a few large rivers?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A single tributary accounted for 210 of 352 missed reversals among the additional gauges.",
+  "question": "A low-discharge tributary may have many weak sign changes. Raw averages can hide these losses.",
+  "method": [
+    "On the seven additional sites compare same-direction events in the same continuous segment, ordered within 90 minutes. Preserve native gauge direction and separate missing or spurious negative-flow hours. Show every station. Look for harm under the frequency-blind smoothing trials. Do not replace observed small reversals by zeros."
+  ],
+  "measured": [
+    "Keep the four development gauges separate. Test the other seven registered USGS locations using case timestamps, seven prior days of simulated water and the same 2026 analog archive. No changes in sign, no dropping distant stations from the main result, no fitting on the scored fortnight. Require at least 80% same readings in each window. Show whole, both weeks and last day, gains relative to raw water, 72-hour model and holding, counts of missed and false turns, behavior under outages, ±3% and ±15 minutes. Aim for lower mean and median error without any >5% single-site weekly or whole-window regression or increased event counts. Report physical and point diagnostics separately. Keep the 12 earlier transfer controls distinct."
+  ],
+  "results": [
+    "Of 2,025 recorded turns the raw solution missed 364 and predicted 81 false turns. The prior correction gave 343 and 77. The new estimate gave 352 and 64. Average absolute lag among matched turns fell from 32.29 to 12.47 minutes relative to raw water.",
+    "The new estimate got the direction wrong on 2,755 of 49,111 samples, against 5,035 raw and 2,862 with the earlier correction. Missed negative hours fell from 609.25 raw to 307.50 while false negative-direction hours fell from 649.50 to 381.25.",
+    "At Jersey Point it missed none of 323 turns. Dutch Slough had no misses among 312 but two false turns. Grant Line Canal still had 210 misses and 20 false turns among 515 measured reversals. Smoothing with five weights reduced the regional missed count to 348 but raised false turns to 67."
+  ],
+  "limitations": [
+    "A transfer site was excluded from the first four-site hydraulic readout study. Some of its records appeared in earlier station-only work. Results are means of paired site-start RMSE in m³/s. The recorded discharge sign is unchanged. A gain at a point does not move water in the model. No equivalent issued DSM2 hydrograph was used.",
+    "The transfer concerns hydraulic readout stability at other sites. Incoming observations from these stations were already used for station-only experiments. Original water, geometry and clocks were generated with historical inputs. There is no claim of a held-out issue date, external forecast comparison, or production activation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Events near slack are especially sensitive to threshold and reporting cadence. A match at the right time does not guarantee that the right volume passed.",
+  "prediction": "The regional reduction versus raw water hides a concentration of failures at Grant Line. Nine more turns were missed than with the prior local estimate.",
+  "decision": "Audit brief sign changes and the corresponding volume on the original archive. Preserve all recorded turns as the primary evaluation.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-eventsouth-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "other gauges",
+      "path": "tools/validation/bay_reaches_20261229/other_gauges.py"
+    },
+    {
+      "label": "other stats",
+      "path": "tools/validation/bay_reaches_20261229/other_stats.py"
+    },
+    {
+      "label": "response fit",
+      "path": "tools/validation/bay_reaches_20261229/response_fit.py"
+    },
+    {
+      "label": "rotation",
+      "path": "tools/validation/bay_reaches_20261229/rotation.py"
+    },
+    {
+      "label": "mouth seal",
+      "path": "tools/validation/bay_reaches_20261229/mouth_seal.py"
+    },
+    {
+      "label": "mouth score",
+      "path": "tools/validation/bay_reaches_20261229/mouth_score.py"
+    },
+    {
+      "label": "discharge archive 2026",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "others locations",
+      "path": "tools/validation/bay_reaches_20261229/others-locations.json"
+    },
+    {
+      "label": "others seal",
+      "path": "tools/validation/bay_reaches_20261229/others-seal.json"
+    },
+    {
+      "label": "others support",
+      "path": "tools/validation/bay_reaches_20261229/others-support.csv"
+    },
+    {
+      "label": "others sites",
+      "path": "tools/validation/bay_reaches_20261229/others-sites.csv"
+    },
+    {
+      "label": "others rollup",
+      "path": "tools/validation/bay_reaches_20261229/others-rollup.csv"
+    },
+    {
+      "label": "others events sites",
+      "path": "tools/validation/bay_reaches_20261229/others-events-sites.csv"
+    },
+    {
+      "label": "others events",
+      "path": "tools/validation/bay_reaches_20261229/others-events.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

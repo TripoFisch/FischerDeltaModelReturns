@@ -1,0 +1,146 @@
+{
+  "id": "delft-prismatic-shearwork-20261229",
+  "title": "Can near-bed shear follow the actual velocity of the bottom layer?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Driving turbulence from the bottom layer did not recover the observed advance of the salt wedge.",
+  "question": "Stress controlled only by depth-mean speed can vanish while the near-bed flow is still moving in the opposite direction.",
+  "method": [
+    "Drive the original mixing-time relaxation with the absolute previous bottom-layer velocity scaled by its mean unstratified parabolic shape factor. Use a bounded alternative that takes the quadratic mean of the unscaled bed and bulk speed instead. Keep the density closure and outer salt concentration fixed. Run with and without material acceleration. A moving no-slip wall is not imposed."
+  ],
+  "measured": [
+    "Reuse the exact Delft flow arrays, scaling, eight equal-height layers, held ocean concentration, 160 cycle cap and minmod tracer scheme of momentum arm 6. Compare all 35 distinct configurations, the 32 paired limits separately and settled-only pairs. Report failures, error in maximum and minimum intrusion and swing, volume and salt residual, positivity and convergence. Require better maximum and swing together on both 500 and 250 m where complete, no meaningful deterioration of the minimum, comparable settled support, face flow mismatch under 1e-7 and mass mismatch under 1e-5. Also check zero ocean salt and zero density contrast and preserve the original calculation with advection off. Distinguish refinements on a subset. No application to the Bay without separate corroboration."
+  ],
+  "results": [
+    "Using the unstratified bottom-profile factor gave maximum errors of 3.23 km at both grid lengths without advection and 4.14 and 4.27 with it.",
+    "Combining unscaled bed and bulk speeds in quadrature gave 5.33 and 5.16 for the maximum. With material motion the corresponding errors were 2.75 and 2.55.",
+    "All four choices increased the original swing error at both spacings. For example, the joint moving, bed-scaled option gave 3.77 at 250 m against 2.77."
+  ],
+  "limitations": [
+    "Mean absolute distance errors in prototype kilometres. The maximum uses 35 distinct measured configurations. The minimum and the tidal swing use 32 complete pairs. All main arms settled under the original stopping test. The table’s complete and settled rows are overlapping checks, not separate samples. The 500 m and 250 m grids cover the same physical configurations. Historical scale distortion and imperfectly specified boundary forcing remain.",
+    "Measured end points in the Rigter Delft flume compilation in Daniëls, not new independent observations. Prescribed water, density forcing, scaled model, no unobserved reference velocity. Signed sigma increases downward, velocities are positive inland. Separate scaling and numerical diffusion from genuine physical explanation. This exercise is a mechanism test and cannot select Bay parameters."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A bottom layer with density-driven motion cannot be converted back to a bulk speed as if an unstratified profile still held. Bounding its contribution was insufficient.",
+  "prediction": "All variants passed the numerical controls. No variant passed both physical endpoint requirements.",
+  "decision": "Reject the two near-bed stress surrogates here. The experiment does not measure actual bed stress.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delft-prismatic-shearwork-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "delft study",
+      "path": "tools/validation/bay_reaches_20261229/delft-study.md"
+    },
+    {
+      "label": "tidal mechanisms",
+      "path": "tools/validation/bay_reaches_20261229/tidal-mechanisms.md"
+    },
+    {
+      "label": "rigter",
+      "path": "tools/validation/bay_reaches_20261229/rigter.py"
+    },
+    {
+      "label": "rigter depth",
+      "path": "tools/validation/bay_reaches_20261229/rigter_depth.py"
+    },
+    {
+      "label": "momentum",
+      "path": "tools/validation/bay_reaches_20261229/momentum.py"
+    },
+    {
+      "label": "momentum",
+      "path": "tools/validation/bay_reaches_20261229/momentum.cpp.txt"
+    },
+    {
+      "label": "departure build",
+      "path": "tools/validation/bay_reaches_20261229/departure_build.py"
+    },
+    {
+      "label": "departure",
+      "path": "tools/validation/bay_reaches_20261229/departure.py"
+    },
+    {
+      "label": "departure build",
+      "path": "tools/validation/bay_reaches_20261229/departure-build.json"
+    },
+    {
+      "label": "departure stats",
+      "path": "tools/validation/bay_reaches_20261229/departure_stats.py"
+    },
+    {
+      "label": "departure 500 full",
+      "path": "tools/validation/bay_reaches_20261229/departure-500-full.csv"
+    },
+    {
+      "label": "departure 250 full",
+      "path": "tools/validation/bay_reaches_20261229/departure-250-full.csv"
+    },
+    {
+      "label": "departure limits",
+      "path": "tools/validation/bay_reaches_20261229/departure-limits.csv"
+    },
+    {
+      "label": "departure summary",
+      "path": "tools/validation/bay_reaches_20261229/departure-summary.csv"
+    },
+    {
+      "label": "departure sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/departure-sensitivity.csv"
+    },
+    {
+      "label": "surface build",
+      "path": "tools/validation/bay_reaches_20261229/surface_build.py"
+    },
+    {
+      "label": "surface trials",
+      "path": "tools/validation/bay_reaches_20261229/surface_trials.py"
+    },
+    {
+      "label": "surface build",
+      "path": "tools/validation/bay_reaches_20261229/surface-build.json"
+    },
+    {
+      "label": "surface limits",
+      "path": "tools/validation/bay_reaches_20261229/surface-limits.csv"
+    },
+    {
+      "label": "surface 500",
+      "path": "tools/validation/bay_reaches_20261229/surface-500.csv"
+    },
+    {
+      "label": "surface 250",
+      "path": "tools/validation/bay_reaches_20261229/surface-250.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

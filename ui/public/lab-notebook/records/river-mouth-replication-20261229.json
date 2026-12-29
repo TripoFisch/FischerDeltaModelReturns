@@ -1,0 +1,86 @@
+{
+  "id": "river-mouth-replication-20261229",
+  "title": "Do station forecasts reproduce from just the sealed earlier inputs?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Two offline reruns reproduced all 92 river output files and all 12 Dutch flume output files exactly.",
+  "question": "A result that depends on a scratch array from a later experiment is not a reliable handoff.",
+  "method": [
+    "Stage fresh copies of the study programs, read-only archived public-discharge receipts and historical water inputs. Recreate the partial tide, nonlinear flow, phase, dropout, seven-site transfer and short-turn challenges without an internet connection. Compare every regenerated receipt and full table with the originals by SHA-256. Repeat the original Delft arm and selected mixing checks in isolated libraries. Report scope and failures."
+  ],
+  "measured": [
+    "No substitution of new observations. Require identical receipts and score tables for each repeated step. Separate built binary variation and harmless platform metadata from numerical discrepancies. Check checksums before archive cleanup. No automatic promotion."
+  ],
+  "results": [
+    "In a fresh flow directory we regenerated the earlier station estimates, tide calculations, forecast receipts, seven additional gauges, missing-data checks and short reversal tests. All 92 SHA-256 pairs agreed, including the full event and error tables.",
+    "We compiled separate flume kernels in another directory, repeated both main grids and the smaller time and space steps on the designated cases, and reran the surface and mixing alternatives. All 12 output pairs agreed, including the grid sensitivity and endpoint results.",
+    "The two sets of matching files are checks on repeatability. They share the original observations and simulated water. They add no independent gauge dates, laboratories or observations."
+  ],
+  "limitations": [
+    "The clean directories contained research sources, inputs and specified earlier controls. The study reused the existing runtime, archived states, historical observations and earlier reference files. The replay does not rebuild all raw observations or all upstream hydraulic calculations from scratch.",
+    "Reproducibility check on shared historical archives. Does not establish independent forecast skill. Raw downloads, geometry and hydraulic state are separate research inputs."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The repeat confirmed the same trade between the advance and retreat of salt in the flume. The archived flow estimates remain separate from hydraulic transport.",
+  "prediction": "All reported flow tables in this rerun were reproduced on the original dates. The replay supplies no new evidence of performance when issued in real time.",
+  "decision": "Preserve the results and the replay recipe. Retain the operating model. Carry the Grant Line direction errors, Port Chicago salt errors and both flume endpoints forward as tests.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-replication-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Bay results and replay instructions",
+      "path": "tools/validation/bay_reaches_20261229/bay-research.md"
+    },
+    {
+      "label": "Offline replay program",
+      "path": "tools/validation/bay_reaches_20261229/replicate_forecasts.py"
+    },
+    {
+      "label": "River output digests",
+      "path": "tools/validation/bay_reaches_20261229/replicated-flow.json"
+    },
+    {
+      "label": "Flume output digests",
+      "path": "tools/validation/bay_reaches_20261229/replicated-flume.json"
+    },
+    {
+      "label": "Comparison methods",
+      "path": "tools/validation/bay_reaches_20261229/forecasts-guide.md"
+    },
+    {
+      "label": "International physical models",
+      "path": "tools/validation/bay_reaches_20261229/laboratories.md"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

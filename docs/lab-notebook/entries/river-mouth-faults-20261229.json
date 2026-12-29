@@ -1,0 +1,110 @@
+{
+  "id": "river-mouth-faults-20261229",
+  "title": "Will the same gauge transfer survive badly timed and missing reports?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Loss of the fastest quarter of the readings was more damaging than random outages.",
+  "question": "The observed tide amplitude relative to the local sampling and dropout pattern may matter more than the absolute river width.",
+  "method": [
+    "Repeat the identical transfer on fixed signal stress modes from response_fit.py for all seven stations including low and high quartile dropout, deterministic gaps, loss of the last 12 hours, random dropout, both 15 min offsets and a 24 h embargo. Keep qualification and observation gaps visible. Retain the raw fallback when the fit fails. If the previous 72 hours have no data, holding is unavailable."
+  ],
+  "measured": [
+    "Keep the four development gauges separate. Test the other seven registered USGS locations using case timestamps, seven prior days of simulated water and the same 2026 analog archive. No changes in sign, no dropping distant stations from the main result, no fitting on the scored fortnight. Require at least 80% same readings in each window. Show whole, both weeks and last day, gains relative to raw water, 72-hour model and holding, counts of missed and false turns, behavior under outages, ±3% and ±15 minutes. Aim for lower mean and median error without any >5% single-site weekly or whole-window regression or increased event counts. Report physical and point diagnostics separately. Keep the 12 earlier transfer controls distinct."
+  ],
+  "results": [
+    "In the transfer set, recurring gaps produced 85.99 against 173.49 for the earlier fallback. Dropping random readings gave 84.99. Removing peak speeds gave 98.54 with four full-duration losses above 5% against unadjusted flow.",
+    "A 24-hour reporting delay gave 80.20, with 35 improvements over the older estimate at 95.10. One full record still lost more than 5% against raw water.",
+    "The 15-minute late-verification stress produced 17 weekly or full-period losses over 5% and a maximum loss of 49.8%. A shift only in training in the earlier direction gave five, with worst deterioration of 37.8%. These are repeated challenges of the same stations."
+  ],
+  "limitations": [
+    "A transfer site was excluded from the first four-site hydraulic readout study. Some of its records appeared in earlier station-only work. Results are means of paired site-start RMSE in m³/s. The recorded discharge sign is unchanged. A gain at a point does not move water in the model. No equivalent issued DSM2 hydrograph was used.",
+    "The transfer concerns hydraulic readout stability at other sites. Incoming observations from these stations were already used for station-only experiments. Original water, geometry and clocks were generated with historical inputs. There is no claim of a held-out issue date, external forecast comparison, or production activation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A peak-biased outage distorts gain and phase differently from a random outage. No adjusted reading was fabricated.",
+  "prediction": "The average gain persisted but timing was still a major hazard.",
+  "decision": "Retain failed cases for testing clock metadata and timing uncertainty. Keep operations unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-faults-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "other gauges",
+      "path": "tools/validation/bay_reaches_20261229/other_gauges.py"
+    },
+    {
+      "label": "other stats",
+      "path": "tools/validation/bay_reaches_20261229/other_stats.py"
+    },
+    {
+      "label": "response fit",
+      "path": "tools/validation/bay_reaches_20261229/response_fit.py"
+    },
+    {
+      "label": "rotation",
+      "path": "tools/validation/bay_reaches_20261229/rotation.py"
+    },
+    {
+      "label": "mouth seal",
+      "path": "tools/validation/bay_reaches_20261229/mouth_seal.py"
+    },
+    {
+      "label": "mouth score",
+      "path": "tools/validation/bay_reaches_20261229/mouth_score.py"
+    },
+    {
+      "label": "discharge archive 2026",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "others locations",
+      "path": "tools/validation/bay_reaches_20261229/others-locations.json"
+    },
+    {
+      "label": "others seal",
+      "path": "tools/validation/bay_reaches_20261229/others-seal.json"
+    },
+    {
+      "label": "others support",
+      "path": "tools/validation/bay_reaches_20261229/others-support.csv"
+    },
+    {
+      "label": "others sites",
+      "path": "tools/validation/bay_reaches_20261229/others-sites.csv"
+    },
+    {
+      "label": "others rollup",
+      "path": "tools/validation/bay_reaches_20261229/others-rollup.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -348,16 +348,23 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does a conservative moving front beat a single travel delay?](https://tripofisch.com/sturgeon/lab-notebook/river-pulse-front-20261229.html) · 2026-12-29 · completed
 - [Can a locally routed pulse improve issued two-week flow forecasts?](https://tripofisch.com/sturgeon/lab-notebook/river-pulse-forecast-20261229.html) · 2026-12-29 · completed
 - [Can slower overbank paths explain the long delay into Colusa?](https://tripofisch.com/sturgeon/lab-notebook/river-pulse-banks-20261229.html) · 2026-12-29 · completed
+- [Can a small common component help the direct time shift without imposing a station correction twice?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-waveform-20261229.html) · 2026-12-29 · completed
+- [Can a very short apparent reversal be separated from the tidal motion?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-turns-20261229.html) · 2026-12-29 · completed
+- [Can a 72-hour tidal response travel to seven other USGS gauges?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-transfer-20261229.html) · 2026-12-29 · completed
 - [Do bends and shallow passages leave repeatable nonlinear distortions of the tide?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-tensor-20261229.html) · 2026-12-29 · completed
+- [Are the missing Grant Line reversals substantial currents or brief flips near zero?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-slack-20261229.html) · 2026-12-29 · completed
 - [Can a clock-insensitive oscillation obey the same gain limit everywhere?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-sign-20261229.html) · 2026-12-29 · completed
 - [Can nonoverlap with the initial pulse protect the first two days?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-separation-20261229.html) · 2026-12-29 · completed
 - [Can two alternatives reduce local failures without changing hourly coefficients?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-safety-20261229.html) · 2026-12-29 · completed
 - [Can a literal shift of the tide improve on a slope approximation?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-rotation-20261229.html) · 2026-12-29 · completed
 - [Can a tide correction improve the timing of an independent hydraulic calculation while retaining its slow transport?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-residual-20261229.html) · 2026-12-29 · completed
+- [Do station forecasts reproduce from just the sealed earlier inputs?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-replication-20261229.html) · 2026-12-29 · completed
 - [Does a prelaunch rehearsal detect overfit before issuing a forecast?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-rehearsal-20261229.html) · 2026-12-29 · completed
+- [Is there enough prelaunch evidence for a repeatable fast pulse beyond the tides?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-pulseclock-20261229.html) · 2026-12-29 · completed
 - [Can a forecast benefit from a water estimate only when tide and meter agree?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-priorconsensus-20261229.html) · 2026-12-29 · completed
 - [Can a station tell when to diverge from the network forecast?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-predictability-20261229.html) · 2026-12-29 · completed
 - [Are the apparent wins distinguishable from gauge noise and time support?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-precision-20261229.html) · 2026-12-29 · completed
+- [Are seven other discharge stations sampling the registered channel?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-placement-20261229.html) · 2026-12-29 · completed
 - [How does missing a reading affect evidence against other models?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-persistence-20261229.html) · 2026-12-29 · completed
 - [Does fitting the tide directly on paired observations recover from regular telemetry gaps?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-outage-20261229.html) · 2026-12-29 · completed
 - [Does the same readout apply to the additional September launch?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-otherstart-20261229.html) · 2026-12-29 · completed
@@ -368,12 +375,17 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How long can a local tide forecast remain coherent?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-horizons-20261229.html) · 2026-12-29 · completed
 - [How much of the gain survives when the tide update and correction are both changed?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-handoff-20261229.html) · 2026-12-29 · completed
 - [Does the nonlinear tidal estimate travel across water years?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-generalize-20261229.html) · 2026-12-29 · completed
+- [Will a direct time shift remain useful if readings disappear near a turn?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-gaps-20261229.html) · 2026-12-29 · completed
+- [Will the same gauge transfer survive badly timed and missing reports?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-faults-20261229.html) · 2026-12-29 · completed
 - [What if phase correction requires a coherent prior and is limited by the local tide?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-fadeout-20261229.html) · 2026-12-29 · completed
 - [Does changing only the mean leave room for the solver tide?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-excess-20261229.html) · 2026-12-29 · completed
+- [Are improved turn counts a property of a few large rivers?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-eventsouth-20261229.html) · 2026-12-29 · completed
 - [Does the predicted river actually reverse at the right time?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-events-20261229.html) · 2026-12-29 · completed
 - [Can correcting the phase alone recover the cross-channel timing?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-ellipse-20261229.html) · 2026-12-29 · completed
+- [What survives requiring sustained motion or a small uncertainty near zero?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-confidence-20261229.html) · 2026-12-29 · completed
 - [Will a fully consistent warmup preserve the September transfer?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-complete-20261229.html) · 2026-12-29 · completed
 - [Does the new tide prediction transfer to previously unscored early summer and winter?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-calendar-20261229.html) · 2026-12-29 · completed
+- [Can a local estimate protect an accurate solution when the timing itself is ambiguous?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-bracket-20261229.html) · 2026-12-29 · completed
 - [Can the extra pulse be withheld when the displacement is unresolved?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-bounded-20261229.html) · 2026-12-29 · completed
 - [Does adding a nonlinear estimate to the stronger local response improve the forecast?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-benchmark-20261229.html) · 2026-12-29 · completed
 - [Does the gauge-only calculation beat the conditional hydraulic models on exactly the same dates?](https://tripofisch.com/sturgeon/lab-notebook/river-mouth-bayhistory-20261229.html) · 2026-12-29 · completed
@@ -1247,17 +1259,21 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Is the day-five anchor alone carrying the apparent gain?](https://tripofisch.com/sturgeon/lab-notebook/delta-buffer-anchor-20261229.html) · 2026-12-29 · completed
 - [Can tidal flume physics anticipate salt intrusion in other estuaries?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-world-20261229.html) · 2026-12-29 · completed
 - [How well can we predict tidal current at an unseen flume mouth?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-water-20261229.html) · 2026-12-29 · completed
+- [Could depth-dependent turbulent mixing help the tide move the salt front?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-surface-20261229.html) · 2026-12-29 · completed
 - [What if vertical transport is mostly a hydraulic counterflow?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-streams-20261229.html) · 2026-12-29 · completed
 - [Does mixing weaken near slack water long enough for bottom salt to move inland?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-strain-20261229.html) · 2026-12-29 · completed
 - [Is a finite storage mechanism different from its effective dispersion?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-storage-20261229.html) · 2026-12-29 · completed
 - [Does coherent reversal preserve the wrong water on the ocean side?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-stack-20261229.html) · 2026-12-29 · completed
 - [Can suppressed turbulence keep the incoming bottom layer saline?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-stability-20261229.html) · 2026-12-29 · completed
+- [Can near-bed shear follow the actual velocity of the bottom layer?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-shearwork-20261229.html) · 2026-12-29 · completed
 - [Can a moving vertical profile predict the sign of the transport without fixed layers?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-shearstate-20261229.html) · 2026-12-29 · completed
 - [Can vertical shear memory produce weak and strong intrusion without separate tuning?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-shear-20261229.html) · 2026-12-29 · completed
+- [Does horizontal acceleration have the same effect as following motion through depth?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-separate-20261229.html) · 2026-12-29 · completed
 - [Does the existing channel transport physics reproduce the Dutch flume?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-salt-20261229.html) · 2026-12-29 · completed
 - [Do we lose salt because the sea boundary omits a reservoir of returning bottom water?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-reservoir-20261229.html) · 2026-12-29 · completed
 - [How much of a salt pulse survives a complete sequence of tides?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-repeat-20261229.html) · 2026-12-29 · completed
 - [Would storage-based mixing still predict a better intrusion length after 640 tides?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-prolong-20261229.html) · 2026-12-29 · completed
+- [Is the shorter salt intrusion a numerical artifact of velocity interpolation?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-parcel-20261229.html) · 2026-12-29 · completed
 - [Can simultaneous exchange and layering preserve both extrema?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-paired-20261229.html) · 2026-12-29 · completed
 - [Can an offshore current bypass the mouth and still change internal salt loss?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-ocean-20261229.html) · 2026-12-29 · completed
 - [How much does a simple prism and reversible excursion already explain?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-null-20261229.html) · 2026-12-29 · completed
@@ -1272,7 +1288,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can the previously subducted water return on the next tide?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-delay-20261229.html) · 2026-12-29 · completed
 - [Does a correction learned on the Scheldt dock transfer back to the straight tank?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-cross-20261229.html) · 2026-12-29 · completed
 - [Could the apparent salt gain be numerical diffusion?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-convergence-20261229.html) · 2026-12-29 · completed
+- [What if the moving salt front also transports the shear that helps drive it?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-convective-20261229.html) · 2026-12-29 · completed
 - [What can we learn from the Netherlands comparison model?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-control-20261229.html) · 2026-12-29 · completed
+- [Does any Delft momentum gain persist after reducing step length?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-characteristic-20261229.html) · 2026-12-29 · completed
 - [How much of the short salt reach in the field transfer is a slow spin-up?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-bounded-20261229.html) · 2026-12-29 · completed
 - [Does removing numerical dispersion preserve international transport gains on opposing scales?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-balance-20261229.html) · 2026-12-29 · completed
 - [Would treating CDEC times as daylight-saving labels change the conclusion?](https://tripofisch.com/sturgeon/lab-notebook/decker-timestamp-20261229.html) · 2026-12-29 · completed
