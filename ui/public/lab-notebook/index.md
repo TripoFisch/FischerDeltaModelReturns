@@ -10,10 +10,17 @@ Research results can describe a rejected trial. Check the decision before using 
 
 - [Does Sacramento water reach the Antioch bank, or turn back first?](https://tripofisch.com/sturgeon/lab-notebook/sherman-route-label-20261229.html) · 2026-12-29 · completed
 - [Where does the volume transferred past Sherman Island go?](https://tripofisch.com/sturgeon/lab-notebook/sherman-pumping-20261229.html) · 2026-12-29 · completed
+- [How much open water faces the Sacramento River?](https://tripofisch.com/sturgeon/lab-notebook/sherman-mouth-width-20261229.html) · 2026-12-29 · completed
 - [Which Sherman Lake openings are actually resolved?](https://tripofisch.com/sturgeon/lab-notebook/sherman-habitat-20261229.html) · 2026-12-29 · completed
+- [Can the north shore keep its own water at a four-way split?](https://tripofisch.com/sturgeon/lab-notebook/sherman-fork-20261229.html) · 2026-12-29 · completed
+- [Do the islands separate incoming plumes through the next junction?](https://tripofisch.com/sturgeon/lab-notebook/sherman-branch-front-20261229.html) · 2026-12-29 · completed
+- [Do the summer water levels arrive an hour early or late?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-tide-clock-20261229.html) · 2026-12-29 · completed
 - [Which way is positive flow through National Steel?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-national-steel-20261229.html) · 2026-12-29 · completed
+- [Can the narrow boat-lock current explain the reading just beyond the gates?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-lock-passage-20261229.html) · 2026-12-29 · completed
+- [Does the mapped waterway put the two monitors where the solver samples them?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-geometry-20261229.html) · 2026-12-29 · completed
 - [Did the Montezuma Slough gate rules capture the summer breakdowns?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-audit-20261229.html) · 2026-12-29 · completed
 - [Does National Steel record a known freshwater diversion as positive or negative?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-flow-direction-20261229.html) · 2026-12-29 · completed
+- [Do the source records explain the summer shift at Collinsville?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-cdec-clock-20261229.html) · 2026-12-29 · completed
 - [Can earlier weather errors warn of a later cooling miss?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-vintage-20261229.html) · 2026-12-29 · completed
 - [Can today's warning signs widen uncertainty before misses cluster?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-uncertainty-20261229.html) · 2026-12-29 · completed
 - [Can a regional thermal anomaly represent incoming water?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-supply-20261229.html) · 2026-12-29 · completed
@@ -33,13 +40,29 @@ Research results can describe a rejected trial. Check the decision before using 
 - [What did a nominal 80% interval really cover on day 14?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-bounds-20261229.html) · 2026-12-29 · completed
 - [Can we recover the full spring and summer temperature tests before changing heat transport?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-archive-20261229.html) · 2026-12-29 · completed
 - [Can a second air forecast identify a lasting change without admitting erratic weather?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-agreement-20261229.html) · 2026-12-29 · completed
+- [Can a forecast survive a one-hour uncertainty in the last reading?](https://tripofisch.com/sturgeon/lab-notebook/delta-start-uncertainty-20261229.html) · 2026-12-29 · completed
+- [Can the missing November gauges judge an unchanged earlier prediction?](https://tripofisch.com/sturgeon/lab-notebook/delta-restored-verification-20261229.html) · 2026-12-29 · completed
+- [How sensitive are the reported results to stale and missing gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-minimum-availability-20261229.html) · 2026-12-29 · completed
 - [Do better spring means also protect temperature range decisions?](https://tripofisch.com/sturgeon/lab-notebook/delta-may-indicators-20261229.html) · 2026-12-29 · completed
 - [Does attenuating later air departures protect the spring forecast in other years?](https://tripofisch.com/sturgeon/lab-notebook/delta-may-discount-20261229.html) · 2026-12-29 · completed
 - [Can the channel retain a sustained weather signal while ignoring a change of sign?](https://tripofisch.com/sturgeon/lab-notebook/delta-may-coherence-20261229.html) · 2026-12-29 · completed
 - [Can we recover two earlier springs with enough prior water and weather?](https://tripofisch.com/sturgeon/lab-notebook/delta-may-archives-20261229.html) · 2026-12-29 · completed
+- [How much of the November salt error is still invisible to the archive?](https://tripofisch.com/sturgeon/lab-notebook/delta-late-archive-20261229.html) · 2026-12-29 · completed
+- [How much could a one-hour reporting ambiguity affect Bay salinity errors?](https://tripofisch.com/sturgeon/lab-notebook/delta-dst-reconstruction-20261229.html) · 2026-12-29 · completed
+- [Which conductivity clocks feed the six replays?](https://tripofisch.com/sturgeon/lab-notebook/delta-clock-attribution-20261229.html) · 2026-12-29 · completed
 - [Does the extra thermal delay hold up over the longer summer series?](https://tripofisch.com/sturgeon/lab-notebook/delta-buffer-recheck-20261229.html) · 2026-12-29 · completed
 - [Does extra thermal delay make the temperature warnings more reliable?](https://tripofisch.com/sturgeon/lab-notebook/delta-buffer-excursions-20261229.html) · 2026-12-29 · completed
 - [Is the day-five anchor alone carrying the apparent gain?](https://tripofisch.com/sturgeon/lab-notebook/delta-buffer-anchor-20261229.html) · 2026-12-29 · completed
+- [Would treating CDEC times as daylight-saving labels change the conclusion?](https://tripofisch.com/sturgeon/lab-notebook/decker-timestamp-20261229.html) · 2026-12-29 · completed
+- [Can a density front push salt across Horseshoe Bend?](https://tripofisch.com/sturgeon/lab-notebook/decker-pressure-20261229.html) · 2026-12-29 · completed
+- [Can we resolve a one-and-a-half metre correction at a river pier?](https://tripofisch.com/sturgeon/lab-notebook/decker-position-20261229.html) · 2026-12-29 · completed
+- [What part of the channel does the Emmaton instrument sample?](https://tripofisch.com/sturgeon/lab-notebook/decker-pier-20261229.html) · 2026-12-29 · completed
+- [Is the Emmaton gauge in a widening mouth or a uniform channel?](https://tripofisch.com/sturgeon/lab-notebook/decker-mouth-20261229.html) · 2026-12-29 · blocked
+- [Does the river carry two different water masses into Horseshoe Bend?](https://tripofisch.com/sturgeon/lab-notebook/decker-front-20261229.html) · 2026-12-29 · completed
+- [How much shoreline lies above the survey's one-metre slice?](https://tripofisch.com/sturgeon/lab-notebook/decker-floodline-20261229.html) · 2026-12-29 · completed
+- [Which water reaches Emmaton when the tide turns?](https://tripofisch.com/sturgeon/lab-notebook/decker-exchange-20261229.html) · 2026-12-29 · completed
+- [Could deep salt travel upstream under an outgoing surface current?](https://tripofisch.com/sturgeon/lab-notebook/decker-counterflow-20261229.html) · 2026-12-29 · completed
+- [Should a bank current move with the shoreline or stay over the same bed?](https://tripofisch.com/sturgeon/lab-notebook/decker-banks-20261229.html) · 2026-12-29 · completed
 - [What brings salt into Dutch Slough and past Emmaton?](https://tripofisch.com/sturgeon/lab-notebook/western-salt-paths-20261228.html) · 2026-12-28 · completed
 - [Do Sturgeon and QUAL miss the same part of the tide?](https://tripofisch.com/sturgeon/lab-notebook/west-shared-error-20261228.html) · 2026-12-28 · completed
 - [What if we carry the surface and bed flow separately through reversing bends?](https://tripofisch.com/sturgeon/lab-notebook/west-reversing-columns-20261228.html) · 2026-12-28 · completed

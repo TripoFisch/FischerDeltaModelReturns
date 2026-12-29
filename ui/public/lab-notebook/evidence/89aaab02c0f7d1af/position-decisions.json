@@ -1,0 +1,204 @@
+{
+ "upstream": {
+  "local": {
+   "whole": {
+    "n": 6,
+    "wins": 6,
+    "rmse": 911.9491642570803,
+    "prior": 913.2774104115189,
+    "median_relative_rmse": -0.0018113991140607522,
+    "median_relative_mae": -0.0018033688815159987
+   },
+   "week2": {
+    "n": 6,
+    "wins": 5,
+    "rmse": 989.0932942159,
+    "prior": 990.0080664659088,
+    "median_relative_rmse": -0.0017131528369083715,
+    "median_relative_mae": -0.0017109498604925277
+   },
+   "tide_n": 6,
+   "tide": {
+    "amplitude_error": [
+     391.5412233063588,
+     390.49249643411554
+    ],
+    "delay": [
+     1.6150773274818064,
+     1.614387926224722
+    ]
+   },
+   "passed": true
+  },
+  "gates": {
+   "regional": true,
+   "emmaton": true,
+   "qual": true,
+   "resolvable": true,
+   "candidate": false
+  },
+  "survives": false,
+  "wins_vs_memory": 6,
+  "seven": {
+   "n": 21,
+   "wins": 14,
+   "losses": 7,
+   "stable_wins": 14,
+   "stable_losses": 7,
+   "typical_win_pct": 6.281402762890883,
+   "typical_loss_pct": -0.39664165728820044,
+   "mean_rmse": 853.0790476223327,
+   "qual_rmse": 859.4089386472555,
+   "hold_rmse": 1266.420382924173,
+   "beats_hold": 11
+  },
+  "five": {
+   "n": 15,
+   "wins": 10,
+   "losses": 5,
+   "stable_wins": 10,
+   "stable_losses": 5,
+   "typical_win_pct": 8.091807171656251,
+   "typical_loss_pct": -0.39664165728820044,
+   "mean_rmse": 607.9352027041774,
+   "qual_rmse": 616.1671632477378,
+   "hold_rmse": 1011.5555252956267,
+   "beats_hold": 7
+  },
+  "global_changes": {
+   "pairs": 233,
+   "hold": 231,
+   "control": 96,
+   "new": 96,
+   "better": 6,
+   "worse": 0,
+   "median": 0.0,
+   "mean": -4.489524713709565e-05,
+   "worst": [
+    "aug19",
+    "OH4",
+    0.0
+   ],
+   "losses": [],
+   "safe": true
+  },
+  "excluded": {
+   "pairs": 48,
+   "hold": 48,
+   "control": 23,
+   "new": 23,
+   "better": 6,
+   "worse": 0,
+   "median": 0.0,
+   "mean": -0.0002179290121446518,
+   "worst": [
+    "aug19",
+    "Old R at Bacon Island",
+    0.0
+   ],
+   "losses": [],
+   "safe": true
+  }
+ },
+ "downstream": {
+  "local": {
+   "whole": {
+    "n": 6,
+    "wins": 0,
+    "rmse": 913.8238613173316,
+    "prior": 913.2774104115189,
+    "median_relative_rmse": 0.0007446739976082473,
+    "median_relative_mae": 0.0007417941501004499
+   },
+   "week2": {
+    "n": 6,
+    "wins": 1,
+    "rmse": 990.3846109961925,
+    "prior": 990.0080664659088,
+    "median_relative_rmse": 0.0007043205209986692,
+    "median_relative_mae": 0.0007038642953470786
+   },
+   "tide_n": 6,
+   "tide": {
+    "amplitude_error": [
+     391.5412233063588,
+     391.9721232670714
+    ],
+    "delay": [
+     1.6150773274818064,
+     1.6153600682783242
+    ]
+   },
+   "passed": false
+  },
+  "gates": {
+   "regional": false,
+   "emmaton": false,
+   "qual": true,
+   "resolvable": true,
+   "candidate": false
+  },
+  "survives": false,
+  "wins_vs_memory": 0,
+  "seven": {
+   "n": 21,
+   "wins": 14,
+   "losses": 7,
+   "stable_wins": 14,
+   "stable_losses": 7,
+   "typical_win_pct": 6.281402762890883,
+   "typical_loss_pct": -0.39664165728820044,
+   "mean_rmse": 853.0790476223327,
+   "qual_rmse": 859.4089386472555,
+   "hold_rmse": 1266.420382924173,
+   "beats_hold": 11
+  },
+  "five": {
+   "n": 15,
+   "wins": 10,
+   "losses": 5,
+   "stable_wins": 10,
+   "stable_losses": 5,
+   "typical_win_pct": 8.091807171656251,
+   "typical_loss_pct": -0.39664165728820044,
+   "mean_rmse": 607.9352027041774,
+   "qual_rmse": 616.1671632477378,
+   "hold_rmse": 1011.5555252956267,
+   "beats_hold": 7
+  },
+  "global_changes": {
+   "pairs": 233,
+   "hold": 231,
+   "control": 96,
+   "new": 96,
+   "better": 0,
+   "worse": 6,
+   "median": 0.0,
+   "mean": 1.8456422642826363e-05,
+   "worst": [
+    "aug19",
+    "Sacramento R at Emmaton",
+    0.0008645030996532686
+   ],
+   "losses": [],
+   "safe": true
+  },
+  "excluded": {
+   "pairs": 48,
+   "hold": 48,
+   "control": 23,
+   "new": 23,
+   "better": 0,
+   "worse": 6,
+   "median": 0.0,
+   "mean": 8.959055157871962e-05,
+   "worst": [
+    "aug19",
+    "Sacramento R at Emmaton",
+    0.0008645030996532686
+   ],
+   "losses": [],
+   "safe": true
+  }
+ }
+}

@@ -1,0 +1,29 @@
+# How much shoreline lies above the survey's one-metre slice?
+
+Does clipping geometry at one metre hide most of the active high-water bank in Horseshoe Bend?
+
+The registered August inventory showed a median reach level of 1.395 m and a peak of 1.982 m. That exceeds the existing zero and one metre envelopes. Before examining any moving-margin scores, repeat the stage-sensitive test using 10 m DWR topography at fixed 0.125 m increments from 0 to 2.5 m. Reproduce the earlier transect fractions exactly at zero and one metre. Do not include another channel across a levee. A missing or unbounded bank is not measurable.
+
+Use the same 20 longitudinal samples, widths, directed axes and projected normals. For the wider estimate keep only transects with a closed, connected wetted section at every stage. Require at least ten common sections, both sides represented, and no out-of-range stage. If support fails stop this extension and report the missing sections, keeping the original two-datum test visible. Compare the matched, one-metre static subset against high-water conveyance alone and then area plus conveyance, with conservative strip transfers. Use the full grouped control as well. Do not infer newly flooded areas outside the observed cross sections.
+
+Use a static control for each support choice, check positive mass and water partitions, and record shifts in the effective widths and common section count. Any apparent high-stage gain must also beat that matched one-metre control in four of six starts. Use all earlier physical, timing and network vetoes.
+
+The elevation model does not establish which shallow areas are actually connected at every tide. A stripped flooded margin should not be mistaken for a new pond.
+
+## Shared control and tests
+
+Registered before calculation on 29 December 2026 UTC. Use the Sturgeon v2.1.3 source at d4fb95abab589f11f09d7b3989f2552fe0bf83df with the research files preserved by [the previous study](../bay_hybrid_20261228/reproduce.md), the guarded salt restart (`research_start.initialize`), projected branch control (`margin`), [source and input receipts](../bay_tidal_reach_20261228/receipts.json), and [archived experiments](../bay_hybrid_20261228/receipts.json). Hash each input and source, check the water arrays before and after and reproduce the guarded control exactly. Use only measurements through issue for the restart, excluding the eight evaluation stations. Preserve every interval, station and exclusion.
+
+Use six previously examined development starts in 2026. August 19, September 3, October 3, October 18 and November 2 start at 08 UTC for 336 hours. November 19 starts at 12 UTC for 332 hours. Historical forcing can include later reconstructions. Do not use the protected reserve. This is a replay, with no forecast, deployment or calibration decision.
+
+Pair observed specific conductance (µS/cm) on the unchanged 15-minute UTC grid. Score all 43 sites and the eight excluded sites separately. Require at least 24 pairs per station, start and interval. Use the full period, hours (0,48], (48,120], (120,240], (240,336], week two and day 14. Keep missing support explicit, including unavailable issue readings. Compare RMSE, MAE, bias and wins over holding the latest eligible pre-issue reading. Fit the 12.4206-hour lunar tide with the existing joint regression at 75% support. No shifting timestamps. A positive peak delay means the model peaks late.
+
+Use the [matched DSM2 QUAL archive](../salinity_matched_reference/README.md) only for October 3, October 18 and November 2, verifying all 53 receipts, raw predictions and common observed times. Score five days, week two and full length. Retain the seven-site prior benchmark plus its five-site sensitivity omitting Prisoners Point and Port Chicago. Emmaton's QUAL junction and branch sampling differ. Give their errors without adding that mismatch to a win count. Show magnitude and sensitivity to ±3% readings and the single most influential sample, without attributing that uncertainty to a manufacturer's specification.
+
+Use the six [fixed pairs](../bay_hybrid_20261228/sonde.py) of top and bottom daily means and ranges on September 4–5, October 4–5 and October 19–20. Score left-bank upper minus lower concentrations at both 07 and 08 UTC local-day boundaries, using [start,end) as in the earlier test. Require the correct sign and 0.5 to 2 times observed contrast in at least four of six days separately for range and mean at both clocks to support a vertical explanation. No hourly phase inference from extrema. The earlier bank, section and bend-memory results are development controls, not new validation.
+
+## Stop and decision rules
+
+Reject any altered water, changed clock or support, finite-volume accounting failure, negative or nonfinite concentration, or relative transport residual of 1e-6 or more. Retain full tracer storage, all openings and both end flows. Require identical flow forcing, which holds all four flow checks and reversal times unchanged. No replacement of a reported sensor with a better-fitting location.
+
+A candidate for additional research must reduce Emmaton RMSE on at least four starts over both the full period and week two, improve median MAE and both absolute tide errors with at least four fits, and pass the regional tests. No supported station error over 5% worse in any interval, fewer wins over holding in either group or higher mean or median relative RMSE over all or excluded sites on the full and second-week windows. Retain seven-site and five-site QUAL win counts and avoid higher mean matched RMSE for the full period and first five days. Require the vertical test above for a layering result. Reject negligible gains indistinguishable from the neutral control's largest change. No tuning to a failed case, application to other places, changes to production or use of protected cases.

@@ -1,0 +1,163 @@
+{
+  "id": "decker-front-20261229",
+  "title": "Does the river carry two different water masses into Horseshoe Bend?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "Only 0.069% to 0.132% of side-arm inflow at the south mouth encountered both river sources together.",
+  "question": "Would separating incoming sources at the island's south mouth move the salt peak at Emmaton?",
+  "method": [
+    "The five-minute water inventory and map show a three-branch junction. Real simultaneous arrivals must be checked with the actual substep face concentrations. A single outgoing concentration is fixed by conservation. Use the six existing outgoing streams to carry differences downstream. Test only when channels 433 and 434 both feed junction 353 and at least one 495 strip draws from it. Otherwise restore complete node mixing. Preserve any other incoming sources as mixed background.",
+    "Compare three physically distinct sorting limits with the unchanged grouped memory control. Under lateral sorting, channel 434 supplies the southern (left in the original directed 495 coordinates) bank first and 433 the northern side. Verify the orientation using the mapped axes one channel width from the node. Under depth sorting, denser water enters the bed first, irrespective of geographic side, with the existing salinity conversion at common temperature. Under a third hypothesis, use lateral sorting and then let the pressure calculation in the registered transverse study drive a closed circulation. Require enough hydraulic supply at every receiving strip, and no change to summed port flux. No waiting time, inferred sign from observations or new geometry.",
+    "Sort by the cumulative positive discharge into each group, splitting the crossing group between donors and treating ties proportionally. Allocate a proportional share of each donor to the 495 withdrawal, retaining the other water unchanged. Audit concentration bounds and zero total inventory correction at every substep. An unsorted diagnostic capture must reproduce grouped memory. Report the percentage of the incoming side-channel volume eligible for sorting and the concentration differences when active. Empty or negligible supply is a negative physical result. Report section, near-bank and upper-layer series, but apply primary eligibility only to the unchanged section and signed vertical gate. Require a full-period gain over memory in four of six starts as well."
+  ],
+  "measured": [
+    "Use six historical starts at 43 conductivity sites, eight excluded in initialization. Check five-day and longer errors on three paired QUAL dates. Compare six paired daily ranges and means under both clock definitions. See the frozen plan for sampling rules, support, vetoes and controls."
+  ],
+  "results": [
+    "Roughly half the hydraulic steps had two substantial sources at the junction. Requiring both main-river branches to supply the side arm at the same moment left only 48 to 96 transport substeps per window, out of roughly 38,000 to 43,000.",
+    "Sorting these arrivals by side slightly improved all six local full windows over bend memory. Their median paired changes against a single section were −0.06069% and −0.06069% to five decimal places. Density sorting and the pressure interaction lost to bend memory on five and six starts respectively.",
+    "No policy passed both regional and vertical tests. Each kept 14 of 21 nominal QUAL wins with a slightly higher matched mean error."
+  ],
+  "limitations": [
+    "This is an upper bound on a front reaching the island's south mouth. A location-specific sorting hypothesis needs field evidence before use. The depth order assumes conductivity represents the density ordering.",
+    "These development windows were examined previously. Historical forcing can include reconstructed values. No protected holdout or production change."
+  ],
+  "reproduction": [
+    "Use the study's reproduction guide and input receipt, with the original guarded water packages for complete replay. The observations and compact Emmaton predictions are sufficient to check individual readings after the public inputs are restored."
+  ],
+  "physics": "The count of mixtures at node 353 includes water leaving Horseshoe Bend. The actual tide must point the right way for both river sources to feed the pier together.",
+  "prediction": "Simultaneous incoming water carries too little volume in these replays to produce a broad improvement under this hypothesis.",
+  "decision": "Reject these source splits for promotion. Earlier deliveries could still persist through reversal.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the physical hypothesis, controls and checks before calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject these source splits for promotion. Earlier deliveries could still persist through reversal."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_decker_20261229/decker-front-plan.md"
+    },
+    {
+      "label": "Historical inputs",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Prior model and replay receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Study findings",
+      "path": "tools/validation/bay_decker_20261229/README.md"
+    },
+    {
+      "label": "Field evidence and limits",
+      "path": "tools/validation/bay_decker_20261229/field.md"
+    },
+    {
+      "label": "Network and station comparisons",
+      "path": "tools/validation/bay_decker_20261229/scores.md"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_decker_20261229/reproduce.md"
+    },
+    {
+      "label": "Source and output receipts",
+      "path": "tools/validation/bay_decker_20261229/receipts.json"
+    },
+    {
+      "label": "decker_io.py",
+      "path": "tools/validation/bay_decker_20261229/decker_io.py"
+    },
+    {
+      "label": "test_decker.py",
+      "path": "tools/validation/bay_decker_20261229/test_decker.py"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_decker_20261229/checks.txt"
+    },
+    {
+      "label": "evidence.py",
+      "path": "tools/validation/bay_decker_20261229/evidence.py"
+    },
+    {
+      "label": "evaluate.py",
+      "path": "tools/validation/bay_decker_20261229/evaluate.py"
+    },
+    {
+      "label": "run_decker.py",
+      "path": "tools/validation/bay_decker_20261229/run_decker.py"
+    },
+    {
+      "label": "arrival.py",
+      "path": "tools/validation/bay_decker_20261229/arrival.py"
+    },
+    {
+      "label": "transverse.py",
+      "path": "tools/validation/bay_decker_20261229/transverse.py"
+    },
+    {
+      "label": "orientation.json",
+      "path": "tools/validation/bay_decker_20261229/orientation.json"
+    },
+    {
+      "label": "aug19-frontnull.json",
+      "path": "tools/validation/bay_decker_20261229/aug19-frontnull.json"
+    },
+    {
+      "label": "sep03-frontnull.json",
+      "path": "tools/validation/bay_decker_20261229/sep03-frontnull.json"
+    },
+    {
+      "label": "oct03-frontnull.json",
+      "path": "tools/validation/bay_decker_20261229/oct03-frontnull.json"
+    },
+    {
+      "label": "oct18-frontnull.json",
+      "path": "tools/validation/bay_decker_20261229/oct18-frontnull.json"
+    },
+    {
+      "label": "nov02-frontnull.json",
+      "path": "tools/validation/bay_decker_20261229/nov02-frontnull.json"
+    },
+    {
+      "label": "nov19-frontnull.json",
+      "path": "tools/validation/bay_decker_20261229/nov19-frontnull.json"
+    },
+    {
+      "label": "front-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/front-decisions.json"
+    },
+    {
+      "label": "front-scores.json",
+      "path": "tools/validation/bay_decker_20261229/front-scores.json"
+    },
+    {
+      "label": "front-effects.json",
+      "path": "tools/validation/bay_decker_20261229/front-effects.json"
+    },
+    {
+      "label": "front-paired.json",
+      "path": "tools/validation/bay_decker_20261229/front-paired.json"
+    },
+    {
+      "label": "front-qual.json",
+      "path": "tools/validation/bay_decker_20261229/front-qual.json"
+    },
+    {
+      "label": "front-contrast.json",
+      "path": "tools/validation/bay_decker_20261229/front-contrast.json"
+    }
+  ]
+}

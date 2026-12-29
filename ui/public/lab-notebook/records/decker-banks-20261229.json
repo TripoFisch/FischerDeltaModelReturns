@@ -1,0 +1,147 @@
+{
+  "id": "decker-banks-20261229",
+  "title": "Should a bank current move with the shoreline or stay over the same bed?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "A wider survey improved local error on every start, but the layer and network checks still failed.",
+  "question": "Does a physically fixed bank strip behave differently from a third of the moving water surface?",
+  "method": [
+    "The earlier 0–2.5 m survey had 15 connected transects throughout but lacked geometry for 50 November 19 steps. Its stop rule stands. Before any moving-margin score, extend the original 0.125 m survey by four levels to 3 m, the next whole metre above the observed development envelope. Retain every water step and repeat the ten-common-transect and zero-extrapolation rules. Require the same transects as the original 1 m survey so all static controls remain identical.",
+    "Compare two different lateral definitions over the same beds. For moving thirds use equal thirds of each connected wet span, first changing only conveyance and then both area and conveyance. For fixed thirds preserve the two interior cuts at their one-metre physical coordinates while the banks gain or lose wetted pixels. Integrate partially covered bins exactly at the two cuts. Replace neither the bed nor the water. Only axial flow and storage shares vary. Keep the earlier exchange width and turbulence fixed to isolate this effect.",
+    "For both definitions take median area and Manning conveyance shares across the same connected profiles at each level, normalize separately and interpolate linearly in stage. Conservatively remap the six inventory shares in order inside each half depth before the axial step. Freeze at one metre to verify the original grouped memory scores exactly. Compare identical matched observations and gates with the earlier static control. A local case must also beat memory in four of six full periods and pass the signed layer test. Compare stage support and transport separately. No tuning or further extension of the grid."
+  ],
+  "measured": [
+    "Use six historical starts at 43 conductivity sites, eight excluded in initialization. Check five-day and longer errors on three paired QUAL dates. Compare six paired daily ranges and means under both clock definitions. See the frozen plan for sampling rules, support, vetoes and controls."
+  ],
+  "results": [
+    "All 15 common sections cover every modeled level from six replays in the extended grid. The numerical method recovers the fixed grouped control exactly when the shares stay at their one-metre values.",
+    "Variable conveyance, moving water and flow shares, and physically fixed bank cuts improved the Emmaton median paired full-period error by 0.127%, 0.069% and 0.065% respectively against the single-section control. Each also improved all six full-period comparisons against static memory.",
+    "No variant recovered the signed daily range contrast on any of the six reported days under either clock. The matched and network tests failed despite the local gains."
+  ],
+  "limitations": [
+    "The extra geometric support was chosen after the observed high-water extent on a development replay, before testing transport. A computed shoreline is not a verified tidal exchange area.",
+    "These development windows were examined previously. Historical forcing can include reconstructed values. No protected holdout or production change."
+  ],
+  "reproduction": [
+    "Use the study's reproduction guide and input receipt, with the original guarded water packages for complete replay. The observations and compact Emmaton predictions are sufficient to check individual readings after the public inputs are restored."
+  ],
+  "physics": "The survey extends to 3 m and retains the original 15 bounded transects. All lie upstream of the pier. The five open-mouth sections remain an extrapolation for this experiment.",
+  "prediction": "The high-water shares helped locally but did not improve the complete network.",
+  "decision": "Keep the extended geometry as evidence only. Reject the tested transport replacements.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the physical hypothesis, controls and checks before calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the extended geometry as evidence only. Reject the tested transport replacements."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_decker_20261229/decker-banks-plan.md"
+    },
+    {
+      "label": "Historical inputs",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Prior model and replay receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Study findings",
+      "path": "tools/validation/bay_decker_20261229/README.md"
+    },
+    {
+      "label": "Field evidence and limits",
+      "path": "tools/validation/bay_decker_20261229/field.md"
+    },
+    {
+      "label": "Network and station comparisons",
+      "path": "tools/validation/bay_decker_20261229/scores.md"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_decker_20261229/reproduce.md"
+    },
+    {
+      "label": "Source and output receipts",
+      "path": "tools/validation/bay_decker_20261229/receipts.json"
+    },
+    {
+      "label": "decker_io.py",
+      "path": "tools/validation/bay_decker_20261229/decker_io.py"
+    },
+    {
+      "label": "test_decker.py",
+      "path": "tools/validation/bay_decker_20261229/test_decker.py"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_decker_20261229/checks.txt"
+    },
+    {
+      "label": "evidence.py",
+      "path": "tools/validation/bay_decker_20261229/evidence.py"
+    },
+    {
+      "label": "evaluate.py",
+      "path": "tools/validation/bay_decker_20261229/evaluate.py"
+    },
+    {
+      "label": "run_decker.py",
+      "path": "tools/validation/bay_decker_20261229/run_decker.py"
+    },
+    {
+      "label": "shoreline.py",
+      "path": "tools/validation/bay_decker_20261229/shoreline.py"
+    },
+    {
+      "label": "high_water.py",
+      "path": "tools/validation/bay_decker_20261229/high_water.py"
+    },
+    {
+      "label": "anchored.json",
+      "path": "tools/validation/bay_decker_20261229/anchored.json"
+    },
+    {
+      "label": "moving.json",
+      "path": "tools/validation/bay_decker_20261229/moving.json"
+    },
+    {
+      "label": "elevations.json",
+      "path": "tools/validation/bay_decker_20261229/elevations.json"
+    },
+    {
+      "label": "banks-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/banks-decisions.json"
+    },
+    {
+      "label": "banks-scores.json",
+      "path": "tools/validation/bay_decker_20261229/banks-scores.json"
+    },
+    {
+      "label": "banks-effects.json",
+      "path": "tools/validation/bay_decker_20261229/banks-effects.json"
+    },
+    {
+      "label": "banks-paired.json",
+      "path": "tools/validation/bay_decker_20261229/banks-paired.json"
+    },
+    {
+      "label": "banks-qual.json",
+      "path": "tools/validation/bay_decker_20261229/banks-qual.json"
+    },
+    {
+      "label": "banks-contrast.json",
+      "path": "tools/validation/bay_decker_20261229/banks-contrast.json"
+    }
+  ]
+}

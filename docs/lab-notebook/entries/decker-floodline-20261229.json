@@ -1,0 +1,114 @@
+{
+  "id": "decker-floodline-20261229",
+  "title": "How much shoreline lies above the survey's one-metre slice?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "The proposed 2.5 m shoreline envelope missed 50 late-November water levels. That trial stopped before scoring.",
+  "question": "Does clipping geometry at one metre hide most of the active high-water bank in Horseshoe Bend?",
+  "method": [
+    "The registered August inventory showed a median reach level of 1.395 m and a peak of 1.982 m. That exceeds the existing zero and one metre envelopes. Before examining any moving-margin scores, repeat the stage-sensitive test using 10 m DWR topography at fixed 0.125 m increments from 0 to 2.5 m. Reproduce the earlier transect fractions exactly at zero and one metre. Do not include another channel across a levee. A missing or unbounded bank is not measurable.",
+    "Use the same 20 longitudinal samples, widths, directed axes and projected normals. For the wider estimate keep only transects with a closed, connected wetted section at every stage. Require at least ten common sections, both sides represented, and no out-of-range stage. If support fails stop this extension and report the missing sections, keeping the original two-datum test visible. Compare the matched, one-metre static subset against high-water conveyance alone and then area plus conveyance, with conservative strip transfers. Use the full grouped control as well. Do not infer newly flooded areas outside the observed cross sections.",
+    "Use a static control for each support choice, check positive mass and water partitions, and record shifts in the effective widths and common section count. Any apparent high-stage gain must also beat that matched one-metre control in four of six starts. Use all earlier physical, timing and network vetoes."
+  ],
+  "measured": [
+    "Check all 20 section locations at 21 levels and compare the resulting range with every modeled stage across six starts. A missed level blocks the forecast comparison."
+  ],
+  "results": [
+    "All 15 originally supported cross sections remained connected up to 2.5 m. The other five cut into the river at the opening. The archived one-metre and zero-metre area and conveyance fractions reproduced.",
+    "The final window reached 2.552 m, beyond this plan on 50 samples. The other five windows stayed within the envelope. The zero-extrapolation rule stopped the trial."
+  ],
+  "limitations": [
+    "The elevation model does not establish which shallow areas are actually connected at every tide. A stripped flooded margin should not be mistaken for a new pond.",
+    "These development windows were examined previously. Historical forcing can include reconstructed values. No protected holdout or production change."
+  ],
+  "reproduction": [
+    "Use high_water.py with no arguments after the six inventory runs. See the elevation summary and input hashes."
+  ],
+  "physics": "A bounded channel section is recoverable away from the opening. The complete water-level range was outside this plan.",
+  "prediction": "No new prediction. Testing only five convenient windows would miss the failed support requirement.",
+  "decision": "Stop the 2.5 m trial. Register the broader survey separately before computing its scores.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the physical hypothesis, controls and checks before calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Stop the 2.5 m trial. Register the broader survey separately before computing its scores."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_decker_20261229/decker-floodline-plan.md"
+    },
+    {
+      "label": "Historical inputs",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Prior model and replay receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Study findings",
+      "path": "tools/validation/bay_decker_20261229/README.md"
+    },
+    {
+      "label": "Field evidence and limits",
+      "path": "tools/validation/bay_decker_20261229/field.md"
+    },
+    {
+      "label": "Network and station comparisons",
+      "path": "tools/validation/bay_decker_20261229/scores.md"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_decker_20261229/reproduce.md"
+    },
+    {
+      "label": "Source and output receipts",
+      "path": "tools/validation/bay_decker_20261229/receipts.json"
+    },
+    {
+      "label": "decker_io.py",
+      "path": "tools/validation/bay_decker_20261229/decker_io.py"
+    },
+    {
+      "label": "test_decker.py",
+      "path": "tools/validation/bay_decker_20261229/test_decker.py"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_decker_20261229/checks.txt"
+    },
+    {
+      "label": "evidence.py",
+      "path": "tools/validation/bay_decker_20261229/evidence.py"
+    },
+    {
+      "label": "terrain.py",
+      "path": "tools/validation/bay_decker_20261229/terrain.py"
+    },
+    {
+      "label": "high_water.py",
+      "path": "tools/validation/bay_decker_20261229/high_water.py"
+    },
+    {
+      "label": "elevations.json",
+      "path": "tools/validation/bay_decker_20261229/elevations.json"
+    },
+    {
+      "label": "nov19-inventory.json",
+      "path": "tools/validation/bay_decker_20261229/nov19-inventory.json"
+    },
+    {
+      "label": "decker-banks-plan.md",
+      "path": "tools/validation/bay_decker_20261229/decker-banks-plan.md"
+    }
+  ]
+}

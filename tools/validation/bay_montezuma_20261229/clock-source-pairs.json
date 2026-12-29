@@ -1,0 +1,2690 @@
+{
+ "cases": {
+  "aug19": {
+   "gmt_utc": {
+    "lst": {
+     "sha256": "46ada2cb14f31be43fae7b578474e534558be8d754b8b431f48ec7f211cb941f",
+     "expected_hours": 8,
+     "n": 11,
+     "identical": 11
+    },
+    "lst_ldt": {
+     "sha256": "a1d248f4e60759bab8e7f537aa5e667f5a15aa17f8a2f2995cd77a064838b3f4",
+     "expected_hours": 7,
+     "n": 11,
+     "identical": 11
+    }
+   },
+   "gmt_hash": "e5ee4a551e20c89f4db1152068e2dc284cf7594e9a790b59babd4346a483b050",
+   "receipts": {
+    "aug19-CSE-E.json": "70198d1eaa42b6311d85c6a99c8e0aae6542a024c9232185c49d7bbd2b2157db",
+    "0819-CSE.csv": "48a4a7d3d723f443113b816c74465adbf71410262da0ef8599113ac048fd001a",
+    "aug19-CSE-E.csv": "0d27fc2f8d56063a4346542c9f21bb73390a7f928dad4c91345b8aa03bea5de1",
+    "aug19-MSL-E.json": "164b6eac7fe53ffff2fc84996969312fe950c9dd7e982fd125273b9b9d44ec21",
+    "0819-MSL.csv": "053e2dae3612af1c883e7cb7132b4c342497ed992fe13e086666443c5401eb80",
+    "aug19-MSL-E.csv": "d8ad02c5bec5050a736ba56951ff71cc82164941a242e454ef2cec891cec9718",
+    "aug19-NSL-E.json": "dd6520ef2b2045a218d6ff77bda5cfa9f38a4041139dcbb1c23b34b995cfc527",
+    "0819-NSL.csv": "9e26f777ce7abc97716295e0f1a5ccecc1edf44ad460b074ccc50794021325e8",
+    "aug19-NSL-E.csv": "2af66ca686e49bc94aff2ff10dda5e0d5757b39f5dbf7f6ea7c8fa7db5d18149",
+    "aug19-CLL-E.json": "12b85bf12e99ed734169f967523827ff93b1098b307914f9ffb9951d6cdcf884",
+    "aug19-CLL-E.csv": "352822ade4f36646d7e95938c0c9ae715eec983d1279109b857bdfc91e064805"
+   },
+   "streams": {
+    "CSE1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0014970059880239522,
+        "median_abs": 0.8600000000000003,
+        "mean_abs": 0.8604266467065868
+       },
+       "0": {
+        "exact": 0.006736526946107785,
+        "median_abs": 0.4400000000000004,
+        "mean_abs": 0.444812874251497
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 598,
+      "minutes": 53.18981179105697,
+      "reference": {
+       "phase": 3.071373740482746,
+       "amplitude_ft": 1.4737257345368047,
+       "residual_ft": 0.26043644444519204
+      },
+      "measured": {
+       "phase": -2.7633611273074594,
+       "amplitude_ft": 1.1807761087370443,
+       "residual_ft": 0.24683074061602667
+      }
+     }
+    },
+    "CSE100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 663.0,
+        "mean_abs": 711.2657185628742
+       },
+       "0": {
+        "exact": 0.0014970059880239522,
+        "median_abs": 359.5,
+        "mean_abs": 398.187125748503
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 598,
+      "minutes": 192.70500126381322,
+      "reference": {
+       "phase": 3.071373740482746,
+       "amplitude_ft": 1.4737257345368047,
+       "residual_ft": 0.26043644444519204
+      },
+      "measured": {
+       "phase": -1.5870898468915018,
+       "amplitude_ft": 929.8325958648339,
+       "residual_ft": 288.3615178697674
+      }
+     },
+     "sqlite_n": 1341,
+     "json_to_sqlite": {
+      "n": 1327,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0015071590052750565,
+        "median_abs": 358.0,
+        "mean_abs": 395.9841748304446
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0015071590052750565,
+        "median_abs": 356.0,
+        "mean_abs": 395.95855312735495
+       }
+      }
+     }
+    },
+    "MSL1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.002245508982035928,
+        "median_abs": 1.0799999999999998,
+        "mean_abs": 1.1110553892215569
+       },
+       "0": {
+        "exact": 0.004491017964071856,
+        "median_abs": 0.54,
+        "mean_abs": 0.5745284431137725
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 598,
+      "minutes": 68.87916752853769,
+      "reference": {
+       "phase": 3.071373740482746,
+       "amplitude_ft": 1.4737257345368047,
+       "residual_ft": 0.26043644444519204
+      },
+      "measured": {
+       "phase": -2.6310820641318204,
+       "amplitude_ft": 1.5736779199603692,
+       "residual_ft": 0.29420810963737465
+      }
+     }
+    },
+    "MSL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 272.0,
+        "mean_abs": 379.26422155688624
+       },
+       "0": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 145.0,
+        "mean_abs": 229.25
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 598,
+      "minutes": -131.70363502695264,
+      "reference": {
+       "phase": 3.071373740482746,
+       "amplitude_ft": 1.4737257345368047,
+       "residual_ft": 0.26043644444519204
+      },
+      "measured": {
+       "phase": 1.9609627236318448,
+       "amplitude_ft": 245.60002003229857,
+       "residual_ft": 360.9515049429645
+      }
+     },
+     "sqlite_n": 1344,
+     "json_to_sqlite": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 145.0,
+        "mean_abs": 229.25
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 146.0,
+        "mean_abs": 229.33158682634732
+       }
+      }
+     }
+    },
+    "NSL1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 1.0900000000000007,
+        "mean_abs": 1.15562874251497
+       },
+       "0": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 0.54,
+        "mean_abs": 0.5982110778443114
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 598,
+      "minutes": 65.83943689124635,
+      "reference": {
+       "phase": 3.071373740482746,
+       "amplitude_ft": 1.4737257345368047,
+       "residual_ft": 0.26043644444519204
+      },
+      "measured": {
+       "phase": -2.6567104409584497,
+       "amplitude_ft": 1.655765199744297,
+       "residual_ft": 0.3180619408754293
+      }
+     }
+    },
+    "NSL20": {
+     "json_n": 1338,
+     "csv_n": 1342,
+     "json_to_csv": {
+      "n": 1330,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 2095.0,
+        "mean_abs": 2313.775939849624
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 1156.0,
+        "mean_abs": 1285.8398496240602
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 597,
+      "minutes": -324.45796785275445,
+      "reference": {
+       "phase": 3.071370422120862,
+       "amplitude_ft": 1.4737205976331893,
+       "residual_ft": 0.26065446139691334
+      },
+      "measured": {
+       "phase": 0.3358217644469579,
+       "amplitude_ft": 2972.5547728791003,
+       "residual_ft": 1110.3071285736712
+      }
+     }
+    },
+    "NSL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 178.0,
+        "mean_abs": 221.46107784431138
+       },
+       "0": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 100.0,
+        "mean_abs": 130.25449101796409
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 598,
+      "minutes": 22.27075176625074,
+      "reference": {
+       "phase": 3.071373740482746,
+       "amplitude_ft": 1.4737257345368047,
+       "residual_ft": 0.26043644444519204
+      },
+      "measured": {
+       "phase": -3.0240438706136175,
+       "amplitude_ft": 123.44026013021127,
+       "residual_ft": 270.68782473681983
+      }
+     },
+     "sqlite_n": 1344,
+     "json_to_sqlite": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 100.0,
+        "mean_abs": 130.25449101796409
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 100.0,
+        "mean_abs": 130.56661676646706
+       }
+      }
+     }
+    },
+    "CLL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 733.0,
+        "mean_abs": 757.1482035928144
+       },
+       "0": {
+        "exact": 0.0014970059880239522,
+        "median_abs": 362.0,
+        "mean_abs": 403.8248502994012
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 598,
+      "minutes": 191.4221750392451,
+      "reference": {
+       "phase": 3.071373740482746,
+       "amplitude_ft": 1.4737257345368047,
+       "residual_ft": 0.26043644444519204
+      },
+      "measured": {
+       "phase": -1.597905526900442,
+       "amplitude_ft": 1001.0863843093015,
+       "residual_ft": 290.5295654548523
+      }
+     },
+     "sqlite_n": 0,
+     "json_to_sqlite": {
+      "n": 0
+     }
+    }
+   },
+   "collocated": {
+    "offset": {
+     "n": 1332,
+     "match_minutes": null,
+     "offset": {
+      "-60": {
+       "exact": 0.0022522522522522522,
+       "median_abs": 383.0,
+       "mean_abs": 430.8663663663664
+      },
+      "0": {
+       "exact": 0.0045045045045045045,
+       "median_abs": 71.5,
+       "mean_abs": 117.93768768768768
+      },
+      "60": {
+       "exact": 0.0,
+       "median_abs": 341.0,
+       "mean_abs": 395.9144144144144
+      }
+     }
+    },
+    "phase": {
+     "n": 598,
+     "minutes": -1.2828262245682016,
+     "reference": {
+      "phase": -1.5870898468915018,
+      "amplitude_ft": 929.8325958648339,
+      "residual_ft": 288.3615178697674
+     },
+     "measured": {
+      "phase": -1.597905526900442,
+      "amplitude_ft": 1001.0863843093015,
+      "residual_ft": 290.5295654548523
+     }
+    }
+   }
+  },
+  "sep03": {
+   "gmt_utc": {},
+   "gmt_hash": "330de17648497bb655738b47464047d26d9ba4a425022120cf3463eec03d850d",
+   "receipts": {
+    "sep03-CSE-E.json": "e07ab50c8bda8ddf7972c9ab975799608185693f081a6857888aa4c0f36fff68",
+    "0903-CSE.csv": "761032b1dbc7c4ed71f58e5567233088d2437b5f6340fcc99217a57966e86a80",
+    "sep03-CSE-E.csv": "6b5d1b35c7cb068216ba676c039bd6337e3d2454daf6fb429d230aca6b2af5b6",
+    "sep03-MSL-E.json": "eaebb7cc967947123e9a111619a234a38e4626b38a18793e6a0da4d5b564e174",
+    "0903-MSL.csv": "56535aabe5b03b22e6d4d71bc2d74e8c6f090222c10539e8b3d868788a82fa93",
+    "sep03-MSL-E.csv": "0981efe04c15a1811181151f0c4e80cb4ff3c7f6515dea2cf9675d03a0a5f49d",
+    "sep03-NSL-E.json": "f4a5a73f307b1e3540ab94ed3aebfd8a699909b8dfe01949e67a0e724c9a9b7e",
+    "0903-NSL.csv": "70f833e0012d496891a2b4807ab23db878547e0617ec08d1f4f613479395f237",
+    "sep03-NSL-E.csv": "a5790e023200e9566f02bd35bee79d68bad52a8f1960953d1dad934c55ca63a8",
+    "sep03-CLL-E.json": "c2ee5bca070c2784c7900f8fb2b255b8e631a79ec0a6e1e29d6e9e8de265ff59",
+    "sep03-CLL-E.csv": "4540d88a7ca56d0300dcdacc6a132b00cfe50760d963a30b76243b4e9a672987"
+   },
+   "streams": {
+    "CSE1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 0.9499999999999997,
+        "mean_abs": 0.9305314371257484
+       },
+       "0": {
+        "exact": 0.0014970059880239522,
+        "median_abs": 0.48,
+        "mean_abs": 0.48130239520958085
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 630,
+      "minutes": 52.58207984294861,
+      "reference": {
+       "phase": 3.011974698330929,
+       "amplitude_ft": 1.686141516097815,
+       "residual_ft": 0.24994789913167514
+      },
+      "measured": {
+       "phase": -2.827884039049767,
+       "amplitude_ft": 1.354207361006178,
+       "residual_ft": 0.23897572230767378
+      }
+     }
+    },
+    "CSE100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 969.5,
+        "mean_abs": 1030.822604790419
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 567.0,
+        "mean_abs": 604.3907185628742
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 630,
+      "minutes": 198.53235725303858,
+      "reference": {
+       "phase": 3.011974698330929,
+       "amplitude_ft": 1.686141516097815,
+       "residual_ft": 0.24994789913167514
+      },
+      "measured": {
+       "phase": -1.597357668874463,
+       "amplitude_ft": 1416.9896494958302,
+       "residual_ft": 565.7688543778861
+      }
+     },
+     "sqlite_n": 1338,
+     "json_to_sqlite": {
+      "n": 1318,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 564.0,
+        "mean_abs": 604.0773899848255
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 566.0,
+        "mean_abs": 604.5591805766312
+       }
+      }
+     }
+    },
+    "MSL1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0014970059880239522,
+        "median_abs": 1.0750000000000002,
+        "mean_abs": 1.1168338323353295
+       },
+       "0": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 0.54,
+        "mean_abs": 0.5757335329341318
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 630,
+      "minutes": 64.90728398440889,
+      "reference": {
+       "phase": 3.011974698330929,
+       "amplitude_ft": 1.686141516097815,
+       "residual_ft": 0.24994789913167514
+      },
+      "measured": {
+       "phase": -2.723968589329545,
+       "amplitude_ft": 1.648210715222746,
+       "residual_ft": 0.29761229254602556
+      }
+     }
+    },
+    "MSL100": {
+     "json_n": 1337,
+     "csv_n": 1341,
+     "json_to_csv": {
+      "n": 1327,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.002260738507912585,
+        "median_abs": 316.0,
+        "mean_abs": 511.9811605124341
+       },
+       "0": {
+        "exact": 0.006782215523737754,
+        "median_abs": 163.0,
+        "mean_abs": 314.3225320271289
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 629,
+      "minutes": -179.30884881038668,
+      "reference": {
+       "phase": 3.0118327890962093,
+       "amplitude_ft": 1.6862963294456712,
+       "residual_ft": 0.25011765234455247
+      },
+      "measured": {
+       "phase": 1.500055827912415,
+       "amplitude_ft": 313.82217936854437,
+       "residual_ft": 549.1072023844274
+      }
+     },
+     "sqlite_n": 1340,
+     "json_to_sqlite": {
+      "n": 1324,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.006797583081570997,
+        "median_abs": 163.5,
+        "mean_abs": 314.97885196374625
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.006797583081570997,
+        "median_abs": 160.5,
+        "mean_abs": 311.4894259818731
+       }
+      }
+     }
+    },
+    "NSL1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.002245508982035928,
+        "median_abs": 1.1099999999999999,
+        "mean_abs": 1.1750374251497004
+       },
+       "0": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 0.5500000000000003,
+        "mean_abs": 0.6062724550898204
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 630,
+      "minutes": 62.877902013573404,
+      "reference": {
+       "phase": 3.011974698330929,
+       "amplitude_ft": 1.686141516097815,
+       "residual_ft": 0.24994789913167514
+      },
+      "measured": {
+       "phase": -2.741078580996466,
+       "amplitude_ft": 1.7446618158384726,
+       "residual_ft": 0.32656311886218464
+      }
+     }
+    },
+    "NSL20": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 3286.5,
+        "mean_abs": 3019.140718562874
+       },
+       "0": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 1755.5,
+        "mean_abs": 1615.380988023952
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 630,
+      "minutes": -287.5599616166031,
+      "reference": {
+       "phase": 3.011974698330929,
+       "amplitude_ft": 1.686141516097815,
+       "residual_ft": 0.24994789913167514
+      },
+      "measured": {
+       "phase": 0.5875180816327421,
+       "amplitude_ft": 4127.46606814819,
+       "residual_ft": 1174.7972467818784
+      }
+     }
+    },
+    "NSL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 241.0,
+        "mean_abs": 332.27095808383234
+       },
+       "0": {
+        "exact": 0.005239520958083832,
+        "median_abs": 134.0,
+        "mean_abs": 194.51422155688624
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 630,
+      "minutes": -39.159794686135726,
+      "reference": {
+       "phase": 3.011974698330929,
+       "amplitude_ft": 1.686141516097815,
+       "residual_ft": 0.24994789913167514
+      },
+      "measured": {
+       "phase": 2.6818132154819114,
+       "amplitude_ft": 233.51768311519487,
+       "residual_ft": 425.64510320502234
+      }
+     },
+     "sqlite_n": 1344,
+     "json_to_sqlite": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.005239520958083832,
+        "median_abs": 134.0,
+        "mean_abs": 194.51422155688624
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.005239520958083832,
+        "median_abs": 134.5,
+        "mean_abs": 194.7814371257485
+       }
+      }
+     }
+    },
+    "CLL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 1159.0,
+        "mean_abs": 1205.0755988023952
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 621.0,
+        "mean_abs": 691.2732035928144
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 630,
+      "minutes": 198.2194513320452,
+      "reference": {
+       "phase": 3.011974698330929,
+       "amplitude_ft": 1.686141516097815,
+       "residual_ft": 0.24994789913167514
+      },
+      "measured": {
+       "phase": -1.599995820675192,
+       "amplitude_ft": 1673.7856422704106,
+       "residual_ft": 597.33746497967
+      }
+     },
+     "sqlite_n": 0,
+     "json_to_sqlite": {
+      "n": 0
+     }
+    }
+   },
+   "collocated": {
+    "offset": {
+     "n": 1332,
+     "match_minutes": null,
+     "offset": {
+      "-60": {
+       "exact": 0.0,
+       "median_abs": 633.0,
+       "mean_abs": 709.4039039039039
+      },
+      "0": {
+       "exact": 0.003003003003003003,
+       "median_abs": 177.5,
+       "mean_abs": 298.240990990991
+      },
+      "60": {
+       "exact": 0.0007507507507507507,
+       "median_abs": 631.0,
+       "mean_abs": 715.3003003003003
+      }
+     }
+    },
+    "phase": {
+     "n": 630,
+     "minutes": -0.3129059209933668,
+     "reference": {
+      "phase": -1.597357668874463,
+      "amplitude_ft": 1416.9896494958302,
+      "residual_ft": 565.7688543778861
+     },
+     "measured": {
+      "phase": -1.599995820675192,
+      "amplitude_ft": 1673.7856422704106,
+      "residual_ft": 597.33746497967
+     }
+    }
+   }
+  },
+  "oct03": {
+   "gmt_utc": {},
+   "gmt_hash": "0763423942724f55d6c6483e7124ea12001252c1d967ae062efd1f985446dbc1",
+   "receipts": {
+    "oct03-CSE-E.json": "e64106e270dab93dcbef655ec22936b1b1cbf0e057cc1cd45b22869e739adc7a",
+    "1003-CSE.csv": "ba741e88f63980c132598f85aa2a70f39e8d1287b6d021ace6b24f9bd24a34f2",
+    "oct03-CSE-E.csv": "d9efed0dd02f60a8f278819f8dff332f0ee0aff7d78d73e3f13b878f2a226ba6",
+    "oct03-MSL-E.json": "2a05bcd3cba298424fefd3415377400f7ed54129a060350827d92b6af902816e",
+    "1003-MSL.csv": "04ef6fa0cc9ecf1d4f4dd09add64c3aa90e0d8eb2317bd4376b9b8ea6a7e0906",
+    "oct03-MSL-E.csv": "926d6175b7b4466909dc70145a778c812d69766e026e4e8da53cb28694a5267a",
+    "oct03-NSL-E.json": "e6287a2bdfbe69e1a8effe28ac03bea1aab0fbe87c451bd22439997557a2cb5d",
+    "1003-NSL.csv": "ec2a5d9d29aa5d629906eac4d06ab1aabdd1dbcba8701e8537323965107e3e53",
+    "oct03-NSL-E.csv": "e4cb36c079c68935bfad8733c7b28356030e90b0d0a06735aca64a7580d3f4fd",
+    "oct03-CLL-E.json": "b6cf0cf1901e44eeb247bc5cd5fa0550788dee24fb2f3396be7452fa2dfb8a6d",
+    "oct03-CLL-E.csv": "c5a6f9dc51fb94a7506089034bad1a073bea8c0ba67d855fce81f39149206f61"
+   },
+   "streams": {
+    "CSE1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 0.905,
+        "mean_abs": 0.9034730538922155
+       },
+       "0": {
+        "exact": 0.005988023952095809,
+        "median_abs": 0.45999999999999996,
+        "mean_abs": 0.4677320359281437
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 53.07230208573497,
+      "reference": {
+       "phase": -2.7592795333722897,
+       "amplitude_ft": 1.6490741657777352,
+       "residual_ft": 0.29809084401947367
+      },
+      "measured": {
+       "phase": -2.3118198340740967,
+       "amplitude_ft": 1.3123218713161278,
+       "residual_ft": 0.2987604954082874
+      }
+     }
+    },
+    "CSE100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 1247.5,
+        "mean_abs": 1342.627994011976
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 812.0,
+        "mean_abs": 866.2911676646706
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 218.54235991868345,
+      "reference": {
+       "phase": -2.7592795333722897,
+       "amplitude_ft": 1.6490741657777352,
+       "residual_ft": 0.29809084401947367
+      },
+      "measured": {
+       "phase": -0.9167195762941188,
+       "amplitude_ft": 1757.9536621682346,
+       "residual_ft": 1311.6023476255
+      }
+     },
+     "sqlite_n": 1325,
+     "json_to_sqlite": {
+      "n": 1279,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 804.0,
+        "mean_abs": 856.5207193119625
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 812.0,
+        "mean_abs": 858.9968725566849
+       }
+      }
+     }
+    },
+    "MSL1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.002245508982035928,
+        "median_abs": 1.0100000000000002,
+        "mean_abs": 1.045800898203593
+       },
+       "0": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 0.4900000000000002,
+        "mean_abs": 0.5393413173652695
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 64.47111733208506,
+      "reference": {
+       "phase": -2.7592795333722897,
+       "amplitude_ft": 1.6490741657777352,
+       "residual_ft": 0.29809084401947367
+      },
+      "measured": {
+       "phase": -2.215714893416955,
+       "amplitude_ft": 1.5474523313328825,
+       "residual_ft": 0.3381764654745173
+      }
+     }
+    },
+    "MSL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.004491017964071856,
+        "median_abs": 277.0,
+        "mean_abs": 468.71407185628743
+       },
+       "0": {
+        "exact": 0.011976047904191617,
+        "median_abs": 137.0,
+        "mean_abs": 288.61077844311376
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": -365.1606536197135,
+      "reference": {
+       "phase": -2.7592795333722897,
+       "amplitude_ft": 1.6490741657777352,
+       "residual_ft": 0.29809084401947367
+      },
+      "measured": {
+       "phase": 0.44518731158090347,
+       "amplitude_ft": 179.96952146796446,
+       "residual_ft": 662.9781032536325
+      }
+     },
+     "sqlite_n": 1344,
+     "json_to_sqlite": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.011976047904191617,
+        "median_abs": 137.0,
+        "mean_abs": 288.61077844311376
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.011976047904191617,
+        "median_abs": 137.0,
+        "mean_abs": 288.50299401197606
+       }
+      }
+     }
+    },
+    "NSL1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 1.0600000000000005,
+        "mean_abs": 1.1166092814371258
+       },
+       "0": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 0.5200000000000005,
+        "mean_abs": 0.5755164670658682
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 61.999131375233794,
+      "reference": {
+       "phase": -2.7592795333722897,
+       "amplitude_ft": 1.6490741657777352,
+       "residual_ft": 0.29809084401947367
+      },
+      "measured": {
+       "phase": -2.236556538671671,
+       "amplitude_ft": 1.6677458323018175,
+       "residual_ft": 0.411242717517994
+      }
+     }
+    },
+    "NSL20": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 3783.5,
+        "mean_abs": 3324.7282934131736
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 1902.0,
+        "mean_abs": 1754.9700598802394
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": -272.03120416728524,
+      "reference": {
+       "phase": -2.7592795333722897,
+       "amplitude_ft": 1.6490741657777352,
+       "residual_ft": 0.29809084401947367
+      },
+      "measured": {
+       "phase": 1.2303741945706745,
+       "amplitude_ft": 4731.87730825832,
+       "residual_ft": 1073.2072594202127
+      }
+     }
+    },
+    "NSL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.006736526946107785,
+        "median_abs": 72.5,
+        "mean_abs": 139.58532934131736
+       },
+       "0": {
+        "exact": 0.006736526946107785,
+        "median_abs": 43.0,
+        "mean_abs": 90.24476047904191
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": -102.54940401951015,
+      "reference": {
+       "phase": -2.7592795333722897,
+       "amplitude_ft": 1.6490741657777352,
+       "residual_ft": 0.29809084401947367
+      },
+      "measured": {
+       "phase": 2.659297990039941,
+       "amplitude_ft": 98.93190893720116,
+       "residual_ft": 242.04398462937314
+      }
+     },
+     "sqlite_n": 1344,
+     "json_to_sqlite": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.006736526946107785,
+        "median_abs": 43.0,
+        "mean_abs": 90.24476047904191
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.006736526946107785,
+        "median_abs": 43.0,
+        "mean_abs": 89.89446107784431
+       }
+      }
+     }
+    },
+    "CLL100": {
+     "json_n": 771,
+     "csv_n": 775,
+     "json_to_csv": {
+      "n": 759,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 1530.0,
+        "mean_abs": 1619.562582345191
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 929.0,
+        "mean_abs": 995.6258234519104
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 385
+     },
+     "sqlite_n": 0,
+     "json_to_sqlite": {
+      "n": 0
+     }
+    }
+   },
+   "collocated": {
+    "offset": {
+     "n": 755,
+     "match_minutes": null,
+     "offset": {
+      "-60": {
+       "exact": 0.0013245033112582781,
+       "median_abs": 840.0,
+       "mean_abs": 919.8900662251656
+      },
+      "0": {
+       "exact": 0.0013245033112582781,
+       "median_abs": 231.0,
+       "mean_abs": 456.1337748344371
+      },
+      "60": {
+       "exact": 0.0,
+       "median_abs": 1071.0,
+       "mean_abs": 1194.5483443708608
+      }
+     }
+    },
+    "phase": {
+     "n": 385
+    }
+   }
+  },
+  "oct18": {
+   "gmt_utc": {},
+   "gmt_hash": "7a6d1ff7d7f0773221888b26681acee70697c39481983cc7d9babead4b6a956a",
+   "receipts": {
+    "oct18-CSE-E.json": "11657935e83a8501da7107861cd7ba5468be1ff5a7ffffae4374ceb1c2a13d7a",
+    "1018-CSE.csv": "db48fd27a6c616b0beb4e0161d25d8f8d1eff691aa7c28fc7f18cc5abb2055bb",
+    "oct18-CSE-E.csv": "d770796864516bd65797d44a9a773000cf08cd4e329d551705c2f88eb2b68e68",
+    "oct18-MSL-E.json": "a2598b816ef9bbd7418e4af932616d10d28eb28296ac550ae03699fad853d0fd",
+    "1018-MSL.csv": "a9d7d431c448acf4a0895ed5b3e66070e0127cd1836f22858690456b573e3b58",
+    "oct18-MSL-E.csv": "3d0ce63b6242dd4d7a80075be15fd60b40598feebd62c642c2398d53ff447fb9",
+    "oct18-NSL-E.json": "4f8951c8202acd58a9b2a17c974b46dfaaba8c5ebd5b001704583a1778e41870",
+    "1018-NSL.csv": "f28de18b15d67532f9c350a5b6a0c24cc338e9af9dabd789ccc2aecf65a8390b",
+    "oct18-NSL-E.csv": "3a1fc937b8961dccab6dc28ca5b20c0791f8aaf554ca37fb29b71016868e8449",
+    "oct18-CLL-E.json": "aad956a703c41f78e4267388a815b13e46a6fd2e8149dd9e07e37f85baf03c7f",
+    "oct18-CLL-E.csv": "cc55bf1a48886614a223b8e175abd324026b00e9379c0df79056208b77eb4880"
+   },
+   "streams": {
+    "CSE1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 0.9000000000000004,
+        "mean_abs": 0.891497005988024
+       },
+       "0": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 0.45999999999999996,
+        "mean_abs": 0.46113772455089824
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 52.82371325960223,
+      "reference": {
+       "phase": -2.89188785037575,
+       "amplitude_ft": 1.6195935682369118,
+       "residual_ft": 0.23877121731254713
+      },
+      "measured": {
+       "phase": -2.446524036822452,
+       "amplitude_ft": 1.2838046981029545,
+       "residual_ft": 0.23311903033958883
+      }
+     }
+    },
+    "CSE100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 1362.5,
+        "mean_abs": 1435.369011976048
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 855.5,
+        "mean_abs": 921.9663173652694
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 202.13802761366674,
+      "reference": {
+       "phase": -2.89188785037575,
+       "amplitude_ft": 1.6195935682369118,
+       "residual_ft": 0.23877121731254713
+      },
+      "measured": {
+       "phase": -1.1876350198385128,
+       "amplitude_ft": 1727.8297382746975,
+       "residual_ft": 1076.3072414631624
+      }
+     },
+     "sqlite_n": 1317,
+     "json_to_sqlite": {
+      "n": 1257,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 833.0,
+        "mean_abs": 891.9729514717582
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 832.0,
+        "mean_abs": 894.2068416865553
+       }
+      }
+     }
+    },
+    "MSL1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.002245508982035928,
+        "median_abs": 1.01,
+        "mean_abs": 1.0709281437125748
+       },
+       "0": {
+        "exact": 0.002245508982035928,
+        "median_abs": 0.5,
+        "mean_abs": 0.5547230538922157
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 67.55753045911148,
+      "reference": {
+       "phase": -2.89188785037575,
+       "amplitude_ft": 1.6195935682369118,
+       "residual_ft": 0.23877121731254713
+      },
+      "measured": {
+       "phase": -2.322301247259702,
+       "amplitude_ft": 1.6091472873466912,
+       "residual_ft": 0.2905353879704621
+      }
+     }
+    },
+    "MSL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 445.0,
+        "mean_abs": 639.9229041916168
+       },
+       "0": {
+        "exact": 0.006736526946107785,
+        "median_abs": 221.5,
+        "mean_abs": 376.6362275449102
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": -252.68289752177364,
+      "reference": {
+       "phase": -2.89188785037575,
+       "amplitude_ft": 1.6195935682369118,
+       "residual_ft": 0.23877121731254713
+      },
+      "measured": {
+       "phase": 1.2608940467494003,
+       "amplitude_ft": 360.1180376719182,
+       "residual_ft": 818.2168332850234
+      }
+     },
+     "sqlite_n": 1341,
+     "json_to_sqlite": {
+      "n": 1329,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.006772009029345372,
+        "median_abs": 216.0,
+        "mean_abs": 375.2106847253574
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.006772009029345372,
+        "median_abs": 214.0,
+        "mean_abs": 374.8660647103085
+       }
+      }
+     }
+    },
+    "NSL1": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 1.0699999999999994,
+        "mean_abs": 1.1330164670658682
+       },
+       "0": {
+        "exact": 0.005239520958083832,
+        "median_abs": 0.52,
+        "mean_abs": 0.5866691616766467
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 65.86966950902314,
+      "reference": {
+       "phase": -2.89188785037575,
+       "amplitude_ft": 1.6195935682369118,
+       "residual_ft": 0.23877121731254713
+      },
+      "measured": {
+       "phase": -2.3365318293807418,
+       "amplitude_ft": 1.7066481755004859,
+       "residual_ft": 0.2745636802000945
+      }
+     }
+    },
+    "NSL20": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 3289.5,
+        "mean_abs": 2995.13622754491
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 1758.0,
+        "mean_abs": 1610.4588323353294
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": -278.3122099120509,
+      "reference": {
+       "phase": -2.89188785037575,
+       "amplitude_ft": 1.6195935682369118,
+       "residual_ft": 0.23877121731254713
+      },
+      "measured": {
+       "phase": 1.0448098754457527,
+       "amplitude_ft": 4058.2645196423287,
+       "residual_ft": 1311.2809314757083
+      }
+     }
+    },
+    "NSL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0037425149700598802,
+        "median_abs": 149.0,
+        "mean_abs": 282.4670658682635
+       },
+       "0": {
+        "exact": 0.008233532934131737,
+        "median_abs": 88.0,
+        "mean_abs": 176.0561377245509
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": -19.351670910220307,
+      "reference": {
+       "phase": -2.89188785037575,
+       "amplitude_ft": 1.6195935682369118,
+       "residual_ft": 0.23877121731254713
+      },
+      "measured": {
+       "phase": -3.0550443841250594,
+       "amplitude_ft": 134.22398334545173,
+       "residual_ft": 458.80195027961094
+      }
+     },
+     "sqlite_n": 1343,
+     "json_to_sqlite": {
+      "n": 1335,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.008239700374531835,
+        "median_abs": 88.0,
+        "mean_abs": 176.00299625468165
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.008239700374531835,
+        "median_abs": 89.0,
+        "mean_abs": 176.2868913857678
+       }
+      }
+     }
+    },
+    "CLL100": {
+     "json_n": 1340,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 60,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 1582.5,
+        "mean_abs": 1739.557634730539
+       },
+       "0": {
+        "exact": 0.0,
+        "median_abs": 929.5,
+        "mean_abs": 1022.502245508982
+       },
+       "60": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       }
+      }
+     },
+     "json_phase": {
+      "n": 670,
+      "minutes": 197.05240237180698,
+      "reference": {
+       "phase": -2.89188785037575,
+       "amplitude_ft": 1.6195935682369118,
+       "residual_ft": 0.23877121731254713
+      },
+      "measured": {
+       "phase": -1.230512608562472,
+       "amplitude_ft": 2109.391453246955,
+       "residual_ft": 1115.9655672681288
+      }
+     },
+     "sqlite_n": 0,
+     "json_to_sqlite": {
+      "n": 0
+     }
+    }
+   },
+   "collocated": {
+    "offset": {
+     "n": 1332,
+     "match_minutes": null,
+     "offset": {
+      "-60": {
+       "exact": 0.0007507507507507507,
+       "median_abs": 896.0,
+       "mean_abs": 1039.4391891891892
+      },
+      "0": {
+       "exact": 0.0007507507507507507,
+       "median_abs": 341.5,
+       "mean_abs": 573.777027027027
+      },
+      "60": {
+       "exact": 0.0,
+       "median_abs": 1027.5,
+       "mean_abs": 1176.0795795795796
+      }
+     }
+    },
+    "phase": {
+     "n": 670,
+     "minutes": -5.085625241859755,
+     "reference": {
+      "phase": -1.1876350198385128,
+      "amplitude_ft": 1727.8297382746975,
+      "residual_ft": 1076.3072414631624
+     },
+     "measured": {
+      "phase": -1.230512608562472,
+      "amplitude_ft": 2109.391453246955,
+      "residual_ft": 1115.9655672681288
+     }
+    }
+   }
+  },
+  "nov02": {
+   "gmt_utc": {
+    "lst": {
+     "sha256": "d3a3fdee396c18ca027b71b3d117eb5c269fa48680f3dd4cf9b082ea6208d747",
+     "expected_hours": 8,
+     "n": 11,
+     "identical": 11
+    },
+    "lst_ldt": {
+     "sha256": "d3a3fdee396c18ca027b71b3d117eb5c269fa48680f3dd4cf9b082ea6208d747",
+     "expected_hours": 8,
+     "n": 11,
+     "identical": 11
+    }
+   },
+   "gmt_hash": "0850af10600b0d211f19dfb84d82e627b61702ca5ba8ff639965a879ca1d8641",
+   "receipts": {
+    "nov02-CSE-E.json": "16f464c8736dcbd4411a9914657e2f1a5a7fadef8277e5e34ce93b2d6efea0b2",
+    "1102-CSE.csv": "e7103ef4ea772377f73401313cbeff56845cb312588ab0c1d53b186470abffd1",
+    "nov02-CSE-E.csv": "5c9f8e2f3f7c80869ca4948b43b4ea8bb7b8bbd9b38fd3bf47aff6dd2ba7eff1",
+    "nov02-MSL-E.json": "1db2d9760df4b22cde296d533a82af37065d9beb6653d270d4f72fc095923a0f",
+    "1102-MSL.csv": "c7df9165af461d6ba8d05700be10aab9ff33e48b42d516781900d4a9e6d01c5f",
+    "nov02-MSL-E.csv": "d3bbbe43d80dea4f29f0b75d83151d8693cbfa971d4a966ed6db9f12ebb3b12f",
+    "nov02-NSL-E.json": "60392c52ba2006684c016b35cc2aeb0aa8cc101324c64d8d1369a4b64d18c90d",
+    "1102-NSL.csv": "5c409d3a5f12a8d4b8193e246c37b360c5cfe9451769c5df65222b8cc870ecc2",
+    "nov02-NSL-E.csv": "61a4bee06e739d5624db9f2dfae5f183885eb9633725afefbaeca9c5c417dc6f",
+    "nov02-CLL-E.json": "22c636eecffc37dc9d433f05c157ebc0143876fab96dd3ba02b1b7eac80c1024",
+    "nov02-CLL-E.csv": "197bbb8b64eda6511280382bd3804ec19bc962ddb06de1cfbd32948f040c0f5b"
+   },
+   "streams": {
+    "CSE1": {
+     "json_n": 1344,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0074850299401197605,
+        "median_abs": 0.45999999999999996,
+        "mean_abs": 0.4585479041916168
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0074850299401197605,
+        "median_abs": 0.45999999999999996,
+        "mean_abs": 0.45854041916167665
+       }
+      }
+     },
+     "json_phase": {
+      "n": 672,
+      "minutes": 53.141461234039944,
+      "reference": {
+       "phase": -2.552203136250913,
+       "amplitude_ft": 1.5552680367167298,
+       "residual_ft": 0.37473151656823045
+      },
+      "measured": {
+       "phase": -2.1041603468946657,
+       "amplitude_ft": 1.226437484742958,
+       "residual_ft": 0.35220177848541817
+      }
+     }
+    },
+    "CSE100": {
+     "json_n": 1344,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 773.0,
+        "mean_abs": 880.0958083832336
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0014970059880239522,
+        "median_abs": 773.0,
+        "mean_abs": 879.870508982036
+       }
+      }
+     },
+     "json_phase": {
+      "n": 672,
+      "minutes": 206.26743642980682,
+      "reference": {
+       "phase": -2.552203136250913,
+       "amplitude_ft": 1.5552680367167298,
+       "residual_ft": 0.37473151656823045
+      },
+      "measured": {
+       "phase": -0.8131347059651585,
+       "amplitude_ft": 1630.3920001677345,
+       "residual_ft": 1114.1465176773254
+      }
+     },
+     "sqlite_n": 1308,
+     "json_to_sqlite": {
+      "n": 1232,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0008116883116883117,
+        "median_abs": 760.5,
+        "mean_abs": 853.827922077922
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0008116883116883117,
+        "median_abs": 764.0,
+        "mean_abs": 859.5641233766233
+       }
+      }
+     }
+    },
+    "MSL1": {
+     "json_n": 1344,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.008982035928143712,
+        "median_abs": 0.5700000000000003,
+        "mean_abs": 0.5981736526946108
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.008982035928143712,
+        "median_abs": 0.5700000000000003,
+        "mean_abs": 0.5981062874251497
+       }
+      }
+     },
+     "json_phase": {
+      "n": 672,
+      "minutes": 69.16437343363341,
+      "reference": {
+       "phase": -2.552203136250913,
+       "amplitude_ft": 1.5552680367167298,
+       "residual_ft": 0.37473151656823045
+      },
+      "measured": {
+       "phase": -1.9690690244355533,
+       "amplitude_ft": 1.6568703828795064,
+       "residual_ft": 0.40078894550447186
+      }
+     }
+    },
+    "MSL100": {
+     "json_n": 1344,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.005239520958083832,
+        "median_abs": 185.0,
+        "mean_abs": 341.6055389221557
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.005239520958083832,
+        "median_abs": 185.0,
+        "mean_abs": 341.69011976047904
+       }
+      }
+     },
+     "json_phase": {
+      "n": 672,
+      "minutes": -222.89523370111476,
+      "reference": {
+       "phase": -2.552203136250913,
+       "amplitude_ft": 1.5552680367167298,
+       "residual_ft": 0.37473151656823045
+      },
+      "measured": {
+       "phase": 1.8517225509901412,
+       "amplitude_ft": 197.94172142029933,
+       "residual_ft": 895.4536738649057
+      }
+     },
+     "sqlite_n": 1344,
+     "json_to_sqlite": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.005239520958083832,
+        "median_abs": 185.0,
+        "mean_abs": 341.6055389221557
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.005239520958083832,
+        "median_abs": 185.0,
+        "mean_abs": 341.69011976047904
+       }
+      }
+     }
+    },
+    "NSL1": {
+     "json_n": 1344,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 0.5800000000000001,
+        "mean_abs": 0.6218338323353293
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0029940119760479044,
+        "median_abs": 0.5800000000000001,
+        "mean_abs": 0.6216541916167665
+       }
+      }
+     },
+     "json_phase": {
+      "n": 672,
+      "minutes": 66.94821366245345,
+      "reference": {
+       "phase": -2.552203136250913,
+       "amplitude_ft": 1.5552680367167298,
+       "residual_ft": 0.37473151656823045
+      },
+      "measured": {
+       "phase": -1.987753764796109,
+       "amplitude_ft": 1.7237371355032052,
+       "residual_ft": 0.3710133727035414
+      }
+     }
+    },
+    "NSL20": {
+     "json_n": 1344,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 1379.5,
+        "mean_abs": 1445.3038922155688
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 1379.5,
+        "mean_abs": 1445.8196107784431
+       }
+      }
+     },
+     "json_phase": {
+      "n": 672,
+      "minutes": -306.9837898743768,
+      "reference": {
+       "phase": -2.552203136250913,
+       "amplitude_ft": 1.5552680367167298,
+       "residual_ft": 0.37473151656823045
+      },
+      "measured": {
+       "phase": 1.1427606522030074,
+       "amplitude_ft": 2593.8508524857393,
+       "residual_ft": 1662.1079523003466
+      }
+     }
+    },
+    "NSL100": {
+     "json_n": 1344,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.004491017964071856,
+        "median_abs": 100.0,
+        "mean_abs": 178.20134730538922
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.004491017964071856,
+        "median_abs": 100.0,
+        "mean_abs": 176.51422155688624
+       }
+      }
+     },
+     "json_phase": {
+      "n": 672,
+      "minutes": -152.4730386078438,
+      "reference": {
+       "phase": -2.552203136250913,
+       "amplitude_ft": 1.5552680367167298,
+       "residual_ft": 0.37473151656823045
+      },
+      "measured": {
+       "phase": 2.445461525972789,
+       "amplitude_ft": 88.23086215003809,
+       "residual_ft": 827.3016552797433
+      }
+     },
+     "sqlite_n": 1341,
+     "json_to_sqlite": {
+      "n": 1329,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.004514672686230248,
+        "median_abs": 100.0,
+        "mean_abs": 176.4747930775019
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.004514672686230248,
+        "median_abs": 99.0,
+        "mean_abs": 175.19939804364185
+       }
+      }
+     }
+    },
+    "CLL100": {
+     "json_n": 1344,
+     "csv_n": 1344,
+     "json_to_csv": {
+      "n": 1336,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 847.0,
+        "mean_abs": 999.187874251497
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0007485029940119761,
+        "median_abs": 847.0,
+        "mean_abs": 998.9827844311377
+       }
+      }
+     },
+     "json_phase": {
+      "n": 672,
+      "minutes": 192.35818374386125,
+      "reference": {
+       "phase": -2.552203136250913,
+       "amplitude_ft": 1.5552680367167298,
+       "residual_ft": 0.37473151656823045
+      },
+      "measured": {
+       "phase": -0.9304054814868534,
+       "amplitude_ft": 1898.0447804709888,
+       "residual_ft": 1323.1646214216044
+      }
+     },
+     "sqlite_n": 0,
+     "json_to_sqlite": {
+      "n": 0
+     }
+    }
+   },
+   "collocated": {
+    "offset": {
+     "n": 1336,
+     "match_minutes": null,
+     "offset": {
+      "-60": {
+       "exact": 0.0007485029940119761,
+       "median_abs": 865.5,
+       "mean_abs": 1083.7874251497005
+      },
+      "0": {
+       "exact": 0.0,
+       "median_abs": 341.0,
+       "mean_abs": 666.500748502994
+      },
+      "60": {
+       "exact": 0.0007485029940119761,
+       "median_abs": 1007.5,
+       "mean_abs": 1233.934131736527
+      }
+     }
+    },
+    "phase": {
+     "n": 672,
+     "minutes": -13.909252685945619,
+     "reference": {
+      "phase": -0.8131347059651585,
+      "amplitude_ft": 1630.3920001677345,
+      "residual_ft": 1114.1465176773254
+     },
+     "measured": {
+      "phase": -0.9304054814868534,
+      "amplitude_ft": 1898.0447804709888,
+      "residual_ft": 1323.1646214216044
+     }
+    }
+   }
+  },
+  "nov19": {
+   "gmt_utc": {},
+   "gmt_hash": "e51110bedb20a20a916989b09725cd6bebafbf328f3939907651e9fe6e4e63b9",
+   "receipts": {
+    "nov19-CSE-E.json": "6802c0cfedcb3b3bddaaf2628efd06b0702c0e4c50132f34372d4e78ef0d411e",
+    "1119-CSE.csv": "4583d21fe254bfdc655783938ab519d697866ed7d34b7aeda26c5487489b5303",
+    "nov19-CSE-E.csv": "81e2993af40fbb80a8d84ab34b8f5fba55ae0d1f0fa1f7cbaadc4c61c2e2455d",
+    "nov19-MSL-E.json": "ec3a62cd9b6155539cd6ae2c97c1779b0020aa3956b434b5011b30fc31db5e08",
+    "1119-MSL.csv": "044c7dc47d982781332df2dd29faf01fd2ce48200b5520f573ae2c13b1a2f326",
+    "nov19-MSL-E.csv": "74bb1cb553ef819a6f3ceb941aedf4bca680f32cd6dfe3d84651c769207da3a6",
+    "nov19-NSL-E.json": "e3f13bb46a8dca26e5da9361bced712afe46528ad273c5b862c0e9420efeb168",
+    "1119-NSL.csv": "5e0baf26fb9fe9a2c1962d3b00fa21ab010fe0a81d4c74d3ac6a3e7219009b0e",
+    "nov19-NSL-E.csv": "22b4a9f4407e32c39ae44f3d7869813a11b40888a56bba596fe37047e8b39ac3",
+    "nov19-CLL-E.json": "6db266b6791cbd3e4facbe7319997599a294591cffd6a315c53761dd90d16e8a",
+    "nov19-CLL-E.csv": "e9a3d74593b6849625093890ac1a3894933373c61541c9854091f850b5fb5107"
+   },
+   "streams": {
+    "CSE1": {
+     "json_n": 1323,
+     "csv_n": 1323,
+     "json_to_csv": {
+      "n": 1305,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0030651340996168583,
+        "median_abs": 0.5,
+        "mean_abs": 0.4956245210727969
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0030651340996168583,
+        "median_abs": 0.5,
+        "mean_abs": 0.49502681992337166
+       }
+      }
+     },
+     "json_phase": {
+      "n": 547,
+      "minutes": 52.78293910701032,
+      "reference": {
+       "phase": 2.424347173523197,
+       "amplitude_ft": 1.7892138971145128,
+       "residual_ft": 0.2877569478167196
+      },
+      "measured": {
+       "phase": 2.8693672147255533,
+       "amplitude_ft": 1.4080133580343235,
+       "residual_ft": 0.27474478669255703
+      }
+     }
+    },
+    "CSE100": {
+     "json_n": 1324,
+     "csv_n": 1324,
+     "json_to_csv": {
+      "n": 1308,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 793.5,
+        "mean_abs": 912.0879204892966
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 793.5,
+        "mean_abs": 912.8983180428135
+       }
+      }
+     },
+     "json_phase": {
+      "n": 547,
+      "minutes": 208.83680198500767,
+      "reference": {
+       "phase": 2.424347173523197,
+       "amplitude_ft": 1.7892138971145128,
+       "residual_ft": 0.2877569478167196
+      },
+      "measured": {
+       "phase": -2.098107037657358,
+       "amplitude_ft": 1800.5547511613909,
+       "residual_ft": 982.2817488904057
+      }
+     },
+     "sqlite_n": 1307,
+     "json_to_sqlite": {
+      "n": 1259,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 787.0,
+        "mean_abs": 894.3335980937252
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 788.0,
+        "mean_abs": 900.1548848292296
+       }
+      }
+     }
+    },
+    "MSL1": {
+     "json_n": 1325,
+     "csv_n": 1325,
+     "json_to_csv": {
+      "n": 1311,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.002288329519450801,
+        "median_abs": 0.6099999999999994,
+        "mean_abs": 0.6204881769641495
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.002288329519450801,
+        "median_abs": 0.6099999999999994,
+        "mean_abs": 0.6202974828375285
+       }
+      }
+     },
+     "json_phase": {
+      "n": 546,
+      "minutes": 71.86868086384627,
+      "reference": {
+       "phase": 2.4241785839249492,
+       "amplitude_ft": 1.7887132993929629,
+       "residual_ft": 0.2879671143254847
+      },
+      "measured": {
+       "phase": 3.030113074506207,
+       "amplitude_ft": 1.823664279517454,
+       "residual_ft": 0.3116786147399495
+      }
+     }
+    },
+    "MSL100": {
+     "json_n": 1325,
+     "csv_n": 1325,
+     "json_to_csv": {
+      "n": 1311,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0038138825324180014,
+        "median_abs": 145.0,
+        "mean_abs": 279.90465293668956
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0038138825324180014,
+        "median_abs": 145.0,
+        "mean_abs": 279.9809305873379
+       }
+      }
+     },
+     "json_phase": {
+      "n": 546,
+      "minutes": -266.2329897529431,
+      "reference": {
+       "phase": 2.4241785839249492,
+       "amplitude_ft": 1.7887132993929629,
+       "residual_ft": 0.2879671143254847
+      },
+      "measured": {
+       "phase": 0.17953252832958166,
+       "amplitude_ft": 152.03585937593405,
+       "residual_ft": 1131.3078802944574
+      }
+     },
+     "sqlite_n": 328,
+     "json_to_sqlite": {
+      "n": 318,
+      "match_minutes": null,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 132.5,
+        "mean_abs": 266.58490566037733
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 132.5,
+        "mean_abs": 264.14150943396226
+       }
+      }
+     }
+    },
+    "NSL1": {
+     "json_n": 1325,
+     "csv_n": 1325,
+     "json_to_csv": {
+      "n": 1311,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.004576659038901602,
+        "median_abs": 0.6399999999999997,
+        "mean_abs": 0.6562852784134248
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.004576659038901602,
+        "median_abs": 0.6300000000000001,
+        "mean_abs": 0.6565064836003052
+       }
+      }
+     },
+     "json_phase": {
+      "n": 547,
+      "minutes": 69.55303078276418,
+      "reference": {
+       "phase": 2.424347173523197,
+       "amplitude_ft": 1.7892138971145128,
+       "residual_ft": 0.2877569478167196
+      },
+      "measured": {
+       "phase": 3.010758107593057,
+       "amplitude_ft": 1.926610113751711,
+       "residual_ft": 0.334445534794005
+      }
+     }
+    },
+    "NSL20": {
+     "json_n": 1224,
+     "csv_n": 1224,
+     "json_to_csv": {
+      "n": 1200,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 1791.5,
+        "mean_abs": 1699.44
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 1794.0,
+        "mean_abs": 1699.7283333333332
+       }
+      }
+     },
+     "json_phase": {
+      "n": 496,
+      "minutes": -302.8658309711522,
+      "reference": {
+       "phase": 2.4206839576298784,
+       "amplitude_ft": 1.8227252677664214,
+       "residual_ft": 0.28399013460422307
+      },
+      "measured": {
+       "phase": -0.13281849709923144,
+       "amplitude_ft": 3869.7630138699633,
+       "residual_ft": 1725.778561032152
+      }
+     }
+    },
+    "NSL100": {
+     "json_n": 1325,
+     "csv_n": 1325,
+     "json_to_csv": {
+      "n": 1311,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.006864988558352402,
+        "median_abs": 79.0,
+        "mean_abs": 129.10068649885582
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.006864988558352402,
+        "median_abs": 78.0,
+        "mean_abs": 128.9855072463768
+       }
+      }
+     },
+     "json_phase": {
+      "n": 547,
+      "minutes": -155.2200734008902,
+      "reference": {
+       "phase": 2.424347173523197,
+       "amplitude_ft": 1.7892138971145128,
+       "residual_ft": 0.2877569478167196
+      },
+      "measured": {
+       "phase": 1.1156659096728743,
+       "amplitude_ft": 84.82999347286751,
+       "residual_ft": 776.8565206481683
+      }
+     },
+     "sqlite_n": 0,
+     "json_to_sqlite": {
+      "n": 0
+     }
+    },
+    "CLL100": {
+     "json_n": 1327,
+     "csv_n": 1327,
+     "json_to_csv": {
+      "n": 1317,
+      "match_minutes": 0,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 791.0,
+        "mean_abs": 961.3333333333334
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 791.0,
+        "mean_abs": 959.4829157175399
+       }
+      }
+     },
+     "json_phase": {
+      "n": 547,
+      "minutes": 195.57918196699512,
+      "reference": {
+       "phase": 2.4251979616830153,
+       "amplitude_ft": 1.7896978332241416,
+       "residual_ft": 0.28771265926624506
+      },
+      "measured": {
+       "phase": -2.2090330225699883,
+       "amplitude_ft": 2146.6978674860525,
+       "residual_ft": 1119.517583294956
+      }
+     },
+     "sqlite_n": 324,
+     "json_to_sqlite": {
+      "n": 308,
+      "match_minutes": null,
+      "offset": {
+       "-60": {
+        "exact": 0.0,
+        "median_abs": 790.0,
+        "mean_abs": 939.1525974025974
+       },
+       "0": {
+        "exact": 1.0,
+        "median_abs": 0.0,
+        "mean_abs": 0.0
+       },
+       "60": {
+        "exact": 0.0,
+        "median_abs": 781.0,
+        "mean_abs": 930.577922077922
+       }
+      }
+     }
+    }
+   },
+   "collocated": {
+    "offset": {
+     "n": 1313,
+     "match_minutes": null,
+     "offset": {
+      "-60": {
+       "exact": 0.0,
+       "median_abs": 837.0,
+       "mean_abs": 1003.8606245239909
+      },
+      "0": {
+       "exact": 0.0,
+       "median_abs": 194.0,
+       "mean_abs": 418.5948210205636
+      },
+      "60": {
+       "exact": 0.0,
+       "median_abs": 899.0,
+       "mean_abs": 1080.1553693830922
+      }
+     }
+    },
+    "phase": {
+     "n": 546,
+     "minutes": -12.601088252073007,
+     "reference": {
+      "phase": -2.0977454848378443,
+      "amplitude_ft": 1806.445638886678,
+      "residual_ft": 979.7166865150783
+     },
+     "measured": {
+      "phase": -2.203986950508468,
+      "amplitude_ft": 2137.1514689850724,
+      "residual_ft": 1111.9004312868587
+     }
+    }
+   }
+  }
+ },
+ "requests": {
+  "aug19-port-lst.json": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=water_level&begin_date=20260819+03%3A00&end_date=20260819+04%3A00&datum=MLLW&time_zone=lst&units=english&format=json",
+  "aug19-port-lst_ldt.json": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=water_level&begin_date=20260819+04%3A00&end_date=20260819+05%3A00&datum=MLLW&time_zone=lst_ldt&units=english&format=json",
+  "aug19-CSE-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CSE&SensorNums=1%2C100&dur_code=E&Start=2026-08-19T00%3A00&End=2026-09-02T00%3A00",
+  "aug19-CSE-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CSE&SensorNums=100&dur_code=E&Start=2026-08-19T00%3A00&End=2026-09-02T00%3A00",
+  "aug19-MSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=MSL&SensorNums=1%2C100&dur_code=E&Start=2026-08-19T00%3A00&End=2026-09-02T00%3A00",
+  "aug19-MSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=MSL&SensorNums=100&dur_code=E&Start=2026-08-19T00%3A00&End=2026-09-02T00%3A00",
+  "aug19-NSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=NSL&SensorNums=20%2C1%2C100&dur_code=E&Start=2026-08-19T00%3A00&End=2026-09-02T00%3A00",
+  "aug19-NSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=NSL&SensorNums=100&dur_code=E&Start=2026-08-19T00%3A00&End=2026-09-02T00%3A00",
+  "aug19-CLL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-08-19T00%3A00&End=2026-09-02T00%3A00",
+  "aug19-CLL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-08-19T00%3A00&End=2026-09-02T00%3A00",
+  "nov02-port-lst.json": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=water_level&begin_date=20261102+03%3A00&end_date=20261102+04%3A00&datum=MLLW&time_zone=lst&units=english&format=json",
+  "nov02-port-lst_ldt.json": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=Sturgeon_research&station=9415144&product=water_level&begin_date=20261102+03%3A00&end_date=20261102+04%3A00&datum=MLLW&time_zone=lst_ldt&units=english&format=json",
+  "nov02-CSE-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CSE&SensorNums=1%2C100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-CSE-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CSE&SensorNums=100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-MSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=MSL&SensorNums=1%2C100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-MSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=MSL&SensorNums=100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-NSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=NSL&SensorNums=20%2C1%2C100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-NSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=NSL&SensorNums=100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-CLL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "nov02-CLL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-11-02T00%3A00&End=2026-11-16T00%3A00",
+  "sep03-CSE-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CSE&SensorNums=1%2C100&dur_code=E&Start=2026-09-03T00%3A00&End=2026-09-17T00%3A00",
+  "sep03-CSE-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CSE&SensorNums=100&dur_code=E&Start=2026-09-03T00%3A00&End=2026-09-17T00%3A00",
+  "sep03-MSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=MSL&SensorNums=1%2C100&dur_code=E&Start=2026-09-03T00%3A00&End=2026-09-17T00%3A00",
+  "sep03-MSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=MSL&SensorNums=100&dur_code=E&Start=2026-09-03T00%3A00&End=2026-09-17T00%3A00",
+  "sep03-NSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=NSL&SensorNums=20%2C1%2C100&dur_code=E&Start=2026-09-03T00%3A00&End=2026-09-17T00%3A00",
+  "sep03-NSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=NSL&SensorNums=100&dur_code=E&Start=2026-09-03T00%3A00&End=2026-09-17T00%3A00",
+  "sep03-CLL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-09-03T00%3A00&End=2026-09-17T00%3A00",
+  "sep03-CLL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-09-03T00%3A00&End=2026-09-17T00%3A00",
+  "oct03-CSE-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CSE&SensorNums=1%2C100&dur_code=E&Start=2026-10-03T00%3A00&End=2026-10-17T00%3A00",
+  "oct03-CSE-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CSE&SensorNums=100&dur_code=E&Start=2026-10-03T00%3A00&End=2026-10-17T00%3A00",
+  "oct03-MSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=MSL&SensorNums=1%2C100&dur_code=E&Start=2026-10-03T00%3A00&End=2026-10-17T00%3A00",
+  "oct03-MSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=MSL&SensorNums=100&dur_code=E&Start=2026-10-03T00%3A00&End=2026-10-17T00%3A00",
+  "oct03-NSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=NSL&SensorNums=20%2C1%2C100&dur_code=E&Start=2026-10-03T00%3A00&End=2026-10-17T00%3A00",
+  "oct03-NSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=NSL&SensorNums=100&dur_code=E&Start=2026-10-03T00%3A00&End=2026-10-17T00%3A00",
+  "oct03-CLL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-10-03T00%3A00&End=2026-10-17T00%3A00",
+  "oct03-CLL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-10-03T00%3A00&End=2026-10-17T00%3A00",
+  "oct18-CSE-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CSE&SensorNums=1%2C100&dur_code=E&Start=2026-10-18T00%3A00&End=2026-11-01T00%3A00",
+  "oct18-CSE-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CSE&SensorNums=100&dur_code=E&Start=2026-10-18T00%3A00&End=2026-11-01T00%3A00",
+  "oct18-MSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=MSL&SensorNums=1%2C100&dur_code=E&Start=2026-10-18T00%3A00&End=2026-11-01T00%3A00",
+  "oct18-MSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=MSL&SensorNums=100&dur_code=E&Start=2026-10-18T00%3A00&End=2026-11-01T00%3A00",
+  "oct18-NSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=NSL&SensorNums=20%2C1%2C100&dur_code=E&Start=2026-10-18T00%3A00&End=2026-11-01T00%3A00",
+  "oct18-NSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=NSL&SensorNums=100&dur_code=E&Start=2026-10-18T00%3A00&End=2026-11-01T00%3A00",
+  "oct18-CLL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-10-18T00%3A00&End=2026-11-01T00%3A00",
+  "oct18-CLL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-10-18T00%3A00&End=2026-11-01T00%3A00",
+  "nov19-CSE-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CSE&SensorNums=1%2C100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-CSE-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CSE&SensorNums=100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-MSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=MSL&SensorNums=1%2C100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-MSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=MSL&SensorNums=100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-NSL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=NSL&SensorNums=20%2C1%2C100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-NSL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=NSL&SensorNums=100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-CLL-E.json": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00",
+  "nov19-CLL-E.csv": "https://cdec.water.ca.gov/dynamicapp/req/CSVDataServlet?Stations=CLL&SensorNums=100&dur_code=E&Start=2026-11-19T04%3A00&End=2026-12-03T00%3A00"
+ }
+}

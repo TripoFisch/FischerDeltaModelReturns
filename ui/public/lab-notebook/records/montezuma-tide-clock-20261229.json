@@ -1,0 +1,112 @@
+{
+  "id": "montezuma-tide-clock-20261229",
+  "title": "Do the summer water levels arrive an hour early or late?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The summer CSV readings were shifted by an hour in our research comparison. After matching observation clocks, the model still brings the tide to the gates roughly 20 to 38 minutes early.",
+  "results": [
+    "Against NOAA Port Chicago the seasonal jump in measured 12.42-hour peak delay at Collinsville fell from 59.8 minutes to less than one minute. At Roaring River and National Steel it fell from about 55 minutes to under five minutes.",
+    "With the original clock the modeled tide on the river side of the gates led Roaring River by 82–86 minutes in the four summer-clock starts. With corrected observations the lead is 22–26 minutes. The two standard-time runs keep their 25–32 minute lead.",
+    "At National Steel the modeled tide leads by 22–38 minutes on the verified clock. The follow-up pressure-path study will check how much of that error arrives from farther downstream."
+  ],
+  "physics": "Three stations see the same seasonal clock change relative to NOAA in explicit GMT. After correcting the comparison there is still a physical or spatial discrepancy to trace.",
+  "prediction": "This check used reconstructed water levels with observed inputs. The separate source-label audit found no reason to change the forecast archive's JSON clock.",
+  "decision": "Use the verified JSON readings to recheck gate results. Keep both clocks for the operating spreadsheet and leave the model and forecast times unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the independent seasonal check and retained both the original and corrected model comparisons."
+    }
+  ],
+  "question": "Could different clock conventions explain why late-summer stage errors are larger than November errors?",
+  "method": [
+    "Compare observed semidiurnal phase from the same station windows to NOAA Port Chicago in GMT. Test both CDEC clock interpretations without using the solver to pick one. Compare the untouched solver phases separately."
+  ],
+  "measured": [
+    "Report amplitude, delay, residuals and seasonal changes. Use supported half-hour timestamps only with at least 400 pairs and require consistent evidence at Collinsville and at least one marsh station."
+  ],
+  "limitations": [
+    "Six development periods cannot separate all seasonal effects. Different vertical datums, instruments and tidal propagation can affect stage. No direct gate log clock is inferred from this comparison."
+  ],
+  "reproduction": [
+    "Use clocks.md and the original gate controls. Run gate_clock.py gauges, gate_clock.py model and then recheck.py prepare for the verified clock."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/tide-clock-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Operations guide",
+      "path": "tools/validation/bay_montezuma_20261229/operations.md"
+    },
+    {
+      "label": "Clock evidence and reproduction",
+      "path": "tools/validation/bay_montezuma_20261229/clocks.md"
+    },
+    {
+      "label": "Source pairings, coverage, hashes and URLs",
+      "path": "tools/validation/bay_montezuma_20261229/clock-source-pairs.json"
+    },
+    {
+      "label": "Gauge timing test",
+      "path": "tools/validation/bay_montezuma_20261229/tide-gauges.json"
+    },
+    {
+      "label": "Acquire NOAA observations",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_port.py"
+    },
+    {
+      "label": "Acquire matching JSON and CSV",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_labels.py"
+    },
+    {
+      "label": "Compare labels to the archive",
+      "path": "tools/validation/bay_montezuma_20261229/compare_labels.py"
+    },
+    {
+      "label": "Compute water-level phase",
+      "path": "tools/validation/bay_montezuma_20261229/gate_clock.py"
+    },
+    {
+      "label": "Time and station helpers",
+      "path": "tools/validation/bay_montezuma_20261229/marsh.py"
+    },
+    {
+      "label": "Original model timing",
+      "path": "tools/validation/bay_montezuma_20261229/tide-reference.json"
+    },
+    {
+      "label": "Verified station timing",
+      "path": "tools/validation/bay_montezuma_20261229/checked-tide-reference.json"
+    },
+    {
+      "label": "Correction protocol",
+      "path": "tools/validation/bay_montezuma_20261229/station-recheck-plan.md"
+    },
+    {
+      "label": "Measurement cross-check",
+      "path": "tools/validation/bay_montezuma_20261229/recheck.py"
+    }
+  ]
+}

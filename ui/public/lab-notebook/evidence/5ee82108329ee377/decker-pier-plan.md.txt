@@ -1,0 +1,29 @@
+# What part of the channel does the Emmaton instrument sample?
+
+Can a verified sampling location or upper bank layer explain why the model's salt peak comes early?
+
+Use the DWR station register's shared pier at 38.08428584 N, 121.7388746 W and the earlier gauge coordinate 38.084272 N, 121.738924 W. Project both onto the directed 495 axis and intersect the 10 m Delta elevation grid. Distinguish these from the displaced coordinate in the earlier positions study. Stop the new projection if it leaves this reach or the sensor is not continuously wetted at modeled reach-average stages.
+
+Reproduce the unchanged section control, then compare its extraction at the new coordinate. As alternatives compare the bank depth average and upper layer at the registry position on the established grouped six-stream bend-memory control. Save the original samples as well. Use the EMM upper daily samples against the six published top and bottom summaries to check sensor identity and whether an hourly offset is distinguishable. The conventional single-section projection makes no claim about the vertical structure.
+
+Check two temporal registration conventions on fixed daily summaries. The primary comparison uses midnight inclusive, next midnight exclusive as before. For the sensitivity use midnight exclusive, next midnight inclusive for interval end stamps. Do not shift the observations, choose the better clock or replace any forecast. Report sample counts for incomplete days and calculate summary differences only for complete days.
+
+The DWR archive records a pier position and extraction levels. It does not certify the mount depth or a fixed height in 2026. A difference under a single grid cell may have no physical meaning.
+
+## Shared control and tests
+
+Registered before calculation on 29 December 2026 UTC. Use the Sturgeon v2.1.3 source at d4fb95abab589f11f09d7b3989f2552fe0bf83df with the research files preserved by [the previous study](../bay_hybrid_20261228/reproduce.md), the guarded salt restart (`research_start.initialize`), projected branch control (`margin`), [source and input receipts](../bay_tidal_reach_20261228/receipts.json), and [archived experiments](../bay_hybrid_20261228/receipts.json). Hash each input and source, check the water arrays before and after and reproduce the guarded control exactly. Use only measurements through issue for the restart, excluding the eight evaluation stations. Preserve every interval, station and exclusion.
+
+Use six previously examined development starts in 2026. August 19, September 3, October 3, October 18 and November 2 start at 08 UTC for 336 hours. November 19 starts at 12 UTC for 332 hours. Historical forcing can include later reconstructions. Do not use the protected reserve. This is a replay, with no forecast, deployment or calibration decision.
+
+Pair observed specific conductance (µS/cm) on the unchanged 15-minute UTC grid. Score all 43 sites and the eight excluded sites separately. Require at least 24 pairs per station, start and interval. Use the full period, hours (0,48], (48,120], (120,240], (240,336], week two and day 14. Keep missing support explicit, including unavailable issue readings. Compare RMSE, MAE, bias and wins over holding the latest eligible pre-issue reading. Fit the 12.4206-hour lunar tide with the existing joint regression at 75% support. No shifting timestamps. A positive peak delay means the model peaks late.
+
+Use the [matched DSM2 QUAL archive](../salinity_matched_reference/README.md) only for October 3, October 18 and November 2, verifying all 53 receipts, raw predictions and common observed times. Score five days, week two and full length. Retain the seven-site prior benchmark plus its five-site sensitivity omitting Prisoners Point and Port Chicago. Emmaton's QUAL junction and branch sampling differ. Give their errors without adding that mismatch to a win count. Show magnitude and sensitivity to ±3% readings and the single most influential sample, without attributing that uncertainty to a manufacturer's specification.
+
+Use the six [fixed pairs](../bay_hybrid_20261228/sonde.py) of top and bottom daily means and ranges on September 4–5, October 4–5 and October 19–20. Score left-bank upper minus lower concentrations at both 07 and 08 UTC local-day boundaries, using [start,end) as in the earlier test. Require the correct sign and 0.5 to 2 times observed contrast in at least four of six days separately for range and mean at both clocks to support a vertical explanation. No hourly phase inference from extrema. The earlier bank, section and bend-memory results are development controls, not new validation.
+
+## Stop and decision rules
+
+Reject any altered water, changed clock or support, finite-volume accounting failure, negative or nonfinite concentration, or relative transport residual of 1e-6 or more. Retain full tracer storage, all openings and both end flows. Require identical flow forcing, which holds all four flow checks and reversal times unchanged. No replacement of a reported sensor with a better-fitting location.
+
+A candidate for additional research must reduce Emmaton RMSE on at least four starts over both the full period and week two, improve median MAE and both absolute tide errors with at least four fits, and pass the regional tests. No supported station error over 5% worse in any interval, fewer wins over holding in either group or higher mean or median relative RMSE over all or excluded sites on the full and second-week windows. Retain seven-site and five-site QUAL win counts and avoid higher mean matched RMSE for the full period and first five days. Require the vertical test above for a layering result. Reject negligible gains indistinguishable from the neutral control's largest change. No tuning to a failed case, application to other places, changes to production or use of protected cases.

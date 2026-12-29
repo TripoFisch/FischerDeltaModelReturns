@@ -1,0 +1,31 @@
+# Can a density front push salt across Horseshoe Bend?
+
+Could lateral differences in density drive opposing currents near the bed and surface, changing the tide at the Emmaton pier?
+
+Use the grouped six-stream bend-memory control in reach 495 at the original matched channel distance. Keep the original section sampling for the whole-network score. Record upper, lower and mean left-bank predictions as separate diagnostics. A flat-density run must reproduce the existing memory solution. Require a neutral area-only partition within 1e-5 µS/cm.
+
+Use the existing conversion from conductance to practical salinity and density at common temperature. At each interface between adjacent strips, take the difference in hydrostatic pressure forces at one-quarter and three-quarters depth, removing the depth mean. The resulting upper acceleration toward denser water is g H Δρ̄ / (4 ρ₀ Δy), with opposite acceleration below. Depth H is the section average, ρ₀ = 1000 kg/m³, Δy is one third of section width and ρ̄ the local mean density of both halves.
+
+Drive a closed, volume-conserving circulation around the four adjacent cells. Integrate linear friction implicitly over each five-minute step with relaxation time H/u*. Retain bend circulation, vertical and lateral diffusion. Test two alternatives. First use stable vertical damping with conservative adjustment for an inverted water column, keeping the new circulation. Second remove bend circulation and retain the density-driven circulation plus original diffusion to isolate competing lateral forces. A density-blind numerical control must recover the original outcome.
+
+Report contrast, the peak inferred transverse velocity and section conservation alongside all original-target scores. Reject an unbounded or density-unstable mechanism even for an apparent improvement. Repeat controls for a density gradient with reversed sign and a uniform tracer.
+
+Observations at Suisun Cutoff support a possible mechanism. They do not establish lateral density fronts at Emmaton. These are reduced tracer experiments with fixed axial water, not a three-dimensional momentum calculation.
+
+## Shared control and tests
+
+Registered before calculation on 29 December 2026 UTC. Use the Sturgeon v2.1.3 source at d4fb95abab589f11f09d7b3989f2552fe0bf83df with the research files preserved by [the previous study](../bay_hybrid_20261228/reproduce.md), the guarded salt restart (`research_start.initialize`), projected branch control (`margin`), [source and input receipts](../bay_tidal_reach_20261228/receipts.json), and [archived experiments](../bay_hybrid_20261228/receipts.json). Hash each input and source, check the water arrays before and after and reproduce the guarded control exactly. Use only measurements through issue for the restart, excluding the eight evaluation stations. Preserve every interval, station and exclusion.
+
+Use six previously examined development starts in 2026. August 19, September 3, October 3, October 18 and November 2 start at 08 UTC for 336 hours. November 19 starts at 12 UTC for 332 hours. Historical forcing can include later reconstructions. Do not use the protected reserve. This is a replay, with no forecast, deployment or calibration decision.
+
+Pair observed specific conductance (µS/cm) on the unchanged 15-minute UTC grid. Score all 43 sites and the eight excluded sites separately. Require at least 24 pairs per station, start and interval. Use the full period, hours (0,48], (48,120], (120,240], (240,336], week two and day 14. Keep missing support explicit, including unavailable issue readings. Compare RMSE, MAE, bias and wins over holding the latest eligible pre-issue reading. Fit the 12.4206-hour lunar tide with the existing joint regression at 75% support. No shifting timestamps. A positive peak delay means the model peaks late.
+
+Use the [matched DSM2 QUAL archive](../salinity_matched_reference/README.md) only for October 3, October 18 and November 2, verifying all 53 receipts, raw predictions and common observed times. Score five days, week two and full length. Retain the seven-site prior benchmark plus its five-site sensitivity omitting Prisoners Point and Port Chicago. Emmaton's QUAL junction and branch sampling differ. Give their errors without adding that mismatch to a win count. Show magnitude and sensitivity to ±3% readings and the single most influential sample, without attributing that uncertainty to a manufacturer's specification.
+
+Use the six [fixed pairs](../bay_hybrid_20261228/sonde.py) of top and bottom daily means and ranges on September 4–5, October 4–5 and October 19–20. Score left-bank upper minus lower concentrations at both 07 and 08 UTC local-day boundaries, using [start,end) as in the earlier test. Require the correct sign and 0.5 to 2 times observed contrast in at least four of six days separately for range and mean at both clocks to support a vertical explanation. No hourly phase inference from extrema. The earlier bank, section and bend-memory results are development controls, not new validation.
+
+## Stop and decision rules
+
+Reject any altered water, changed clock or support, finite-volume accounting failure, negative or nonfinite concentration, or relative transport residual of 1e-6 or more. Retain full tracer storage, all openings and both end flows. Require identical flow forcing, which holds all four flow checks and reversal times unchanged. No replacement of a reported sensor with a better-fitting location.
+
+A candidate for additional research must reduce Emmaton RMSE on at least four starts over both the full period and week two, improve median MAE and both absolute tide errors with at least four fits, and pass the regional tests. No supported station error over 5% worse in any interval, fewer wins over holding in either group or higher mean or median relative RMSE over all or excluded sites on the full and second-week windows. Retain seven-site and five-site QUAL win counts and avoid higher mean matched RMSE for the full period and first five days. Require the vertical test above for a layering result. Reject negligible gains indistinguishable from the neutral control's largest change. No tuning to a failed case, application to other places, changes to production or use of protected cases.

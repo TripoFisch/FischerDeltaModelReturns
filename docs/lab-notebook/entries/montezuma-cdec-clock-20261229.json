@@ -1,0 +1,100 @@
+{
+  "id": "montezuma-cdec-clock-20261229",
+  "title": "Do the source records explain the summer shift at Collinsville?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "All 63,222 paired readings had matching values. The CSV labels were one hour ahead of JSON in summer. The stored conductivity clock was correct.",
+  "results": [
+    "All 32 warm-clock comparisons needed a 60-minute offset from JSON to CSV. The 16 November comparisons needed none. Observed stage, discharge and conductivity all followed this pattern. At Port Chicago every local NOAA check reproduced the same 11 GMT observations.",
+    "Across 16 supported comparisons 21,005 of 21,005 archived conductivity values matched JSON at zero offset. The November 19 Roaring River window had only 318 common samples and National Steel had none. Collinsville’s two programs had tidal conductivity phases within 14 minutes where supported.",
+    "Both Sturgeon ingestion paths already use JSON and a fixed UTC−8 interpretation. The new research gauge comparison used CSV. It needs a correction for the four summer starts. Do not alter the separate DWR gate-log clock based on this study."
+  ],
+  "physics": "The one-hour discrepancy comes from source formatting. A timing adjustment to simulated currents or salt would misrepresent the mechanism.",
+  "prediction": "This verifies label identity and support. The subsequent station comparison measures the effect of correcting the CSV clock.",
+  "decision": "Keep the existing JSON adapter, model history and conductivity archive unchanged. Preserve the initial CSV results alongside a new comparison on verified UTC instants.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked the two CDEC formats, the two historical observation archives and independent NOAA reference. Registered the station comparison again on verified timestamps."
+    }
+  ],
+  "question": "Is the one-hour jump shared by conductivity and flow, and do the current station times match the frozen records used for scoring?",
+  "method": [
+    "Check CDEC CSV, the model’s JSON format and the earlier archived conductivity on shared clocks. Compare a separate program at Collinsville and verify NOAA time conversion directly."
+  ],
+  "measured": [
+    "Require common timestamp support and a margin in exact value matches. Report clock and phase separately for discharge, stage and conductivity."
+  ],
+  "limitations": [
+    "A station record can carry incorrect timestamps through every format. Different solutions to data transport are station-specific. No regional clock change is allowed here."
+  ],
+  "reproduction": [
+    "The clock guide links the input readers and the exact source matching procedure. Use both private archives read-only. See the evidence for public query URLs and raw response checksums."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/cdec-clock-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Earlier test",
+      "path": "tools/validation/bay_montezuma_20261229/tide-clock-plan.md"
+    },
+    {
+      "label": "Gate inputs",
+      "path": "tools/validation/bay_montezuma_20261229/audit.json"
+    },
+    {
+      "label": "Clock evidence and reproduction",
+      "path": "tools/validation/bay_montezuma_20261229/clocks.md"
+    },
+    {
+      "label": "Source pairings, coverage, hashes and URLs",
+      "path": "tools/validation/bay_montezuma_20261229/clock-source-pairs.json"
+    },
+    {
+      "label": "Gauge timing test",
+      "path": "tools/validation/bay_montezuma_20261229/tide-gauges.json"
+    },
+    {
+      "label": "Acquire NOAA observations",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_port.py"
+    },
+    {
+      "label": "Acquire matching JSON and CSV",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_labels.py"
+    },
+    {
+      "label": "Compare labels to the archive",
+      "path": "tools/validation/bay_montezuma_20261229/compare_labels.py"
+    },
+    {
+      "label": "Compute water-level phase",
+      "path": "tools/validation/bay_montezuma_20261229/gate_clock.py"
+    },
+    {
+      "label": "Time and station helpers",
+      "path": "tools/validation/bay_montezuma_20261229/marsh.py"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "decker-exchange-20261229",
+  "title": "Which water reaches Emmaton when the tide turns?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "Two modeled weirs connect to Horseshoe Bend upstream of the pier. Splitting their salt inventories did not improve the pier’s salt peak.",
+  "question": "Can separate river and marsh sources survive a reversal around Decker Island long enough to matter at the bank?",
+  "method": [
+    "Inventory the existing Decker pools, activation, dimensions, weir locations and signed flow directions on 432, 433, 434, 494 and 495. Check the restored marsh connections and the mouths at both ends of the island against the mapped channel alignment. Do not create a second volume or treat a design width as surveyed geometry. Record changes in sign and competing inflows on actual five-minute hydraulic steps. Distinguish port flow from the actual tracer flux.",
+    "Test exchange using the existing Decker pool and its operating ports only when wet and active. If both ends connect to different nodes, divide the existing storage into two equal physical volumes for a maximum longitudinal separation bound. Each port exchanges only with its own volume. The volume difference determines a compensating internal flux, carrying donor salt. Mix the two volumes instantly as a null and compare weaker communication by exact, finite exchange over a tide using the same pooled volumes. A closed or missing port blocks the two-ended interpretation.",
+    "Two alternatives do not require pool reconfiguration. In the surveyed 495 six-stream model, first vary only the conveyance split with reach-average stage and then allow both area and conveyance to change. Interpolate connected cross-section fractions between the existing survey stages, clip and count out-of-envelope steps. Redistribute changes of area within each section using donor salt without changing total volume, fixed bends or either end flow. A frozen profile must reproduce the previous memory solution. Report the original section and independent left-bank layer diagnostics at unchanged distance.",
+    "For a split with unsupported dimensions or operation, report that result explicitly and use only the physically supported alternatives. Keep the full control network active. Original and restored cases must pass accounting checks. The former Decker main-channel time series ends before these six cases and cannot be verification."
+  ],
+  "measured": [
+    "Use six historical starts at 43 conductivity sites, eight excluded in initialization. Check five-day and longer errors on three paired QUAL dates. Compare six paired daily ranges and means under both clock definitions. See the frozen plan for sampling rules, support, vetoes and controls."
+  ],
+  "results": [
+    "The two openings at nodes 414 and 416 flowed in opposite directions on 46 to 204 five-minute steps out of 3,984 to 4,032 in each replay. The complete-mixing control reproduced all historical outputs.",
+    "The two-volume split and the alternative that damped the contrast over one lunar tide each worsened Emmaton in five of six runs. Both improved 102 station runs and worsened 61, but increased the average error in the eight excluded gauges.",
+    "Two alternatives varied the flow shares or both water and flow shares over the original zero-to-one-metre survey. Both missed the vertical and regional requirements. Most modeled stages were higher than the available geometric envelope.",
+    "All four retained 14 wins out of 21 against the nominal DSM2 archive. Small aggregate regressions were still visible under the matched competitor test."
+  ],
+  "limitations": [
+    "The older wetland at the north tip, a 2018 restoration and the hydraulic Decker pool may represent different areas. Crossing geometry alone cannot identify a source. No source impact may be claimed solely from the number of active incoming channels.",
+    "These development windows were examined previously. Historical forcing can include reconstructed values. No protected holdout or production change."
+  ],
+  "reproduction": [
+    "Use the study's reproduction guide and input receipt, with the original guarded water packages for complete replay. The observations and compact Emmaton predictions are sufficient to check individual readings after the public inputs are restored."
+  ],
+  "physics": "The trial reused the original pool and both weirs. Simultaneous opposite signs do not show that a single parcel crossed the island.",
+  "prediction": "The measured bank response remained wrong even though some other sites improved.",
+  "decision": "Keep the combined pool and the fixed research control. No deployment.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the physical hypothesis, controls and checks before calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the combined pool and the fixed research control. No deployment."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_decker_20261229/decker-exchange-plan.md"
+    },
+    {
+      "label": "Historical inputs",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Prior model and replay receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Study findings",
+      "path": "tools/validation/bay_decker_20261229/README.md"
+    },
+    {
+      "label": "Field evidence and limits",
+      "path": "tools/validation/bay_decker_20261229/field.md"
+    },
+    {
+      "label": "Network and station comparisons",
+      "path": "tools/validation/bay_decker_20261229/scores.md"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_decker_20261229/reproduce.md"
+    },
+    {
+      "label": "Source and output receipts",
+      "path": "tools/validation/bay_decker_20261229/receipts.json"
+    },
+    {
+      "label": "decker_io.py",
+      "path": "tools/validation/bay_decker_20261229/decker_io.py"
+    },
+    {
+      "label": "test_decker.py",
+      "path": "tools/validation/bay_decker_20261229/test_decker.py"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_decker_20261229/checks.txt"
+    },
+    {
+      "label": "evidence.py",
+      "path": "tools/validation/bay_decker_20261229/evidence.py"
+    },
+    {
+      "label": "evaluate.py",
+      "path": "tools/validation/bay_decker_20261229/evaluate.py"
+    },
+    {
+      "label": "run_decker.py",
+      "path": "tools/validation/bay_decker_20261229/run_decker.py"
+    },
+    {
+      "label": "terrain.py",
+      "path": "tools/validation/bay_decker_20261229/terrain.py"
+    },
+    {
+      "label": "decker_marsh.py",
+      "path": "tools/validation/bay_decker_20261229/decker_marsh.py"
+    },
+    {
+      "label": "shoreline.py",
+      "path": "tools/validation/bay_decker_20261229/shoreline.py"
+    },
+    {
+      "label": "engine.json",
+      "path": "tools/validation/bay_decker_20261229/engine.json"
+    },
+    {
+      "label": "aug19-inventory.json",
+      "path": "tools/validation/bay_decker_20261229/aug19-inventory.json"
+    },
+    {
+      "label": "sep03-inventory.json",
+      "path": "tools/validation/bay_decker_20261229/sep03-inventory.json"
+    },
+    {
+      "label": "oct03-inventory.json",
+      "path": "tools/validation/bay_decker_20261229/oct03-inventory.json"
+    },
+    {
+      "label": "oct18-inventory.json",
+      "path": "tools/validation/bay_decker_20261229/oct18-inventory.json"
+    },
+    {
+      "label": "nov02-inventory.json",
+      "path": "tools/validation/bay_decker_20261229/nov02-inventory.json"
+    },
+    {
+      "label": "nov19-inventory.json",
+      "path": "tools/validation/bay_decker_20261229/nov19-inventory.json"
+    },
+    {
+      "label": "aug19-stage.npz",
+      "path": "tools/validation/bay_decker_20261229/aug19-stage.npz"
+    },
+    {
+      "label": "sep03-stage.npz",
+      "path": "tools/validation/bay_decker_20261229/sep03-stage.npz"
+    },
+    {
+      "label": "oct03-stage.npz",
+      "path": "tools/validation/bay_decker_20261229/oct03-stage.npz"
+    },
+    {
+      "label": "oct18-stage.npz",
+      "path": "tools/validation/bay_decker_20261229/oct18-stage.npz"
+    },
+    {
+      "label": "nov02-stage.npz",
+      "path": "tools/validation/bay_decker_20261229/nov02-stage.npz"
+    },
+    {
+      "label": "nov19-stage.npz",
+      "path": "tools/validation/bay_decker_20261229/nov19-stage.npz"
+    },
+    {
+      "label": "marsh-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/marsh-decisions.json"
+    },
+    {
+      "label": "marsh-scores.json",
+      "path": "tools/validation/bay_decker_20261229/marsh-scores.json"
+    },
+    {
+      "label": "marsh-effects.json",
+      "path": "tools/validation/bay_decker_20261229/marsh-effects.json"
+    },
+    {
+      "label": "marsh-paired.json",
+      "path": "tools/validation/bay_decker_20261229/marsh-paired.json"
+    },
+    {
+      "label": "marsh-qual.json",
+      "path": "tools/validation/bay_decker_20261229/marsh-qual.json"
+    },
+    {
+      "label": "margin-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/margin-decisions.json"
+    },
+    {
+      "label": "margin-scores.json",
+      "path": "tools/validation/bay_decker_20261229/margin-scores.json"
+    },
+    {
+      "label": "margin-effects.json",
+      "path": "tools/validation/bay_decker_20261229/margin-effects.json"
+    },
+    {
+      "label": "margin-paired.json",
+      "path": "tools/validation/bay_decker_20261229/margin-paired.json"
+    },
+    {
+      "label": "margin-qual.json",
+      "path": "tools/validation/bay_decker_20261229/margin-qual.json"
+    },
+    {
+      "label": "margin-contrast.json",
+      "path": "tools/validation/bay_decker_20261229/margin-contrast.json"
+    }
+  ]
+}

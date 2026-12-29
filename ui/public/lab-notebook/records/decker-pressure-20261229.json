@@ -1,0 +1,136 @@
+{
+  "id": "decker-pressure-20261229",
+  "title": "Can a density front push salt across Horseshoe Bend?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "The tested density-driven currents barely changed the tidal errors and did not reproduce a single paired daily range contrast.",
+  "question": "Could lateral differences in density drive opposing currents near the bed and surface, changing the tide at the Emmaton pier?",
+  "method": [
+    "Use the grouped six-stream bend-memory control in reach 495 at the original matched channel distance. Keep the original section sampling for the whole-network score. Record upper, lower and mean left-bank predictions as separate diagnostics. A flat-density run must reproduce the existing memory solution. Require a neutral area-only partition within 1e-5 µS/cm.",
+    "Use the existing conversion from conductance to practical salinity and density at common temperature. At each interface between adjacent strips, take the difference in hydrostatic pressure forces at one-quarter and three-quarters depth, removing the depth mean. The resulting upper acceleration toward denser water is g H Δρ̄ / (4 ρ₀ Δy), with opposite acceleration below. Depth H is the section average, ρ₀ = 1000 kg/m³, Δy is one third of section width and ρ̄ the local mean density of both halves.",
+    "Drive a closed, volume-conserving circulation around the four adjacent cells. Integrate linear friction implicitly over each five-minute step with relaxation time H/u*. Retain bend circulation, vertical and lateral diffusion. Test two alternatives. First use stable vertical damping with conservative adjustment for an inverted water column, keeping the new circulation. Second remove bend circulation and retain the density-driven circulation plus original diffusion to isolate competing lateral forces. A density-blind numerical control must recover the original outcome.",
+    "Report contrast, the peak inferred transverse velocity and section conservation alongside all original-target scores. Reject an unbounded or density-unstable mechanism even for an apparent improvement. Repeat controls for a density gradient with reversed sign and a uniform tracer."
+  ],
+  "measured": [
+    "Use six historical starts at 43 conductivity sites, eight excluded in initialization. Check five-day and longer errors on three paired QUAL dates. Compare six paired daily ranges and means under both clock definitions. See the frozen plan for sampling rules, support, vetoes and controls."
+  ],
+  "results": [
+    "Adding lateral pressure to the bend model lowered Emmaton’s full-period error by a median paired 0.0595% relative to the single section, but lost to the existing six-stream control on all six starts. Peak added transverse velocity stayed below 0.0136 m/s.",
+    "Stability-dependent mixing also lost to the six-stream control six times. Removing bend circulation won four out of six comparisons to that control. No variant met either the regional rule or the signed daily layer criterion under either clock.",
+    "All three kept 14 of 21 nominal and 10 of 15 narrower full-period QUAL wins. The held-reading count stayed 96 out of 231. Unchanged win counts masked increases in the average errors."
+  ],
+  "limitations": [
+    "Observations at Suisun Cutoff support a possible mechanism. They do not establish lateral density fronts at Emmaton. These are reduced tracer experiments with fixed axial water, not a three-dimensional momentum calculation.",
+    "These development windows were examined previously. Historical forcing can include reconstructed values. No protected holdout or production change."
+  ],
+  "reproduction": [
+    "Use the study's reproduction guide and input receipt, with the original guarded water packages for complete replay. The observations and compact Emmaton predictions are sufficient to check individual readings after the public inputs are restored."
+  ],
+  "physics": "Two closed circulation loops transferred a conserved inventory between strips. No field evidence fixes the local lateral gradient at this pier.",
+  "prediction": "All three missed the size and sign criteria for the vertical difference. None improved the network enough.",
+  "decision": "Reject these pressure-only explanations of the pier error. Keep the static control.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the physical hypothesis, controls and checks before calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject these pressure-only explanations of the pier error. Keep the static control."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_decker_20261229/decker-pressure-plan.md"
+    },
+    {
+      "label": "Historical inputs",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Prior model and replay receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Study findings",
+      "path": "tools/validation/bay_decker_20261229/README.md"
+    },
+    {
+      "label": "Field evidence and limits",
+      "path": "tools/validation/bay_decker_20261229/field.md"
+    },
+    {
+      "label": "Network and station comparisons",
+      "path": "tools/validation/bay_decker_20261229/scores.md"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_decker_20261229/reproduce.md"
+    },
+    {
+      "label": "Source and output receipts",
+      "path": "tools/validation/bay_decker_20261229/receipts.json"
+    },
+    {
+      "label": "decker_io.py",
+      "path": "tools/validation/bay_decker_20261229/decker_io.py"
+    },
+    {
+      "label": "test_decker.py",
+      "path": "tools/validation/bay_decker_20261229/test_decker.py"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_decker_20261229/checks.txt"
+    },
+    {
+      "label": "evidence.py",
+      "path": "tools/validation/bay_decker_20261229/evidence.py"
+    },
+    {
+      "label": "evaluate.py",
+      "path": "tools/validation/bay_decker_20261229/evaluate.py"
+    },
+    {
+      "label": "run_decker.py",
+      "path": "tools/validation/bay_decker_20261229/run_decker.py"
+    },
+    {
+      "label": "transverse.py",
+      "path": "tools/validation/bay_decker_20261229/transverse.py"
+    },
+    {
+      "label": "pier-contrast.json",
+      "path": "tools/validation/bay_decker_20261229/pier-contrast.json"
+    },
+    {
+      "label": "pressure-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/pressure-decisions.json"
+    },
+    {
+      "label": "pressure-scores.json",
+      "path": "tools/validation/bay_decker_20261229/pressure-scores.json"
+    },
+    {
+      "label": "pressure-effects.json",
+      "path": "tools/validation/bay_decker_20261229/pressure-effects.json"
+    },
+    {
+      "label": "pressure-paired.json",
+      "path": "tools/validation/bay_decker_20261229/pressure-paired.json"
+    },
+    {
+      "label": "pressure-qual.json",
+      "path": "tools/validation/bay_decker_20261229/pressure-qual.json"
+    },
+    {
+      "label": "pressure-contrast.json",
+      "path": "tools/validation/bay_decker_20261229/pressure-contrast.json"
+    }
+  ]
+}

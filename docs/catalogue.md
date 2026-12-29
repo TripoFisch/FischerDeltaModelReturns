@@ -237,6 +237,24 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_current_diagnosis/RESULTS.md`](../tools/validation/bay_current_diagnosis/RESULTS.md)
 - [`tools/validation/bay_current_diagnosis/basis-followup.md`](../tools/validation/bay_current_diagnosis/basis-followup.md)
 
+## Validation archive / bay_decker_20261229
+
+- [`tools/validation/bay_decker_20261229/README.md`](../tools/validation/bay_decker_20261229/README.md)
+- [`tools/validation/bay_decker_20261229/clock.md`](../tools/validation/bay_decker_20261229/clock.md)
+- [`tools/validation/bay_decker_20261229/decker-banks-plan.md`](../tools/validation/bay_decker_20261229/decker-banks-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-counterflow-plan.md`](../tools/validation/bay_decker_20261229/decker-counterflow-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-exchange-plan.md`](../tools/validation/bay_decker_20261229/decker-exchange-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-floodline-plan.md`](../tools/validation/bay_decker_20261229/decker-floodline-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-front-plan.md`](../tools/validation/bay_decker_20261229/decker-front-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-mouth-plan.md`](../tools/validation/bay_decker_20261229/decker-mouth-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-pier-plan.md`](../tools/validation/bay_decker_20261229/decker-pier-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-position-plan.md`](../tools/validation/bay_decker_20261229/decker-position-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-pressure-plan.md`](../tools/validation/bay_decker_20261229/decker-pressure-plan.md)
+- [`tools/validation/bay_decker_20261229/decker-timestamp-plan.md`](../tools/validation/bay_decker_20261229/decker-timestamp-plan.md)
+- [`tools/validation/bay_decker_20261229/field.md`](../tools/validation/bay_decker_20261229/field.md)
+- [`tools/validation/bay_decker_20261229/reproduce.md`](../tools/validation/bay_decker_20261229/reproduce.md)
+- [`tools/validation/bay_decker_20261229/scores.md`](../tools/validation/bay_decker_20261229/scores.md)
+
 ## Validation archive / bay_delta_signal_20261228
 
 - [`tools/validation/bay_delta_signal_20261228/README.md`](../tools/validation/bay_delta_signal_20261228/README.md)
@@ -705,10 +723,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 ## Validation archive / bay_montezuma_20261229
 
+- [`tools/validation/bay_montezuma_20261229/cdec-clock-plan.md`](../tools/validation/bay_montezuma_20261229/cdec-clock-plan.md)
+- [`tools/validation/bay_montezuma_20261229/clocks.md`](../tools/validation/bay_montezuma_20261229/clocks.md)
 - [`tools/validation/bay_montezuma_20261229/flow-direction-plan.md`](../tools/validation/bay_montezuma_20261229/flow-direction-plan.md)
 - [`tools/validation/bay_montezuma_20261229/gate-audit-plan.md`](../tools/validation/bay_montezuma_20261229/gate-audit-plan.md)
+- [`tools/validation/bay_montezuma_20261229/gate-bank-plan.md`](../tools/validation/bay_montezuma_20261229/gate-bank-plan.md)
+- [`tools/validation/bay_montezuma_20261229/gate-geometry-plan.md`](../tools/validation/bay_montezuma_20261229/gate-geometry-plan.md)
+- [`tools/validation/bay_montezuma_20261229/lock-passage-plan.md`](../tools/validation/bay_montezuma_20261229/lock-passage-plan.md)
 - [`tools/validation/bay_montezuma_20261229/national-steel-plan.md`](../tools/validation/bay_montezuma_20261229/national-steel-plan.md)
 - [`tools/validation/bay_montezuma_20261229/operations.md`](../tools/validation/bay_montezuma_20261229/operations.md)
+- [`tools/validation/bay_montezuma_20261229/replay-guide.md`](../tools/validation/bay_montezuma_20261229/replay-guide.md)
+- [`tools/validation/bay_montezuma_20261229/station-recheck-plan.md`](../tools/validation/bay_montezuma_20261229/station-recheck-plan.md)
+- [`tools/validation/bay_montezuma_20261229/tide-clock-plan.md`](../tools/validation/bay_montezuma_20261229/tide-clock-plan.md)
 
 ## Validation archive / bay_nearshore_current_contest
 
@@ -751,10 +777,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 ## Validation archive / bay_reaches_20261229
 
+- [`tools/validation/bay_reaches_20261229/delta-clock-attribution-plan.md`](../tools/validation/bay_reaches_20261229/delta-clock-attribution-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-dst-reconstruction-plan.md`](../tools/validation/bay_reaches_20261229/delta-dst-reconstruction-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-late-archive-plan.md`](../tools/validation/bay_reaches_20261229/delta-late-archive-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-minimum-availability-plan.md`](../tools/validation/bay_reaches_20261229/delta-minimum-availability-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-restored-verification-plan.md`](../tools/validation/bay_reaches_20261229/delta-restored-verification-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-start-uncertainty-plan.md`](../tools/validation/bay_reaches_20261229/delta-start-uncertainty-plan.md)
 - [`tools/validation/bay_reaches_20261229/reproduce.md`](../tools/validation/bay_reaches_20261229/reproduce.md)
+- [`tools/validation/bay_reaches_20261229/sherman-branch-front-plan.md`](../tools/validation/bay_reaches_20261229/sherman-branch-front-plan.md)
+- [`tools/validation/bay_reaches_20261229/sherman-fork-plan.md`](../tools/validation/bay_reaches_20261229/sherman-fork-plan.md)
 - [`tools/validation/bay_reaches_20261229/sherman-habitat-plan.md`](../tools/validation/bay_reaches_20261229/sherman-habitat-plan.md)
+- [`tools/validation/bay_reaches_20261229/sherman-mouth-width-plan.md`](../tools/validation/bay_reaches_20261229/sherman-mouth-width-plan.md)
 - [`tools/validation/bay_reaches_20261229/sherman-pumping-plan.md`](../tools/validation/bay_reaches_20261229/sherman-pumping-plan.md)
 - [`tools/validation/bay_reaches_20261229/sherman-route-label-plan.md`](../tools/validation/bay_reaches_20261229/sherman-route-label-plan.md)
+- [`tools/validation/bay_reaches_20261229/verification.md`](../tools/validation/bay_reaches_20261229/verification.md)
 
 ## Validation archive / bay_sacramento_20261227
 

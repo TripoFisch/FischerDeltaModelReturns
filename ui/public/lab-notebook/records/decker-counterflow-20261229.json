@@ -1,0 +1,155 @@
+{
+  "id": "decker-counterflow-20261229",
+  "title": "Could deep salt travel upstream under an outgoing surface current?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "The simulated deep current opposed the surface current on two of 78 complete tidal days. The extra circulation did not improve the pier’s predicted salt response.",
+  "question": "Does a longitudinal density difference drive enough opposing flow in Horseshoe Bend to produce the observed layer contrast?",
+  "method": [
+    "A historical DSM2 review describes occasional opposite residual currents near Emmaton. Test an axial forcing independently of the earlier cross-channel pressure experiment. Preserve all existing grouped memory channels and all endpoint and substep flux balances. Use the model's current conductance before the step, converted to practical salinity and density at common temperature. No observation enters the momentum calculation.",
+    "Take a centered finite-reach pressure difference between first and last axial cell centres. With equal half-depths use upper acceleration g H (ρlast − ρfirst) / (4 ρ₀ Δx) and opposite bed acceleration. Dampen the current with H/u* using each section's Manning velocity scale on the combined through and previous exchange velocity. Use a backward linear friction step on the old coefficient. Apply a spatially constant discharge adjustment with opposite signs at the two depths and the same adjustment at each end of the reach. A density-blind control must reproduce grouped memory exactly.",
+    "Test a section-wide density gradient and depth first. Alternative one uses the three separate strips' depths, fluxes and gradients. Alternative two combines independent strip gradients with the earlier stable-density vertical damping and adjustment for heavy water over light water. Leave bend circulation unchanged. Compare bank layer signs at both clocks and the whole network at the original section. Record the frequency and magnitude of opposite whole upper and lower instantaneous flows and 25-hour mean flows, as well as each layer's end continuity. Reject any change in combined water, adjusted discharge divergence above 1e-8 m³/s or fewer than four whole-period wins against the static memory calculation."
+  ],
+  "measured": [
+    "Use six historical starts at 43 conductivity sites, eight excluded in initialization. Check five-day and longer errors on three paired QUAL dates. Compare six paired daily ranges and means under both clock definitions. See the frozen plan for sampling rules, support, vetoes and controls."
+  ],
+  "results": [
+    "A single gradient, separate gradients for the three channel strips and separate gradients with density-dependent vertical mixing all produced opposing 25-hour layer discharges in the same two blocks, one on the 3 October run and one on 2 November. The largest added speed was 0.0135 m/s. The whole-section fluxes balanced to 1.43 × 10⁻¹⁴ m³/s.",
+    "Full-period median paired RMSE changes relative to a single section were −0.0562%, −0.0559% and −0.0341%. The static six-stream control achieved −0.0607%. Each new variant lost to that control on all six starts.",
+    "No signed mean or range contrast came within a factor of two on any of the six paired days at either clock convention. The regional and competitor checks did not support promotion."
+  ],
+  "limitations": [
+    "Historical measurements in the river motivate a test. The pressure estimate is a reduced two-layer sensitivity and may differ from local currents at the side-arm pier. Counterflow counts are not a proxy for predictive skill.",
+    "These development windows were examined previously. Historical forcing can include reconstructed values. No protected holdout or production change."
+  ],
+  "reproduction": [
+    "Use the study's reproduction guide and input receipt, with the original guarded water packages for complete replay. The observations and compact Emmaton predictions are sufficient to check individual readings after the public inputs are restored."
+  ],
+  "physics": "The effect is small and infrequent in this modeled branch. Measured residual shear elsewhere in the river does not verify a current at the pier.",
+  "prediction": "None met the registered four-win requirement against the six-stream control.",
+  "decision": "Reject the three tested density-driven axial adjustments. Retain the original research control.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the physical hypothesis, controls and checks before calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject the three tested density-driven axial adjustments. Retain the original research control."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_decker_20261229/decker-counterflow-plan.md"
+    },
+    {
+      "label": "Historical inputs",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Prior model and replay receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Study findings",
+      "path": "tools/validation/bay_decker_20261229/README.md"
+    },
+    {
+      "label": "Field evidence and limits",
+      "path": "tools/validation/bay_decker_20261229/field.md"
+    },
+    {
+      "label": "Network and station comparisons",
+      "path": "tools/validation/bay_decker_20261229/scores.md"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_decker_20261229/reproduce.md"
+    },
+    {
+      "label": "Source and output receipts",
+      "path": "tools/validation/bay_decker_20261229/receipts.json"
+    },
+    {
+      "label": "decker_io.py",
+      "path": "tools/validation/bay_decker_20261229/decker_io.py"
+    },
+    {
+      "label": "test_decker.py",
+      "path": "tools/validation/bay_decker_20261229/test_decker.py"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_decker_20261229/checks.txt"
+    },
+    {
+      "label": "evidence.py",
+      "path": "tools/validation/bay_decker_20261229/evidence.py"
+    },
+    {
+      "label": "evaluate.py",
+      "path": "tools/validation/bay_decker_20261229/evaluate.py"
+    },
+    {
+      "label": "run_decker.py",
+      "path": "tools/validation/bay_decker_20261229/run_decker.py"
+    },
+    {
+      "label": "counterflow.py",
+      "path": "tools/validation/bay_decker_20261229/counterflow.py"
+    },
+    {
+      "label": "pier-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/pier-decisions.json"
+    },
+    {
+      "label": "aug19-axial.json",
+      "path": "tools/validation/bay_decker_20261229/aug19-axial.json"
+    },
+    {
+      "label": "oct03-axial.json",
+      "path": "tools/validation/bay_decker_20261229/oct03-axial.json"
+    },
+    {
+      "label": "nov02-axial.json",
+      "path": "tools/validation/bay_decker_20261229/nov02-axial.json"
+    },
+    {
+      "label": "nov02-separate.json",
+      "path": "tools/validation/bay_decker_20261229/nov02-separate.json"
+    },
+    {
+      "label": "nov02-stratified.json",
+      "path": "tools/validation/bay_decker_20261229/nov02-stratified.json"
+    },
+    {
+      "label": "counter-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/counter-decisions.json"
+    },
+    {
+      "label": "counter-scores.json",
+      "path": "tools/validation/bay_decker_20261229/counter-scores.json"
+    },
+    {
+      "label": "counter-effects.json",
+      "path": "tools/validation/bay_decker_20261229/counter-effects.json"
+    },
+    {
+      "label": "counter-paired.json",
+      "path": "tools/validation/bay_decker_20261229/counter-paired.json"
+    },
+    {
+      "label": "counter-qual.json",
+      "path": "tools/validation/bay_decker_20261229/counter-qual.json"
+    },
+    {
+      "label": "counter-contrast.json",
+      "path": "tools/validation/bay_decker_20261229/counter-contrast.json"
+    }
+  ]
+}

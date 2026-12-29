@@ -1,0 +1,84 @@
+{
+  "id": "montezuma-gate-geometry-20261229",
+  "title": "Does the mapped waterway put the two monitors where the solver samples them?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The drawn monitor is close to the right place. The hydraulic gate itself sits roughly 78 metres too far into the marsh on the mapped axis.",
+  "results": [
+    "The 2026 state table identifies MSL with S71. An earlier field evaluation puts S71 downstream. The CDEC coordinate falls 58 m northwest of the photographed gate line, while the axis location of the historical gauge sample falls 67 m northwest. Those side assignments survive a 10 m location shift.",
+    "The 512–513 link is farther northwest, about 78 m from the same line. So the modeled sample is 30 m before the hydraulic gate even though its point on a map appears downstream. The station projects just 8 m along the axis from the original mapped distance. The pin itself is 39 m off the centerline.",
+    "National Steel lies 24 m along the 9.17 km axis from its assumed observation distance. Its pin is 51 m from the axis near the bank of a bend. At +1 m NAVD88, the terrain gives a connected width of 95 m and area of 415 m² at the projection. The corresponding modeled observation section has 100 m and 409 m² on the same terrain."
+  ],
+  "physics": "The physical order of monitor and gate is inconsistent with the hydraulic linkage. A historical field description and the aerial image both favor the downstream side. The precise present intake depth remains unknown.",
+  "prediction": "The geometry test used no error scores.",
+  "decision": "Keep the published model and station mapping intact while comparing both sides in the hydraulic replay. Treat the gate location as a separate issue from the meter’s position.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Compared the geographic position with the hydraulic ordering before deciding whether to move a monitor."
+    }
+  ],
+  "question": "Does the path along Montezuma Slough support the gate and National Steel monitoring positions independently of model error?",
+  "method": [
+    "Cross-check the CDEC coordinates with the 2022 aerial view, mapped axes and connected elevation sections. Include the location of the structural gate line and the two rule measurement locations."
+  ],
+  "measured": [
+    "Report axis lengths, station offsets, alignment along the channel, support for the sensor side, and connected wet area at a consistent reference elevation."
+  ],
+  "limitations": [
+    "A 10 m raster cannot resolve the structure or certify sensor depth. Satellite imagery identifies open water and infrastructure but cannot indicate salt, discharge or operation."
+  ],
+  "reproduction": [
+    "In the prior Bay hybrid environment, set MC and the study path as in the operations guide. Run python -Bu gate_map.py after gate_audit.py with the pinned terrain and axis archives under RESEARCH/input. The pixel positions and source links are in the plan and the geographic receipt."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/gate-geometry-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Previous geometry code",
+      "path": "tools/validation/bay_hybrid_20261228/west_geometry.py"
+    },
+    {
+      "label": "Gate audit",
+      "path": "tools/validation/bay_montezuma_20261229/audit.json"
+    },
+    {
+      "label": "Operations guide",
+      "path": "tools/validation/bay_montezuma_20261229/operations.md"
+    },
+    {
+      "label": "Gate reach checks",
+      "path": "tools/validation/bay_montezuma_20261229/gate_map.py"
+    },
+    {
+      "label": "Survey and location results",
+      "path": "tools/validation/bay_montezuma_20261229/gate-map.json"
+    },
+    {
+      "label": "Axis import",
+      "path": "tools/validation/bay_tidal_reach_20261228/flow_truth.py"
+    }
+  ]
+}

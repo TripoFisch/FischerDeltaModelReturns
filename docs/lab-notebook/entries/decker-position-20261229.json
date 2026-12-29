@@ -1,0 +1,135 @@
+{
+  "id": "decker-position-20261229",
+  "title": "Can we resolve a one-and-a-half metre correction at a river pier?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "The nominal improvement survived both conductivity offsets and the single-reading check. It failed the spatial check.",
+  "question": "Does the direction of the nominal pier improvement survive the uncertainty in the sampling position and readings?",
+  "method": [
+    "The registered pier study moved the modeled sampler by 1.584 m on the directed axis. It lowered the full-run error at all six starts. Challenge that result before making a recommendation. Keep the original and the DWR registry point fixed. As a sensitivity only, move a hypothetical mount 5 physical metres either way along the axis, half of one terrain pixel. The probes' true location uncertainty is unknown. No offset is a candidate for deployment.",
+    "Map both bounds to hydraulic metres with the same reach fraction and do not cross a cell centre. Reconstruct the samples from the original two interpolation results only when both bounds remain inside that same linear stencil. Confirm against an independent solver extraction for the August start on the research guest. Otherwise recompute every start with the direct operator. No capitalizing on a nearby station. The full seven-window score and three matching QUAL dates stay fixed.",
+    "Challenge the fixed registered point separately by scaling the observed series to 97% and 103% of the original and leaving out the single most influential sample. Preserve the raw scores. Count full-start and second-week improvement under each stress. Require at least four gains under every location and measurement perturbation to claim a resolved gain. A failure indicates a sensitivity limit, not permission to move the gauge after looking."
+  ],
+  "measured": [
+    "Use six historical starts at 43 conductivity sites, eight excluded in initialization. Check five-day and longer errors on three paired QUAL dates. Compare six paired daily ranges and means under both clock definitions. See the frozen plan for sampling rules, support, vetoes and controls."
+  ],
+  "results": [
+    "Moving the test location five physical metres upstream of the registry point gave six gains in six full records and five second-week gains. Moving it five metres downstream gave zero full gains and one second-week gain.",
+    "Scaling every observation to 97% or 103% of its original value and omitting the most influential pair each retained six nominal improvements and five in week two.",
+    "The August reconstruction agreed with a direct solver sample within 6.83 × 10⁻¹³ µS/cm. All three paired competitor dates retain their original measurements and predictions outside Emmaton."
+  ],
+  "limitations": [
+    "This test challenges an apparent improvement after seeing the nominal result. The scenarios are sensitivities, not field calibration limits or a distribution of instrument uncertainty.",
+    "These development windows were examined previously. Historical forcing can include reconstructed values. No protected holdout or production change."
+  ],
+  "reproduction": [
+    "Use the study's reproduction guide and input receipt, with the original guarded water packages for complete replay. The observations and compact Emmaton predictions are sufficient to check individual readings after the public inputs are restored."
+  ],
+  "physics": "Both location bounds fall inside the same originally sampled cell-centre interval. Half a pixel tests sensitivity, not the survey accuracy of the mount.",
+  "prediction": "The sign changes on a smaller distance than one terrain pixel.",
+  "decision": "Keep the previous sampling position. The nominal improvement is smaller than the uncertainty from the location test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the physical hypothesis, controls and checks before calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the previous sampling position. The nominal improvement is smaller than the uncertainty from the location test."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_decker_20261229/decker-position-plan.md"
+    },
+    {
+      "label": "Historical inputs",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Prior model and replay receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Study findings",
+      "path": "tools/validation/bay_decker_20261229/README.md"
+    },
+    {
+      "label": "Field evidence and limits",
+      "path": "tools/validation/bay_decker_20261229/field.md"
+    },
+    {
+      "label": "Network and station comparisons",
+      "path": "tools/validation/bay_decker_20261229/scores.md"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_decker_20261229/reproduce.md"
+    },
+    {
+      "label": "Source and output receipts",
+      "path": "tools/validation/bay_decker_20261229/receipts.json"
+    },
+    {
+      "label": "decker_io.py",
+      "path": "tools/validation/bay_decker_20261229/decker_io.py"
+    },
+    {
+      "label": "test_decker.py",
+      "path": "tools/validation/bay_decker_20261229/test_decker.py"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_decker_20261229/checks.txt"
+    },
+    {
+      "label": "evidence.py",
+      "path": "tools/validation/bay_decker_20261229/evidence.py"
+    },
+    {
+      "label": "evaluate.py",
+      "path": "tools/validation/bay_decker_20261229/evaluate.py"
+    },
+    {
+      "label": "run_decker.py",
+      "path": "tools/validation/bay_decker_20261229/run_decker.py"
+    },
+    {
+      "label": "position.py",
+      "path": "tools/validation/bay_decker_20261229/position.py"
+    },
+    {
+      "label": "stencil.json",
+      "path": "tools/validation/bay_decker_20261229/stencil.json"
+    },
+    {
+      "label": "pier-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/pier-decisions.json"
+    },
+    {
+      "label": "position-decisions.json",
+      "path": "tools/validation/bay_decker_20261229/position-decisions.json"
+    },
+    {
+      "label": "position-scores.json",
+      "path": "tools/validation/bay_decker_20261229/position-scores.json"
+    },
+    {
+      "label": "position-effects.json",
+      "path": "tools/validation/bay_decker_20261229/position-effects.json"
+    },
+    {
+      "label": "position-paired.json",
+      "path": "tools/validation/bay_decker_20261229/position-paired.json"
+    },
+    {
+      "label": "position-qual.json",
+      "path": "tools/validation/bay_decker_20261229/position-qual.json"
+    }
+  ]
+}
