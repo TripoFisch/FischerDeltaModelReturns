@@ -1,7 +1,7 @@
 """Fail closed unless release source bytes belong to a commit already on main.
 
 Uses public GitHub metadata only: a pinned main ref, one ancestry comparison,
-and one recursive tree. Optional read-only GitHub token raises API rate limits
+and complete trees. Optional read-only GitHub token raises API rate limits
 without altering main-ancestry or blob checks; no per-file requests or bypass switch.
 Archive deployments and Git checkouts are checked against the same blob hashes.
 """
@@ -19,6 +19,9 @@ import urllib.request
 REPOSITORY = "TripoFisch/FischerDeltaModelReturns"
 API = "https://api.github.com/repos/" + REPOSITORY
 MAX_RESPONSE = 16_000_000
+MAX_TREE_RESPONSE = 48 * 1024 * 1024
+MAX_TREE_REQUESTS = 48
+MAX_TREE_ENTRIES = 300_000
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 
 
@@ -39,6 +42,8 @@ def github_token():
 
 
 def get_json(endpoint):
+    # Only the complete file inventory for a pinned commit needs the larger bound.
+    limit = MAX_TREE_RESPONSE if re.fullmatch(r"/git/trees/[0-9a-f]{40}\?recursive=1", endpoint) else MAX_RESPONSE
     headers = {
         "User-Agent": "fdmr-main-deployment-guard",
         "Accept": "application/vnd.github+json",
@@ -49,10 +54,51 @@ def get_json(endpoint):
         headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(API + endpoint, headers=headers)
     with urllib.request.urlopen(request, timeout=20) as response:
-        data = response.read(MAX_RESPONSE + 1)
-    if len(data) > MAX_RESPONSE:
+        data = response.read(limit + 1)
+    if len(data) > limit:
         raise ValueError("GitHub release metadata exceeds the bounded response size")
     return json.loads(data)
+
+
+def complete_tree(commit, fetch):
+    """Discard partial listings. Split only a pinned tree that GitHub truncated."""
+    pending = [("", commit)]
+    requests = entries = 0
+    while pending:
+        prefix, sha = pending.pop()
+        for recursive in (True, False):
+            requests += 1
+            if requests > MAX_TREE_REQUESTS:
+                raise ValueError("Source tree exceeds request budget")
+            endpoint = f"/git/trees/{sha}" + ("?recursive=1" if recursive else "")
+            page = fetch(endpoint)
+            # GitHub echoes the exact commit or tree requested in the URL.
+            if page.get("sha") != sha:
+                raise ValueError("Cannot establish complete source tree identity")
+            if page.get("truncated") is False:
+                break
+            if page.get("truncated") is not True or not recursive:
+                raise ValueError("A complete source tree is required")
+        items = page.get("tree")
+        if not isinstance(items, list) or not items:
+            raise ValueError("A complete, nonempty source tree is required")
+        entries += len(items)
+        if entries > MAX_TREE_ENTRIES:
+            raise ValueError("Source tree exceeds entry budget")
+        children = set()
+        for item in items:
+            name = item["path"]
+            if not recursive and "/" in name:
+                raise ValueError("Unexpected nested path in direct source tree")
+            if name in children or not name or name in (".", "..") or name.startswith("/"):
+                raise ValueError("Unsafe path or duplicate in source tree")
+            children.add(name)
+            if item["type"] == "tree":
+                if item.get("mode") != "040000" or not SHA.fullmatch(item.get("sha", "")):
+                    raise ValueError("Invalid source subtree")
+                if not recursive:
+                    pending.append((prefix + name + "/", item["sha"]))
+            yield {**item, "path": prefix + name}
 
 
 def release_tree(commit, fetch=None):
@@ -69,11 +115,8 @@ def release_tree(commit, fetch=None):
             or comparison.get("base_commit", {}).get("sha") != commit
             or comparison.get("merge_base_commit", {}).get("sha") != commit):
         raise ValueError("Source commit is not an exact ancestor of pinned GitHub main")
-    tree = fetch(f"/git/trees/{commit}?recursive=1")
-    if tree.get("truncated") is not False or not tree.get("tree"):
-        raise ValueError("A complete, nonempty source tree is required")
     blobs = {}
-    for item in tree["tree"]:
+    for item in complete_tree(commit, fetch):
         name = item["path"]
         path = PurePosixPath(name)
         if (not name or path.is_absolute() or ".." in path.parts or "\\" in name

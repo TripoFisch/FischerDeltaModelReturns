@@ -3,7 +3,7 @@ from urllib.parse import urlencode
 from datetime import datetime,timezone
 import json
 
-from tp_map_sources import WORK,collect
+from tp_map_sources import WORK
 from axis_orthophotos import SERVICE
 from marsh import HERE,sha,save
 

@@ -1,7 +1,7 @@
 """Challenge only the information known at launch."""
 
 from pathlib import Path
-import os, sys, json
+import os, sys
 from unittest.mock import patch
 import numpy as np
 import clock_trial_bay as base

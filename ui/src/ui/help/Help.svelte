@@ -223,6 +223,7 @@
     <span class="here">{t("help_title")}</span>
     <a href={page("validation/")}>{t("review_nav")}</a>
     <a href={page("editor/")}>{t("editor_nav")}</a>
+    <a href="https://tripofisch.com/privacy/" rel="privacy-policy" title={t("privacy_about")}>{t("privacy_nav")}</a>
     <span class="regions">
       {#each regions as [id, name]}
         <a href={regionLink(id)} class:on={id === region} title={name}>{name.split(",")[0]}</a>

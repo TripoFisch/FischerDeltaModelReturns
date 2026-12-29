@@ -1,8 +1,7 @@
 """Windowed gauge requests and count-only survey service preflight."""
 from urllib.parse import urlencode
 from datetime import datetime,timezone
-from zoneinfo import ZoneInfo
-from tp_hydro_sources import collect,DATA,LAYERS,SURVEY,ROOT
+from tp_hydro_sources import collect,DATA,LAYERS,SURVEY
 from discovery_fetch import CLOCK,CIVIL
 
 def stage():

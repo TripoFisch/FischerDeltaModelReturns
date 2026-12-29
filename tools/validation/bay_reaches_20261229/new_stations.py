@@ -1,8 +1,8 @@
 """A later gauge cannot enter an earlier run. Its only role here is verification."""
 
-import sys, json
+import sys
 import numpy as np
-from region_review import SCR, HERE, BANDS, csv_rows, save, read, PRIOR
+from region_review import SCR, HERE as HERE, BANDS, csv_rows, save, read, PRIOR
 
 
 def supplement(label, arms):

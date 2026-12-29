@@ -8,7 +8,7 @@ import hashlib
 import numpy as np
 import h5py
 from fdmr_plugins.dsm2 import operate
-from marsh import (CASES, HERE, MC, TR, LOG, DIGEST, GATE, PST, RADIAL,
+from marsh import (CASES, MC, TR, LOG, DIGEST, GATE, PST, RADIAL,
                    package, clock, log_states, records, save, sha, utc)
 
 

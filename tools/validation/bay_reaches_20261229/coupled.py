@@ -12,7 +12,7 @@ import hashlib, json, os, sys
 import numpy as np
 import breach, fixed_ports
 from fdmr_plugins.dsm2 import operate
-from sherman import CHANNELS, SCR, HERE, save
+from sherman import CHANNELS, SCR, save
 
 TR = Path(os.environ["TR"])
 HOME = Path(os.environ["RESEARCH"])

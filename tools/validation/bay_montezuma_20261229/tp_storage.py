@@ -1,5 +1,5 @@
 """Apply registered channel 185 stage-area alternatives only in research memory."""
-from pathlib import Path
+from pathlib import Path as Path
 from unittest.mock import patch
 import inspect
 import sys

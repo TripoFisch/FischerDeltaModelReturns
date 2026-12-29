@@ -1,10 +1,8 @@
 """Position five additional marsh instrument cards before fetching observations."""
-from pathlib import Path
 import csv
 import json
 import re
 import h5py
-import numpy as np
 from pyproj import Transformer
 from shapely.geometry import Point
 from marsh import HERE, MC, CASES, TR, package, save

@@ -15,6 +15,14 @@ python tools/dev_server.py ui/dist --bind 127.0.0.1 --mount data=/srv/fdmr-data/
 
 Replace the two mounted paths with your local data copies. The server needs `data/<region>/current/` pointing to a complete publication. Open its printed URL with `?region=columbia`. Use the [region list](../docs/regions/README.md) for other IDs. A Vite build on its own contains neither a forecast nor the basemap tiles.
 
+## Regional pages and privacy
+
+[The regional page builder](discovery.mjs) writes `dist/regional/<slug>/` for each public region. The site's proxy serves those HTML pages and the Markdown guide at `/sturgeon/<slug>/index.md`. Scripts, data and tiles still resolve from the shared viewer. The Bay uses the slug `bay-delta` and the model ID `sf-bay-delta`. The map uses the page's region when the query omits it.
+
+Each guide links to the region's scorecard, configuration and sources. The guide and the site's search index omit unsupported fish and bloom forecasts. Keep the site's route list in sync when adding a region. [Discovery tests](tests/discovery.test.js) exercise the pages against the registered regions and their installed features.
+
+Regional pages use the site's first-party Umami and engaged-time scripts. The tracker accepts only `tripofisch.com`, honors Do Not Track and drops the query and fragment before counting page views. Panning the map therefore leaves the visit on the same page. Check the [privacy and opt-out page](https://tripofisch.com/privacy/) when changing the integration. The generic viewer used in local previews carries neither script.
+
 ## From a click to a frame
 
 1. [App.svelte](src/ui/App.svelte) coordinates the map, clock, selected field and interaction mode. [timeline.ts](src/ui/timeline.ts) and [navigation.ts](src/ui/navigation.ts) hold reusable behaviour. Put interface text in [en.json](../text/en.json).
@@ -26,7 +34,7 @@ Replace the two mounted paths with your local data copies. The server needs `dat
 
 ## Regional scorecards
 
-[Review.svelte](src/ui/review/Review.svelte) serves `validation/?region=columbia` and the other region IDs. [Scorecard.svelte](src/ui/review/Scorecard.svelte) combines the release summary with regional checks. The viewer uses its package version to load `/sturgeon/scorecards/2.1.3.json` for this release. The website builds the file from `site/sturgeon-results.mjs`. Earlier 2.1.2 and 2.1.1 cards, including dated revisions, remain available to older viewers. A missing release file still allows local checks to load.
+[Review.svelte](src/ui/review/Review.svelte) serves `validation/?region=columbia` and the other region IDs. [Scorecard.svelte](src/ui/review/Scorecard.svelte) combines the release summary with regional checks. The viewer uses its package version to load `/sturgeon/scorecards/2.1.4.json` for this release. The website builds the file from `site/sturgeon-results.mjs`. Earlier 2.1.3, 2.1.2 and 2.1.1 cards, including dated revisions, remain available to older viewers. A missing release file still allows local checks to load.
 
 - `current/index.json` contains station checks for a recent replay. Review the boundary list in [scorecard.ts](src/ui/review/scorecard.ts) when changing regional inputs. Count each gauge once and exclude water levels used to drive the model from the accuracy summary.
 - `validation/forecasts.json` records daily scores. Use archived live forecasts with observations for the next-day summary. For strict advance notice, check publication receipts in the separate matched contest. The calendar-day table includes older runs without receipts. Keep modelled rainfall runoff, historical replays and trial runs out of that summary. A missing match has no score. Expand the daily detail to inspect other lead times and versions where available.

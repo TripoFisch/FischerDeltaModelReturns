@@ -1,10 +1,9 @@
 """Station and time uncertainty after fixing the predictions. No wrapping."""
 
-from region_review import CASES, assembly, SHORT, EMM, BANDS, csv_rows, HERE
+from region_review import CASES, assembly, SHORT, EMM, BANDS, HERE
 import json
 import numpy as np
 import pandas as pd
-from sherman import save
 
 
 def evaluate():

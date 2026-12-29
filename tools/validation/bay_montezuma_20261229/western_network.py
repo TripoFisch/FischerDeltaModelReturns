@@ -1,18 +1,16 @@
 """Position discharge outlets, network routes and the modeled source flows at both sites."""
 from collections import defaultdict
 from dataclasses import asdict
-from pathlib import Path
 import json
 
 import h5py
 import numpy as np
 from shapely import Point,box
-from pyproj import Transformer
 from fdmr_plugins.dsm2 import operate
 from fdmr_plugins.dsm2.fields import tidefile_start,interval_s
 
 from flow_truth import channels,TRANSFORM
-from marsh import HERE,MC,CASES,clock,package,save,sha
+from marsh import HERE,CASES,clock,package,save,sha
 from western_air import URL,WORK
 
 # Fairfield–Suisun discharge permit R2-2025-0028, page 1, effective February 1, 2026.

@@ -6,7 +6,7 @@ import numpy as np
 
 import additional_checks
 from combination_scores import checks,summaries
-from marsh import HERE,MC,CASES,clock,save,sha
+from marsh import HERE,MC,CASES,save,sha
 from gate_clock import lag
 from path_score import load
 from pressure_results import PILOT,digest,measured

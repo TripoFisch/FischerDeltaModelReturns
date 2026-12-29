@@ -9,7 +9,6 @@ from axial import (
     add,
     scaled,
     storage,
-    check,
     sections,
     set_sections,
     KNOTS,

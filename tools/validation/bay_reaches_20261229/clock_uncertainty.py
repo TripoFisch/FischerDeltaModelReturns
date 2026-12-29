@@ -1,6 +1,20 @@
 """Upstream uncertainty at a fixed forecast clock. Keep verification unchanged."""
 
-from pairclock import *
+from pairclock import (
+    HERE,
+    HIST,
+    SCR,
+    chdir,
+    digest,
+    json,
+    local,
+    np,
+    patch,
+    save,
+    sc,
+    sep,
+    sys,
+)
 
 names = dict(central="halfclock", strong="twothirds", analytic="exact")
 

@@ -1,9 +1,9 @@
 """Match West parcel storage using complete survey cells beyond high-water buffers."""
 
 import json, numpy as np
-from scipy.ndimage import label, distance_transform_edt
+from scipy.ndimage import label
 from tide_gate import profile
-from sherman import SCR, HERE, save
+from sherman import SCR, HERE
 from region_review import csv_rows
 
 

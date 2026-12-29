@@ -1,16 +1,13 @@
 """DWR Tom Paine RGB metadata and fixed survey-axis rectangles. Never publish image responses."""
 from datetime import datetime,timezone
 from hashlib import sha256
-from io import BytesIO
 import json
 import math
-from pathlib import Path
-import sys
 from urllib.parse import urlencode
 
 from fetch_labels import field
 from axis_profile import records,shapes,draw
-from marsh import HERE,MC,save
+from marsh import MC,save
 
 DATES=("20211122","20231109")
 ROOT=MC/"tpcover"

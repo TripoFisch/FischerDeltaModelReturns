@@ -1,7 +1,5 @@
 """Independent geometric sensitivity variants, with fixed and unchanged resistance alternatives."""
 from pathlib import Path
-import json
-import sys
 
 import numpy as np
 

@@ -4,7 +4,7 @@ from issued_flow import P, Path, hefs, cnrfc
 from fdmr_plugins.dsm2.fields import tidefile_start, interval_s
 from fdmr_runner import delta
 import numpy as np
-import h5py, sqlite3, json, os, hashlib, csv
+import h5py, sqlite3, json, os, hashlib, csv as csv
 from email.utils import parsedate_to_datetime
 
 ROOT = Path(os.environ["POOL"]) / "nov19-frozen"

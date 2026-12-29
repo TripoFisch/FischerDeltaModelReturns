@@ -272,6 +272,14 @@ def test_public_search_and_reader_views_share_the_same_record():
         url = root + ("" if file == "index.html" else file)
         assert url in urls
         head = files[file].decode().split("</head>")[0]
+        assert head.count('src="/u/script.js"') == head.count('src="/assets/engaged-time.js"') == 1
+        tracker = re.search(r'<script [^>]*src="/u/script.js"[^>]*>', head).group()
+        assert 'data-website-id="e683271e-79c6-4a90-a35f-d687b6d03cec"' in tracker
+        assert 'data-host-url="/u"' in tracker and 'data-domains="tripofisch.com"' in tracker
+        for flag in ("do-not-track", "performance", "exclude-search", "exclude-hash"):
+            assert f'data-{flag}="true"' in tracker
+        assert 'href="https://tripofisch.com/sturgeon/llms.txt"' in head
+        assert b'href="https://tripofisch.com/privacy/"' in files[file]
         assert head.count('rel="canonical"') == 1 and f'rel="canonical" href="{url}"' in head
         assert f'property="og:url" content="{url}"' in head
         markdown = file.removesuffix(".html") + ".md"

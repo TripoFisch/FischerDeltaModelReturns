@@ -1,5 +1,4 @@
 """Matched diagnostics for the unexpected October 3 twin-channel response."""
-import dataclasses
 import inspect
 import json
 import sys

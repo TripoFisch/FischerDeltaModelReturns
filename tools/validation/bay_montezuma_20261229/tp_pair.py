@@ -6,7 +6,7 @@ import numpy as np
 
 import tp_matched as matched
 import tp_resolution as solve
-from marsh import MC,HERE,clock,sha,save
+from marsh import MC,HERE,sha,save
 from gate_audit import series_digest
 from node197_geometry import normalize
 

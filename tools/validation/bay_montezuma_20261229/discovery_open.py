@@ -7,7 +7,7 @@ from unittest.mock import patch
 import sys
 
 import node197_cases as test
-from node197_cases import ci,ts,HERE,MC,sha,save,np
+from node197_cases import ci,ts,HERE,save,np
 
 # p = inflow share at the eastern connection, k = combined ebb relative
 # to one original flood opening. A terrain-dependent share is withheld.

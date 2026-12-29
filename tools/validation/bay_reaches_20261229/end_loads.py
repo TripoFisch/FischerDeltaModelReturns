@@ -4,7 +4,7 @@ from pathlib import Path
 import sys, os
 from branch_front import BRANCHES, Policy, start, rt
 import numpy as np
-from sherman import SCR, save
+from sherman import SCR
 
 
 class Load(Policy):

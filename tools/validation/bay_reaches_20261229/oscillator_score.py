@@ -1,6 +1,19 @@
 """Check margins including an entire 25-hour omission. No clock alignment by fit."""
 
-from point_oscillation import *
+from point_oscillation import (
+    BANDS,
+    HERE,
+    SHORT,
+    digest,
+    json,
+    labels,
+    np,
+    old,
+    outbox,
+    pd,
+    pr,
+    stresses,
+)
 
 
 def score():

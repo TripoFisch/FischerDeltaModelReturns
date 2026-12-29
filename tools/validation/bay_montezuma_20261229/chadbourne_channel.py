@@ -4,7 +4,7 @@ import sys
 import numpy as np
 import fdmr_py
 from chadbourne_section import inspect,scaled
-from marsh import HERE,MC,save,sha,clock,CASES
+from marsh import HERE,MC,save,sha,CASES
 
 F=json.loads((HERE/"oct03-chtwin-trace.json").read_bytes())["fraction"]
 

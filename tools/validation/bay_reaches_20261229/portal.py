@@ -4,7 +4,7 @@ import sys
 from unittest.mock import patch
 import coupled
 from tidal_patch import trial, creator
-from sherman import SCR, HERE, save
+from sherman import SCR
 import numpy as np
 
 

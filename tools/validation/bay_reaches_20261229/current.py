@@ -1,12 +1,11 @@
 """Meter response and conservative candidate currents. No test reading enters a fit."""
 
 import sys, json
-from pathlib import Path
 import numpy as np
 from coupled import history
 from meter_tides import DAY, PERIODS
 import meter_tides as mt
-from region_review import SCR, HERE, TR, read, csv_rows, save, CASES
+from region_review import SCR, HERE, TR, csv_rows, save, CASES
 from meter_ec import digest
 from freeport import center
 
@@ -68,7 +67,7 @@ def response(past, observed, forecast):
         o = observed[-96 * n : cutoff]
         y = o - center(o)
         X = np.c_[fitted, vel]
-        ii = np.arange(len(y))
+        _ii = np.arange(len(y))
         good = np.isfinite(y + fitted + vel)
         stats = []
         adjust = np.zeros(len(wave))

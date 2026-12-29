@@ -1,6 +1,26 @@
 """Separate the wider point analysis from the incremental western contribution."""
 
-from september import *
+from september import (
+    C,
+    D,
+    HERE,
+    SCR,
+    archived,
+    design,
+    digest,
+    end,
+    grounds,
+    invert,
+    json,
+    loc,
+    np,
+    operators,
+    origin,
+    patch,
+    save as save,
+    sys,
+    warm,
+)
 from coupled import history
 import regional, admit, passage
 from carry_run import run

@@ -1,5 +1,4 @@
 """Prior controllers, later observations. No hold or recalibration for recovered stations."""
-import sys
 import numpy as np
 
 import november_check as previous

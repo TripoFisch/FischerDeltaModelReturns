@@ -3,7 +3,13 @@
 from seed_cloud import rt
 from coupled import HIST
 from contextlib import chdir
-from past_only import *
+from past_only import (
+    CASES,
+    SCR,
+    data,
+    digest,
+    np,
+)
 from sherman import save
 
 

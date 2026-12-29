@@ -1,7 +1,5 @@
 """Use the registered inlet traces with the historical 10 m Delta bed grid."""
-from io import BytesIO
 import json
-from pathlib import Path
 
 import h5py
 import numpy as np

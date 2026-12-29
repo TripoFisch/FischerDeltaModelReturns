@@ -1,11 +1,7 @@
 """Public metadata only. No current observation and no private database."""
-from pathlib import Path
-import json
-import re
 
 from tp_map_sources import collect,WORK
 from tp_map_points import html
-from marsh import sha,HERE
 
 STATIONS=("DBI","DBD")
 SOURCES={k:"https://cdec.water.ca.gov/dynamicapp/staMeta?station_id="+k for k in STATIONS}

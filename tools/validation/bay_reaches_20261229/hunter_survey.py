@@ -1,7 +1,7 @@
 """Unadjusted grid endpoints are important here. Replicate the operator in NAD83 10N."""
 
 from axis_profile import shapes, PROJ
-from sherman import SCR, HERE, save
+from sherman import SCR, HERE
 from shapely.geometry import Point, LineString
 import numpy as np, pandas as pd, hashlib, json
 

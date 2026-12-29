@@ -1,7 +1,6 @@
 """Source-locked Delft experiment using the two private wave kernels."""
 import json
 from math import pi,sin,cos,floor
-from pathlib import Path
 import resource
 import subprocess
 import sys

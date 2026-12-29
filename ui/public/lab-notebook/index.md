@@ -252,6 +252,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can the same cubic tide correction work on a very narrow triangle?](https://tripofisch.com/sturgeon/lab-notebook/subframes-conditioning-20261229.html) · 2026-12-29 · completed
 - [Which channel or moving boundary made the biggest current discrepancy?](https://tripofisch.com/sturgeon/lab-notebook/subframes-attribution-20261229.html) · 2026-12-29 · completed
 - [What do the sparse tidal snapshots miss between frames?](https://tripofisch.com/sturgeon/lab-notebook/subframes-alias-20261229.html) · 2026-12-29 · completed
+- [Does 2.1.4 preserve issued forecasts and their supporting evidence across all nine models?](https://tripofisch.com/sturgeon/lab-notebook/sturgeon-214-release-20261229.html) · 2026-12-29 · completed
 - [Can the bounded profile pass a tougher salt comparison?](https://tripofisch.com/sturgeon/lab-notebook/stratification-test-20261229.html) · 2026-12-29 · completed
 - [Can a physically finite supply keep the embedded profile from becoming too salty?](https://tripofisch.com/sturgeon/lab-notebook/stratification-supply-20261229.html) · 2026-12-29 · completed
 - [What water column do these gauges and current profiles actually sample?](https://tripofisch.com/sturgeon/lab-notebook/stratification-section-20261229.html) · 2026-12-29 · completed

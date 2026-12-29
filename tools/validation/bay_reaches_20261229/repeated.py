@@ -2,7 +2,6 @@
 
 from compound_audit import build, HERE
 import pandas as pd
-import numpy as np
 import sys
 
 

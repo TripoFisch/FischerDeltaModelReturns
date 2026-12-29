@@ -1,6 +1,6 @@
 """An independent set of public event conductivity records. No future input is forecast."""
 
-import hashlib, json, sys, time
+import hashlib, json, time
 from datetime import datetime, timedelta
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError

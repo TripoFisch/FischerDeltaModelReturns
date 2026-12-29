@@ -1,7 +1,7 @@
 """One score per distinct Delft setting. Keep missing minima empty."""
 
 from pathlib import Path
-import pandas as pd, numpy as np, hashlib, json
+import pandas as pd, numpy as np
 
 here = Path(__file__).resolve().parent
 

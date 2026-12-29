@@ -1,11 +1,28 @@
 """Separate hydraulic, hybrid point and gauge-led forecasts on common samples."""
 
-from packet import *
+from packet import (
+    BANDS as BANDS,
+    HERE as HERE,
+    L as L,
+    SCR,
+    digest,
+    earlier,
+    json as json,
+    labels as labels,
+    last_wave,
+    np,
+    out,
+    pd as pd,
+    prior_inputs,
+    route as route,
+    save,
+    signed,
+    uniform_filter1d,
+)
 from protect import raw
 from meter_ec import get_sites, timeseries, package, driver, sqlite3
 from gauge_predict import enabled, project
-import paired_review as pr
-from margin_tables import SHORT
+from margin_tables import SHORT as SHORT
 
 proxy = SCR / "hybridread"
 proxy.mkdir(exist_ok=True)

@@ -5,16 +5,15 @@ water or an unrepresented port is lost. Incoming water there bears tag zero.
 The forecast still uses the original nonlinear solver and its full budgets.
 """
 
-import sys
-import json
+import sys as sys
 import numpy as np
 from scipy.sparse import csr_matrix
-from scipy.sparse.linalg import LinearOperator, cg
-from scipy.sparse.csgraph import dijkstra
-from sherman import SCR, HERE, save
-from coupled import history
+from scipy.sparse.linalg import LinearOperator as LinearOperator, cg as cg
+from scipy.sparse.csgraph import dijkstra as dijkstra
+from sherman import SCR, HERE as HERE, save as save
+from coupled import history as history
 from region_review import csv_rows
-from meter_ec import digest, get_sites
+from meter_ec import digest as digest
 
 NT = 300
 DT = 300

@@ -1,10 +1,28 @@
 """Local microscope applied to an independently changed interior state."""
 
-from protect import *
+from protect import (
+    BANDS as BANDS,
+    CASES,
+    HERE,
+    HIST,
+    SCR,
+    STRESS,
+    assembly as assembly,
+    basis as basis,
+    data,
+    defend,
+    digest,
+    json,
+    np,
+    pd,
+    qual as qual,
+    read,
+    save,
+    sys as sys,
+)
 from guardsep import state
 import september
-from unittest.mock import patch
-import region_review as reg
+from unittest.mock import patch as patch
 
 OUT = SCR / "renewal"
 OUT.mkdir(exist_ok=True)

@@ -1,6 +1,5 @@
 """Inspect only left-hand experimental markers in the original raster charts."""
 import json
-from math import ceil
 
 import numpy as np
 import pypdf

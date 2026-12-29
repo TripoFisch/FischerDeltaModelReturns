@@ -8,7 +8,7 @@ import time
 import fdmr_py
 import numpy as np
 
-from marsh import HERE,MC,sha
+from marsh import MC,sha
 from sill_pressure import DATA,FLOW,N,RAMP,DESIGN
 
 OBS=json.loads(DATA.read_bytes())["cases"]

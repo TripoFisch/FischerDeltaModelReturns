@@ -3,7 +3,7 @@ from datetime import datetime,timezone
 from urllib.parse import urlencode
 from fetch_labels import field
 from axis_dwr import ROOT
-from marsh import HERE,sha,save
+from marsh import sha,save
 
 WORK=ROOT/"tp"
 AGENCY=("https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Operations-And-Maintenance/Files/Bay-Delta/Monitoring-Special-Study/Available-Data/MSS_ECDataTableLinks_20240626-KT_ADA.pdf","https://water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Operations-And-Maintenance/Files/Bay-Delta/Monitoring-Special-Study/MSS-Plan/Attachment-2---Point-Source-and-Ion-Sampling-Work-Plan.pdf")

@@ -1,15 +1,14 @@
 """Audit deliberately restricted pilots. Score only starts actually simulated."""
 
-import sys, json, os, contextlib
+import sys, json, os
 from unittest.mock import patch
-import numpy as np
 import region_review as r
 from execution import execute
-from sherman import HERE, SCR, save
+from sherman import HERE, save
 
 
 def short(label, cases, arms, control):
-    group = ["prior", *arms]
+    _group = ["prior", *arms]
     with patch.object(r, "CASES", cases):
         ec = r.observed(arms)
         q = r.discharge(arms, True)

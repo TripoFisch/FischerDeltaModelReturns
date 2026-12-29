@@ -1,6 +1,16 @@
 """Hydraulic and observed tidal dock controls. All units in metres and seconds."""
 
-from dock_read import *
+from dock_read import (
+    HERE,
+    PDF,
+    PdfReader,
+    SCR as SCR,
+    SHA,
+    hashlib,
+    np,
+    pd,
+    sample,
+)
 
 T = 1840.0
 L = 10.0

@@ -1,6 +1,19 @@
 """Transport, distance and inverse analyses. All inputs stop at the issue."""
 
-from water_weights import *
+from water_weights import (
+    DT,
+    LinearOperator,
+    NT,
+    SCR,
+    cg,
+    design,
+    dijkstra,
+    history,
+    np,
+    operators,
+    save,
+    sys,
+)
 from scipy.sparse import coo_matrix
 
 

@@ -1,6 +1,5 @@
 """Check the artificial low coordinate and measured submerged conveyance separately."""
 from hashlib import sha256
-import json
 import math
 from pathlib import Path
 
@@ -10,7 +9,7 @@ import shapely as sh
 
 from axis_profile import records,draw,shapes
 from chadbourne_section import fields
-from marsh import HERE,MC,package,save,sha
+from marsh import HERE,package,save,sha
 from tp_sounding_check import raw,profiles,source
 from node197_geometry import normalize
 

@@ -5,7 +5,7 @@ import sys, itertools
 import numpy as np
 import pandas as pd
 import fdmr_py as f
-from roma import G, R, T, H, W, ROME, measure, toe, sal
+from roma import G, H, W, ROME, measure, toe, sal
 
 HERE = Path(__file__).resolve().parent
 

@@ -1,6 +1,23 @@
 """Estimate tidal reliability entirely from earlier records."""
 
-from gauge_predict import *
+from gauge_predict import (
+    H,
+    HERE as HERE,
+    N,
+    SCR,
+    digest,
+    enabled,
+    folder,
+    harmonics,
+    json as json,
+    np,
+    pd as pd,
+    records,
+    save,
+    sites,
+    starts,
+    tags,
+)
 import gauge_predict as source
 
 root = folder

@@ -10,7 +10,7 @@ from fdmr_plugins.dsm2 import operate
 import breach
 import fixed_ports
 
-from marsh import MC, HIST, TR, HERE, GATE, RADIAL, clock, package, save, schedule, sha
+from marsh import MC, HIST, TR, GATE, RADIAL, clock, package, save, schedule, sha
 
 # Only read a case that was freshly generated, integrity checked by frozen().
 def historical(case):

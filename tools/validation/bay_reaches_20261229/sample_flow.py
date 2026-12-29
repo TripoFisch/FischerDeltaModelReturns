@@ -6,7 +6,7 @@ import sys, json
 from pathlib import Path
 from coupled import history, package
 from fdmr_plugins.dsm2 import operate
-from sherman import SCR, save, HERE
+from sherman import SCR, save
 from meter_ec import digest
 import warm
 

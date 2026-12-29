@@ -4,7 +4,7 @@ from pyproj import Transformer
 import json
 from fetch_labels import field
 from fetch_terrain import ROOT,WORK
-from marsh import HERE,sha
+from marsh import sha
 
 # Measured on both 1340-pixel views. The 2020 view shows a closed bank.
 MOUTH=(352,326)

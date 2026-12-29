@@ -6,7 +6,7 @@ from collections import Counter, deque
 
 import numpy as np
 import fdmr_py
-from marsh import HERE, MC, save, sha
+from marsh import HERE, save, sha
 
 DATA=HERE/"flume-sections.json"
 INPUTS=json.loads(DATA.read_bytes())

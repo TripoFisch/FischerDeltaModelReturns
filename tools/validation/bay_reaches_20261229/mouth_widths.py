@@ -1,6 +1,6 @@
 """Measure open support across the lake and compare it to the model width."""
 
-from habitat import XY, ROOT, D, SCENES, observe, terrain, np, json, rasterio
+from habitat import XY, ROOT, SCENES, observe, terrain, np, json, rasterio
 from sherman import save
 from coupled import package, history, breach, fixed_ports, SCR
 from resistance_hypothesis import area_at

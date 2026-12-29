@@ -1,8 +1,7 @@
 """Repeat the public independent-hour water calculation without overlays."""
 
 from pathlib import Path
-import hashlib, json, os
-import numpy as np
+import json, os
 import sys
 
 D = Path(__file__).resolve().parent

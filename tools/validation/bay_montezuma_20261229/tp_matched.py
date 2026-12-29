@@ -3,7 +3,6 @@ from contextlib import contextmanager
 import gc
 import inspect
 import json
-from pathlib import Path
 import sys
 import textwrap
 from unittest.mock import patch

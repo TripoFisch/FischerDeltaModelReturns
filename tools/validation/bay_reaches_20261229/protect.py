@@ -5,7 +5,19 @@ pairing observations. The seven-day predictor sees no other station and the
 eight independently omitted stations never supply the hydraulic forecast.
 """
 
-from past_only import *
+from past_only import (
+    CASES,
+    HERE,
+    HIST,
+    SCR,
+    assembly,
+    basis as basis,
+    data,
+    digest,
+    json,
+    np,
+    pd,
+)
 from region_review import BANDS, read, qual
 from sherman import save
 import sys
@@ -339,7 +351,7 @@ def assess():
 
     t, z, names, clock, p = state()
     rec = json.loads((HERE / "protect-extra.json").read_bytes())
-    from september import D as S, origin, warm
+    from september import D as S, origin
 
     meta = json.loads((HERE / "september-cloudzero-forecast.json").read_bytes())
     with np.load(S / "targets.npz") as f:

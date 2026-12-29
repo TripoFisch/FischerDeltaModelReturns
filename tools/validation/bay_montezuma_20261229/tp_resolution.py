@@ -1,6 +1,6 @@
 """Recompute 185 transport on nested first-cell sizes, preserving each parent mass."""
 from dataclasses import replace
-from pathlib import Path
+from pathlib import Path as Path
 import json
 import sys
 import time

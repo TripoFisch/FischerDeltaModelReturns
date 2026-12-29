@@ -1,7 +1,17 @@
 """Extra launch for sensor products, separate from the six development dates."""
 
 from guardpoint import forecast, BANDS
-from september import *
+from september import (
+    D,
+    HERE,
+    digest,
+    json,
+    np,
+    origin,
+    save,
+    sys,
+    warm,
+)
 import pandas as pd
 
 

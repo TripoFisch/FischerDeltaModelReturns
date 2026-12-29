@@ -1,5 +1,4 @@
 """Rebuild the matched tables from compact public records in a scratch copy."""
-import json
 import os
 from pathlib import Path
 from statistics import mean

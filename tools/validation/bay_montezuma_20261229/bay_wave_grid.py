@@ -5,7 +5,7 @@ import subprocess
 import sys
 import time
 import numpy as np
-from marsh import HERE,MC,sha,save,clock
+from marsh import HERE,MC,sha,save as save,clock
 from bay_wave_probe import list_blocks,CASES
 from delft_grid import build,folder,executable,KERNELS
 

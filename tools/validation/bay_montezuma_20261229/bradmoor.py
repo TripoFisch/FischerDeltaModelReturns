@@ -7,8 +7,8 @@ from zipfile import ZipFile
 import sys
 
 import numpy as np
-from marsh import HERE, MC, package, save, sha
-from fdmr_plugins.flooded import KX, KY, WEST, EAST, SOUTH, NORTH, ground, Block
+from marsh import HERE, package, save, sha
+from fdmr_plugins.flooded import KX, KY, WEST, EAST, SOUTH, NORTH, ground
 
 IN=Path(os.environ["RESEARCH"])/"input"
 NAIP="https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022/ImageServer/exportImage?bbox=-121.941,38.168,-121.893,38.206&bboxSR=4326&imageSR=3857&size=895,901&format=jpg&f=image"

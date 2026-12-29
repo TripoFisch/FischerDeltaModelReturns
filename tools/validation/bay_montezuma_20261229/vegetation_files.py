@@ -3,8 +3,6 @@ from datetime import datetime,timezone
 from hashlib import md5
 from io import BytesIO
 import json
-from pathlib import Path
-import re
 import zipfile
 
 import openpyxl

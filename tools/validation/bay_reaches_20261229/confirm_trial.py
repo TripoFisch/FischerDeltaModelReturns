@@ -2,7 +2,6 @@
 
 import gauge_source as service
 import sys
-from pathlib import Path
 
 out = service.SCR / "confirmation"
 out.mkdir(exist_ok=True)

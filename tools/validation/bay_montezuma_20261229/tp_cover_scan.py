@@ -1,6 +1,6 @@
 """Audit all samples on matched 5 m physical transects without publishing drone imagery."""
 from itertools import combinations
-from io import BytesIO
+from io import BytesIO as BytesIO
 import json
 
 import numpy as np

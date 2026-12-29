@@ -1,10 +1,19 @@
-// Build static entry points for the nine public route prefixes. The proxy
-// rewrites only HTML requests. All JS, data, worker and tile URLs stay relative.
+// Build static HTML and Markdown for the nine public route prefixes. The
+// proxy rewrites the documents. JS, data, worker and tile URLs stay relative.
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const origin = "https://tripofisch.com";
 const home = origin + "/sturgeon/";
+const privacy = origin + "/privacy/";
+// Match the main site's first-party tracker and opt-out. Only the path matters
+// here. Map movement changes #view and scenarios can put IDs in the query.
+// Umami removes both before comparing history entries or sending a referrer.
+const analytics = '<script defer src="/u/script.js" data-website-id="e683271e-79c6-4a90-a35f-d687b6d03cec" ' +
+  'data-host-url="/u" data-do-not-track="true" data-performance="true" ' +
+  'data-domains="tripofisch.com" data-exclude-search="true" data-exclude-hash="true"></script>' +
+  '<script defer src="/assets/engaged-time.js"></script>';
+const disclosure = '<p class="privacy-disclosure">Cookie-free usage analytics · <a href="'+privacy+'" rel="privacy-policy">Privacy</a></p>';
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const regions = {
@@ -36,6 +45,22 @@ function write(path, text) {
   writeFileSync(path, text);
 }
 
+// Only public regional builds receive the tags. Keep the generic viewer
+// usable from an offline archive and never add a second tracker to redirects.
+function regionalShell(original, id, isApp) {
+  if (original.includes("data-website-id") || original.includes("/assets/engaged-time.js")) {
+    throw Error("A regional page already contains analytics");
+  }
+  const html = original
+    .replace("<head>", '<head><meta name="referrer" content="origin"><meta name="fdmr-region" content="'+esc(id)+'">')
+    .replace("</head>", analytics+"</head>");
+  if (!html.includes(analytics) || !html.includes('name="fdmr-region"')) {
+    throw Error("Missing regional document head");
+  }
+  // The four Svelte pages have a privacy link in their own navigation.
+  return isApp ? html : html.replace(/<body[^>]*>/, tag=>tag+disclosure);
+}
+
 export function regionalPages(dist) {
   const registry = JSON.parse(readFileSync(join(dist,"blocks.json"),"utf8")).regions;
   if (Object.keys(registry).sort().join() !== Object.keys(regions).sort().join()) {
@@ -54,9 +79,23 @@ export function regionalPages(dist) {
       ...(supported("blooms") ? [["Bloom forecast",base+"blooms.html"]] : []),
       ...(supported("fishing") ? [["Fish habitat",base+"fishing.html"]] : []),
       ["Research notebook",home+"lab-notebook/"], ["All regions",home]];
+    // Link to measurements and limitations without copying a live forecast
+    // into a static page that can outlast the run it describes.
+    const markdown = [
+      "# "+name+" · Sturgeon", about,
+      ...(rivers.length ? ["Routed rivers include "+rivers.join(", ")+"."] : []),
+      "This educational water model is unsuitable for emergencies, permitting or legal decisions.",
+      "The interactive map requires JavaScript and WebGL. The forecast scores show how closely the model matched station readings where measurements were available.",
+      "## Explore the region",
+      [...links, ["Regional model configuration","https://github.com/TripoFisch/FischerDeltaModelReturns/tree/main/regions/"+id],
+        ["Research index in Markdown",home+"lab-notebook/index.md"], ["Privacy",privacy]]
+        .map(([label,href])=>"- ["+label+"]("+href+")").join("\n"),
+    ].join("\n\n")+"\n";
+    write(join(dist,"regional",slug,"index.md"),markdown);
     for (const [route, [topic, explain]] of Object.entries(pages)) {
       const path = route.endsWith(".html") ? route : route+"index.html";
-      const original = readFileSync(join(dist,path),"utf8");
+      const isApp = path.endsWith("index.html");
+      const original = regionalShell(readFileSync(join(dist,path),"utf8"),id,isApp);
       // A reader may have bookmarked a view that has no local data. Keep the
       // view functional but do not list an unsupported forecast in search.
       if ((route==="blooms.html" && !supported("blooms")) ||
@@ -89,6 +128,7 @@ export function regionalPages(dist) {
         '<meta property="og:url" content="'+esc(url)+'"><meta name="twitter:card" content="summary">',
         ...Object.entries({title,description,image:img,"image:alt":"TripoFisch logo"}).map(([k,v])=>
           '<meta property="og:'+k+'" content="'+esc(v)+'"><meta name="twitter:'+k+'" content="'+esc(v)+'">'),
+        ...(!route ? ['<link rel="alternate" type="text/markdown" href="'+base+'index.md" title="Regional model guide">'] : []),
         '<link rel="alternate" type="text/markdown" href="'+origin+'/llms.txt" title="TripoFisch site index">',
         '<script type="application/ld+json">'+JSON.stringify(graph).replaceAll("<","\\u003c")+'</script>',
       ].join("\n");
@@ -98,11 +138,11 @@ export function regionalPages(dist) {
         r=>'<li>'+esc(r.authors)+' ('+esc(r.year)+'). <a href="'+esc(r.doi ? "https://doi.org/"+r.doi : r.url)+'">'+
            esc(r.title)+'</a> · '+esc(r.key)+'</li>').join("")+'</ol>' : "";
       const reader = '<section style="max-width:55rem;margin:2rem auto;padding:1rem;font:17px/1.6 system-ui">'+
-        (path.endsWith("index.html") ? '<h1>'+esc(name+" · "+topic)+'</h1>' : '<h2>'+esc(name)+'</h2>')+
+        (isApp ? '<h1>'+esc(name+" · "+topic)+'</h1>' : '<h2>'+esc(name)+'</h2>')+
         '<p>'+esc(about)+'</p><p>'+esc(explain)+'</p>'+
         (rivers.length ? '<p>Routed rivers include '+rivers.map(esc).join(" · ")+'.</p>' : '')+
         '<p>Educational model. Enable JavaScript to load current data. See the <a href="'+home+'">regional results</a> for published comparisons.</p>'+
-        '<nav aria-label="Explore Sturgeon">'+navigation+'</nav>'+catalogue+'</section>';
+        '<nav aria-label="Explore Sturgeon">'+navigation+'</nav>'+catalogue+(isApp ? disclosure : "")+'</section>';
       const html = original.replace(/<title>[^<]*<\/title>/,()=>metadata)
         .replace(/<body[^>]*>/, tag=>tag+"<noscript>"+reader+"</noscript>");
       if (!html.includes(metadata) || !html.includes(reader)) throw Error("Missing regional metadata for "+path);

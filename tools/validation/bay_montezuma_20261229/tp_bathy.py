@@ -1,11 +1,9 @@
 """Screen DWR bathymetric coverage only in registered Tom Paine windows."""
 from urllib.parse import urlencode
-from pathlib import Path
 import sys
 import json
-import os
 
-from tp_hydro_sources import collect,SURVEY,HERE,ROOT,sha,save
+from tp_hydro_sources import collect,SURVEY,HERE,ROOT,save
 
 
 def positions():

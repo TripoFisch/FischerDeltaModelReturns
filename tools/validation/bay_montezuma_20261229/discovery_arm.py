@@ -1,11 +1,8 @@
 """Conditional, conservative separate western canal calculations. SI in solver."""
-import json
-from pathlib import Path
 import resource
 import subprocess
 import sys
 import time
-from unittest.mock import patch
 
 import numpy as np
 

@@ -1,9 +1,7 @@
 """Survey National Map product coverage, independently of salinity scores."""
 
-from pathlib import Path
-import requests, json, hashlib, time, os
-from datetime import datetime, timezone
-from sherman import HERE, SCR, save
+import requests, hashlib, time
+from sherman import SCR, save
 
 URL = "https://tnmaccess.nationalmap.gov/api/v1/products"
 if __name__ == "__main__":

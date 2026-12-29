@@ -1,7 +1,7 @@
 """Separate threshold decisions from accepted water-step integration."""
 import numpy as np
 import sys
-from tp_switch import NAMES,POLICY,trace,repeat,HERE,sha,save,json,MC
+from tp_switch import NAMES,POLICY,trace,repeat,HERE,sha,save
 
 
 def changes(a,b,t,origin):

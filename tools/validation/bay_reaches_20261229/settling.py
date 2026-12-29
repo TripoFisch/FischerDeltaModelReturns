@@ -1,6 +1,6 @@
 """Repeat field controls for a longer equilibration limit, immutable primary record."""
 
-import sys, pandas as pd, numpy as np
+import sys, pandas as pd
 import world
 from world import HERE
 from world_summary import load

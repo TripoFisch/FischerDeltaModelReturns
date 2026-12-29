@@ -1,7 +1,6 @@
 """Release is the replication unit. Retain eligible coverage and losses, including ties."""
 
 from freeport import csv, Path, json, np
-from collections import defaultdict
 
 
 def stats():

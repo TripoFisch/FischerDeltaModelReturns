@@ -1,6 +1,29 @@
 """Finite cross-section support for a prelaunch pressure experiment."""
 
-from pressure_wave import *
+from pressure_wave import (
+    CASES,
+    CHANNEL,
+    HERE,
+    HOURS,
+    SCR,
+    area_at,
+    auxiliary,
+    coeff,
+    compare,
+    csv_rows,
+    data,
+    digest,
+    history,
+    json,
+    lsq_linear,
+    modes,
+    np,
+    package,
+    readnet,
+    save,
+    system,
+    times,
+)
 from scipy.optimize import brentq
 
 

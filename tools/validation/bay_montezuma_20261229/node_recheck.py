@@ -4,7 +4,7 @@ import sys
 from unittest.mock import patch
 import numpy as np
 
-from marsh import HERE,MC,CASES,save,sha,clock
+from marsh import HERE,MC,CASES,save,sha
 import gate_scores as gs
 from recheck import verified_load
 

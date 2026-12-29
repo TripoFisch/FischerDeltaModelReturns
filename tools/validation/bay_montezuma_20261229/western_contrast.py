@@ -1,9 +1,8 @@
 """Paired salinity and stage gradients on the previously unsealed western sites."""
 import json
-from collections import Counter
 import numpy as np
 
-from marsh import CASES,HERE,MC,clock,save
+from marsh import CASES,clock,save
 from western_freeze import ARMS,POSITIONS,SITES
 from western_score import observations
 from fetch_western_holdout import FOLDER,verify

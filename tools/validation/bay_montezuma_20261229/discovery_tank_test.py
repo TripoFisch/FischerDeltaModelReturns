@@ -1,7 +1,6 @@
 """Recreate both failed scalar solves, or verify their digests without compiling them."""
 from hashlib import sha256
-import json
-from discovery_tank import SRC,fixed,read,np,simulate,sha,save
+from discovery_tank import SRC,fixed,read,np,simulate,sha
 
 
 def precursors():

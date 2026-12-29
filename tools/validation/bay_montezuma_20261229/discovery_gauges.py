@@ -116,7 +116,7 @@ def compare(values,kind,band,site,arm):
     base=column("rmse","base")
     trial=column("rmse",arm)
     gain=base-trial
-    tide=[v[arm]["tide"]["lag_minutes"] for v in pairs]
+    _tide=[v[arm]["tide"]["lag_minutes"] for v in pairs]
     def phase(a):
         x=[v[a]["tide"]["lag_minutes"] for v in pairs]
         return None if None in x else np.median(np.abs(x))

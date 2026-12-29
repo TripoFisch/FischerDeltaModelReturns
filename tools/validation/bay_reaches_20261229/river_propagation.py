@@ -3,7 +3,7 @@
 import json, sys
 import numpy as np
 import coupled
-from freeport import P, FROZEN, water, observations, center
+from freeport import P, FROZEN, water, observations
 from sherman import SCR, save
 from pathlib import Path
 

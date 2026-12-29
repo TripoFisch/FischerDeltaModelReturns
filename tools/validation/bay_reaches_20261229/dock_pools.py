@@ -2,8 +2,7 @@
 The entrance at the left is open across the full width. The back wall is sealed.
 """
 
-from dock_run import series, inputs, sources, sample, score, HERE, SCR, L, B, T, np, pd
-from pathlib import Path
+from dock_run import series, inputs, sample, score, HERE, L, B, np, pd
 
 
 def pools(seq, arm, dt=2.0, height=0.11, count=60):

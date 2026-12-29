@@ -1,6 +1,5 @@
 """Rebuild all hydraulic states before branching the four salt initializations."""
 
-from pathlib import Path
 from unittest.mock import patch
 import json, sys, copy, shutil
 import numpy as np
@@ -50,7 +49,7 @@ def run(c, source):
                 getattr(g.net, name), getattr(prior.net, name)
             )
         extra = [(key, g.channel_ids.index(ch), where) for key, ch, where in pos]
-        zero = None
+        _zero = None
         for arm in ["zero", *opts]:
             ident = c + "-" + source + arm
             tr = copy.deepcopy(start)

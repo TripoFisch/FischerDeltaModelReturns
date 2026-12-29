@@ -1,5 +1,5 @@
 """Compare individual sources and independently registered chemistry changes."""
-from chemistry import direct, rt, solve, initialize, qd, replace, sha, OLD, HERE, group
+from chemistry import direct, rt, solve, initialize, qd, replace, sha, OLD, HERE
 import json
 import numpy as np
 import sys

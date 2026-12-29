@@ -3,9 +3,7 @@
 from habitat import ROOT, SCENES, XY, terrain, observe, json, np, rasterio, IN
 import zipfile
 from shapely.geometry import LineString
-from scipy.ndimage import label
 from sherman import save
-from pathlib import Path
 
 
 def gate():

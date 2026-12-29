@@ -4,7 +4,7 @@ import numpy as np
 
 from sill_acoustic import local,scenarios
 from sill_block_score import read_trials
-from sill_block import HERE,CASES,sha,save
+from sill_block import HERE,sha,save
 from sill_modes import VARIANTS,INTERVALS
 
 

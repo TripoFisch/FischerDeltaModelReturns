@@ -195,6 +195,7 @@
     <a href={page("editor/")}>{t("editor_nav")}</a>
     <a href={page("help/")}>{t("help_title")}</a>
     <a href="/sturgeon/lab-notebook/">{t("notebook_nav")}</a>
+    <a href="https://tripofisch.com/privacy/" rel="privacy-policy" title={t("privacy_about")}>{t("privacy_nav")}</a>
     <span class="regions">
       {#each regions as [id, name]}
         {@const item = regionScore(scores, id, release)}

@@ -3,7 +3,7 @@
 import numpy as np
 from scipy.ndimage import label, binary_closing, generate_binary_structure
 import shapely as sh
-from dutch_storage import geometry, save, SEEDS
+from dutch_storage import geometry, save
 from sherman import SCR
 from PIL import Image, ImageDraw, ImageFont
 from matplotlib.font_manager import findfont

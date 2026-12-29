@@ -1,6 +1,6 @@
 """Run additional ground only after verifying that the original water omitted it."""
 
-from datetime import datetime, timezone
+from datetime import datetime
 import sys, json
 from unittest.mock import patch
 import numpy as np
@@ -8,7 +8,7 @@ import coupled, breach
 from coupled import package, operate
 from fdmr_plugins import flooded
 from fdmr_plugins.flooded import ground
-from sherman import SCR, HERE, save
+from sherman import HERE, save
 from compiled_pool import NAME
 
 

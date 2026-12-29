@@ -1,12 +1,11 @@
 """Photograph and geometry registration for the western supply footprint."""
 
-import sys, json, hashlib, os
-from pathlib import Path
+import json as json, hashlib
 import numpy as np
 from pyproj import Transformer
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw as ImageDraw
 from flow_truth import channels
-from sherman import SCR, HERE, save
+from sherman import SCR, HERE as HERE, save
 import requests
 
 GROUPS = dict(south=[470, 465, 474], north=[476, 463, 462, 477], wide=[522])

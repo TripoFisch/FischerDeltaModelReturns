@@ -18,7 +18,7 @@ def study():
     img=Image.new("RGB",(1430,1098),"white")
     draw=ImageDraw.Draw(img)
     dark="#0e303b"
-    green="#19654a"
+    _green="#19654a"
     def put(x,y,txt,size=18,color=dark,anchor="la"):
         draw.text((x,y),txt,fill=color,font=ImageFont.load_default(size),anchor=anchor)
     put(35,15,"Montezuma tidal wetland    /    Which ground connects to the slough?",33)

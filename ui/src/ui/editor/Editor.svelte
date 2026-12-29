@@ -722,6 +722,7 @@
     <a href={page("validation/")}>{t("review_nav")}</a>
     <a href="/sturgeon/">{t("sturgeon_nav")}</a>
     <a href={page("help/")}>{t("help_title")}</a>
+    <a href="https://tripofisch.com/privacy/" rel="privacy-policy" title={t("privacy_about")}>{t("privacy_nav")}</a>
   </nav>
 <div class="editor">
   <div class="map" bind:this={mapEl} class:hidden={layout === "graph"}></div>

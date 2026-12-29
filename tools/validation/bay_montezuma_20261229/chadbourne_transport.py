@@ -127,7 +127,7 @@ def run(c,arm):
     _,_,tr,warm=breach.qd.run(w,src,g,0,i,[],every=end+1,start=tr,tally=see)
     assert np.isfinite(prior).all()
     snapshot(hist,"warm",tr)
-    init=breach.initialize(breach.western.CFG,g,w,tr,i,times[i-300:i+1],prior,pred,past)
+    _init=breach.initialize(breach.western.CFG,g,w,tr,i,times[i-300:i+1],prior,pred,past)
     snapshot(hist,"updated",tr)
     rr,y,tr,b=breach.qd.run(w,src,g,i,end,[*obs,*added],every=3,start=tr,tally=see)
     snapshot(hist,"end",tr)

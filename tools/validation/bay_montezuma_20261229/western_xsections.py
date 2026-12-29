@@ -1,7 +1,7 @@
 """Extract true hydraulic cross section widths before examining mapped bank widths."""
 import h5py
 import numpy as np
-from marsh import CASES,HERE,save,package,sha
+from marsh import CASES,save,package
 from flow_truth import channels
 
 ROUTE=(474,476,479,480,481,469)

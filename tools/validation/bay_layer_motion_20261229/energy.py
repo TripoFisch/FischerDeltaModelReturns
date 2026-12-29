@@ -1,6 +1,5 @@
 """Coupled density difference and turbulence as a field diagnostic."""
 import inspect
-from pathlib import Path
 
 import numpy as np
 import head

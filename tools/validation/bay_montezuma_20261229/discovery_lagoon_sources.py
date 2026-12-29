@@ -1,6 +1,5 @@
 """Check the four original OSM objects separately. Do not archive mapper identities."""
 from datetime import datetime,timezone
-from pathlib import Path
 from html import unescape
 import json
 import re

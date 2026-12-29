@@ -1,7 +1,6 @@
 """Paired time and phase errors for channel 274 flow at the published gauge."""
 
 from dsj_receipt import json, np, SCR, HERE, csv_rows, report, read
-from coupled import history
 import sys
 
 

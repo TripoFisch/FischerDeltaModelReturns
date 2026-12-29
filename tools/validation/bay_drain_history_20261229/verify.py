@@ -2,7 +2,6 @@
 from statistics import mean
 from review import HERE, OLD, CASES, SOURCES, read, receipt, store, loads
 import identity
-import os
 import sys
 
 ARRIVALS="bacon middle grant discovery other".split()
@@ -68,7 +67,7 @@ def routes(make):
         if not sample:continue
         summary[s]={k:mean(d[k] for d in sample) for k in ARRIVALS+["all"]}
         summary[s].update(n=len(sample),max_gap=max(abs(d["gap"]) for d in sample))
-    pop=next(iter(rec.values()))
+    _pop=next(iter(rec.values()))
     branches={k:[x["node"] for x in next(iter(geom.values()))["parts"].values()
                  if x["label"]==k and "node" in x] for k in ARRIVALS if k!="other"}
     store("transfers",dict(complete=complete,missing=missing,summary=summary,nodes=branches,

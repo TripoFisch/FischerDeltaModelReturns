@@ -2,14 +2,14 @@
 from contextlib import closing
 import csv
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 import json
 import sqlite3
 
 import numpy as np
 from fdmr_adapters.cdec import to_utc
-from gate_clock import fit, lag, port
-from marsh import CASES, MC, HERE, PST, clock, package, save, sha
+from gate_clock import lag, port
+from marsh import CASES, MC, PST, clock, package, save, sha
 
 SENSORS={"CSE":(1,100),"MSL":(1,100),"NSL":(1,20,100),"CLL":(100,)}
 SHIFTS=(-60,0,60)

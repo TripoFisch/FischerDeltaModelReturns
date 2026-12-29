@@ -1,11 +1,11 @@
 """What is scheduled and what can a modeled switch potentially remove?"""
-from pathlib import Path
-import json
-import sys
+from pathlib import Path as Path
+import json as json
+import sys as sys
 import numpy as np
 
 from fdmr_plugins.dsm2 import operate
-from marsh import CASES,clock,save,sha,package,HERE,MC
+from marsh import CASES,clock,save,sha,package,HERE as HERE,MC
 from tp_switch import NAMES
 from gate_audit import series_digest
 

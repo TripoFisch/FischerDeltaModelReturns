@@ -9,7 +9,7 @@ from marsh import HERE,sha
 
 def main():
     metadata=WORK/"zone2.json"
-    info=json.loads(metadata.read_bytes())
+    _info=json.loads(metadata.read_bytes())
     assert sha(metadata)==json.loads((HERE/"terrain-paths.json").read_bytes())["sources"]["service_sha256"]
     grid=json.loads((HERE/"bradmoor-grid.json").read_bytes())
     converter=Transformer.from_crs(4326,6418,always_xy=True)

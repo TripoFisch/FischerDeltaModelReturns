@@ -7,7 +7,7 @@ import time
 
 import fdmr_py
 import numpy as np
-from sill_grid import FOLDER as ORIGINAL,mesh,N,DATA,FLOW,sha,MC
+from sill_grid import mesh,N as N,DATA,FLOW,sha,MC
 
 OUTPUT=MC/"sill"/"step"
 TESTS=("A1","short","shorter","expansion","full","partial","divider","reverse","mirror")

@@ -1,13 +1,12 @@
 """Original cross sections and the 3-gauge geometry. Keep raw and reported elevations separate."""
 from hashlib import sha256
-import json
 import re
 import h5py
 import numpy as np
 import shapely as sh
 
 from axis_profile import draw,shapes,records,PROJ
-from marsh import HERE,package,sha,save
+from marsh import package,sha,save
 from tp_hydro_sources import ROOT
 from tp_map_points import html
 from chadbourne_section import fields

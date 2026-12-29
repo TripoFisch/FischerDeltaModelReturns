@@ -3,7 +3,6 @@
 from lyon_plane import Plane, binning, INFO, DIST, labels, here
 import numpy as np, pandas as pd, sys
 from sorting import test, cols
-from pathlib import Path
 
 
 def at(width, h, u, f, rho, shear, n, setting, sections):

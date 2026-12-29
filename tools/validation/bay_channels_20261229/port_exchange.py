@@ -34,7 +34,7 @@ def edges(g, w, i, tr, single):
         assert all(net.down[l] == net.up[r] for l, r in zip(js[:-1], js[1:]))
         cells = np.concatenate([np.arange(net.first[k], net.last[k] + 1) for k in js])
         dx = net.dx[cells]
-        dist = np.cumsum(dx) - dx / 2
+        _dist = np.cumsum(dx) - dx / 2
         frac = area[path[2]] / sum(area.values())
         # One crossing budget shared by the overlapping exchange pairs.
         # On a uniform grid m-cell jumps place m pairs across each face.

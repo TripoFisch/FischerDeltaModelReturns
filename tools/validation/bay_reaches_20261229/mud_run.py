@@ -2,11 +2,10 @@
 
 from pathlib import Path
 from unittest.mock import patch
-from sherman import SCR, HERE, save
+from sherman import SCR, HERE
 from meter_ec import digest
 import seed_cloud as sc
 import numpy as np, sys, json, os
-import shutil
 
 
 def run(c, tags):

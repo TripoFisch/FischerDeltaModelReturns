@@ -4,7 +4,16 @@ An index into channel_ids is distinct from its numeric external identifier.
 The names are retained from each archived station sampler.
 """
 
-from admittance import *
+from admittance import (
+    G,
+    HERE,
+    SCR,
+    area_at,
+    history,
+    np,
+    package,
+    readnet,
+)
 import pandas as pd
 from collections import defaultdict
 

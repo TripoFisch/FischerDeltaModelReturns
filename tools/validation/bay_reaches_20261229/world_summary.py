@@ -1,8 +1,6 @@
 """Paired comparisons, one row per field forcing and a separate equal-estuary view."""
 
-from rigter import HERE, pd, np
-from pathlib import Path
-import sys
+from rigter import HERE, pd
 
 
 def load():

@@ -1,6 +1,6 @@
 """Report the matched western controls by instrument and lead without combining locations."""
 
-import pandas as pd, numpy as np, json, sys
+import pandas as pd, json, sys
 from sherman import HERE
 
 

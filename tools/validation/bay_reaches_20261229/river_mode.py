@@ -1,6 +1,26 @@
 """Nonlinear station-only forecasting on sealed, earlier discharge histories."""
 
-from clock_inputs import *
+from clock_inputs import (
+    DAY,
+    DETAILED,
+    HERE,
+    PERIODS as PERIODS,
+    SCR,
+    assemble,
+    basis,
+    center,
+    digest,
+    fit,
+    fit_ok,
+    folder,
+    json,
+    np,
+    pd as pd,
+    read,
+    save,
+    sys,
+    vector,
+)
 from collections import defaultdict
 
 M2, S2, N2, K1, O1 = DETAILED[:5]

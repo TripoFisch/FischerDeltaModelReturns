@@ -438,9 +438,12 @@ sh ~/fdmr/runner/update.sh
 `runner/require_main.py` first reads public GitHub main, pins its SHA, verifies
 exact commit ancestry, and checks every tracked local file against that
 commit's Git blob hashes (including executable modes and symlinks). It uses
-three bounded metadata requests, no credentials or per-file downloads. Missing,
-changed or off-main source, truncated metadata and network failures stop the
-update before installation; there is no bypass flag. Extra files outside explicit
+three metadata requests when the recursive listing fits. If GitHub truncates
+that listing, the guard discards it and reads the direct children, then each
+subtree by its pinned SHA. Tree retrieval is bounded to 48 requests and
+300,000 entries. A read-only token is optional. No file downloads are needed.
+Missing, changed or off-main source, incomplete listings and network failures
+stop the update before installation. Extra files outside explicit
 build/cache locations are rejected, including untracked Python modules and
 `ui/public` assets. The allowlist covers the virtual environment, Cargo target
 and generated lockfile, UI dependencies/dist/WASM package, Python build metadata

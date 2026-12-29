@@ -1,6 +1,6 @@
 """Supplement verification without ever altering a historical analysis or hold."""
 
-import os, sqlite3, json, sys, hashlib
+import sqlite3, hashlib
 import numpy as np
 from sherman import SCR, save
 from postcheck import public, stations, ISSUE, END, cdec

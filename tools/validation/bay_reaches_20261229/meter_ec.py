@@ -4,11 +4,10 @@ import csv
 import hashlib
 import json
 import sqlite3
-import sys
 
 import numpy as np
 from coupled import package
-from region_review import BANDS, CASES, HERE, SCR, TR, read, csv_rows, save
+from region_review import BANDS as BANDS, CASES, HERE, SCR, TR, read, csv_rows as csv_rows, save
 from warm import driver
 
 BASE = (24, 25.81934, 12, 12.4206)

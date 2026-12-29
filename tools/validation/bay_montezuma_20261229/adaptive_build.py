@@ -1,12 +1,12 @@
 """Build an offline experimental extension only within MC/step, never install it."""
 from difflib import unified_diff
-from hashlib import sha256
-import json
+from hashlib import sha256 as sha256
+import json as json
 import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
+import sys as sys
 from marsh import HERE,MC,save,sha
 
 SOURCE=Path(os.environ["ROOT"])

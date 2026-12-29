@@ -7,7 +7,7 @@ only see observations through the issue clock. Shared support in every row.
 from region_review import CASES, assembly
 from coupled import HIST
 from sherman import HERE, SCR
-from replay_tide import PRIOR, HERE as TR
+from replay_tide import PRIOR
 from meter_ec import digest
 from warm import sha
 import numpy as np

@@ -1,9 +1,8 @@
 """Retrieve only the public confirmation series for the final 332-hour case."""
 
-import requests, time, hashlib, collections, csv, json, os, sys
+import requests, time, hashlib, collections, csv, json, os
 from datetime import datetime, timezone
 from pathlib import Path
-import numpy as np
 from fdmr_adapters import cdec
 
 SCR = Path(os.environ["SCR"])

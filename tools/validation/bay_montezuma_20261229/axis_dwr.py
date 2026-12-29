@@ -7,7 +7,7 @@ import os
 from zipfile import ZipFile
 
 import requests
-from marsh import HERE,MC,sha,save
+from marsh import MC,sha,save
 
 LINK="https://data.cnra.ca.gov/dataset/ee79557d-1280-488b-9408-80e634119423/resource/fdcd15c6-693b-4feb-92e3-e4c481ae87f3/download/dsm2_grid_2026-04-16_historical_shapefiles.zip"
 STEM="i12_DSM2_Grid_V2020-04-16_Hist_"

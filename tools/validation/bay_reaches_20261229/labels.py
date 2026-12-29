@@ -4,7 +4,7 @@ Tag on last entry only. Water that exits and comes back has a new label.
 Hydraulic faces have already been reconciled within file precision.
 """
 
-import sys, os
+import sys
 import numpy as np
 from sherman import INTERNAL, PORTS, SCR, save
 

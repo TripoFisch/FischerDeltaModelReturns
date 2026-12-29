@@ -1,6 +1,6 @@
 """Check the tide calculation against a nonlinear channel, without salt data."""
 
-from rigter import dataset, wave, HERE, SCR, np, pd, OM, P, B
+from rigter import dataset, wave, HERE, SCR, np, pd, P, B
 from ctypes import CDLL, c_int, c_double
 import sys
 

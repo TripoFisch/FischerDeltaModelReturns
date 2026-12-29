@@ -1,6 +1,6 @@
 """Reconstruct the 2026 temperature provision with strict pre-issue histories."""
 from collections import Counter
-from datetime import datetime,timedelta
+from datetime import datetime
 import json
 
 import numpy as np
@@ -93,7 +93,7 @@ def stamp(zone):
 
 def run_forecast(c,daily,z):
     issue,end=clock(c)
-    zone=CLOCKS[z]
+    _zone=CLOCKS[z]
     last=max(t for t in daily if t<=issue)
     v=np.array([daily.get(last-i*DAY,np.nan) for i in range(6,-1,-1)])
     assert np.isfinite(v).all()

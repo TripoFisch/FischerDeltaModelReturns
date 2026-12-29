@@ -4,7 +4,22 @@ The theta method evaluates one unique flux at each internal face. The
 explicit share counts in the draining time. No observation enters the step.
 """
 
-from replacement import *
+from replacement import (
+    HERE,
+    HIST,
+    SCR,
+    chdir,
+    choices,
+    deepcopy,
+    history as history,
+    json,
+    np,
+    package as package,
+    pd,
+    save,
+    sc,
+    sys,
+)
 from fdmr_plugins import transport as kernel
 from hashlib import sha256
 import textwrap, inspect

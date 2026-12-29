@@ -1,12 +1,12 @@
 """Can a local lag be respected without imposing a full flow change on a cut?"""
 
-import sys, os
+import sys
 import numpy as np
 from contextlib import chdir
 from unittest.mock import patch
 import closed_current as cr
 from coupled import HIST
-from sherman import SCR, HERE, save
+from sherman import HERE, save
 
 RULES = {
     "nomotion": ("equal", 0, 0.0),

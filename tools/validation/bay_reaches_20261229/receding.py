@@ -1,6 +1,20 @@
 """Compare fixed versus moving wet area without changing any network flow."""
 
-from replacement import *
+from replacement import (
+    HERE,
+    HIST,
+    SCR,
+    chdir,
+    choices,
+    history,
+    install,
+    np,
+    omega,
+    pd,
+    replace,
+    sys,
+    test,
+)
 import replacement
 
 choices0 = choices

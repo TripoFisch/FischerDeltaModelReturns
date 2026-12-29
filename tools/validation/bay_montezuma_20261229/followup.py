@@ -3,7 +3,7 @@ import sys
 import numpy as np
 import gate_scores as gs
 from gate_sensors import ACTIVE, ARMS
-from marsh import MC, CASES, HERE, clock, save
+from marsh import MC, CASES, clock, save
 
 
 def summarize_sides():

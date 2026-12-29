@@ -5,14 +5,13 @@ link is appended after all rivers. All previously surveyed stations retain
 their IDs and channel distances. No new boundary variables or salt mass.
 """
 
-import sys, inspect, json
-from pathlib import Path
+import sys, inspect
 from unittest.mock import patch
 import numpy as np
 from fdmr_runner import shadow as runner
 from fdmr_plugins.dsm2 import shadow_transport as source
-from axial import sections, set_sections, check, scaled, storage, KNOTS, transfer_mass
-import coupled, breach
+from axial import sections, set_sections, check, scaled, transfer_mass
+import breach
 from sherman import SCR, save
 from strip_trial import launch
 

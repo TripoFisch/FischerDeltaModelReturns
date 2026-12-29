@@ -13,7 +13,7 @@ from scipy.ndimage import label
 from pyproj import Transformer
 from coupled import package
 from habitat import IN
-from dutch_map import source, save, HERE
+from dutch_map import source, save
 from fdmr_plugins.flooded import ground, KX, KY
 
 # Shore side of visible berms. The managed northern Gilbert site is excluded.

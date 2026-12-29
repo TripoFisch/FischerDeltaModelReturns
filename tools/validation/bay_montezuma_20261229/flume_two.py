@@ -8,7 +8,7 @@ import fdmr_py
 import numpy as np
 
 from flume_one import B, TOP, DATA, INPUTS, BLOCKS, SCENARIOS, interval
-from marsh import sha, save, HERE, MC
+from marsh import sha, HERE, MC
 
 SCHEMES=("explicit","semi-implicit")
 FOLDER=MC/"tee"

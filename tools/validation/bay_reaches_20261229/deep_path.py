@@ -1,6 +1,16 @@
 """A deep strip is the largest contiguous run below the low quartile within each wet cut."""
 
-from mouth_widths import *
+from mouth_widths import (
+    ROOT,
+    SCENES,
+    XY,
+    json,
+    np,
+    observe,
+    rasterio,
+    save,
+    terrain,
+)
 from scipy.ndimage import label
 
 

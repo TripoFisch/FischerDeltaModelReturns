@@ -5,7 +5,7 @@ from pathlib import Path
 import os
 from scipy import fft
 import numpy as np
-from roma import G, H, ROME, toe
+from roma import G, H as H, ROME as ROME, toe
 
 SCR = Path(os.environ["SCR"])
 HERE = Path(__file__).resolve().parent

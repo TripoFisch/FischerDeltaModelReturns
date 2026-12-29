@@ -5,7 +5,7 @@ import json
 import sys
 
 import numpy as np
-from marsh import HERE, MC, package, save
+from marsh import HERE, package, save
 
 REACHES=(511,512,513,515,516,517,522)
 LEVELS=(.5,1.,1.5)

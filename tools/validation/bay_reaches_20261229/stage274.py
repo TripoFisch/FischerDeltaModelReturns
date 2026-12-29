@@ -3,7 +3,6 @@
 from unittest.mock import patch
 import numpy as np
 import sys, json
-from pathlib import Path
 from coupled import history, package
 from fdmr_plugins.dsm2 import operate
 from sherman import SCR, save, HERE

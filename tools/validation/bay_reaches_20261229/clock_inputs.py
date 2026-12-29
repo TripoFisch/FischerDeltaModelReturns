@@ -1,6 +1,27 @@
 """Untuned rapid river predictions. NO later conditions in an input vector."""
 
-from lunar import *
+from lunar import (
+    DAY,
+    DETAILED,
+    HERE,
+    PERIODS as PERIODS,
+    SCR,
+    SITES,
+    assemble,
+    basis,
+    center,
+    datetime,
+    estimates,
+    fit,
+    fit_ok,
+    json,
+    np,
+    pd,
+    read,
+    sys,
+    timezone,
+    vector,
+)
 from sherman import save
 from datetime import timedelta
 from collect_meters import get

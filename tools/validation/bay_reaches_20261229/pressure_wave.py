@@ -5,8 +5,25 @@ series head drives downstream discharge in the native direction. A fixed outer
 stage can exchange water. No variable flux through a gate or a pump.
 """
 
-from admittance import *
-from current import mt, auxiliary, data, CASES, csv_rows
+from admittance import (
+    CHANNEL,
+    G,
+    HERE,
+    SCR,
+    area_at as area_at,
+    connected_components,
+    csr_matrix,
+    diags,
+    digest,
+    history as history,
+    json,
+    np,
+    package as package,
+    readnet as readnet,
+    save,
+    splu,
+)
+from current import auxiliary, data, CASES, csv_rows
 from meter_pair import compare
 from stress_flow import coeff
 from scipy.optimize import lsq_linear

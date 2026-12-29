@@ -8,7 +8,7 @@ from scipy.sparse import csr_matrix
 from habitat import IN, XY, sg
 from coupled import history
 from meter_ec import get_sites, digest
-from region_review import HERE, SCR, read, CASES, json, save, csv_rows, BANDS
+from region_review import HERE, SCR, read, CASES, json, save, csv_rows
 
 EXCLUDED = set(range(2, 10))
 CODES = ("path", "line", "diffusion", "signal")
@@ -90,7 +90,7 @@ def locations(c):
         indices=points,
     )[:, points]
     # Effective resistance of an undirected graph. Parallel pathways both count.
-    active = conduct.sum(0) > 0
+    _active = conduct.sum(0) > 0
     lap = np.diag(conduct.sum(0)) - conduct
     inv = np.linalg.pinv(lap, hermitian=True)[np.ix_(points, points)]
     resistance = np.maximum(0, np.diag(inv)[:, None] + np.diag(inv)[None, :] - 2 * inv)

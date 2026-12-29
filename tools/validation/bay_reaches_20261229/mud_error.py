@@ -1,13 +1,11 @@
 """Gate the two recovered western positions and both station timescales."""
 
 import sys, json
-from pathlib import Path
 import pandas as pd
 import numpy as np
 from blind_map import sha, HERE, SCR
 from region_review import CASES
 from western_score import observations, FOLDER
-from meter_ec import digest
 
 ARMS = "mudpair muds mudc mudearly mudweek mudlast mudtide mudsolo mudjoint mudjoint_neutral".split()
 

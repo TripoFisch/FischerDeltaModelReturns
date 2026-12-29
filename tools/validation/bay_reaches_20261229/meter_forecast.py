@@ -5,7 +5,19 @@ pairing observations. The seven-day predictor sees no other station and the
 eight independently omitted stations never supply the hydraulic forecast.
 """
 
-from past_only import *
+from past_only import (
+    CASES,
+    HERE,
+    HIST,
+    SCR,
+    assembly,
+    basis,
+    data,
+    digest,
+    json,
+    np,
+    pd,
+)
 from region_review import BANDS, read, qual
 from sherman import save
 import sys

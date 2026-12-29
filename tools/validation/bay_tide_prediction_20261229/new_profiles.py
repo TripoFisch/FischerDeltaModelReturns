@@ -6,9 +6,8 @@ import time
 from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.parse import urlencode
-from urllib.error import HTTPError
 from datetime import datetime, timedelta
-from acquire import RAW, BASE, SITES
+from acquire import BASE, SITES
 
 def window(site):
     begin = datetime.strptime(SITES[site], "%Y%m%d")

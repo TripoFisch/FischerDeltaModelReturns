@@ -29,7 +29,7 @@ class Circulation:
         return np.bincount(self.l, x, n) + np.bincount(self.r, y, n)
 
     def step(self, c, v, velocity):
-        l, r, dt, h = self.l, self.r, self.dt, self.h
+        l, r, dt, _h = self.l, self.r, self.dt, self.h
         record = self.stats
         area = v / self.dx
         u = .5 * (velocity[l] + velocity[r])

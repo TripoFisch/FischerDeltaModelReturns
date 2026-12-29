@@ -119,7 +119,7 @@ def native(n, mode, scale=1.0, reverse=False, delta=0.02):
 
 
 def compute():
-    b = extract()
+    _b = extract()
     table = []
     d = duration()
     d["task"] = "box"

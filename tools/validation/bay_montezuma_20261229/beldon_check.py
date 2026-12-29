@@ -1,6 +1,5 @@
 """Separate sensor-324 audit. Never put later measurements in a model input."""
 from collections import Counter, namedtuple
-from pathlib import Path
 import csv
 import json
 import sys

@@ -1,13 +1,10 @@
 """Retrieve only the six historical windows. Service queries use Pacific civil labels."""
 from datetime import datetime,timezone
-from pathlib import Path
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
-import json
-import os
 
 from fetch_labels import field
-from marsh import CASES,sha,save,MC,HERE
+from marsh import CASES,sha,save,MC,HERE as HERE
 
 ROOT=MC/"discovery"
 SITES=("DBI","DBD")

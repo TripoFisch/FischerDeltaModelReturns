@@ -1,6 +1,6 @@
 """Field transfer with converging width. All dimensions in SI except reported ppt."""
 
-import sys, cmath, ctypes as ct
+import sys, ctypes as ct
 from rigter import SCR, HERE, SHA, hashlib, PdfReader, np, pd, solve_banded, G
 
 arr = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED"))

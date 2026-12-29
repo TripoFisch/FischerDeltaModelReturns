@@ -2,7 +2,6 @@
 
 import sys
 from unittest.mock import patch
-from pathlib import Path
 import numpy as np
 from sherman import SCR, save
 from coupled import package, history

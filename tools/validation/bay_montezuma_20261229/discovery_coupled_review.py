@@ -1,5 +1,4 @@
 """Compare hypotheses without reassigning the DBD gauge to another arm."""
-import json
 import sys
 import numpy as np
 
@@ -7,7 +6,7 @@ import discovery_gauges as dg
 import gate_scores as gs
 from node_recheck import trace
 from node197_geometry import normalize
-from marsh import HERE,MC,CASES,clock,save,sha
+from marsh import HERE,MC,clock,save,sha
 
 REFERENCES={"base":"nbase","vmin":"vmin","oopen":"oopen","ototal":"ototal"}
 

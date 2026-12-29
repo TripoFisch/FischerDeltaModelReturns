@@ -1,9 +1,6 @@
 """Native-SR retry at the same 0.5 m sampling, clipping to intersecting pieces."""
-from datetime import datetime,timezone
 from urllib.parse import urlencode
-from hashlib import sha256
 import json,math
-from pathlib import Path
 
 import shapely as sh
 from pyproj import Transformer

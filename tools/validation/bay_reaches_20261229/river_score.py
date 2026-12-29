@@ -1,6 +1,17 @@
 """Evaluate predictions after hashes have been frozen."""
 
-from river_mode import *
+from river_mode import (
+    HERE,
+    PERIODS,
+    digest,
+    folder,
+    json,
+    np,
+    pd,
+    read,
+    reserve,
+    sys,
+)
 
 
 def assess(y):
@@ -8,7 +19,7 @@ def assess(y):
     lock = json.loads((HERE / f"river-mode-{y}.json").read_text())
     ledger = json.loads((HERE / f"flow-earlier-{y}.json").read_text())
     rows = []
-    bands = []
+    _bands = []
     for tag, row in meta.items():
         if "skip" in row:
             continue

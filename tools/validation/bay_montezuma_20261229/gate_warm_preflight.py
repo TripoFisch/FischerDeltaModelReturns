@@ -7,7 +7,7 @@ import breach
 
 import gate_response as gr
 import gate_response_review as rr
-from marsh import HERE,MC,save,sha
+from marsh import HERE,save,sha
 
 MAP={"gcprehold":("barct","gcbase",True),"gcpresend":("base","gcpair",True),
      "gclong":gr.ARMS["gclong"],"gcfrom":gr.ARMS["gcfrom"]}

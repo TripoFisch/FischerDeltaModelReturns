@@ -6,7 +6,7 @@ from tp_pair import ARMS
 import tp_matched as matches
 import tp_terminal as trial
 import tp_operator as op
-from marsh import MC,HERE,CASES,clock,sha,save
+from marsh import HERE,clock,sha,save
 from node197_geometry import normalize
 
 

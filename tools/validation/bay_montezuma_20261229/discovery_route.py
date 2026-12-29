@@ -1,6 +1,4 @@
 """Connected-water chainage and contributing areas, using public OSM shorelines."""
-import json
-from pathlib import Path
 import subprocess
 
 import numpy as np
@@ -33,12 +31,12 @@ def route(shape,targets,dx,b):
     wet=sh.contains_xy(shape,x[None,:],y[:,None])
     row,col=np.where(wet)
     start,end=targets
-    def nearest(t):
+    def nearest(t, row, col):
         s=(x[col]-t[0])**2+(y[row]-t[1])**2
         k=int(s.argmin())
         return int(row[k])*len(x)+int(col[k]),float(np.sqrt(s[k]))
-    i,p=nearest(start)
-    j,q=nearest(end)
+    i,p=nearest(start, row, col)
+    j,q=nearest(end, row, col)
     del row,col
     radius=(distance_transform_edt(wet)*dx).astype("<f4")
     positions=subprocess.check_output([str(EXE),*map(str,(len(x),dx,b,i,j))],input=radius.tobytes())

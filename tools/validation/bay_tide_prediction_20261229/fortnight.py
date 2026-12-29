@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from acquire import RAW
 from observation import stamp, checked
-from usgs_read import clock, name
+from usgs_read import clock, name as archive_name
 from observed import layers, finite, DIRECTIONS
 from windows import score, PROFILES
 from lunar import astronomical
@@ -24,7 +24,7 @@ FREQ = {"base": (), "ellipse": ("N2",), "lunar": ("N2","Q1"),
 
 def read_matrix(z, site):
     t = clock(z, site)
-    heights = np.loadtxt(z.open(name(site, "Ranges")), delimiter=",")
+    heights = np.loadtxt(z.open(archive_name(site, "Ranges")), delimiter=",")
     use = (t >= stamp("2021-07-01")) & (t < stamp("2023-01-01"))
     for m in SKIP:
         a = stamp(m+"-01")
@@ -32,7 +32,7 @@ def read_matrix(z, site):
     assert (t[use] % STEP == 0).all()
 
     def part(k):
-        with z.open(name(site, k)) as fp:
+        with z.open(archive_name(site, k)) as fp:
             rows = [line for i,line in enumerate(fp) if use[i]]
         assert len(rows) == use.sum()
         return np.loadtxt(rows, delimiter=",")

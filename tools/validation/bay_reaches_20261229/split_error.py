@@ -1,13 +1,10 @@
 """Separate the signed transport by route and tide from mean and phase error."""
 
-import json
 import numpy as np
 from region_review import (
     assembly,
     SCR,
-    HERE,
     save,
-    compare,
     csv_rows,
     CASES,
     SHORT,
@@ -21,6 +18,7 @@ BINS = {"first5": (0, 120), "rest": (120, 336), "whole": (0, 336)}
 
 def advective(c, rows, receipts):
     data = {}
+    rate = t0 = None
     for tag in TRIALS:
         with np.load(SCR / (c + "-" + tag + "-loads.npz")) as f:
             t, q, s, keys = f["t"], f["q"], f["loads"], f["keys"]

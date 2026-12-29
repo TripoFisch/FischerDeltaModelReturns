@@ -1,6 +1,6 @@
 """Enumerate the existing November arms separately from future experiments."""
 
-import numpy as np, pandas as pd, json
+import pandas as pd, json
 from new_stations import supplement, HERE
 from contextlib import redirect_stdout
 from io import StringIO

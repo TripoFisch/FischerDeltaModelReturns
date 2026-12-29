@@ -2,7 +2,7 @@
 import csv
 from functools import lru_cache
 import json
-from math import cos,hypot,sin,sqrt
+from math import cos,hypot,sin
 
 import numpy as np
 from scipy.integrate import quad

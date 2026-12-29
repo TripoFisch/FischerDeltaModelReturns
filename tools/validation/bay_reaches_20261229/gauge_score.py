@@ -1,6 +1,20 @@
 """Score only the locked EC traces. Denominators follow measured availability."""
 
-from gauge_predict import *
+from gauge_predict import (
+    H,
+    HERE,
+    N,
+    digest,
+    folder,
+    json,
+    np,
+    pd,
+    records,
+    save,
+    sites,
+    starts,
+    tags,
+)
 
 
 def verify():

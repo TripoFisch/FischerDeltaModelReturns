@@ -1,10 +1,34 @@
 """Freeze scale-sensitive phase estimates. Excluded means no readout from that site."""
 
-from readout import *
+from readout import (
+    BANDS as BANDS,
+    HERE,
+    L as L,
+    SCR,
+    SHORT as SHORT,
+    digest,
+    driver,
+    earlier as earlier,
+    get_sites,
+    json,
+    labels as labels,
+    np,
+    old,
+    package,
+    pd as pd,
+    pr as pr,
+    prior_inputs,
+    save,
+    signed as signed,
+    sqlite3,
+    stresses,
+    timeseries,
+    uniform_filter1d,
+)
 import readout as parent
 import bounded_readout as guard
 import point_oscillation as pretest
-from gauge_predict import harmonics, BASIC, enabled, basis
+from gauge_predict import harmonics, enabled
 from confidence import infer
 
 outbox = SCR / "staged"

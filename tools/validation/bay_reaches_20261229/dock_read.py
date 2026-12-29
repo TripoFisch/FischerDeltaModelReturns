@@ -1,9 +1,9 @@
 """Digitize the plotted polylines, not symbols or legend keys. No figure is copied."""
 
-from sherman import HERE, SCR
+from sherman import HERE as HERE, SCR
 from pypdf import PdfReader
-import hashlib, os, sys
-import numpy as np, pandas as pd
+import hashlib
+import numpy as np
 
 PDF = SCR / "dock.pdf"
 SHA = "32d56ceae7f34c5fa655c614cde2cc8c1a5c520a9b4698115f7468784dd45005"

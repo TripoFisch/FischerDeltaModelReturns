@@ -5,7 +5,7 @@ import json
 from PIL import Image, ImageDraw, ImageFont
 from matplotlib.font_manager import findfont
 import habitat, dutch_map
-from sherman import SCR, HERE, save
+from sherman import SCR, HERE as HERE, save
 
 
 def audit():

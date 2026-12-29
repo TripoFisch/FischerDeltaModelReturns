@@ -1,12 +1,12 @@
 """Coupled effects at one lead origin. Never borrow QUAL lines from a different date."""
 
-import os, json, sys
+import os, json
 import numpy as np
 import region_review as rr
 from execution import execute
 from new_stations import supplement
 from river_propagation import OPTIONS
-from sherman import SCR, HERE, save
+from sherman import HERE, save
 
 
 def check():

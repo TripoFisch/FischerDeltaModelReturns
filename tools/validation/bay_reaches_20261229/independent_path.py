@@ -1,6 +1,20 @@
 """Reject short circuits along pre-existing connectors. One conservative mask at a time."""
 
-from second_mouth import *
+from second_mouth import (
+    IN,
+    LineString,
+    ROOT,
+    SCENES,
+    XY,
+    json,
+    observe,
+    rasterio,
+    route,
+    routes,
+    save,
+    terrain,
+    zipfile,
+)
 from rasterio.features import rasterize
 from shapely.geometry import Point
 from shapely.ops import unary_union

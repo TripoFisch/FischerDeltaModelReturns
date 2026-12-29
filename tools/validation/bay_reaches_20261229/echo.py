@@ -8,7 +8,7 @@ from admit import observations, pack, NT, DT, carry_run
 from regional import SCR
 import sys, time
 import numpy as np
-from scipy.sparse import eye, vstack, diags, csr_matrix
+from scipy.sparse import eye, vstack
 from scipy.sparse.linalg import LinearOperator, cg
 from scipy.linalg import eigvalsh
 from scipy.sparse.csgraph import structural_rank

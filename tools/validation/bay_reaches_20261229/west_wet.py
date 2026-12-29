@@ -1,10 +1,9 @@
 """Field support and minimum storage. NAVD88 elevation is a surface, not bathymetry."""
 
 import json, numpy as np
-from scipy.ndimage import label, minimum_filter, distance_transform_edt, binary_erosion
-from pyproj import Transformer
-from tide_gate import profile, fill
-from dutch_storage import geometry, project
+from scipy.ndimage import label, distance_transform_edt
+from tide_gate import profile
+from dutch_storage import geometry
 from dutch_cut import ANCHORS
 from sherman import SCR, HERE, save
 import shapely as sh
@@ -34,7 +33,7 @@ def isolated(z, bins, centers, t):
 def preflight():
     z, t, rc, bins, centers, marks, both, poly = profile()
     lines, _, _, _, widths, at, _ = geometry()
-    evidence = isolated(z, bins, centers, t)
+    _evidence = isolated(z, bins, centers, t)
     center = centers["west_ditch"]
     # Follow the connected visible path between the measured shore and
     # first separate land within this parcel, without going around the levee.

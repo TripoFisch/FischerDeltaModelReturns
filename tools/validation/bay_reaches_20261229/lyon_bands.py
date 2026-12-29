@@ -1,6 +1,14 @@
 """Field contact width and vertical structure, independent of the model fits."""
 
-from lyon import *
+from lyon import (
+    D,
+    DIST,
+    INFO,
+    frames,
+    here,
+    np,
+    pd,
+)
 
 
 def observed():

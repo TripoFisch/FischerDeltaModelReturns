@@ -1,5 +1,4 @@
 """Separate flow-conditioned head turnover from ordinary time smoothing."""
-from pathlib import Path
 from unittest.mock import patch
 import json,math,sys
 
@@ -9,7 +8,7 @@ import tp_operator as op
 import tp_resolution as solve
 import tp_switch as ts
 import tp_terminal as trial
-from marsh import MC,HERE,clock,save,sha,CASES
+from marsh import MC,HERE,save,sha,CASES
 from node197_geometry import normalize
 
 ARM="tcstep"

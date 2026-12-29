@@ -4,7 +4,7 @@ import numpy as np
 
 from tp_switch import trace
 import tp_hydro_demand as demand
-from marsh import clock,sha,MC,save,HERE
+from marsh import clock,sha,MC,save
 from tp_sounding_check import source
 
 

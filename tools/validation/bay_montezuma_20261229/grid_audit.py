@@ -7,7 +7,7 @@ from scipy.ndimage import label
 from fdmr_plugins.flooded import ground
 import shapely as sh
 
-from revised_grid import IN,CH,load_footprint,vectors,outline,VARIANTS,AREA_MAX,KX,KY
+from revised_grid import IN,CH,load_footprint,outline,VARIANTS,AREA_MAX,KX,KY
 from marsh import HERE,CASES,save,package,clock,sha
 from datetime import datetime,timezone
 

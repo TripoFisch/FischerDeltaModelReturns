@@ -1,9 +1,5 @@
 """Independent USDA imagery verification. Save only survey-axis statistics and provenance."""
-from datetime import datetime,timezone
-from hashlib import sha256
-from pathlib import Path
 from urllib.parse import urlencode
-from unittest.mock import patch
 import inspect,json,math,sys
 
 import numpy as np
@@ -11,7 +7,7 @@ import shapely as sh
 
 from axis_orthophotos import SERVICE
 from tp_map_sources import WORK
-from tp_cover_fetch import data,axes,ROOT
+from tp_cover_fetch import data,axes
 import tp_cover_scan as scanner
 from tp_cover_native import routes
 from node197_geometry import normalize

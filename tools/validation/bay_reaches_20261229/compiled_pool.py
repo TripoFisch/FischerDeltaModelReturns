@@ -4,11 +4,10 @@ from datetime import datetime, timezone
 import numpy as np
 from fdmr_plugins.flooded import ground
 from coupled import package, history
-from sherman import HERE, SCR, save
+from sherman import save
 from region_review import CASES
 import hashlib
 import h5py
-from pathlib import Path
 import tomllib
 
 NAME = "mccormack_williamson"

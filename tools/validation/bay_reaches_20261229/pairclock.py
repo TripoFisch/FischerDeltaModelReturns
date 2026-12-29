@@ -1,6 +1,26 @@
 """Conservative face-local decay experiment on the locked start fields."""
 
-from timeclock import *
+from timeclock import (
+    HERE,
+    HIST,
+    MethodType,
+    Path as Path,
+    SCR,
+    clock_table,
+    design,
+    history as history,
+    inspect,
+    json,
+    kernel,
+    np,
+    package as package,
+    pd,
+    save,
+    sc,
+    sha256,
+    sys,
+    textwrap,
+)
 import september as sep, september_predict as sp
 from meter_ec import digest
 from unittest.mock import patch

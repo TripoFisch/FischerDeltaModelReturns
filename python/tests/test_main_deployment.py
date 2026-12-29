@@ -38,7 +38,7 @@ def metadata(blobs=None, comparison=None, truncated=False):
             return comparison or {"status": "ahead", "base_commit": {"sha": COMMIT},
                                   "merge_base_commit": {"sha": COMMIT}}
         assert endpoint == f"/git/trees/{COMMIT}?recursive=1"
-        return {"truncated": truncated, "tree": blobs if blobs is not None else [source_blob()]}
+        return {"sha": COMMIT, "truncated": truncated, "tree": blobs if blobs is not None else [source_blob()]}
     return fetch, calls
 
 
@@ -49,6 +49,38 @@ def test_main_is_pinned_and_requests_are_bounded():
     assert receipt["source_commit"] == COMMIT and receipt["verified_main"] == MAIN
     assert calls == ["/git/ref/heads/main", f"/compare/{COMMIT}...{MAIN}?per_page=1",
                      f"/git/trees/{COMMIT}?recursive=1"]
+
+
+def boundary_response(limit, extra):
+    # Exercise the real read limits without allocating a large body per endpoint.
+    class Body(bytes):
+        def __len__(self):
+            return limit + extra
+
+    class Response(io.BytesIO):
+        def read(self, count=-1):
+            assert count == limit + 1
+            return Body(super().read(count))
+
+    return Response(b'{"ok": true}')
+
+
+@pytest.mark.parametrize("endpoint,limit", [
+    (f"/git/trees/{COMMIT}?recursive=1", 48 * 1024 * 1024),
+    ("/git/ref/heads/main", 16_000_000),
+    (f"/compare/{COMMIT}...{MAIN}?per_page=1", 16_000_000),
+    (f"/git/trees/{COMMIT}", 16_000_000),
+    ("/git/trees/main?recursive=1", 16_000_000),
+    (f"/git/trees/{COMMIT[:7]}?recursive=1", 16_000_000),
+    (f"/git/trees/{COMMIT}?recursive=1&extra=1", 16_000_000),
+])
+def test_github_response_bound_is_specific_to_the_pinned_recursive_tree(monkeypatch, endpoint, limit):
+    monkeypatch.setattr(guard, "github_token", lambda: None)
+    replies = iter([boundary_response(limit, 0), boundary_response(limit, 1)])
+    monkeypatch.setattr(guard.urllib.request, "urlopen", lambda *_a, **_kw: next(replies))
+    assert guard.get_json(endpoint) == {"ok": True}
+    with pytest.raises(ValueError, match="bounded response size"):
+        guard.get_json(endpoint)
 
 
 def test_optional_github_token_sets_bearer_header_without_bypass(tmp_path, monkeypatch):
@@ -99,8 +131,51 @@ def test_off_main_or_patch_equivalent_commit_is_rejected(status, base):
     assert len(calls) == 2
 
 
-def test_incomplete_tree_is_rejected():
-    fetch, _ = metadata(truncated=True)
+@pytest.mark.parametrize("truncated", [None, 0, 1])
+def test_incomplete_tree_is_rejected(truncated):
+    fetch, calls = metadata(truncated=truncated)
+    with pytest.raises(ValueError, match="complete"):
+        guard.release_tree(COMMIT, fetch)
+    assert len(calls) == 3
+
+
+def test_truncated_listing_is_discarded_and_each_subtree_is_pinned(monkeypatch):
+    original, calls = metadata(truncated=True)
+    branch = "a" * 40
+    leaf = "b" * 40
+
+    def directory(name, sha):
+        return {"type": "tree", "mode": "040000", "path": name, "sha": sha}
+
+    listing = {
+        f"/git/trees/{COMMIT}": {"sha": COMMIT, "truncated": False,
+                                "tree": [source_blob("root"), directory("ui", branch)]},
+        f"/git/trees/{branch}?recursive=1": {"sha": branch, "truncated": True, "tree": [source_blob("bad")]},
+        f"/git/trees/{branch}": {"sha": branch, "truncated": False, "tree": [directory("public", leaf)]},
+        f"/git/trees/{leaf}?recursive=1": {"sha": leaf, "truncated": False, "tree": [source_blob("a/b.md")]},
+    }
+
+    def fetch(path):
+        if path in listing:
+            calls.append(path)
+            return listing[path]
+        return original(path)
+
+    blobs, _ = guard.release_tree(COMMIT, fetch)
+    assert set(blobs) == {"root", "ui/public/a/b.md"}
+    assert len(calls) == 7
+    with monkeypatch.context() as patch:
+        patch.setattr(guard, "MAX_TREE_REQUESTS", 4)
+        with pytest.raises(ValueError, match="request budget"):
+            guard.release_tree(COMMIT, fetch)
+        patch.setattr(guard, "MAX_TREE_REQUESTS", 5)
+        patch.setattr(guard, "MAX_TREE_ENTRIES", 3)
+        with pytest.raises(ValueError, match="entry budget"):
+            guard.release_tree(COMMIT, fetch)
+    listing[f"/git/trees/{leaf}?recursive=1"]["sha"] = COMMIT
+    with pytest.raises(ValueError, match="identity"):
+        guard.release_tree(COMMIT, fetch)
+    listing[f"/git/trees/{branch}"]["truncated"] = True
     with pytest.raises(ValueError, match="complete"):
         guard.release_tree(COMMIT, fetch)
 
@@ -211,6 +286,16 @@ def test_notebook_response_limit_bounds_the_read_and_accepts_exact_limit(oversiz
             deploy.read_bounded(response, 32)
     else:
         assert deploy.read_bounded(response, 32) == b"x" * 32
+
+
+@pytest.mark.parametrize("limit,expected", [
+    (deploy.MAX_MANIFEST_BYTES, 32 * 1024 * 1024),
+    (deploy.MAX_ASSET_BYTES, 8_000_000),
+])
+def test_notebook_manifest_and_asset_boundaries(limit, expected):
+    assert len(deploy.read_bounded(boundary_response(expected, 0), limit)) == expected
+    with pytest.raises(ValueError, match=f"exceeds {expected} bytes"):
+        deploy.read_bounded(boundary_response(expected, 1), limit)
 
 
 def test_oversized_notebook_manifest_is_rejected_before_identity_or_live_writes(monkeypatch):

@@ -1,9 +1,20 @@
 """Transpose the start-color probes, including every unresolved supply."""
 
 import numpy as np
-from scipy.sparse import csr_matrix
 import pandas as pd
-from mud_labels import *
+from mud_labels import (
+    CASES,
+    DT,
+    HERE,
+    LABELS,
+    SCR,
+    history,
+    json,
+    links,
+    save,
+    sys,
+    transition,
+)
 
 DAYS = (1, 3, 7, 14)
 

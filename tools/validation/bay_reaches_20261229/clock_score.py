@@ -1,6 +1,16 @@
 """Evaluate predictions after hashes have been frozen."""
 
-from clock_inputs import *
+from clock_inputs import (
+    HERE,
+    PERIODS,
+    digest,
+    folder,
+    json,
+    np,
+    pd,
+    read,
+    sys,
+)
 
 
 def assess(y):

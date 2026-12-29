@@ -1,6 +1,5 @@
 """Compact execution records and prediction-array identities, grouped by study."""
 
-from pathlib import Path
 import numpy as np
 import json, os, sys, hashlib
 from sherman import HERE, SCR, save

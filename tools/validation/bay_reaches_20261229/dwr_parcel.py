@@ -1,11 +1,9 @@
 """DWR late summer 2025 post-restoration *surface*. Water elevations are NOT depths."""
 
-import os, sys, json, hashlib
-from pathlib import Path
+import hashlib
 import requests, rasterio
 import numpy as np
 from sherman import SCR, save
-from pyproj import Transformer
 
 SERVER = "https://gis.water.ca.gov/arcgisimg/rest/services/elevation/SFBay_Delta_Zone3_Hydroflattened_2025_LIDAR/ImageServer"
 ft = 1200 / 3937

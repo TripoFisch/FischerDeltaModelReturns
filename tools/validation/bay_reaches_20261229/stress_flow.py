@@ -4,9 +4,20 @@ No extrapolation across a gap. Fixed solver run as prior. Clock stress does
 not authorize reading later measurements before issue.
 """
 
-from current import *
-import csv
-from collections import Counter
+from current import (
+    CASES,
+    SCR,
+    TR,
+    center,
+    csv_rows,
+    data,
+    history,
+    json,
+    mean,
+    mt,
+    np,
+    pivot,
+)
 
 
 def coeff(q, z):
@@ -78,7 +89,7 @@ def windows(c, db, r):
         fraction = regs[str(ch)]["fraction"]
         q = w.flow[1:, col].astype(float) @ np.array([1 - fraction, fraction])
         mid = clock[1:] - 150
-        historyq = q[:i]
+        _historyq = q[:i]
         archive = db[ch]
         raw = lambda t: np.array([archive.get(int(k), [np.nan])[0] for k in t])
         for name, lag, training, verification, scale, gaps in [

@@ -4,8 +4,7 @@ from datetime import date, timedelta
 import confirm_trial as study
 import confidence as earlier
 import gauge_predict as gp
-from gauge_predict import pd, np, sites, N, H, json, HERE, digest
-from pathlib import Path
+from gauge_predict import pd, np, sites, N, json, HERE, digest
 from unittest.mock import patch
 
 

@@ -1,5 +1,4 @@
 """Quantify angle, support and scale sensitivity on fixed model centerlines."""
-from collections import Counter
 import json
 from pathlib import Path
 from unittest.mock import patch

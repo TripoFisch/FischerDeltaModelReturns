@@ -1,5 +1,4 @@
 """Distributed and head-limited delivery. No station adjustment or input replacement."""
-import inspect
 import json
 import os
 import sys
@@ -14,7 +13,7 @@ if __name__=="__main__" and len(sys.argv)==3 and "minimum" in sys.argv[2]:
 
 import tp_demand as source
 import tp_switch as ts
-from marsh import HERE,CASES,MC,clock,save,sha
+from marsh import HERE,CASES,save,sha
 from node197_geometry import normalize
 
 MODES=("drelay","dsuction")

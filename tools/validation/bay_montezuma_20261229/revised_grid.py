@@ -8,7 +8,7 @@ from scipy.ndimage import label,maximum_filter,minimum_filter
 from pyproj import Transformer
 import shapely as sh
 
-from marsh import MC,HERE,save,sha
+from marsh import HERE,save,sha
 from bradmoor import load_footprint,KX,KY,CH,IN,AREA_MAX,NORTH,SOUTH,EAST,WEST
 from design_snap import CHANNEL,OUT,vectors
 from map_survey import source

@@ -1,5 +1,4 @@
 """Locate where access tests first fail under high-water and uncertainty checks."""
-import json
 import numpy as np
 from rasterio.features import rasterize
 from scipy.ndimage import label,binary_erosion
@@ -8,7 +7,7 @@ from shapely.geometry import mapping
 import rasterio
 from pyproj import Transformer
 from western_corridor import prepare,FT,RES
-from marsh import HERE,save
+from marsh import save
 
 
 def section(k,high,margin):

@@ -6,12 +6,11 @@ solution. Depth weights are a stress on flow resistance, not new soundings.
 """
 
 import os, sys
-from pathlib import Path
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import splu, spsolve_triangular
 from scipy.ndimage import label
-from bank_volume import gate, vectors
+from bank_volume import gate
 from sherman import save, SCR
 from coupled import history
 

@@ -1,6 +1,19 @@
 """Perturb additional prelaunch station information only. Keep the base analysis fixed."""
 
-from water_weights import *
+from water_weights import (
+    LinearOperator,
+    NC,
+    NT,
+    SCR,
+    cg,
+    csr_matrix,
+    design,
+    history,
+    np,
+    operators,
+    save,
+    sys,
+)
 
 
 def invert(P, ix, mask, r, n, proof, tag, penalty=1.0, rows=None, terminal=None):

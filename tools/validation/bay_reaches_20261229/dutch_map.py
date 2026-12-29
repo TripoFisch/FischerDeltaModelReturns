@@ -13,7 +13,6 @@ from habitat import (
     ImageFont,
     SCENES,
     observe,
-    record,
 )
 from scipy.ndimage import distance_transform_edt
 from matplotlib.font_manager import findfont

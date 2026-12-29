@@ -1,10 +1,9 @@
 """Fetch only public elevation subsets and acquisition metadata for the Dutch parcels."""
 
-import json, hashlib, os
-from pathlib import Path
+import json, hashlib
 import numpy as np
 import requests, rasterio
-from rasterio.windows import Window, from_bounds
+from rasterio.windows import from_bounds
 from rasterio.warp import transform_bounds
 from sherman import HERE, SCR, save
 
@@ -19,7 +18,7 @@ def fetch(name, key):
     assert link.startswith(
         "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CA_"
     )
-    root = link.rsplit("/", 1)[0]
+    _root = link.rsplit("/", 1)[0]
     data = dict(href=link, docs=[])
     for loc in [link + ".xml", link[:-4] + ".xml", site["metaUrl"] + "?format=json"]:
         try:

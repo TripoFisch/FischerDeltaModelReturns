@@ -1,5 +1,5 @@
 """Read reference water levels only on the six existing windows."""
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 import json
 import os

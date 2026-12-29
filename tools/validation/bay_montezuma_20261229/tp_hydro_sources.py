@@ -1,10 +1,8 @@
 """Public stage and bathymetry metadata. Six windows only, no access to protected archives."""
 from datetime import datetime,timezone
-import json
-from urllib.parse import urlencode
 
 from fetch_labels import field
-from marsh import MC,HERE,sha,save
+from marsh import MC,HERE as HERE,sha,save
 
 ROOT=MC/"tom-paine"
 SURVEY="https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_Singlebeam_Bathymetry/FeatureServer"

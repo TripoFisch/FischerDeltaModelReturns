@@ -5,8 +5,7 @@ level knot. Length factors preserve the full stage-volume curve. Fractions
 are width-screening bounds, never fits to the measurements.
 """
 
-from pathlib import Path
-import os, sys
+import sys
 from unittest.mock import patch
 import numpy as np
 from fdmr_plugins.dsm2 import shadow_transport as shadow

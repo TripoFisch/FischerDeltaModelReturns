@@ -3,7 +3,7 @@ from urllib.parse import urlencode
 import json
 
 from fetch_labels import field
-from marsh import MC,HERE,sha
+from marsh import sha
 from fetch_terrain import ROOT,WORK
 
 # A fixed 3 US survey foot analysis spacing samples the 1 US survey foot source.

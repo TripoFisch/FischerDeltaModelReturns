@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import numpy as np
 import chadbourne_identify as ci
-from marsh import MC,HERE,sha,save
+from marsh import HERE,save
 
 OPTIONS={"a2":(2,False),"a2t":(2,True),"a4":(4,False),"a4t":(4,True)}
 

@@ -1,6 +1,29 @@
 """Test water exchange, loss of memory and partial return in point predictions."""
 
-from background import *
+from background import (
+    BANDS,
+    HERE,
+    L,
+    SCR,
+    STRESS,
+    basis as basis,
+    dates,
+    digest,
+    earlier,
+    json,
+    labels,
+    np,
+    patch,
+    pd,
+    prior_inputs,
+    qual,
+    reg,
+    results,
+    save,
+    september,
+    signed,
+    uniform_filter1d,
+)
 from contextlib import chdir
 from seed_cloud import rt
 from coupled import HIST
@@ -200,7 +223,7 @@ def study(chk):
             for k, x in allseries.items():
                 d = np.where(ok, x - y, 0.0)
                 sq = (d * d).sum(0)
-                parts = []
+                _parts = []
                 m = []
                 for j in range(0, len(h), 100):
                     b = slice(j, j + 100)

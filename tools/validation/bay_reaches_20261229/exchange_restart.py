@@ -1,7 +1,22 @@
 """Restart and forecast both run with the same tracer transport clock."""
 
-from pairclock import *
-import warm, admit, passage, water_weights, stability, copy
+from pairclock import (
+    HERE,
+    Path,
+    SCR,
+    digest,
+    history,
+    json,
+    local,
+    np,
+    package,
+    patch,
+    save,
+    sc,
+    sp,
+    sys,
+)
+import warm, admit, passage, water_weights, stability
 from tempfile import TemporaryDirectory
 
 
@@ -128,7 +143,7 @@ def rerun(c):
                 tag = prefix + kind
                 v = warm.solve.snapshot(st[5])
                 start = v.c.copy()
-                info = sc.research_start.initialize(
+                _info = sc.research_start.initialize(
                     sc.rt.western.CFG,
                     g,
                     w,

@@ -5,7 +5,19 @@ pairing observations. The seven-day predictor sees no other station and the
 eight independently omitted stations never supply the hydraulic forecast.
 """
 
-from past_only import *
+from past_only import (
+    CASES,
+    HERE,
+    HIST,
+    SCR,
+    assembly,
+    basis,
+    data,
+    digest,
+    json,
+    np,
+    pd,
+)
 from region_review import BANDS, read, qual
 from sherman import save
 import sys
@@ -65,7 +77,7 @@ def forecast(t, y, target, prior, warm, stress):
     daily = z[last].mean()
     d = box(prior)
     rise = np.exp(-h / 72.0)
-    loc = daily + wave * rise
+    _loc = daily + wave * rise
     hold = np.full_like(prior, z[-1])
     thermal = a[:, 1:] @ beta[1:]
     days = before // 86400

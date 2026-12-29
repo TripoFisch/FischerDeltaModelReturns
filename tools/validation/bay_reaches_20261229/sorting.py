@@ -4,8 +4,7 @@ The flux fraction, not the cross-sectional area, is conserved in these bins.
 The vertical exchange is a limiting model. It is not a prediction of velocity.
 """
 
-from lyon_score import INFO, DIST, labels, here, law, compare
-from pathlib import Path
+from lyon_score import INFO, DIST, here, law, compare
 import pandas as pd, numpy as np
 
 

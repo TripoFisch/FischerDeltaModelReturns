@@ -75,7 +75,7 @@ def stations():
 
 
 def simulated():
-    observed=json.loads((HERE/"tide-gauges.json").read_bytes())
+    _observed=json.loads((HERE/"tide-gauges.json").read_bytes())
     data={}
     for c in CASES:
         p=MC/c/(c+"-base-monitor.npz")

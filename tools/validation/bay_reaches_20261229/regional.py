@@ -1,6 +1,19 @@
 """Estimate prior salt inventories on geometry and time-averaged transport graphs."""
 
-from water_weights import *
+from water_weights import (
+    DT,
+    NT,
+    SCR,
+    csr_matrix,
+    design,
+    digest,
+    history,
+    links,
+    np,
+    save,
+    sys,
+    transition,
+)
 from mud_ground import grounds
 from scipy.sparse import diags
 from scipy.sparse.linalg import spsolve

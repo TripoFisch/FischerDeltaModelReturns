@@ -7,7 +7,7 @@ from unittest.mock import patch
 import numpy as np
 import tp_switch as ts
 from marsh import MC,HERE,CASES,clock,save,sha
-from tp_hydro_stage import ROOT,models
+from tp_hydro_stage import ROOT
 
 MODES=("dref","dlower","dnodes","dfraction","dcommon")
 CFS=.3048**3
@@ -58,7 +58,7 @@ def initial_state(a,d):
 
 
 def fixed(c,arm,override=False):
-    h=ts.trace(c,arm)
+    _h=ts.trace(c,arm)
     start,end=clock(c)
     t,q=design(c)
     with ts.repeat(c,arm) as x:

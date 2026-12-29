@@ -1,6 +1,24 @@
 """Can a stable background estimate preserve a changing tidal signal?"""
 
-from pointwave import *
+from pointwave import (
+    BANDS,
+    L as L,
+    STRESS,
+    basis as basis,
+    dates,
+    digest,
+    earlier,
+    json,
+    labels,
+    np,
+    patch,
+    pd,
+    prior_inputs,
+    qual,
+    reg,
+    save,
+    september as september,
+)
 from itertools import combinations
 from scipy.ndimage import uniform_filter1d
 from sherman import HERE, SCR
@@ -177,7 +195,7 @@ def study(chk):
             for k, x in allseries.items():
                 d = np.where(ok, x - y, 0.0)
                 sq = (d * d).sum(0)
-                parts = []
+                _parts = []
                 m = []
                 for j in range(0, len(h), 100):
                     b = slice(j, j + 100)

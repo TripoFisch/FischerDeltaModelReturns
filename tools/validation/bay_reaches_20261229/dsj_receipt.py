@@ -38,7 +38,7 @@ def analyze():
     db, info = read(source["sources"])
     rows = []
     sites = []
-    digests = {}
+    _digests = {}
     curves = []
     for c in CASES:
         h, y, held, places, forecasts = assembly(c, ["narrowcut", "typicalcut"])

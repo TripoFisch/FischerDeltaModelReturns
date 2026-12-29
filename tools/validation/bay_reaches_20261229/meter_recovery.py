@@ -1,6 +1,6 @@
 """Tidal current estimates with sparse and potentially mistimed antecedents."""
 
-from current import np, json, mt, data, CASES, HERE, SCR, TR, csv_rows
+from current import np, mt, data, CASES, SCR, csv_rows
 from stress_flow import coeff, predict
 from meter_ec import digest
 from collections import defaultdict

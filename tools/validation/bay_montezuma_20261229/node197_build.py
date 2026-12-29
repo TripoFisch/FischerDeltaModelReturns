@@ -1,7 +1,5 @@
 """Private second build for nonlinear iteration and legacy constraint experiments."""
-from difflib import unified_diff
 from pathlib import Path
-from unittest.mock import patch
 import inspect
 import os
 import subprocess

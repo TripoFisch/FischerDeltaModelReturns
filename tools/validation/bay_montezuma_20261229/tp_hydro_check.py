@@ -2,13 +2,11 @@
 from itertools import groupby
 import json
 from unittest.mock import patch
-import sys
 
 import numpy as np
 import discovery_check
 from tp_hydro_sources import ROOT
-from marsh import HERE,MC,CASES,clock,save,sha
-from discovery_gauges import alignment
+from marsh import HERE,CASES,clock,save,sha
 
 STATIONS=("TPP","TPS","TPI")
 DATES={"whole":(0,336),"five":(0,120),"week2":(168,336)}

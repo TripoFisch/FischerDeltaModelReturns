@@ -7,7 +7,7 @@ import numpy as np
 import gate_cases
 from fdmr_plugins.dsm2 import driver,operate
 from gate_audit import series_digest
-from marsh import CASES,HERE,package,clock,save,sha
+from marsh import HERE,package,clock,save,sha
 from node197_geometry import normalize
 
 

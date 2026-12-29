@@ -1,5 +1,5 @@
 """Score against independent gauges, legacy conductivity and broad regional safeguards."""
-from pathlib import Path
+from pathlib import Path as Path
 from unittest.mock import patch
 import json
 import sys
@@ -9,10 +9,10 @@ import numpy as np
 import paired_review as pair
 import score_slough as old
 import tidal_scores as ts
-import common_screen
+import common_screen as common_screen
 import qual
 from replay_tide import PRIOR, EMM
-from marsh import CASES, MC, TR, HERE, RADIAL, log_states, save, sha, clock, schedule
+from marsh import CASES, MC, TR, HERE, RADIAL as RADIAL, log_states, save, sha, clock, schedule
 from gate_audit import topology
 from gate_direction import CFS
 

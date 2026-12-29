@@ -1,7 +1,6 @@
 """Frozen, gauge-only comparisons. All calculations use only earlier water."""
 
 from datetime import datetime, timezone
-from pathlib import Path
 import numpy as np
 import pandas as pd
 import json, hashlib, sys

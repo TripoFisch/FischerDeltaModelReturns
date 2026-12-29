@@ -1,7 +1,7 @@
 """Coverage and one-point quality challenges chosen without prediction values."""
 
 import numpy as np
-from region_review import CASES, assembly, pr, csv_rows
+from region_review import CASES, assembly, csv_rows
 from sherman import save
 
 

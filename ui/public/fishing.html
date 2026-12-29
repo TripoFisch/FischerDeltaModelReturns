@@ -46,9 +46,9 @@ const title = {
   "ny-harbor": "New York Harbor", "humboldt-bay": "Humboldt Bay",
   "mississippi-atchafalaya": "Mississippi–Atchafalaya", "rhine-meuse": "Rhine–Meuse",
   "venice-lagoon": "Venice Lagoon", "columbia": "Columbia River", "bosporus": "Bosporus"
-}[region] || region;
+}[region] || "Regional";
 document.getElementById("region").textContent = title;
-document.title = title + " fish habitat | Sturgeon";
+if (!document.querySelector('link[rel="canonical"]')) document.title = title + " fish habitat | Sturgeon";
 const out = document.getElementById("out");
 // The Bay root contains the DSM2 comparison. Its water fields are different.
 const bay = region === "sf-bay-delta";

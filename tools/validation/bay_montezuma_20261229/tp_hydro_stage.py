@@ -3,7 +3,7 @@ import json
 import sys
 import numpy as np
 
-from tp_hydro_check import ROOT,STATIONS,DATES
+from tp_hydro_check import ROOT,DATES
 from marsh import HERE,MC,CASES,clock,save,sha
 from discovery_gauges import alignment
 

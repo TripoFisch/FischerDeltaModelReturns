@@ -1,5 +1,5 @@
 """Follow only the water injected during the seven days before launch."""
-from source_tag import HERE, CASES, BANDS, direct, sha, qd, group
+from source_tag import HERE, BANDS, direct, sha, qd, group
 from dataclasses import replace
 import json
 import numpy as np

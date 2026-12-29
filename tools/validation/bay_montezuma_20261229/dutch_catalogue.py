@@ -1,8 +1,6 @@
 """Inventory public 4TU metadata only. Do not read any measured time series here."""
 from datetime import datetime,timezone
 import json
-from pathlib import Path
-import sys
 import requests
 
 from marsh import MC,save,sha

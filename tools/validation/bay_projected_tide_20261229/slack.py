@@ -1,6 +1,5 @@
 """Reproduce the prelaunch clocks, then compare fixed and slack-dependent combinations."""
 from pathlib import Path
-import sys
 import numpy as np
 import pandas as pd
 from astronomy import matrix as bands,bodies

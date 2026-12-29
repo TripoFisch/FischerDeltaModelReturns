@@ -4,7 +4,6 @@ import json, os, hashlib, urllib.request, time
 from pathlib import Path
 from fdmr_adapters import cnrfc, cnrfc_hefs as hefs
 from dataclasses import asdict
-from datetime import datetime
 
 P = Path(os.environ["SCR"]) / "forecasts"
 P.mkdir(parents=True, exist_ok=True)

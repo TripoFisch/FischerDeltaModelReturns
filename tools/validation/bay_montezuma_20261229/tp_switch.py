@@ -1,5 +1,4 @@
 """Trace the four Tom Paine withdrawals independently of the separate gate."""
-from contextlib import ExitStack
 from dataclasses import asdict
 import inspect
 import json

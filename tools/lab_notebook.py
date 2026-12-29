@@ -172,6 +172,8 @@ def discovery(title: str, page: str, summary: str) -> str:
     structured = json.dumps({"@context": "https://schema.org", "@graph": [subject, crumbs]},
                             ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     alternate = page.replace(".html", ".md") if page else "index.md"
+    # These pages are served independently of the main site's HTML wrapper.
+    # Keep the same-origin tracker off mirrors, local previews and URL fragments.
     tags = [
         f'<title>{esc(name)}</title>', f'<meta name="description" content="{esc(description)}">',
         f'<link rel="canonical" href="{url}">',
@@ -180,6 +182,12 @@ def discovery(title: str, page: str, summary: str) -> str:
         f'<meta property="og:type" content="{"article" if entry else "website"}">',
         f'<meta property="og:url" content="{url}">', '<meta name="twitter:card" content="summary">',
         f'<link rel="alternate" type="text/markdown" href="{PUBLIC_ROOT}{alternate}">',
+        '<link rel="alternate" type="text/markdown" href="https://tripofisch.com/sturgeon/llms.txt" title="Sturgeon site index">',
+        '<meta name="referrer" content="origin">',
+        '<script defer src="/u/script.js" data-website-id="e683271e-79c6-4a90-a35f-d687b6d03cec" '
+        'data-host-url="/u" data-do-not-track="true" data-performance="true" data-domains="tripofisch.com" '
+        'data-exclude-search="true" data-exclude-hash="true"></script>',
+        '<script defer src="/assets/engaged-time.js"></script>',
         f'<script type="application/ld+json">{structured}</script>',
     ]
     for key, value in (("title", name), ("description", description), ("image", image), ("image:alt", "TripoFisch logo")):
@@ -227,7 +235,8 @@ def shell(title: str, body: str, nav_stats: str = "", active: str = "index", scr
 <body><nav class="nb-nav" aria-label="Site">
 <div class="nb-nav-left"><a class="nb-brand" href="index.html"><span class="nb-brand-dot" aria-hidden="true"></span>Sturgeon · Lab Notebook</a><a href="/sturgeon/">← Sturgeon</a><a href="index.html"{idx_cls}>Workbench</a><a href="coverage.html"{cov_cls}>Coverage</a><a href="/sturgeon/bay-delta/">Explore model</a><a href="/sturgeon/bay-delta/validation/">Forecast scorecard</a></div>
 <div class="nb-nav-right">{stats_html}</div></nav>
-<main>{body}</main><footer><span>Sturgeon · Research experiments &amp; decisions. Physics verdict ≠ forecast verdict; completed ≠ deployed.</span><span><a href="coverage.html">Coverage &amp; backfill</a> · <a href="index.md">Study index in Markdown</a> · <a href="manifest.json">Evidence manifest (SHA-256)</a></span></footer>{scripts}</body></html>
+<main>{body}</main><footer><span>Sturgeon · Research experiments &amp; decisions. A completed study may still be experimental.</span><span><a href="coverage.html">Coverage &amp; backfill</a> · <a href="index.md">Study index in Markdown</a> · <a href="manifest.json">Evidence manifest (SHA-256)</a></span>
+<span>Cookie-free usage analytics · <a href="https://tripofisch.com/privacy/" rel="privacy-policy">Privacy</a></span></footer>{scripts}</body></html>
 '''
 
 

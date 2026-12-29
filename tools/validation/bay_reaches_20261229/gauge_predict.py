@@ -1,6 +1,16 @@
 """Forecast point EC without any observations later than the stated cutoff."""
 
-from gauge_source import *
+from gauge_source import (
+    HERE as HERE,
+    SCR as SCR,
+    folder,
+    hashlib,
+    json,
+    ledger,
+    save,
+    sites,
+    starts,
+)
 from meter_ec import digest
 from meter_tides import DETAILED, BASIC, basis
 import numpy as np

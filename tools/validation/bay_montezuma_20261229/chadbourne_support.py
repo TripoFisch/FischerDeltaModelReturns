@@ -10,7 +10,7 @@ from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from scipy.ndimage import label,distance_transform_edt
 
-from chadbourne_lidar import FILE,TRACE,REG,FT,HERE,WORK,sha,save,locations,project,AERIAL
+from chadbourne_lidar import FILE,TRACE,REG,FT,WORK,sha,save,locations,project,AERIAL
 
 LEVELS=(.5,1.,1.5)
 MARGINS=(0.,1.,2.,4.)
@@ -143,11 +143,11 @@ def clearance(wet):
 
 def passage(clear,ends,cuts):
     paths={}
-    def connected(a,b):
+    def connected(groups, a, b):
         return len((set(groups[a])&set(groups[b]))-{0})
     for i,r in enumerate(MARGINS):
         groups,_=label(clear>i)
-        paths[str(r)]=dict(ends=connected(*ends),inside=connected(*cuts))
+        paths[str(r)]=dict(ends=connected(groups, *ends),inside=connected(groups, *cuts))
         del groups
     return paths
 

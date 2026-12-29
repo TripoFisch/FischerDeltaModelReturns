@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 
 import discovery_check as cover
-from marsh import HERE,MC,CASES,clock,save,sha
+from marsh import HERE,CASES,clock,save
 from tp_hydro_sources import ROOT
 
 

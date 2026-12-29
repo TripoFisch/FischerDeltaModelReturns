@@ -7,7 +7,7 @@ discharge shares. The surveys do not prescribe a time history of forcing.
 from lyon import labels, INFO, DIST, here
 from plane import Plane
 from scipy.fft import dct, idct, dst, idst
-import numpy as np, pandas as pd, sys, time
+import numpy as np, pandas as pd, sys
 
 
 def binning(m, n):

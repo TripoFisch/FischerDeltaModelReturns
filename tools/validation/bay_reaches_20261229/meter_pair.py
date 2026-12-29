@@ -1,9 +1,9 @@
 """Paired error, direction, physical units and relative changes. Equal vote per case."""
 
-import csv, json, sys, hashlib
+import csv, sys
 from collections import defaultdict
 import numpy as np
-from sherman import HERE, save
+from sherman import HERE
 from region_review import csv_rows
 
 

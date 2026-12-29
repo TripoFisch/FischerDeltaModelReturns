@@ -4,10 +4,10 @@ import json
 
 import h5py
 import numpy as np
-from shapely import Point,LineString
+from shapely import Point
 from scipy.ndimage import binary_erosion,label
 
-from marsh import MC,HERE,TR,CASES,GATE,save,sha,clock,package
+from marsh import TR,CASES,GATE,save,sha,clock,package
 from fdmr_plugins.flooded import ground
 from flow_truth import channels,TRANSFORM
 from east_origin import photo,MOUTH,GATE as GATE_PIX,ORIENT,WORK

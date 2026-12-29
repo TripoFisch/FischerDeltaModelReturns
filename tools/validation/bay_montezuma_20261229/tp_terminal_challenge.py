@@ -8,7 +8,7 @@ import tp_terminal as terminal
 import tp_matched as matched
 import tp_operator as op
 import gate_scores as gate
-from marsh import HERE,MC,CASES,save,sha,clock
+from marsh import HERE,CASES,save,sha,clock
 from node197_geometry import normalize
 
 LOW="mshort"

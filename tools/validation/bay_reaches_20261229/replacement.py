@@ -4,7 +4,20 @@ Only the hours preceding the launch can affect exchange parameters.
 Subgrid pockets are distinct from the larger named hydraulic storage areas.
 """
 
-from admittance import *
+from admittance import (
+    G,
+    HERE,
+    SCR,
+    area_at,
+    history,
+    json,
+    loop,
+    np,
+    package,
+    readnet,
+    save,
+    sys,
+)
 from coupled import HIST
 from contextlib import chdir
 from dataclasses import replace

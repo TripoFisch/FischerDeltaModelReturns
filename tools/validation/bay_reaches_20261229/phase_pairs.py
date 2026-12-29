@@ -1,7 +1,6 @@
 """Use the same launches for each candidate and comparator. No event weighting by length."""
 
 import json, csv, numpy as np
-from pathlib import Path
 from collections import defaultdict
 
 rows = list(csv.DictReader(open("phase-scores.csv")))

@@ -6,9 +6,6 @@ No author script is executed. All offsets, signs and international units explici
 
 from junction_archive import here, D
 import numpy as np, pandas as pd, json, zipfile, re, hashlib, io
-from scipy.interpolate import interp1d
-from scipy.spatial import cKDTree
-from functools import lru_cache
 
 # March, May, October: W,H,U, Q large and small rivers, EC (published table)
 # and EC (archived source scripts), alternative density contrasts.

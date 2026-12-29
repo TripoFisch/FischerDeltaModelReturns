@@ -5,9 +5,9 @@ mobile water column. Linearized small signals only. No change to the prior.
 """
 
 import numpy as np, json, sys
-from scipy.sparse import csr_matrix, diags
-from scipy.sparse.linalg import splu
-from scipy.sparse.csgraph import connected_components
+from scipy.sparse import csr_matrix as csr_matrix, diags as diags
+from scipy.sparse.linalg import splu as splu
+from scipy.sparse.csgraph import connected_components as connected_components
 from coupled import history, package
 from closed_current import readnet, loop, CHANNEL
 from loop_pressure import area_at

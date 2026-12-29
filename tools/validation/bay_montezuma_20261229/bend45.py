@@ -7,7 +7,7 @@ import numpy as np
 
 import additional_checks
 from combination_scores import summaries,checks
-from marsh import MC,HERE,CASES,save,sha
+from marsh import HERE,CASES,save,sha
 from pressure_results import PILOT,digest
 from score45 import audit
 import water45

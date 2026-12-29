@@ -6,14 +6,13 @@ derived from CDFW VegCAMP data, licensed under CC BY 4.0.
 """
 import json
 from collections import defaultdict
-from zipfile import ZipFile
 
 import numpy as np
 import shapely as sh
 from pyproj import Transformer
-from bradmoor import load_footprint, IN, KX, KY, RIM, PORTS
+from bradmoor import load_footprint, KX, KY, PORTS
 from marsh import MC, HERE, sha, save
-from fetch_vegetation import DATA, SOURCE
+from fetch_vegetation import DATA
 
 
 def kind(row):

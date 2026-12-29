@@ -1,7 +1,6 @@
 """Validate a clean rerun, retaining the original study receipts and inputs."""
 
 import sys, hashlib, json
-from pathlib import Path
 from sherman import HERE, SCR, save
 
 records = [f.name for f in HERE.glob("*-restart*-trial.json")]

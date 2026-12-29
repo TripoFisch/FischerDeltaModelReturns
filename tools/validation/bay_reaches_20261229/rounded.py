@@ -1,8 +1,7 @@
 """Numerical reach of the Li et al. flume with the archived Sturgeon solver."""
 
-from pathlib import Path
 from io import BytesIO
-import hashlib, zipfile, os, json, subprocess, sys
+import hashlib, zipfile, json, subprocess, sys
 import numpy as np
 from scipy.ndimage import distance_transform_edt, label
 from scipy.interpolate import RegularGridInterpolator

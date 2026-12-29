@@ -1,4 +1,6 @@
-# After Sturgeon 2.1.3
+# After Sturgeon 2.1.4
+
+The [2.1.4 release](release-2.1.4.md) preserves the nine regional comparisons. Investigate how much confidence to place in predicted opposing currents at different depths. Test salt supply at Port Chicago and the movement of water onto shallow banks across multiple launches. Keep station gaps, gauge uncertainty and forecast lead times visible.
 
 The [2.1.3 release](release-2.1.3.md) covers river travel time, heat, Delta transport, shorelines and forecast history. Follow the [fork and salt results](../tools/validation/bay_fork_pressure_20261228/README.md) upstream. Separate initial inventory from returning tidal water at Holland Cut, predict the Sutter and Steamboat split from measured stage timing and verify marsh drainage times. Keep collecting issued forecasts through day 14 and test fish outcomes separately from water conditions.
 

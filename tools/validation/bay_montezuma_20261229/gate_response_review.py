@@ -1,10 +1,9 @@
 """Attribute squared concentration loss using both directions of command exchange."""
-import json
 import sys
 import numpy as np
 
 import gate_scores as gs
-from gate_response import HERE,MC,trace,commands,sha,clock,save
+from gate_response import MC,trace,commands,sha,clock,save
 from tidal_scores import BANDS
 
 

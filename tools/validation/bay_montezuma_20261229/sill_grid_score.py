@@ -2,7 +2,7 @@
 import json
 import sys
 import numpy as np
-from sill_grid import FOLDER,OPTIONS,OBS,DATA,sha
+from sill_grid import FOLDER,OBS,DATA,sha
 from marsh import HERE,save
 
 NAMES=("reference","center","design")

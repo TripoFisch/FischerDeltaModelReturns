@@ -2,10 +2,9 @@
 import json
 import sys
 from itertools import groupby
-from pathlib import Path
 import numpy as np
 from pyproj import Transformer
-from shapely.geometry import LineString,Point,box,mapping
+from shapely.geometry import LineString,Point,mapping
 import rasterio
 from rasterio.features import rasterize
 from rasterio.transform import from_origin

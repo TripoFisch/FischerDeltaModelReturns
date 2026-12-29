@@ -28,7 +28,9 @@
   import { FramePainter } from "./framePainter";
 
   const params = new URLSearchParams(location.search);
-  const region = params.get("region") ?? "sf-bay-delta";
+  // A direct map link may omit the query. The build supplies the same region
+  // ID used in the page's heading and links, including the Bay route alias.
+  const region = params.get("region") || document.querySelector<HTMLMetaElement>('meta[name="fdmr-region"]')?.content || "sf-bay-delta";
   // A what-if's own file set (#130), from ?whatif=<id>: beside the live forecast, read the same way.
   const whatifId = /^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$/.test(params.get("whatif") ?? "") ? params.get("whatif") : null;
   // Absolute, because the compute engine's worker resolves URLs from its own script's folder.
@@ -1063,7 +1065,13 @@
       <div class="brand-body">
         <h1>{text.title}</h1>
         <p class="disclaimer">{text.disclaimer}</p>
-        <p class="pages"><a href="/sturgeon/">{text.sturgeon_nav}</a> <a href="/sturgeon/lab-notebook/">{text.notebook_nav}</a> <a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
+        <p class="pages">
+          <a href="/sturgeon/">{text.sturgeon_nav}</a>
+          <a href="/sturgeon/lab-notebook/">{text.notebook_nav}</a>
+          <a href={`validation/?region=${region}`}>{text.review_nav}</a>
+          <a href={`editor/?region=${region}`}>{text.editor_nav}</a>
+          <a href="https://tripofisch.com/privacy/" rel="privacy-policy" title={text.privacy_about}>{text.privacy_nav}</a>
+        </p>
         {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} model={versions && versions.list.length > 1 ? versionShown : null} /></p>{/if}
         {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
         {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
@@ -1616,7 +1624,7 @@
   .volume-key span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
   h1 { font-size: 1.05rem; margin: 0; }
   .disclaimer { font-size: 0.75rem; opacity: 0.8; margin: 4px 0 0; }
-  .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.9rem; flex-wrap: wrap; }
+  .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.25rem 0.65rem; flex-wrap: wrap; }
   .release-line { font-size: 0.72rem; margin: 3px 0 0; opacity: 0.9; }
   .whatif { font-size: 0.75rem; margin: 6px 0 0; padding: 4px 6px; border-left: 3px solid var(--warn-on-dark); }
   .whatif a { margin-left: 0.6rem; }

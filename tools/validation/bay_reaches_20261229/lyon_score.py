@@ -1,6 +1,13 @@
 """Fixed inflow controls and mechanism comparison, Lyon (no fitting)."""
 
-from lyon import *
+from lyon import (
+    DIST,
+    INFO,
+    here,
+    labels,
+    np,
+    pd,
+)
 from lyon_plane import binning
 from scipy.fft import dct, idct
 

@@ -1,11 +1,8 @@
 """Report meter coverage and explicitly masked panels, including both weeks."""
 
-import csv
 import numpy as np
-import json
-import sys
-from region_review import assembly, BANDS, CASES, HERE, compare, save, csv_rows, qual
-from meter_ec import GROUPS, get_sites, digest, timeseries, forecast, design, BASE
+from region_review import assembly, BANDS, CASES, compare, save
+from meter_ec import GROUPS, get_sites, forecast, design, BASE
 from new_stations import supplement
 
 

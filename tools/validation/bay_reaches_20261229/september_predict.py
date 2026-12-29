@@ -1,6 +1,20 @@
 """Freeze forecasts before opening any September 18 scoring labels."""
 
-from september import *
+from september import (
+    C,
+    D,
+    HERE,
+    SCR,
+    archived,
+    digest,
+    json,
+    loc,
+    np,
+    save,
+    sc,
+    sys,
+    warm,
+)
 from coupled import history
 
 

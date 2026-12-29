@@ -1,16 +1,16 @@
 """Pressure, conductivity and operating controls, each scored on unchanged clocks."""
-import json
-from pathlib import Path
+import json as json
+from pathlib import Path as Path
 import sys
-from unittest.mock import patch
+from unittest.mock import patch as patch
 
 import numpy as np
 
 import gate_scores as gs
 import tp_hydro_stage as water
 import tp_switch as ts
-from marsh import HERE,MC,CASES,clock,save,sha
-from node_recheck import trace,read,verified_load
+from marsh import HERE,MC,CASES as CASES,clock,save,sha
+from node_recheck import trace,read as read,verified_load as verified_load
 from node197_geometry import normalize
 
 

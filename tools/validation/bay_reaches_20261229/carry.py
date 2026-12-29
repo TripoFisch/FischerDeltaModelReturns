@@ -8,7 +8,6 @@ import sys, json
 import numpy as np
 from mud_ground import grounds, history, HERE, SCR, save, digest
 from water_weights import transition, links
-from pathlib import Path
 
 
 def memory(st, extra, ground):

@@ -6,7 +6,6 @@ from feeder_photo import (
     SCR,
     HERE,
     channels,
-    save,
     Image,
     ImageDraw,
     np,
@@ -15,7 +14,6 @@ from feeder_photo import (
 )
 from coupled import history
 from region_review import CASES, csv_rows
-import shapely
 
 
 def xy(p, d):

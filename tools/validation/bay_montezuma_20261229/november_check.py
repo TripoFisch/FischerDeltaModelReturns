@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import gate_pier
 import gate_scores as gs
-from marsh import MC, TR, HERE, clock, save, sha
+from marsh import MC, HERE, clock, save, sha
 
 ARCHIVE=Path(os.environ["RESEARCH"])/"build/bay/extended-obs.npz"
 C="nov19"

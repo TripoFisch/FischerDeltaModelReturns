@@ -1,6 +1,5 @@
 """Upper bounds on island drainage area from independent node totals."""
-import os
-from review import read,store,receipt,HERE,OLD
+from review import read,store,receipt,OLD
 
 LAND=OLD.parent/"land_drains"
 UNITS=OLD.parents[2]/"regions/sf-bay-delta/land_units.json"

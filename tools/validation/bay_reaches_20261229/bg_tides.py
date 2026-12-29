@@ -1,6 +1,18 @@
 """Robustness of apparent point wins and the modeled tide at actual readings."""
 
-from background import *
+from background import (
+    HERE,
+    L,
+    STRESS,
+    basis,
+    dates,
+    digest,
+    json,
+    labels,
+    np,
+    out,
+    pd,
+)
 from margin_tables import SHORT, EMM
 import paired_review as pr
 

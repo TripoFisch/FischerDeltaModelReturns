@@ -5,7 +5,7 @@ from unittest.mock import patch
 import numpy as np
 import discovery_tank as dt
 from discovery_west_build import WORK,EXE,SRC
-from discovery_tank import CASES,read,fit,FT,HERE,MC,sha,save
+from discovery_tank import CASES,read,FT,HERE,sha,save
 from discovery_gauges import archive,alignment
 
 CONFIG={"primary":(30,1.,0.),"fine":(15,1.,0.),"coarse":(60,1.,0.),

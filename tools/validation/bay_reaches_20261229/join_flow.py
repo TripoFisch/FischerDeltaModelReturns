@@ -11,13 +11,9 @@ from freeport import (
     J,
     center,
     observations,
-    summarize,
-    ROOT,
 )
 from unittest.mock import patch
 import freeport, time
-from datetime import datetime
-from email.utils import parsedate_to_datetime
 import hashlib
 
 PTS = {"FPOC1": "11447650", "VONC1": "11425500"}
@@ -155,7 +151,7 @@ def trial(issue, point):
         pass
     with patch.object(freeport, "SITE", PTS[point]):
         y, hist = observations(ticks[: d + 1])
-        raw = y.copy()
+        _raw = y.copy()
         ok = np.flatnonzero(np.isfinite(y[-J - 1 :]))
         if len(ok) < 0.8 * (J + 1) or ok[0] != 0 or ok[-1] != J or max(np.diff(ok)) > 5:
             raise ValueError("incomplete seven days")

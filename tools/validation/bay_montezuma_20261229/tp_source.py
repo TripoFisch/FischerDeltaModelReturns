@@ -1,16 +1,16 @@
 """Terminal source provenance and exposure. Omit absolute paths and raw data."""
 from pathlib import Path
-import json,sys
+import sys
 
 import numpy as np
 
-from fdmr_plugins.dsm2 import driver,operate
+from fdmr_plugins.dsm2 import driver
 import gate_cases
 import tp_terminal as terminal
 import tp_operator as op
 import tp_switch as ts
 from gate_audit import series_digest
-from marsh import MC,HERE,CASES,package,clock,sha,save,utc
+from marsh import MC,CASES,package,clock,sha,save,utc
 from node197_geometry import normalize
 
 

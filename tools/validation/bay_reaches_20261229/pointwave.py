@@ -1,8 +1,29 @@
 """A point-only replay. The field is never replaced or supplied with verification."""
 
-from renewal import *
+from renewal import (
+    BANDS,
+    HERE,
+    HIST as HIST,
+    SCR,
+    STRESS,
+    assembly,
+    basis,
+    data,
+    digest,
+    json,
+    np,
+    patch,
+    pd,
+    qual,
+    read,
+    reg,
+    save,
+    sensor as sensor,
+    september,
+    state,
+    sys,
+)
 from scipy.ndimage import uniform_filter1d
-from itertools import product
 
 POINT = SCR / "pointwave"
 POINT.mkdir(exist_ok=True)
@@ -180,7 +201,7 @@ def freeze(stress):
     # Finish every launch before allowing its observations to become labels.
     # No result from the current launch can enter an estimate of its weights.
     prev = []
-    records = {}
+    _records = {}
     states = {}
     for c in dates:
         i, t, a, scale, names, base = initials(c, stress)
@@ -338,7 +359,7 @@ def score(stress):
 def coverage():
     meta = json.loads((HERE / "pointwave-ideal.json").read_bytes())
     rows = []
-    failures = []
+    _failures = []
     for c, m in meta.items():
         if not m["training"]:
             continue

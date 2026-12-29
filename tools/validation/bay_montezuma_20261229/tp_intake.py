@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 
 from marsh import HERE,MC,clock,sha,save
-from tp_switch import operate,ci
+from tp_switch import operate
 import tp_switch as ts
 
 POLICY={"intref":0.,"intfull":1.,"inthalf":.5}

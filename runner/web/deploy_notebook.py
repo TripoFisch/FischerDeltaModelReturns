@@ -25,7 +25,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from require_main import verify_notebook
 
-MAX_MANIFEST_BYTES = 16_000_000
+MAX_MANIFEST_BYTES = 32 * 1024 * 1024
 # Match the notebook builder's per-evidence-item limit. Pages and other assets
 # share this bound; publication must reject oversized bodies before activation.
 MAX_ASSET_BYTES = 8_000_000

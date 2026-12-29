@@ -1,7 +1,6 @@
 """Independent current forecast for the Hudson plus the Bay issue."""
 
 from pathlib import Path
-from datetime import timedelta
 import hashlib
 import json
 

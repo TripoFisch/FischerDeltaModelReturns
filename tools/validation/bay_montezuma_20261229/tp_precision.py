@@ -9,7 +9,7 @@ from fdmr_plugins.transport.state import _blended,_part_weights
 import tp_storage as test
 import tp_switch as ts
 import tp_response as response
-from marsh import sha,save,clock,MC,HERE
+from marsh import sha,save,MC,HERE
 from node197_geometry import normalize
 
 MODES={"zcontrol":"nbase","zbank":"bdirect","ztrough":"btrough"}

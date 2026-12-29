@@ -3,7 +3,7 @@
 CDFW VegCAMP ds3221, CC BY 4.0. Derived 1 m raster and estimated crossing
 centers. One-pixel contact alone does not imply a deep connection.
 """
-from map_survey import DATA, MC, HERE, parts, source, load_footprint, save
+from map_survey import parts, source, load_footprint, save
 from PIL import Image, ImageDraw
 import numpy as np
 from pyproj import Transformer

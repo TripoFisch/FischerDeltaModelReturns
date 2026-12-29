@@ -4,7 +4,6 @@ import json, sys
 import numpy as np
 import pandas as pd
 from water_weights import transition, history, links, SCR, HERE, save
-from region_review import CASES
 from meter_ec import digest
 
 GROUPS = [474, 476, 470, 465, 477, 522, 463, 462]

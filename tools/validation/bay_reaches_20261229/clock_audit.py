@@ -1,8 +1,6 @@
 """Check each original CDEC record and a common-mask synthetic time challenge."""
 
-import sqlite3, json, os
-from pathlib import Path
-from datetime import datetime, timezone
+import sqlite3, os
 import numpy as np
 import warm
 from coupled import package, HIST

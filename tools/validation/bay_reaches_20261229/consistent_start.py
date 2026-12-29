@@ -1,7 +1,19 @@
 """Restart and forecast both run with the same tracer transport clock."""
 
-from pairclock import *
-import warm, admit, passage, water_weights, stability, copy
+from pairclock import (
+    HERE,
+    Path,
+    SCR,
+    digest,
+    json,
+    local,
+    np,
+    patch,
+    save,
+    sep,
+    sp,
+)
+import warm, admit, passage, water_weights, stability
 from tempfile import TemporaryDirectory
 
 

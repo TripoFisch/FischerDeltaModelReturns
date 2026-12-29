@@ -3,7 +3,6 @@
 from admit import observations, pack, NT, DT, carry_run
 from regional import SCR, design
 from water_weights import links, transition
-from scipy.sparse import diags
 import numpy as np
 import sys
 

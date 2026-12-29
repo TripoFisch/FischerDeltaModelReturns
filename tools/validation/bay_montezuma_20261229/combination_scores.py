@@ -5,7 +5,7 @@ import sys
 
 import numpy as np
 
-from marsh import HERE,CASES,MC,save
+from marsh import HERE,CASES,save
 from path_score import load
 from pressure_results import measured
 from pressure_all import primary

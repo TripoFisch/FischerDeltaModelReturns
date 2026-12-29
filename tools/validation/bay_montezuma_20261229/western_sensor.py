@@ -1,5 +1,4 @@
 """Predeclared post-trial instrument and cross-site sensitivity check."""
-from collections import Counter
 from itertools import groupby
 import json
 

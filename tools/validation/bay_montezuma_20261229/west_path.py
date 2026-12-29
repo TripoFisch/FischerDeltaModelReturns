@@ -7,7 +7,7 @@ import numpy as np
 from fdmr_adapters.cdec import to_utc
 from fdmr_plugins.dsm2.fields import interval_s, tidefile_start
 from gate_clock import fit, OMEGA
-from marsh import MC, HERE, TR, CASES, save, sha, package, clock
+from marsh import MC, TR, CASES, save, sha, package
 from path_score import load
 
 SITES=("MAL","GZL","HUN","BDL")

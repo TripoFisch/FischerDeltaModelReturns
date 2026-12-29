@@ -1,8 +1,7 @@
 """Compare six starts on fixed support. Positive squared changes mean a loss."""
 
-import pandas as pd, numpy as np, json, sys
+import pandas as pd, json, sys
 from sherman import HERE
-from collections import defaultdict
 
 
 def read(tag):

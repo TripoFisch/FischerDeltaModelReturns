@@ -1,5 +1,4 @@
 """Public Rio Vista temperature sensor cards and two 2026 summer issue windows only."""
-from datetime import datetime
 from pathlib import Path
 import hashlib
 import json

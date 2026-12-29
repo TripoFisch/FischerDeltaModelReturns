@@ -1,12 +1,11 @@
 """Capture station gradients on an unchanged seven-cell transport replay."""
 from unittest.mock import patch
 import sys
-import json
 
 import numpy as np
 import tp_switch as ts
 import chadbourne_identify as ci
-from marsh import HERE,MC,sha,save
+from marsh import MC,sha,save
 
 FRESH={"psame":(False,None),"ptwin":(True,None)}
 

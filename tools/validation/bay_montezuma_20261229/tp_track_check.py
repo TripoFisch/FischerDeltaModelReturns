@@ -1,14 +1,11 @@
 """Point-connected sounding lines in Tom Paine 185."""
 from pathlib import Path
-import sys
 
 import numpy as np
-import rasterio
 import shapely as sh
 
 from axis_profile import shapes,draw,records
-from tp_bank_sources import W,DIR
-from tp_hydro_section import M_PER_FT,geometry,table,wetted
+from tp_hydro_section import geometry
 from tp_sounding_check import source,raw
 from node197_geometry import normalize
 from marsh import HERE,save,sha

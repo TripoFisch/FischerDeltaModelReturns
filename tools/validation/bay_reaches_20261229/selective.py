@@ -4,8 +4,7 @@ import sys, os
 from pathlib import Path
 from unittest.mock import patch
 import branch_front as core
-from sherman import HERE, save
-import json
+from sherman import save
 
 SETS = {
     "selectzero": ("baseline", core.BRANCHES),

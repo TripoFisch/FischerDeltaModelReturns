@@ -1,11 +1,10 @@
 """Read-only verification of Li et al.'s ADV profiles. No imputed high values."""
 
-from rounded import file, D, here, bed
-import numpy as np, pandas as pd, json
+from rounded import file, here
+import numpy as np, pandas as pd
 from io import BytesIO
 from openpyxl import load_workbook
 from scipy.spatial import cKDTree
-from scipy.interpolate import RegularGridInterpolator
 
 
 def sheets(name, values=True):

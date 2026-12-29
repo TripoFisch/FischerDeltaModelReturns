@@ -1,9 +1,8 @@
 """Private derivative of the frozen scalar solver for a second exterior level."""
-from pathlib import Path
 import subprocess
 
 import discovery_tank as dt
-from discovery_tank import HERE,sha,MC,save
+from discovery_tank import sha,MC,save
 
 WORK=MC/"discovery/west"
 EXE=WORK/"western"

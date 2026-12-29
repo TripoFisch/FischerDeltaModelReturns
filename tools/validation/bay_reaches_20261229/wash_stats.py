@@ -1,6 +1,5 @@
 """Join the blind water ledger to observations only after transport."""
 
-from pathlib import Path
 from region_review import SCR, HERE, CASES
 import numpy as np
 import pandas as pd

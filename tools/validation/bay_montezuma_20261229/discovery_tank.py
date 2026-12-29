@@ -1,6 +1,6 @@
 """A pressure-only field reconstruction. The measured interior stays out of the solver."""
 import json
-from pathlib import Path
+from pathlib import Path as Path
 import resource
 import subprocess
 import sys

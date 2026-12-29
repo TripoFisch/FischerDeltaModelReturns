@@ -1,11 +1,11 @@
 """Break the inflow into a river input and a tidal gauge reading. No feedback."""
 
-import numpy as np, json, sys
+import numpy as np, json
 from freeport import source, observations, cnrfc, center
 import freeport
 from meter_tides import BASIC, fit, basis, fit_ok
 from unittest.mock import patch
-from sherman import HERE, SCR, save
+from sherman import HERE, save
 from region_review import csv_rows
 import hashlib
 
@@ -29,7 +29,7 @@ def predict(name, issue):
     t = launch + (know * 3600).astype(int)
     y, receipt = point_read(name, t)
     h = np.arange(1, 14 * DAY + 1) / 4
-    timing = np.r_[know, h]
+    _timing = np.r_[know, h]
     official = np.interp(launch + h * 3600, x, q)
     out = dict(reference_hold=official)
     end_data = {}
