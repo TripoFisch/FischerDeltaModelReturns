@@ -1,0 +1,44 @@
+{
+ "credit": "USDA NAIP via California Department of Fish and Wildlife, CC BY",
+ "license": "https://catalog.data.gov/dataset/naip-2022-4-band-60cm-california-c05ed",
+ "grids": {
+  "pool": {
+   "bounds": [
+    623803,
+    4374541,
+    628603,
+    4379341
+   ],
+   "epsg": 32610,
+   "n": 1024
+  },
+  "WQ4": {
+   "bounds": [
+    624670,
+    4376147,
+    625270,
+    4376747
+   ],
+   "epsg": 32610,
+   "n": 600
+  },
+  "WQ5": {
+   "bounds": [
+    627136,
+    4377135,
+    627736,
+    4377735
+   ],
+   "epsg": 32610,
+   "n": 600
+  }
+ },
+ "queries": {
+  "tile-pool": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=623803%2C4374541%2C628603%2C4379341&bboxSR=32610&size=1024%2C1024&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-pool": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=623803%2C4374541%2C628603%2C4379341&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "tile-WQ4": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=624670%2C4376147%2C625270%2C4376747&bboxSR=32610&size=600%2C600&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-WQ4": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=624670%2C4376147%2C625270%2C4376747&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "tile-WQ5": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=627136%2C4377135%2C627736%2C4377735&bboxSR=32610&size=600%2C600&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-WQ5": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=627136%2C4377135%2C627736%2C4377735&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json"
+ }
+}

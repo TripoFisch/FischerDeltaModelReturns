@@ -1,0 +1,124 @@
+{
+  "id": "feather-oxygen-robustness-20261229",
+  "title": "Would clock or sensor differences reverse the result?",
+  "date": "2026-12-29",
+  "phase": "Feather River water quality",
+  "status": "completed",
+  "summary": "Causal checks passed. The gain did not survive meter uncertainty or a one-hour delay.",
+  "question": "Can a candidate use only what was available by its own cutoff and withstand modest input uncertainty?",
+  "method": [
+    "Remove all post-launch observations in the main forecast check. Move the cutoff back one hour. Test summer labels shifted by one hour, initial oxygen or temperature perturbations, barometric sensitivity and paired missing or flagged data. Keep all results and the original selection."
+  ],
+  "measured": [
+    "Require lower root mean square and mean absolute error than both latest reading and latest daily mean at each site on common hourly, daily and day 14 records. Check full-season and July transfer. Require no extra misses or false warnings, no loss on complete unflagged observations or clock perturbations, plus a successful causal check. Empty classes stay untested. No competitive result without a comparable issued product."
+  ],
+  "results": [
+    "Inputs were unchanged when every observation after each of the 78 candidate launches was removed. None of eight timing, temperature, oxygen or pressure tests cleared the full gate in either season.",
+    "Withholding the latest hour raised the selected 2026 error from 0.191 to 0.230 mg/L. Shifting initial oxygen by ±0.3 mg/L gave 0.329–0.381 mg/L."
+  ],
+  "limitations": [
+    "Forecaster tests at CDEC WQ4 and WQ5 using 2024 and 2026 temperatures and dissolved oxygen. The earlier outlet study identified coincident raw records but did not inspect oxygen concentrations. Exclude all 2025 records. These are reconstructed observation cutoffs with archived weather issues. Source revision and latency, pool depth, proxy velocity, instrument exposure and calibration remain uncertain. Exposure screens cannot establish biological effect. No operational changes.",
+    "The earlier archive included these sites. Its oxygen coverage was known before numerical evaluation. Repeated forecast days share observations. No matching issued oxygen competitor was identified."
+  ],
+  "reproduction": [
+    "Follow the isolated offline replay with the matching native extension, CDEC event and NAIP archives and run python -B verify_oxygen.py all. The public check requires no provider data."
+  ],
+  "physics": "The sensitivity is much greater to starting concentration than to the tested air-pressure adjustment. No actual meter error of that size is asserted.",
+  "prediction": "The forecast fails even before introducing possible reporting delays.",
+  "decision": "Do not substitute this estimate for the observed state.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_oxygen_20261229/robustness-plan.md"
+    },
+    {
+      "label": "Dissolved oxygen column",
+      "path": "crates/fdmr-math/src/biology.rs"
+    },
+    {
+      "label": "Saturation and reaeration",
+      "path": "crates/fdmr-math/src/fate.rs"
+    },
+    {
+      "label": "Recorded station support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Original station catalog",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_sources.py",
+      "label": "ox_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/stress-2024.json",
+      "label": "stress-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/stress-2026.json",
+      "label": "stress-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_score.py",
+      "label": "ox_score.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_lock.py",
+      "label": "ox_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md",
+      "label": "geometry.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/verify_oxygen.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

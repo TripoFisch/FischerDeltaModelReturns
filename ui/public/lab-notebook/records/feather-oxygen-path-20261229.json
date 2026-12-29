@@ -1,0 +1,132 @@
+{
+  "id": "feather-oxygen-path-20261229",
+  "title": "How long is the water route around the diversion-pool bends?",
+  "date": "2026-12-29",
+  "phase": "Feather River water quality",
+  "status": "completed",
+  "summary": "The traced water path is roughly 60% longer than the direct line between the gauges.",
+  "question": "Does direct distance misstate even the order of magnitude of the lag between WQ5 and WQ4?",
+  "method": [
+    "Trace one approximate pool route through dated July 2022 imagery. Compare apparent lag scenarios at fixed speeds using both direct and traced distances. Test cross-station temperature and oxygen changes with and without removing the prior daily cycle, independently in each year."
+  ],
+  "measured": [
+    "Treat a common lag as a transport clue only if it is stable across signals, seasons and transformations. A label at the structure cannot resolve intake side or actual velocity."
+  ],
+  "results": [
+    "The two marks are 2,656 m apart. The traced route follows about 4,249 m around the bends. At 0.10 m/s that is about 12 hours against seven hours directly.",
+    "Temperature changes at WQ5 led WQ4 by 6–8 hours across both summers. One-hour oxygen differences gave a weak 2026 maximum at −17 hours even though longer differences peaked at 7–8 hours."
+  ],
+  "limitations": [
+    "Forecaster tests at CDEC WQ4 and WQ5 using 2024 and 2026 temperatures and dissolved oxygen. The earlier outlet study identified coincident raw records but did not inspect oxygen concentrations. Exclude all 2025 records. These are reconstructed observation cutoffs with archived weather issues. Source revision and latency, pool depth, proxy velocity, instrument exposure and calibration remain uncertain. Exposure screens cannot establish biological effect. No operational changes.",
+    "The earlier archive included these sites. Its oxygen coverage was known before numerical evaluation. Repeated forecast days share observations. No matching issued oxygen competitor was identified."
+  ],
+  "reproduction": [
+    "Follow the isolated offline replay with the matching native extension, CDEC event and NAIP archives and run python -B verify_oxygen.py all. The public check requires no provider data."
+  ],
+  "physics": "The temperature timing supports testing short-lead advection. Mixed oxygen timing and recurring daily cycles preclude inferring velocity from a single correlation.",
+  "prediction": "An observed lag is a diagnostic, not an issued forecast.",
+  "decision": "Test a short-lead upstream signal while retaining the earlier controls.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_oxygen_20261229/path-plan.md"
+    },
+    {
+      "label": "Dissolved oxygen column",
+      "path": "crates/fdmr-math/src/biology.rs"
+    },
+    {
+      "label": "Saturation and reaeration",
+      "path": "crates/fdmr-math/src/fate.rs"
+    },
+    {
+      "label": "Recorded station support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Original station catalog",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_route.py",
+      "label": "ox_route.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/path.json",
+      "label": "path.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/lags-2024.json",
+      "label": "lags-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/lags-2026.json",
+      "label": "lags-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/imagery.json",
+      "label": "imagery.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_sources.py",
+      "label": "ox_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_lock.py",
+      "label": "ox_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md",
+      "label": "geometry.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/verify_oxygen.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

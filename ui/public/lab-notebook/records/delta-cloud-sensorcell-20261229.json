@@ -1,0 +1,281 @@
+{
+  "id": "delta-cloud-sensorcell-20261229",
+  "title": "Does the gauge represent its surrounding cells or only the narrow inlet?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Requiring a match between point, cell and reach is insufficient at mouths and at external flows.",
+  "question": "An external source can enter immediately beside a station and affect a point without filling a wide channel.",
+  "method": [
+    "Use the earlier cell, point and reach-mean series. Require overlap of the three signed discrepancies within the gauge envelope. Separately remove anchoring at terminal or external nodes with station inside the first or last half-cell, and ground unsupported nodes. No hard-coded site IDs."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "Removing gauges next to external or terminal faces on the short relative graph changed mean RMS error from 426.43 to 427.69 µS/cm. Both had twelve losses above 5%. The maximum extra-marsh loss under stress did drop from 5.21% to 0.87%.",
+    "On the one-day graph keeping only the common point, cell and mean discrepancy gave 425.37 and 22 losses compared with 423.96 and 27. Maximum stressed deterioration at the additional locations was 6.18%."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Historical development dates. The prior network gain and severe local reversals have been seen. No special exceptions for a named station. No prospective or operational match and no use of protected observations."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The treatment of external faces affects nearby observations. It does not distinguish separately connected waters along a reach.",
+  "prediction": "Neither the endpoint exclusion nor spatial agreement supports release.",
+  "decision": "Retain the actual observed location and expose unsupported water bodies.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-sensorcell-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Rebuilding the gauge tests",
+      "path": "tools/validation/bay_reaches_20261229/moving-observations.md"
+    },
+    {
+      "label": "Reconstruction",
+      "path": "tools/validation/bay_reaches_20261229/restart-atlas.md"
+    },
+    {
+      "label": "Candidate field",
+      "path": "tools/validation/bay_reaches_20261229/admit.py"
+    },
+    {
+      "label": "Replay with blind sites",
+      "path": "tools/validation/bay_reaches_20261229/carry_run.py"
+    },
+    {
+      "label": "Salt reconciliation",
+      "path": "tools/validation/bay_reaches_20261229/seed_cloud.py"
+    },
+    {
+      "label": "Launch histories",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "Shifted station targets",
+      "path": "tools/validation/bay_reaches_20261229/capregion-verification.csv"
+    },
+    {
+      "label": "aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-checkflow-predictors.json"
+    },
+    {
+      "label": "sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-checkflow-predictors.json"
+    },
+    {
+      "label": "oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-checkflow-predictors.json"
+    },
+    {
+      "label": "oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-checkflow-predictors.json"
+    },
+    {
+      "label": "nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-checkflow-predictors.json"
+    },
+    {
+      "label": "nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-checkflow-predictors.json"
+    },
+    {
+      "label": "regional algorithm",
+      "path": "tools/validation/bay_reaches_20261229/regional.py"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/capregion-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/capregion-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/capregion-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/capregion-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/capregion-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/capregion-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/capregion-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/capregion-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/capregion-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Shifted station targets",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/loadregion-extended.csv"
+    },
+    {
+      "label": "renew algorithm",
+      "path": "tools/validation/bay_reaches_20261229/renew.py"
+    },
+    {
+      "label": "back algorithm",
+      "path": "tools/validation/bay_reaches_20261229/back.py"
+    },
+    {
+      "label": "echo algorithm",
+      "path": "tools/validation/bay_reaches_20261229/echo.py"
+    },
+    {
+      "label": "passage algorithm",
+      "path": "tools/validation/bay_reaches_20261229/passage.py"
+    },
+    {
+      "label": "safe algorithm",
+      "path": "tools/validation/bay_reaches_20261229/safe.py"
+    },
+    {
+      "label": "stability algorithm",
+      "path": "tools/validation/bay_reaches_20261229/stability.py"
+    },
+    {
+      "label": "contrast algorithm",
+      "path": "tools/validation/bay_reaches_20261229/contrast.py"
+    },
+    {
+      "label": "meter_ec algorithm",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

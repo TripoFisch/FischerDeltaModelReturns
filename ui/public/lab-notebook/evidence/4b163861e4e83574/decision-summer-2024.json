@@ -1,0 +1,84 @@
+{
+ "selected": {
+  "T": "shear_direct",
+  "O": "river_pulse"
+ },
+ "criteria": {
+  "T": {
+   "failed": [],
+   "missing": [],
+   "short_better": true,
+   "advance": true
+  },
+  "O": {
+   "failed": [
+    "second/repeat/mae",
+    "day14/mean/mae",
+    "day14/mean/rmse",
+    "day14/repeat/mae",
+    "day14/repeat/rmse"
+   ],
+   "missing": [],
+   "short_better": false,
+   "advance": false
+  }
+ },
+ "alerts": {
+  "failures": [
+   "warm16/day/mean/false",
+   "warm16/persistent/mean/false",
+   "warm16/stable/mean/false",
+   "low9_5/day/hold/false",
+   "low9_5/day/mean/false",
+   "low9_5/day/repeat/false",
+   "low9_5/persistent/hold/false",
+   "low9_5/persistent/mean/false",
+   "low9_5/persistent/repeat/false"
+  ],
+  "no_comparison": [
+   "warm18/day",
+   "warm18/persistent",
+   "warm18/stable",
+   "low6/day",
+   "low6/persistent",
+   "low6/stable",
+   "low9_5/stable",
+   "combined/stable"
+  ]
+ },
+ "short_ok": {
+  "T": false,
+  "O": false
+ },
+ "mechanism": {
+  "T": {
+   "failed": [
+    "second/hold/mae",
+    "day14/hold/mae",
+    "day14/hold/rmse",
+    "day14/mean/mae",
+    "day14/mean/rmse",
+    "day14/repeat/mae",
+    "day14/repeat/rmse"
+   ],
+   "missing": [],
+   "short_better": false,
+   "advance": false
+  },
+  "O": {
+   "failed": [
+    "second/mean/mae",
+    "second/mean/rmse",
+    "second/repeat/mae",
+    "second/repeat/rmse",
+    "daily/mean/mae",
+    "daily/mean/rmse",
+    "daily/repeat/mae",
+    "daily/repeat/rmse"
+   ],
+   "missing": [],
+   "short_better": false,
+   "advance": false
+  }
+ }
+}

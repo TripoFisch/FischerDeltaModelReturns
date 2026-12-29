@@ -1,0 +1,84 @@
+{
+  "id": "montezuma-tom-paine-banks-20261229",
+  "title": "How much area could the unsurveyed banks of Tom Paine hide?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The new surface survey could not supply reliable bank heights for the missing Tom Paine profiles. A possible water surface near the gauge had too little margin to settle the question.",
+  "results": [
+    "All 15 requested one-foot terrain windows passed projection, size and file checks. All four previously supported sections along 185 failed the level-water test on both axes. A three-line median gave the same failures.",
+    "At the separate gauge location the central and median slices found a possible plane at 3.008 and 3.007 ft. That already covers the 3 ft target on the central estimate. Under the alternative 5 ft outer-bank limit, area at 3 ft would lie between 223 and 242 ft². The archived 256 ft² is only 5.4% above this upper bound as a share of the archive, inside the 10% test.",
+    "At 5 ft the same gauge section spans 374 to 438 ft². The archived 404 ft² lies inside. Near the intake, two candidate planes were near 3.28 ft. They provide no direct evidence of depths or of the gate state."
+  ],
+  "physics": "Failure to identify a level plane can result from vegetation, a narrow slough, edited surfaces or an oblique projection. A land-elevation raster alone cannot resolve the submerged channel.",
+  "prediction": "Geometry support only. No new forecast or tide comparison.",
+  "decision": "Withhold a broad change. Use independent bank limits without a plane assumption in a separately registered test and retain the measured low-stage discrepancy.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The plane check withheld the four profiles and retained a gauge-only upper limit."
+    }
+  ],
+  "question": "Can independent land elevations bound the missing part of each submerged cross section?",
+  "method": [
+    "Use DWR's hydroflattened land elevations outside the measured wetted sections. Bound the missing area against the archival section under horizontal and vertical uncertainty."
+  ],
+  "measured": [
+    "Water-plane support, exposed banks and limits on missing area at the surveyed locations."
+  ],
+  "limitations": [
+    "Terrestrial laser data do not see through water. The outer limits depend on monotone bank rise and comparable positions across survey years."
+  ],
+  "reproduction": [
+    "Retrieve the DWR clips with tp_bank_sources.py and run tp_bank_coverage.py with the earlier 2021–22 submerged survey. In the stages dictionary, each pair identifies water level and outer bank height in feet NAVD88."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-banks-plan.md"
+    },
+    {
+      "label": "Prior section study",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-section-plan.md"
+    },
+    {
+      "label": "Survey profile result",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-area.json"
+    },
+    {
+      "label": "Survey sites",
+      "path": "tools/validation/bay_montezuma_20261229/tp-bathy-sites.json"
+    },
+    {
+      "label": "Sounding support",
+      "path": "tools/validation/bay_montezuma_20261229/tp-depth-sampling.md"
+    },
+    {
+      "label": "DWR download",
+      "path": "tools/validation/bay_montezuma_20261229/tp_bank_sources.py"
+    },
+    {
+      "label": "Clip receipts",
+      "path": "tools/validation/bay_montezuma_20261229/tp-bank-sources.json"
+    },
+    {
+      "label": "Plane and bank tests",
+      "path": "tools/validation/bay_montezuma_20261229/tp_bank_coverage.py"
+    },
+    {
+      "label": "Spatial coverage",
+      "path": "tools/validation/bay_montezuma_20261229/tp-bank-coverage.json"
+    },
+    {
+      "label": "Original area check",
+      "path": "tools/validation/bay_montezuma_20261229/tp_hydro_section.py"
+    }
+  ]
+}

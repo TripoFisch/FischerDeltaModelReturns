@@ -1,0 +1,82 @@
+{
+  "id": "delta-laboratories-throats-20261229",
+  "title": "Can a bank constriction stop a stationary salt intrusion?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "In the Croatian survey both constriction and bed matter, in different flow ranges.",
+  "question": "Contractions can force a second control. A dry sill or shoal can terminate the salt layer before differential friction would predict.",
+  "method": [
+    "Integrate upper specific energy from a critical section landward with a stationary lower layer. Compare constant bed, constant width, variable width and thalweg from figure 6. Scale all widths by ±10 percent as a shape stress and test horizontal grid refinement. Do not force an admissible root if the channel is choked. Check a constant rectangular no-friction limit and the sign of resistance on a flat reach. Report critical transition failures and dry points separately."
+  ],
+  "measured": [
+    "Check units and the critical section, warn on study-specific calibration and reject unphysical lengths or invented depths past a dry front. Test target support, non-monotonic depth, step refinement and stage sensitivity. Record the simplest treatment first. Require evidence independent of these three observed states before transfer."
+  ],
+  "results": [
+    "At the three increasing flow rates, full profiles extended 534, 533 and 361.5 m inland in the calculation with a common drag. With bed variation alone the distances were 597, 581.5 and 344.5 m. With width variation alone the distances were 532.5, 530 and 529 m.",
+    "The two lower flows encountered a critical transition. At high flow the channel bed met the interface first. Treating these as identical terminations would disguise a missing hydraulic control.",
+    "Refining 2 to 0.5 m changed the supported length by at most 1 m in these three cases. The 10 m mesh dropped one low-flow station. Constant width and bed without stress gave constant thickness."
+  ],
+  "limitations": [
+    "These are field observations digitized from a figure. Chainages, elevations, surface widths, discharge precision and vertical support constrain any comparison. A reported endpoint is only the calculated support limit.",
+    "The Rječina comparison uses an earlier paper and its three already visible cases. The bed and surface width are approximate. The free surface is a plotted scenario boundary, not an independently recovered observation. Retain these as mechanisms, not validation against a held-out deployment."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A second narrow section can interrupt a one-control solution before salt meets the bed. More drag can actually maintain a subcritical solution through a contraction.",
+  "prediction": "The width-only response captures the loss of a root and misses the large high-flow reduction in extent.",
+  "decision": "Keep both geometries and flag critical interruptions. Do not report the interruption as a measured dry point.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-throats-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Method and sources",
+      "path": "tools/validation/bay_reaches_20261229/rijeka.md"
+    },
+    {
+      "label": "Section model",
+      "path": "tools/validation/bay_reaches_20261229/rijeka.py"
+    },
+    {
+      "label": "Interface observations",
+      "path": "tools/validation/bay_reaches_20261229/rijeka-readings.csv"
+    },
+    {
+      "label": "All geometric and flow cases",
+      "path": "tools/validation/bay_reaches_20261229/rijeka-geometry.csv"
+    },
+    {
+      "label": "Matched support",
+      "path": "tools/validation/bay_reaches_20261229/rijeka-match.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

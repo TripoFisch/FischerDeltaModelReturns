@@ -1,0 +1,145 @@
+{
+  "id": "montezuma-tom-paine-switch-20261229",
+  "title": "Did a remote branch change which pumps were on?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The 319 µS/cm October jump came from a remote change in withdrawal commands. The same nominal split did not switch those commands in August or November.",
+  "results": [
+    "All six full control and split replays reproduced their original field arrays exactly. The October stage at the upper end of channel 185 reached 1.99858 versus 2.00055 ft, a 0.60 mm difference across the 2 ft shutoff. Commands first diverged 72 h 30 min before launch. Three nonzero controls differed on 484 five-minute steps. The fourth withdrawal stayed zero.",
+    "Transport saw a change 75 h 10 min before launch because internal time subdivision also affects step-mean withdrawals. At 153 h 30 min after launch the station difference peaked at +318.664 µS/cm. The reporting blend contributed +316.117 from the terminal node and +2.547 from the first cell.",
+    "Holding the four commands to the undivided run reduced the station peak to 0.022 µS/cm, removing 99.993%. Imposing the split schedule on the undivided geometry restored +318.661 at the same time. Replacing only the first changed command left +318.660. All runs passed budget checks.",
+    "In August and November no commands changed. Peak station differences were only 0.037 and 0.006 µS/cm. The largest remaining October difference anywhere with the controls fixed was 0.914 µS/cm, still above the 0.1 numerical identity limit."
+  ],
+  "physics": "A threshold near the computed low water can amplify a very small difference in stage. This establishes a causal path inside the model. It cannot verify whether those diversions were operating in the field.",
+  "prediction": "These are internal comparisons on equal clocks. The control swaps use future simulated decisions and cannot qualify a forecast.",
+  "decision": "Keep the original forcing for comparisons. Test the gate equation, operating levels and station location separately. The split still fails identity.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reciprocal controls and independent dates distinguish the October threshold cascade from persistent numerical differences."
+    }
+  ],
+  "question": "Can four stage-based withdrawal rules at Tom Paine explain the distant salt discrepancy?",
+  "method": [
+    "Inspect the actual rule and series metadata. Compare the control and split with native decisions, then interchange just the four applied withdrawal schedules if one of them changed."
+  ],
+  "measured": [
+    "First threshold crossing, controls and cell histories, all-station differences and numerical budgets."
+  ],
+  "limitations": [
+    "The fixed schedule is an attribution control. It knows events unavailable at issue and cannot be a forecasting candidate."
+  ],
+  "reproduction": [
+    "Run tp_switch.py inputs. For October 3 run tp_switch.py oct03 with pbase, pbranch, pfixed, preverse and pfirst in order, then tp_switch_score.py oct03 full. For aug19 and nov02 run tp_profile.py with pbase and pbranch followed by tp_switch_score.py CASE pilot. Use node197_cases.check_archive on each base and split output against icurr and itwin."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-switch-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Original all-station divergence",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-chtwin-differences.json"
+    },
+    {
+      "label": "Diagnosis plan",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-identify-plan.md"
+    },
+    {
+      "label": "Initial conservative split",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne_flow.py"
+    },
+    {
+      "label": "Command intervention",
+      "path": "tools/validation/bay_montezuma_20261229/tp_switch.py"
+    },
+    {
+      "label": "Input rules",
+      "path": "tools/validation/bay_montezuma_20261229/tp-switch-inputs.json"
+    },
+    {
+      "label": "Profiles for later dates",
+      "path": "tools/validation/bay_montezuma_20261229/tp_profile.py"
+    },
+    {
+      "label": "Replay comparison",
+      "path": "tools/validation/bay_montezuma_20261229/tp_switch_score.py"
+    },
+    {
+      "label": "Archive check",
+      "path": "tools/validation/bay_montezuma_20261229/node197_cases.py"
+    },
+    {
+      "label": "Reference replays",
+      "path": "tools/validation/bay_montezuma_20261229/tp-command-identity.json"
+    },
+    {
+      "label": "August record",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-tp-pilot.json"
+    },
+    {
+      "label": "October intervention",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-tp-full.json"
+    },
+    {
+      "label": "November record",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-tp-pilot.json"
+    },
+    {
+      "label": "aug19-pbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-pbase-trace.json"
+    },
+    {
+      "label": "aug19-pbranch trace",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-pbranch-trace.json"
+    },
+    {
+      "label": "nov02-pbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-pbase-trace.json"
+    },
+    {
+      "label": "nov02-pbranch trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-pbranch-trace.json"
+    },
+    {
+      "label": "oct03-pbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-pbase-trace.json"
+    },
+    {
+      "label": "oct03-pbranch trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-pbranch-trace.json"
+    },
+    {
+      "label": "oct03-pfixed trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-pfixed-trace.json"
+    },
+    {
+      "label": "oct03-preverse trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-preverse-trace.json"
+    },
+    {
+      "label": "oct03-pfirst trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-pfirst-trace.json"
+    }
+  ]
+}

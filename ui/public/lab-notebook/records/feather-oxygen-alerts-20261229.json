@@ -1,0 +1,124 @@
+{
+  "id": "feather-oxygen-alerts-20261229",
+  "title": "How often would low-oxygen warnings be missed?",
+  "date": "2026-12-29",
+  "phase": "Feather River water quality",
+  "status": "completed",
+  "summary": "The 6 mg/L fishing screen was never reached. A higher test screen exposed false alarms.",
+  "question": "Are there verified threshold crossings or prolonged dips to forecast?",
+  "method": [
+    "Track 6 mg/L from the regional fishing configuration, additional analytical screens at 8 and 9.5 mg/L, and below 90% of nominal freshwater saturation. Count missed daily and six-hour conditions, false calls, hours and duration by episode on complete data. Assess sensitivity to a single hour or a 0.3 mg/L margin."
+  ],
+  "measured": [
+    "Require actual support on each side of the screen. Never report a season with no observed low days as evidence of warning skill. These are measurement screens only."
+  ],
+  "results": [
+    "Both stations stayed above 8 mg/L in the observed hours. The regional 6 mg/L level therefore has no positive support.",
+    "At WQ5 in 2026 the selected method missed one of 259 six-hour events below 9.5 mg/L and raised 129 false alerts. Daily persistence missed 21 with no false alerts. Only 33 distinct observed event days underlie the 259 forecasts."
+  ],
+  "limitations": [
+    "Forecaster tests at CDEC WQ4 and WQ5 using 2024 and 2026 temperatures and dissolved oxygen. The earlier outlet study identified coincident raw records but did not inspect oxygen concentrations. Exclude all 2025 records. These are reconstructed observation cutoffs with archived weather issues. Source revision and latency, pool depth, proxy velocity, instrument exposure and calibration remain uncertain. Exposure screens cannot establish biological effect. No operational changes.",
+    "The earlier archive included these sites. Its oxygen coverage was known before numerical evaluation. Repeated forecast days share observations. No matching issued oxygen competitor was identified."
+  ],
+  "reproduction": [
+    "Follow the isolated offline replay with the matching native extension, CDEC event and NAIP archives and run python -B verify_oxygen.py all. The public check requires no provider data."
+  ],
+  "physics": "The analytical screen illustrates duration sensitivity. It cannot establish a longer-term effect on fish.",
+  "prediction": "Near-threshold errors create a large tradeoff between missed events and false calls. The same method missed 111 of 133 equivalent WQ4 cases in 2024.",
+  "decision": "Withhold any warning recommendation or fishing-skill claim.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_oxygen_20261229/alerts-plan.md"
+    },
+    {
+      "label": "Dissolved oxygen column",
+      "path": "crates/fdmr-math/src/biology.rs"
+    },
+    {
+      "label": "Saturation and reaeration",
+      "path": "crates/fdmr-math/src/fate.rs"
+    },
+    {
+      "label": "Recorded station support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Original station catalog",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_score.py",
+      "label": "ox_score.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/warning-2024.json",
+      "label": "warning-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/warning-2026.json",
+      "label": "warning-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_sources.py",
+      "label": "ox_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_lock.py",
+      "label": "ox_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md",
+      "label": "geometry.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/verify_oxygen.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "green-dye-return-20261229",
+  "title": "Does the same reversal mechanism transfer to September?",
+  "date": "2026-12-29",
+  "phase": "Duwamish measured reversals",
+  "status": "completed",
+  "summary": "The second tide exposed a failure of the stage-only reconstruction.",
+  "question": "Can the August reconstruction survive a different tidal cycle without reselecting methods?",
+  "method": [
+    "Freeze assumptions before scoring a second release. Keep September tide and speed forcing distinct from first-release calibration. Respect missing observations and any reversal beyond the recording period. Compare timing, supported peaks and the effect of moving sensor location."
+  ],
+  "measured": [
+    "Require smaller timing and curve errors at the actual sites and times, reliable tidal direction, complete mass accounting and resolution stability. One successful estuarine passage or unmeasured input cannot justify a Bay model change. No date-specific fitting to downstream concentration."
+  ],
+  "results": [
+    "Water storage alone improved the August mean curve error to 99 minutes from 182 with signed point velocities. September error rose to 135 minutes from 54.",
+    "Using meter depth gave 39 minutes in September, but the Cherry curve error rose from 80.00 to 81.35 minutes. The second experiment stopped during the flood return."
+  ],
+  "limitations": [
+    "Historical 1965 tracer experiments in the lower Green–Duwamish. Compare reconstructed methods under specified input support only. Do not relabel late observations as issued forecasts or count the same river releases in two publications as separate observations. Preserve prior studies. No operational change.",
+    "Two measured river releases with shared stations. Velocities and levels include endpoint assumptions. The shapes are normalized reconstructions from plotted point measurements. Test conditions can differ substantially from a section-wide signal."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_dye.py public for a receipt check without external files."
+  ],
+  "physics": "Relative stage and area support vary along the reach and can bias velocities derived from volume changes.",
+  "prediction": "A good average for one tide did not establish a transferable model.",
+  "decision": "Do not promote the storage-only method.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_green_dye_20261229/return-plan.md"
+    },
+    {
+      "label": "Longitudinal spreading",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Particle motion",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "label": "Caltech hydraulic experiment",
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md"
+    },
+    {
+      "label": "Renton datum and clock check",
+      "path": "tools/validation/bay_fischer_lab_20261229/field.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-summary.json",
+      "label": "aug-summary.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-summary.json",
+      "label": "sep-summary.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-paths.json",
+      "label": "sep-paths.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/details.md",
+      "label": "details.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_score.py",
+      "label": "gd_score.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_lock.py",
+      "label": "gd_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_source.py",
+      "label": "gd_source.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_flow.py",
+      "label": "gd_flow.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_transport.py",
+      "label": "gd_transport.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/transport.md",
+      "label": "transport.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/verify_dye.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

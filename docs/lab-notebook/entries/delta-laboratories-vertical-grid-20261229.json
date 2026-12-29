@@ -1,0 +1,270 @@
+{
+  "id": "delta-laboratories-vertical-grid-20261229",
+  "title": "Is the vertical motion credible across scales?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A finer grid removes an accidental agreement with the Rome front speeds at a frictionless wall.",
+  "question": "A 2D nose can arrive at a detector on time by overmixing.",
+  "method": [
+    "Run three or more vertical and horizontal resolutions at fixed aspect ratio, advection limits and transport coefficients. Compare the leading 1% signal and 10% and vertical average to the original Rome detector. Test molecular viscosity with an explicit stable scalar diffusivity and a second, dissipative bound, two limiter choices and free versus no slip. Record quality and convergence, including all excluded runs. Keep the first working grid as the named primary."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "With free slip, mean absolute error at 24, 48 and 96 cells through the water rose from 0.00335 to 0.00468 and 0.00713 m/s. Including wall friction reversed the trend, from 0.01679 to 0.00744 and 0.00474 m/s.",
+    "At 96 cells the free-slip result ranged from 0.00711 to 0.00713 m/s over the depth mean, near bed, leading and tenth thresholds. A stronger limiter gave 0.00619, the more dissipative coefficients 0.00674 and twice the horizontal spacing 0.00648.",
+    "The maximum Courant number in all 45 configurations stayed below 0.357. A release with an internal density step can start above one in the normalized concentration. Its initial maximum is the relevant bound."
+  ],
+  "limitations": [
+    "These errors concern laboratory reconstructions. Uncertain gate kinematics, two-dimensional flow and the simplifying density approximation limit transfer.",
+    "The Dutch figures and the Rome and Taiwan tables were read before specifying this experiment. No laboratory value is a modern Bay station. Fixed idealized conditions, two spatial dimensions and no field coefficients fitted. Validate transfer in an independent facility before relying on a result."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The influence of the wall changes as the viscosity becomes resolved. Detection threshold alone cannot reconcile the grids.",
+  "prediction": "No converged high-accuracy speed estimate. The two boundary choices approach the data from different sides.",
+  "decision": "Retain the full resolution envelope. Do not select the most favorable mesh as a fitted roughness.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-vertical-grid-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Protocol and original sources",
+      "path": "tools/validation/bay_reaches_20261229/lock-study.md"
+    },
+    {
+      "label": "Rome releases and detector",
+      "path": "tools/validation/bay_reaches_20261229/roma.py"
+    },
+    {
+      "label": "Similarity controls",
+      "path": "tools/validation/bay_reaches_20261229/similarity.py"
+    },
+    {
+      "label": "Extract and score stratified releases",
+      "path": "tools/validation/bay_reaches_20261229/taiwan.py"
+    },
+    {
+      "label": "Analytical comparisons",
+      "path": "tools/validation/bay_reaches_20261229/jhr-native-energy.csv"
+    },
+    {
+      "label": "Native release summary",
+      "path": "tools/validation/bay_reaches_20261229/front_stats.py"
+    },
+    {
+      "label": "Front errors",
+      "path": "tools/validation/bay_reaches_20261229/front-stats.csv"
+    },
+    {
+      "label": "Dutch controls",
+      "path": "tools/validation/bay_reaches_20261229/delft.py"
+    },
+    {
+      "label": "Reconstructed exchange",
+      "path": "tools/validation/bay_reaches_20261229/delft-analysis.csv"
+    },
+    {
+      "label": "Mass crossing the plane",
+      "path": "tools/validation/bay_reaches_20261229/delft-layered.csv"
+    },
+    {
+      "label": "Tank suite",
+      "path": "tools/validation/bay_reaches_20261229/plane-replay.md"
+    },
+    {
+      "label": "Vorticity and tracer flux",
+      "path": "tools/validation/bay_reaches_20261229/nose.cpp.txt"
+    },
+    {
+      "label": "Velocity recovery and controls",
+      "path": "tools/validation/bay_reaches_20261229/plane.py"
+    },
+    {
+      "label": "Symmetry, blank and similarity",
+      "path": "tools/validation/bay_reaches_20261229/turn-audit.json"
+    },
+    {
+      "label": "Three tank protocol",
+      "path": "tools/validation/bay_reaches_20261229/overturn.py"
+    },
+    {
+      "label": "Common accounting",
+      "path": "tools/validation/bay_reaches_20261229/freeze_front.py"
+    },
+    {
+      "label": "Numerical limits",
+      "path": "tools/validation/bay_reaches_20261229/all-integrity.csv"
+    },
+    {
+      "label": "Front comparisons",
+      "path": "tools/validation/bay_reaches_20261229/all-turn-statistics.csv"
+    },
+    {
+      "label": "Two gravity-speed laws",
+      "path": "tools/validation/bay_reaches_20261229/all-front.csv"
+    },
+    {
+      "label": "Density breakdown",
+      "path": "tools/validation/bay_reaches_20261229/all-density.csv"
+    },
+    {
+      "label": "Lock integral scores",
+      "path": "tools/validation/bay_reaches_20261229/all-delft-scores.csv"
+    },
+    {
+      "label": "Original Rome speeds",
+      "path": "tools/validation/bay_reaches_20261229/rome-control.csv"
+    },
+    {
+      "label": "rome 24 free",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-free.csv"
+    },
+    {
+      "label": "rome 24 free-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-free-tracks.csv"
+    },
+    {
+      "label": "rome 24 limit",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-limit.csv"
+    },
+    {
+      "label": "rome 24 limit-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-limit-tracks.csv"
+    },
+    {
+      "label": "rome 24 twice",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-twice.csv"
+    },
+    {
+      "label": "rome 24 twice-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-twice-tracks.csv"
+    },
+    {
+      "label": "rome 24 loss",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-loss.csv"
+    },
+    {
+      "label": "rome 24 loss-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-loss-tracks.csv"
+    },
+    {
+      "label": "rome 24 walls",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-walls.csv"
+    },
+    {
+      "label": "rome 24 walls-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-24-walls-tracks.csv"
+    },
+    {
+      "label": "rome 48 free",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-free.csv"
+    },
+    {
+      "label": "rome 48 free-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-free-tracks.csv"
+    },
+    {
+      "label": "rome 48 limit",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-limit.csv"
+    },
+    {
+      "label": "rome 48 limit-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-limit-tracks.csv"
+    },
+    {
+      "label": "rome 48 twice",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-twice.csv"
+    },
+    {
+      "label": "rome 48 twice-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-twice-tracks.csv"
+    },
+    {
+      "label": "rome 48 loss",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-loss.csv"
+    },
+    {
+      "label": "rome 48 loss-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-loss-tracks.csv"
+    },
+    {
+      "label": "rome 48 walls",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-walls.csv"
+    },
+    {
+      "label": "rome 48 walls-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-48-walls-tracks.csv"
+    },
+    {
+      "label": "rome 96 free",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-free.csv"
+    },
+    {
+      "label": "rome 96 free-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-free-tracks.csv"
+    },
+    {
+      "label": "rome 96 limit",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-limit.csv"
+    },
+    {
+      "label": "rome 96 limit-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-limit-tracks.csv"
+    },
+    {
+      "label": "rome 96 twice",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-twice.csv"
+    },
+    {
+      "label": "rome 96 twice-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-twice-tracks.csv"
+    },
+    {
+      "label": "rome 96 loss",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-loss.csv"
+    },
+    {
+      "label": "rome 96 loss-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-loss-tracks.csv"
+    },
+    {
+      "label": "rome 96 walls",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-walls.csv"
+    },
+    {
+      "label": "rome 96 walls-tracks",
+      "path": "tools/validation/bay_reaches_20261229/turn-rome-96-walls-tracks.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

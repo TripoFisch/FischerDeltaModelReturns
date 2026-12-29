@@ -1,0 +1,115 @@
+{
+ "selected": {
+  "T": "shear_direct",
+  "O": "river_pulse"
+ },
+ "criteria": {
+  "T": {
+   "failed": [
+    "second/hold/mae",
+    "second/hold/rmse",
+    "second/mean/mae",
+    "second/mean/rmse",
+    "second/repeat/rmse",
+    "daily/hold/mae",
+    "daily/hold/rmse",
+    "daily/mean/mae",
+    "daily/mean/rmse",
+    "daily/repeat/mae",
+    "daily/repeat/rmse",
+    "day14/hold/mae",
+    "day14/hold/rmse",
+    "day14/mean/mae",
+    "day14/repeat/mae"
+   ],
+   "missing": [],
+   "short_better": false,
+   "advance": false
+  },
+  "O": {
+   "failed": [
+    "day14/mean/mae",
+    "day14/mean/rmse",
+    "day14/repeat/mae",
+    "day14/repeat/rmse"
+   ],
+   "missing": [],
+   "short_better": true,
+   "advance": false
+  }
+ },
+ "alerts": {
+  "failures": [
+   "warm16/day/hold/false",
+   "warm16/day/mean/false",
+   "warm16/day/repeat/miss",
+   "warm16/persistent/hold/false",
+   "warm16/persistent/mean/false",
+   "warm16/persistent/repeat/miss",
+   "warm16/stable/hold/false",
+   "warm16/stable/mean/false",
+   "warm16/stable/repeat/miss",
+   "combined/day/hold/false",
+   "combined/day/mean/false",
+   "combined/day/repeat/miss",
+   "combined/persistent/hold/false",
+   "combined/persistent/mean/false",
+   "combined/persistent/repeat/miss",
+   "combined/stable/hold/false",
+   "combined/stable/mean/false",
+   "combined/stable/repeat/miss"
+  ],
+  "no_comparison": [
+   "warm18/day",
+   "warm18/persistent",
+   "warm18/stable",
+   "low6/day",
+   "low6/persistent",
+   "low6/stable",
+   "low9_5/day",
+   "low9_5/persistent",
+   "low9_5/stable"
+  ]
+ },
+ "short_ok": {
+  "T": false,
+  "O": true
+ },
+ "mechanism": {
+  "T": {
+   "failed": [
+    "second/hold/mae",
+    "second/hold/rmse",
+    "second/mean/mae",
+    "second/mean/rmse",
+    "second/repeat/rmse",
+    "daily/hold/mae",
+    "daily/hold/rmse",
+    "day14/hold/mae",
+    "day14/hold/rmse",
+    "day14/mean/mae",
+    "day14/repeat/mae"
+   ],
+   "missing": [],
+   "short_better": false,
+   "advance": false
+  },
+  "O": {
+   "failed": [
+    "second/mean/mae",
+    "second/mean/rmse",
+    "second/repeat/mae",
+    "second/repeat/rmse",
+    "daily/mean/mae",
+    "daily/mean/rmse",
+    "daily/repeat/mae",
+    "daily/repeat/rmse",
+    "day14/mean/rmse",
+    "day14/repeat/rmse"
+   ],
+   "missing": [],
+   "short_better": false,
+   "advance": false
+  }
+ }
+}

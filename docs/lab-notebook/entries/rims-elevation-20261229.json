@@ -1,0 +1,140 @@
+{
+  "id": "rims-elevation-20261229",
+  "title": "How much does the exact water footprint change a 14-day tide replay?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A better grid alone did not make the five measured tides more accurate.",
+  "question": "Does preserving shoreline segments and wet volume improve tides at the five interior Bay gauges, or is the geometry change too small to explain the observed tide error?",
+  "method": [
+    "Compare the earlier 8,429-vertex model against the connected full survey, cavity and sleeve grids with ordinary nodal depth, and both simplified grids with conservative wet-volume integration. Retain the same western ocean tide, rotation, eastward wave radiation, uniform Manning coefficient and 0.5 m/s drag speed. Require all ten placements, all normalized numerical budget residuals below 10⁻⁷ and the previously registered geometric checks. Verify the legacy pressure response against its archived complex station values before scoring any new geometry. Keep every machine result with the winning rows.",
+    "Reuse Sturgeon’s earlier 14-day historical tide and current replays, with the 2022 San Francisco tide coefficients driving 2023 and 2024 and the earlier 2020 coefficients driving 2021. Use the identical 56 frequencies, 336 target hours, eligibility rules, 1 h and 5 h gaps, and the same prior-only measured corrections. No observed future tide, velocity, river flow or pressure is a driver. Compare all fixed alternatives without selecting again between years. These are familiar calendar years, with archives compiled after the fact. A separate year tests transfer within this study. It cannot certify unseen or operational performance.",
+    "Normalize at San Francisco. Withhold it and Point Reyes from scoring. Use every eligible reading at the five interior stations, and also check simultaneous and inland subsets. Compare against the previous native-grid solver, two older rectangular survey scales, NOAA harmonic tide predictions, local harmonic fits and the last measured level."
+  ],
+  "measured": [
+    "For the five interior water levels require the prior paired gain tests across 2023, 2024 and 2021. Equal-station whole and second-week RMS errors must fall by at least 1%, short and day-14 errors cannot grow, no site and lead band can worsen by over 5%, and the whole-period gain must persist when each launch is left out. Require no overall regression on finite readings with flags relaxed, five-hour input gaps, disjoint repeats and strict common placements. Keep stage results separate from current measurements.",
+    "Judge grid accuracy against the earlier native solution. A numerical method may only become a forecasting candidate if it separately clears the same checks against the local statistical predictor and the NOAA tide comparison. Any narrower gain must retain its scope."
+  ],
+  "results": [
+    "The 2024 mean RMS was 15.63 cm for the earlier geometry, 16.02 cm on the full source and 15.95 cm with the shore ring and integrated volume. The published astronomical prediction had 8.23 cm and the local predictor 7.23 cm.",
+    "No fixed-drag version of the new geometry passed against the earlier coarsening in any calendar. The earlier complex station responses were reproduced before scoring the alternatives.",
+    "The 2023, 2024 and 2021 tests shared 67, 86 and 14 simulated starts respectively. Overlap between starts limits inference."
+  ],
+  "limitations": [
+    "Tidal harmonics omit weather and a variable river inflow. The closest published prediction in this comparison is an astronomical tide, distinct from an archived hydrodynamic forecast.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "A closer geometric representation can remove compensating errors. It does not independently set the correct damping, freshwater or wind.",
+  "prediction": "Regressions relative to the original solution block a geometry-only accuracy claim. These years had been studied before.",
+  "decision": "Reject the geometry-only forecast change. Preserve the mesh as a basis for further hydraulic work.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The first scoring launch stopped before comparisons on a resource path assertion. Registered the archive-first launcher and preserved all frozen methods and dates."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject the geometry-only forecast change. Preserve the mesh as a basis for further hydraulic work."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_rims_20261229/rims-elevation-plan.md"
+    },
+    {
+      "label": "Earlier geometry screen and island exclusions",
+      "path": "tools/validation/bay_fvcom_20261229/pockets.json"
+    },
+    {
+      "label": "Earlier verified survey",
+      "path": "tools/validation/bay_fvcom_20261229/mesh-audit.json"
+    },
+    {
+      "label": "Sturgeon mesh code",
+      "path": "python/fdmr_plugins/fvcom/mesh.py"
+    },
+    {
+      "label": "Prior physical response",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Historical measurements and eligibility",
+      "path": "tools/validation/bay_prism_20261229/comparison.md"
+    },
+    {
+      "label": "Earlier tidal drag study",
+      "path": "tools/validation/bay_shoal_20261229/README.md"
+    },
+    {
+      "label": "Pre-score import guard",
+      "path": "tools/validation/bay_rims_20261229/order.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_rims_20261229/README.md"
+    },
+    {
+      "label": "Results by gauge, lead and meter",
+      "path": "tools/validation/bay_rims_20261229/stations.md"
+    },
+    {
+      "label": "rims_modes.py",
+      "path": "tools/validation/bay_rims_20261229/rims_modes.py"
+    },
+    {
+      "label": "rims_score.py",
+      "path": "tools/validation/bay_rims_20261229/rims_score.py"
+    },
+    {
+      "label": "order.py",
+      "path": "tools/validation/bay_rims_20261229/order.py"
+    },
+    {
+      "label": "order.json",
+      "path": "tools/validation/bay_rims_20261229/order.json"
+    },
+    {
+      "label": "Scores and eligibility of all trial methods",
+      "path": "tools/validation/bay_rims_20261229/formal.json"
+    },
+    {
+      "label": "Error index and source identities",
+      "path": "tools/validation/bay_rims_20261229/issue-sums.json"
+    },
+    {
+      "label": "levels-2021.json",
+      "path": "tools/validation/bay_rims_20261229/levels-2021.json"
+    },
+    {
+      "label": "levels-2023.json",
+      "path": "tools/validation/bay_rims_20261229/levels-2023.json"
+    },
+    {
+      "label": "levels-2024.json",
+      "path": "tools/validation/bay_rims_20261229/levels-2024.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_rims_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_rims_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_rims_20261229/checks.txt"
+    }
+  ]
+}

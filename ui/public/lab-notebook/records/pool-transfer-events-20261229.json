@@ -1,0 +1,132 @@
+{
+  "id": "pool-transfer-events-20261229",
+  "title": "How reliable are temperature and oxygen exposure estimates outside development?",
+  "date": "2026-12-29",
+  "phase": "Independent water quality test",
+  "status": "completed",
+  "summary": "Neither historical window could establish a warm or low-oxygen exposure event at the gate.",
+  "question": "Can the two frozen forecasts predict sustained warm or low-oxygen hours without extra misses or false alarms?",
+  "method": [
+    "Estimate warm, low oxygen and combined scenarios with full-day support using the original screens. Distinguish six qualifying hours from uninterrupted runs, and repeated forecast days from distinct dates. Use shifted inputs and uncertainty near each screen. Report controls, coverage and physically invalid forecasts."
+  ],
+  "measured": [
+    "Require both classes for each screen and no extra misses, false alerts or duration regression against any control in either independent period. Do not translate these scenarios into biological safety claims."
+  ],
+  "results": [
+    "No complete WQ4 temperature and oxygen days were available in these samples. Both the six-hour duration and uninterrupted-run tests were unsupported.",
+    "Counts of missed events and false alarms would be misleading without measured days. Their output remained empty."
+  ],
+  "limitations": [
+    "Thermalito Diversion Pool on the Feather River. At WQ4 compare 336 hourly reconstructions with later CDEC WQ4 readings using only WQ4 and upstream WQ5 history available by timestamp. Two unseen transfer periods, August 2 to October 22 in 2021 and 2023. Start daily at 08 UTC for 64 days from August 5. Require the earlier 48 hourly pairs at both sites. Methods were developed on later years, so this reverse-time test cannot establish contemporaneous issuance. No competitor without an issue-matched site and quantity. Never use 2025.",
+    "Both calendar windows were empty at the two requested CDEC stations. The pre-existing 2024 and 2026 records cannot substitute for an independent test. No matched external product was established."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public, then follow reproduce.md to verify the original source archive, computation and empty-support checks."
+  ],
+  "physics": "An absent sensor record cannot establish that a biological exposure did or did not occur.",
+  "prediction": "There is no basis for assigning the alerts a success rate.",
+  "decision": "Keep exposure evidence unscored until the complete measured comparison can be run.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pool_transfer_20261229/events-plan.md"
+    },
+    {
+      "label": "Original arrival measurements",
+      "path": "tools/validation/bay_pool_waves_20261229/arrival.json"
+    },
+    {
+      "label": "Two-path development",
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md"
+    },
+    {
+      "label": "Temperature forecast",
+      "path": "tools/validation/bay_pool_waves_20261229/pw_shift.py"
+    },
+    {
+      "label": "Oxygen forecast",
+      "path": "tools/validation/bay_pool_waves_20261229/pw_models.py"
+    },
+    {
+      "label": "Native dispersion",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Pool map",
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/alerts-2021.json",
+      "label": "alerts-2021.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/alerts-2023.json",
+      "label": "alerts-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/queries.json",
+      "label": "queries.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/support-2021.json",
+      "label": "2021 source and support"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/support-2023.json",
+      "label": "2023 source and support"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_source.py",
+      "label": "Cutoff and source reader"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_eval.py",
+      "label": "Forecast comparisons"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_lock.py",
+      "label": "pt_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

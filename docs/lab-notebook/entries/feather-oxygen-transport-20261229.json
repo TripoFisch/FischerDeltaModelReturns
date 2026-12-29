@@ -1,0 +1,124 @@
+{
+  "id": "feather-oxygen-transport-20261229",
+  "title": "Can two local oxygen measurements identify a shared moving signal?",
+  "date": "2026-12-29",
+  "phase": "Feather River water quality",
+  "status": "completed",
+  "summary": "Coupling both sensors helped one location while degrading the other.",
+  "question": "Do pool coupling or a shared, phase-resolved anomaly work better than independent local column updates?",
+  "method": [
+    "Compare held oxygen, repeated local cycle, constant saturation residual, two-point mixing and slow residual exchange. Test a higher-risk, two-station daily cycle model with exchange and a short forecast of the earlier shared tendency. Mark hypothetical hydraulic connections. No future measured forcing."
+  ],
+  "measured": [
+    "Require lower root mean square and mean absolute error than both latest reading and latest daily mean at each site on common hourly, daily and day 14 records. Check full-season and July transfer. Require no extra misses or false warnings, no loss on complete unflagged observations or clock perturbations, plus a successful causal check. Empty classes stay untested. No competitive result without a comparable issued product."
+  ],
+  "results": [
+    "In 2026 the common departure method lowered WQ4 daily error from 0.176 to 0.139 mg/L against its prior mean. WQ5 worsened from 0.080 to 0.134.",
+    "The shared tendency had pooled errors of 0.350 and 0.168 mg/L, worse than both persistence controls in both seasons."
+  ],
+  "limitations": [
+    "Forecaster tests at CDEC WQ4 and WQ5 using 2024 and 2026 temperatures and dissolved oxygen. The earlier outlet study identified coincident raw records but did not inspect oxygen concentrations. Exclude all 2025 records. These are reconstructed observation cutoffs with archived weather issues. Source revision and latency, pool depth, proxy velocity, instrument exposure and calibration remain uncertain. Exposure screens cannot establish biological effect. No operational changes.",
+    "The earlier archive included these sites. Its oxygen coverage was known before numerical evaluation. Repeated forecast days share observations. No matching issued oxygen competitor was identified."
+  ],
+  "reproduction": [
+    "Follow the isolated offline replay with the matching native extension, CDEC event and NAIP archives and run python -B verify_oxygen.py all. The public check requires no provider data."
+  ],
+  "physics": "A shared daily signal does not imply equal mixing or the same dissolved oxygen state at the bend and the control structure.",
+  "prediction": "Averaging these stations can conceal a large loss at the better observed upstream site.",
+  "decision": "Reject the common trend and symmetric exchange rules.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_oxygen_20261229/transport-plan.md"
+    },
+    {
+      "label": "Dissolved oxygen column",
+      "path": "crates/fdmr-math/src/biology.rs"
+    },
+    {
+      "label": "Saturation and reaeration",
+      "path": "crates/fdmr-math/src/fate.rs"
+    },
+    {
+      "label": "Recorded station support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Original station catalog",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_models.py",
+      "label": "ox_models.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/oxygen-2024.json",
+      "label": "oxygen-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/oxygen-2026.json",
+      "label": "oxygen-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_sources.py",
+      "label": "ox_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/ox_lock.py",
+      "label": "ox_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md",
+      "label": "geometry.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_oxygen_20261229/verify_oxygen.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

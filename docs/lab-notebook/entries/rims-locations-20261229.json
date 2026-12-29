@@ -1,0 +1,93 @@
+{
+  "id": "rims-locations-20261229",
+  "title": "Could a perfectly wet triangle still be reported missing?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Two apparent water gaps were search failures. In both cases the correct triangle ranked thirteenth when the existing search checked twelve.",
+  "question": "The earlier Bay mesh contained two disagreements about which survey centroids were outside the water. Is a search among the nearest twelve triangle centres missing real containment?",
+  "method": [
+    "Rebuild the exact existing mesh from its frozen source and retain the original mask, including the four triangles already known to lack any finite-edge connection. Compare all retained source centroids with the package's twelve-nearest-centroid test and independent triangular point location. Audit the whole test before examining the two known cases individually.",
+    "Use a geometric fallback on the package misses only. Query candidate bounding boxes and accept a point only if a triangle polygon covers it. Preserve all original successes, using the smallest containing element index on a tie. Independently test a 64-centre search on the original unresolved cases. Report centre rank, coordinates, aspect ratios, nearest triangle, volume, area and incidence of disagreement for each affected survey centre. Never add a wet triangle as a remedy for a locator disagreement."
+  ],
+  "measured": [
+    "Require exact agreement on occupied and absent survey centres with independent triangular location, no loss of originally accepted points and retention of the four disconnected misses. Check special cases on a stretched synthetic triangle surrounded by closer non-covering centroids, a boundary, island-like empty space and an exterior point. Score the new search separately from any change in the mesh."
+  ],
+  "results": [
+    "At 101,404 source centres the initial search missed 164. A bounding-box search and exact inclusion test recovered cells 42,097 and 84,542. The resulting hit mask agreed with the independent triangle locator.",
+    "All earlier hits stayed unchanged. The 162 remaining misses include four disconnected triangles outside the retained pressure domain. A deliberately elongated synthetic triangle confirmed why a bounded centre search can miss an interior point."
+  ],
+  "limitations": [
+    "A centroid check tests one point per triangle. Even perfect point location does not restore omitted area, exclude all unintended land or certify a valid cross-section.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Spatial search errors and unresolved wet coverage have separate causes. A failed containment search need not imply missing water.",
+  "prediction": "There is no measured forecast comparison in this geometry test.",
+  "decision": "Keep the exact fallback for research. Do not move observations or fill the disconnected areas.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the exact fallback for research. Do not move observations or fill the disconnected areas."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_rims_20261229/rims-locations-plan.md"
+    },
+    {
+      "label": "Earlier geometry screen and island exclusions",
+      "path": "tools/validation/bay_fvcom_20261229/pockets.json"
+    },
+    {
+      "label": "Earlier verified survey",
+      "path": "tools/validation/bay_fvcom_20261229/mesh-audit.json"
+    },
+    {
+      "label": "Sturgeon mesh code",
+      "path": "python/fdmr_plugins/fvcom/mesh.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_rims_20261229/README.md"
+    },
+    {
+      "label": "location.json",
+      "path": "tools/validation/bay_rims_20261229/location.json"
+    },
+    {
+      "label": "locate.py",
+      "path": "tools/validation/bay_rims_20261229/locate.py"
+    },
+    {
+      "label": "baseline.json",
+      "path": "tools/validation/bay_rims_20261229/baseline.json"
+    },
+    {
+      "label": "geography.md",
+      "path": "tools/validation/bay_rims_20261229/geography.md"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_rims_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_rims_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_rims_20261229/checks.txt"
+    }
+  ]
+}

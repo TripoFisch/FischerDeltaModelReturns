@@ -1,0 +1,811 @@
+{
+  "accepted": true,
+  "edges": {
+    "delta": {
+      "blocked": 0,
+      "lat_max": 38.06656265258789,
+      "lat_min": 38.01736068725586,
+      "length_m": 7819.7620365755565,
+      "n": 41,
+      "positive_area_m2": 29995.98622579812
+    },
+    "open": {
+      "blocked": 0,
+      "lat_max": 37.99569320678711,
+      "lat_min": 37.591705322265625,
+      "length_m": 71723.6747354058,
+      "n": 95,
+      "positive_area_m2": 4045301.4136434533
+    }
+  },
+  "eligible": true,
+  "exact": {
+    "added_m2": 0.0,
+    "largest_addition_m2": 0.0,
+    "largest_miss_m2": 0.0,
+    "missing_m2": 0.0
+  },
+  "file": "cavity.npz",
+  "identity": "b00c0a7a79fe171716c31afe0deaa05f98b97fb0cdf55463ffed5ce9c83fad4c",
+  "islands": {
+    "coarse_in_outline": 2,
+    "cut_nominal": 40,
+    "cut_occupied": [],
+    "occupied": 0,
+    "probes": 30
+  },
+  "location": {
+    "base_disagreements": [
+      42097,
+      82209,
+      84395,
+      84542
+    ],
+    "base_misses": 8,
+    "centres": 101404,
+    "exact_disagreements": [],
+    "fallback_candidates": 13,
+    "recovered": [
+      {
+        "area_m2": 5317.0625,
+        "aspect": 1.279438800007638,
+        "centre_rank": 13,
+        "containing_triangle": 10285,
+        "distance_m": 296.8795116616492,
+        "fine_cell": 42097,
+        "independent_found": true,
+        "lat": 37.96589787801107,
+        "lon": -122.47415669759114,
+        "nearest": 3481,
+        "volume_m3": 7757.5941418632865,
+        "wide_found": true
+      },
+      {
+        "area_m2": 5973.228515625,
+        "aspect": 2.3036489572190035,
+        "centre_rank": 13,
+        "containing_triangle": 5158,
+        "distance_m": 302.4330303510387,
+        "fine_cell": 82209,
+        "independent_found": true,
+        "lat": 37.594319661458336,
+        "lon": -122.14886983235677,
+        "nearest": 3008,
+        "volume_m3": 7171.856367296074,
+        "wide_found": true
+      },
+      {
+        "area_m2": 1486.3671875,
+        "aspect": 1.9632183535917294,
+        "centre_rank": 13,
+        "containing_triangle": 8230,
+        "distance_m": 233.3270953407516,
+        "fine_cell": 84395,
+        "independent_found": true,
+        "lat": 38.04403813680013,
+        "lon": -122.16639709472656,
+        "nearest": 1077,
+        "volume_m3": 7460.076993443072,
+        "wide_found": true
+      },
+      {
+        "area_m2": 1051.22265625,
+        "aspect": 2.1485889621547236,
+        "centre_rank": 13,
+        "containing_triangle": 4802,
+        "distance_m": 244.20746246204163,
+        "fine_cell": 84542,
+        "independent_found": true,
+        "lat": 38.0432497660319,
+        "lon": -122.16710408528645,
+        "nearest": 2928,
+        "volume_m3": 7362.763597326043,
+        "wide_found": true
+      }
+    ],
+    "remaining_misses": 4,
+    "timing_s": {
+      "independent": 0.24614673299947754,
+      "initial": 0.3390958930249326,
+      "repair": 0.05689857102697715
+    },
+    "wider_disagreements": []
+  },
+  "main_misses": 0,
+  "map": {
+    "dry_center_area_m2": 24641734.091796875,
+    "dry_centers": 1051,
+    "largest_dry_triangle_m2": 514908.33984375,
+    "shared_area_m2": 2567936886.154297,
+    "shared_centers": 15101
+  },
+  "mesh": {
+    "area_m2": 2577478914.8339844,
+    "bounds": [
+      [
+        -123.0228271484375,
+        -121.79026794433594
+      ],
+      [
+        37.42752456665039,
+        38.21253204345703
+      ],
+      [
+        1.0,
+        97.5270004272461
+      ]
+    ],
+    "clockwise": 0,
+    "components": 1,
+    "dry_nodes": 0,
+    "elements": 15256,
+    "minimum_area_m2": 387.615234375,
+    "nodes": 10554,
+    "nominal_positive_volume_m3": 63314547068.55621,
+    "perimeter_edges": 5914,
+    "unattached": 0
+  },
+  "setup": {
+    "interior": {
+      "method": "constrained Delaunay",
+      "protected": 10554,
+      "skipped": [],
+      "steps": [
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 2060,
+          "triangles": 97280
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1902,
+          "triangles": 93476
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1748,
+          "triangles": 89980
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1757,
+          "triangles": 86466
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1782,
+          "triangles": 82902
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1783,
+          "triangles": 79336
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1793,
+          "triangles": 75750
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1803,
+          "triangles": 72144
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1821,
+          "triangles": 68502
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1785,
+          "triangles": 64932
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1825,
+          "triangles": 61282
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1806,
+          "triangles": 57670
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1754,
+          "triangles": 54162
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1649,
+          "triangles": 50864
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1546,
+          "triangles": 47772
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1475,
+          "triangles": 44822
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1399,
+          "triangles": 42024
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1297,
+          "triangles": 39430
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1237,
+          "triangles": 36956
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1145,
+          "triangles": 34666
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1045,
+          "triangles": 32576
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 952,
+          "triangles": 30672
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 847,
+          "triangles": 28978
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 764,
+          "triangles": 27450
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 731,
+          "triangles": 25988
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 656,
+          "triangles": 24676
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 586,
+          "triangles": 23504
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 514,
+          "triangles": 22476
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 447,
+          "triangles": 21582
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 402,
+          "triangles": 20778
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 358,
+          "triangles": 20062
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 342,
+          "triangles": 19378
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 298,
+          "triangles": 18782
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 263,
+          "triangles": 18256
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 224,
+          "triangles": 17808
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 187,
+          "triangles": 17434
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 169,
+          "triangles": 17096
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 139,
+          "triangles": 16818
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 128,
+          "triangles": 16562
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 116,
+          "triangles": 16330
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 99,
+          "triangles": 16132
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 66,
+          "triangles": 16000
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 55,
+          "triangles": 15890
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 48,
+          "triangles": 15794
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 44,
+          "triangles": 15706
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 38,
+          "triangles": 15630
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 28,
+          "triangles": 15574
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 27,
+          "triangles": 15520
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 20,
+          "triangles": 15480
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 23,
+          "triangles": 15434
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 24,
+          "triangles": 15386
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 17,
+          "triangles": 15352
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 13,
+          "triangles": 15326
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 9,
+          "triangles": 15308
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 10,
+          "triangles": 15288
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 8,
+          "triangles": 15272
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 4,
+          "triangles": 15264
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 2,
+          "triangles": 15260
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1,
+          "triangles": 15258
+        },
+        {
+          "area_change_m2": 0.0,
+          "protected_after_failure": 0,
+          "removed": 1,
+          "triangles": 15256
+        }
+      ]
+    },
+    "seconds": 4.547990819031838
+  },
+  "sha256": "ded0150bdd20437bc55f5ad03e9ea14eb56f620cff0ab3552393a744fa735f26",
+  "sites": {
+    "9414290": {
+      "accepted": true,
+      "lat": 37.806305,
+      "lon": -122.46589,
+      "mapped_land_m": 0.0,
+      "name": "San Francisco",
+      "nearest_vertex": 1670,
+      "node_ids": [
+        1674,
+        1670,
+        1675
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 2953,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.12770367296187074,
+        0.6159171927244257,
+        0.25637913431370357
+      ],
+      "wet": true
+    },
+    "9414523": {
+      "accepted": true,
+      "lat": 37.506813,
+      "lon": -122.21191,
+      "mapped_land_m": 0.0,
+      "name": "Redwood City",
+      "nearest_vertex": 7645,
+      "node_ids": [
+        7645,
+        7618,
+        7642
+      ],
+      "offset_after_weighting_m": 4.40534975824776,
+      "offset_m": 4.405349758340923,
+      "strict": true,
+      "triangle": 1290,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.6550264615516118,
+        0.3449735384483882,
+        0.0
+      ],
+      "wet": true
+    },
+    "9414750": {
+      "accepted": true,
+      "lat": 37.771954,
+      "lon": -122.30026,
+      "mapped_land_m": 0.0,
+      "name": "Alameda",
+      "nearest_vertex": 3432,
+      "node_ids": [
+        3432,
+        3412,
+        3413
+      ],
+      "offset_after_weighting_m": 4.799926683327254e-10,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 5040,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.6869739436377097,
+        0.28446777951865443,
+        0.02855827684363604
+      ],
+      "wet": true
+    },
+    "9414863": {
+      "accepted": true,
+      "lat": 37.9283,
+      "lon": -122.4,
+      "mapped_land_m": 0.0,
+      "name": "Richmond",
+      "nearest_vertex": 2782,
+      "node_ids": [
+        2700,
+        2813,
+        2782
+      ],
+      "offset_after_weighting_m": 9.385703304198744e-10,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 5873,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.05834453803080938,
+        0.022222440714841186,
+        0.9194330212543494
+      ],
+      "wet": true
+    },
+    "9415102": {
+      "accepted": true,
+      "lat": 38.0346,
+      "lon": -122.1252,
+      "mapped_land_m": 0.0,
+      "name": "Martinez-Amorco Pier",
+      "nearest_vertex": 7654,
+      "node_ids": [
+        7712,
+        7734,
+        7654
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 7668,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.39708059444247157,
+        0.07243751227951843,
+        0.53048189327801
+      ],
+      "wet": true
+    },
+    "9415144": {
+      "accepted": true,
+      "lat": 38.056,
+      "lon": -122.0395,
+      "mapped_land_m": 0.0,
+      "name": "Port Chicago",
+      "nearest_vertex": 8375,
+      "node_ids": [
+        8360,
+        8375,
+        8358
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 3391,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.1581391847852963,
+        0.698496613879053,
+        0.14336420133565067
+      ],
+      "wet": true
+    },
+    "s06010": {
+      "accepted": true,
+      "lat": 38.034629821777344,
+      "lon": -122.12525177001953,
+      "mapped_land_m": 0.0,
+      "name": "Martinez-AMORCO Pier",
+      "nearest_vertex": 7654,
+      "node_ids": [
+        7712,
+        7734,
+        7654
+      ],
+      "offset_after_weighting_m": 1.1641532182693481e-10,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 7668,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.39155145281065024,
+        0.06717850843684002,
+        0.5412700387525097
+      ],
+      "wet": true
+    },
+    "s08010": {
+      "accepted": true,
+      "lat": 37.91625,
+      "lon": -122.42233,
+      "mapped_land_m": 0.0,
+      "name": "Southampton Shoal Channel LB6",
+      "nearest_vertex": 2455,
+      "node_ids": [
+        2455,
+        2385,
+        2406
+      ],
+      "offset_after_weighting_m": 9.313225746154785e-10,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 4081,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.8348686299829733,
+        0.034308382027304365,
+        0.13082298798972225
+      ],
+      "wet": true
+    },
+    "s09010": {
+      "accepted": true,
+      "lat": 37.8082,
+      "lon": -122.34434,
+      "mapped_land_m": 0.0,
+      "name": "Oakland Outer Harbor LB3",
+      "nearest_vertex": 2438,
+      "node_ids": [
+        2493,
+        2438,
+        2439
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 9088,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.10384208577556805,
+        0.5640007739271001,
+        0.3321571402973318
+      ],
+      "wet": true
+    },
+    "s10010": {
+      "accepted": true,
+      "lat": 37.80097,
+      "lon": -122.34775,
+      "mapped_land_m": 0.0,
+      "name": "Oakland Inner Harbor LB4",
+      "nearest_vertex": 2440,
+      "node_ids": [
+        2396,
+        2420,
+        2440
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 8553,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.276775635666373,
+        0.14427315112898662,
+        0.5789512132046404
+      ],
+      "wet": true
+    }
+  },
+  "smaller": true,
+  "support": {
+    "9414290": true,
+    "9414523": true,
+    "9414750": true,
+    "9414863": true,
+    "9415102": true,
+    "9415144": true,
+    "s06010": true,
+    "s08010": true,
+    "s09010": true,
+    "s10010": true
+  },
+  "tests": {
+    "area": true,
+    "boundaries": true,
+    "coast_unchanged": true,
+    "coverage": true,
+    "islands": true,
+    "mixed_unchanged": true,
+    "one_domain": true,
+    "stations": true,
+    "volume": true
+  },
+  "water": {
+    "active_area_m2": 2577478914.8339844,
+    "active_prism_m3": 63314547068.55621,
+    "active_triangles": 15256,
+    "aspect_quantiles": [
+      1.1557873925300384,
+      1.7845026143546354,
+      3.959303139619452,
+      5.13596068394775,
+      10.437505540904185
+    ],
+    "components": 1,
+    "extreme_depth_m": [
+      0.9999999999999998,
+      1.0973333517710369,
+      60.73275019327801,
+      89.89200083414714
+    ],
+    "inactive": 0,
+    "inactive_positive_vertices": 0,
+    "max_gradient_m_inverse": 0.07336010996587912,
+    "min_prism_m3": 538.2882940506097,
+    "mixed": 0,
+    "nominal_prism_error": 0.0035003519179879206,
+    "shore_nodes": 5914
+  }
+}

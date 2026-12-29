@@ -1,0 +1,111 @@
+{
+  "id": "rims-air-20261229",
+  "title": "Do the three largest shoreline conflicts resemble open water in aerial imagery?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A 2022 aerial review showed three different problems. A pond, a river bend and a vegetated island should not receive the same hydraulic correction.",
+  "question": "At the two largest connected omissions and the largest model-only patch, does independently acquired aerial imagery support an open channel, a broad pond, or a vegetated surface?",
+  "method": [
+    "Retain the connected-area ranking from channels.json on the full survey. Use one square 3,600 m wide around the point-on-surface of the two largest connected mapped-water omissions and the largest connected model-only patch. Obtain bounded 1,200-pixel 2022 USDA NAIP four-band images through California Fish and Wildlife. Request the acquisition-day index at each window and retain all dates. No alternative years, extra views or shifted windows. Retain failed requests and unavailable support.",
+    "Keep raw tiles and views private. Save service links, exact projected bounds, attribution, acquisition information, hash and validation status. Require a 32610 georeference, 3 m sample spacing, 1,200 by 1,200 pixels and RGB plus near-infrared, with resolvable variance and over 95% valid pixels. Inspect true colour with both coastlines. Use the ratio of green minus near-infrared brightness to their sum as a qualitative water indicator. For indexed pixels report fractions greater than −0.1, 0 and +0.1 separately. Never convert brightness into stage, depth, current, flux or salinity.",
+    "Use polygon intersections projected on the same raster. For every disagreement compare nearby agreement on water and on land. Also exclude a 15 m strip adjacent to either edge to test alignment. A compact water polygon can still be a facility pond behind an embankment. Check for linear barriers in the image, and keep a partially visible connection unresolved."
+  ],
+  "measured": [
+    "The local positive-index fraction must be higher for jointly wet pixels than jointly dry ones by at least 15 percentage points at zero threshold to interpret a window. Require at least 500 valid pixels in the comparison class after excluding edges. Only call one side more water-like when its proximity to the reference classes persists across all three thresholds and after excluding edges. Report conflicts and unavailable calendars as such."
+  ],
+  "results": [
+    "The 5.36 km² South Bay discrepancy contained a visibly wet surface and berm-like boundaries. Brightness agreed more closely with wet references at all three thresholds both before and after excluding edge pixels. The hydraulic opening remained uncertain.",
+    "The northern 3.42 km² discrepancy followed a broad, curved channel. No common wet calibration pixels existed in this window. The 2.12 km² Browns Island area included vegetation and narrow channels. Its untrimmed reference separation missed 15 percentage points. Neither qualified for automatic classification.",
+    "All three private 2022 aerial views were checked at 3 m spacing in 3.6 km windows. Original USDA NAIP catalog tiles cover more than one acquisition date."
+  ],
+  "limitations": [
+    "Aerial mosaics are acquired on different days. Image brightness ratios vary with vegetation, sediment and reflection. Aerial appearance alone does not authorize changing the physical shoreline.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Visible water can be behind a berm. Vegetation can conceal wet channels. Multiple acquisition dates and uncertain tide stages prevent a direct depth or connectivity inference.",
+  "prediction": "No forecast or velocity score follows from the aerial interpretation.",
+  "decision": "Audit the river handoff and berm-controlled exchange separately before altering the water model. Preserve both failed quantitative screens.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Audit the river handoff and berm-controlled exchange separately before altering the water model. Preserve both failed quantitative screens."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_rims_20261229/rims-air-plan.md"
+    },
+    {
+      "label": "Earlier geometry screen and island exclusions",
+      "path": "tools/validation/bay_fvcom_20261229/pockets.json"
+    },
+    {
+      "label": "Earlier verified survey",
+      "path": "tools/validation/bay_fvcom_20261229/mesh-audit.json"
+    },
+    {
+      "label": "Sturgeon mesh code",
+      "path": "python/fdmr_plugins/fvcom/mesh.py"
+    },
+    {
+      "label": "Connected disagreement areas",
+      "path": "tools/validation/bay_rims_20261229/channels.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_rims_20261229/README.md"
+    },
+    {
+      "label": "air.md",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "airborne.py",
+      "path": "tools/validation/bay_rims_20261229/airborne.py"
+    },
+    {
+      "label": "coastcheck.py",
+      "path": "tools/validation/bay_rims_20261229/coastcheck.py"
+    },
+    {
+      "label": "tiles.json",
+      "path": "tools/validation/bay_rims_20261229/tiles.json"
+    },
+    {
+      "label": "flights.json",
+      "path": "tools/validation/bay_rims_20261229/flights.json"
+    },
+    {
+      "label": "aerial.json",
+      "path": "tools/validation/bay_rims_20261229/aerial.json"
+    },
+    {
+      "label": "air.sha256",
+      "path": "tools/validation/bay_rims_20261229/air.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_rims_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_rims_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_rims_20261229/checks.txt"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Second question after both tracer comparisons
+
+The signed tide captured multiple peaks, yet the velocity interpolation put dye at East Marginal far too early. Using only stage and steady inflow weakened the August return. We will keep both dates as development data and consider whether a water-balance correction can do better at both the tracer sites and left-out current meters. This follow-up is registered after seeing the first results. The input discharge, dispersion, clock and source stay fixed.
+
+## Physical alternatives
+
+Use the original five surveyed sections for every follow-up candidate. There is no extrapolated September speed in the 119th Street branch and no local Boeing current in this comparison. Extend the last velocity and area downstream for transport only. The paired control therefore differs from the first-round point case. Compare within this new support.
+
+* Interpolate signed current using the same depth shape as before. Compare raw, a constant factor inferred from Renton, the best depth power at the independently measured August 31 Renton cross-section, the two-thirds adjustment times a constant residual factor from that section, and a variant capping the depth ratio at one before applying the residual. These controls need not reproduce stage changes.
+* Impose varying tidal discharge at Renton when it was observed and the estimated regional discharge at other times. Let the area history set flow everywhere else.
+* Jointly reconstruct discharge and volume from uncertain current, stage and section geometry. Project the combined field to the closest one satisfying exact continuity by weighted least squares, applying a 30% prior scale to Renton inflow. Missing meter coverage carries no observed speed and has a broad independent scale of 1 m/s around the estimated river inflow divided by area. The typical observational scale is 0.03 m/s plus one quarter of speed. The typical integrated volume scale is 15%. Use half and double the relative speed uncertainty and repeat at 5% and 25% volume uncertainty. These are stress values rather than probabilities.
+* Reconstruct area between sections with a quadratic interior change that preserves each measured endpoint and the projected reach volume. Use the area change to infer internal flows by continuity. Never assume calibration, volume change and lag error are separable from the hydraulic and meter uncertainties.
+
+## Gates
+
+If positivity fails, any segment volume changes by more than half or a velocity exceeds 1.5 m/s, retain the hydraulic diagnostics and skip that dye run. These generous bounds detect incompatible estimates and are not equipment error bars. Require flow residuals below 2e-7 cubic metres per second on balanced sections, plus the original tracer mass and trajectory checks. Keep the five component meter holds distinct from their five-section roll-up. For each omission remove the complete speed history and compare the reconstructed point speed with the measured speed on observed support only. Report holdout sign agreement and mean absolute error. A hold with a volume correction beyond the same limit cannot qualify a model.
+
+Run the alternatives on the original and a finer grid and perturb placement on selected joint reconstructions. Keep actual velocity coverage, the [first score definitions](design.md) and every site, including those with scale concerns. Require improvements in both tracer timing and shape on both dates, stable directions and peaks, and an improvement at omitted meters before considering transfer. Never select parameters by matching the observed downstream dye profile.

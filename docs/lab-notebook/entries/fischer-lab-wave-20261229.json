@@ -1,0 +1,128 @@
+{
+  "id": "fischer-lab-wave-20261229",
+  "title": "Do the laboratory curves support a bulk pulse model?",
+  "date": "2026-12-29",
+  "phase": "Caltech flume dispersion",
+  "status": "completed",
+  "summary": "A steady spreading coefficient did not predict the arrival of a short salt pulse.",
+  "question": "Can a model that matches a reported dispersion coefficient also reproduce the timing, width and tail of the finite pulse?",
+  "method": [
+    "Read the published group-mean concentration histories of the six rough-bank series. Use the individual input release distances and timings. Normalize each group separately because injected mass differs by group. Compare empirical passage distributions with the native parcel method, a fixed-coefficient approximation and a laterally resolved calculation. Preserve source inconsistencies and missing smooth-side histories."
+  ],
+  "measured": [
+    "Require smaller distribution and peak errors without material loss of late arrivals. The same observations supply velocity information, so shape comparisons are conditional. Never score a measured injection as a blind transport forecast."
+  ],
+  "results": [
+    "Even substituting the actual measured coefficient into a one-dimensional concentration formula left 11.76 seconds of peak error across six rough-bank series. Native Deng parcels gave 3.82 seconds and Elder parcels 3.01.",
+    "Matching measured velocity variance with a flow-weighted dose gave 2.05 seconds of peak error and 2.92 seconds of distribution error. With a uniform line dose distribution error rose to 4.25 seconds."
+  ],
+  "limitations": [
+    "Measured laboratory findings from H. B. Fischer's 1966 Caltech thesis, DOI 10.7907/8D5C-BV11. A physical scale experiment can test mechanisms under its own conditions. It cannot validate a field forecast on its own. Compare coefficients, finite-duration spreading, measured tracer support and numerical behavior separately. No copyrighted pages or images in the notebook. No operational change.",
+    "The published results were visible before selection. Some mean velocities come from tracer motion. Experiments from different publications that used the same river observations count once."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_flume.py public for a receipt check without external files."
+  ],
+  "physics": "Before full lateral mixing, the shape and source distribution carry information that one coefficient cannot represent.",
+  "prediction": "The observed curves support the mechanism but the release weighting remains uncertain.",
+  "decision": "Keep the finite-time comparison and reject selecting a dose distribution from these outcomes.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fischer_lab_20261229/wave-plan.md"
+    },
+    {
+      "label": "Sturgeon dispersion functions",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Sturgeon parcel transport",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_waves.py",
+      "label": "fc_waves.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_pulse.py",
+      "label": "fc_pulse.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/passages.json",
+      "label": "passages.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/distributions.json",
+      "label": "distributions.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/mixtures.json",
+      "label": "mixtures.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/strips.md",
+      "label": "strips.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_data.py",
+      "label": "fc_data.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_lock.py",
+      "label": "fc_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/source.json",
+      "label": "source.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

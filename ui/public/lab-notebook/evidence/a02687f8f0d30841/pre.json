@@ -1,0 +1,51 @@
+{
+ "utc": "2026-12-29T09:57:58.763340+00:00",
+ "files": {
+  "design.md": "bcfa85c16130ab5e6b990fba08e5abaaf64432780fea77b043a3cab9f27d16c0",
+  "pt_eval.py": "18fbf67636246b43220d444609cc6ebebf7fecb34222e7f1ce5dfd628a3998d1",
+  "pt_history.py": "e3c0648bd52eca99623518ba757e84487f1ab96e33e4f9533e98345b3aed4023",
+  "pt_lock.py": "e1a545287c2c2f1be269b432e3261718e3f240d60970e601fb1ea72fc496dc4b",
+  "pt_source.py": "5f85a3ed4ecd57ea0e2644e7f3724eb335f583da064ce3336687d53604c465f2",
+  "queries.json": "e85d99458c1a23e3905e5244119547fa39f000c489085c0e2f21364d27e9a180",
+  "test.json": "fb55e404aeebbb380a12d2cc77c12b1775dfdc14916aee3febe1b535b17f8e92",
+  "verify_final.py": "f75c1a778e19fd9c74a9f4ea54a52ddb5afaf903da5ff3a9562a6660e682a4cf"
+ },
+ "host_plans": {
+  "analog-plan.md": "92e16bc3ed5a54c9c66236703e17483e55d11291a7c4ca41066ec9b6e55edb00",
+  "bounds-plan.md": "1c91000377138313599eaa139d0a6212eb806a183326ebf74f6c3a3fa57e19d9",
+  "events-plan.md": "7658bbb95033416b648b09bf05e4fa310c043b71a05da2d26b0d83bb86900539",
+  "oxygen-plan.md": "2208389418d4669ec000a51987a38846bb9db241f4b6b9a5fa2ed414d9113124",
+  "support-plan.md": "0dfe2c395f8c2cc7105172128bd226ac22f4b51f4240f4457ccc4eec675e02db",
+  "temperature-plan.md": "145cd4b3675f082c016dd11639c284a6d2a3d5c5bc97c93c38a4c5a2575609f2"
+ },
+ "dependencies": {
+  "crates/fdmr-math/src/biology.rs": "3c00a3b2a374e34a0049c3e32a816e27bb302aeb5a3f2357a34e4d4efbf1c0b6",
+  "crates/fdmr-math/src/dispersion.rs": "73ef60489694cc71b9605c109e76dfb8bd28759b428243378ccdd86fc5d3ea82",
+  "crates/fdmr-math/src/fate.rs": "28a91f5b1a2e59292ee4a0180fc8566f1138b4810b916f4c0b15a83e0ddefbaa",
+  "crates/fdmr-math/src/lib.rs": "e06372121b0633ee34cbc8797dc55c3eea7897c8f0421061ebd4136421eb3632",
+  "crates/fdmr-math/src/parcel.rs": "73ea7798106f5a2c75fff53d842278d871e37e8ce3ed7ee4d7e273e7d4e2c027",
+  "crates/fdmr-math/src/rng.rs": "ebead9fbcddd83d8d95c39a19f1fe558a0ceb3fc8920aa41ac03624bd888b3da",
+  "crates/fdmr-py/src/biology_bindings.rs": "edadbd1543f40624826e1f496b4db104257fa4ff63d41c370fb6b50c09928798",
+  "crates/fdmr-py/src/lib.rs": "2bde89b7efd88900fb92aa218420a3eeb6ca3d313808d8663d2de1f0792ff9b7",
+  "regions/sf-bay-delta/fishing.toml": "8a36b681bce3909a14ed3da62256f9e2fa87767f0190d0437704614966f3f409",
+  "tools/validation/bay_feather_outlets_20261229/identity.json": "1f86d32987507c634c56e4d069f556987aafbc935f7d0acc81238b19229d911f",
+  "tools/validation/bay_feather_outlets_20261229/of_fetch.py": "93981c000cae07066010ba2dd4d4125fbd237299efcaf4d08829a322864d0b87",
+  "tools/validation/bay_feather_outlets_20261229/support-2024.json": "707f4bf5699e2cd3a133a62a1d51ba0f7d87a388f7f7ff433db0a322e4c29309",
+  "tools/validation/bay_feather_outlets_20261229/support-2026.json": "21b9ca2bcee1e27c0284b36aeda2ab93d51a7cb14467bc8bf7f0c482469d9642",
+  "tools/validation/bay_feather_oxygen_20261229/geometry.md": "d0aa3ce91d4b3c003d7ac5bee618c268ea2801f2dccd6c6c72eb763211ed5696",
+  "tools/validation/bay_feather_oxygen_20261229/imagery.json": "de7766e3e5a1b6270aca9d37eb73a01ce12b1bf0ac73a0a42ce0d80d9bbe121b",
+  "tools/validation/bay_feather_oxygen_20261229/path.json": "dbbc65fd86b00f3a8b469c42e4c1be0556b1e6db6dd246fdc765890b7fbadd44",
+  "tools/validation/bay_feather_oxygen_20261229/support-2024.json": "182a61bd44da052420f9ee63e765daadab135148389722e771339524f56afb16",
+  "tools/validation/bay_feather_oxygen_20261229/support-2026.json": "907eed3e8fa620a4fe973db3454fb91f69449daa9b196ce4f3953cd63a12f6ec",
+  "tools/validation/bay_pool_waves_20261229/pw_eval.py": "c64069ea6c48f1eda75f371770dec57723e7243984448be980b89cb9b630e164",
+  "tools/validation/bay_pool_waves_20261229/pw_models.py": "fd96c5b491358721006c5cf0bf615b1c2e081443e62cd5b53b8a817e983b3998",
+  "tools/validation/bay_pool_waves_20261229/pw_score.py": "6e013481774e1d9dc6be792ea696899fcdbfafcb6d53f697ca29d5974a9af7d0",
+  "tools/validation/bay_pool_waves_20261229/pw_route.py": "f20e95a98f5bbccdaedf047b451d6d1efb54af21e7353e4e2a38e0666e54fe1a",
+  "tools/validation/bay_pool_waves_20261229/pw_guard.py": "8e369ad9fbd830b8b8c0f1b334d3cd7bbec19247bd23be73c81a241f2679cf46",
+  "tools/validation/bay_pool_waves_20261229/pw_shift.py": "d63feeedf95a790d4f5ab076f5bfdebb108d6a58ee942643e80f8646c5eaa303",
+  "tools/validation/bay_pool_waves_20261229/pw_source.py": "e92013cee9b3a65b642229382d5573ec56a177d3258e6334199ae8b03475824b",
+  "tools/validation/bay_pool_waves_20261229/pw_lock.py": "c63f0298ec88eab38a0cd283f16b4a63228fbeafd665397024e091a5a56ebf7a",
+  "tools/validation/bay_pool_waves_20261229/arrival.json": "38c525e104c1c9d0bb739f012277a51fe917d0c525e64f8d0c13b814581282c0",
+  "tools/validation/bay_pool_waves_20261229/bands.json": "e93dcb732f5e7efcdcb081ce7de1a5e352548427c415a18c7303ba98806d8941"
+ }
+}

@@ -1,0 +1,10 @@
+--- a/crates/fdmr-math/src/parcel.rs
++++ b/crates/fdmr-math/src/parcel.rs
+@@ -210 +210,2 @@
+-                    return t + dt * frac;
++                    let arrival = t + dt * frac;
++                    return if arrival <= t_end { arrival } else { f64::NAN };
+@@ -294 +295,2 @@
+-                        return t + dt * frac;
++                        let arrival = t + dt * frac;
++                        return if arrival <= t_end { arrival } else { f64::NAN };

@@ -1,0 +1,93 @@
+{
+  "id": "intertidal-wetlands-20261229",
+  "title": "Can a tide reach a mapped flat at the elevation recorded in the survey?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The same 38.18 km² of mapped flats can be reached at some height on both pressure grids.",
+  "question": "How much additional water is physically reachable through low passes on the historic Bay grid, and does the earlier static domain include land relative to the display map?",
+  "method": [
+    "Use the existing 60 m survey and the same 300 m and 600 m pressure grids. Restore the exact 0.1 m connected depth support and every source patch before assigning additional landward area. Flood from these active pixels into adjacent mapped-water pixels with finite bed elevations using four-neighbour connectivity. For each destination choose the lowest pass through the intervening bed, with path length as secondary cost and stable source identifiers as tie breakers. Keep dry storage above the route threshold, without inventing trapped volume below a sill. Outer boundaries stay fixed. Report the original support outside the map separately.",
+    "Keep reachable wet pixels separate from disconnected ponds and unknown elevations. Include source support, disconnected area and reachable areas at mean water and rises of 0.5, 1, 1.5 and 2 m. Audit every original patch and compare the two resolutions. Verify a synthetic sill, disconnected water, a diagonal false connection and two alternative flow paths. Compare independent threshold-by-threshold connected components to the resulting flood levels."
+  ],
+  "measured": [
+    "For a usable assignment require exact earlier IDs, pressure-cell counts, active area and volume within 10⁻⁶ relative. Require no double assignment, no unmapped new parcel and exact threshold membership against independent connectivity checks. Preserve all unresolved cases. No field water level serves as a threshold."
+  ],
+  "results": [
+    "A uniform 0.5 m rise connects 20.89 km² of additional water. A 1 m rise connects 30.62 km². At 2 m the result reaches 38.03 km².",
+    "Independent connected components confirmed all five thresholds. The assignment left 103.52 km² of finite mapped parcels disconnected. It preserved 8.14 km² of original wet area outside the display mask."
+  ],
+  "limitations": [
+    "The source grid has one vertical reference offset. A 60 m pixel cannot settle a narrow levee, culvert, gate or marsh channel, and a mapped water polygon can exclude seasonally inundated ground.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The highest bed along each route constrains inundation. Some disconnected wet areas may be behind gates or on another part of the network.",
+  "prediction": "No forecast performance is inferred from the map.",
+  "decision": "Keep these paths for registered storage tests. Preserve unsupported ponds as a separate set.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep these paths for registered storage tests. Preserve unsupported ponds as a separate set."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_intertidal_20261229/intertidal-wetlands-plan.md"
+    },
+    {
+      "label": "Measured bed and projected data",
+      "path": "tools/validation/bay_prism_20261229/survey.json"
+    },
+    {
+      "label": "Earlier Bay drag and observed controls",
+      "path": "tools/validation/bay_shoal_20261229/README.md"
+    },
+    {
+      "label": "Dutch flats and overflow experiment",
+      "path": "tools/validation/bay_inlet_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_intertidal_20261229/README.md"
+    },
+    {
+      "label": "paths.json",
+      "path": "tools/validation/bay_intertidal_20261229/paths.json"
+    },
+    {
+      "label": "route.py",
+      "path": "tools/validation/bay_intertidal_20261229/route.py"
+    },
+    {
+      "label": "bay_extent.py",
+      "path": "tools/validation/bay_intertidal_20261229/bay_extent.py"
+    },
+    {
+      "label": "domain.json",
+      "path": "tools/validation/bay_intertidal_20261229/domain.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_intertidal_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_intertidal_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_intertidal_20261229/checks.txt"
+    }
+  ]
+}

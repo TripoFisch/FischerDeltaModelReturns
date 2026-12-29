@@ -1,0 +1,971 @@
+{
+  "analytic": [
+    {
+      "coarse_max_abs_area_m2": 0.0,
+      "fine_max_abs_area_m2": 0.0,
+      "patches": 4,
+      "relative_volume": 0.0
+    },
+    {
+      "coarse_max_abs_area_m2": 0.0,
+      "fine_max_abs_area_m2": 0.0,
+      "patches": 4,
+      "relative_volume": 0.0
+    }
+  ],
+  "grids": {
+    "cavity": {
+      "full_record": "volume-cavity.json",
+      "passing": true
+    },
+    "full": {
+      "budget": {
+        "river": {
+          "budget": {
+            "errors": {
+              "continuity": 1.0526134625675211e-13,
+              "domain": 2.518427031451275e-13,
+              "momentum": 1.645616341556062e-16,
+              "power": 2.2939197780964353e-13,
+              "rotation": 4.6960077186880984e-18
+            },
+            "frequency": 0.0,
+            "peak_volume_m3s": {
+              "east": 0.0,
+              "source": 1.0,
+              "storage": 0.0,
+              "west": 1.0000000000005071
+            },
+            "real_power_w": {
+              "export": 0.0,
+              "in": 0.36976462686820544,
+              "loss": 0.36976462686829026,
+              "rotation": 1.7364175418713157e-18
+            },
+            "velocity_max_ms": 0.00017226479032783786
+          },
+          "normalizer": [
+            1.0,
+            0.0
+          ]
+        },
+        "tidal": {
+          "budget": {
+            "errors": {
+              "continuity": 1.146997903941146e-12,
+              "domain": 9.059306420921321e-14,
+              "momentum": 1.451376616021098e-16,
+              "power": 7.631378169631158e-15,
+              "rotation": 9.99846948609285e-18
+            },
+            "frequency": 0.0001405189163159855,
+            "peak_volume_m3s": {
+              "east": 27877.940176612854,
+              "source": 0.0,
+              "storage": 443706.8773752417,
+              "west": 417036.0630857796
+            },
+            "real_power_w": {
+              "export": 93274664.90494266,
+              "in": 745899816.458044,
+              "loss": 652625151.5530957,
+              "rotation": 7.457856554538012e-09
+            },
+            "velocity_max_ms": 6.5340969953608115
+          },
+          "normalizer": [
+            1.2492489230038908,
+            -0.25932933424782395
+          ]
+        }
+      },
+      "support": {
+        "river": {
+          "mean_interior_stage_error": 0.0,
+          "mean_meter_error": 0.0,
+          "stations": {
+            "9414290": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 285.7083449631227
+              },
+              "stage_abs": 4.819215460466786e-07,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -1.364798115832984e-07,
+                0.0
+              ],
+              "v_re_im": [
+                3.8384194213582697e-08,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 1.4177476974144118e-07
+            },
+            "9414523": {
+              "stage_abs": 5.279574234579452e-07,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -1.7837270554882997e-17,
+                0.0
+              ],
+              "v_re_im": [
+                -4.381475932806355e-17,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 4.7306462093716414e-17
+            },
+            "9414750": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 113.25610869049895
+              },
+              "stage_abs": 5.279657872145879e-07,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                7.321406895626139e-11,
+                0.0
+              ],
+              "v_re_im": [
+                -3.146449353254584e-11,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 7.968885898538023e-11
+            },
+            "9414863": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 72.92462574095778
+              },
+              "stage_abs": 9.195795622065096e-07,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                4.2670655928422974e-07,
+                0.0
+              ],
+              "v_re_im": [
+                1.310713489354026e-07,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 4.463834520319183e-07
+            },
+            "9415102": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 239.0060560608776
+              },
+              "stage_abs": 1.0953392082454682e-05,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -1.8009898885607563e-05,
+                0.0
+              ],
+              "v_re_im": [
+                -1.0818848275257156e-05,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 2.1009615319487486e-05
+            },
+            "9415144": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 242.34053103208134
+              },
+              "stage_abs": 1.679946084943829e-05,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -4.949120794595205e-05,
+                0.0
+              ],
+              "v_re_im": [
+                -2.5938821478908346e-05,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 5.5876668866926416e-05
+            },
+            "s06010": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 238.9628008143742
+              },
+              "stage_abs": 1.0953876154586845e-05,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -1.845811589034084e-05,
+                0.0
+              ],
+              "v_re_im": [
+                -1.1107071796435756e-05,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 2.154226278997709e-05
+            },
+            "s08010": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 185.1069062399094
+              },
+              "stage_abs": 1.1420009212233741e-06,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -1.6597232528685616e-06,
+                0.0
+              ],
+              "v_re_im": [
+                -1.8571551847389463e-05,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 1.8645568355413238e-05
+            },
+            "s09010": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 181.56231141801402
+              },
+              "stage_abs": 5.296872425287516e-07,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -3.158726153310493e-09,
+                0.0
+              ],
+              "v_re_im": [
+                -1.1581354312154054e-07,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 1.1585661103828533e-07
+            },
+            "s10010": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 208.14584733136604
+              },
+              "stage_abs": 5.292262493290752e-07,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -4.619550277136232e-08,
+                0.0
+              ],
+              "v_re_im": [
+                -8.635011785351794e-08,
+                0.0
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 9.793042085897201e-08
+            }
+          }
+        },
+        "tidal": {
+          "mean_interior_stage_error": 0.0,
+          "mean_meter_error": 0.0,
+          "stations": {
+            "9414290": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 289.68756700974507
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 112.43094535906916
+              },
+              "stage_abs": 1.0,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -0.4223613290851327,
+                0.36583550365994927
+              ],
+              "v_re_im": [
+                0.15112385721797486,
+                -0.15101771921597695
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 0.5982219318800699
+            },
+            "9414523": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 201.31729927803556
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 206.30817770939603
+              },
+              "stage_abs": 1.6728037449850917,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -0.014807459703877889,
+                -0.020597457357980346
+              ],
+              "v_re_im": [
+                -0.03794531421225986,
+                -0.04166081702932235
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 0.06179795027922522
+            },
+            "9414750": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 124.92364734728841
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 110.67767556024963
+              },
+              "stage_abs": 1.2695033476723496,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                0.05374409240962611,
+                0.727142781980225
+              ],
+              "v_re_im": [
+                -0.03752538397718959,
+                -0.2744406344865075
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 0.7799685052326586
+            },
+            "9414863": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 9.255095910808912
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 267.664153675378
+              },
+              "stage_abs": 1.1304641409546201,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                0.0003166030880186183,
+                -0.03230582561534813
+              ],
+              "v_re_im": [
+                0.0019429266442044734,
+                -0.001317780808656701
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 0.03239256267122208
+            },
+            "9415102": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 61.20892747511404
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 235.9052255685292
+              },
+              "stage_abs": 1.1766655557232764,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                0.6608134390183534,
+                -0.11179981809935174
+              ],
+              "v_re_im": [
+                0.3631511911488014,
+                -0.07567929776395262
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 0.7660154987055742
+            },
+            "9415144": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 64.55949474821514
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 242.2870790759833
+              },
+              "stage_abs": 1.0601119449581147,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                0.6818278246442361,
+                -0.8224231788944442
+              ],
+              "v_re_im": [
+                0.3243465508508516,
+                -0.43201843846227617
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 1.1971255923511792
+            },
+            "s06010": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 61.13188686427951
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 236.14442611349273
+              },
+              "stage_abs": 1.1766335201779696,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                0.6678191567354449,
+                -0.1202918862337958
+              ],
+              "v_re_im": [
+                0.3681712084974532,
+                -0.08069747456410892
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 0.7762181943010775
+            },
+            "s08010": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 358.73027527835154
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 342.45620936187026
+              },
+              "stage_abs": 1.1279381799585384,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -0.0178256031613372,
+                -0.23339915790084265
+              ],
+              "v_re_im": [
+                0.8042409602594826,
+                0.7382795658471648
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 1.116536232526048
+            },
+            "s09010": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 81.96923481002304
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 168.06874067733867
+              },
+              "stage_abs": 1.1689709488224702,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                0.1623387833112735,
+                0.13154612191703471
+              ],
+              "v_re_im": [
+                0.022904124991622227,
+                -0.6225475687254235
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 0.6570755946053419
+            },
+            "s10010": {
+              "in_phase": {
+                "change_deg": 0.0,
+                "course_deg": 152.7616040897416
+              },
+              "quadrature": {
+                "change_deg": 0.0,
+                "course_deg": 151.99127582132962
+              },
+              "stage_abs": 1.177272946331809,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                0.06734494973246388,
+                0.4532404669220432
+              ],
+              "v_re_im": [
+                -0.13082338362880006,
+                -0.852108310076364
+              ],
+              "vector_complex_error": 0.0,
+              "vector_magnitude": 0.9763019988279573
+            }
+          }
+        }
+      }
+    },
+    "original": {
+      "budget": {
+        "river": {
+          "budget": {
+            "errors": {
+              "continuity": 4.7239308032042635e-14,
+              "domain": 4.593547764386796e-14,
+              "momentum": 1.480382255402885e-16,
+              "power": 3.4046509899539846e-14,
+              "rotation": 4.493639035385498e-18
+            },
+            "frequency": 0.0,
+            "peak_volume_m3s": {
+              "east": 0.0,
+              "source": 1.0,
+              "storage": 0.0,
+              "west": 0.9999999999999081
+            },
+            "real_power_w": {
+              "export": 0.0,
+              "in": 0.38641678341267854,
+              "loss": 0.3864167834126654,
+              "rotation": 1.7364175418713157e-18
+            },
+            "velocity_max_ms": 0.0001320716639065414
+          },
+          "normalizer": [
+            1.0,
+            0.0
+          ]
+        },
+        "tidal": {
+          "budget": {
+            "errors": {
+              "continuity": 1.6363435280707895e-10,
+              "domain": 9.524322990448005e-12,
+              "momentum": 1.352020786722944e-16,
+              "power": 5.58822913813749e-11,
+              "rotation": 9.880431975950491e-23
+            },
+            "frequency": 0.0001405189163159855,
+            "peak_volume_m3s": {
+              "east": 26275.86406395498,
+              "source": 0.0,
+              "storage": 438036.6145842215,
+              "west": 413281.45879558526
+            },
+            "real_power_w": {
+              "export": 94678256.64116678,
+              "in": 727462032.7112095,
+              "loss": 632783776.110695,
+              "rotation": -7.187639129691439e-14
+            },
+            "velocity_max_ms": 3.8693064053428032
+          },
+          "normalizer": [
+            1.234760847850091,
+            -0.2394189612364156
+          ]
+        }
+      },
+      "support": {
+        "river": {
+          "mean_interior_stage_error": 3.718086593800563e-07,
+          "mean_meter_error": 3.1278134469427915e-06,
+          "stations": {
+            "9414290": {
+              "in_phase": {
+                "change_deg": -18.290152371243636,
+                "course_deg": 267.41819259187906
+              },
+              "stage_abs": 4.5991800170711084e-07,
+              "stage_complex_error": 2.2003544339567783e-08,
+              "u_re_im": [
+                -7.507713697900621e-07,
+                0.0
+              ],
+              "v_re_im": [
+                -3.385345488670534e-08,
+                0.0
+              ],
+              "vector_complex_error": 6.18524370119424e-07,
+              "vector_magnitude": 7.515342348184894e-07
+            },
+            "9414523": {
+              "stage_abs": 5.032152255106233e-07,
+              "stage_complex_error": 2.4742197947321884e-08,
+              "u_re_im": [
+                -1.2069218864870911e-17,
+                0.0
+              ],
+              "v_re_im": [
+                -2.964327086044962e-17,
+                0.0
+              ],
+              "vector_complex_error": 1.5300375998202326e-17,
+              "vector_magnitude": 3.2006086160512307e-17
+            },
+            "9414750": {
+              "in_phase": {
+                "change_deg": 26.400741838645615,
+                "course_deg": 139.65685052914455
+              },
+              "stage_abs": 5.032203764502744e-07,
+              "stage_complex_error": 2.4745410764313542e-08,
+              "u_re_im": [
+                3.3598624718988354e-11,
+                0.0
+              ],
+              "v_re_im": [
+                -3.9557706993931375e-11,
+                0.0
+              ],
+              "vector_complex_error": 4.043369295832427e-11,
+              "vector_magnitude": 5.190067211149719e-11
+            },
+            "9414863": {
+              "in_phase": {
+                "change_deg": 60.38022872817885,
+                "course_deg": 133.30485446913664
+              },
+              "stage_abs": 9.471613348210151e-07,
+              "stage_complex_error": 2.758177261450547e-08,
+              "u_re_im": [
+                1.53988630804946e-06,
+                0.0
+              ],
+              "v_re_im": [
+                -1.4513617973215595e-06,
+                0.0
+              ],
+              "vector_complex_error": 1.9347516159532543e-06,
+              "vector_magnitude": 2.116057869823664e-06
+            },
+            "9415102": {
+              "in_phase": {
+                "change_deg": -8.502353667672367,
+                "course_deg": 230.50370239320523
+              },
+              "stage_abs": 1.1493982300691939e-05,
+              "stage_complex_error": 5.405902182372567e-07,
+              "u_re_im": [
+                -2.36388924977952e-05,
+                0.0
+              ],
+              "v_re_im": [
+                -1.9483833825857603e-05,
+                0.0
+              ],
+              "vector_complex_error": 1.0332838123098793e-05,
+              "vector_magnitude": 3.063359298345447e-05
+            },
+            "9415144": {
+              "in_phase": {
+                "change_deg": 9.214353826272799,
+                "course_deg": 251.55488485835411
+              },
+              "stage_abs": 1.8040844546775172e-05,
+              "stage_complex_error": 1.2413836973368838e-06,
+              "u_re_im": [
+                -6.036893512074143e-05,
+                0.0
+              ],
+              "v_re_im": [
+                -2.0134880862510405e-05,
+                0.0
+              ],
+              "vector_complex_error": 1.232926093356066e-05,
+              "vector_magnitude": 6.363820986608419e-05
+            },
+            "s06010": {
+              "in_phase": {
+                "change_deg": -8.502422956575344,
+                "course_deg": 230.46037785779887
+              },
+              "stage_abs": 1.1494818431561065e-05,
+              "stage_complex_error": 5.409422769742207e-07,
+              "u_re_im": [
+                -2.3749233532757855e-05,
+                0.0
+              ],
+              "v_re_im": [
+                -1.960495679222189e-05,
+                0.0
+              ],
+              "vector_complex_error": 1.0010493259949967e-05,
+              "vector_magnitude": 3.079578581914021e-05
+            },
+            "s08010": {
+              "in_phase": {
+                "change_deg": -5.049057057075629,
+                "course_deg": 180.05784918283376
+              },
+              "stage_abs": 1.1059592908458113e-06,
+              "stage_complex_error": 3.60416303775628e-08,
+              "u_re_im": [
+                -1.6929646848044576e-08,
+                0.0
+              ],
+              "v_re_im": [
+                -1.6767686869812906e-05,
+                0.0
+              ],
+              "vector_complex_error": 2.4398155031291127e-06,
+              "vector_magnitude": 1.676769541639633e-05
+            },
+            "s09010": {
+              "in_phase": {
+                "change_deg": 16.92777455885539,
+                "course_deg": 198.4900859768694
+              },
+              "stage_abs": 5.045827753850114e-07,
+              "stage_complex_error": 2.5104467143740205e-08,
+              "u_re_im": [
+                -2.6030489408960083e-08,
+                0.0
+              ],
+              "v_re_im": [
+                -7.784169137414063e-08,
+                0.0
+              ],
+              "vector_complex_error": 4.432808454635729e-08,
+              "vector_magnitude": 8.207871401805064e-08
+            },
+            "s10010": {
+              "in_phase": {
+                "change_deg": -6.336592536694468,
+                "course_deg": 201.80925479467155
+              },
+              "stage_abs": 5.040677726202152e-07,
+              "stage_complex_error": 2.5158476708860088e-08,
+              "u_re_im": [
+                -3.1471552926415494e-08,
+                0.0
+              ],
+              "v_re_im": [
+                -7.864765066629682e-08,
+                0.0
+              ],
+              "vector_complex_error": 1.6616940145728624e-08,
+              "vector_magnitude": 8.47107525579134e-08
+            }
+          }
+        },
+        "tidal": {
+          "mean_interior_stage_error": 0.01922777730620674,
+          "mean_meter_error": 0.08880639969061861,
+          "stations": {
+            "9414290": {
+              "in_phase": {
+                "change_deg": 3.171067813303182,
+                "course_deg": 292.85863482304825
+              },
+              "quadrature": {
+                "change_deg": -13.500389452866585,
+                "course_deg": 98.93055590620256
+              },
+              "stage_abs": 1.0,
+              "stage_complex_error": 0.0,
+              "u_re_im": [
+                -0.2729641231463335,
+                0.9773959647731266
+              ],
+              "v_re_im": [
+                0.11507239784804353,
+                -0.15359019674864458
+              ],
+              "vector_complex_error": 0.6305807229075749,
+              "vector_magnitude": 1.0327845321090083
+            },
+            "9414523": {
+              "in_phase": {
+                "change_deg": -0.06934742867076693,
+                "course_deg": 201.2479518493648
+              },
+              "quadrature": {
+                "change_deg": -0.07267129562936248,
+                "course_deg": 206.23550641376667
+              },
+              "stage_abs": 1.6386721018716506,
+              "stage_complex_error": 0.03509016390349636,
+              "u_re_im": [
+                -0.013625819295648427,
+                -0.01931764145749942
+              ],
+              "v_re_im": [
+                -0.035042444485840964,
+                -0.03919729480165882
+              ],
+              "vector_complex_error": 0.004186860065518803,
+              "vector_magnitude": 0.05764750695623845
+            },
+            "9414750": {
+              "in_phase": {
+                "change_deg": 106.55738284031042,
+                "course_deg": 231.48103018759886
+              },
+              "quadrature": {
+                "change_deg": 15.4423134351577,
+                "course_deg": 126.11998899540733
+              },
+              "stage_abs": 1.2596285556745885,
+              "stage_complex_error": 0.009875260550335992,
+              "u_re_im": [
+                -0.03297350671138576,
+                0.6256037096300747
+              ],
+              "v_re_im": [
+                -0.026246140709993124,
+                -0.4565324715841614
+              ],
+              "vector_complex_error": 0.2260857883134645,
+              "vector_magnitude": 0.7756146022095436
+            },
+            "9414863": {
+              "in_phase": {
+                "change_deg": -31.220879566694293,
+                "course_deg": 338.0342163441146
+              },
+              "quadrature": {
+                "change_deg": 49.57576806853507,
+                "course_deg": 317.23992174391304
+              },
+              "stage_abs": 1.131631918547818,
+              "stage_complex_error": 0.009785854160544966,
+              "u_re_im": [
+                -0.003960411871558947,
+                -0.18304903702284583
+              ],
+              "v_re_im": [
+                0.009819242210988692,
+                0.19795146709395667
+              ],
+              "vector_complex_error": 0.25002415513104076,
+              "vector_magnitude": 0.26982185912084933
+            },
+            "9415102": {
+              "in_phase": {
+                "change_deg": -3.8760730336655342,
+                "course_deg": 57.332854441448504
+              },
+              "quadrature": {
+                "change_deg": -9.187838555127172,
+                "course_deg": 226.717387013402
+              },
+              "stage_abs": 1.1795997894126304,
+              "stage_complex_error": 0.0187610466106623,
+              "u_re_im": [
+                0.7022972614481784,
+                -0.1961636469655299
+              ],
+              "v_re_im": [
+                0.45029835125066436,
+                -0.18474291122749315
+              ],
+              "vector_complex_error": 0.16830823639945658,
+              "vector_magnitude": 0.8766984477095328
+            },
+            "9415144": {
+              "in_phase": {
+                "change_deg": 6.689844329036447,
+                "course_deg": 71.2493390772516
+              },
+              "quadrature": {
+                "change_deg": 9.742551255465031,
+                "course_deg": 252.02963033144835
+              },
+              "stage_abs": 1.065666412596986,
+              "stage_complex_error": 0.022626561305994074,
+              "u_re_im": [
+                0.7023360962957698,
+                -0.9351934626934743
+              ],
+              "v_re_im": [
+                0.23842001426431497,
+                -0.30332817482793933
+              ],
+              "vector_complex_error": 0.19256759789299815,
+              "vector_magnitude": 1.2315497917952145
+            },
+            "s06010": {
+              "in_phase": {
+                "change_deg": -3.790885916788312,
+                "course_deg": 57.34100094749119
+              },
+              "quadrature": {
+                "change_deg": -9.424873200268138,
+                "course_deg": 226.7195529132246
+              },
+              "stage_abs": 1.1795631923877812,
+              "stage_complex_error": 0.018769204380140833,
+              "u_re_im": [
+                0.7030177445681802,
+                -0.19778365942697237
+              ],
+              "v_re_im": [
+                0.45061927186826056,
+                -0.18625449831155963
+              ],
+              "vector_complex_error": 0.1586943096461182,
+              "vector_magnitude": 0.8781234488580907
+            },
+            "s08010": {
+              "in_phase": {
+                "change_deg": -4.5982817523315305,
+                "course_deg": 354.13199352602
+              },
+              "quadrature": {
+                "change_deg": 0.19233711614697313,
+                "course_deg": 342.6485464780173
+              },
+              "stage_abs": 1.122865549162239,
+              "stage_complex_error": 0.005491217456279669,
+              "u_re_im": [
+                -0.08152586150267795,
+                -0.22715272089880306
+              ],
+              "v_re_im": [
+                0.7932412184425035,
+                0.7270032965203702
+              ],
+              "vector_complex_error": 0.0659157754861809,
+              "vector_magnitude": 1.1027285470563988
+            },
+            "s09010": {
+              "in_phase": {
+                "change_deg": -20.13413902690675,
+                "course_deg": 61.83509578311628
+              },
+              "quadrature": {
+                "change_deg": 3.9987465478477304,
+                "course_deg": 172.0674872251864
+              },
+              "stage_abs": 1.1613244370869076,
+              "stage_complex_error": 0.007902034057917381,
+              "u_re_im": [
+                0.0980506338712916,
+                0.0871802065803108
+              ],
+              "v_re_im": [
+                0.05249698686979615,
+                -0.6256658040790615
+              ],
+              "vector_complex_error": 0.08358684985058448,
+              "vector_magnitude": 0.641426494032055
+            },
+            "s10010": {
+              "in_phase": {
+                "change_deg": -15.655000021123612,
+                "course_deg": 137.106604068618
+              },
+              "quadrature": {
+                "change_deg": -0.9597547822574484,
+                "course_deg": 151.03152103907217
+              },
+              "stage_abs": 1.1714411802430407,
+              "stage_complex_error": 0.005858725484508543,
+              "u_re_im": [
+                0.095731184178441,
+                0.4767357110395516
+              ],
+              "v_re_im": [
+                -0.10304283886348453,
+                -0.8611709668210945
+              ],
+              "vector_complex_error": 0.04702866377959085,
+              "vector_magnitude": 0.9943212049137935
+            }
+          }
+        }
+      }
+    },
+    "sleeve": {
+      "full_record": "volume-sleeve.json",
+      "passing": true
+    }
+  },
+  "identity": "86ec8e1cf3ad86b28378fdfb94e566ef60407e0de4650e4c2347e208e8b1bb63"
+}

@@ -1,0 +1,3611 @@
+{
+ "plans": {
+  "recovery-plan.md": "e27fb0ae33445c95eb2dee0361167ea1fbfc9b2bfa97f047621725810b444329"
+ },
+ "support": {
+  "summer-2024": {
+   "base": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "embargo": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "civil": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "noon": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   }
+  },
+  "summer-2026": {
+   "base": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "embargo": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "civil": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "noon": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   }
+  },
+  "fall-2024": {
+   "base": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "embargo": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "civil": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   },
+   "noon": {
+    "times": [],
+    "ages": [],
+    "pre_issue": []
+   }
+  },
+  "fall-2026": {
+   "base": {
+    "times": [
+     "2026-10-06T08:00:00+00:00",
+     "2026-10-07T08:00:00+00:00"
+    ],
+    "ages": [
+     23,
+     0
+    ],
+    "pre_issue": [
+     {
+      "paired_hours": 25,
+      "raw_below6": 23,
+      "raw_latest_below6": true,
+      "status": "Unresolved local measurement. Check instruments."
+     },
+     {
+      "paired_hours": 16,
+      "raw_below6": 32,
+      "raw_latest_below6": false,
+      "status": "Unresolved local measurement. Check instruments."
+     }
+    ],
+    "paired": {
+     "hold": {
+      "short": {
+       "n": 15,
+       "bias": -1.4799999999999998,
+       "mae": 1.6799999999999997,
+       "rmse": 3.4477045503735764,
+       "p90": 7.7
+      },
+      "day14": {
+       "n": 2,
+       "bias": -3.802083333333333,
+       "mae": 4.077083333333333,
+       "rmse": 5.574804586759571,
+       "p90": 7.11875
+      },
+      "all": {
+       "n": 663,
+       "bias": -3.88371040723982,
+       "mae": 4.004374057315235,
+       "rmse": 5.581350923361962,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 327,
+        "miss": 0,
+        "false": 327,
+        "hit": 0,
+        "correct_clear": 336
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 13,
+        "miss": 0,
+        "false": 13,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 13,
+        "miss": 0,
+        "false": 13,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 27,
+        "bias": 11.555555555555555,
+        "mae": 11.555555555555555,
+        "rmse": 16.65332799572906,
+        "p90": 24.0
+       }
+      }
+     },
+     "repeat": {
+      "short": {
+       "n": 15,
+       "bias": -6.34,
+       "mae": 6.34,
+       "rmse": 7.08279605805504,
+       "p90": 8.1
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.204166666666666,
+       "mae": 5.204166666666666,
+       "rmse": 5.703314399442562,
+       "p90": 7.070833333333332
+      },
+      "all": {
+       "n": 663,
+       "bias": -5.317194570135747,
+       "mae": 5.336199095022624,
+       "rmse": 6.47322714596498,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.74074074074074,
+        "mae": 15.74074074074074,
+        "rmse": 17.22508936707452,
+        "p90": 23.0
+       }
+      }
+     },
+     "mean": {
+      "short": {
+       "n": 15,
+       "bias": -3.928333333333333,
+       "mae": 3.928333333333333,
+       "rmse": 4.289195081183,
+       "p90": 7.358333333333333
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.204166666666666,
+       "mae": 5.204166666666666,
+       "rmse": 5.703314399442562,
+       "p90": 7.070833333333332
+      },
+      "all": {
+       "n": 663,
+       "bias": -5.3094645550527915,
+       "mae": 5.3094645550527915,
+       "rmse": 5.773905783477995,
+       "p90": 7.758333333333333
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 663,
+        "miss": 0,
+        "false": 663,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 24.0,
+        "mae": 24.0,
+        "rmse": 24.0,
+        "p90": 24.0
+       }
+      }
+     },
+     "pulse": {
+      "short": {
+       "n": 15,
+       "bias": -6.298512526821031,
+       "mae": 6.3019976981578205,
+       "rmse": 7.039067657516483,
+       "p90": 8.015582396672295
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.204166666666666,
+       "mae": 5.204166666666666,
+       "rmse": 5.703314399442562,
+       "p90": 7.070833333333332
+      },
+      "all": {
+       "n": 663,
+       "bias": -5.316287450420205,
+       "mae": 5.335455264809583,
+       "rmse": 6.472237732889146,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.74074074074074,
+        "mae": 15.74074074074074,
+        "rmse": 17.22508936707452,
+        "p90": 23.0
+       }
+      }
+     },
+     "bounded": {
+      "short": {
+       "n": 15,
+       "bias": -6.293239570182349,
+       "mae": 6.296724741519139,
+       "rmse": 7.033286741805695,
+       "p90": 8.015582396672295
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.204166666666666,
+       "mae": 5.204166666666666,
+       "rmse": 5.703314399442562,
+       "p90": 7.070833333333332
+      },
+      "all": {
+       "n": 663,
+       "bias": -5.316092039371615,
+       "mae": 5.335259853760993,
+       "rmse": 6.47200469601737,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.74074074074074,
+        "mae": 15.74074074074074,
+        "rmse": 17.22508936707452,
+        "p90": 23.0
+       }
+      }
+     },
+     "last_paired": {
+      "short": {
+       "n": 15,
+       "bias": 0.15999999999999998,
+       "mae": 0.23999999999999969,
+       "rmse": 0.2804757862395013,
+       "p90": 0.4999999999999991
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.2979166666666664,
+       "mae": 0.2979166666666664,
+       "rmse": 0.29879677690512113,
+       "p90": 0.3162499999999994
+      },
+      "all": {
+       "n": 663,
+       "bias": 0.16063348416289555,
+       "mae": 0.2288084464555049,
+       "rmse": 0.27491943149946263,
+       "p90": 0.40000000000000036
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 663
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 27,
+        "bias": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "p90": 0.0
+       }
+      }
+     },
+     "proxy": {
+      "short": {
+       "n": 15,
+       "bias": -0.14083333333333298,
+       "mae": 0.2991666666666662,
+       "rmse": 0.34059282467812185,
+       "p90": 0.4499999999999993
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.07083333333333355,
+       "mae": 0.145833333333333,
+       "rmse": 0.16212563715286413,
+       "p90": 0.20249999999999985
+      },
+      "all": {
+       "n": 663,
+       "bias": -0.06811840120663637,
+       "mae": 0.2541163901458017,
+       "rmse": 0.305220647507927,
+       "p90": 0.4499999999999993
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 663
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 27,
+        "bias": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "p90": 0.0
+       }
+      }
+     }
+    },
+    "raw": {
+     "hold": {
+      "short": {
+       "n": 24,
+       "bias": -0.9249999999999998,
+       "mae": 1.0499999999999998,
+       "rmse": 2.7256497696268074,
+       "p90": 5.479999999999995
+      },
+      "day14": {
+       "n": 2,
+       "bias": -3.802083333333333,
+       "mae": 4.077083333333333,
+       "rmse": 5.574804586759571,
+       "p90": 7.11875
+      },
+      "all": {
+       "n": 672,
+       "bias": -3.8316964285714286,
+       "mae": 3.9507440476190476,
+       "rmse": 5.5438498205969955,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 336,
+        "miss": 0,
+        "false": 327,
+        "hit": 9,
+        "correct_clear": 336
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 14,
+        "miss": 0,
+        "false": 13,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 14,
+        "miss": 0,
+        "false": 13,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 28,
+        "bias": 11.678571428571429,
+        "mae": 11.678571428571429,
+        "rmse": 16.59711678919823,
+        "p90": 24.0
+       }
+      }
+     },
+     "repeat": {
+      "short": {
+       "n": 24,
+       "bias": -3.620833333333333,
+       "mae": 4.304166666666666,
+       "rmse": 5.844263569233225,
+       "p90": 8.1
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.204166666666666,
+       "mae": 5.204166666666666,
+       "rmse": 5.703314399442562,
+       "p90": 7.070833333333332
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.233779761904762,
+       "mae": 5.276934523809524,
+       "rmse": 6.43750982431058,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 448,
+        "miss": 1,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.678571428571429,
+        "mae": 15.678571428571429,
+        "rmse": 17.120372158838805,
+        "p90": 23.0
+       }
+      }
+     },
+     "mean": {
+      "short": {
+       "n": 24,
+       "bias": -2.327083333333333,
+       "mae": 2.583333333333333,
+       "rmse": 3.3973552315653484,
+       "p90": 6.15458333333333
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.204166666666666,
+       "mae": 5.204166666666666,
+       "rmse": 5.703314399442562,
+       "p90": 7.070833333333332
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.233779761904762,
+       "mae": 5.242931547619048,
+       "rmse": 5.735247206169322,
+       "p90": 7.758333333333333
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 672,
+        "miss": 0,
+        "false": 663,
+        "hit": 9,
+        "correct_clear": 0
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 23.678571428571427,
+        "mae": 23.678571428571427,
+        "rmse": 23.737402674140355,
+        "p90": 24.0
+       }
+      }
+     },
+     "pulse": {
+      "short": {
+       "n": 24,
+       "bias": -3.6375270477156936,
+       "mae": 4.311583531963347,
+       "rmse": 5.803529083684348,
+       "p90": 8.017032948642887
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.204166666666666,
+       "mae": 5.204166666666666,
+       "rmse": 5.703314399442562,
+       "p90": 7.070833333333332
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.234407054868239,
+       "mae": 5.277313809320694,
+       "rmse": 6.4362826768808175,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 448,
+        "miss": 1,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.678571428571429,
+        "mae": 15.678571428571429,
+        "rmse": 17.120372158838805,
+        "p90": 23.0
+       }
+      }
+     },
+     "bounded": {
+      "short": {
+       "n": 24,
+       "bias": -3.5973356052828875,
+       "mae": 4.271392089530541,
+       "rmse": 5.798747606997414,
+       "p90": 8.017032948642887
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.204166666666666,
+       "mae": 5.204166666666666,
+       "rmse": 5.703314399442562,
+       "p90": 7.070833333333332
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.2328965521985635,
+       "mae": 5.275803306651018,
+       "rmse": 6.436038626103458,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 448,
+        "miss": 1,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.678571428571429,
+        "mae": 15.678571428571429,
+        "rmse": 17.120372158838805,
+        "p90": 23.0
+       }
+      }
+     },
+     "last_paired": {
+      "short": {
+       "n": 24,
+       "bias": 3.1749999999999994,
+       "mae": 3.2249999999999996,
+       "rmse": 5.026347248914132,
+       "p90": 8.2
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.2979166666666664,
+       "mae": 0.2979166666666664,
+       "rmse": 0.29879677690512113,
+       "p90": 0.3162499999999994
+      },
+      "all": {
+       "n": 672,
+       "bias": 0.2683035714285711,
+       "mae": 0.33556547619047583,
+       "rmse": 0.9874736283398491,
+       "p90": 0.40000000000000036
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 0,
+        "miss": 9,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 663
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 28,
+        "bias": -0.32142857142857145,
+        "mae": 0.32142857142857145,
+        "rmse": 1.7008401285415224,
+        "p90": 0.0
+       }
+      }
+     },
+     "proxy": {
+      "short": {
+       "n": 24,
+       "bias": 2.9479166666666665,
+       "mae": 3.2229166666666664,
+       "rmse": 4.964971921426701,
+       "p90": 8.095833333333333
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.07083333333333355,
+       "mae": 0.145833333333333,
+       "rmse": 0.16212563715286413,
+       "p90": 0.20249999999999985
+      },
+      "all": {
+       "n": 672,
+       "bias": 0.041220238095238206,
+       "mae": 0.3591393849206347,
+       "rmse": 0.9847403422561027,
+       "p90": 0.4912499999999991
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 0,
+        "miss": 9,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 663
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 28,
+        "bias": -0.32142857142857145,
+        "mae": 0.32142857142857145,
+        "rmse": 1.7008401285415224,
+        "p90": 0.0
+       }
+      }
+     }
+    }
+   },
+   "embargo": {
+    "times": [
+     "2026-10-06T08:00:00+00:00",
+     "2026-10-07T08:00:00+00:00"
+    ],
+    "ages": [
+     23,
+     1
+    ],
+    "pre_issue": [
+     {
+      "paired_hours": 26,
+      "raw_below6": 22,
+      "raw_latest_below6": true,
+      "status": "Unresolved local measurement. Check instruments."
+     },
+     {
+      "paired_hours": 16,
+      "raw_below6": 32,
+      "raw_latest_below6": false,
+      "status": "Unresolved local measurement. Check instruments."
+     }
+    ],
+    "paired": {
+     "hold": {
+      "short": {
+       "n": 15,
+       "bias": -1.5599999999999994,
+       "mae": 1.6666666666666667,
+       "rmse": 3.44712440545256,
+       "p90": 7.7
+      },
+      "day14": {
+       "n": 2,
+       "bias": -3.852083333333333,
+       "mae": 4.027083333333334,
+       "rmse": 5.572786213426418,
+       "p90": 7.10875
+      },
+      "all": {
+       "n": 663,
+       "bias": -3.9343891402714926,
+       "mae": 3.993212669683258,
+       "rmse": 5.581207695145372,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 327,
+        "miss": 0,
+        "false": 327,
+        "hit": 0,
+        "correct_clear": 336
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 13,
+        "miss": 0,
+        "false": 13,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 13,
+        "miss": 0,
+        "false": 13,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 27,
+        "bias": 11.555555555555555,
+        "mae": 11.555555555555555,
+        "rmse": 16.65332799572906,
+        "p90": 24.0
+       }
+      }
+     },
+     "repeat": {
+      "short": {
+       "n": 15,
+       "bias": -6.34,
+       "mae": 6.34,
+       "rmse": 7.08279605805504,
+       "p90": 8.1
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.2020833333333325,
+       "mae": 5.2020833333333325,
+       "rmse": 5.57255255819888,
+       "p90": 6.800416666666666
+      },
+      "all": {
+       "n": 663,
+       "bias": -5.315082956259427,
+       "mae": 5.334690799396682,
+       "rmse": 6.4721132852472465,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.777777777777779,
+        "mae": 15.777777777777779,
+        "rmse": 16.87865186822955,
+        "p90": 22.0
+       }
+      }
+     },
+     "mean": {
+      "short": {
+       "n": 15,
+       "bias": -4.127500000000001,
+       "mae": 4.127500000000001,
+       "rmse": 4.3764446027695945,
+       "p90": 7.020833333333334
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.202083333333333,
+       "mae": 5.202083333333333,
+       "rmse": 5.572552558198881,
+       "p90": 6.800416666666667
+      },
+      "all": {
+       "n": 663,
+       "bias": -5.311934389140271,
+       "mae": 5.311934389140271,
+       "rmse": 5.653392236650738,
+       "p90": 7.420833333333333
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 663,
+        "miss": 0,
+        "false": 663,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 24.0,
+        "mae": 24.0,
+        "rmse": 24.0,
+        "p90": 24.0
+       }
+      }
+     },
+     "pulse": {
+      "short": {
+       "n": 15,
+       "bias": -6.303121112478013,
+       "mae": 6.305720230886119,
+       "rmse": 7.043411218660458,
+       "p90": 8.029986394248882
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.2020833333333325,
+       "mae": 5.2020833333333325,
+       "rmse": 5.57255255819888,
+       "p90": 6.800416666666666
+      },
+      "all": {
+       "n": 663,
+       "bias": -5.314268535662734,
+       "mae": 5.333996479390845,
+       "rmse": 6.471202487483832,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.777777777777779,
+        "mae": 15.777777777777779,
+        "rmse": 16.87865186822955,
+        "p90": 22.0
+       }
+      }
+     },
+     "bounded": {
+      "short": {
+       "n": 15,
+       "bias": -6.2994175411615485,
+       "mae": 6.302016659569655,
+       "rmse": 7.039356057362611,
+       "p90": 8.029986394248882
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.2020833333333325,
+       "mae": 5.2020833333333325,
+       "rmse": 5.57255255819888,
+       "p90": 6.800416666666666
+      },
+      "all": {
+       "n": 663,
+       "bias": -5.314132094954964,
+       "mae": 5.333860038683075,
+       "rmse": 6.471039833771,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.777777777777779,
+        "mae": 15.777777777777779,
+        "rmse": 16.87865186822955,
+        "p90": 22.0
+       }
+      }
+     },
+     "last_paired": {
+      "short": {
+       "n": 15,
+       "bias": 0.08000000000000025,
+       "mae": 0.2266666666666664,
+       "rmse": 0.27325202042558877,
+       "p90": 0.4999999999999991
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.24791666666666656,
+       "mae": 0.24791666666666656,
+       "rmse": 0.25841732505559445,
+       "p90": 0.3062499999999994
+      },
+      "all": {
+       "n": 663,
+       "bias": 0.10995475113122154,
+       "mae": 0.21764705882352914,
+       "rmse": 0.27199614051028087,
+       "p90": 0.40000000000000036
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 663
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 27,
+        "bias": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "p90": 0.0
+       }
+      }
+     },
+     "proxy": {
+      "short": {
+       "n": 15,
+       "bias": -0.14249999999999918,
+       "mae": 0.30416666666666625,
+       "rmse": 0.34523039810795564,
+       "p90": 0.4541666666666657
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.07291666666666766,
+       "mae": 0.15208333333333354,
+       "rmse": 0.16865995540007642,
+       "p90": 0.21041666666666767
+      },
+      "all": {
+       "n": 663,
+       "bias": -0.06611990950226156,
+       "mae": 0.2585155857214682,
+       "rmse": 0.30930315558737786,
+       "p90": 0.4541666666666657
+      },
+      "screen": {
+       "hour": {
+        "n": 663,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 663
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 27,
+        "bias": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "p90": 0.0
+       }
+      }
+     }
+    },
+    "raw": {
+     "hold": {
+      "short": {
+       "n": 24,
+       "bias": -0.9749999999999996,
+       "mae": 1.0416666666666667,
+       "rmse": 2.7251911247959595,
+       "p90": 5.479999999999995
+      },
+      "day14": {
+       "n": 2,
+       "bias": -3.852083333333333,
+       "mae": 4.027083333333334,
+       "rmse": 5.572786213426418,
+       "p90": 7.10875
+      },
+      "all": {
+       "n": 672,
+       "bias": -3.8816964285714284,
+       "mae": 3.939732142857143,
+       "rmse": 5.543707554730945,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 336,
+        "miss": 0,
+        "false": 327,
+        "hit": 9,
+        "correct_clear": 336
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 14,
+        "miss": 0,
+        "false": 13,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 14,
+        "miss": 0,
+        "false": 13,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 28,
+        "bias": 11.678571428571429,
+        "mae": 11.678571428571429,
+        "rmse": 16.59711678919823,
+        "p90": 24.0
+       }
+      }
+     },
+     "repeat": {
+      "short": {
+       "n": 24,
+       "bias": -3.620833333333333,
+       "mae": 4.304166666666666,
+       "rmse": 5.844263569233225,
+       "p90": 8.1
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.2020833333333325,
+       "mae": 5.2020833333333325,
+       "rmse": 5.57255255819888,
+       "p90": 6.800416666666666
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.231696428571429,
+       "mae": 5.275446428571429,
+       "rmse": 6.436404784320129,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 448,
+        "miss": 1,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.678571428571429,
+        "mae": 15.678571428571429,
+        "rmse": 16.75559608011604,
+        "p90": 22.0
+       }
+      }
+     },
+     "mean": {
+      "short": {
+       "n": 24,
+       "bias": -2.325,
+       "mae": 2.834375,
+       "rmse": 3.4847908633246716,
+       "p90": 6.018333333333331
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.202083333333333,
+       "mae": 5.202083333333333,
+       "rmse": 5.572552558198881,
+       "p90": 6.800416666666667
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.231696428571429,
+       "mae": 5.249888392857143,
+       "rmse": 5.615957127183672,
+       "p90": 7.420833333333333
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 672,
+        "miss": 0,
+        "false": 663,
+        "hit": 9,
+        "correct_clear": 0
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 23.678571428571427,
+        "mae": 23.678571428571427,
+        "rmse": 23.737402674140355,
+        "p90": 24.0
+       }
+      }
+     },
+     "pulse": {
+      "short": {
+       "n": 24,
+       "bias": -3.633687266479129,
+       "mae": 4.307205967352085,
+       "rmse": 5.806717004285301,
+       "p90": 8.03153549580462
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.2020833333333325,
+       "mae": 5.2020833333333325,
+       "rmse": 5.57255255819888,
+       "p90": 6.800416666666666
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.2321751738879785,
+       "mae": 5.275635127365012,
+       "rmse": 6.435252212314059,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 448,
+        "miss": 1,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.678571428571429,
+        "mae": 15.678571428571429,
+        "rmse": 16.75559608011604,
+        "p90": 22.0
+       }
+      }
+     },
+     "bounded": {
+      "short": {
+       "n": 24,
+       "bias": -3.6011888372920233,
+       "mae": 4.274707538164979,
+       "rmse": 5.803359792233588,
+       "p90": 8.03153549580462
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.2020833333333325,
+       "mae": 5.2020833333333325,
+       "rmse": 5.57255255819888,
+       "p90": 6.800416666666666
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.230962571328463,
+       "mae": 5.2744225248054954,
+       "rmse": 6.435081724595776,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 448,
+        "miss": 1,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 223
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.678571428571429,
+        "mae": 15.678571428571429,
+        "rmse": 16.75559608011604,
+        "p90": 22.0
+       }
+      }
+     },
+     "last_paired": {
+      "short": {
+       "n": 24,
+       "bias": 3.125,
+       "mae": 3.2166666666666663,
+       "rmse": 5.026098553218656,
+       "p90": 8.2
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.24791666666666656,
+       "mae": 0.24791666666666656,
+       "rmse": 0.25841732505559445,
+       "p90": 0.3062499999999994
+      },
+      "all": {
+       "n": 672,
+       "bias": 0.21830357142857124,
+       "mae": 0.3245535714285711,
+       "rmse": 0.9866746098457614,
+       "p90": 0.4999999999999991
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 0,
+        "miss": 9,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 663
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 28,
+        "bias": -0.32142857142857145,
+        "mae": 0.32142857142857145,
+        "rmse": 1.7008401285415224,
+        "p90": 0.0
+       }
+      }
+     },
+     "proxy": {
+      "short": {
+       "n": 24,
+       "bias": 2.950000000000001,
+       "mae": 3.2291666666666665,
+       "rmse": 4.970267500625876,
+       "p90": 8.104166666666668
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.07291666666666766,
+       "mae": 0.15208333333333354,
+       "rmse": 0.16865995540007642,
+       "p90": 0.21041666666666767
+      },
+      "all": {
+       "n": 672,
+       "bias": 0.04330357142857231,
+       "mae": 0.36359126984126994,
+       "rmse": 0.9869127498384297,
+       "p90": 0.49166666666666425
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 9,
+        "predicted": 0,
+        "miss": 9,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 663
+       },
+       "distinct_observed_hours": 9,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 28,
+        "bias": -0.32142857142857145,
+        "mae": 0.32142857142857145,
+        "rmse": 1.7008401285415224,
+        "p90": 0.0
+       }
+      }
+     }
+    }
+   },
+   "civil": {
+    "times": [
+     "2026-10-06T08:00:00+00:00",
+     "2026-10-07T08:00:00+00:00"
+    ],
+    "ages": [
+     24,
+     1
+    ],
+    "pre_issue": [
+     {
+      "paired_hours": 25,
+      "raw_below6": 23,
+      "raw_latest_below6": true,
+      "status": "Unresolved local measurement. Check instruments."
+     },
+     {
+      "paired_hours": 16,
+      "raw_below6": 32,
+      "raw_latest_below6": false,
+      "status": "Unresolved local measurement. Check instruments."
+     }
+    ],
+    "paired": {
+     "hold": {
+      "short": {
+       "n": 16,
+       "bias": -1.84375,
+       "mae": 2.0687499999999996,
+       "rmse": 3.8541373872761726,
+       "p90": 7.7
+      },
+      "day14": {
+       "n": 2,
+       "bias": -3.7874999999999996,
+       "mae": 4.091666666666667,
+       "rmse": 5.575562066833362,
+       "p90": 7.121666666666667
+      },
+      "all": {
+       "n": 664,
+       "bias": -3.889006024096386,
+       "mae": 4.011295180722892,
+       "rmse": 5.586045166520733,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 664,
+        "observed": 0,
+        "predicted": 328,
+        "miss": 0,
+        "false": 328,
+        "hit": 0,
+        "correct_clear": 336
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 13,
+        "miss": 0,
+        "false": 13,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 13,
+        "miss": 0,
+        "false": 13,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 27,
+        "bias": 11.555555555555555,
+        "mae": 11.555555555555555,
+        "rmse": 16.65332799572906,
+        "p90": 24.0
+       }
+      }
+     },
+     "repeat": {
+      "short": {
+       "n": 16,
+       "bias": -5.918749999999999,
+       "mae": 5.918749999999999,
+       "rmse": 6.829028115332371,
+       "p90": 8.1
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.189583333333332,
+       "mae": 5.189583333333332,
+       "rmse": 5.696006306810256,
+       "p90": 7.067916666666665
+      },
+      "all": {
+       "n": 664,
+       "bias": -5.307981927710843,
+       "mae": 5.327259036144579,
+       "rmse": 6.467088831290879,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 664,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 224
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.74074074074074,
+        "mae": 15.74074074074074,
+        "rmse": 17.22508936707452,
+        "p90": 23.0
+       }
+      }
+     },
+     "mean": {
+      "short": {
+       "n": 16,
+       "bias": -4.117708333333333,
+       "mae": 4.117708333333333,
+       "rmse": 4.525388929725022,
+       "p90": 7.358333333333333
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.189583333333332,
+       "mae": 5.189583333333332,
+       "rmse": 5.696006306810256,
+       "p90": 7.067916666666665
+      },
+      "all": {
+       "n": 664,
+       "bias": -5.312098393574297,
+       "mae": 5.312098393574297,
+       "rmse": 5.776878457742448,
+       "p90": 7.758333333333333
+      },
+      "screen": {
+       "hour": {
+        "n": 664,
+        "observed": 0,
+        "predicted": 664,
+        "miss": 0,
+        "false": 664,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 24.0,
+        "mae": 24.0,
+        "rmse": 24.0,
+        "p90": 24.0
+       }
+      }
+     },
+     "pulse": {
+      "short": {
+       "n": 16,
+       "bias": -5.886470491666372,
+       "mae": 5.890748205091134,
+       "rmse": 6.794905639975256,
+       "p90": 8.014131844701705
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.189583333333332,
+       "mae": 5.189583333333332,
+       "rmse": 5.696006306810256,
+       "p90": 7.067916666666665
+      },
+      "all": {
+       "n": 664,
+       "bias": -5.307227062291159,
+       "mae": 5.326667214309468,
+       "rmse": 6.46628781450183,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 664,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 224
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.74074074074074,
+        "mae": 15.74074074074074,
+        "rmse": 17.22508936707452,
+        "p90": 23.0
+       }
+      }
+     },
+     "bounded": {
+      "short": {
+       "n": 16,
+       "bias": -5.880668772693568,
+       "mae": 5.88494648611833,
+       "rmse": 6.788316879519348,
+       "p90": 8.014131844701705
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.189583333333332,
+       "mae": 5.189583333333332,
+       "rmse": 5.696006306810256,
+       "p90": 7.067916666666665
+      },
+      "all": {
+       "n": 664,
+       "bias": -5.307031945536318,
+       "mae": 5.326472097554626,
+       "rmse": 6.466054914483171,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 664,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 224
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 27,
+        "bias": 15.74074074074074,
+        "mae": 15.74074074074074,
+        "rmse": 17.22508936707452,
+        "p90": 23.0
+       }
+      }
+     },
+     "last_paired": {
+      "short": {
+       "n": 16,
+       "bias": 0.20624999999999988,
+       "mae": 0.26874999999999966,
+       "rmse": 0.3072051431861123,
+       "p90": 0.4999999999999991
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.3124999999999997,
+       "mae": 0.3124999999999997,
+       "rmse": 0.3126110913650446,
+       "p90": 0.31916666666666604
+      },
+      "all": {
+       "n": 664,
+       "bias": 0.16159638554216832,
+       "mae": 0.22936746987951775,
+       "rmse": 0.2756973633254009,
+       "p90": 0.40000000000000036
+      },
+      "screen": {
+       "hour": {
+        "n": 664,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 664
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 27,
+        "bias": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "p90": 0.0
+       }
+      }
+     },
+     "proxy": {
+      "short": {
+       "n": 16,
+       "bias": -0.08229166666666637,
+       "mae": 0.2802083333333329,
+       "rmse": 0.3256470588604235,
+       "p90": 0.4499999999999993
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.08541666666666686,
+       "mae": 0.1312499999999997,
+       "rmse": 0.15659683727471765,
+       "p90": 0.1995833333333332
+      },
+      "all": {
+       "n": 664,
+       "bias": -0.06696787148594364,
+       "mae": 0.2534387550200801,
+       "rmse": 0.30464491751832246,
+       "p90": 0.4499999999999993
+      },
+      "screen": {
+       "hour": {
+        "n": 664,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 664
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 0,
+       "longest": {
+        "n": 27,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 27,
+        "bias": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "p90": 0.0
+       }
+      }
+     }
+    },
+    "raw": {
+     "hold": {
+      "short": {
+       "n": 24,
+       "bias": -1.2291666666666667,
+       "mae": 1.3791666666666664,
+       "rmse": 3.146889999136714,
+       "p90": 7.7
+      },
+      "day14": {
+       "n": 2,
+       "bias": -3.7874999999999996,
+       "mae": 4.091666666666667,
+       "rmse": 5.575562066833362,
+       "p90": 7.121666666666667
+      },
+      "all": {
+       "n": 672,
+       "bias": -3.8427083333333334,
+       "mae": 3.9635416666666674,
+       "rmse": 5.552695345076848,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 8,
+        "predicted": 336,
+        "miss": 0,
+        "false": 328,
+        "hit": 8,
+        "correct_clear": 336
+       },
+       "distinct_observed_hours": 8,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 14,
+        "miss": 0,
+        "false": 13,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 14,
+        "miss": 0,
+        "false": 13,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 28,
+        "bias": 11.714285714285714,
+        "mae": 11.714285714285714,
+        "rmse": 16.630436812405996,
+        "p90": 24.0
+       }
+      }
+     },
+     "repeat": {
+      "short": {
+       "n": 24,
+       "bias": -3.945833333333333,
+       "mae": 3.945833333333333,
+       "rmse": 5.575878107228195,
+       "p90": 8.1
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.189583333333332,
+       "mae": 5.189583333333332,
+       "rmse": 5.696006306810256,
+       "p90": 7.067916666666665
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.244791666666667,
+       "mae": 5.263839285714286,
+       "rmse": 6.428479000658302,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 8,
+        "predicted": 448,
+        "miss": 0,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 224
+       },
+       "distinct_observed_hours": 8,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.714285714285714,
+        "mae": 15.714285714285714,
+        "rmse": 17.150593492438013,
+        "p90": 23.0
+       }
+      }
+     },
+     "mean": {
+      "short": {
+       "n": 24,
+       "bias": -2.6312499999999996,
+       "mae": 2.8590277777777775,
+       "rmse": 3.7002263913471864,
+       "p90": 7.358333333333333
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.189583333333332,
+       "mae": 5.189583333333332,
+       "rmse": 5.696006306810256,
+       "p90": 7.067916666666665
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.244791666666667,
+       "mae": 5.252926587301587,
+       "rmse": 5.742510326607213,
+       "p90": 7.758333333333333
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 8,
+        "predicted": 672,
+        "miss": 0,
+        "false": 664,
+        "hit": 8,
+        "correct_clear": 0
+       },
+       "distinct_observed_hours": 8,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 23.714285714285715,
+        "mae": 23.714285714285715,
+        "rmse": 23.76071187004776,
+        "p90": 24.0
+       }
+      }
+     },
+     "pulse": {
+      "short": {
+       "n": 24,
+       "bias": -3.9612095056445438,
+       "mae": 3.9640613145943853,
+       "rmse": 5.548434615770181,
+       "p90": 8.00364946649898
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.189583333333332,
+       "mae": 5.189583333333332,
+       "rmse": 5.696006306810256,
+       "p90": 7.067916666666665
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.245363496473418,
+       "mae": 5.2645722181105565,
+       "rmse": 6.427695633371418,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 8,
+        "predicted": 448,
+        "miss": 0,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 224
+       },
+       "distinct_observed_hours": 8,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.714285714285714,
+        "mae": 15.714285714285714,
+        "rmse": 17.150593492438013,
+        "p90": 23.0
+       }
+      }
+     },
+     "bounded": {
+      "short": {
+       "n": 24,
+       "bias": -3.9204458484623785,
+       "mae": 3.92329765741222,
+       "rmse": 5.542637522381518,
+       "p90": 8.00364946649898
+      },
+      "day14": {
+       "n": 2,
+       "bias": -5.189583333333332,
+       "mae": 5.189583333333332,
+       "rmse": 5.696006306810256,
+       "p90": 7.067916666666665
+      },
+      "all": {
+       "n": 672,
+       "bias": -5.243852993803743,
+       "mae": 5.26306171544088,
+       "rmse": 6.42745125654342,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 8,
+        "predicted": 448,
+        "miss": 0,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 224
+       },
+       "distinct_observed_hours": 8,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 0
+       },
+       "duration": {
+        "n": 28,
+        "bias": 15.714285714285714,
+        "mae": 15.714285714285714,
+        "rmse": 17.150593492438013,
+        "p90": 23.0
+       }
+      }
+     },
+     "last_paired": {
+      "short": {
+       "n": 24,
+       "bias": 2.870833333333333,
+       "mae": 2.912499999999999,
+       "rmse": 4.740912359451501,
+       "p90": 8.2
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.3124999999999997,
+       "mae": 0.3124999999999997,
+       "rmse": 0.3126110913650446,
+       "p90": 0.31916666666666604
+      },
+      "all": {
+       "n": 672,
+       "bias": 0.2572916666666663,
+       "mae": 0.324255952380952,
+       "rmse": 0.9357245092135064,
+       "p90": 0.40000000000000036
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 8,
+        "predicted": 0,
+        "miss": 8,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 664
+       },
+       "distinct_observed_hours": 8,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 28,
+        "bias": -0.2857142857142857,
+        "mae": 0.2857142857142857,
+        "rmse": 1.5118578920369088,
+        "p90": 0.0
+       }
+      }
+     },
+     "proxy": {
+      "short": {
+       "n": 24,
+       "bias": 2.6437500000000003,
+       "mae": 2.8854166666666665,
+       "rmse": 4.681688063615516,
+       "p90": 8.095833333333333
+      },
+      "day14": {
+       "n": 2,
+       "bias": 0.08541666666666686,
+       "mae": 0.1312499999999997,
+       "rmse": 0.15659683727471765,
+       "p90": 0.1995833333333332
+      },
+      "all": {
+       "n": 672,
+       "bias": 0.030208333333333476,
+       "mae": 0.346800595238095,
+       "rmse": 0.9337942633098983,
+       "p90": 0.4499999999999993
+      },
+      "screen": {
+       "hour": {
+        "n": 672,
+        "observed": 8,
+        "predicted": 0,
+        "miss": 8,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 664
+       },
+       "distinct_observed_hours": 8,
+       "day": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "days": 1,
+       "longest": {
+        "n": 28,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 27
+       },
+       "duration": {
+        "n": 28,
+        "bias": -0.2857142857142857,
+        "mae": 0.2857142857142857,
+        "rmse": 1.5118578920369088,
+        "p90": 0.0
+       }
+      }
+     }
+    }
+   },
+   "noon": {
+    "times": [
+     "2026-10-05T20:00:00+00:00",
+     "2026-10-06T20:00:00+00:00",
+     "2026-10-07T20:00:00+00:00"
+    ],
+    "ages": [
+     11,
+     0,
+     0
+    ],
+    "pre_issue": [
+     {
+      "paired_hours": 37,
+      "raw_below6": 11,
+      "raw_latest_below6": true,
+      "status": "Unresolved local measurement. Check instruments."
+     },
+     {
+      "paired_hours": 16,
+      "raw_below6": 32,
+      "raw_latest_below6": false,
+      "status": "Unresolved local measurement. Check instruments."
+     },
+     {
+      "paired_hours": 27,
+      "raw_below6": 21,
+      "raw_latest_below6": false,
+      "status": "Unresolved local measurement. Check instruments."
+     }
+    ],
+    "paired": {
+     "hold": {
+      "short": {
+       "n": 24,
+       "bias": -0.06666666666666658,
+       "mae": 0.08333333333333333,
+       "rmse": 0.12909944487358055,
+       "p90": 0.20000000000000018
+      },
+      "day14": {
+       "n": 3,
+       "bias": -2.6402777777777775,
+       "mae": 2.7375000000000003,
+       "rmse": 4.588831928957763,
+       "p90": 6.385833333333333
+      },
+      "all": {
+       "n": 987,
+       "bias": -2.6912867274569403,
+       "mae": 2.702228976697062,
+       "rmse": 4.497475369706263,
+       "p90": 8.0
+      },
+      "screen": {
+       "hour": {
+        "n": 987,
+        "observed": 0,
+        "predicted": 315,
+        "miss": 0,
+        "false": 315,
+        "hit": 0,
+        "correct_clear": 672
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 13,
+        "miss": 0,
+        "false": 13,
+        "hit": 0,
+        "correct_clear": 28
+       },
+       "days": 0,
+       "longest": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 13,
+        "miss": 0,
+        "false": 13,
+        "hit": 0,
+        "correct_clear": 28
+       },
+       "duration": {
+        "n": 41,
+        "bias": 7.609756097560975,
+        "mae": 7.609756097560975,
+        "rmse": 13.514220152915351,
+        "p90": 24.0
+       }
+      }
+     },
+     "repeat": {
+      "short": {
+       "n": 24,
+       "bias": -3.875,
+       "mae": 3.9250000000000003,
+       "rmse": 5.504619272332405,
+       "p90": 7.9
+      },
+      "day14": {
+       "n": 3,
+       "bias": -3.377777777777777,
+       "mae": 3.5777777777777775,
+       "rmse": 4.468682173792445,
+       "p90": 6.201666666666665
+      },
+      "all": {
+       "n": 987,
+       "bias": -3.5507598784194534,
+       "mae": 3.646403242147923,
+       "rmse": 5.307094141519477,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 987,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 547
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "days": 0,
+       "longest": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 41,
+        "bias": 10.658536585365853,
+        "mae": 10.658536585365853,
+        "rmse": 13.745952841189116,
+        "p90": 21.0
+       }
+      }
+     },
+     "mean": {
+      "short": {
+       "n": 24,
+       "bias": -3.358333333333333,
+       "mae": 3.4784722222222224,
+       "rmse": 4.8248578706758005,
+       "p90": 6.9375
+      },
+      "day14": {
+       "n": 3,
+       "bias": -3.3777777777777778,
+       "mae": 3.577777777777778,
+       "rmse": 4.468682173792445,
+       "p90": 6.201666666666667
+      },
+      "all": {
+       "n": 987,
+       "bias": -3.5374746707193516,
+       "mae": 3.5743118878757176,
+       "rmse": 4.54878677562579,
+       "p90": 7.0375
+      },
+      "screen": {
+       "hour": {
+        "n": 987,
+        "observed": 0,
+        "predicted": 651,
+        "miss": 0,
+        "false": 651,
+        "hit": 0,
+        "correct_clear": 336
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "days": 0,
+       "longest": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 41,
+        "bias": 15.804878048780488,
+        "mae": 15.804878048780488,
+        "rmse": 19.476064108816537,
+        "p90": 24.0
+       }
+      }
+     },
+     "pulse": {
+      "short": {
+       "n": 24,
+       "bias": -3.8807066380208783,
+       "mae": 3.962865269327331,
+       "rmse": 5.536312343669343,
+       "p90": 7.913170858995719
+      },
+      "day14": {
+       "n": 3,
+       "bias": -3.377777777777777,
+       "mae": 3.5777777777777775,
+       "rmse": 4.468682173792445,
+       "p90": 6.201666666666665
+      },
+      "all": {
+       "n": 987,
+       "bias": -3.550906300084533,
+       "mae": 3.647353481920573,
+       "rmse": 5.307926228159108,
+       "p90": 8.09999905121187
+      },
+      "screen": {
+       "hour": {
+        "n": 987,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 547
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "days": 0,
+       "longest": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 41,
+        "bias": 10.658536585365853,
+        "mae": 10.658536585365853,
+        "rmse": 13.745952841189116,
+        "p90": 21.0
+       }
+      }
+     },
+     "bounded": {
+      "short": {
+       "n": 24,
+       "bias": -3.858267362337538,
+       "mae": 3.9404259936439914,
+       "rmse": 5.504779433341519,
+       "p90": 7.9
+      },
+      "day14": {
+       "n": 3,
+       "bias": -3.377777777777777,
+       "mae": 3.5777777777777775,
+       "rmse": 4.468682173792445,
+       "p90": 6.201666666666665
+      },
+      "all": {
+       "n": 987,
+       "bias": -3.5503402514924884,
+       "mae": 3.6467874333285284,
+       "rmse": 5.307097670212658,
+       "p90": 8.09999905121187
+      },
+      "screen": {
+       "hour": {
+        "n": 987,
+        "observed": 0,
+        "predicted": 440,
+        "miss": 0,
+        "false": 440,
+        "hit": 0,
+        "correct_clear": 547
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "days": 0,
+       "longest": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 27,
+        "miss": 0,
+        "false": 27,
+        "hit": 0,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 41,
+        "bias": 10.658536585365853,
+        "mae": 10.658536585365853,
+        "rmse": 13.745952841189116,
+        "p90": 21.0
+       }
+      }
+     },
+     "last_paired": {
+      "short": {
+       "n": 24,
+       "bias": -0.06666666666666658,
+       "mae": 0.08333333333333333,
+       "rmse": 0.12909944487358055,
+       "p90": 0.20000000000000018
+      },
+      "day14": {
+       "n": 3,
+       "bias": 0.09305555555555549,
+       "mae": 0.1736111111111109,
+       "rmse": 0.18300159379998096,
+       "p90": 0.23249999999999954
+      },
+      "all": {
+       "n": 987,
+       "bias": -0.07426545086119567,
+       "mae": 0.25704154002026314,
+       "rmse": 0.3140899270424051,
+       "p90": 0.4999999999999991
+      },
+      "screen": {
+       "hour": {
+        "n": 987,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 987
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 41
+       },
+       "days": 0,
+       "longest": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 41
+       },
+       "duration": {
+        "n": 41,
+        "bias": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "p90": 0.0
+       }
+      }
+     },
+     "proxy": {
+      "short": {
+       "n": 24,
+       "bias": 0.07499999999999914,
+       "mae": 0.12013888888888857,
+       "rmse": 0.1331378775722534,
+       "p90": 0.16000000000000067
+      },
+      "day14": {
+       "n": 3,
+       "bias": 0.17638888888888882,
+       "mae": 0.17638888888888882,
+       "rmse": 0.20790233194851304,
+       "p90": 0.2708333333333332
+      },
+      "all": {
+       "n": 987,
+       "bias": 0.011550151975683716,
+       "mae": 0.19780479567713652,
+       "rmse": 0.25134894428525717,
+       "p90": 0.4374999999999991
+      },
+      "screen": {
+       "hour": {
+        "n": 987,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 987
+       },
+       "distinct_observed_hours": 0,
+       "day": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 41
+       },
+       "days": 0,
+       "longest": {
+        "n": 41,
+        "observed": 0,
+        "predicted": 0,
+        "miss": 0,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 41
+       },
+       "duration": {
+        "n": 41,
+        "bias": 0.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "p90": 0.0
+       }
+      }
+     }
+    },
+    "raw": {
+     "hold": {
+      "short": {
+       "n": 36,
+       "bias": -0.044444444444444384,
+       "mae": 0.05555555555555555,
+       "rmse": 0.10540925533894599,
+       "p90": 0.20000000000000018
+      },
+      "day14": {
+       "n": 3,
+       "bias": -2.6402777777777775,
+       "mae": 2.7375000000000003,
+       "rmse": 4.588831928957763,
+       "p90": 6.385833333333333
+      },
+      "all": {
+       "n": 1008,
+       "bias": -2.6352182539682545,
+       "mae": 2.6459325396825397,
+       "rmse": 4.450380088993291,
+       "p90": 8.0
+      },
+      "screen": {
+       "hour": {
+        "n": 1008,
+        "observed": 21,
+        "predicted": 336,
+        "miss": 0,
+        "false": 315,
+        "hit": 21,
+        "correct_clear": 672
+       },
+       "distinct_observed_hours": 21,
+       "day": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 14,
+        "miss": 0,
+        "false": 13,
+        "hit": 1,
+        "correct_clear": 28
+       },
+       "days": 1,
+       "longest": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 14,
+        "miss": 0,
+        "false": 13,
+        "hit": 1,
+        "correct_clear": 28
+       },
+       "duration": {
+        "n": 42,
+        "bias": 7.5,
+        "mae": 7.5,
+        "rmse": 13.360389215887388,
+        "p90": 24.0
+       }
+      }
+     },
+     "repeat": {
+      "short": {
+       "n": 36,
+       "bias": 0.10277777777777793,
+       "mae": 5.302777777777777,
+       "rmse": 6.4690073083553985,
+       "p90": 8.1
+      },
+      "day14": {
+       "n": 3,
+       "bias": -3.377777777777777,
+       "mae": 3.5777777777777775,
+       "rmse": 4.468682173792445,
+       "p90": 6.201666666666665
+      },
+      "all": {
+       "n": 1008,
+       "bias": -3.3727182539682548,
+       "mae": 3.674503968253968,
+       "rmse": 5.330882063170088,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 1008,
+        "observed": 21,
+        "predicted": 448,
+        "miss": 13,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 547
+       },
+       "distinct_observed_hours": 21,
+       "day": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "days": 1,
+       "longest": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 42,
+        "bias": 10.166666666666666,
+        "mae": 10.642857142857142,
+        "rmse": 13.668699035875116,
+        "p90": 21.0
+       }
+      }
+     },
+     "mean": {
+      "short": {
+       "n": 36,
+       "bias": -0.7819444444444446,
+       "mae": 3.775925925925927,
+       "rmse": 4.678414652145254,
+       "p90": 6.887499999999999
+      },
+      "day14": {
+       "n": 3,
+       "bias": -3.3777777777777778,
+       "mae": 3.577777777777778,
+       "rmse": 4.468682173792445,
+       "p90": 6.201666666666667
+      },
+      "all": {
+       "n": 1008,
+       "bias": -3.3727182539682543,
+       "mae": 3.5909060846560856,
+       "rmse": 4.545150476842637,
+       "p90": 7.0375
+      },
+      "screen": {
+       "hour": {
+        "n": 1008,
+        "observed": 21,
+        "predicted": 672,
+        "miss": 0,
+        "false": 651,
+        "hit": 21,
+        "correct_clear": 336
+       },
+       "distinct_observed_hours": 21,
+       "day": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "days": 1,
+       "longest": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 42,
+        "bias": 15.5,
+        "mae": 15.5,
+        "rmse": 19.248376554920156,
+        "p90": 24.0
+       }
+      }
+     },
+     "pulse": {
+      "short": {
+       "n": 36,
+       "bias": 0.11248955883713951,
+       "mae": 5.341537497069279,
+       "rmse": 6.503760463553337,
+       "p90": 8.112720751857081
+      },
+      "day14": {
+       "n": 3,
+       "bias": -3.377777777777777,
+       "mae": 3.5777777777777775,
+       "rmse": 4.468682173792445,
+       "p90": 6.201666666666665
+      },
+      "all": {
+       "n": 1008,
+       "bias": -3.3723605416581632,
+       "mae": 3.6759354948885035,
+       "rmse": 5.332429919509765,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 1008,
+        "observed": 21,
+        "predicted": 448,
+        "miss": 13,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 547
+       },
+       "distinct_observed_hours": 21,
+       "day": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "days": 1,
+       "longest": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 42,
+        "bias": 10.166666666666666,
+        "mae": 10.642857142857142,
+        "rmse": 13.668699035875116,
+        "p90": 21.0
+       }
+      }
+     },
+     "bounded": {
+      "short": {
+       "n": 36,
+       "bias": 0.12744907595936592,
+       "mae": 5.326577979947051,
+       "rmse": 6.485891996941953,
+       "p90": 8.112720751857081
+      },
+      "day14": {
+       "n": 3,
+       "bias": -3.377777777777777,
+       "mae": 3.5777777777777775,
+       "rmse": 4.468682173792445,
+       "p90": 6.201666666666665
+      },
+      "all": {
+       "n": 1008,
+       "bias": -3.371806285745119,
+       "mae": 3.67538123897546,
+       "rmse": 5.3316223531520155,
+       "p90": 8.1
+      },
+      "screen": {
+       "hour": {
+        "n": 1008,
+        "observed": 21,
+        "predicted": 448,
+        "miss": 13,
+        "false": 440,
+        "hit": 8,
+        "correct_clear": 547
+       },
+       "distinct_observed_hours": 21,
+       "day": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "days": 1,
+       "longest": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 28,
+        "miss": 0,
+        "false": 27,
+        "hit": 1,
+        "correct_clear": 14
+       },
+       "duration": {
+        "n": 42,
+        "bias": 10.166666666666666,
+        "mae": 10.642857142857142,
+        "rmse": 13.668699035875116,
+        "p90": 21.0
+       }
+      }
+     },
+     "last_paired": {
+      "short": {
+       "n": 36,
+       "bias": 2.6888888888888887,
+       "mae": 2.7888888888888888,
+       "rmse": 4.735445538114068,
+       "p90": 8.2
+      },
+      "day14": {
+       "n": 3,
+       "bias": 0.09305555555555549,
+       "mae": 0.1736111111111109,
+       "rmse": 0.18300159379998096,
+       "p90": 0.23249999999999954
+      },
+      "all": {
+       "n": 1008,
+       "bias": 0.09811507936507922,
+       "mae": 0.422519841269841,
+       "rmse": 1.2236954504923008,
+       "p90": 0.4999999999999991
+      },
+      "screen": {
+       "hour": {
+        "n": 1008,
+        "observed": 21,
+        "predicted": 0,
+        "miss": 21,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 987
+       },
+       "distinct_observed_hours": 21,
+       "day": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 41
+       },
+       "days": 1,
+       "longest": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 41
+       },
+       "duration": {
+        "n": 42,
+        "bias": -0.5,
+        "mae": 0.5,
+        "rmse": 3.24037034920393,
+        "p90": 0.0
+       }
+      }
+     },
+     "proxy": {
+      "short": {
+       "n": 36,
+       "bias": 2.7722222222222217,
+       "mae": 2.8023148148148147,
+       "rmse": 4.716280166732158,
+       "p90": 8.166666666666668
+      },
+      "day14": {
+       "n": 3,
+       "bias": 0.17638888888888882,
+       "mae": 0.17638888888888882,
+       "rmse": 0.20790233194851304,
+       "p90": 0.2708333333333332
+      },
+      "all": {
+       "n": 1008,
+       "bias": 0.18144841269841255,
+       "mae": 0.36382275132275177,
+       "rmse": 1.204710633986524,
+       "p90": 0.4541666666666684
+      },
+      "screen": {
+       "hour": {
+        "n": 1008,
+        "observed": 21,
+        "predicted": 0,
+        "miss": 21,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 987
+       },
+       "distinct_observed_hours": 21,
+       "day": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 41
+       },
+       "days": 1,
+       "longest": {
+        "n": 42,
+        "observed": 1,
+        "predicted": 0,
+        "miss": 1,
+        "false": 0,
+        "hit": 0,
+        "correct_clear": 41
+       },
+       "duration": {
+        "n": 42,
+        "bias": -0.5,
+        "mae": 0.5,
+        "rmse": 3.24037034920393,
+        "p90": 0.0
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

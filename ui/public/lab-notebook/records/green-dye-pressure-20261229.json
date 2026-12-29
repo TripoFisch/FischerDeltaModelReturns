@@ -1,0 +1,204 @@
+{
+  "id": "green-dye-pressure-20261229",
+  "title": "How far does the tide travel between current meters?",
+  "date": "2026-12-29",
+  "phase": "Duwamish measured reversals",
+  "status": "completed",
+  "summary": "Travel time between bridges improved some held-out velocity estimates. The effect was smaller where a reading was available on each side.",
+  "question": "Can frictional shallow-water wave travel between surveyed bridges explain a mistimed velocity reversal at a missing gauge?",
+  "method": [
+    "Use stage-dependent hydraulic depths from five surveyed sections, gravitational acceleration, the independent Renton shear and an ideal half-day wave. Compare fixed speed, gravity-wave travel, linearized frictional phase and weaker or stronger drag. Withhold every velocity from one bridge at a time. Keep endpoint extensions, common observed support and the two tides separate. Use no dye data."
+  ],
+  "measured": [
+    "Lower held speed error and reliable direction relative to simultaneous interpolation, separately on both dates. Test location and support. An uncertain roughness or incomplete velocity record precludes a general claim."
+  ],
+  "results": [
+    "With half the estimated friction rate, mean error fell from 0.088 to 0.079 m/s in August and from 0.152 to 0.112 in September compared with simultaneous interpolation.",
+    "With readings on both sides, the September error fell from 0.124 to 0.110 m/s while directional agreement fell from 94.4% to 90.3%. Adding attenuation worsened the bracketed error on both dates."
+  ],
+  "limitations": [
+    "Historical 1965 tracer experiments in the lower Green–Duwamish. Compare reconstructed methods under specified input support only. Do not relabel late observations as issued forecasts or count the same river releases in two publications as separate observations. Preserve prior studies. No operational change.",
+    "Two measured river releases with shared stations. Velocities and levels include endpoint assumptions. The shapes are normalized reconstructions from plotted point measurements. Test conditions can differ substantially from a section-wide signal."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_dye.py public for a receipt check without external files."
+  ],
+  "physics": "The incoming pressure signal need not line up in clock time between bridges. Geometry, friction and reflections can change its lag.",
+  "prediction": "The benefit depended on support. Lower speed error did not guarantee the right direction.",
+  "decision": "Keep phase as an independent test hypothesis without a fixed multiplier.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_green_dye_20261229/pressure-plan.md"
+    },
+    {
+      "label": "Longitudinal spreading",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Particle motion",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "label": "Caltech hydraulic experiment",
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md"
+    },
+    {
+      "label": "Renton datum and clock check",
+      "path": "tools/validation/bay_fischer_lab_20261229/field.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/prior.md",
+      "label": "prior.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/tide.md",
+      "label": "tide.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/wave.json",
+      "label": "wave.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/tide.json",
+      "label": "tide.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_gaps.py",
+      "label": "gd_gaps.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_wave.py",
+      "label": "gd_wave.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/scope.md",
+      "label": "scope.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/projection.md",
+      "label": "projection.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_project.py",
+      "label": "gd_project.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_balance.py",
+      "label": "gd_balance.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/follow.json",
+      "label": "follow.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/checked.json",
+      "label": "checked.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-projection.json",
+      "label": "aug-projection.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-projection.json",
+      "label": "sep-projection.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-wave.json",
+      "label": "aug-wave.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-wave.json",
+      "label": "sep-wave.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-meters.json",
+      "label": "aug-meters.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-meters.json",
+      "label": "sep-meters.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/details.md",
+      "label": "details.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_score.py",
+      "label": "gd_score.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_lock.py",
+      "label": "gd_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_source.py",
+      "label": "gd_source.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_flow.py",
+      "label": "gd_flow.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_transport.py",
+      "label": "gd_transport.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/transport.md",
+      "label": "transport.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/verify_dye.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

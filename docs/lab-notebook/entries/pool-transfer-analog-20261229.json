@@ -1,0 +1,140 @@
+{
+  "id": "pool-transfer-analog-20261229",
+  "title": "Can the water's recent behavior inform the second week?",
+  "date": "2026-12-29",
+  "phase": "Independent water quality test",
+  "status": "completed",
+  "summary": "The proposed comparison with completed earlier trajectories passed chronology checks but had no eligible real starts.",
+  "question": "Can a library of fully observed earlier trajectories at the same reservoir narrow the day 14 error without borrowing from later years?",
+  "method": [
+    "Use only earlier launches in the current period whose complete 14-day targets were observed before this cutoff. Compare a whole-day shift in temperature and oxygen derived from five nearest matched histories, a calendar drift from the trailing seven-day means and a damped seven-day linear change. Apply a no-change fallback when support is insufficient. Hold calendar, histories and targets fixed. Do not train on future trajectories."
+  ],
+  "measured": [
+    "Require lower daily and day 14 RMSE and MAE than the unchanged primary forecasts and all controls on common support under both clocks in both years. Record fallback counts, separate success after eligibility and biological exposure failures."
+  ],
+  "results": [
+    "On the complete synthetic calendar, 46 of 64 launches had at least five fully measured earlier two-week trajectories. Removing all post-issue readings left the forecast unchanged.",
+    "The earlier CDEC windows had no qualifying trajectories and no common targets for either the fixed control or the two local trend alternatives."
+  ],
+  "limitations": [
+    "Thermalito Diversion Pool on the Feather River. At WQ4 compare 336 hourly reconstructions with later CDEC WQ4 readings using only WQ4 and upstream WQ5 history available by timestamp. Two unseen transfer periods, August 2 to October 22 in 2021 and 2023. Start daily at 08 UTC for 64 days from August 5. Require the earlier 48 hourly pairs at both sites. Methods were developed on later years, so this reverse-time test cannot establish contemporaneous issuance. No competitor without an issue-matched site and quantity. Never use 2025.",
+    "Both calendar windows were empty at the two requested CDEC stations. The pre-existing 2024 and 2026 records cannot substitute for an independent test. No matched external product was established."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public, then follow reproduce.md to verify the original source archive, computation and empty-support checks."
+  ],
+  "physics": "The algorithm can restrict itself to prior observations. This does not establish predictive recovery of real changes in reservoir releases.",
+  "prediction": "There is no new measured evidence for analogs, linear drift or damped drift.",
+  "decision": "Retain the synthetic checks and test these methods only in a new registered period.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pool_transfer_20261229/analog-plan.md"
+    },
+    {
+      "label": "Original arrival measurements",
+      "path": "tools/validation/bay_pool_waves_20261229/arrival.json"
+    },
+    {
+      "label": "Two-path development",
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md"
+    },
+    {
+      "label": "Temperature forecast",
+      "path": "tools/validation/bay_pool_waves_20261229/pw_shift.py"
+    },
+    {
+      "label": "Oxygen forecast",
+      "path": "tools/validation/bay_pool_waves_20261229/pw_models.py"
+    },
+    {
+      "label": "Native dispersion",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Pool map",
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/test.json",
+      "label": "Synthetic invariants"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_history.py",
+      "label": "pt_history.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/replay-2021.json",
+      "label": "replay-2021.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/replay-2023.json",
+      "label": "replay-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/queries.json",
+      "label": "queries.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/support-2021.json",
+      "label": "2021 source and support"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/support-2023.json",
+      "label": "2023 source and support"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_source.py",
+      "label": "Cutoff and source reader"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_eval.py",
+      "label": "Forecast comparisons"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_lock.py",
+      "label": "pt_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pool_transfer_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

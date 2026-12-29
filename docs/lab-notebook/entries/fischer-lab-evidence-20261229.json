@@ -1,0 +1,124 @@
+{
+  "id": "fischer-lab-evidence-20261229",
+  "title": "How certain were the original tracer observations?",
+  "date": "2026-12-29",
+  "phase": "Caltech flume dispersion",
+  "status": "completed",
+  "summary": "Repeated measurements resolve a real difference between transient and steady estimates.",
+  "question": "Could sparse measurements or individual laboratory recordings account for disagreement?",
+  "method": [
+    "Review documented sampling arrangement, tracer releases, exclusions, uncertainties and replicated support. Check leave-one-out or grouped alternatives where the data permit them. Report missing field evidence and avoid confidence claims from dependent observations."
+  ],
+  "measured": [
+    "Preserve observation uncertainty and every original condition. Do not reinterpret a missing record as perfect agreement or as a failed model."
+  ],
+  "results": [
+    "At 3000 the measured endpoints implied 5,537 cm²/s. The bootstrap interval across repeated releases was 5,160 to 5,914, while the preferred steady estimate was 4,150.",
+    "At 2800 the corresponding endpoint estimate was 2,207 with a repeat interval of 1,828 to 2,521 against a preferred estimate of 1,230. Several near-release tests were outside the long-time regime."
+  ],
+  "limitations": [
+    "Measured laboratory findings from H. B. Fischer's 1966 Caltech thesis, DOI 10.7907/8D5C-BV11. A physical scale experiment can test mechanisms under its own conditions. It cannot validate a field forecast on its own. Compare coefficients, finite-duration spreading, measured tracer support and numerical behavior separately. No copyrighted pages or images in the notebook. No operational change.",
+    "The published results were visible before selection. Some mean velocities come from tracer motion. Experiments from different publications that used the same river observations count once."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_flume.py public for a receipt check without external files."
+  ],
+  "physics": "The experimental procedures do not estimate precisely the same quantity until appreciable mixing has occurred.",
+  "prediction": "Repeat intervals omit shared calibration and geometry uncertainty. The discrepancy cannot be assigned solely to sensor failure.",
+  "decision": "Preserve primary and alternative tracer estimates separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fischer_lab_20261229/evidence-plan.md"
+    },
+    {
+      "label": "Sturgeon dispersion functions",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Sturgeon parcel transport",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/support.json",
+      "label": "support.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_groups.py",
+      "label": "fc_groups.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_repeat.py",
+      "label": "fc_repeat.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/variance.json",
+      "label": "variance.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/dimensions.json",
+      "label": "dimensions.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_data.py",
+      "label": "fc_data.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_lock.py",
+      "label": "fc_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/source.json",
+      "label": "source.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

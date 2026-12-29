@@ -1,0 +1,140 @@
+{
+  "id": "green-dye-archive-20261229",
+  "title": "Can the sequence of the 1965 dye reversals be reconstructed?",
+  "date": "2026-12-29",
+  "phase": "Duwamish measured reversals",
+  "status": "completed",
+  "summary": "The measured tide brought one cloud past Cherry Street three times in August. It passed twice before the September study ended.",
+  "question": "Which actual observations can distinguish first passage, flood return and the following ebb at Cherry Street?",
+  "method": [
+    "Cross-check the experiment clocks, section stations and bridge observations in the Caltech report and the USGS publication. Digitize measured dye and velocity independently where possible. Retain doubtful scale changes, ambiguous timing and absent support."
+  ],
+  "measured": [
+    "Require traceable station offsets and actual observation sequences. A schematic or computed line cannot be treated as an independent observation."
+  ],
+  "results": [
+    "The upstream trace at Renton peaked near 11:54 on August 3. Its estimated centroid was 12:10, approximately six minutes from the later published mean.",
+    "At 42nd Street the plotted August change in direction was within about five minutes of the written 18:10 time. The September 119th Street change was about 13:22 against the reported 13:20."
+  ],
+  "limitations": [
+    "Historical 1965 tracer experiments in the lower Green–Duwamish. Compare reconstructed methods under specified input support only. Do not relabel late observations as issued forecasts or count the same river releases in two publications as separate observations. Preserve prior studies. No operational change.",
+    "Two measured river releases with shared stations. Velocities and levels include endpoint assumptions. The shapes are normalized reconstructions from plotted point measurements. Test conditions can differ substantially from a section-wide signal."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_dye.py public for a receipt check without external files."
+  ],
+  "physics": "The changes at different sections occur at different times. Preserve the meter and sampling support at each section.",
+  "prediction": "The printed clocks, field descriptions and plotted sections are consistent to their approximate reading precision.",
+  "decision": "Use the reconstructed clocks and stations only for historical tests.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_green_dye_20261229/archive-plan.md"
+    },
+    {
+      "label": "Longitudinal spreading",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Particle motion",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "label": "Caltech hydraulic experiment",
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md"
+    },
+    {
+      "label": "Renton datum and clock check",
+      "path": "tools/validation/bay_fischer_lab_20261229/field.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-curves.json",
+      "label": "aug-curves.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-curves.json",
+      "label": "sep-curves.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/details.md",
+      "label": "details.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_score.py",
+      "label": "gd_score.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_lock.py",
+      "label": "gd_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_source.py",
+      "label": "gd_source.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_flow.py",
+      "label": "gd_flow.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_transport.py",
+      "label": "gd_transport.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/transport.md",
+      "label": "transport.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/verify_dye.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

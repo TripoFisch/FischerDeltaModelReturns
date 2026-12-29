@@ -1,0 +1,1666 @@
+{
+ "case": "oct03",
+ "arm": "jhalf",
+ "flow_precision": "float64",
+ "volume_precision": "float64",
+ "peak_water": 0.0,
+ "peak_flow": 0.0,
+ "issue": 2016,
+ "last": 6048,
+ "fraction": 0.5,
+ "source": "e7c8ab1f7f42772db7b91bd9bbeb86f87fc4d3fddfe5973c09e93a5c4e16f55d",
+ "channel_closure": 7.640999709029611e-16,
+ "tom": {
+  "id": 185,
+  "column": 172,
+  "name": "Tom Paine Slough near Pescadero",
+  "x_m": 53.949600000000004,
+  "start": 151,
+  "end": 152,
+  "length_m": 1376.172,
+  "cells": 7,
+  "neighbors": [
+   185,
+   186
+  ],
+  "externals": [
+   "bc_151",
+   "dicu_div_151",
+   "dicu_div_152",
+   "dicu_drain_152",
+   "dicu_seep_151",
+   "dicu_seep_152"
+  ]
+ },
+ "initial_tp": {
+  "start": [
+   1856.3901194599289,
+   1860.3143045433073,
+   1859.5709118969685,
+   1853.8887369646002,
+   1847.3006851261835,
+   1841.6405908441857,
+   1839.1753362135232
+  ],
+  "warm": [
+   1648.1562723953796,
+   1662.3527066977144,
+   1675.4918665103019,
+   1687.2969971602222,
+   1697.3161359544572,
+   1705.0477695548293,
+   1710.9847315110426
+  ],
+  "updated": [
+   1648.1562723953796,
+   1662.3527066977144,
+   1675.4918665103019,
+   1687.2969971602222,
+   1697.3161359544572,
+   1705.0477695548293,
+   1710.9847315110426
+  ]
+ },
+ "tom_water": {
+  "low": 27322.93359375,
+  "high": 49826.41015625,
+  "pos": 0,
+  "neg": 6049,
+  "peak": 1.5838038921356201,
+  "reversals": 0,
+  "n": 6049
+ },
+ "ledger": {
+  "closure_relative": 3.3658243174437027e-07,
+  "peak_closure": 0.0146636962890625,
+  "gross": 44894650.36544187,
+  "total": {
+   "net": -935750.1895460766,
+   "through": 24810802.323954135,
+   "positive": 11937526.067204028,
+   "negative": 12873276.256750105,
+   "gained": -49271.546875,
+   "reversals": 81
+  },
+  "minimum": 54115.04296875,
+  "peak": 29.341405868530273,
+  "days": [
+   {
+    "net": 43521.33285664022,
+    "through": 1235481.4516101032,
+    "positive": 639501.3922333717,
+    "negative": 595980.0593767315,
+    "gained": -14603.4296875,
+    "reversals": 4
+   },
+   {
+    "net": 39668.99212896824,
+    "through": 1254911.0894232988,
+    "positive": 647290.0407761335,
+    "negative": 607621.0486471653,
+    "gained": -16656.7109375,
+    "reversals": 4
+   },
+   {
+    "net": 24610.03820747137,
+    "through": 1253929.7584310174,
+    "positive": 639269.8983192444,
+    "negative": 614659.860111773,
+    "gained": -15101.47265625,
+    "reversals": 4
+   },
+   {
+    "net": -11040.083818137646,
+    "through": 1279644.4536879659,
+    "positive": 634302.1849349141,
+    "negative": 645342.2687530518,
+    "gained": -8989.26171875,
+    "reversals": 4
+   },
+   {
+    "net": -78861.9638979435,
+    "through": 1252105.9928834438,
+    "positive": 586622.0144927502,
+    "negative": 665483.9783906937,
+    "gained": -207.5234375,
+    "reversals": 3
+   },
+   {
+    "net": -84469.76702660322,
+    "through": 1139562.845800817,
+    "positive": 527546.5393871069,
+    "negative": 612016.3064137101,
+    "gained": 5479.94921875,
+    "reversals": 4
+   },
+   {
+    "net": -90327.70890668035,
+    "through": 1024507.3856301606,
+    "positive": 467089.8383617401,
+    "negative": 557417.5472684205,
+    "gained": 7169.35546875,
+    "reversals": 4
+   },
+   {
+    "net": -98770.23731768131,
+    "through": 1001529.6402543783,
+    "positive": 451379.7014683485,
+    "negative": 550149.9387860298,
+    "gained": 8463.03125,
+    "reversals": 4
+   },
+   {
+    "net": -121180.12278825045,
+    "through": 1031135.6627896428,
+    "positive": 454977.7700006962,
+    "negative": 576157.8927889466,
+    "gained": 12012.796875,
+    "reversals": 4
+   },
+   {
+    "net": -152632.4430450797,
+    "through": 1102262.311117351,
+    "positive": 474814.9340361357,
+    "negative": 627447.3770812154,
+    "gained": 17580.234375,
+    "reversals": 4
+   },
+   {
+    "net": -146396.75528369844,
+    "through": 1205792.3512984067,
+    "positive": 529697.7980073541,
+    "negative": 676094.5532910526,
+    "gained": 16159.125,
+    "reversals": 4
+   },
+   {
+    "net": -86954.74704802036,
+    "through": 1316078.9167195559,
+    "positive": 614562.0848357677,
+    "negative": 701516.8318837881,
+    "gained": 6010.1875,
+    "reversals": 3
+   },
+   {
+    "net": -30025.033193081617,
+    "through": 1350840.1246078312,
+    "positive": 660407.5457073748,
+    "negative": 690432.5789004564,
+    "gained": -2945.40625,
+    "reversals": 4
+   },
+   {
+    "net": -5373.467503488064,
+    "through": 1356762.0200648904,
+    "positive": 675694.2762807012,
+    "negative": 681067.7437841892,
+    "gained": -7909.4765625,
+    "reversals": 4
+   },
+   {
+    "net": 35426.35790593922,
+    "through": 1365622.2288843244,
+    "positive": 700524.2933951318,
+    "negative": 665097.9354891926,
+    "gained": -17290.5625,
+    "reversals": 4
+   },
+   {
+    "net": 25344.57653425634,
+    "through": 1373589.7892799228,
+    "positive": 699467.1829070896,
+    "negative": 674122.6063728333,
+    "gained": -17850.5546875,
+    "reversals": 4
+   },
+   {
+    "net": 18111.722834408283,
+    "through": 1250066.7766973376,
+    "positive": 634089.249765873,
+    "negative": 615977.5269314647,
+    "gained": -16801.6484375,
+    "reversals": 4
+   },
+   {
+    "net": -19738.050321070477,
+    "through": 1167172.0920923632,
+    "positive": 573717.0208856463,
+    "negative": 593455.0712067168,
+    "gained": -9213.97265625,
+    "reversals": 4
+   },
+   {
+    "net": -54039.09994661808,
+    "through": 1080041.2681013346,
+    "positive": 513001.08407735825,
+    "negative": 567040.1840239763,
+    "gained": -1868.30859375,
+    "reversals": 3
+   },
+   {
+    "net": -67161.41724586487,
+    "through": 955237.7219080925,
+    "positive": 444038.1523311138,
+    "negative": 511199.5695769787,
+    "gained": 2687.2578125,
+    "reversals": 4
+   },
+   {
+    "net": -75462.31267154217,
+    "through": 814528.442671895,
+    "positive": 369533.06500017643,
+    "negative": 444995.3776717186,
+    "gained": 4604.84375,
+    "reversals": 4
+   }
+  ]
+ },
+ "stations": [
+  {
+   "site": "Grizzly Bay",
+   "peak_difference": 4.729372449219227e-11,
+   "peak_hour": 312.5,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 6.600740056128691e-12,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    7.275957614183426e-12,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.8189894035458565e-11,
+    4.3655745685100555e-11,
+    4.729372449219227e-11
+   ]
+  },
+  {
+   "site": "Hunter Cut at Montezuma Slough",
+   "peak_difference": 2.546585164964199e-11,
+   "peak_hour": 305.75,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 3.804042195554046e-12,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    9.094947017729282e-12,
+    7.275957614183426e-12,
+    7.275957614183426e-12,
+    1.8189894035458565e-12,
+    3.637978807091713e-12,
+    7.275957614183426e-12,
+    3.637978807091713e-12,
+    1.4551915228366852e-11,
+    1.8189894035458565e-11,
+    2.546585164964199e-11,
+    1.8189894035458565e-11
+   ]
+  },
+  {
+   "site": "Sacramento R at Mallard Island",
+   "peak_difference": 5.4569682106375694e-12,
+   "peak_hour": 279.0,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 2.6254850544756925e-13,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.4569682106375694e-12,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Montezuma Slough at Beldon Landing",
+   "peak_difference": 5.4569682106375694e-12,
+   "peak_hour": 255.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 4.4378797290325256e-13,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.4569682106375694e-12,
+    0.0,
+    0.0,
+    5.4569682106375694e-12
+   ]
+  },
+  {
+   "site": "OH4",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "VCU",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Old R at Bacon Island",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Middle R at Middle River",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "San Joaquin R at Prisoners Point",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Sacramento R at Port Chicago",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Sacramento R at Collinsville",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Sacramento R at Emmaton",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "San Joaquin R at Antioch",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "San Joaquin R at Jersey Point",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Holland Cut near Bethel Island",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Montezuma Slough at Roaring River",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Montezuma Slough at National Steel",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Sacramento R near Sherman Island",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Threemile Slough at San Joaquin R",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Sacramento R at Rio Vista Bridge",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Cache Slough at Liberty Island",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Georgiana Slough at Sacramento R",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Sacramento R at Hood",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "False River near Oakley",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Dutch Slough at Jersey Island",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Turner Cut near Holt",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Victoria Island",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "West Canal at Clifton Court Intake",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Old R at Clifton Court Intake",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Old R upstream of Mountain House Creek",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Old R above Doughty Cut",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Union Island",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Old R near Tracy",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Old R at Tracy Wildlife Association",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Doughty Cut above Grant Line Canal",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Grant Line Canal East",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Grant Line Canal",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Middle R at Undine Road",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Middle R at Tracy Blvd",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Tom Paine Slough near Pescadero",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "San Joaquin R at Mossdale Bridge",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "San Joaquin R at Garwood Bridge",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "site": "Rough and Ready Island",
+   "peak_difference": 0.0,
+   "peak_hour": 0.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 0.0,
+   "daily": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "west": [
+  {
+   "site": "SNC-agency",
+   "peak_difference": 3.8198777474462986e-11,
+   "peak_hour": 321.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 1.1575844760740532e-11,
+   "daily": [
+    9.094947017729282e-13,
+    1.4551915228366852e-11,
+    2.000888343900442e-11,
+    1.2732925824820995e-11,
+    1.2732925824820995e-11,
+    1.6370904631912708e-11,
+    3.092281986027956e-11,
+    2.9103830456733704e-11,
+    2.3646862246096134e-11,
+    2.1827872842550278e-11,
+    3.456079866737127e-11,
+    3.092281986027956e-11,
+    3.092281986027956e-11,
+    3.8198777474462986e-11
+   ]
+  },
+  {
+   "site": "SNC-card",
+   "peak_difference": 3.8198777474462986e-11,
+   "peak_hour": 321.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 1.1543793395559015e-11,
+   "daily": [
+    9.094947017729282e-13,
+    1.4551915228366852e-11,
+    2.000888343900442e-11,
+    1.2732925824820995e-11,
+    1.2732925824820995e-11,
+    1.6370904631912708e-11,
+    3.092281986027956e-11,
+    2.7284841053187847e-11,
+    2.3646862246096134e-11,
+    2.000888343900442e-11,
+    3.2741809263825417e-11,
+    2.9103830456733704e-11,
+    3.092281986027956e-11,
+    3.8198777474462986e-11
+   ]
+  },
+  {
+   "site": "CYG-agency",
+   "peak_difference": 3.456079866737127e-11,
+   "peak_hour": 311.25,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 8.614803625505491e-12,
+   "daily": [
+    5.4569682106375694e-12,
+    1.6370904631912708e-11,
+    2.000888343900442e-11,
+    2.000888343900442e-11,
+    1.6370904631912708e-11,
+    1.6370904631912708e-11,
+    1.8189894035458565e-11,
+    1.4551915228366852e-11,
+    2.1827872842550278e-11,
+    2.3646862246096134e-11,
+    2.000888343900442e-11,
+    2.546585164964199e-11,
+    3.456079866737127e-11,
+    3.2741809263825417e-11
+   ]
+  },
+  {
+   "site": "CYG-card",
+   "peak_difference": 3.456079866737127e-11,
+   "peak_hour": 311.0,
+   "first_peak_hour": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "rms": 8.668361783002734e-12,
+   "daily": [
+    5.4569682106375694e-12,
+    1.6370904631912708e-11,
+    1.8189894035458565e-11,
+    1.8189894035458565e-11,
+    1.8189894035458565e-11,
+    1.6370904631912708e-11,
+    1.6370904631912708e-11,
+    1.6370904631912708e-11,
+    2.3646862246096134e-11,
+    2.3646862246096134e-11,
+    2.000888343900442e-11,
+    2.546585164964199e-11,
+    3.456079866737127e-11,
+    3.2741809263825417e-11
+   ]
+  }
+ ],
+ "old": "1db8a1f48e168adfd9b120a92733fb41440dfd30ab19b9d5fb4fe3f9821415f6",
+ "western": "325f0adf1742b4acc9f10d720951d0f98fad2672ef358e2c300568c1685214c0",
+ "start_utc": 1791014400,
+ "end_utc": 1792224000,
+ "ec_peak": 4.729372449219227e-11,
+ "strict": true,
+ "checks": "d190701168227055cd7f5b792e339bed47431b915c99d3ba90e3740e1914ed7e",
+ "relative_to": "icurr",
+ "differences": {
+  "start": {
+   "delta": 1.4210854715202004e-14,
+   "channel": [
+    "river",
+    "cosumnes",
+    "MCC"
+   ],
+   "tp_delta": 0.0,
+   "node": 0.0,
+   "pool": 0.0
+  },
+  "warm": {
+   "delta": 1.0459189070388675e-11,
+   "channel": 460,
+   "tp_delta": 0.0,
+   "node": 4.547473508864641e-12,
+   "pool": 0.0
+  },
+  "updated": {
+   "delta": 1.0459189070388675e-11,
+   "channel": 460,
+   "tp_delta": 0.0,
+   "node": 4.547473508864641e-12,
+   "pool": 0.0
+  },
+  "end": {
+   "delta": 6.548361852765083e-11,
+   "channel": 475,
+   "tp_delta": 0.0,
+   "node": 4.001776687800884e-11,
+   "pool": 0.0
+  },
+  "local_flow": {
+   "n": 2,
+   "changed": 0,
+   "maximum": 0.0,
+   "first": null,
+   "peaks": []
+  },
+  "local_volume": {
+   "n": 2,
+   "changed": 0,
+   "maximum": 0.0,
+   "first": null,
+   "peaks": []
+  },
+  "reach_flow": {
+   "peak": 0.0,
+   "relative": 0.0,
+   "peak_h": -168.0,
+   "first_h": null
+  },
+  "reach_volume": {
+   "peak": 0.0,
+   "relative": 0.0,
+   "peak_h": -168.0,
+   "first_h": null
+  },
+  "tp_volume": {
+   "peak": 0.0,
+   "relative": 0.0,
+   "peak_h": -168.0,
+   "first_h": null
+  },
+  "tp_flow": {
+   "peak": 0.0,
+   "relative": 0.0,
+   "peak_h": -168.0,
+   "first_h": null
+  }
+ },
+ "history": "7f48f78e5567dcdb1bc1e3ff6860e6c521845003bd61d20a7aaeff26226c1fe5",
+ "salt": 3.814889264273418e-08,
+ "warm_salt": 2.1664456410800827e-07,
+ "minimum": 0.0,
+ "steps": 15,
+ "valid": true,
+ "runtime": 42.6731320139952,
+ "forecast": "03d88bf39c66cc982f7e2404ca1c58d1964aa12447958ffc63d85bb9ba0ed3d4"
+}

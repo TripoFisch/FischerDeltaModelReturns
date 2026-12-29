@@ -1,0 +1,145 @@
+{
+  "id": "inlet-lag-20261229",
+  "title": "Does a finite filling time stop a shallow flat borrowing water instantly?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Finite filling improved ordinary station levels and eliminated extreme internal peaks. Storm speed still depended too strongly on grid spacing.",
+  "question": "Large flats respond instantaneously to one very small owner. How much could physically delayed storage change the pressure, flow extremes and gauge errors?",
+  "method": [
+    "Use the same 100 m and 200 m mobile grid, Rijkswaterstaat data, 3 m cutoff, registered physical opening and pressure iteration as the verified velocity control. Keep the exact stage-dependent volume of every 20 m parcel at uniform equilibrium and identical initialization at each launch. No new field observations. Use the measured deep-core volume plus a separate shallow storage curve for each existing owner. Keep volume change in the same implicit continuity equation as every gate and intercell flux.",
+    "Verify constant uniform levels at −2, 0 and +2 m and global equality to the original storage at every tabulated elevation. The area and volume partition must have nonnegative stage derivatives and no lost nominal water. Check a nonuniform synthetic pressure field for weighted storage equality, positive finite mobile water and bounded internal storage. Score the two development periods under the identical registered station and current checks, at 300 s on both 100 m and 200 m. Do not reinterpret a numerical, negative storage or tide failure as a successful correction.",
+    "At every mobile cell let C be the sum over incident permanent faces of width times √(g times depth). Compute a fixed response time as passive plan area at the upper volume table limit divided by C. This represents the communication time of a water-level perturbation through available wet openings. The parameter derives from geometry before the replay. Do not tune it from the hydrographs. Exchange towards each cell’s existing passive equilibrium volume with one backward Euler step, conserving the transfer exactly and admitting no passive flow that would give negative volume. Verify the monotonicity of the actual exchange for every replayed step. Keep the full mobile pressure operator unchanged."
+  ],
+  "measured": [
+    "Compare the temporal relaxation to the analytic discrete solution of a step in stage. A shorter step must approach the underlying exponential. Require no numerical release against the passive volume difference. The source estimate is a scale argument, not a calibrated residence time.",
+    "For a useful speed correction require no active-period face over 8 m/s or above nominal Froude one in either period at either spacing, and at least a 20 percent reduction of the largest 100 m speed in each period. Require no more than 20 percent difference in the peak speed between spacings in either period, computed relative to the coarser result. Report warm-up separately. The Froude diagnostic uses each model’s stated face depth, not a measured contemporaneous depth.",
+    "Against the corresponding 3 m cutoff solution require no more than one centimetre increase in equal-site RMS, no more than two centimetres increase at any gauge on either quality panel, and less than five percent change in mean tidal exchange, with identical closure starts and first closed time. Require all earlier station and hydraulic controls, positive mobile water, volume error below 0.1 percent of one tidal prism, leakage under 0.01 m³/s, nonnegative device dissipation to −1 W and independent momentum error under 10⁻⁷ m. Do not change treatment or stop rules after an unavailable, unstable or adverse run. An experimental pass supports examination only. There is no measured speed target."
+  ],
+  "results": [
+    "The 100 m deep-only response time reached 10.17 hours at the weakest opening. At equilibrium all original volumes were preserved. Independent passive-volume errors in the synthetic cases were below 10⁻⁸ m³.",
+    "At 100 m, ordinary mean RMS fell from 10.43 to 8.98 cm. The storm result moved from 31.49 to 31.56 cm. Peaks fell to 2.95 and 3.94 m/s.",
+    "The storm peak moved to a separate 20 m constriction. The peak increased by 43.7% from the coarser grid, above the 20% allowance."
+  ],
+  "limitations": [
+    "The response presumes that the permanent faces set the limiting supply to each flat. It has no additional lateral flow paths and no momentum on the shelf.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The response law provides bounded water exchange. The filling time is a geometric estimate and the speed maximum still relocates with resolution.",
+  "prediction": "The level gain applies to ordinary tides only and relies on an observed exterior tide.",
+  "decision": "Reject delayed storage as a standalone change. Investigate the new storm constriction and separately test shallow overflow.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject delayed storage as a standalone change. Investigate the new storm constriction and separately test shallow overflow."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_inlet_20261229/inlet-lag-plan.md"
+    },
+    {
+      "label": "Measured aperture audit",
+      "path": "tools/validation/bay_inlet_20261229/owners.json"
+    },
+    {
+      "label": "Hotspots on the measured bed",
+      "path": "tools/validation/bay_inlet_20261229/owners.png"
+    },
+    {
+      "label": "Peak velocity and pressure budget",
+      "path": "tools/validation/bay_inlet_20261229/ref-continuous-100.json"
+    },
+    {
+      "label": "Shoreline physics",
+      "path": "tools/validation/bay_zeeland_20261229/littoral.md"
+    },
+    {
+      "label": "Existing speed warning",
+      "path": "tools/validation/bay_zeeland_20261229/surface.md"
+    },
+    {
+      "label": "Bed aggregation",
+      "path": "tools/validation/bay_zeeland_20261229/coastmesh.py"
+    },
+    {
+      "label": "Converged volume iteration",
+      "path": "tools/validation/bay_zeeland_20261229/accelerated.py"
+    },
+    {
+      "label": "Boundary and gate propagation",
+      "path": "tools/validation/bay_zeeland_20261229/timed.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_inlet_20261229/README.md"
+    },
+    {
+      "label": "banks.sha256",
+      "path": "tools/validation/bay_inlet_20261229/banks.sha256"
+    },
+    {
+      "label": "memory.sha256",
+      "path": "tools/validation/bay_inlet_20261229/memory.sha256"
+    },
+    {
+      "label": "banks.py",
+      "path": "tools/validation/bay_inlet_20261229/banks.py"
+    },
+    {
+      "label": "communication.py",
+      "path": "tools/validation/bay_inlet_20261229/communication.py"
+    },
+    {
+      "label": "reduced.py",
+      "path": "tools/validation/bay_inlet_20261229/reduced.py"
+    },
+    {
+      "label": "banks.json",
+      "path": "tools/validation/bay_inlet_20261229/banks.json"
+    },
+    {
+      "label": "memory-checked.json",
+      "path": "tools/validation/bay_inlet_20261229/memory-checked.json"
+    },
+    {
+      "label": "decision-lag.json",
+      "path": "tools/validation/bay_inlet_20261229/decision-lag.json"
+    },
+    {
+      "label": "lag-pia-100.json",
+      "path": "tools/validation/bay_inlet_20261229/lag-pia-100.json"
+    },
+    {
+      "label": "development.md",
+      "path": "tools/validation/bay_inlet_20261229/development.md"
+    },
+    {
+      "label": "physics.md",
+      "path": "tools/validation/bay_inlet_20261229/physics.md"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_inlet_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_inlet_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_inlet_20261229/checks.txt"
+    }
+  ]
+}

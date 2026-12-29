@@ -1,0 +1,418 @@
+{
+  "accepted": false,
+  "edges": {
+    "delta": {
+      "blocked": 0,
+      "lat_max": 38.06656265258789,
+      "lat_min": 38.01736068725586,
+      "length_m": 6095.147930466317,
+      "n": 16,
+      "positive_area_m2": 27362.213251605113
+    },
+    "open": {
+      "blocked": 0,
+      "lat_max": 37.99569320678711,
+      "lat_min": 37.591819763183594,
+      "length_m": 75664.47677809242,
+      "n": 46,
+      "positive_area_m2": 4288112.919106189
+    }
+  },
+  "eligible": false,
+  "exact": {
+    "added_m2": 7761393.000852587,
+    "largest_addition_m2": 118382.859375,
+    "largest_miss_m2": 164740.376953125,
+    "missing_m2": 6986462.514524455
+  },
+  "identity": "b00c0a7a79fe171716c31afe0deaa05f98b97fb0cdf55463ffed5ce9c83fad4c",
+  "islands": {
+    "coarse_in_outline": 1,
+    "cut_nominal": 40,
+    "cut_occupied": [
+      97168,
+      97178,
+      100216,
+      100217
+    ],
+    "occupied": 0,
+    "probes": 30
+  },
+  "location": {
+    "base_disagreements": [
+      42097,
+      84542
+    ],
+    "base_misses": 164,
+    "centres": 101404,
+    "exact_disagreements": [],
+    "fallback_candidates": 173,
+    "recovered": [
+      {
+        "area_m2": 5317.0625,
+        "aspect": 1.279438800007638,
+        "centre_rank": 13,
+        "containing_triangle": 8478,
+        "distance_m": 296.8795116616492,
+        "fine_cell": 42097,
+        "independent_found": true,
+        "lat": 37.96589787801107,
+        "lon": -122.47415669759114,
+        "nearest": 6347,
+        "volume_m3": 7757.5941418632865,
+        "wide_found": true
+      },
+      {
+        "area_m2": 1051.22265625,
+        "aspect": 2.1485889621547236,
+        "centre_rank": 13,
+        "containing_triangle": 10062,
+        "distance_m": 244.20746246204163,
+        "fine_cell": 84542,
+        "independent_found": true,
+        "lat": 38.0432497660319,
+        "lon": -122.16710408528645,
+        "nearest": 10056,
+        "volume_m3": 7362.763597326043,
+        "wide_found": true
+      }
+    ],
+    "remaining_misses": 162,
+    "timing_s": {
+      "independent": 0.22409670398337767,
+      "initial": 0.3493937269668095,
+      "repair": 0.030258448037784547
+    },
+    "wider_disagreements": []
+  },
+  "main_misses": 158,
+  "map": {
+    "dry_center_area_m2": 26005691.470703125,
+    "dry_centers": 960,
+    "largest_dry_triangle_m2": 514908.33984375,
+    "shared_area_m2": 2568831838.015625,
+    "shared_centers": 13075
+  },
+  "mesh": {
+    "area_m2": 2578253845.3203125,
+    "bounds": [
+      [
+        -123.0228271484375,
+        -121.79058837890625
+      ],
+      [
+        37.42752456665039,
+        38.21253204345703
+      ],
+      [
+        1.0,
+        92.35616855693452
+      ]
+    ],
+    "clockwise": 0,
+    "components": 1,
+    "dry_nodes": 0,
+    "elements": 13163,
+    "minimum_area_m2": 250.529296875,
+    "nodes": 8429,
+    "nominal_positive_volume_m3": 63563713676.78348,
+    "perimeter_edges": 3805,
+    "unattached": 0
+  },
+  "setup": {
+    "interior": null,
+    "seconds": 1.4230026863515377e-06
+  },
+  "sites": {
+    "9414290": {
+      "accepted": true,
+      "lat": 37.806305,
+      "lon": -122.46589,
+      "mapped_land_m": 0.0,
+      "name": "San Francisco",
+      "nearest_vertex": 1772,
+      "node_ids": [
+        5753,
+        2693,
+        1772
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 8607,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.099695509077429,
+        0.31785382325833045,
+        0.5824506676642406
+      ],
+      "wet": true
+    },
+    "9414523": {
+      "accepted": true,
+      "lat": 37.506813,
+      "lon": -122.21191,
+      "mapped_land_m": 0.0,
+      "name": "Redwood City",
+      "nearest_vertex": 1436,
+      "node_ids": [
+        7242,
+        1436,
+        2775
+      ],
+      "offset_after_weighting_m": 4.405349758363254,
+      "offset_m": 4.405349758340923,
+      "strict": true,
+      "triangle": 10502,
+      "weighted_land_m": 0.0,
+      "weights": [
+        8.38520541725266e-14,
+        0.6550264615497337,
+        0.34497353845018247
+      ],
+      "wet": true
+    },
+    "9414750": {
+      "accepted": true,
+      "lat": 37.771954,
+      "lon": -122.30026,
+      "mapped_land_m": 0.0,
+      "name": "Alameda",
+      "nearest_vertex": 2555,
+      "node_ids": [
+        2555,
+        35,
+        5717
+      ],
+      "offset_after_weighting_m": 1.1641532182693481e-10,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 9860,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.8182097550720516,
+        0.15397170534359375,
+        0.027818539584354596
+      ],
+      "wet": true
+    },
+    "9414863": {
+      "accepted": true,
+      "lat": 37.9283,
+      "lon": -122.4,
+      "mapped_land_m": 0.0,
+      "name": "Richmond",
+      "nearest_vertex": 1434,
+      "node_ids": [
+        6558,
+        1582,
+        1434
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 9683,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.1838147559479131,
+        0.15984875864363415,
+        0.6563364854084528
+      ],
+      "wet": true
+    },
+    "9415102": {
+      "accepted": true,
+      "lat": 38.0346,
+      "lon": -122.1252,
+      "mapped_land_m": 0.0,
+      "name": "Martinez-Amorco Pier",
+      "nearest_vertex": 6036,
+      "node_ids": [
+        6794,
+        6036,
+        2579
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 2389,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.07243751227932628,
+        0.5304818932778367,
+        0.3970805944428371
+      ],
+      "wet": true
+    },
+    "9415144": {
+      "accepted": true,
+      "lat": 38.056,
+      "lon": -122.0395,
+      "mapped_land_m": 0.0,
+      "name": "Port Chicago",
+      "nearest_vertex": 3026,
+      "node_ids": [
+        3026,
+        118,
+        2241
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 11489,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.4856515073518703,
+        0.3087139957505091,
+        0.2056344968976206
+      ],
+      "wet": true
+    },
+    "s06010": {
+      "accepted": true,
+      "lat": 38.034629821777344,
+      "lon": -122.12525177001953,
+      "mapped_land_m": 0.0,
+      "name": "Martinez-AMORCO Pier",
+      "nearest_vertex": 6036,
+      "node_ids": [
+        6794,
+        6036,
+        2579
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 2389,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.06717850843665274,
+        0.5412700387523377,
+        0.3915514528110096
+      ],
+      "wet": true
+    },
+    "s08010": {
+      "accepted": true,
+      "lat": 37.91625,
+      "lon": -122.42233,
+      "mapped_land_m": 0.0,
+      "name": "Southampton Shoal Channel LB6",
+      "nearest_vertex": 4673,
+      "node_ids": [
+        5148,
+        5930,
+        4673
+      ],
+      "offset_after_weighting_m": 9.385703304198744e-10,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 5565,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.034308382026854774,
+        0.13082298798937642,
+        0.8348686299837689
+      ],
+      "wet": true
+    },
+    "s09010": {
+      "accepted": true,
+      "lat": 37.8082,
+      "lon": -122.34434,
+      "mapped_land_m": 0.0,
+      "name": "Oakland Outer Harbor LB3",
+      "nearest_vertex": 4752,
+      "node_ids": [
+        4752,
+        4455,
+        1984
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 5922,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.5640007739268589,
+        0.33215714029765325,
+        0.10384208577548786
+      ],
+      "wet": true
+    },
+    "s10010": {
+      "accepted": true,
+      "lat": 37.80097,
+      "lon": -122.34775,
+      "mapped_land_m": 0.0,
+      "name": "Oakland Inner Harbor LB4",
+      "nearest_vertex": 4639,
+      "node_ids": [
+        4639,
+        4738,
+        4792
+      ],
+      "offset_after_weighting_m": 0.0,
+      "offset_m": 0.0,
+      "strict": true,
+      "triangle": 8080,
+      "weighted_land_m": 0.0,
+      "weights": [
+        0.5789512132045777,
+        0.2767756356661346,
+        0.14427315112928776
+      ],
+      "wet": true
+    }
+  },
+  "smaller": true,
+  "support": {
+    "9414290": true,
+    "9414523": true,
+    "9414750": true,
+    "9414863": true,
+    "9415102": true,
+    "9415144": true,
+    "s06010": true,
+    "s08010": true,
+    "s09010": true,
+    "s10010": true
+  },
+  "tests": {
+    "area": false,
+    "boundaries": true,
+    "coast_unchanged": false,
+    "coverage": false,
+    "islands": true,
+    "mixed_unchanged": true,
+    "one_domain": true,
+    "stations": true,
+    "volume": true
+  },
+  "water": {
+    "active_area_m2": 2578253845.3203125,
+    "active_prism_m3": 63563713676.783485,
+    "active_triangles": 13163,
+    "aspect_quantiles": [
+      1.1557873925300384,
+      1.6772670677522195,
+      2.667849270857819,
+      3.8119235223700807,
+      34803.781994761084
+    ],
+    "components": 1,
+    "extreme_depth_m": [
+      1.0,
+      1.12500003973643,
+      60.94930387772344,
+      85.48084077735952
+    ],
+    "inactive": 0,
+    "inactive_positive_vertices": 0,
+    "max_gradient_m_inverse": 8.334296795810436,
+    "min_prism_m3": 538.2882940506097,
+    "mixed": 0,
+    "nominal_prism_error": 0.0004212498134974485,
+    "shore_nodes": 3784
+  }
+}

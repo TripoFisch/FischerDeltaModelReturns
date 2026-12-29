@@ -1,0 +1,120 @@
+{
+  "id": "fischer-lab-dimensions-20261229",
+  "title": "Which of the dimensionless coefficients can be reproduced?",
+  "date": "2026-12-29",
+  "phase": "Caltech flume dispersion",
+  "status": "completed",
+  "summary": "The native arithmetic agrees with its definitions. Some printed scale factors differ from reconstruction.",
+  "question": "Can a direct conversion of the reported laboratory quantities reproduce the published dispersion normalization and native mathematical functions?",
+  "method": [
+    "Verify dimensions, cross-section width and hydraulic radius conventions. Compare direct arithmetic, any available raw moments and the published nondimensional numbers before interpreting physics. Check roundoff and scanned ambiguities."
+  ],
+  "measured": [
+    "Require a single traceable unit convention, no tuning to force agreement, and clearly separated independent measurements and derived terms."
+  ],
+  "results": [
+    "Across 21 series the reconstructed K divided by radius times overall shear speed stayed within 5% of the published dimensionless coefficient. The vertical value for 2600 was 0.548 against 0.52.",
+    "All six rough-slope estimates from velocity variance and mixing time agreed with the historical approximation within 0.3%. For the first 3000 group, measured time divided by the reported scale gave 3.08 against 3.8 in Table 32."
+  ],
+  "limitations": [
+    "Measured laboratory findings from H. B. Fischer's 1966 Caltech thesis, DOI 10.7907/8D5C-BV11. A physical scale experiment can test mechanisms under its own conditions. It cannot validate a field forecast on its own. Compare coefficients, finite-duration spreading, measured tracer support and numerical behavior separately. No copyrighted pages or images in the notebook. No operational change.",
+    "The published results were visible before selection. Some mean velocities come from tracer motion. Experiments from different publications that used the same river observations count once."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_flume.py public for a receipt check without external files."
+  ],
+  "physics": "Rough-bottom tables use bed shear, while the hydraulic radius normalization uses overall shear.",
+  "prediction": "Small normalization differences do not explain the large profile errors.",
+  "decision": "Retain published values alongside direct computations. Do not tune dimensions to reproduce rounding.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fischer_lab_20261229/dimensions-plan.md"
+    },
+    {
+      "label": "Sturgeon dispersion functions",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Sturgeon parcel transport",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/dimensions.json",
+      "label": "dimensions.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_theory.py",
+      "label": "fc_theory.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_model.py",
+      "label": "fc_model.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_data.py",
+      "label": "fc_data.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_lock.py",
+      "label": "fc_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/source.json",
+      "label": "source.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

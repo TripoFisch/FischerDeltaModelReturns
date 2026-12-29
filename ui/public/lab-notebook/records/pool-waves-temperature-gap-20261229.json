@@ -1,0 +1,168 @@
+{
+  "id": "pool-waves-temperature-gap-20261229",
+  "title": "Can temperatures improve when operations or heating change after dawn?",
+  "date": "2026-12-29",
+  "phase": "River thermal pulses",
+  "status": "completed",
+  "summary": "A two-path forecast cut first-12-hour temperature error by 20–39% against holding in four known periods. It still missed warm episodes.",
+  "question": "Can a delayed signal be used briefly without carrying a stale upstream temperature offset for two weeks?",
+  "method": [
+    "Both fresh periods have been inspected. Treat them as development only for new rules. Test separate finite dawn pulse with daily storage decay, switch to a slower hydraulic prior at late hours, and a launch-only estimate of input coherence. Keep controls and weather-free scope. Compare errors by lead, time shift and exposure count on all available periods."
+  ],
+  "measured": [
+    "On the unchanged launches compare with the held value, prior daily mean and daily repetition. For a short-lead result require lower RMSE and MAE over hours 1–6 and 7–12 at the downstream site than all three controls, with one-hour and clock safeguards on each available date group. For an operational recommendation also require lower daily and day 14 error, complete support and no extra missed or false exposure alerts. Keep both fresh periods outside selection. No comparator model without an issue-matched record."
+  ],
+  "results": [
+    "The rule begins with a seven-hour arrival distribution, then shifts toward a half-capacity 15.8-hour path between hours three and eight. Errors fell from 0.704 to 0.427, 0.373 to 0.282, 0.623 to 0.428 and 0.494 to 0.394°C.",
+    "The early 2026 delay safeguards failed. Fading the pulse after twelve hours reduced late-period false alarms from 25 and 25 to 1 and 13, with missed warm periods rising from 29 and 41 to 30 and 42. Coherence weighting and an expiring dawn response did not pass every period."
+  ],
+  "limitations": [
+    "Feather River water quality at Thermalito Diversion Pool. Use only earlier CDEC values at 08 UTC and score the next 336 hours against later readings. May–July 2024 for initial selection, previously studied May–July 2026 for transfer and fresh August to October 2024 and 2026 dated station files for independent challenges. Exclude 2025. The input is an archive with possible revisions. Results are reconstructed forecasts, with no operational change or assessment of biological impact.",
+    "Only one to five nonoverlapping two-week starts per window. Identical zero readings at both WQ4 instruments in October 2026 make the oxygen comparison sensitive to the eligibility rule. No matching issued alternative was available."
+  ],
+  "reproduction": [
+    "Follow reproduce.md with the original pinned data and native extension. The computational replica matched the receipt. Run python -B verify_final.py public for the complete offline public record check."
+  ],
+  "physics": "Faster and slower water pathways are plausible. The separate velocities and arrival weights are hypotheses selected with knowledge of the outcomes.",
+  "prediction": "All four periods are now development data. Days of warm water and day 14 temperature remain poorly constrained.",
+  "decision": "Pre-register exactly this two-path candidate on untouched dates. No operational change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pool_waves_20261229/temperature-gap-plan.md"
+    },
+    {
+      "label": "Dissolved oxygen column",
+      "path": "crates/fdmr-math/src/biology.rs"
+    },
+    {
+      "label": "Saturation and reaeration",
+      "path": "crates/fdmr-math/src/fate.rs"
+    },
+    {
+      "label": "Recorded station support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Original station catalog",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Earlier pool oxygen checks",
+      "path": "tools/validation/bay_feather_oxygen_20261229/README.md"
+    },
+    {
+      "label": "Prior field tracer",
+      "path": "tools/validation/bay_green_dye_20261229/README.md"
+    },
+    {
+      "label": "Dispersion laws",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Parcel movement",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_shift.py",
+      "label": "pw_shift.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/supplement.json",
+      "label": "Additional plans and checks"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/arrival.json",
+      "label": "arrival.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/gap-summer-2024.json",
+      "label": "gap-summer-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/gap-summer-2026.json",
+      "label": "gap-summer-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/gap-fall-2024.json",
+      "label": "gap-fall-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/gap-fall-2026.json",
+      "label": "gap-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_score.py",
+      "label": "Error and alert criteria"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_lock.py",
+      "label": "pw_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_source.py",
+      "label": "Data and clocks"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_models.py",
+      "label": "Causal forecasts"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_eval.py",
+      "label": "Launch comparisons"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

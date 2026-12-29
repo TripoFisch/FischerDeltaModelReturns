@@ -1,0 +1,132 @@
+{
+  "id": "fischer-lab-archive-20261229",
+  "title": "Can the original Caltech flume measurements be recovered?",
+  "date": "2026-12-29",
+  "phase": "Caltech flume dispersion",
+  "status": "completed",
+  "summary": "The Caltech record supports 21 series and 288 accepted trials.",
+  "question": "Do the 1966 experiments distinguish smooth beds, rough beds and deliberately rough banks well enough to test the present dispersion routines?",
+  "method": [
+    "Obtain the public dissertation directly from the Caltech repository. Inspect the pages containing measured geometry, velocity, tracer support and dispersion. Reconcile the eligible trials with the stated counts. Keep an acquisition hash and a field-by-field transcription guide, without redistributing the work."
+  ],
+  "measured": [
+    "Require measured concentrations or coefficients with corresponding geometry and velocity support. Preserve omissions and ambiguity. Never substitute the author's predictions for physical measurements."
+  ],
+  "results": [
+    "Of these, 167 report individual dispersion estimates. The remaining 121 provide passage times and variances in 30 distance groups. Thirteen group concentration histories cover all six rough slopes.",
+    "The full institutional copy is 54,287,375 bytes. The notebook preserves the original DOI, public retrieval receipt and exact checksum. Five rejected recordings in the 2300 series remain outside the counts."
+  ],
+  "limitations": [
+    "Measured laboratory findings from H. B. Fischer's 1966 Caltech thesis, DOI 10.7907/8D5C-BV11. A physical scale experiment can test mechanisms under its own conditions. It cannot validate a field forecast on its own. Compare coefficients, finite-duration spreading, measured tracer support and numerical behavior separately. No copyrighted pages or images in the notebook. No operational change.",
+    "The published results were visible before selection. Some mean velocities come from tracer motion. Experiments from different publications that used the same river observations count once."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_flume.py public for a receipt check without external files."
+  ],
+  "physics": "Geometry and velocity measurements are available for direct physical checks.",
+  "prediction": "The historical trial count does not establish field forecast skill.",
+  "decision": "Keep the quantitative ledger and record support by series.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fischer_lab_20261229/archive-plan.md"
+    },
+    {
+      "label": "Sturgeon dispersion functions",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Sturgeon parcel transport",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_fetch.py",
+      "label": "fc_fetch.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_inspect.py",
+      "label": "fc_inspect.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/support.json",
+      "label": "support.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_groups.py",
+      "label": "fc_groups.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_repeat.py",
+      "label": "fc_repeat.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_pulse.py",
+      "label": "fc_pulse.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_data.py",
+      "label": "fc_data.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_lock.py",
+      "label": "fc_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/source.json",
+      "label": "source.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

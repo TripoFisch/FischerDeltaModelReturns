@@ -1,0 +1,160 @@
+{
+  "id": "pool-waves-oxygen-gap-20261229",
+  "title": "Does an oxygen pulse deserve a separate forecast when temperature is unavailable?",
+  "date": "2026-12-29",
+  "phase": "River thermal pulses",
+  "status": "completed",
+  "summary": "Allowing unpaired oxygen starts produced negative predictions and long false low-oxygen alerts.",
+  "question": "Can an oxygen-only rule preserve the complete record without silently promoting obviously uncertain measurements?",
+  "method": [
+    "Compare an independent oxygen-only launch using raw observations, event-specific missing forecasts and a status-preserving alternative that withholds launch when recent paired support vanishes. Score verified hours against all raw and paired records. Report any missed persistent screen and false calls; never impute observed conditions through the gap."
+  ],
+  "measured": [
+    "Require the original held, clock and alert safeguards without sacrificing observed launch or target coverage. Reject the method for a material loss of coverage or unsupported low-oxygen interpretation."
+  ],
+  "results": [
+    "The 62 paired starts miss 27 of 27 low forecast-days if raw oxygen targets are kept. Two more launches through the suspicious interval bring the count to 28. The independent oxygen rule misses 27 and adds 27 false calls, with 45 negative concentrations.",
+    "Across all 64 launches the pulse scored 1.421 mg/L over 12 hours against 1.103 holding. Clipping to the measurement range gave 1.420, preserving the extra false calls. Withholding the two affected launches removes those false calls and loses coverage."
+  ],
+  "limitations": [
+    "Feather River water quality at Thermalito Diversion Pool. Use only earlier CDEC values at 08 UTC and score the next 336 hours against later readings. May–July 2024 for initial selection, previously studied May–July 2026 for transfer and fresh August to October 2024 and 2026 dated station files for independent challenges. Exclude 2025. The input is an archive with possible revisions. Results are reconstructed forecasts, with no operational change or assessment of biological impact.",
+    "Only one to five nonoverlapping two-week starts per window. Identical zero readings at both WQ4 instruments in October 2026 make the oxygen comparison sensitive to the eligibility rule. No matching issued alternative was available."
+  ],
+  "reproduction": [
+    "Follow reproduce.md with the original pinned data and native extension. The computational replica matched the receipt. Run python -B verify_final.py public for the complete offline public record check."
+  ],
+  "physics": "A calculation extending identical oxygen zeros as a daily cycle can create an impossible state.",
+  "prediction": "The raw oxygen method fails on alert reliability and physical plausibility even when its support is wider.",
+  "decision": "Reject silent substitution of a raw oxygen forecast. Explicitly report the measurement gap and low readings.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pool_waves_20261229/oxygen-gap-plan.md"
+    },
+    {
+      "label": "Dissolved oxygen column",
+      "path": "crates/fdmr-math/src/biology.rs"
+    },
+    {
+      "label": "Saturation and reaeration",
+      "path": "crates/fdmr-math/src/fate.rs"
+    },
+    {
+      "label": "Recorded station support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Original station catalog",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Earlier pool oxygen checks",
+      "path": "tools/validation/bay_feather_oxygen_20261229/README.md"
+    },
+    {
+      "label": "Prior field tracer",
+      "path": "tools/validation/bay_green_dye_20261229/README.md"
+    },
+    {
+      "label": "Dispersion laws",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Parcel movement",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_guard.py",
+      "label": "pw_guard.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_unpaired.py",
+      "label": "pw_unpaired.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/supplement.json",
+      "label": "Additional plans and checks"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/recovery.json",
+      "label": "Status at disputed starts"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/gap-fall-2026.json",
+      "label": "gap-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_score.py",
+      "label": "Error and alert criteria"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_lock.py",
+      "label": "pw_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_source.py",
+      "label": "Data and clocks"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_models.py",
+      "label": "Causal forecasts"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_eval.py",
+      "label": "Launch comparisons"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

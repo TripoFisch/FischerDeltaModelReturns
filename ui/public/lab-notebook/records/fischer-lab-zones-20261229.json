@@ -1,0 +1,128 @@
+{
+  "id": "fischer-lab-zones-20261229",
+  "title": "Can a slow-bank zone and a fast core stand in for a detailed survey?",
+  "date": "2026-12-29",
+  "phase": "Caltech flume dispersion",
+  "status": "completed",
+  "summary": "A single velocity variance cannot tell us how much slow water communicates with the core.",
+  "question": "How informative is the measured cross-section velocity variance without the original flow field?",
+  "method": [
+    "Compare a positive power-law velocity profile and a two-zone bank approximation constrained by measured mean and variance. Test a correction for vertical velocity variability and the effect of assigning part of the exchange to the bed. Apply the same formulas to all supported trapezoids. Compare to the published full-profile Taylor calculation separately."
+  ],
+  "measured": [
+    "Compare all supported trials with their original units, sign, dimensionless normalization and documented measurement uncertainty. A coefficient needs lower pooled and family errors on supported cases than the current Sturgeon comparator, without separate gains fitted to each run. Require conservation, convergence and a separate successful field check before recommending any model change. No competitor forecast claim from laboratory data."
+  ],
+  "results": [
+    "For seven sloping sections the ideal power profile and stagnant-bank alternative gave typical factors of 1.49 and 1.50, versus 1.89 for the native parabola. The surveyed integration reached 1.17.",
+    "After subtracting a vertical variance estimate and adding bed dispersion, factors became 1.37 and 2.09. The two-zone ratio of 31.42 at the paired sections more than doubled the observed contrast."
+  ],
+  "limitations": [
+    "Measured laboratory findings from H. B. Fischer's 1966 Caltech thesis, DOI 10.7907/8D5C-BV11. A physical scale experiment can test mechanisms under its own conditions. It cannot validate a field forecast on its own. Compare coefficients, finite-duration spreading, measured tracer support and numerical behavior separately. No copyrighted pages or images in the notebook. No operational change.",
+    "The published results were visible before selection. Some mean velocities come from tracer motion. Experiments from different publications that used the same river observations count once."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_flume.py public for a receipt check without external files."
+  ],
+  "physics": "Each ideal profile has the same mean and variance by construction but a different steady shear integral.",
+  "prediction": "The alternatives were weaker at the field section. None identifies actual bank exchange from variance alone.",
+  "decision": "Reject a general substitution based only on a measured velocity variance.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fischer_lab_20261229/zones-plan.md"
+    },
+    {
+      "label": "Sturgeon dispersion functions",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Sturgeon parcel transport",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_model.py",
+      "label": "fc_model.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_theory.py",
+      "label": "fc_theory.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/coefficients.json",
+      "label": "coefficients.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/factors.json",
+      "label": "factors.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/renton.json",
+      "label": "renton.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/strips.md",
+      "label": "strips.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_data.py",
+      "label": "fc_data.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_lock.py",
+      "label": "fc_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/source.json",
+      "label": "source.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

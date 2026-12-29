@@ -1,0 +1,142 @@
+{
+  "id": "delta-cloud-localresponse-20261229",
+  "title": "Can observed tidal excursion determine when to trust the last salt reading more than the model?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Relative tidal and day-to-day variability is informative at individual instruments, with large exceptions.",
+  "question": "The initial value may be effective in a homogeneous reservoir. A rapidly changing site needs a mobile predictor.",
+  "method": [
+    "Build a strictly prior mixture from the ratio of tidal energy to between-day variability in the preceding week, and compare its complement. Contrast against fixed equal weight, a tidal time-scale decay and a seven-day decay. Include a median of three forecasts and a bounded local-amplitude innovation. No tuning across sites. Report the measured gains and the largest costs in absolute units."
+  ],
+  "measured": [
+    "Freeze all formulae and eligibility rules before computing paired results. Require at least 126 of 168 preceding hourly slots and a recent reading, then at least 24 paired target readings. Show week two, day 14 and seven original veto periods. For candidate transfer require improved mean and median, no loss in held-reading or standard DSM2 wins and no station-period more than 5% worse. Evaluate the eight omitted gauges separately and only use their own earlier history in a clearly identified point-product comparator."
+  ],
+  "results": [
+    "Weighting the model by earlier tidal variance relative to the sum of tidal and daily variation cut full-period mean RMS error from 433.93 to 407.07 µS/cm. Of 233 starts, 167 improved. It beat holding 142 times in 231, compared with 96. The complement averaged 532.74, fixed half weight 415.83 and a median of the three forecasts 500.26.",
+    "At the eight hydraulically omitted gauges mean error declined from 818.71 to 748.63, with 31 of 48 beating holding. The point method had each instrument’s own earlier values. These gauges remain omitted only from the physical model.",
+    "Week two improved from the standard replay to 439.80 and day 14 from 434.73 to 428.13. The method still failed 357 station windows, increasing one full-period error by 1,242.81 at National Steel."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "This predicts what the sensor may read. The water, temperature, salt mass and station-independent maps are untouched. The conditional model uses later field boundary values. The cadence and availability of earlier observations are reconstructed. Seeing the same six cases repeatedly is development, not blind validation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Tidal energy helps distinguish a mobile station from one near equilibrium, but yesterday’s variability can miss a new supply of salt or freshwater.",
+  "prediction": "This is a conditional point forecast that changes no channel state. It is unsafe as a universal replacement.",
+  "decision": "Reject the unconditional mixture. Check whether an earlier flow change or already predicted front can veto it before launch.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-localresponse-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Method",
+      "path": "tools/validation/bay_reaches_20261229/moving-observations.md"
+    },
+    {
+      "label": "Salinity references",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Gauge-only fits",
+      "path": "tools/validation/bay_reaches_20261229/past_only.py"
+    },
+    {
+      "label": "Prediction hashes",
+      "path": "tools/validation/bay_reaches_20261229/past-only-freeze.json"
+    },
+    {
+      "label": "Holding discrepancies",
+      "path": "tools/validation/bay_reaches_20261229/past-only-conflicts.csv"
+    },
+    {
+      "label": "Common time details",
+      "path": "tools/validation/bay_reaches_20261229/past-only-detail.csv"
+    },
+    {
+      "label": "Averages",
+      "path": "tools/validation/bay_reaches_20261229/past-only-aggregate.csv"
+    },
+    {
+      "label": "Scoring common clocks",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Point forecasts",
+      "path": "tools/validation/bay_reaches_20261229/meter_forecast.py"
+    },
+    {
+      "label": "Forecast coverage and checksums",
+      "path": "tools/validation/bay_reaches_20261229/meter-freeze.json"
+    },
+    {
+      "label": "Site and launch stability",
+      "path": "tools/validation/bay_reaches_20261229/meter-summary.csv"
+    },
+    {
+      "label": "Competitor pairs",
+      "path": "tools/validation/bay_reaches_20261229/meter-competition.csv"
+    },
+    {
+      "label": "Competitor means",
+      "path": "tools/validation/bay_reaches_20261229/meter-skill.json"
+    },
+    {
+      "label": "Split the raw scores by launch with python partition.py meter",
+      "path": "tools/validation/bay_reaches_20261229/partition.py"
+    },
+    {
+      "label": "aug19 errors",
+      "path": "tools/validation/bay_reaches_20261229/aug19-meter-errors.csv"
+    },
+    {
+      "label": "sep03 errors",
+      "path": "tools/validation/bay_reaches_20261229/sep03-meter-errors.csv"
+    },
+    {
+      "label": "oct03 errors",
+      "path": "tools/validation/bay_reaches_20261229/oct03-meter-errors.csv"
+    },
+    {
+      "label": "oct18 errors",
+      "path": "tools/validation/bay_reaches_20261229/oct18-meter-errors.csv"
+    },
+    {
+      "label": "nov02 errors",
+      "path": "tools/validation/bay_reaches_20261229/nov02-meter-errors.csv"
+    },
+    {
+      "label": "nov19 errors",
+      "path": "tools/validation/bay_reaches_20261229/nov19-meter-errors.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

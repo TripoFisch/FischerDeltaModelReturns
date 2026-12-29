@@ -1,0 +1,164 @@
+{
+  "id": "green-dye-continuity-20261229",
+  "title": "Can a common water balance reconcile point speeds and tide?",
+  "date": "2026-12-29",
+  "phase": "Duwamish measured reversals",
+  "status": "completed",
+  "summary": "Jointly reconstructing volume and discharge removed the false early August signal at East Marginal but did worse at omitted current meters.",
+  "question": "Does enforcing volume balance remove the false first-tide arrival at East Marginal and recover three distinct passages at Cherry?",
+  "method": [
+    "Use a constrained projection to combine uncertain current measurements, section volumes and Renton inflow. Compare an imposed stage budget, a variable upper boundary and a joint reconstruction allowing bounded section area corrections. Retain measured velocities at their own support, report the size of corrections and audit hold-one-meter-out checks. Keep unconstrained and failed candidates."
+  ],
+  "measured": [
+    "Require nonnegative storage and exact numerical continuity through the last surveyed section. For a useful transfer, require better sign and magnitude at left-out meters as well as improved dye timing, pulse shape and arrival count on both study dates."
+  ],
+  "results": [
+    "Using five surveyed sections and adjusting point velocity for depth, a water-balance projection reduced mean dye curve error from 128 to 47 minutes in August and from 38 to 26 in September.",
+    "Against omitted velocity measurements, error rose from 0.080 to 0.128 m/s in August and from 0.113 to 0.178 in September. Including the weakest September dye station reversed the curve advantage."
+  ],
+  "limitations": [
+    "Historical 1965 tracer experiments in the lower Green–Duwamish. Compare reconstructed methods under specified input support only. Do not relabel late observations as issued forecasts or count the same river releases in two publications as separate observations. Preserve prior studies. No operational change.",
+    "Two measured river releases with shared stations. Velocities and levels include endpoint assumptions. The shapes are normalized reconstructions from plotted point measurements. Test conditions can differ substantially from a section-wide signal."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_dye.py public for a receipt check without external files."
+  ],
+  "physics": "A changing volume can shift arrival times substantially. The projected volume corrections reached 22% and 30%.",
+  "prediction": "Both tracer sequences were recovered at Cherry. The withheld meter and missing weak signal block a transfer claim.",
+  "decision": "Keep conservation as a constraint. Reject the unrestricted joint projection for operational estimates.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_green_dye_20261229/continuity-plan.md"
+    },
+    {
+      "label": "Longitudinal spreading",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Particle motion",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "label": "Caltech hydraulic experiment",
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md"
+    },
+    {
+      "label": "Renton datum and clock check",
+      "path": "tools/validation/bay_fischer_lab_20261229/field.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/scope.md",
+      "label": "scope.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/projection.md",
+      "label": "projection.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_project.py",
+      "label": "gd_project.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_balance.py",
+      "label": "gd_balance.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/follow.json",
+      "label": "follow.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/checked.json",
+      "label": "checked.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-projection.json",
+      "label": "aug-projection.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-projection.json",
+      "label": "sep-projection.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/details.md",
+      "label": "details.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_score.py",
+      "label": "gd_score.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_lock.py",
+      "label": "gd_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_source.py",
+      "label": "gd_source.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_flow.py",
+      "label": "gd_flow.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_transport.py",
+      "label": "gd_transport.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/transport.md",
+      "label": "transport.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/verify_dye.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

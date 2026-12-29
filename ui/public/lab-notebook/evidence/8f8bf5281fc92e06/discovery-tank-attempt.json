@@ -1,0 +1,40 @@
+{
+ "commands": [
+  [
+   "rustc",
+   "--edition",
+   "2021",
+   "-C",
+   "codegen-units=1",
+   "-O",
+   "--test",
+   "discovery_tank.rs",
+   "-o",
+   "WORK/test"
+  ],
+  [
+   "rustc",
+   "--edition",
+   "2021",
+   "-C",
+   "codegen-units=1",
+   "-O",
+   "discovery_tank.rs",
+   "-o",
+   "WORK/moving-water"
+  ]
+ ],
+ "source": "83ba3fa36e9709b6d9ba3af71845565fe642656be324f1a53de6b9bb97ec9689",
+ "binary": "efe6ef7ce2a8a512cc2ed616dfe25d163abceed7d1fec1e8b47d2a50281001fb",
+ "tests": [
+  "",
+  "running 3 tests",
+  "test tests::exact_storage ... ok",
+  "test tests::signed_roots ... ok",
+  "test tests::still_and_symmetric ... ok",
+  "",
+  "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  ""
+ ],
+ "version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+}

@@ -1,0 +1,144 @@
+{
+  "id": "green-dye-sections-20261229",
+  "title": "Can the five surveyed sections constrain tidal transport?",
+  "date": "2026-12-29",
+  "phase": "Duwamish measured reversals",
+  "status": "completed",
+  "summary": "Water storage and the meter speed gave different estimates of flow in the lower river.",
+  "question": "Is a water budget from section drawings more useful than interpolated point velocities?",
+  "method": [
+    "Use the independent tide marks and station spacing in Tables 29 and Figures 49, 55 and 56 to estimate changing section areas and integrated storage. Test conservation-based flow with the documented upland discharge against the measured point velocities, and compare downstream dye where supported. Carry a fixed-area sensitivity and report where stage range or datum prevents an exact water balance."
+  ],
+  "measured": [
+    "Require smaller timing and curve errors at the actual sites and times, reliable tidal direction, complete mass accounting and resolution stability. One successful estuarine passage or unmeasured input cannot justify a Bay model change. No date-specific fitting to downstream concentration."
+  ],
+  "results": [
+    "The integrated low-water areas were about 212 square feet at Foster, 459 at Cherry and 895 at East Marginal. The corresponding surveyed high-water estimates were 830, 1,128 and 2,429.",
+    "At Cherry in August, storage-based velocity agreed in sign with the raw meter for about 98% of common times but the mean absolute speed difference was 0.269 m/s."
+  ],
+  "limitations": [
+    "Historical 1965 tracer experiments in the lower Green–Duwamish. Compare reconstructed methods under specified input support only. Do not relabel late observations as issued forecasts or count the same river releases in two publications as separate observations. Preserve prior studies. No operational change.",
+    "Two measured river releases with shared stations. Velocities and levels include endpoint assumptions. The shapes are normalized reconstructions from plotted point measurements. Test conditions can differ substantially from a section-wide signal."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_dye.py public for a receipt check without external files."
+  ],
+  "physics": "A water budget brings in stage changes, cross-sections and an inflow assumption. It can agree on direction but move a very different volume.",
+  "prediction": "The reconstruction missed a distinct return peak and was unreliable under a second tide.",
+  "decision": "Use the volume balance as an independent diagnostic. Do not substitute it for dated current measurements.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_green_dye_20261229/sections-plan.md"
+    },
+    {
+      "label": "Longitudinal spreading",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Particle motion",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "label": "Caltech hydraulic experiment",
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md"
+    },
+    {
+      "label": "Renton datum and clock check",
+      "path": "tools/validation/bay_fischer_lab_20261229/field.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/velocities.json",
+      "label": "velocities.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-paths.json",
+      "label": "aug-paths.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-paths.json",
+      "label": "sep-paths.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/details.md",
+      "label": "details.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_score.py",
+      "label": "gd_score.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_lock.py",
+      "label": "gd_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_source.py",
+      "label": "gd_source.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_flow.py",
+      "label": "gd_flow.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_transport.py",
+      "label": "gd_transport.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/transport.md",
+      "label": "transport.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/verify_dye.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Pre-score import guard
+
+The first direct invocation of `python rims_score.py` stopped at its module import on line 9. The [read-only archive guard](history.py) at line 28 detected a mismatch between the earlier pressure model's expected resource directory and its imported working directory. The formatted import list in [rims_score.py](rims_score.py) had put the donor scoring module before the guarded setup. No measurement comparisons or numerical benchmark files were produced.
+
+Before any score, keep the original lock and source files unchanged. Run [order.py](order.py) once in the same working directory. Initialize the donor setup before importing the scoring module, require the same archive guard, verify there is no earlier result file and call only the original scoring entry point. New measurement-derived arrays must remain in the study-specific private run folder. This is a launcher fix. It changes no historical dates, solver parameters, candidates, measurement support, references or decision rule.

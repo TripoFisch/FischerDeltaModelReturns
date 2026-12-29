@@ -1,0 +1,90 @@
+{
+ "receipts": {
+  "tile-pool": {
+   "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=623803%2C4374541%2C628603%2C4379341&bboxSR=32610&size=1024%2C1024&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+   "status": 200,
+   "modified": null,
+   "retrieved": "2026-12-29T08:22:40.291706+00:00",
+   "sha256": "368577d46a3aa2c11f0cf8b7bc6e590ac45a79c0deae7478c8eb82a3bda4809f",
+   "bytes": 4176275
+  },
+  "dates-pool": {
+   "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=623803%2C4374541%2C628603%2C4379341&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+   "status": 200,
+   "modified": null,
+   "retrieved": "2026-12-29T08:22:41.661337+00:00",
+   "sha256": "39e45f91dc5d4635fab8e305acf073fb75c2690fe74ce7fd42b9af4785966077",
+   "bytes": 462
+  },
+  "tile-WQ4": {
+   "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=624670%2C4376147%2C625270%2C4376747&bboxSR=32610&size=600%2C600&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+   "status": 200,
+   "modified": null,
+   "retrieved": "2026-12-29T08:22:43.895911+00:00",
+   "sha256": "6decd20f08af5d6bf732ac522ececfb4d309ab12a747fa6a75519d8d042d4402",
+   "bytes": 1141402
+  },
+  "dates-WQ4": {
+   "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=624670%2C4376147%2C625270%2C4376747&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+   "status": 200,
+   "modified": null,
+   "retrieved": "2026-12-29T08:22:45.231968+00:00",
+   "sha256": "05add8b55233439836dd1a8b0b02e707a00b5945f8bd945aad475ae7ae3bf3a1",
+   "bytes": 302
+  },
+  "tile-WQ5": {
+   "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=627136%2C4377135%2C627736%2C4377735&bboxSR=32610&size=600%2C600&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+   "status": 200,
+   "modified": null,
+   "retrieved": "2026-12-29T08:22:47.271560+00:00",
+   "sha256": "150d492a2dd36c299361d4930bd7941dbea2dd445c14da1d40d99f5ceeb8b12c",
+   "bytes": 1205650
+  },
+  "dates-WQ5": {
+   "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=627136%2C4377135%2C627736%2C4377735&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+   "status": 200,
+   "modified": null,
+   "retrieved": "2026-12-29T08:22:48.557101+00:00",
+   "sha256": "05add8b55233439836dd1a8b0b02e707a00b5945f8bd945aad475ae7ae3bf3a1",
+   "bytes": 302
+  }
+ },
+ "flights": {
+  "pool": [
+   "m_3912128_se_10_060_20220714_20220909",
+   "m_3912128_sw_10_060_20220714_20220909",
+   "m_3912129_sw_10_060_20220714_20220909"
+  ],
+  "WQ4": [
+   "m_3912128_se_10_060_20220714_20220909"
+  ],
+  "WQ5": [
+   "m_3912128_se_10_060_20220714_20220909"
+  ]
+ },
+ "coordinates": {
+  "WQ4": {
+   "center": [
+    624969.9873049625,
+    4376446.84462689
+   ],
+   "distance_to_water_m": {
+    "-0.1": 0.5968532645981143,
+    "0": 0.5968532645981143,
+    "0.1": 9.466271598772307
+   }
+  },
+  "WQ5": {
+   "center": [
+    627435.7220641308,
+    4377435.171757191
+   ],
+   "distance_to_water_m": {
+    "-0.1": 0.39630268682281156,
+    "0": 0.39630268682281156,
+    "0.1": 0.39630268682281156
+   }
+  }
+ },
+ "separation_m": 2656.4334019624325
+}

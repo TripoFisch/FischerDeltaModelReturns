@@ -1,0 +1,160 @@
+{
+  "id": "pool-waves-interval-20261229",
+  "title": "How wide must forecast bands be in a new season?",
+  "date": "2026-12-29",
+  "phase": "River thermal pulses",
+  "status": "completed",
+  "summary": "The nominal 80% day 14 uncertainty bands missed one half or more of the new temperature means and most oxygen means.",
+  "question": "Do the signed errors measured in summer describe the uncertainty for a different water regime?",
+  "method": [
+    "Construct daily central 80% empirical intervals by lead using the earlier 2024 starts only. Keep day 14 distinct. Score the fixed estimates at every later period by coverage, width and an interval penalty. Keep overlapping days and nonoverlapping starts separate."
+  ],
+  "measured": [
+    "Require narrower intervals with maintained coverage and smaller interval score than persistence on adequate samples. Empty or narrow evidence cannot establish calibration."
+  ],
+  "results": [
+    "The 14 early 2024 launches gave day 14 widths of 2.035°C and 0.242 mg/L. On the two new periods these covered 48% and 50% for temperature, 34% and 22% for oxygen.",
+    "The day 14 interval penalty for temperature was 7.343 versus 8.136 holding in late 2024, then 9.733 versus 7.782 in late 2026. Only five independent forecasts were available in each late period."
+  ],
+  "limitations": [
+    "Feather River water quality at Thermalito Diversion Pool. Use only earlier CDEC values at 08 UTC and score the next 336 hours against later readings. May–July 2024 for initial selection, previously studied May–July 2026 for transfer and fresh August to October 2024 and 2026 dated station files for independent challenges. Exclude 2025. The input is an archive with possible revisions. Results are reconstructed forecasts, with no operational change or assessment of biological impact.",
+    "Only one to five nonoverlapping two-week starts per window. Identical zero readings at both WQ4 instruments in October 2026 make the oxygen comparison sensitive to the eligibility rule. No matching issued alternative was available."
+  ],
+  "reproduction": [
+    "Follow reproduce.md with the original pinned data and native extension. The computational replica matched the receipt. Run python -B verify_final.py public for the complete offline public record check."
+  ],
+  "physics": "Changing seasonal conditions can move the mean outside a short calibration record.",
+  "prediction": "The small empirical bands undercovered both measured quantities and did not keep a lower interval penalty.",
+  "decision": "Reject these intervals for public use and retain the calibration check.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pool_waves_20261229/interval-plan.md"
+    },
+    {
+      "label": "Dissolved oxygen column",
+      "path": "crates/fdmr-math/src/biology.rs"
+    },
+    {
+      "label": "Saturation and reaeration",
+      "path": "crates/fdmr-math/src/fate.rs"
+    },
+    {
+      "label": "Recorded station support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Original station catalog",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Earlier pool oxygen checks",
+      "path": "tools/validation/bay_feather_oxygen_20261229/README.md"
+    },
+    {
+      "label": "Prior field tracer",
+      "path": "tools/validation/bay_green_dye_20261229/README.md"
+    },
+    {
+      "label": "Dispersion laws",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Parcel movement",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/bands.json",
+      "label": "bands.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/interval-summer-2024.json",
+      "label": "interval-summer-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/interval-summer-2026.json",
+      "label": "interval-summer-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/interval-fall-2024.json",
+      "label": "interval-fall-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/interval-fall-2026.json",
+      "label": "interval-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_score.py",
+      "label": "Error and alert criteria"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_lock.py",
+      "label": "pw_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_source.py",
+      "label": "Data and clocks"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_models.py",
+      "label": "Causal forecasts"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_eval.py",
+      "label": "Launch comparisons"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

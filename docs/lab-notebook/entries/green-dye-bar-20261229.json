@@ -1,0 +1,148 @@
+{
+  "id": "green-dye-bar-20261229",
+  "title": "Could a submerged bar and its wake explain the late dye?",
+  "date": "2026-12-29",
+  "phase": "Duwamish measured reversals",
+  "status": "completed",
+  "summary": "The measured side pockets justify testing bank retention, but a uniform storage assumption gave inconsistent effects.",
+  "question": "Does a finite bank exchange time or directly resolved shear reproduce the observed arrival and long tail together?",
+  "method": [
+    "Use the author's mapped west-bank bar at Cherry and published aerial evidence of side pockets. Compare a steady longitudinal law, two mobile pathways and an explicit storage sensitivity. Bracket sampling in the fast and slow paths and compare with region averages. Keep the measured Renton side-pocket ratio as separate physical context, never a fitted requirement."
+  ],
+  "measured": [
+    "Require smaller timing and curve errors at the actual sites and times, reliable tidal direction, complete mass accounting and resolution stability. One successful estuarine passage or unmeasured input cannot justify a Bay model change. No date-specific fitting to downstream concentration."
+  ],
+  "results": [
+    "A separate 17 August sample found 130 parts per billion in a pocket and 13 in the main channel near Renton. This supports different exposures at different locations.",
+    "A bank-delay sensitivity reduced mean August curve error from 182 to 172 minutes while increasing peak error from 222 to 230. In September peak error increased from 60 to 76 minutes."
+  ],
+  "limitations": [
+    "Historical 1965 tracer experiments in the lower Green–Duwamish. Compare reconstructed methods under specified input support only. Do not relabel late observations as issued forecasts or count the same river releases in two publications as separate observations. Preserve prior studies. No operational change.",
+    "Two measured river releases with shared stations. Velocities and levels include endpoint assumptions. The shapes are normalized reconstructions from plotted point measurements. Test conditions can differ substantially from a section-wide signal."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_dye.py public for a receipt check without external files."
+  ],
+  "physics": "Lagging pockets and a sheltered bar are visible in the source study. Their fractional volume and exchange times are unknown.",
+  "prediction": "The uniform bank scenario was not stable across the two dates.",
+  "decision": "Reject a stock bank fraction. Preserve separate sampling scenarios for mapped pockets.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_green_dye_20261229/bar-plan.md"
+    },
+    {
+      "label": "Longitudinal spreading",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Particle motion",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "label": "Caltech hydraulic experiment",
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md"
+    },
+    {
+      "label": "Renton datum and clock check",
+      "path": "tools/validation/bay_fischer_lab_20261229/field.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-paths.json",
+      "label": "aug-paths.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-paths.json",
+      "label": "sep-paths.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-probing.json",
+      "label": "aug-probing.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-probing.json",
+      "label": "sep-probing.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/details.md",
+      "label": "details.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_score.py",
+      "label": "gd_score.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_lock.py",
+      "label": "gd_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_source.py",
+      "label": "gd_source.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_flow.py",
+      "label": "gd_flow.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_transport.py",
+      "label": "gd_transport.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/transport.md",
+      "label": "transport.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/verify_dye.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

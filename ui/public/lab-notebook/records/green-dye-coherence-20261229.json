@@ -1,0 +1,204 @@
+{
+  "id": "green-dye-coherence-20261229",
+  "title": "Does smoothing across individual measurements preserve local transport?",
+  "date": "2026-12-29",
+  "phase": "Duwamish measured reversals",
+  "status": "completed",
+  "summary": "The uncertainty attached to missing measurements mattered more than the mesh in several reconstructions.",
+  "question": "Can continuity and neighboring velocity information be reconciled without forcing one measurement to equal its neighbors?",
+  "method": [
+    "Treat neighboring section velocity and conservation as separate information. Compare strong and weak priors where the gauge is absent and a local response that preserves the measured velocity at active sites. Test sensitivity to wave speed, uncertainty and numerical resolution. Examine unsupported final reach."
+  ],
+  "measured": [
+    "No promotion on these dates. Require the same held-meter, direction, arrival and inclusive curve safeguards, positive volume and stable grid behavior before retaining a portable hypothesis."
+  ],
+  "results": [
+    "A gravity-wave prior gave August and inclusive September errors of 67.2 and 23.1 minutes. Halving the cell length gave 67.5 and 22.9.",
+    "Changing the placement assumption gave 44.8 and 79.0 minutes. Nine of 62 configurations exceeded a hydraulic screen and did not run tracer scoring."
+  ],
+  "limitations": [
+    "Historical 1965 tracer experiments in the lower Green–Duwamish. Compare reconstructed methods under specified input support only. Do not relabel late observations as issued forecasts or count the same river releases in two publications as separate observations. Preserve prior studies. No operational change.",
+    "Two measured river releases with shared stations. Velocities and levels include endpoint assumptions. The shapes are normalized reconstructions from plotted point measurements. Test conditions can differ substantially from a section-wide signal."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_dye.py public for a receipt check without external files."
+  ],
+  "physics": "The corrected current can become excessive when an inferred reading receives too much weight.",
+  "prediction": "A lower average at well-measured sites can hide loss of an entire weak signal.",
+  "decision": "Keep the inclusive and restricted comparisons together. Reject deployment.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_green_dye_20261229/coherence-plan.md"
+    },
+    {
+      "label": "Longitudinal spreading",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Particle motion",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "label": "Caltech hydraulic experiment",
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md"
+    },
+    {
+      "label": "Renton datum and clock check",
+      "path": "tools/validation/bay_fischer_lab_20261229/field.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/prior.md",
+      "label": "prior.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/tide.md",
+      "label": "tide.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/wave.json",
+      "label": "wave.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/tide.json",
+      "label": "tide.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_gaps.py",
+      "label": "gd_gaps.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_wave.py",
+      "label": "gd_wave.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/scope.md",
+      "label": "scope.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/projection.md",
+      "label": "projection.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_project.py",
+      "label": "gd_project.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_balance.py",
+      "label": "gd_balance.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/follow.json",
+      "label": "follow.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/checked.json",
+      "label": "checked.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-projection.json",
+      "label": "aug-projection.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-projection.json",
+      "label": "sep-projection.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-wave.json",
+      "label": "aug-wave.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-wave.json",
+      "label": "sep-wave.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/aug-meters.json",
+      "label": "aug-meters.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/sep-meters.json",
+      "label": "sep-meters.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/details.md",
+      "label": "details.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_score.py",
+      "label": "gd_score.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_lock.py",
+      "label": "gd_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_source.py",
+      "label": "gd_source.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_flow.py",
+      "label": "gd_flow.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/gd_transport.py",
+      "label": "gd_transport.py"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/transport.md",
+      "label": "transport.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_green_dye_20261229/verify_dye.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

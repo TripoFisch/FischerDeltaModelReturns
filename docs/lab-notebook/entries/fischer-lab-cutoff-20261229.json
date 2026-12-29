@@ -1,0 +1,124 @@
+{
+  "id": "fischer-lab-cutoff-20261229",
+  "title": "Do the native arrival routines end exactly at the requested time?",
+  "date": "2026-12-29",
+  "phase": "Caltech flume dispersion",
+  "status": "completed",
+  "summary": "Both native arrival helpers could count an event after an off-step end time.",
+  "question": "Do both ordinary and bank-storage arrival estimates accidentally count an event that occurs just after the window closes?",
+  "method": [
+    "A synthetic check of one routine found late times. Repeat it across both native routines, seeds, release offsets and windows, including boundary equality. Compare a minimal opt-in patch on copies of the original Rust modules, leaving code and production untouched. Check existing module tests, trace known callers and distinguish mechanism from observed production impact."
+  ],
+  "measured": [
+    "Require zero after-window accepted events, exact preservation of every in-window value at identical seed, equality allowed, and no failures in existing module tests. Make no claim about live use from an isolated synthetic case."
+  ],
+  "results": [
+    "Across 262,144 synthetic events, 2,531 ordinary and 2,559 bank-storage results were late. The opt-in patch kept all 135,212 accepted in-window times bit-for-bit and returned the unobserved marker for every late event.",
+    "All 31 isolated Rust tests passed, including exact boundary equality. Neither standard flume calculation lost an event. The additional bank-storage trial had one post-window event, which we excluded."
+  ],
+  "limitations": [
+    "Measured laboratory findings from H. B. Fischer's 1966 Caltech thesis, DOI 10.7907/8D5C-BV11. A physical scale experiment can test mechanisms under its own conditions. It cannot validate a field forecast on its own. Compare coefficients, finite-duration spreading, measured tracer support and numerical behavior separately. No copyrighted pages or images in the notebook. No operational change.",
+    "The published results were visible before selection. Some mean velocities come from tracer motion. Experiments from different publications that used the same river observations count once."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_flume.py public for a receipt check without external files."
+  ],
+  "physics": "The time check occurred before taking the last integration step. Interpolated crossings could end just beyond the limit.",
+  "prediction": "These stress-test counts do not indicate frequency in operation. The helpers serve research replays and differ from the engine's step function.",
+  "decision": "Retain the tested optional patch for review. No production module was changed.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fischer_lab_20261229/cutoff-plan.md"
+    },
+    {
+      "label": "Sturgeon dispersion functions",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Sturgeon parcel transport",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_cutoff.py",
+      "label": "fc_cutoff.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/arrival-window.patch.txt",
+      "label": "arrival-window.patch.txt"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/cutoff.json",
+      "label": "cutoff.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/strips.md",
+      "label": "strips.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_data.py",
+      "label": "fc_data.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_lock.py",
+      "label": "fc_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/source.json",
+      "label": "source.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

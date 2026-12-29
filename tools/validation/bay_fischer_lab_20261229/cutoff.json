@@ -1,0 +1,43 @@
+{
+ "versions": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "tests": [
+  "candidate::tests::a_2d_step_spreads_as_2kt_and_drifts_up_the_gradients",
+  "candidate::tests::cloud_moves_at_u_and_spreads_as_2kt",
+  "candidate::tests::dead_zone_end_states_follow_the_two_state_mass_balance",
+  "candidate::tests::dead_zone_storage_delays_a_cloud_by_beta",
+  "candidate::tests::moment_method_recovers_k_from_parcels",
+  "candidate::tests::no_dispersion_means_pure_advection",
+  "candidate::tests::reach_arrivals_lag_by_beta",
+  "candidate::tests::shear_and_lateral_mixing_spread_at_taylors_k",
+  "candidate::tests::storage_step_is_the_switch_then_a_new_place_across",
+  "dispersion::tests::change_of_moment_recovers_known_k",
+  "dispersion::tests::exact_implicit_ri_profile_matches_closed_form_integral",
+  "dispersion::tests::fickian_distance_fischer_example",
+  "dispersion::tests::fischer_k_scales_as_u_squared_w_squared",
+  "dispersion::tests::fischer_k_textbook",
+  "dispersion::tests::ri_braked_profile_matches_exponential_when_gamma_zero_and_curbs_toe_tail",
+  "dispersion::tests::shear_velocity_textbook",
+  "dispersion::tests::the_shear_profile_gives_fischers_k_by_taylors_integral",
+  "dispersion::tests::transverse_mixing_is_dengs",
+  "original::tests::a_2d_step_spreads_as_2kt_and_drifts_up_the_gradients",
+  "original::tests::cloud_moves_at_u_and_spreads_as_2kt",
+  "original::tests::dead_zone_end_states_follow_the_two_state_mass_balance",
+  "original::tests::dead_zone_storage_delays_a_cloud_by_beta",
+  "original::tests::moment_method_recovers_k_from_parcels",
+  "original::tests::no_dispersion_means_pure_advection",
+  "original::tests::reach_arrivals_lag_by_beta",
+  "original::tests::shear_and_lateral_mixing_spread_at_taylors_k",
+  "original::tests::storage_step_is_the_switch_then_a_new_place_across",
+  "rng::tests::normal_has_mean_zero_and_variance_one",
+  "rng::tests::same_seed_same_sequence",
+  "rng::tests::uniform_stays_in_range",
+  "simultaneous_replay"
+ ],
+ "counts": {
+  "events": 262144,
+  "native_late": 2531,
+  "bank_late": 2559,
+  "native_accepted_identical": 68563,
+  "bank_accepted_identical": 66649
+ }
+}

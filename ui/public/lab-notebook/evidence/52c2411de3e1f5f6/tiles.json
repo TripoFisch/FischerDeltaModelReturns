@@ -1,0 +1,80 @@
+{
+  "catalogue": "https://catalog.data.gov/dataset/naip-2022-4-band-60cm-california-c05ed",
+  "credit": "USDA National Agriculture Imagery Program 2022, distributed by the California Department of Fish and Wildlife. CC BY.",
+  "epsg": 32610,
+  "lock": "77b4f24fae59532cae01c06fa2a1c893d499e197e5f62c3e1091700f6f317d5a",
+  "maximum_bytes": {
+    "index": 256000,
+    "tile": 8000000
+  },
+  "service": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer",
+  "spacing_m": 3,
+  "views": {
+    "extra": {
+      "bounds": [
+        597873,
+        4209035,
+        601473,
+        4212635
+      ],
+      "index": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=597873%2C4209035%2C601473%2C4212635&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+      "kind": "main_dry",
+      "source": {
+        "area_m2": 2120756.7311810516,
+        "centroid_lonlat": [
+          -121.86198467934553,
+          38.03886468983651
+        ],
+        "inside_lonlat": [
+          -121.8641450378515,
+          38.039753486808245
+        ]
+      },
+      "tile": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=597873%2C4209035%2C601473%2C4212635&bboxSR=32610&imageSR=32610&size=1200%2C1200&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image"
+    },
+    "north": {
+      "bounds": [
+        593388,
+        4221030,
+        596988,
+        4224630
+      ],
+      "index": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=593388%2C4221030%2C596988%2C4224630&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+      "kind": "outside_main",
+      "source": {
+        "area_m2": 3424361.4228009414,
+        "centroid_lonlat": [
+          -121.910333583643,
+          38.151301891384335
+        ],
+        "inside_lonlat": [
+          -121.91364950996464,
+          38.14832832444796
+        ]
+      },
+      "tile": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=593388%2C4221030%2C596988%2C4224630&bboxSR=32610&imageSR=32610&size=1200%2C1200&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image"
+    },
+    "south": {
+      "bounds": [
+        584954,
+        4141738,
+        588554,
+        4145338
+      ],
+      "index": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=584954%2C4141738%2C588554%2C4145338&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+      "kind": "outside_main",
+      "source": {
+        "area_m2": 5362180.187959809,
+        "centroid_lonlat": [
+          -122.00690167552756,
+          37.43524336520962
+        ],
+        "inside_lonlat": [
+          -122.01937387320775,
+          37.43460574877458
+        ]
+      },
+      "tile": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=584954%2C4141738%2C588554%2C4145338&bboxSR=32610&imageSR=32610&size=1200%2C1200&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image"
+    }
+  }
+}

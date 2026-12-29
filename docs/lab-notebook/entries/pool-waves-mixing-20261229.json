@@ -1,0 +1,168 @@
+{
+  "id": "pool-waves-mixing-20261229",
+  "title": "Does resolved shear predict the arrival of a warm pulse?",
+  "date": "2026-12-29",
+  "phase": "River thermal pulses",
+  "status": "completed",
+  "summary": "Parcel simulations gave repeatable arrival times, but a seven-hour mean delay did not identify the best temperature history.",
+  "question": "Can the Sturgeon shear and dispersion laws outperform a single measured delay as a forecast kernel?",
+  "method": [
+    "Compare plug flow, first-passage dispersion and native parabolic shear paths over the aerial distance. Vary the assumed actively mixed depth and bed friction. Keep local intercepts separate from arriving upstream changes. Check mass, duration and uncertainty of the kernels."
+  ],
+  "measured": [
+    "On the unchanged launches compare with the held value, prior daily mean and daily repetition. For a short-lead result require lower RMSE and MAE over hours 1–6 and 7–12 at the downstream site than all three controls, with one-hour and clock safeguards on each available date group. For an operational recommendation also require lower daily and day 14 error, complete support and no extra missed or false exposure alerts. Keep both fresh periods outside selection. No comparator model without an issue-matched record."
+  ],
+  "results": [
+    "The mapped geometry yielded a nominal 26.1-hour transverse mixing time. The average resolved native arrival was 7.41 hours and ranged between 7.43 and 7.46 when changing particle count, seed or time step.",
+    "For the late 2024 and 2026 windows the locally anchored native arrival errors over 12 hours were 0.771 and 0.735°C. Bulk dispersion scored 0.707 and 0.761°C, pure delay 1.333 and 0.908°C, holding 0.623 and 0.494°C."
+  ],
+  "limitations": [
+    "Feather River water quality at Thermalito Diversion Pool. Use only earlier CDEC values at 08 UTC and score the next 336 hours against later readings. May–July 2024 for initial selection, previously studied May–July 2026 for transfer and fresh August to October 2024 and 2026 dated station files for independent challenges. Exclude 2025. The input is an archive with possible revisions. Results are reconstructed forecasts, with no operational change or assessment of biological impact.",
+    "Only one to five nonoverlapping two-week starts per window. Identical zero readings at both WQ4 instruments in October 2026 make the oxygen comparison sensitive to the eligibility rule. No matching issued alternative was available."
+  ],
+  "reproduction": [
+    "Follow reproduce.md with the original pinned data and native extension. The computational replica matched the receipt. Run python -B verify_final.py public for the complete offline public record check."
+  ],
+  "physics": "Stable numerical arrivals do not resolve the real source footprint or establish full transverse mixing over this length.",
+  "prediction": "No nominal seven-hour arrival law beat holding on both independent cases.",
+  "decision": "Keep the native timing and mass checks. Test distinct flow paths on independent dates.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pool_waves_20261229/mixing-plan.md"
+    },
+    {
+      "label": "Dissolved oxygen column",
+      "path": "crates/fdmr-math/src/biology.rs"
+    },
+    {
+      "label": "Saturation and reaeration",
+      "path": "crates/fdmr-math/src/fate.rs"
+    },
+    {
+      "label": "Recorded station support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Original station catalog",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Earlier pool oxygen checks",
+      "path": "tools/validation/bay_feather_oxygen_20261229/README.md"
+    },
+    {
+      "label": "Prior field tracer",
+      "path": "tools/validation/bay_green_dye_20261229/README.md"
+    },
+    {
+      "label": "Dispersion laws",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Parcel movement",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/arrival.json",
+      "label": "arrival.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_route.py",
+      "label": "pw_route.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/scores-summer-2024.json",
+      "label": "scores-summer-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/scores-summer-2026.json",
+      "label": "scores-summer-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/scores-fall-2024.json",
+      "label": "scores-fall-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/scores-fall-2026.json",
+      "label": "scores-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_score.py",
+      "label": "Error and alert criteria"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_lock.py",
+      "label": "pw_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_source.py",
+      "label": "Data and clocks"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_models.py",
+      "label": "Causal forecasts"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/pw_eval.py",
+      "label": "Launch comparisons"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/geometry.json",
+      "label": "geometry.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pool_waves_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

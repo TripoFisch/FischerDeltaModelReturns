@@ -1,0 +1,122 @@
+{
+  "id": "montezuma-discovery-inertia-20261229",
+  "title": "Can the moving water in two marina entrances explain a stronger tide inside?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Adding inertia to the entrances and interior cut water-level error by 6.1% with the same tide at both mouths. A plausible ten-minute delay at the unmeasured western mouth erased the advantage over the existing model.",
+  "results": [
+    "Across six 2026 windows, the observed principal tide grew 2.4% from the entrance to the interior and arrived 20.9 minutes later. Simply copying the outside gauge missed by 0.1683 ft after removal of the mean. The existing pressure relation missed by 0.1114 ft. A fully open pair increased error to 0.1418 ft.",
+    "Redistributing the same total conductance between two mouths and retaining their momentum brought error to 0.1079 ft. Including a share of interior momentum reduced it to 0.1046 ft. All six windows improved. Mean absolute error fell from 0.0915 to 0.0809 ft. Two larger moving areas also improved. The principal tide grew 3.5% but lagged by only 9.8 minutes.",
+    "With the same assumed ten-minute western delay in each model, the momentum proposal missed by 0.07321 ft versus 0.07255 ft for the existing openings. Against a static model with the same conductance distribution it still improved on all six dates. There is no measurement justifying that delay.",
+    "The first two root solvers stalled near equal heads. Measuring the unknown relative to a nearby inlet resolved the issue. All 810 conditional variants passed their numerical checks. The worst relative water imbalance was below 1.2 parts in ten billion. Repeated flat stages passed 135 additional solves."
+  ],
+  "physics": "The measured increase in tidal amplitude is consistent with finite inertia in the approaches. It does not determine the two flows or the exterior pressure difference. The distributed calculation still transmits the tide too early.",
+  "prediction": "Measured exterior levels drive these calculations after issue. They isolate the inlet response without establishing a forecast gain.",
+  "decision": "Keep the existing settings. Measure or independently constrain the western tide before using the inferred improvement. Retain all three root-solver tests for follow-up.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed after all six dates, inlet sensitivities and repeated-level tests. Unmeasured timing blocks promotion."
+    }
+  ],
+  "question": "When measured water level is imposed near one entrance, can an unfitted momentum term recover the internal tide?",
+  "method": [
+    "Drive the original storage curve with measured DBI. Compare pressure-only openings to momentum-carrying approaches, bound timing and area assumptions and check DBD independently."
+  ],
+  "measured": [
+    "Conservation, step convergence, tide level, phase and amplitude at the interior and robustness to an unknown western entrance level."
+  ],
+  "limitations": [
+    "Measured future inlet water makes this a conditional physics check. No entrance discharge was measured. A straight-line interior path is only a geometric surrogate."
+  ],
+  "reproduction": [
+    "Prepare the DBI and DBD station caches as in the paired gauge audit. In the private research guest run python -Bu discovery_tank.py build then python -Bu discovery_tank.py run and python -Bu discovery_tank_test.py.",
+    "The test checks both earlier source digests and the repeated-level control. Only the centered solve is used for the registered score table."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-plan.md"
+    },
+    {
+      "label": "Stage checks",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-gauge-support.json"
+    },
+    {
+      "label": "October preflight at original locations",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-preflight-summary.json"
+    },
+    {
+      "label": "Original arms",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-entrance-plan.md"
+    },
+    {
+      "label": "Interpretation of the sites",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-measurement.md"
+    },
+    {
+      "label": "Original bathymetry and registered route lengths",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-geometry.json"
+    },
+    {
+      "label": "Water and momentum equations",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_tank.rs"
+    },
+    {
+      "label": "Hydraulic driver and scoring",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_tank.py"
+    },
+    {
+      "label": "Failures and flat-level regression test",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_tank_test.py"
+    },
+    {
+      "label": "Compiler and unit checks",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tank-build.json"
+    },
+    {
+      "label": "First stalled solve",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tank-attempt.json"
+    },
+    {
+      "label": "Bracketed stalled solve",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tank-bracket.json"
+    },
+    {
+      "label": "Static-head regression receipt",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tank-flat.json"
+    },
+    {
+      "label": "Water budgets and timings",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tank-budgets.json"
+    },
+    {
+      "label": "Station and interval results",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tank-cases.json"
+    },
+    {
+      "label": "Sensitivity and rejection tests",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tank-review.json"
+    },
+    {
+      "label": "Pairing and sensor checks",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_check.py"
+    },
+    {
+      "label": "Endpoint request log",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-gauge-requests.json"
+    },
+    {
+      "label": "Endpoint cache builder",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_fetch.py"
+    }
+  ]
+}

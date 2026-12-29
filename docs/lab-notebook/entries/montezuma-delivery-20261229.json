@@ -1,0 +1,106 @@
+{
+  "id": "montezuma-delivery-20261229",
+  "title": "Separate salt delivery, tidal swings and sampling in the marsh",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The mapped marsh lowered mean conductivity along the middle reach. That helped in August and September and hurt in November.",
+  "results": [
+    "On November 2 the Roaring River mean error moved from −411 to −769 µS/cm. Changes in successive 25-hour means explained 114.5% of the extra squared error. Improved short-period variation offset the remaining 14.5%.",
+    "This full-window result survived changing the assumed inlet depth, shifting block boundaries, removing the most influential sample and moving the operator across the gates. On days 3–5 the explanation was stable at Roaring River and unstable at National Steel.",
+    "The turns reduced inlet volume by 1.79 million m³ and the island alone by 0.37 million. Water-weighted conductivity fell 81 µS/cm with turns and 274 with the island. Together they reduced inflow 2.21 million m³ and lowered the inlet estimate 396 µS/cm.",
+    "The same operating rule realized different radial states on 84 of 4,032 steps as pressure changed. An initial equality assertion caught this distinction. The final check records these changes."
+  ],
+  "physics": "Both simulated flow directions had lower discharge errors and higher conductivity errors at National Steel on November 2. This is consistent with a delivery problem. Gross flows and sampled conductivity cannot establish the true salt load.",
+  "prediction": "This decomposes a known replay discrepancy. No new forecast was scored.",
+  "decision": "Test realized gate commands and exchange independently. Keep the two gauge operators separate.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Identified responsive controller positions, recomputed with positions recorded and preserved both block and location comparisons."
+    }
+  ],
+  "question": "Why did the mapped marsh improve tides and worsen November conductance?",
+  "method": [
+    "Use unaltered 300-second outlet volumes and the original quarter-hour station series. Compare the four hydraulic changes on an identical support.",
+    "Separate successive 25-hour means and within-block variation twice. Check two outlet directions, National Steel flow and two sites either side of the gates."
+  ],
+  "measured": [
+    "Squared conductivity error, sensitivity to one point, simulated directional exchange and discharge timing."
+  ],
+  "limitations": [
+    "Historical replays informed the question. Conductivity is a proxy for salt and the station times do not resolve individual transport steps."
+  ],
+  "reproduction": [
+    "With the original base, bend, bank45, barct, deepct and reedct gate monitors in the isolated compute directory, run python -Bu delivery.py. The driver checks monitor signatures, observation clocks, signs and both directional sums."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/delivery-plan.md"
+    },
+    {
+      "label": "Combined experiment",
+      "path": "tools/validation/bay_montezuma_20261229/bend45-results.md"
+    },
+    {
+      "label": "Original gate output operator",
+      "path": "tools/validation/bay_montezuma_20261229/gate_cases.py"
+    },
+    {
+      "label": "Combined operators",
+      "path": "tools/validation/bay_montezuma_20261229/water45.py"
+    },
+    {
+      "label": "Pressure comparison",
+      "path": "tools/validation/bay_montezuma_20261229/pressure_results.py"
+    },
+    {
+      "label": "Original observation support",
+      "path": "tools/validation/bay_montezuma_20261229/gate-replay-plan.md"
+    },
+    {
+      "label": "Interpretation",
+      "path": "tools/validation/bay_montezuma_20261229/delivery-results.md"
+    },
+    {
+      "label": "Calculation and clocks",
+      "path": "tools/validation/bay_montezuma_20261229/delivery.py"
+    },
+    {
+      "label": "All-date ledger",
+      "path": "tools/validation/bay_montezuma_20261229/delivery-summary.json"
+    },
+    {
+      "label": "aug19 paired observations",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-delivery.json"
+    },
+    {
+      "label": "sep03 paired observations",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-delivery.json"
+    },
+    {
+      "label": "oct03 paired observations",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-delivery.json"
+    },
+    {
+      "label": "oct18 paired observations",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-delivery.json"
+    },
+    {
+      "label": "nov02 paired observations",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-delivery.json"
+    },
+    {
+      "label": "nov19 paired observations",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-delivery.json"
+    }
+  ]
+}

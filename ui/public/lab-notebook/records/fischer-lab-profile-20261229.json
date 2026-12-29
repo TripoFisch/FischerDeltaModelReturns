@@ -1,0 +1,124 @@
+{
+  "id": "fischer-lab-profile-20261229",
+  "title": "What does measured lateral shear add?",
+  "date": "2026-12-29",
+  "phase": "Caltech flume dispersion",
+  "status": "completed",
+  "summary": "The shape of the velocity distribution mattered, even at similar width and speed.",
+  "question": "Does the laboratory velocity distribution explain errors when the width and depth alone cannot?",
+  "method": [
+    "Use measured profiles or physical information about cross-section velocity variation only where actually reported. Compare depth-only diffusion, the Sturgeon default profile, a geometry-based correction and integration of resolved shear where available. Keep assumptions separate from fitted numbers."
+  ],
+  "measured": [
+    "Compare all supported trials with their original units, sign, dimensionless normalization and documented measurement uncertainty. A coefficient needs lower pooled and family errors on supported cases than the current Sturgeon comparator, without separate gains fitted to each run. Require conservation, convergence and a separate successful field check before recommending any model change. No competitor forecast claim from laboratory data."
+  ],
+  "results": [
+    "The seven sloped cases had an error factor of 1.89 using native parabolic shear, 1.59 using measured variance times mixing time, and 1.17 using integration of measured velocity contours.",
+    "The original author's full integration gave 1.14. Forcing the scan reconstruction to reproduce total measured variance improved neither the typical steady estimate nor the smooth-bank result."
+  ],
+  "limitations": [
+    "Measured laboratory findings from H. B. Fischer's 1966 Caltech thesis, DOI 10.7907/8D5C-BV11. A physical scale experiment can test mechanisms under its own conditions. It cannot validate a field forecast on its own. Compare coefficients, finite-duration spreading, measured tracer support and numerical behavior separately. No copyrighted pages or images in the notebook. No operational change.",
+    "The published results were visible before selection. Some mean velocities come from tracer motion. Experiments from different publications that used the same river observations count once."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_flume.py public for a receipt check without external files."
+  ],
+  "physics": "Spatial arrangement and slow-water connectivity matter in addition to variance.",
+  "prediction": "The velocity-constrained steady result gave a factor of 1.32. The later pulse result needs separate interpretation.",
+  "decision": "Test measured profiles selectively before replacing bulk coefficients.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fischer_lab_20261229/profile-plan.md"
+    },
+    {
+      "label": "Sturgeon dispersion functions",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Sturgeon parcel transport",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/isovels.json",
+      "label": "isovels.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_model.py",
+      "label": "fc_model.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_trace.py",
+      "label": "fc_trace.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/factors.json",
+      "label": "factors.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/strips.md",
+      "label": "strips.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_data.py",
+      "label": "fc_data.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_lock.py",
+      "label": "fc_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/source.json",
+      "label": "source.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

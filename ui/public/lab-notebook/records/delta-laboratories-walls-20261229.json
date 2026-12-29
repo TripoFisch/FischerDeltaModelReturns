@@ -1,0 +1,82 @@
+{
+  "id": "delta-laboratories-walls-20261229",
+  "title": "Is the observed separation in a microtidal river consistent with a constant resistance law?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Wall friction improves the two larger flows but does not repair all steady interfaces.",
+  "question": "Vertical-wall resistance and interfacial friction enter the steady salt profile in different ways. A hydrostatic bound can test how far they take us.",
+  "method": [
+    "Retain the full geometry and add wall resistance with the published 0.025 Manning n on the two sides of the freshwater layer. Compare the two-interface law with and without wall friction, free exchange without friction and factor-of-four drag stress. Account for all published measurement locations, including points beyond the predicted limit. Distinguish the authors’ per-flow calibrated settings from the unfitted calculations. Do not infer transport through the interface or score unobserved locations."
+  ],
+  "measured": [
+    "Check units and the critical section, warn on study-specific calibration and reject unphysical lengths or invented depths past a dry front. Test target support, non-monotonic depth, step refinement and stage sensitivity. Record the simplest treatment first. Require evidence independent of these three observed states before transfer."
+  ],
+  "results": [
+    "Adding sides to the common 0.001 interface law changed absolute elevation errors from 5.1 to 5.6, 11.4 to 9.8, and 18.2 to 16.6 cm. The highest-flow bed intersection moved from 361.5 to 337.5 m.",
+    "At 0.004 with walls the high-flow error was 13.0 cm while the low-flow error reached 25.4 cm. At 0.00025 the low-flow computation with walls reached only nine measured locations. These settings cannot be ranked by error on surviving rows alone.",
+    "The source fitted different factors by flow. We have no independent stage series to distinguish interface drag from errors in the rectangular section."
+  ],
+  "limitations": [
+    "These are field observations digitized from a figure. Chainages, elevations, surface widths, discharge precision and vertical support constrain any comparison. A reported endpoint is only the calculated support limit.",
+    "The Rječina comparison uses an earlier paper and its three already visible cases. The bed and surface width are approximate. The free surface is a plotted scenario boundary, not an independently recovered observation. Retain these as mechanisms, not validation against a held-out deployment."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The stationary bottom layer contributes no bed work in this idealization. Transfer of momentum to the banks still changes upper-layer head loss.",
+  "prediction": "Controls fail in different places and added drag trades off accuracy among flows.",
+  "decision": "Retain the separate wall and interface terms as diagnostics. Do not fit a new Delta law from these three profiles.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-walls-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Method and sources",
+      "path": "tools/validation/bay_reaches_20261229/rijeka.md"
+    },
+    {
+      "label": "Section model",
+      "path": "tools/validation/bay_reaches_20261229/rijeka.py"
+    },
+    {
+      "label": "Interface observations",
+      "path": "tools/validation/bay_reaches_20261229/rijeka-readings.csv"
+    },
+    {
+      "label": "All geometric and flow cases",
+      "path": "tools/validation/bay_reaches_20261229/rijeka-geometry.csv"
+    },
+    {
+      "label": "Matched support",
+      "path": "tools/validation/bay_reaches_20261229/rijeka-match.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

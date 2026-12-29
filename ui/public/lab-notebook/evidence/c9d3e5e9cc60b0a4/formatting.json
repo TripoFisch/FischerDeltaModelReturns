@@ -1,0 +1,127 @@
+{
+ "scripts": {
+  "pw_follow.py": {
+   "delivered": "6bd9fdc624b74bdbf4c4d1737a923201065b23eeb38c180a5617b93fcd13a80c",
+   "original_slices": [
+    [
+     3,
+     4,
+     []
+    ],
+    [
+     5,
+     6,
+     [
+      "from pw_lock import transfer, hashes\n",
+      "from pw_source import HERE, SETS, read, save\n"
+     ]
+    ],
+    [
+     7,
+     8,
+     []
+    ],
+    [
+     9,
+     10,
+     []
+    ],
+    [
+     46,
+     49,
+     [
+      "    assert frozen[\"files\"] == hashes(NAMES)\n"
+     ]
+    ]
+   ]
+  },
+  "pw_guard.py": {
+   "delivered": "8e369ad9fbd830b8b8c0f1b334d3cd7bbec19247bd23be73c81a241f2679cf46",
+   "original_slices": [
+    [
+     3,
+     4,
+     [
+      "from pw_unpaired import telemetry\n",
+      "from pw_source import iso, H, DAY, read\n",
+      "from pw_models import controls, pulse, CONTROLS\n",
+      "from pw_score import timing, warning, maximum_run, summary\n"
+     ]
+    ],
+    [
+     5,
+     9,
+     []
+    ],
+    [
+     78,
+     79,
+     [
+      "        def sqdiff(name):\n"
+     ]
+    ]
+   ]
+  },
+  "pw_shift.py": {
+   "delivered": "d63feeedf95a790d4f5ab076f5bfdebb108d6a58ee942643e80f8646c5eaa303",
+   "original_slices": [
+    [
+     3,
+     6,
+     []
+    ],
+    [
+     7,
+     7,
+     [
+      "from pw_models import forecasts, saturation, CONTROLS\n",
+      "from pw_score import timing, events\n"
+     ]
+    ]
+   ]
+  },
+  "pw_unpaired.py": {
+   "delivered": "464426856ac8f900149f9cf4a2da0d3a3a5ed4312cab7b149d5de0f75df52726",
+   "original_slices": [
+    [
+     2,
+     3,
+     []
+    ],
+    [
+     5,
+     6,
+     [
+      "import json\n"
+     ]
+    ],
+    [
+     7,
+     8,
+     []
+    ],
+    [
+     84,
+     85,
+     [
+      "            def record(k):\n"
+     ]
+    ],
+    [
+     92,
+     93,
+     [
+      "            def raw(k):\n"
+     ]
+    ]
+   ]
+  }
+ },
+ "results": {
+  "gap-summer-2024.json": "50907a0960514b6922a3787aaf28983539bb8aca28fcc4a555b6105e52900daa",
+  "gap-summer-2026.json": "0cbf277ea82613725d0c63bf58a84da07ccad8f73f41cf6f8249611f4258d687",
+  "gap-fall-2024.json": "f6d9b5c1bcade83dc52907197d5edb778f2825278ca765575227bb9a07947b81",
+  "gap-fall-2026.json": "daa35c275172aff65a2fa59bba2976fac4b39a5faafc2c83634f1305d92c501a",
+  "recovery.json": "e3cd34d5dedf3f54cf61ec77076f349d0a552cdae9800d3b41bc6d6e37104ef6"
+ }
+}

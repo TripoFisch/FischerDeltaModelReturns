@@ -1,0 +1,113 @@
+{
+  "id": "montezuma-discovery-route-20261229",
+  "title": "Do Discovery Bay’s two entrances reach the same water?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "DBI and DBD are on different arms. DBD is reached through the western entrance, followed by about 3.07 km through connected canals. A common instantaneous water surface misses that route.",
+  "results": [
+    "Mapped western and eastern areas are 1.255 and 0.635 km². The map’s other two waters are Willow Lake and Lido Bay. The levee map distinguishes Willow Lake and the residential bays. Aerial evidence cannot exclude pipes or operating controls.",
+    "The public instrument locations are 8.1 m from the western polygon at DBD and 11.1 m from the eastern one at DBI. The connected route to DBD after the western entrance measured 3.062–3.070 km at three raster sizes. An initial guess that the small eastern gap identified the entrance of Lido Bay failed the location check.",
+    "At the midpoint by channel length, 37.22% of western area lies toward the entrance. The modeled volume corresponding to these areas is unknown."
+  ],
+  "physics": "A separate western tidal response has physical support. The residential areas can also exchange through controlled circulation. The evidence cannot establish specific discharges or independent lake volumes.",
+  "prediction": "This is a route and measurement audit without a forecast test.",
+  "decision": "Test western storage separately, preserve the original total water and disclose the treatment of unresolved lakes. Use no new operational pathway.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed after checking full map objects and five path alternatives. Corrected the Lido Bay location."
+    }
+  ],
+  "question": "Does the tidal route to the station pass through the eastern mouth, the western one or a common water body?",
+  "method": [
+    "Separate the four mapped polygons using dated orthophotography and the district levee map. Trace surface-water paths and account for the implied amount of tidal storage in each."
+  ],
+  "measured": [
+    "Arm and station distances, connected path lengths, storage area fractions and mapping uncertainty."
+  ],
+  "limitations": [
+    "OpenStreetMap shorelines do not measure depth or permission to navigate. A levee description does not establish siphon operation."
+  ],
+  "reproduction": [
+    "Verify the four map receipts and run discovery_lagoon_basins.py, then discovery_route.py. The second driver compiles and tests its isolated path solver.",
+    "The mapped paths use projected coordinates in metres. The district map is linked through the district website and omitted from the copied material."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route-plan.md"
+    },
+    {
+      "label": "Agency image retrieval",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_lagoon_photos.py"
+    },
+    {
+      "label": "Orthorectified windows",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-lagoon-photos.json"
+    },
+    {
+      "label": "USDA NAIP 2022 overview",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-lagoon.png"
+    },
+    {
+      "label": "USDA NAIP 2022 interior",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inner.png"
+    },
+    {
+      "label": "Copernicus Sentinel-2 extract",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-sentinel.png"
+    },
+    {
+      "label": "Primary geometry and district sources",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_lagoon_sources.py"
+    },
+    {
+      "label": "Object identifiers and digests",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-lagoon-sources.json"
+    },
+    {
+      "label": "Entrance geometry",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-geometry.json"
+    },
+    {
+      "label": "Original stage locations",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-gauge-support.json"
+    },
+    {
+      "label": "Model and site description",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-geometry.md"
+    },
+    {
+      "label": "Route interpretation and corrected gap",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Basin and display checks",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_lagoon_basins.py"
+    },
+    {
+      "label": "Mapped basin comparison",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-lagoon-basins.json"
+    },
+    {
+      "label": "Wet-raster driver",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_route.py"
+    },
+    {
+      "label": "Path and allocation solver",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_route.rs"
+    },
+    {
+      "label": "Path, resolution and unit checks",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route-map.json"
+    }
+  ]
+}

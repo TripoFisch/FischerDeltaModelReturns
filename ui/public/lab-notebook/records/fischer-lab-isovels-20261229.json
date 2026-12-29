@@ -1,0 +1,124 @@
+{
+  "id": "fischer-lab-isovels-20261229",
+  "title": "Can a few measured velocity sections reproduce the full integration?",
+  "date": "2026-12-29",
+  "phase": "Caltech flume dispersion",
+  "status": "completed",
+  "summary": "Tracing the measured speed contours recovered the rough-bank pattern better than the smooth one.",
+  "question": "How sensitive are the slope results to the spatial pattern of shear and mixing at the margins?",
+  "method": [
+    "Estimate lateral velocity bands from measured contour diagrams in Figures 21a and 39a–44a. Approximate their local depth, vertical mean velocity, the rough porous margin and its uncertain width. Compute the steady dispersion integral in symmetric strips, vary the mesh and pore convention, and compare with the published integral and tracer estimates separately."
+  ],
+  "measured": [
+    "Require low reproduction discrepancy and a directional gain across both smooth and rough banks before suggesting a repeat study at field scale. A traced diagram has substantial spatial uncertainty."
+  ],
+  "results": [
+    "The reconstructed 3000 result was 3,767 cm²/s against the historical integration of 3,711. The smooth 3300 reconstruction gave 369 against the author's 203.",
+    "At 3000 changing pore fraction from 10% to 30% shifted the estimate from 3,224 to 4,350. Raising the number of strips per half from 64 to 256 shifted the main estimate by only 3 cm²/s."
+  ],
+  "limitations": [
+    "Measured laboratory findings from H. B. Fischer's 1966 Caltech thesis, DOI 10.7907/8D5C-BV11. A physical scale experiment can test mechanisms under its own conditions. It cannot validate a field forecast on its own. Compare coefficients, finite-duration spreading, measured tracer support and numerical behavior separately. No copyrighted pages or images in the notebook. No operational change.",
+    "The published results were visible before selection. Some mean velocities come from tracer motion. Experiments from different publications that used the same river observations count once."
+  ],
+  "reproduction": [
+    "Use the pinned Caltech scan, matching native extension and isolated offline replay in reproduce.md. Run python -B verify_flume.py public for a receipt check without external files."
+  ],
+  "physics": "Where rock constrains exchange, effective water area has a measurable influence. Scanned contours resolve near-wall shear imperfectly.",
+  "prediction": "Historical calculations were not reproduced exactly and are not independent validation observations.",
+  "decision": "Use the sensitivity range and obtain measured velocities before transferring the rule.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fischer_lab_20261229/isovels-plan.md"
+    },
+    {
+      "label": "Sturgeon dispersion functions",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Sturgeon parcel transport",
+      "path": "crates/fdmr-math/src/parcel.rs"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_trace.py",
+      "label": "fc_trace.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_model.py",
+      "label": "fc_model.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/isovels.json",
+      "label": "isovels.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/sensitivity.json",
+      "label": "sensitivity.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/strips.md",
+      "label": "strips.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_data.py",
+      "label": "fc_data.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/fc_lock.py",
+      "label": "fc_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/source.json",
+      "label": "source.json"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_fischer_lab_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}
