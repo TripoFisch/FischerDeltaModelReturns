@@ -1,0 +1,81 @@
+{
+  "id": "wake-transport-second-20261229",
+  "title": "Do the new physical hypotheses work in a second flume run with a different forcing?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The faster record lacks two of the required frames. The planned complete-clock test stopped before comparing velocity.",
+  "question": "Does the ranking of the column and horizontal transport options survive a different experiment?",
+  "method": [
+    "Before inspecting velocities, reserve UWA Run21_G0_dt1.0_de0.10_ne5_velocity.nc as the comparison. Apply the same donor, constrained 24-volume, molecular and neutral methods as Run24. Use the file’s own coordinate system, recorded period, depth, forcing, frame interval and viscosity inferred from the Reynolds number. Restrict this test to all common complete columns outside the cylinder and keep image weights at least 0.9 as a sensitivity. Divide observed levels by thickness. Use the first half for initialization and assess the last half. Require a regular clock or keep the failed coverage record. No exclusions based on which experiment wins."
+  ],
+  "measured": [
+    "Compare the common measured column mean with no vertical difference, the previous drag and the same confined diffusion column at the same clock. For each law retain lower-minus-mean RMS error, signed opposing-flow hits and false alarms at 2%, 5% and 10% of imposed speed, and unique matched turns with unmatched turns charged one quarter cycle. Primary threshold 5%. Keep the 0.5 to 1.5 diameter annulus separate from the more distant fluid. Check the high image-weight subset. Require lower error, no detection losses, no extra false alarms and no worse penalized timing in either direction in both zones, mean constraint to 1e−12 m/s, finite flow and stable refinement before carrying a law forward. No deployment."
+  ],
+  "results": [
+    "The registered archive member contains 685 timestamps spanning seconds 0 through 686. The pairs 14 to 16 and 40 to 42 each omit one second.",
+    "The exact selected file was 241,699,284 bytes. Its digest and archive receipt are preserved."
+  ],
+  "limitations": [
+    "No synthetic frames were introduced.",
+    "The same UWA research group and apparatus collected this separate physical record. A second run is not a second estuary. Keep Run09 untouched. Do not infer density contributions or use measured vertical shear as forcing."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A model forced at an assumed constant one-second cadence would misplace the pressure acceleration across both gaps.",
+  "prediction": "There is no score under the original regular-clock requirement.",
+  "decision": "Stop the original test. Register a new start after the second gap while keeping the original verification dates.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_wake_transport_20261229/wake-transport-second-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_wake_transport_20261229/reproduce.md"
+    },
+    {
+      "label": "get second",
+      "path": "tools/validation/bay_wake_transport_20261229/get_second.py"
+    },
+    {
+      "label": "run21 source",
+      "path": "tools/validation/bay_wake_transport_20261229/run21-source.json"
+    },
+    {
+      "label": "run21 clock",
+      "path": "tools/validation/bay_wake_transport_20261229/run21-clock.json"
+    },
+    {
+      "label": "flow",
+      "path": "tools/validation/bay_wake_transport_20261229/flow.py"
+    },
+    {
+      "label": "transport",
+      "path": "tools/validation/bay_wake_transport_20261229/transport.cpp.txt"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_current_transfer_20261229/wake.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_current_transfer_20261229/reproduce.md"
+    }
+  ]
+}

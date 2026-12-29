@@ -1,0 +1,135 @@
+{
+  "id": "island-return-sampling-20261229",
+  "title": "Can old pump samples predict later observations at the same outlet?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "Later observations test whether the earlier pump range can be used as a hard physical limit. Each year was predicted from earlier years only.",
+  "results": [
+    "Upper Jones had 21 tests over 4 outlet-years, of which 0 days fell outside all previous samples. Mean absolute errors in µS/cm were 129.93 using the annual center, 118.17 with seasonal estimates and 138.76 holding the last pre-year reading. The seasonal history was sufficient for 14 tests.",
+    "Pescadero at node 169 had 46 tests over 7 outlet-years, of which 4 days fell outside all previous samples. Mean absolute errors in µS/cm were 484.16 using the annual center, 479.89 with seasonal estimates and 484.16 holding the last pre-year reading. The seasonal history was sufficient for 18 tests.",
+    "The combined check had 67 tests over 11 outlet-years, of which 4 days fell outside all previous samples. Mean absolute errors in µS/cm were 373.13 using the annual center, 366.51 with seasonal estimates and 375.90 holding the last pre-year reading. The seasonal history was sufficient for 32 tests.",
+    "Across all eligible pump days, root mean square errors were 503.99, 492.84 and 495.87 µS/cm in the same order.",
+    "Only these two outlets had sufficient repeat coverage for the rolling test. Upper Jones tests spanned 1991–94 and Pescadero tests spanned 1991–97."
+  ],
+  "physics": "The full historical range depends on the particular sampled years and pumping conditions. Unobserved tails cannot be ruled out.",
+  "prediction": "This tests historical return-water chemistry at the pumps. Repeated readings are correlated and these field periods predate present operations.",
+  "decision": "Treat the sample range as a diagnostic. Do not replace modern concentrations on that basis.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked historical outlet predictions by rolling annual cutoff."
+    }
+  ],
+  "question": "How often do later observations exceed the range used to limit drain concentrations?",
+  "method": [
+    "Use the historical field observations as a rolling annual test of the fixed rules, separate from the Delta replays."
+  ],
+  "measured": [
+    "Absolute error, root mean square error and range coverage on the same historical samples."
+  ],
+  "limitations": [
+    "Monitoring dates are sparse and repeated dates within each site and year are correlated. Historical support cannot establish present concentration."
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "reproduction": [
+    "Run the accompanying source study scripts from the guide against trusted experimental histories. Verify the compact evidence independently."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_island_return_20261229/sampling-plan.md"
+    },
+    {
+      "label": "Earlier drainage comparison",
+      "path": "tools/validation/bay_drain_history_20261229/reproduce.md"
+    },
+    {
+      "label": "Prior water and salt study",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "Island sampling review",
+      "path": "tools/validation/land_drains/land_salt_191.md"
+    },
+    {
+      "label": "Discovery Bay map evidence",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Field location rules",
+      "path": "tools/validation/bay_island_return_20261229/envelope-plan.md"
+    },
+    {
+      "label": "island.py",
+      "path": "tools/validation/bay_island_return_20261229/island.py"
+    },
+    {
+      "label": "variants.py",
+      "path": "tools/validation/bay_island_return_20261229/variants.py"
+    },
+    {
+      "label": "limits.py",
+      "path": "tools/validation/bay_island_return_20261229/limits.py"
+    },
+    {
+      "label": "lag store.py",
+      "path": "tools/validation/bay_island_return_20261229/lag_store.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_island_return_20261229/verify.py"
+    },
+    {
+      "label": "pump.py",
+      "path": "tools/validation/bay_island_return_20261229/pump.py"
+    },
+    {
+      "label": "earlier.py",
+      "path": "tools/validation/bay_island_return_20261229/earlier.py"
+    },
+    {
+      "label": "aerial.py",
+      "path": "tools/validation/bay_island_return_20261229/aerial.py"
+    },
+    {
+      "label": "field check.py",
+      "path": "tools/validation/bay_island_return_20261229/field_check.py"
+    },
+    {
+      "label": "support.json",
+      "path": "tools/validation/bay_island_return_20261229/support.json"
+    },
+    {
+      "label": "pumps.json",
+      "path": "tools/validation/bay_island_return_20261229/pumps.json"
+    },
+    {
+      "label": "survey.md",
+      "path": "tools/validation/bay_island_return_20261229/survey.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_island_return_20261229/receipts.json"
+    },
+    {
+      "label": "units.py",
+      "path": "tools/validation/bay_island_return_20261229/units.py"
+    },
+    {
+      "label": "field check.json",
+      "path": "tools/validation/bay_island_return_20261229/field-check.json"
+    }
+  ]
+}

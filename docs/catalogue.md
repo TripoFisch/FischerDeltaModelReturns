@@ -778,6 +778,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_flood_20261227/martinez-vertical-support-plan.md`](../tools/validation/bay_flood_20261227/martinez-vertical-support-plan.md)
 - [`tools/validation/bay_flood_20261227/martinez-water-phase-plan.md`](../tools/validation/bay_flood_20261227/martinez-water-phase-plan.md)
 
+## Validation archive / bay_forecast_layers_20261229
+
+- [`tools/validation/bay_forecast_layers_20261229/README.md`](../tools/validation/bay_forecast_layers_20261229/README.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-advection-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-advection-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-analog-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-analog-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-baseline-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-baseline-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-constituents-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-constituents-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-cutoff-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-cutoff-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-distortion-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-distortion-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-drivers-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-drivers-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-hybrid-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-hybrid-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-residual-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-residual-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-river-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-river-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/forecast-layers-sky-plan.md`](../tools/validation/bay_forecast_layers_20261229/forecast-layers-sky-plan.md)
+- [`tools/validation/bay_forecast_layers_20261229/reproduce.md`](../tools/validation/bay_forecast_layers_20261229/reproduce.md)
+
 ## Validation archive / bay_fork_pressure_20261228
 
 - [`tools/validation/bay_fork_pressure_20261228/README.md`](../tools/validation/bay_fork_pressure_20261228/README.md)
@@ -1330,6 +1346,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_intertidal_20261229/intertidal-wetlands-plan.md`](../tools/validation/bay_intertidal_20261229/intertidal-wetlands-plan.md)
 - [`tools/validation/bay_intertidal_20261229/reproduce.md`](../tools/validation/bay_intertidal_20261229/reproduce.md)
 - [`tools/validation/bay_intertidal_20261229/stations.md`](../tools/validation/bay_intertidal_20261229/stations.md)
+
+## Validation archive / bay_island_return_20261229
+
+- [`tools/validation/bay_island_return_20261229/envelope-plan.md`](../tools/validation/bay_island_return_20261229/envelope-plan.md)
+- [`tools/validation/bay_island_return_20261229/isolate-plan.md`](../tools/validation/bay_island_return_20261229/isolate-plan.md)
+- [`tools/validation/bay_island_return_20261229/lag-plan.md`](../tools/validation/bay_island_return_20261229/lag-plan.md)
+- [`tools/validation/bay_island_return_20261229/limits-plan.md`](../tools/validation/bay_island_return_20261229/limits-plan.md)
+- [`tools/validation/bay_island_return_20261229/pumps-plan.md`](../tools/validation/bay_island_return_20261229/pumps-plan.md)
+- [`tools/validation/bay_island_return_20261229/reproduce.md`](../tools/validation/bay_island_return_20261229/reproduce.md)
+- [`tools/validation/bay_island_return_20261229/sampling-plan.md`](../tools/validation/bay_island_return_20261229/sampling-plan.md)
+- [`tools/validation/bay_island_return_20261229/shared-plan.md`](../tools/validation/bay_island_return_20261229/shared-plan.md)
+- [`tools/validation/bay_island_return_20261229/storage-plan.md`](../tools/validation/bay_island_return_20261229/storage-plan.md)
+- [`tools/validation/bay_island_return_20261229/survey.md`](../tools/validation/bay_island_return_20261229/survey.md)
+- [`tools/validation/bay_island_return_20261229/underflow-plan.md`](../tools/validation/bay_island_return_20261229/underflow-plan.md)
 
 ## Validation archive / bay_keswick_orders_20261229
 
@@ -3159,6 +3189,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_tributary_route_20261229/spread-plan.md`](../tools/validation/bay_tributary_route_20261229/spread-plan.md)
 - [`tools/validation/bay_tributary_route_20261229/transfer-plan.md`](../tools/validation/bay_tributary_route_20261229/transfer-plan.md)
 - [`tools/validation/bay_tributary_route_20261229/transfer-summary.md`](../tools/validation/bay_tributary_route_20261229/transfer-summary.md)
+
+## Validation archive / bay_wake_transport_20261229
+
+- [`tools/validation/bay_wake_transport_20261229/reproduce.md`](../tools/validation/bay_wake_transport_20261229/reproduce.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-continuity-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-continuity-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-edge-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-edge-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-impedance-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-impedance-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-long-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-long-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-mean-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-mean-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-restart-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-restart-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-second-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-second-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-shear-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-shear-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-sky-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-sky-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-slack-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-slack-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-split-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-split-plan.md)
+- [`tools/validation/bay_wake_transport_20261229/wake-transport-wave-plan.md`](../tools/validation/bay_wake_transport_20261229/wake-transport-wave-plan.md)
 
 ## Validation archive / bay_west_delta_20261228
 

@@ -1,0 +1,149 @@
+{
+  "id": "island-return-shared-20261229",
+  "title": "Could a shared drainage canal redistribute salt between paired model outlets?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "Only Upper Jones met the geographic and sampling conditions for testing a shared source. The new concentrations preserve the island's total modeled load.",
+  "results": [
+    "Full sharing changed mean error from 433.93 to 433.94 µS/cm on 233 scored periods. 100 improved and 0 deteriorated by more than 5%. Across seven overlapping lead windows, 6 exceeded that loss limit. The eight withheld sites averaged 818.54 against 818.71 previously.",
+    "Shared only after a discrepancy changed mean error from 433.93 to 433.94 µS/cm on 233 scored periods. 100 improved and 0 deteriorated by more than 5%. Across seven overlapping lead windows, 6 exceeded that loss limit. The eight withheld sites averaged 818.54 against 818.71 previously.",
+    "Smallest feasible mixing fraction changed mean error from 433.93 to 433.94 µS/cm on 233 scored periods. 100 improved and 0 deteriorated by more than 5%. Across seven overlapping lead windows, 6 exceeded that loss limit. The eight withheld sites averaged 818.54 against 818.71 previously.",
+    "Middle River moved from 53.24 to 51.90, 51.90, 51.90 µS/cm. Bacon Island moved from 94.25 to 94.23, 94.23, 94.23 µS/cm. Grant Line East moved from 134.42 to 134.42, 134.42, 134.42 µS/cm. Grant Line Canal moved from 132.06 to 132.21, 132.21, 132.21 µS/cm. These numbers follow the order above. At Middle River and Bacon Island, holding averaged 24.98 and 48.21 respectively.",
+    "Before these changes Sturgeon beat the last reading at 96 of 231 periods and DSM2 QUAL at 14 of 21. Paired error was 853.08 against QUAL at 859.41 µS/cm. Full sharing gave 96 wins over holding and 14 against QUAL, with paired mean error 852.66 µS/cm. Shared only after a discrepancy gave 96 wins over holding and 14 against QUAL, with paired mean error 852.66 µS/cm. Smallest feasible mixing fraction gave 96 wins over holding and 14 against QUAL, with paired mean error 852.66 µS/cm.",
+    "The greatest relative discrepancy in flow times conductivity at any tested step was 1.96e-16. These are tests on one mapped pair even though site selection was automatic.",
+    "All six launches gave identical station arrays across the three rules. One rule could not bring both outlets back inside the measured limits by partial mixing, so it reached the full-sharing limit. The six large losses included an October 18 start at VCU where days three to five rose from 66.23 to 70.74 µS/cm."
+  ],
+  "physics": "Mixing water quality from a common island canal changes where the load arrives without changing the flow at either outlet. A single reported district pumping station does not establish mixing or justify moving either return.",
+  "prediction": "There is only one qualifying pair in the data. The physical rule needs independent outfall observations before operational use.",
+  "decision": "Do not change the deployed drainage fields. Keep chemistry and routing separate until both are supported.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked the three per-island sharing limits at all six development starts."
+    }
+  ],
+  "question": "Can a common concentration at outlets serving the same island improve the network while conserving local loading?",
+  "method": [
+    "Compare complete mixing, mixing only under a corroborated discrepancy and the minimum supported amount of mixing."
+  ],
+  "measured": [
+    "Per-island mass proxy checks and all matched field comparisons."
+  ],
+  "limitations": [
+    "A shared drainage network does not guarantee complete mixing or that two nominal outlets remain active."
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "reproduction": [
+    "Run the accompanying source study scripts from the guide against trusted experimental histories. Verify the compact evidence independently."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_island_return_20261229/shared-plan.md"
+    },
+    {
+      "label": "Earlier drainage comparison",
+      "path": "tools/validation/bay_drain_history_20261229/reproduce.md"
+    },
+    {
+      "label": "Prior water and salt study",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "Island sampling review",
+      "path": "tools/validation/land_drains/land_salt_191.md"
+    },
+    {
+      "label": "Discovery Bay map evidence",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Hydraulic control",
+      "path": "tools/validation/bay_island_return_20261229/isolate-plan.md"
+    },
+    {
+      "label": "Location rules",
+      "path": "tools/validation/bay_island_return_20261229/envelope-plan.md"
+    },
+    {
+      "label": "island.py",
+      "path": "tools/validation/bay_island_return_20261229/island.py"
+    },
+    {
+      "label": "variants.py",
+      "path": "tools/validation/bay_island_return_20261229/variants.py"
+    },
+    {
+      "label": "limits.py",
+      "path": "tools/validation/bay_island_return_20261229/limits.py"
+    },
+    {
+      "label": "lag store.py",
+      "path": "tools/validation/bay_island_return_20261229/lag_store.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_island_return_20261229/verify.py"
+    },
+    {
+      "label": "pump.py",
+      "path": "tools/validation/bay_island_return_20261229/pump.py"
+    },
+    {
+      "label": "earlier.py",
+      "path": "tools/validation/bay_island_return_20261229/earlier.py"
+    },
+    {
+      "label": "aerial.py",
+      "path": "tools/validation/bay_island_return_20261229/aerial.py"
+    },
+    {
+      "label": "field check.py",
+      "path": "tools/validation/bay_island_return_20261229/field_check.py"
+    },
+    {
+      "label": "support.json",
+      "path": "tools/validation/bay_island_return_20261229/support.json"
+    },
+    {
+      "label": "pumps.json",
+      "path": "tools/validation/bay_island_return_20261229/pumps.json"
+    },
+    {
+      "label": "survey.md",
+      "path": "tools/validation/bay_island_return_20261229/survey.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_island_return_20261229/receipts.json"
+    },
+    {
+      "label": "units.py",
+      "path": "tools/validation/bay_island_return_20261229/units.py"
+    },
+    {
+      "label": "trial records.json",
+      "path": "tools/validation/bay_island_return_20261229/trial-records.json"
+    },
+    {
+      "label": "trial summary.json",
+      "path": "tools/validation/bay_island_return_20261229/trial-summary.json"
+    },
+    {
+      "label": "response.json",
+      "path": "tools/validation/bay_island_return_20261229/response.json"
+    }
+  ]
+}

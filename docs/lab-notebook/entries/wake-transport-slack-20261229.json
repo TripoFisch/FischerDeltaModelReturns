@@ -1,0 +1,97 @@
+{
+  "id": "wake-transport-slack-20261229",
+  "title": "Can we improve turn forecasts by giving the approach to slack greater weight?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Giving more weight to slack water found additional opposing flows but lost peak-speed accuracy at some stations.",
+  "question": "Does velocity error at peak flow dominate the regression enough to hurt slack timing?",
+  "method": [
+    "Repeat the astronomical local stress estimate using a weighted fit. Weight each squared residual by 1/(u²+s²), with u the first fitted mean and s either the prior mean fit RMS residual or the prior RMS half-split. Also test fitting the unweighted astronomical design with friction calculated once again from its first prediction and the original quadrature. Use only earlier measurements to choose scales."
+  ],
+  "measured": [
+    "Score each instrument and their equal-weight average against holding steady, the seven-frequency forecast and its agreement correction. Keep presence and direction of opposing layers, false calls, both turn directions with 90-minute misses, week and day-14 RMS velocity. Require no losses above 5%, lower mean error and final-day error, no timing, hit or false-call losses and improvement over holding at all sites for further testing. Check full rank, conditioning and exact layer reconstruction. No promotion from these periods alone."
+  ],
+  "results": [
+    "Using the earlier mean fit error as scale found 621 opposing readings including 619 correctly oriented, with 669 false calls. Flood timing improved to 12.09 minutes and ebb scored 14.94. Overall error was 13.41 cm/s and the largest station loss versus seven harmonics was 33.6%.",
+    "The shear scale gave 622 hits with 680 false calls, but 14.19 cm/s and three losses over 5%. Recomputing the drag term once gave 13.13 cm/s, 464 hits, 491 false calls and 21.05 minutes for ebb."
+  ],
+  "limitations": [
+    "Neighboring samples during a long reversal are correlated and the presence count is not an independent event count.",
+    "Use exactly the 14 NOAA primary profiles of the impedance study, at their recorded UTC times. Keep 28 days of prior observations and verify on the following 14 days. The sites span US estuaries, including the Bay and the Atlantic. These periods are now development data. Do not read new observations or use observed future flow to form the design. Fit once per issue using earlier measurements only. Treat astronomy as a deterministic driver known at issue. No salinity or DSM2 claim."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "When the fitting weight increases near slack, the solution is sensitive to small timing errors and to the chosen speed scale.",
+  "prediction": "Recovering more opposing currents cost too much at individual stations. A repeated stress estimate did not recover the timing.",
+  "decision": "Reject both global weighting rules and the extra fit. Test whether changes at slack can be confined to that part of the cycle.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_wake_transport_20261229/wake-transport-slack-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_wake_transport_20261229/reproduce.md"
+    },
+    {
+      "label": "impedance",
+      "path": "tools/validation/bay_wake_transport_20261229/impedance.py"
+    },
+    {
+      "label": "orbit",
+      "path": "tools/validation/bay_wake_transport_20261229/orbit.py"
+    },
+    {
+      "label": "orbit scores",
+      "path": "tools/validation/bay_wake_transport_20261229/orbit-scores.csv"
+    },
+    {
+      "label": "orbit stations",
+      "path": "tools/validation/bay_wake_transport_20261229/orbit-stations.csv"
+    },
+    {
+      "label": "orbit summary",
+      "path": "tools/validation/bay_wake_transport_20261229/orbit-summary.csv"
+    },
+    {
+      "label": "friction",
+      "path": "tools/validation/bay_wake_transport_20261229/friction.py"
+    },
+    {
+      "label": "friction scores",
+      "path": "tools/validation/bay_wake_transport_20261229/friction-scores.csv"
+    },
+    {
+      "label": "friction stations",
+      "path": "tools/validation/bay_wake_transport_20261229/friction-stations.csv"
+    },
+    {
+      "label": "friction summary",
+      "path": "tools/validation/bay_wake_transport_20261229/friction-summary.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_current_transfer_20261229/observation.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_current_transfer_20261229/reproduce.md"
+    }
+  ]
+}

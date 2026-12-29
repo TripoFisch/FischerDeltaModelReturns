@@ -1,0 +1,137 @@
+{
+  "id": "island-return-underflow-20261229",
+  "title": "Why did one October source label just cross zero?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "The October 18 source pulse reproduced one negative reading at the very edge of floating-point precision. Equivalent units restored nonnegative values without any measurable difference in concentration.",
+  "results": [
+    "Repeating the original pulse gave the same sampled array byte for byte. One of 88,704 entries was negative. The SJG label at 17:00 UTC on October 11 reached −1 × 10⁻³²³ µS/cm during the earlier seven days.",
+    "Both alternate units gave zero negative entries. Converting from mS/cm changed individual values by at most 1.59 × 10⁻⁹ µS/cm. Scaling by a power of two changed them by at most 9.75 × 10⁻⁹ µS/cm.",
+    "All three runs closed the scalar budget to within 6.64 × 10⁻⁹ of the input. Both comparisons passed the registered 10⁻⁶ tolerances."
+  ],
+  "physics": "The sign change at one subnormal value is consistent with numerical roundoff. No material change to downstream transport appeared at either scale.",
+  "prediction": "This repeat tests numerical sensitivity on one case. It provides no new field verification.",
+  "decision": "Keep the original October 18 failure and exclude it from the earlier transport average. Keep the released solver and all eligibility rules unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Repeated the original run at three scales with unchanged water and clocks. Compared all samples in common units."
+    }
+  ],
+  "question": "Does changing concentration units change any observable result?",
+  "method": [
+    "Repeat the earlier label with two equivalent unit conventions and compare every sample after conversion."
+  ],
+  "measured": [
+    "Negative values, largest differences at the same timestamps and block mass residuals."
+  ],
+  "limitations": [
+    "Floating-point behavior can differ by platform and compiler. The original strict positivity failure stays visible."
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "reproduction": [
+    "Run the accompanying source study scripts from the guide against trusted experimental histories. Verify the compact evidence independently."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_island_return_20261229/underflow-plan.md"
+    },
+    {
+      "label": "Earlier drainage comparison",
+      "path": "tools/validation/bay_drain_history_20261229/reproduce.md"
+    },
+    {
+      "label": "Prior water and salt study",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "Island sampling review",
+      "path": "tools/validation/land_drains/land_salt_191.md"
+    },
+    {
+      "label": "Discovery Bay map evidence",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Original seven-day test",
+      "path": "tools/validation/bay_island_return_20261229/lag-plan.md"
+    },
+    {
+      "label": "island.py",
+      "path": "tools/validation/bay_island_return_20261229/island.py"
+    },
+    {
+      "label": "variants.py",
+      "path": "tools/validation/bay_island_return_20261229/variants.py"
+    },
+    {
+      "label": "limits.py",
+      "path": "tools/validation/bay_island_return_20261229/limits.py"
+    },
+    {
+      "label": "lag store.py",
+      "path": "tools/validation/bay_island_return_20261229/lag_store.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_island_return_20261229/verify.py"
+    },
+    {
+      "label": "pump.py",
+      "path": "tools/validation/bay_island_return_20261229/pump.py"
+    },
+    {
+      "label": "earlier.py",
+      "path": "tools/validation/bay_island_return_20261229/earlier.py"
+    },
+    {
+      "label": "aerial.py",
+      "path": "tools/validation/bay_island_return_20261229/aerial.py"
+    },
+    {
+      "label": "field check.py",
+      "path": "tools/validation/bay_island_return_20261229/field_check.py"
+    },
+    {
+      "label": "support.json",
+      "path": "tools/validation/bay_island_return_20261229/support.json"
+    },
+    {
+      "label": "pumps.json",
+      "path": "tools/validation/bay_island_return_20261229/pumps.json"
+    },
+    {
+      "label": "survey.md",
+      "path": "tools/validation/bay_island_return_20261229/survey.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_island_return_20261229/receipts.json"
+    },
+    {
+      "label": "units.py",
+      "path": "tools/validation/bay_island_return_20261229/units.py"
+    },
+    {
+      "label": "underflow.json",
+      "path": "tools/validation/bay_island_return_20261229/underflow.json"
+    },
+    {
+      "label": "pulse records.json",
+      "path": "tools/validation/bay_island_return_20261229/pulse-records.json"
+    }
+  ]
+}

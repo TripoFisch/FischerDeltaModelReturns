@@ -1,0 +1,107 @@
+{
+  "id": "forecast-layers-constituents-20261229",
+  "title": "Which tidal bands can a short current record support?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Damping weaker bands and adding overtides improved every current launch, though the astronomical driver gained more.",
+  "question": "Can restrained harmonic fitting or extra shallow-water bands beat the seven-component benchmark on the same tide?",
+  "method": [
+    "Test five principal constituents alone, seven with the two extra lunar coefficients damped by 0.05 times the training count, seven plus MN4 and MS4, and the same additions damped. Test a distinct compound nonlinear friction shape from M6 and 2MS6 with all secondary bands damped. Include the unaltered seven-component fits and prelaunch memory-shear controls.",
+    "Use stable feasibility checks, velocity and directional timing controls, paired salinity difference and five-day horizon benchmarks. A rank-deficient prelaunch fit is unavailable. No seasonal model choices."
+  ],
+  "measured": [
+    "Require improvements at all eligible velocity issues and retain the weaker records and any error increase. Do not rank on a single gauge."
+  ],
+  "results": [
+    "The five principal bands averaged 20.84 cm/s, approximately equal to the original seven on average and better at two sites and dates. Damping the extra bands lowered RMS to 20.09.",
+    "The friction-shaped harmonic expansion alone reduced RMS to 19.86 cm/s, or 19.78 with memory. All six current launches improved over the seven-band reference. Days 8–14 still averaged 20.55 with memory.",
+    "The same expansion forecast Bay Point conductivity difference with 1,792 µS/cm RMS on average. At Toland it worsened the error from 995 to 1,005."
+  ],
+  "limitations": [
+    "Damping and additional harmonics are physically motivated sensitivities on known historical periods. They do not establish out-of-region skill.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Regularization limits the unstable separation of nearby bands. These imposed frequencies approximate nonlinear responses without measuring the local phase delay.",
+  "prediction": "The current changes are consistent but smaller than the 13.35 cm/s astronomical result. Chemistry is mixed.",
+  "decision": "Retain damped harmonics as a stronger conventional comparator and advance the independent astronomical track.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retain damped harmonics as a stronger conventional comparator and advance the independent astronomical track."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_forecast_layers_20261229/forecast-layers-constituents-plan.md"
+    },
+    {
+      "label": "Previous conditional salt-profile study",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "Prior current benchmark",
+      "path": "tools/validation/bay_cadence_20261229/drag.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_forecast_layers_20261229/README.md"
+    },
+    {
+      "label": "constituents.py",
+      "path": "tools/validation/bay_forecast_layers_20261229/constituents.py"
+    },
+    {
+      "label": "constituents.json",
+      "path": "tools/validation/bay_forecast_layers_20261229/constituents.json"
+    },
+    {
+      "label": "constituents-predictions.json",
+      "path": "tools/validation/bay_forecast_layers_20261229/constituents-predictions.json"
+    },
+    {
+      "label": "constituents.sha256",
+      "path": "tools/validation/bay_forecast_layers_20261229/constituents.sha256"
+    },
+    {
+      "label": "engine.py",
+      "path": "tools/validation/bay_forecast_layers_20261229/engine.py"
+    },
+    {
+      "label": "evaluate.py",
+      "path": "tools/validation/bay_forecast_layers_20261229/evaluate.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_forecast_layers_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_forecast_layers_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_forecast_layers_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_forecast_layers_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d"
+}

@@ -1,0 +1,11 @@
+# Can a local velocity-gradient estimate keep the vertical return from treating every image edge as a wall?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Using a zero normal flux on every unobserved edge in the divergence estimate failed the spatially uniform-flow check. The imposed field cannot be uniform and also stop at an image boundary.
+
+For the vertical return alone, estimate the divergence from differences of neighboring horizontal velocities. At incomplete stencils add no gradient from the missing side. Keep horizontal momentum exchange confined to paired observed columns. Repeat the original constant and axis checks before either flume test. Retain the original failure and compare the same three repaired modes with the previous controls. Use a separate speed stop for this follow-up.
+
+Compare the common measured column mean with no vertical difference, the previous drag and the same confined diffusion column at the same clock. For each law retain lower-minus-mean RMS error, signed opposing-flow hits and false alarms at 2%, 5% and 10% of imposed speed, and unique matched turns with unmatched turns charged one quarter cycle. Primary threshold 5%. Keep the 0.5 to 1.5 diameter annulus separate from the more distant fluid. Check the high image-weight subset. Require lower error, no detection losses, no extra false alarms and no worse penalized timing in either direction in both zones, mean constraint to 1e−12 m/s, finite flow and stable refinement before carrying a law forward. No deployment. Check the rate balance by column and reject speeds that grow beyond ten times the reference forcing, regardless of point scores. Compare four and eight substeps where stable.
+
+Use the previously opened UWA laboratory runs 24 and 21 by Paul M. Branson, DOI 10.26182/wzfp-n564, processing G0_dt2.0_de0.5_ne5 and G0_dt1.0_de0.10_ne5 respectively. Keep only complete columns of both horizontal components outside the circular cylinder. Use instantaneous measured column means as diagnostic drivers. Never drive the vertical split with the measured shear. Quarantine the first 171 of 343 frames for initialization. For Run21 start at 42 seconds and verify from 344 seconds. All verification frames are development data. The tests contain no measured salt or external model comparison and are not genuine field forecasts. Do not open Run09.

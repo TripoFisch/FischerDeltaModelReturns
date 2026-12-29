@@ -1,0 +1,5 @@
+# Is a negative reading of order 1e-323 a real transport failure?
+
+Registered after the October 18 warmup EC tag failed the strict zero floor. Keep the failure visible. Do not count October 18 in the original panel. Compare two independent ways to run exactly the same prescribed concentration pulse from the earlier week. First use mS/cm internally rather than µS/cm, then restore original units. Second use a power-of-two internal scaling factor of 1/4096 with exact inverse conversion in ordinary binary range. Hold every sample time, chemical inlet, solver scheme, water and transport step unchanged. A unit change cannot physically alter a passive concentration field.
+
+Compare all forecast and warmup sampled values including the affected site, number of negative values, largest absolute differences after conversion, affected timestamps and closure. Require no deviation above 1e-6 µS/cm and normalized budget residual below 1e-6. Report subnormal magnitudes explicitly. Do not clip negatives, replace the original data or treat a changed unit as a correction to the original model. This is a separate numerical diagnostic, not a change in scoring eligibility.

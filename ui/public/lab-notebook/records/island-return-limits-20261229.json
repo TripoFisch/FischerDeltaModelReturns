@@ -1,0 +1,148 @@
+{
+  "id": "island-return-limits-20261229",
+  "title": "Can the island share a limited load instead of mixing all its drainage?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "Area and receiving-capacity limits separately redistribute the same island load while leaving pumping rates alone.",
+  "results": [
+    "Area allocation changed mean error from 433.93 to 433.93 µS/cm on 233 scored periods. 101 improved and 0 deteriorated by more than 5%. Across seven overlapping lead windows, 0 exceeded that loss limit. The eight withheld sites averaged 818.65 against 818.71 previously.",
+    "Capacity allocation changed mean error from 433.93 to 433.93 µS/cm on 233 scored periods. 101 improved and 0 deteriorated by more than 5%. Across seven overlapping lead windows, 0 exceeded that loss limit. The eight withheld sites averaged 818.68 against 818.71 previously.",
+    "Middle River moved from 53.24 to 52.79, 53.06 µS/cm. Bacon Island moved from 94.25 to 94.24, 94.25 µS/cm. Grant Line East moved from 134.42 to 134.42, 134.42 µS/cm. Grant Line Canal moved from 132.06 to 132.12, 132.08 µS/cm. These numbers follow the order above. At Middle River and Bacon Island, holding averaged 24.98 and 48.21 respectively.",
+    "Before these changes Sturgeon beat the last reading at 96 of 231 periods and DSM2 QUAL at 14 of 21. Paired error was 853.08 against QUAL at 859.41 µS/cm. Area allocation gave 96 wins over holding and 14 against QUAL, with paired mean error 852.92 µS/cm. Capacity allocation gave 96 wins over holding and 14 against QUAL, with paired mean error 853.03 µS/cm.",
+    "The largest relative imbalance in rate times concentration was 3.50e-16.",
+    "On the unrounded numbers the mean error rose by 0.00379 µS/cm with the area limit and by 0.00263 with the capacity limit. Both changes are too small to resolve as a practical difference with these data."
+  ],
+  "physics": "Mapped drainage shares give a land-based limit. Restricting transfer to the historical range tests a separate constraint on the receiving water. Neither establishes measured pump operation.",
+  "prediction": "The comparison uses a single eligible island and conditional water. An independent modern outlet record is still required.",
+  "decision": "Retain the existing concentrations and keep the bounded alternatives as diagnostic comparisons.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked both allocations against all six controls and retained the original masks."
+    }
+  ],
+  "question": "Does balancing by contributing area or limiting the transfer to the sibling's capacity produce a distinct result?",
+  "method": [
+    "Redistribute only within an island pair, preserving total load at every step and keeping the original discharges."
+  ],
+  "measured": [
+    "Differences from complete sharing, observed and comparator scores and adverse changes."
+  ],
+  "limitations": [
+    "A mapped drainage factor is neither a measured salt load nor a measurement of water quality at a second outlet."
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "reproduction": [
+    "Run the accompanying source study scripts from the guide against trusted experimental histories. Verify the compact evidence independently."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_island_return_20261229/limits-plan.md"
+    },
+    {
+      "label": "Earlier drainage comparison",
+      "path": "tools/validation/bay_drain_history_20261229/reproduce.md"
+    },
+    {
+      "label": "Prior water and salt study",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "Island sampling review",
+      "path": "tools/validation/land_drains/land_salt_191.md"
+    },
+    {
+      "label": "Discovery Bay map evidence",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Initial comparison",
+      "path": "tools/validation/bay_island_return_20261229/isolate-plan.md"
+    },
+    {
+      "label": "Common source test",
+      "path": "tools/validation/bay_island_return_20261229/shared-plan.md"
+    },
+    {
+      "label": "island.py",
+      "path": "tools/validation/bay_island_return_20261229/island.py"
+    },
+    {
+      "label": "variants.py",
+      "path": "tools/validation/bay_island_return_20261229/variants.py"
+    },
+    {
+      "label": "limits.py",
+      "path": "tools/validation/bay_island_return_20261229/limits.py"
+    },
+    {
+      "label": "lag store.py",
+      "path": "tools/validation/bay_island_return_20261229/lag_store.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_island_return_20261229/verify.py"
+    },
+    {
+      "label": "pump.py",
+      "path": "tools/validation/bay_island_return_20261229/pump.py"
+    },
+    {
+      "label": "earlier.py",
+      "path": "tools/validation/bay_island_return_20261229/earlier.py"
+    },
+    {
+      "label": "aerial.py",
+      "path": "tools/validation/bay_island_return_20261229/aerial.py"
+    },
+    {
+      "label": "field check.py",
+      "path": "tools/validation/bay_island_return_20261229/field_check.py"
+    },
+    {
+      "label": "support.json",
+      "path": "tools/validation/bay_island_return_20261229/support.json"
+    },
+    {
+      "label": "pumps.json",
+      "path": "tools/validation/bay_island_return_20261229/pumps.json"
+    },
+    {
+      "label": "survey.md",
+      "path": "tools/validation/bay_island_return_20261229/survey.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_island_return_20261229/receipts.json"
+    },
+    {
+      "label": "units.py",
+      "path": "tools/validation/bay_island_return_20261229/units.py"
+    },
+    {
+      "label": "trial records.json",
+      "path": "tools/validation/bay_island_return_20261229/trial-records.json"
+    },
+    {
+      "label": "trial summary.json",
+      "path": "tools/validation/bay_island_return_20261229/trial-summary.json"
+    },
+    {
+      "label": "response.json",
+      "path": "tools/validation/bay_island_return_20261229/response.json"
+    }
+  ]
+}

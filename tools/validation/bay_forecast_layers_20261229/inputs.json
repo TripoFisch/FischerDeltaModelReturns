@@ -1,0 +1,42 @@
+{
+  "base": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "date": "2026-12-29",
+  "issues": [
+    "2021-08-15T00:00Z",
+    "2022-01-15T00:00Z",
+    "2022-08-15T00:00Z"
+  ],
+  "window": "First 28 days UTC only. Earlier two days in conductivity receipts excluded from fitting. Cut on day 15. Other months remain sealed.",
+  "acoustic": {
+    "authors": "Stumpner and Violette, USGS, 2025",
+    "doi": "https://doi.org/10.5066/P14QSDXY",
+    "terms": "CC0 1.0. See source metadata for vertical coverage, clock and installation limitations.",
+    "sha256": "3f9c2c32137b812f49538d9fb173f50ed49cdfed63a8a2e4c6eea815aa8693c1",
+    "clock": "PST to UTC plus 480 min, negated released along-channel speeds for flood positive, water surface pressure relative to transducer."
+  },
+  "conductance": {
+    "source": "USGS National Water Information System, instantaneous 00095 at 25 degrees Celsius in microsiemens per centimetre, approved and unflagged, UTC quarter hours only",
+    "CM24": "380318121571501",
+    "CM31": "11455508",
+    "TOL": "11455485",
+    "id_index": "../bay_bed_density_20261229/inputs.json",
+    "receipts": "../bay_bed_density_20261229/water.json",
+    "series": "../bay_bed_density_20261229/sensors.json"
+  },
+  "dependencies": {
+    "bearing.py": "8466e64ebe9d3ad27498ce0edfd11e08e946d3af38e43aed8d8bbc686de37d9e",
+    "gradient.py": "28888b83fa095862353aa61edb4eaa9de1076e0d3ba57d76a95e3b9c2c8658d8",
+    "sensors.json": "fc0326a3af66ff8398137da8f3028bd878a2b6cc31f351215dcdaa5b10965355",
+    "water.json": "d21497555283ab167af51d06974f97b80daf04b4ac74fd7a9db340a73c4cb54a",
+    "supply.cpp.txt": "733b99347d12e23920c9a897d0dfa9a55134b661da1afb2a58a87eb245c1c84b",
+    "supply.py": "ec4af6ca42990e9c03da2ee7be9e644c4e55aaba6e030220851df201e35534c1",
+    "profile.py": "2a3692fc24186f36fd6a7ab6b55caa9b174f790947fb1521dd336c7926cc0cdd",
+    "stack.cpp.txt": "e3d6b46954ce73cc81f71b01948345c134516ece869f9fba9e777944a375ab6d"
+  },
+  "astronomy": {
+    "elements": "https://stjarnhimlen.se/comp/ppcomp.html",
+    "rotation_context": "https://aa.usno.navy.mil/faq/GAST",
+    "scope": "Approximate Paul Schlyter solar and lunar orbital elements and perturbations. UTC approximation to UT1. Inverse-cube degree-two response with empirical scale 0.46 for the equilibrium solar to lunar perturbation in compound products. No ephemeris archive or downloaded forecast."
+  },
+  "privacy": "Only aggregate metrics, event counts and digests. Original meter files and case traces remain private. No live or as-issued record inferred."
+}

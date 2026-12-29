@@ -1,0 +1,149 @@
+{
+  "id": "island-return-storage-20261229",
+  "title": "Does a finite island water store change when the salt reaches Middle River?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "An island store holds and releases the supplied salt at a physically determined turnover rate. The starting inventory remains unknown.",
+  "results": [
+    "Initial modeled input changed mean error from 433.93 to 434.12 µS/cm on 233 scored periods. 100 improved and 5 deteriorated by more than 5%. Across seven overlapping lead windows, 38 exceeded that loss limit. The eight withheld sites averaged 818.72 against 818.71 previously.",
+    "Initial range check changed mean error from 433.93 to 433.60 µS/cm on 233 scored periods. 123 improved and 6 deteriorated by more than 5%. Across seven overlapping lead windows, 44 exceeded that loss limit. The eight withheld sites averaged 818.19 against 818.71 previously.",
+    "Historical starting center changed mean error from 433.93 to 433.52 µS/cm on 233 scored periods. 123 improved and 6 deteriorated by more than 5%. Across seven overlapping lead windows, 44 exceeded that loss limit. The eight withheld sites averaged 818.10 against 818.71 previously.",
+    "Middle River moved from 53.24 to 53.32, 49.18, 48.53 µS/cm. Bacon Island moved from 94.25 to 94.26, 94.15, 94.14 µS/cm. Grant Line East moved from 134.42 to 134.42, 134.42, 134.42 µS/cm. Grant Line Canal moved from 132.06 to 132.48, 131.80, 131.68 µS/cm. These numbers follow the order above. At Middle River and Bacon Island, holding averaged 24.98 and 48.21 respectively.",
+    "Before these changes Sturgeon beat the last reading at 96 of 231 periods and DSM2 QUAL at 14 of 21. Paired error was 853.08 against QUAL at 859.41 µS/cm. Initial modeled input gave 96 wins over holding and 14 against QUAL, with paired mean error 852.98 µS/cm. Initial range check gave 96 wins over holding and 14 against QUAL, with paired mean error 851.67 µS/cm. Historical starting center gave 96 wins over holding and 14 against QUAL, with paired mean error 851.49 µS/cm.",
+    "The largest relative error in the store inventory balance was 8.32e-15.",
+    "The conceptual island store holds about 7.32 million cubic metres. The direction of the broad result changed with its initial salt inventory. All three initial conditions produced losses greater than 5% on individual lead windows."
+  ],
+  "physics": "The prescribed seasonal source already represents discharge conditions. The additional store tests delayed delivery. No independent measurement establishes its actual volume or chemistry.",
+  "prediction": "The field comparisons cannot distinguish errors in the initial store inventory from delayed input chemistry.",
+  "decision": "Do not add a new storage layer to operations from these tests.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked three initial inventories across all six launches, including the seven preceding days of discharge."
+    }
+  ],
+  "question": "Can a physically sized shared store delay delivery without losing salt or altering pump flows?",
+  "method": [
+    "Use the regional root-zone water capacity and exact constant-volume mixing through seven prior days and the subsequent replay. Vary only the unknown starting inventory."
+  ],
+  "measured": [
+    "Salt retained, exported and delivered to the modeled channels, with held observation-backed scores and comparator checks."
+  ],
+  "limitations": [
+    "This limiting case can double-count residence already present in the source prescription. Only an observed soil or drainage inventory could identify the actual starting concentration."
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "reproduction": [
+    "Run the accompanying source study scripts from the guide against trusted experimental histories. Verify the compact evidence independently."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_island_return_20261229/storage-plan.md"
+    },
+    {
+      "label": "Earlier drainage comparison",
+      "path": "tools/validation/bay_drain_history_20261229/reproduce.md"
+    },
+    {
+      "label": "Prior water and salt study",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "Island sampling review",
+      "path": "tools/validation/land_drains/land_salt_191.md"
+    },
+    {
+      "label": "Discovery Bay map evidence",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Island mixing",
+      "path": "tools/validation/bay_island_return_20261229/shared-plan.md"
+    },
+    {
+      "label": "Matching protocol",
+      "path": "tools/validation/bay_island_return_20261229/isolate-plan.md"
+    },
+    {
+      "label": "island.py",
+      "path": "tools/validation/bay_island_return_20261229/island.py"
+    },
+    {
+      "label": "variants.py",
+      "path": "tools/validation/bay_island_return_20261229/variants.py"
+    },
+    {
+      "label": "limits.py",
+      "path": "tools/validation/bay_island_return_20261229/limits.py"
+    },
+    {
+      "label": "lag store.py",
+      "path": "tools/validation/bay_island_return_20261229/lag_store.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_island_return_20261229/verify.py"
+    },
+    {
+      "label": "pump.py",
+      "path": "tools/validation/bay_island_return_20261229/pump.py"
+    },
+    {
+      "label": "earlier.py",
+      "path": "tools/validation/bay_island_return_20261229/earlier.py"
+    },
+    {
+      "label": "aerial.py",
+      "path": "tools/validation/bay_island_return_20261229/aerial.py"
+    },
+    {
+      "label": "field check.py",
+      "path": "tools/validation/bay_island_return_20261229/field_check.py"
+    },
+    {
+      "label": "support.json",
+      "path": "tools/validation/bay_island_return_20261229/support.json"
+    },
+    {
+      "label": "pumps.json",
+      "path": "tools/validation/bay_island_return_20261229/pumps.json"
+    },
+    {
+      "label": "survey.md",
+      "path": "tools/validation/bay_island_return_20261229/survey.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_island_return_20261229/receipts.json"
+    },
+    {
+      "label": "units.py",
+      "path": "tools/validation/bay_island_return_20261229/units.py"
+    },
+    {
+      "label": "trial records.json",
+      "path": "tools/validation/bay_island_return_20261229/trial-records.json"
+    },
+    {
+      "label": "trial summary.json",
+      "path": "tools/validation/bay_island_return_20261229/trial-summary.json"
+    },
+    {
+      "label": "response.json",
+      "path": "tools/validation/bay_island_return_20261229/response.json"
+    }
+  ]
+}

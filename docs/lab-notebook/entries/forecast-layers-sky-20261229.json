@@ -1,0 +1,107 @@
+{
+  "id": "forecast-layers-sky-20261229",
+  "title": "Can the geometry of the Moon and Sun replace unresolved short-window harmonics?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Computing the changing Moon and Sun geometry reduced two-layer current error at all six well-sampled launches.",
+  "question": "A fortnight cannot separate every astronomical tide. Does computing the known astronomical forcing at each quarter hour improve the next fortnight?",
+  "method": [
+    "Compute low-precision geocentric positions from the published Schlyter elements and lunar perturbation terms, using a uniform UTC sidereal rotation and inverse-cube distance. Form degree-two diurnal and semidiurnal complex drivers from equatorial direction vectors. Fit independent prelaunch gains for lunar and solar bands, or fix a shared transfer using a 0.46 solar-to-lunar equilibrium scale. Use two further alternatives with quadratic shallow-water terms or the earlier M4 term. Do not fit any orbital element.",
+    "Forecast the measured current pair and salt difference from the real and imaginary drivers and an intercept. Include forecasts of mean flow with the earlier current-memory shear. Test daily samples, days 1–5 and 1–14 against lunar, memory and hold controls. Report matrix condition, synthetic recovery and the geometry range."
+  ],
+  "measured": [
+    "A credible replacement must improve overall and every paired current issue, both flow directions and weeks. Keep the causal pressure-profile and analog results separate. Preserve condition numbers and adverse salt response."
+  ],
+  "results": [
+    "Mean issue RMS for seven harmonic bands was 20.84 cm/s. Separate local lunar and solar responses lowered it to 14.57 and adding their shallow-water products lowered it to 13.35. Days 1–5 improved from 17.42 to 12.49 and days 8–14 from 21.50 to 13.48.",
+    "On 282 shared turns into flood the mean absolute error fell from 27.82 to 14.77 minutes. On 305 shared turns into ebb it fell from 23.13 to 22.82. Winter ebb worsened at Bay Point from 20.40 to 27.09 minutes.",
+    "All three Bay Point conductivity difference errors beat seven harmonics. Toland in August 2021 worsened from 995 to 1,033 µS/cm. The synthetic signal recovered within the test tolerance."
+  ],
+  "limitations": [
+    "This is a low-order astronomical driver with a locally learned transfer function. It is not an ephemeris service or a pure tide prediction independent of the river observations.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Orbital timing supplies the evolving astronomical envelope without separately estimating every nearby constituent from a short record. The fitted local admittance can contain river and weather effects.",
+  "prediction": "A large current improvement holds in these development periods. Several directional misses and a salt loss remain.",
+  "decision": "Carry the astronomical driver forward. Test the winter ebb and local distortion before considering operational use.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Carry the astronomical driver forward. Test the winter ebb and local distortion before considering operational use."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_forecast_layers_20261229/forecast-layers-sky-plan.md"
+    },
+    {
+      "label": "Previous conditional salt-profile study",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "Prior current benchmark",
+      "path": "tools/validation/bay_cadence_20261229/drag.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_forecast_layers_20261229/README.md"
+    },
+    {
+      "label": "sky.py",
+      "path": "tools/validation/bay_forecast_layers_20261229/sky.py"
+    },
+    {
+      "label": "sky.json",
+      "path": "tools/validation/bay_forecast_layers_20261229/sky.json"
+    },
+    {
+      "label": "sky-predictions.json",
+      "path": "tools/validation/bay_forecast_layers_20261229/sky-predictions.json"
+    },
+    {
+      "label": "sky.sha256",
+      "path": "tools/validation/bay_forecast_layers_20261229/sky.sha256"
+    },
+    {
+      "label": "engine.py",
+      "path": "tools/validation/bay_forecast_layers_20261229/engine.py"
+    },
+    {
+      "label": "evaluate.py",
+      "path": "tools/validation/bay_forecast_layers_20261229/evaluate.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_forecast_layers_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_forecast_layers_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_forecast_layers_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_forecast_layers_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d"
+}

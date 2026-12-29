@@ -1,0 +1,93 @@
+{
+  "id": "island-return-pumps-20261229",
+  "title": "Where do the two Upper Jones pumps actually discharge?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "The two historic pump locations are separated by nearly five kilometres. Only the site near Middle River has a substantial conductivity record. Later district documents describe a single main pumping station.",
+  "results": [
+    "The first location lies about 258 m from model node 115. It has one observation, 1,010 µS/cm on March 30, 1987. The second lies about 187 m from node 121. It has 59 sampled days in 1987–1994, including 507 µS/cm on the one common date. Its daily medians range from 453 to 1,120 µS/cm.",
+    "The 2022 aerial views show separate levee settings. At the second location two channel-like features approach the levee from the east, near a crossing and westward branch. At the first, a field track meets the river levee. Neither image proves current pump operation.",
+    "The 2016 district plan and 2018 county municipal review both describe one drainage station. The district plan gives two conflicting locations along the levee. A separate emergency pump-out followed the June 2004 breach. None of these Upper Jones samples covers that event or the present season."
+  ],
+  "physics": "The locations support a test of the two assigned nodes. The survey cannot justify directing all actual water to one node or imposing identical salinity at the two locations.",
+  "prediction": "The survey does not score a forecast or establish present drainage chemistry.",
+  "decision": "Keep both hydraulic connections. Check the chemistry at node 121 independently and treat shared drainage as a sensitivity only.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reviewed the published pump coordinates, two historical sample records, two USDA aerial frames and district documents. Preserved image provenance without copying the frames into the notebook."
+    }
+  ],
+  "question": "Can historical drain observations be assigned to a specific modeled outlet, and do they support different salt levels?",
+  "method": [
+    "Check pump coordinates against mapped channel ends, discharge records and the chronology of flood recovery."
+  ],
+  "measured": [
+    "Offsets, direct pump observations, co-sampled dates and evidence of changing drainage conditions."
+  ],
+  "limitations": [
+    "An outfall beside a channel is not evidence of a pumping schedule. The historical record predates the current forecast."
+  ],
+  "source_commit": "6309a0b3d07a467502d90a16276b7fcfcb024f0d",
+  "reproduction": [
+    "Run the accompanying source study scripts from the guide against trusted experimental histories. Verify the compact evidence independently."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_island_return_20261229/pumps-plan.md"
+    },
+    {
+      "label": "Earlier drainage comparison",
+      "path": "tools/validation/bay_drain_history_20261229/reproduce.md"
+    },
+    {
+      "label": "Prior water and salt study",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "Island sampling review",
+      "path": "tools/validation/land_drains/land_salt_191.md"
+    },
+    {
+      "label": "Discovery Bay map evidence",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "pump.py",
+      "path": "tools/validation/bay_island_return_20261229/pump.py"
+    },
+    {
+      "label": "pumps.json",
+      "path": "tools/validation/bay_island_return_20261229/pumps.json"
+    },
+    {
+      "label": "aerial.py",
+      "path": "tools/validation/bay_island_return_20261229/aerial.py"
+    },
+    {
+      "label": "aerial.json",
+      "path": "tools/validation/bay_island_return_20261229/aerial.json"
+    },
+    {
+      "label": "aerial attempt.json",
+      "path": "tools/validation/bay_island_return_20261229/aerial-attempt.json"
+    },
+    {
+      "label": "survey.md",
+      "path": "tools/validation/bay_island_return_20261229/survey.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    }
+  ]
+}

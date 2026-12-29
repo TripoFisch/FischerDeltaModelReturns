@@ -1,0 +1,181 @@
+// Isolated column-transport experiment. Velocities in m/s, time in seconds.
+// Input contains two measured column means only. No target profile is read.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <numeric>
+#include <vector>
+
+namespace {
+struct Pair {
+    double x, y;
+    Pair operator+(Pair b) const {return {x+b.x,y+b.y};}
+    Pair operator-(Pair b) const {return {x-b.x,y-b.y};}
+    Pair operator*(double k) const {return {x*k,y*k};}
+    double norm() const {return std::max(std::abs(x),std::abs(y));}
+    double component(int d) const {return d ? y : x;}
+};
+static_assert(sizeof(Pair)==2*sizeof(double));
+enum Law { STILL, PERTURBATION, BULK, RESOLVED, LINEAR, RETURN, FLUCTUATION, BOTH };
+
+struct Column {
+    int m;
+    std::vector<double> scale,up,p;
+    const double *mean, *lower;
+    double alpha;
+    Column(int levels,double a,const double* weights):
+        m(levels),scale(m),up(m),p(m),mean(weights),lower(weights+m),alpha(a) {
+        // No slip at bed, zero stress at top. The response to a unit
+        // pressure impulse normalizes the sampled mean, not the full depth.
+        for(int j=0;j<m;j++) {
+            double diag=1.+a*(j==0 ? 3. : j==m-1 ? 1. : 2.);
+            scale[j]=1./(diag-(j ? a*up[j-1] : 0.));
+            up[j]=a*scale[j];
+            p[j]=scale[j]*(1.+(j ? a*p[j-1] : 0.));
+        }
+        for(int j=m-2;j>=0;j--) p[j]+=up[j]*p[j+1];
+    }
+    Pair average(const Pair* x,const double* wt) const {
+        Pair total{};
+        for(int j=0;j<m;j++) total=total+x[j]*wt[j];
+        return total;
+    }
+    Pair solve(Pair* x,Pair target) const {
+        x[0]=x[0]*scale[0];
+        for(int j=1;j<m;j++) x[j]=(x[j]+x[j-1]*alpha)*scale[j];
+        for(int j=m-2;j>=0;j--) x[j]=x[j]+x[j+1]*up[j];
+        double norm=std::inner_product(p.begin(),p.end(),mean,0.);
+        Pair impulse=(target-average(x,mean))*(1./norm);
+        for(int j=0;j<m;j++) x[j]=x[j]+impulse*p[j];
+        return impulse;
+    }
+};
+}
+
+// mode, sizes, dt, viscosity scaled by dz squared, measured velocities,
+// measurement weights, directed Cartesian faces and their inverse lengths.
+extern "C" int advance(int mode,int n,int cells,int m,int sub,int edges,
+                       double dt,double diff,const Pair* speed,const double* wt,
+                       const int* faces,const double* inverse,Pair* output,double* audit) {
+    if(mode<STILL || mode>BOTH || m<2 || n<1 || cells<1 || sub<1) return 1;
+    const int size=cells*m;
+    std::vector<Pair> q(size),change(size),mean(cells);
+    std::vector<double> load(size),balance(size);
+    bool balance_z=mode==RETURN || mode==BOTH;
+    double top=0.,maxdiv=0.,limit=audit[11];
+    Column column(m,diff*dt/sub,wt);
+    double ceiling=0.,horizontal=0.,vertical=0.,closure=0.;
+    double adv=0.,press=0.,bed=0.,peak=0.;
+    int inner=0;
+    for(int i=0;i<cells;i++) {
+        mean[i]=speed[i];
+        auto x=&q[i*m];
+        column.solve(x,mean[i]);
+        output[i]=column.average(x,column.lower)-mean[i];
+    }
+    for(int t=1;t<n;t++) {
+        for(int j=1;j<=sub;j++) {
+            double left=dt/sub;
+            while(mode!=STILL && left>1.e-12) {
+                if(++inner>n*sub*100) return 2;
+                std::fill(change.begin(),change.end(),Pair{});
+                std::fill(load.begin(),load.end(),0.);
+                Pair divergence{},stretch{};
+                if(balance_z) std::fill(balance.begin(),balance.end(),0.);
+                for(int f=0;f<edges;f++) {
+                    int a=faces[3*f],b=faces[3*f+1],axis=faces[3*f+2];
+                    Pair ma=mean[a],mb=mean[b];
+                    double uf=(ma+mb).component(axis)*.5*inverse[f];
+                    for(int z=0;z<m;z++) {
+                        int l=a*m+z,r=b*m+z;
+                        double u=(mode==RESOLVED || mode>=RETURN) ?
+                            (q[l]+q[r]).component(axis)*.5*inverse[f] : uf;
+                        int recv=u>=0 ? r : l;
+                        Pair jump=q[l]-q[r];
+                        if(mode==PERTURBATION || mode==FLUCTUATION || mode==BOTH) jump=jump-(ma-mb);
+                        // Advective form. The conservative fluxes cancel in
+                        // the sum, leaving the explicitly tracked divergence.
+                        Pair flux=jump*u;
+                        change[recv]=change[recv]+flux;
+                        load[recv]+=std::abs(u);
+                        if(balance_z) {
+                            // A missing measurement is not evidence of a wall.
+                            // Difference the velocities over paired faces only.
+                            const double grad=(q[r]-q[l]).component(axis)*.5*inverse[f];
+                            balance[l]+=grad;
+                            balance[r]+=grad;
+                        }
+                        divergence=divergence+flux;
+                        if(mode==LINEAR) {
+                            double ur=((q[l]-ma)+(q[r]-mb)).component(axis)*.5*inverse[f];
+                            Pair extra=(ma-mb)*(.5*ur);
+                            change[l]=change[l]+extra;
+                            change[r]=change[r]+extra;
+                            stretch=stretch+extra*2.;
+                        }
+                    }
+                }
+                if(balance_z) {
+                    for(int i=0;i<cells;i++) {
+                        auto pos=balance.begin()+i*m;
+                        const double div=std::accumulate(pos,pos+m,0.)/m;
+                        maxdiv=std::max(maxdiv,std::abs(div));
+                        double upward=0.;
+                        for(int z=0;z<m;z++) {
+                            const int l=i*m+z;
+                            // The normal flow is expressed as a fraction of
+                            // a layer volume per second. Mean divergence is
+                            // left to the external column water balance.
+                            upward+=div-balance[l];
+                            if(z==m-1) break;
+                            const int recv=upward>=0 ? l+1 : l;
+                            Pair flux=(q[l]-q[l+1])*upward;
+                            change[recv]=change[recv]+flux;
+                            load[recv]+=std::abs(upward);
+                            divergence=divergence+flux;
+                        }
+                        top=std::max(top,std::abs(upward));
+                    }
+                }
+                double c=*std::max_element(load.begin(),load.end());
+                double h=std::min(left,.8/std::max(1.e-12,c));
+                ceiling=std::max(ceiling,c*h);
+                Pair delta{};
+                for(int k=0;k<size;k++) {
+                    Pair old=q[k];
+                    q[k]=old+change[k]*h;
+                    delta=delta+(q[k]-old);
+                }
+                Pair expected=(divergence+stretch)*h;
+                adv+=expected.norm()/size;
+                horizontal=std::max(horizontal,(delta-expected).norm()/size);
+                left-=h;
+            }
+            for(int i=0;i<cells;i++) {
+                auto x=&q[i*m];
+                auto before=std::accumulate(x,x+m,Pair{});
+                mean[i]=speed[(t-1)*cells+i]*(1.-double(j)/sub)+speed[t*cells+i]*(double(j)/sub);
+                Pair impulse=column.solve(x,mean[i]);
+                auto after=std::accumulate(x,x+m,Pair{});
+                Pair traction=x[0]*(-2.*column.alpha);
+                Pair defect=(after-before)-impulse*m-traction;
+                vertical=std::max(vertical,defect.norm()/m);
+                closure=std::max(closure,(column.average(x,column.mean)-mean[i]).norm());
+                press+=impulse.norm()/cells;
+                bed+=traction.norm()/size;
+                for(int z=0;z<m;z++) {
+                    if(!std::isfinite(x[z].x)||!std::isfinite(x[z].y)) return 3;
+                    peak=std::max(peak,x[z].norm());
+                }
+                if(limit>0. && peak>limit) {
+                    audit[7]=peak; audit[8]=t; audit[9]=top; audit[10]=maxdiv;
+                    return 4;
+                }
+                if(j==sub) output[t*cells+i]=column.average(x,column.lower)-mean[i];
+            }
+        }
+    }
+    audit[0]=ceiling; audit[1]=horizontal; audit[2]=vertical; audit[3]=closure;
+    audit[4]=adv; audit[5]=press; audit[6]=bed; audit[7]=peak; audit[8]=inner; audit[9]=top; audit[10]=maxdiv;
+    return 0;
+}

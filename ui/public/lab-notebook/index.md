@@ -20,6 +20,18 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Should intertidal flats store the tide or carry its momentum?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-flats-20261229.html) · 2026-12-29 · completed
 - [Should the completed barrier pay its head loss twice?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-effective-20261229.html) · 2026-12-29 · completed
 - [Is replacing the borrowed cross section enough?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-axis-20261229.html) · 2026-12-29 · completed
+- [Does adding signed friction to the old tide keep its better ebb timing?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-wave-20261229.html) · 2026-12-29 · completed
+- [Can the astronomical clock drive the mean while a different calculation drives the split?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-split-20261229.html) · 2026-12-29 · completed
+- [Can we improve turn forecasts by giving the approach to slack greater weight?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-slack-20261229.html) · 2026-12-29 · completed
+- [Can a tide calculated from the Moon and Sun travel between estuaries?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-sky-20261229.html) · 2026-12-29 · completed
+- [Do layers need their own horizontal velocities when the tide turns around an obstacle?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-shear-20261229.html) · 2026-12-29 · completed
+- [Do the new physical hypotheses work in a second flume run with a different forcing?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-second-20261229.html) · 2026-12-29 · completed
+- [Does the island result survive a faster flume run if we start after two missing frames?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-restart-20261229.html) · 2026-12-29 · completed
+- [Does the wake remember a vertical velocity difference carried in from elsewhere?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-mean-20261229.html) · 2026-12-29 · completed
+- [Does the astronomical forecast gain hold across different seasons in the Bay?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-long-20261229.html) · 2026-12-29 · completed
+- [Can a pressure-driven vertical velocity split transfer from the flume to real river channels?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-impedance-20261229.html) · 2026-12-29 · completed
+- [Can a local velocity-gradient estimate keep the vertical return from treating every image edge as a wall?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-edge-20261229.html) · 2026-12-29 · completed
+- [Can a vertical return flow stop the unstable layer response around the faster island wake?](https://tripofisch.com/sturgeon/lab-notebook/wake-transport-continuity-20261229.html) · 2026-12-29 · completed
 - [Can a travel-and-storage rule carry over to new river episodes?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-transfer-20261229.html) · 2026-12-29 · completed
 - [Can a real hydrology component improve forecast coverage without an excessive range?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-spread-20261229.html) · 2026-12-29 · completed
 - [Does the Cottonwood gauge disagree with its other record?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-revisions-20261229.html) · 2026-12-29 · completed
@@ -772,6 +784,15 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does a river gauge exactly equal the reported dam outflow?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-bias-20261229.html) · 2026-12-29 · completed
 - [Can we recover the implicit upstream release in a downstream flow forecast?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-balance-20261229.html) · 2026-12-29 · completed
 - [Does a changing conservation limit improve the release response?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-anticipation-20261229.html) · 2026-12-29 · completed
+- [Why did one October source label just cross zero?](https://tripofisch.com/sturgeon/lab-notebook/island-return-underflow-20261229.html) · 2026-12-29 · completed
+- [Does a finite island water store change when the salt reaches Middle River?](https://tripofisch.com/sturgeon/lab-notebook/island-return-storage-20261229.html) · 2026-12-29 · completed
+- [Could a shared drainage canal redistribute salt between paired model outlets?](https://tripofisch.com/sturgeon/lab-notebook/island-return-shared-20261229.html) · 2026-12-29 · completed
+- [Can old pump samples predict later observations at the same outlet?](https://tripofisch.com/sturgeon/lab-notebook/island-return-sampling-20261229.html) · 2026-12-29 · completed
+- [Where do the two Upper Jones pumps actually discharge?](https://tripofisch.com/sturgeon/lab-notebook/island-return-pumps-20261229.html) · 2026-12-29 · completed
+- [Can the island share a limited load instead of mixing all its drainage?](https://tripofisch.com/sturgeon/lab-notebook/island-return-limits-20261229.html) · 2026-12-29 · completed
+- [Can the previous week's drainage still affect Middle River after the forecast starts?](https://tripofisch.com/sturgeon/lab-notebook/island-return-lag-20261229.html) · 2026-12-29 · completed
+- [What does each Upper Jones drain contribute to the simulated conductivity error?](https://tripofisch.com/sturgeon/lab-notebook/island-return-isolate-20261229.html) · 2026-12-29 · completed
+- [Can pump-specific chemistry improve the Delta without changing poorly sampled outlets?](https://tripofisch.com/sturgeon/lab-notebook/island-return-envelope-20261229.html) · 2026-12-29 · completed
 - [Can a tide reach a mapped flat at the elevation recorded in the survey?](https://tripofisch.com/sturgeon/lab-notebook/intertidal-wetlands-20261229.html) · 2026-12-29 · completed
 - [What if flats exchange water across a high-tide sill as well as draining back into individual channels?](https://tripofisch.com/sturgeon/lab-notebook/intertidal-lateral-20261229.html) · 2026-12-29 · completed
 - [Does including wettable flats improve the tide after accounting for drainage?](https://tripofisch.com/sturgeon/lab-notebook/intertidal-flood-20261229.html) · 2026-12-29 · completed
@@ -990,6 +1011,17 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Could the previous issued forecast identify a persistent river bias?](https://tripofisch.com/sturgeon/lab-notebook/freeport-bias-memory-20261229.html) · 2026-12-29 · completed
 - [Can we resolve the tidal swing without knowing a full extra day of the storm?](https://tripofisch.com/sturgeon/lab-notebook/freeport-as-issued-20261229.html) · 2026-12-29 · completed
 - [Can the water surface take up the missing tidal momentum?](https://tripofisch.com/sturgeon/lab-notebook/freeport-admittance-20261229.html) · 2026-12-29 · completed
+- [Can the geometry of the Moon and Sun replace unresolved short-window harmonics?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-sky-20261229.html) · 2026-12-29 · completed
+- [Can the river background follow a receding flood?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-river-20261229.html) · 2026-12-29 · completed
+- [Can a local salt history anchor the tide-driven forecast?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-residual-20261229.html) · 2026-12-29 · completed
+- [Does a locally timed tide improve both halves of the water?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-hybrid-20261229.html) · 2026-12-29 · completed
+- [What changes when we give the model the real future currents?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-drivers-20261229.html) · 2026-12-29 · completed
+- [Can asymmetric tide and drag restore the winter ebb?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-distortion-20261229.html) · 2026-12-29 · completed
+- [What could the Bay instruments supply before a fourteen-day launch?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-cutoff-20261229.html) · 2026-12-29 · completed
+- [Which tidal bands can a short current record support?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-constituents-20261229.html) · 2026-12-29 · completed
+- [Can the bounded vertical profile forecast the next fortnight from earlier tides?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-baseline-20261229.html) · 2026-12-29 · completed
+- [Can a forecast find earlier tides that moved the same amount of water?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-analog-20261229.html) · 2026-12-29 · completed
+- [Can the astronomical tide carry a salt front through a twelve-cell column?](https://tripofisch.com/sturgeon/lab-notebook/forecast-layers-advection-20261229.html) · 2026-12-29 · completed
 - [Can a slow-bank zone and a fast core stand in for a detailed survey?](https://tripofisch.com/sturgeon/lab-notebook/fischer-lab-zones-20261229.html) · 2026-12-29 · completed
 - [Do the laboratory curves support a bulk pulse model?](https://tripofisch.com/sturgeon/lab-notebook/fischer-lab-wave-20261229.html) · 2026-12-29 · completed
 - [Does the printed variance scale agree with the plotted smooth-bank measurements?](https://tripofisch.com/sturgeon/lab-notebook/fischer-lab-variance-20261229.html) · 2026-12-29 · completed

@@ -1,0 +1,9 @@
+# Can a common island outlet explain the chemical contrast without changing incoming salt?
+
+Registered December 29, 2026 after the RD 2039 plan was found to identify one main drainage station but to disagree on its levee stationing. Keep the same development controls, sites, dates, physical model and limits as isolate-plan.md. Retain the geospatial and historical coverage rules in envelope-plan.md. Restrict the experiment to multi-outlet areas where all mapped nodes are present, no two sampled islands claim a mapped node, every implied upper area share is at least 95% and at least one outlet qualifies for the historical comparison. Do not duplicate or redirect water.
+
+First challenge the fully shared chemical source. Equalize concentrations at active outlets of the same connected island using the current flow-weighted concentration, exactly preserving the combined conductivity times flow for that island on each step. This is a limiting case for a single well-mixed source.
+
+Second, share only when the modeled concentration at a historically supported outlet falls outside its observed envelope and another active outlet is within that range. Third, in those same situations, use the smallest amount of mixing with the common source needed to reach the observed interval at the outlying port. If even the common value remains outside, stop at full mixing. Use a single common mixing fraction for all active outlets, the largest required if several violate. Never transfer between islands. Confirm the maximum relative step imbalance under one part per trillion using double precision.
+
+Check masks, all site and comparator scores and earlier stop rules. The same land area is not evidence of guaranteed mixing across polder canals. Do not choose a pump location, operational state or model from an emergency plan alone.
