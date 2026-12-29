@@ -1,0 +1,110 @@
+{
+ "SHA": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA&SensorNums=6,15,76,23,94,200&dur_code=D&Start=2026-01-02&End=2026-03-08",
+  "retrieved": 1798514338.6195927,
+  "modified": null,
+  "sha256": "bc17f66e146350fa506c3bfdd00f8699f0f9ed3d4229a1e67e15ff51702d9df6",
+  "status": 200,
+  "bytes": 67606,
+  "file": "new-SHA.bin",
+  "rows": {
+   "SHA6": 66,
+   "SHA15": 66,
+   "SHA76": 66,
+   "SHA23": 66,
+   "SHA94": 66,
+   "SHA200": 66
+  }
+ },
+ "KES": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=KES&SensorNums=6,15,76,23&dur_code=D&Start=2026-01-02&End=2026-03-08",
+  "retrieved": 1798514340.7551875,
+  "modified": null,
+  "sha256": "5fbbccac2c1c694bac08c29ec5401553b0aeb0fdec84f4cb158266f0583e30e3",
+  "status": 200,
+  "bytes": 44797,
+  "file": "new-KES.bin",
+  "rows": {
+   "KES6": 66,
+   "KES15": 66,
+   "KES76": 66,
+   "KES23": 66
+  }
+ },
+ "event": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=KES&SensorNums=7&dur_code=E&Start=2026-01-02&End=2026-03-08",
+  "retrieved": 1798514342.83065,
+  "modified": null,
+  "sha256": "842d19eaebefa65c0146ae098d9878eb48f7049c943a287f90417286119c4cba",
+  "status": 200,
+  "bytes": 16026,
+  "file": "new-schedule.bin",
+  "rows": {
+   "KES7": 96
+  }
+ },
+ "SHA2026-01-02": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA,KES&SensorNums=15,76,23&dur_code=H&Start=2026-01-02&End=2026-02-11",
+  "retrieved": 1798514345.051056,
+  "modified": null,
+  "sha256": "da9aa963ea245da2a3966c18ac1f8527b790a4448c64f2d5ca0da10463797e1b",
+  "status": 200,
+  "bytes": 972622,
+  "file": "new-SHA2026-01-02.bin",
+  "rows": {
+   "SHA15": 961,
+   "KES15": 961,
+   "SHA76": 961,
+   "KES76": 961,
+   "SHA23": 961,
+   "KES23": 961
+  }
+ },
+ "KWK2026-01-02": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=KWK,BND,COL,WLK&SensorNums=20&dur_code=H&Start=2026-01-02&End=2026-02-11",
+  "retrieved": 1798514347.2336276,
+  "modified": null,
+  "sha256": "3caf07d3f3449a9f9ce5d8b9d7fa3c9cf84e69322f448dea783a33bc67a05e2f",
+  "status": 200,
+  "bytes": 638959,
+  "file": "new-KWK2026-01-02.bin",
+  "rows": {
+   "KWK20": 961,
+   "BND20": 961,
+   "COL20": 961,
+   "WLK20": 961
+  }
+ },
+ "SHA2026-02-11": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA,KES&SensorNums=15,76,23&dur_code=H&Start=2026-02-11&End=2026-03-08",
+  "retrieved": 1798514349.4869864,
+  "modified": null,
+  "sha256": "f3754df749bd07afb10a33b70ee9770eaf20a3fb8ef270344407fb8548e222c8",
+  "status": 200,
+  "bytes": 608406,
+  "file": "new-SHA2026-02-11.bin",
+  "rows": {
+   "SHA15": 601,
+   "KES15": 601,
+   "SHA76": 601,
+   "KES76": 601,
+   "SHA23": 601,
+   "KES23": 601
+  }
+ },
+ "KWK2026-02-11": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=KWK,BND,COL,WLK&SensorNums=20&dur_code=H&Start=2026-02-11&End=2026-03-08",
+  "retrieved": 1798514351.6317627,
+  "modified": null,
+  "sha256": "a14d5c9c52634af1441ea92ea5ce545c350d47e9fcf6868afb85be9ac00da2c5",
+  "status": 200,
+  "bytes": 399892,
+  "file": "new-KWK2026-02-11.bin",
+  "rows": {
+   "KWK20": 601,
+   "BND20": 601,
+   "COL20": 601,
+   "WLK20": 601
+  }
+ }
+}

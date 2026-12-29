@@ -1,0 +1,72 @@
+{
+  "id": "montezuma-flume-evidence-20261229",
+  "title": "What controlled experiment could distinguish bend or bifurcation physics?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "A measured right-angle flume has enough information for a direct junction test. Two downstream depths and total inflow can drive the model while withholding branch discharge and the remaining surface checks.",
+  "results": [
+    "The Concordia channel is 61 cm wide in the main and side branches with a flat bed. Actual branch shares were 14.9%, 30.8% and 40.9% across the three accessible flow profiles.",
+    "Each run provides ten common sections with ten transverse points each. The two outlet sections differed by 6.0, 12.4 and 12.5 mm. One point cannot reliably stand for the whole width, with nearly 18 mm of variation across one section.",
+    "All 30 selected profiles have distinct, ordered and complete support. Flume discharge is quoted to within 3%. Concentrated transverse currents and the short controlled outlets limit extrapolation."
+  ],
+  "physics": "A main channel can have a higher downstream level than at its entrance while still carrying forward flow. A simple static pressure junction may give a wrong split. These measurements allow that possibility to be tested.",
+  "prediction": "No forecast or hydraulic calculation has yet been assessed against the flume.",
+  "decision": "Use the three supported conditions for a separate numerical test. Do not treat the unobserved high fractions as controls or modify production.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Selected three protocols with matched throughflow and transverse level profiles. Documented unresolved access to the original scans."
+    }
+  ],
+  "question": "Is a measured open-channel split or turn available with geometry and independent internal observations adequate for a Sturgeon benchmark?",
+  "method": [
+    "Audit accessible public flume studies for forcing, resolution, instrument support and independent checks. Record what can be prescribed, what must be estimated and which readings can still verify a model."
+  ],
+  "measured": [
+    "Physical channel dimensions and elevations, initial and boundary conditions, independent stage or flow, provenance, available resolution and data access."
+  ],
+  "limitations": [
+    "The indexed university tables were accessible but the source PDF could not be downloaded on the compute guest. The full scan and two higher-flow profiles have not been independently verified. Section-width scatter is distinct from instrument accuracy."
+  ],
+  "reproduction": [
+    "Follow the source table selection and transverse reduction in the evidence note. The section receipt records normalized transcription hashes and the exact derived measurements used in later comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/flume-evidence-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Measurement source and selection",
+      "path": "tools/validation/bay_montezuma_20261229/flume-evidence.md"
+    },
+    {
+      "label": "Transverse reduction",
+      "path": "tools/validation/bay_montezuma_20261229/flume_sections.py"
+    },
+    {
+      "label": "Physical boundary and verification readings",
+      "path": "tools/validation/bay_montezuma_20261229/flume-sections.json"
+    }
+  ]
+}

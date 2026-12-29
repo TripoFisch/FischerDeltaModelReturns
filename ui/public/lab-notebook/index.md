@@ -136,12 +136,19 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Do measurement clocks and gauge quality support a duration test?](https://tripofisch.com/sturgeon/lab-notebook/spawn-exposure-clocks-20261229.html) · 2026-12-29 · completed
 - [Which Feather River channels supply the Gridley thermometers?](https://tripofisch.com/sturgeon/lab-notebook/spawn-exposure-branches-20261229.html) · 2026-12-29 · completed
 - [Does a vegetated wetland transmit the tides like an open channel?](https://tripofisch.com/sturgeon/lab-notebook/sherman-wetland-20261229.html) · 2026-12-29 · completed
+- [Would placing the marsh exchange on the correct side of Dead Horse Cut improve the timing?](https://tripofisch.com/sturgeon/lab-notebook/sherman-walnut-reach-20261229.html) · 2026-12-29 · completed
 - [Did the six replays actually include the same flooded tract?](https://tripofisch.com/sturgeon/lab-notebook/sherman-walnut-presence-20261229.html) · 2026-12-29 · completed
+- [What changes when the missing flooded tract uses its native two-dimensional cells?](https://tripofisch.com/sturgeon/lab-notebook/sherman-walnut-native-20261229.html) · 2026-12-29 · completed
+- [How much of the levee on Dead Horse Cut stays open at low water?](https://tripofisch.com/sturgeon/lab-notebook/sherman-walnut-grade-20261229.html) · 2026-12-29 · completed
+- [Does the way we spread tidal exchange along the cut matter?](https://tripofisch.com/sturgeon/lab-notebook/sherman-walnut-distributed-20261229.html) · 2026-12-29 · completed
 - [Which opening actually feeds the modeled tract?](https://tripofisch.com/sturgeon/lab-notebook/sherman-walnut-budget-20261229.html) · 2026-12-29 · completed
 - [Can the block representation be made portable when a reservoir is or is not present?](https://tripofisch.com/sturgeon/lab-notebook/sherman-walnut-block-check-20261229.html) · 2026-12-29 · completed
+- [Is the frozen width at McCormack-Williamson plausible at the 2026 tide?](https://tripofisch.com/sturgeon/lab-notebook/sherman-walnut-aperture-20261229.html) · 2026-12-29 · completed
 - [Can the preceding tidal current carry momentum into the next reversal?](https://tripofisch.com/sturgeon/lab-notebook/sherman-wake-reversal-20261229.html) · 2026-12-29 · completed
 - [Does a resolved water path tell us more than the channel directions?](https://tripofisch.com/sturgeon/lab-notebook/sherman-wake-20261229.html) · 2026-12-29 · completed
+- [Does a barely reversed control valve invalidate a restored inlet test?](https://tripofisch.com/sturgeon/lab-notebook/sherman-valve-interference-20261229.html) · 2026-12-29 · completed
 - [Do incoming plumes travel straight past the tip of the island?](https://tripofisch.com/sturgeon/lab-notebook/sherman-trajectory-20261229.html) · 2026-12-29 · completed
+- [How does the parallel-path solution behave as the new opening vanishes?](https://tripofisch.com/sturgeon/lab-notebook/sherman-tolerance-20261229.html) · 2026-12-29 · completed
 - [Does a distant valve change the answer to a marsh experiment?](https://tripofisch.com/sturgeon/lab-notebook/sherman-step-response-20261229.html) · 2026-12-29 · completed
 - [Does the west route store water without passing it straight through?](https://tripofisch.com/sturgeon/lab-notebook/sherman-shallow-20261229.html) · 2026-12-29 · completed
 - [Why do the five-day wins disappear?](https://tripofisch.com/sturgeon/lab-notebook/sherman-routing-duration-20261229.html) · 2026-12-29 · completed
@@ -158,15 +165,36 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does shallow persistent storage distort a single effective conveyance?](https://tripofisch.com/sturgeon/lab-notebook/sherman-dead-water-20261229.html) · 2026-12-29 · completed
 - [Does the lake need a small persistent route, rather than a uniformly broad channel?](https://tripofisch.com/sturgeon/lab-notebook/sherman-corridor-20261229.html) · 2026-12-29 · completed
 - [Does the loss come from smoothing water on the wrong side of the island?](https://tripofisch.com/sturgeon/lab-notebook/sherman-connecting-front-20261229.html) · 2026-12-29 · completed
+- [Can projection onto the new initial stage-volume curve remove a geometry artifact?](https://tripofisch.com/sturgeon/lab-notebook/sherman-circuit-balance-20261229.html) · 2026-12-29 · completed
+- [Can a second Sherman Lake entrance carry a real tidal circulation?](https://tripofisch.com/sturgeon/lab-notebook/sherman-circuit-20261229.html) · 2026-12-29 · completed
 - [Do the islands separate incoming plumes through the next junction?](https://tripofisch.com/sturgeon/lab-notebook/sherman-branch-front-20261229.html) · 2026-12-29 · completed
+- [Does the physical opening depend on the water mask used to measure it?](https://tripofisch.com/sturgeon/lab-notebook/sherman-aperture-20261229.html) · 2026-12-29 · completed
+- [Can an earlier NOAA Bay forecast be compared on its own forecast hours?](https://tripofisch.com/sturgeon/lab-notebook/shelf-sfbofs-20261229.html) · 2026-12-29 · completed
+- [Does the farther offshore weather signal hold in other years?](https://tripofisch.com/sturgeon/lab-notebook/shelf-return-20261229.html) · 2026-12-29 · completed
+- [How much of the apparent tide advantage comes from having a recent observation?](https://tripofisch.com/sturgeon/lab-notebook/shelf-reference-20261229.html) · 2026-12-29 · completed
+- [Can a pressure disturbance moving up the shelf explain coastal residual error?](https://tripofisch.com/sturgeon/lab-notebook/shelf-pressure-wave-20261229.html) · 2026-12-29 · completed
+- [Do earlier coastal archives support a separate weather test?](https://tripofisch.com/sturgeon/lab-notebook/shelf-origins-20261229.html) · 2026-12-29 · completed
+- [Do offshore-only pressure cells change the result?](https://tripofisch.com/sturgeon/lab-notebook/shelf-offshore-20261229.html) · 2026-12-29 · completed
+- [How far up and down the coast does the pressure result transfer?](https://tripofisch.com/sturgeon/lab-notebook/shelf-neighbors-20261229.html) · 2026-12-29 · completed
+- [Could plausible instrument shifts reverse a forecast ranking?](https://tripofisch.com/sturgeon/lab-notebook/shelf-metrology-20261229.html) · 2026-12-29 · completed
+- [Can a wave seen farther south improve the next tide in the Bay?](https://tripofisch.com/sturgeon/lab-notebook/shelf-incoming-20261229.html) · 2026-12-29 · completed
+- [Does a smaller average error also mean better prediction of high and low tides?](https://tripofisch.com/sturgeon/lab-notebook/shelf-high-water-20261229.html) · 2026-12-29 · completed
+- [Do the proposed atmospheric and coastal paths actually follow water?](https://tripofisch.com/sturgeon/lab-notebook/shelf-footprint-20261229.html) · 2026-12-29 · completed
+- [What was already available when the Bay forecast began?](https://tripofisch.com/sturgeon/lab-notebook/shelf-cycle-clocks-20261229.html) · 2026-12-29 · completed
+- [Does forecast pressure still improve San Francisco Bay in an independent season?](https://tripofisch.com/sturgeon/lab-notebook/shelf-barometer-20261229.html) · 2026-12-29 · completed
+- [Which side of the gates serves the restored Montezuma Wetlands?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-wetland-mouth-20261229.html) · 2026-12-29 · completed
 - [Can the same western water levels distinguish Sturgeon and DSM2?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-stage-20261229.html) · 2026-12-29 · completed
 - [Is the large November error at Cordelia a single faulty reading?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-sensor-20261229.html) · 2026-12-29 · completed
+- [Does the Sunrise Club connector take the turns shown on the photograph?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-routes-20261229.html) · 2026-12-29 · completed
 - [Is the marsh tide arriving too soon from the west?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-path-20261229.html) · 2026-12-29 · completed
+- [Are the two short routes between Sunrise Club and Cygnus really open?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-links-20261229.html) · 2026-12-29 · completed
 - [Which western Suisun gauges could independently test the marsh?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-gauges-20261229.html) · 2026-12-29 · completed
+- [Why is the simulated water at Cygnus so similar to Sunrise Club?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-contrast-20261229.html) · 2026-12-29 · completed
 - [Will the bend and flooded-island trials hold up at two previously unscored sloughs?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-blind-20261229.html) · 2026-12-29 · completed
 - [Do the summer water levels arrive an hour early or late?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-tide-clock-20261229.html) · 2026-12-29 · completed
 - [Where between Martinez and the marsh does the model lose tidal travel time?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-tidal-path-20261229.html) · 2026-12-29 · completed
 - [Can a temperature-triggered summer gate schedule improve marsh salt levels?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-temperature-gates-20261229.html) · 2026-12-29 · completed
+- [Do the six marsh replays already store water in either restoration?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-storage-inventory-20261229.html) · 2026-12-29 · completed
 - [Do the gate comparisons change on the verified gauge clock?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-station-recheck-20261229.html) · 2026-12-29 · completed
 - [What freshwater actually entered the tide model?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-river-inflow-20261229.html) · 2026-12-29 · completed
 - [Did Rio Vista water temperature anticipate the September gate opening?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-rio-temperature-20261229.html) · 2026-12-29 · completed
@@ -175,12 +203,15 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can channel bends or a restored tidal island explain early water at the gates?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-marsh-delay-20261229.html) · 2026-12-29 · completed
 - [How much of the Montezuma entrance is really a narrow channel?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-marsh-axis-20261229.html) · 2026-12-29 · completed
 - [Can the narrow boat-lock current explain the reading just beyond the gates?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-lock-passage-20261229.html) · 2026-12-29 · completed
+- [Should the surveyed Sunrise turns change the water resistance or salt mixing?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-hairpin-scale-20261229.html) · 2026-12-29 · completed
 - [Are the gate sensors too far upstream in the simulation?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-sensors-20261229.html) · 2026-12-29 · completed
 - [What changed when two Montezuma gate breakdowns and the real season were replayed?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-replay-20261229.html) · 2026-12-29 · completed
 - [Does the mapped waterway put the two monitors where the solver samples them?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-geometry-20261229.html) · 2026-12-29 · completed
 - [Is the Roaring River sample on the same side of the gates as the model?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-bank-20261229.html) · 2026-12-29 · completed
 - [Did the Montezuma Slough gate rules capture the summer breakdowns?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-audit-20261229.html) · 2026-12-29 · completed
+- [What controlled experiment could distinguish bend or bifurcation physics?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-flume-evidence-20261229.html) · 2026-12-29 · completed
 - [Does National Steel record a known freshwater diversion as positive or negative?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-flow-direction-20261229.html) · 2026-12-29 · completed
+- [Can we put a junction inside Montezuma Slough without changing its tides?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-channel-cut-20261229.html) · 2026-12-29 · completed
 - [Do the source records explain the summer shift at Collinsville?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-cdec-clock-20261229.html) · 2026-12-29 · completed
 - [Can a later aerial survey identify the five openings at Bradmoor Island?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-map-20261229.html) · 2026-12-29 · completed
 - [Did all five levee openings leave a visible low path in the terrain?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-lidar-20261229.html) · 2026-12-29 · completed
@@ -188,6 +219,28 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a revised marsh grid reach all five surveyed crossings?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-grid-20261229.html) · 2026-12-29 · completed
 - [Where did the project plan put the five Bradmoor openings?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-design-20261229.html) · 2026-12-29 · completed
 - [Can a second CDEC code recover salinity evidence at Beldon Landing?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-beldon-ec-20261229.html) · 2026-12-29 · completed
+- [Can the changing top of conservation storage be anticipated?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-wetness-20261229.html) · 2026-12-29 · completed
+- [Does tributary travel reduce the false release signal?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-travel-20261229.html) · 2026-12-29 · completed
+- [Does the release forecast survive new dates and gauge checks?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-transfer-20261229.html) · 2026-12-29 · completed
+- [Were changing releases preceded by detectable storage pressure?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-state-20261229.html) · 2026-12-29 · completed
+- [Can the shorter forecast improve the first part of a two-week release estimate?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-short-20261229.html) · 2026-12-29 · completed
+- [Can the uncertainty of incoming weather alter a release forecast?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-risk-20261229.html) · 2026-12-29 · completed
+- [Can the reported rapid-change count survive rounding?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-resolution-20261229.html) · 2026-12-29 · completed
+- [Does anticipating the first managed response improve low-flow stability?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-readiness-20261229.html) · 2026-12-29 · completed
+- [Can a better boundary condition reach the lower gauges?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-propagation-20261229.html) · 2026-12-29 · completed
+- [Would a separate release-to-river conversion improve forecasts?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-mapping-20261229.html) · 2026-12-29 · completed
+- [Can predicted discharge stay within credible historical error bounds?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-limits-20261229.html) · 2026-12-29 · completed
+- [Was a future Keswick release published before launch?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-inventory-20261229.html) · 2026-12-29 · completed
+- [Can issued natural flow stand in for reservoir inflow?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-inflow-20261229.html) · 2026-12-29 · completed
+- [Can the two boundary estimates signal different parts of a release?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-handover-20261229.html) · 2026-12-29 · completed
+- [Can a missing day be bypassed without inventing a river reading?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-gaps-20261229.html) · 2026-12-29 · completed
+- [Do archived Keswick schedule values agree with measured discharge?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-events-20261229.html) · 2026-12-29 · completed
+- [Does forecasting a release improve the river beyond the dam?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-downstream-20261229.html) · 2026-12-29 · completed
+- [What uncertainty is missing from the discharge ensemble?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-dispersion-20261229.html) · 2026-12-29 · completed
+- [Can a storage budget forecast sharp increases in Keswick outflow?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-budget-20261229.html) · 2026-12-29 · completed
+- [Does a river gauge exactly equal the reported dam outflow?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-bias-20261229.html) · 2026-12-29 · completed
+- [Can we recover the implicit upstream release in a downstream flow forecast?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-balance-20261229.html) · 2026-12-29 · completed
+- [Does a changing conservation limit improve the release response?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-anticipation-20261229.html) · 2026-12-29 · completed
 - [Can earlier weather errors warn of a later cooling miss?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-vintage-20261229.html) · 2026-12-29 · completed
 - [Can today's warning signs widen uncertainty before misses cluster?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-uncertainty-20261229.html) · 2026-12-29 · completed
 - [Can a regional thermal anomaly represent incoming water?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-supply-20261229.html) · 2026-12-29 · completed
@@ -208,37 +261,78 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can we recover the full spring and summer temperature tests before changing heat transport?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-archive-20261229.html) · 2026-12-29 · completed
 - [Can a second air forecast identify a lasting change without admitting erratic weather?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-agreement-20261229.html) · 2026-12-29 · completed
 - [Can coherence determine whether to add tidal motion to a river reading?](https://tripofisch.com/sturgeon/lab-notebook/freeport-wave-engagement-20261229.html) · 2026-12-29 · completed
+- [Does allowing uncertain gauges improve transfer without implausible head?](https://tripofisch.com/sturgeon/lab-notebook/freeport-uncertain-drive-20261229.html) · 2026-12-29 · completed
 - [Can a better Freeport extension survive both wet and dry months?](https://tripofisch.com/sturgeon/lab-notebook/freeport-storm-transfer-20261229.html) · 2026-12-29 · completed
 - [Can one river gauge forecast the next after the downstream product expires?](https://tripofisch.com/sturgeon/lab-notebook/freeport-storm-relay-20261229.html) · 2026-12-29 · completed
 - [Are gauge and channel tidal amplitudes on the same scale?](https://tripofisch.com/sturgeon/lab-notebook/freeport-scale-match-20261229.html) · 2026-12-29 · completed
 - [How far downstream does the mistaken freshwater input matter?](https://tripofisch.com/sturgeon/lab-notebook/freeport-salt-propagation-20261229.html) · 2026-12-29 · completed
 - [What should feed the Delta after a short forecast expires?](https://tripofisch.com/sturgeon/lab-notebook/freeport-river-tail-20261229.html) · 2026-12-29 · completed
 - [Can an amplitude correction preserve net delivery and the time of each reversal?](https://tripofisch.com/sturgeon/lab-notebook/freeport-reversal-20261229.html) · 2026-12-29 · completed
+- [Does the three-day response work in periods unseen by the calibration?](https://tripofisch.com/sturgeon/lab-notebook/freeport-prior-test-20261229.html) · 2026-12-29 · completed
+- [Should the measured current be projected in the direction of the gauge?](https://tripofisch.com/sturgeon/lab-notebook/freeport-phase-point-20261229.html) · 2026-12-29 · completed
+- [Is the estimated change local to a meter, or shared with other cross sections?](https://tripofisch.com/sturgeon/lab-notebook/freeport-phase-isolation-20261229.html) · 2026-12-29 · completed
 - [Is the tide being counted twice at the start of a river forecast?](https://tripofisch.com/sturgeon/lab-notebook/freeport-phase-20261229.html) · 2026-12-29 · completed
+- [Can a meter adjust a loop without forcing all of the recorded lag into it?](https://tripofisch.com/sturgeon/lab-notebook/freeport-penalty-20261229.html) · 2026-12-29 · completed
 - [What produced the week-two Sacramento inflow jump?](https://tripofisch.com/sturgeon/lab-notebook/freeport-origin-20261229.html) · 2026-12-29 · completed
+- [Can the 72-hour flow response survive missing data, gauge error and delayed telemetry?](https://tripofisch.com/sturgeon/lab-notebook/freeport-operator-stress-20261229.html) · 2026-12-29 · completed
 - [Can a river’s rise and fall determine its own extension?](https://tripofisch.com/sturgeon/lab-notebook/freeport-opening-curve-20261229.html) · 2026-12-29 · completed
 - [Can the upstream station test how often a fast decline is safe?](https://tripofisch.com/sturgeon/lab-notebook/freeport-offseason-20261229.html) · 2026-12-29 · completed
+- [What is channel 333 on the ground?](https://tripofisch.com/sturgeon/lab-notebook/freeport-narrow-bypass-20261229.html) · 2026-12-29 · completed
+- [Can locally inferred tidal currents propagate along real open channels?](https://tripofisch.com/sturgeon/lab-notebook/freeport-loop-response-20261229.html) · 2026-12-29 · completed
+- [Does learning tides at one meter help a different meter in the same network?](https://tripofisch.com/sturgeon/lab-notebook/freeport-loop-neighbor-20261229.html) · 2026-12-29 · completed
+- [What happens if a phase error also circulates?](https://tripofisch.com/sturgeon/lab-notebook/freeport-loop-memory-20261229.html) · 2026-12-29 · completed
+- [Do apparent tide improvements require impossible energy or velocities?](https://tripofisch.com/sturgeon/lab-notebook/freeport-loop-cost-20261229.html) · 2026-12-29 · completed
 - [Is the model wrong about the river trend, the tidal wave or the observation point?](https://tripofisch.com/sturgeon/lab-notebook/freeport-hydraulic-residual-20261229.html) · 2026-12-29 · completed
 - [Does resolving the tide help at gauges farther into the Delta?](https://tripofisch.com/sturgeon/lab-notebook/freeport-fork-transfer-20261229.html) · 2026-12-29 · completed
 - [Can nearby frequencies be separated by using a longer astronomical record?](https://tripofisch.com/sturgeon/lab-notebook/freeport-fork-astronomy-20261229.html) · 2026-12-29 · completed
 - [Can separate weather and upstream river signals carry a better downstream forecast?](https://tripofisch.com/sturgeon/lab-notebook/freeport-ensemble-bridge-20261229.html) · 2026-12-29 · completed
 - [Could a biased river background be mistaken for poor tidal timing?](https://tripofisch.com/sturgeon/lab-notebook/freeport-ebb-envelope-20261229.html) · 2026-12-29 · completed
 - [Can the river forecast also predict the oscillation a flow meter actually sees?](https://tripofisch.com/sturgeon/lab-notebook/freeport-dynamic-tide-20261229.html) · 2026-12-29 · completed
+- [Does a depth or friction difference give the right kind of pressure?](https://tripofisch.com/sturgeon/lab-notebook/freeport-driven-tide-20261229.html) · 2026-12-29 · completed
+- [Will hydraulic resistance send the induced current around the narrow branch?](https://tripofisch.com/sturgeon/lab-notebook/freeport-dissipation-20261229.html) · 2026-12-29 · completed
 - [Can prior flow and acceleration distinguish a timing error from an amplitude error?](https://tripofisch.com/sturgeon/lab-notebook/freeport-currents-20261229.html) · 2026-12-29 · completed
 - [Are the changes supported across locations and meter uncertainty?](https://tripofisch.com/sturgeon/lab-notebook/freeport-current-check-20261229.html) · 2026-12-29 · completed
 - [Could the previous issued forecast identify a persistent river bias?](https://tripofisch.com/sturgeon/lab-notebook/freeport-bias-memory-20261229.html) · 2026-12-29 · completed
 - [Can we resolve the tidal swing without knowing a full extra day of the storm?](https://tripofisch.com/sturgeon/lab-notebook/freeport-as-issued-20261229.html) · 2026-12-29 · completed
+- [Can the water surface take up the missing tidal momentum?](https://tripofisch.com/sturgeon/lab-notebook/freeport-admittance-20261229.html) · 2026-12-29 · completed
+- [Do better continuous forecasts catch the warm exposures that matter?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-warnings-20261229.html) · 2026-12-29 · completed
+- [Do the prediction ranges capture the later heat events?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-uncertainty-20261229.html) · 2026-12-29 · completed
+- [Does the thermal response survive the first late-summer riffle test?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-transfer-20261229.html) · 2026-12-29 · completed
+- [Does the downstream thermal pulse arrive when the model expects?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-timing-20261229.html) · 2026-12-29 · completed
+- [Can a lagged radiation response improve the shape of a warm day?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-thermal-lag-20261229.html) · 2026-12-29 · completed
+- [Do earlier summer trajectories predict the risk of exceeding the warm screen?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-tails-20261229.html) · 2026-12-29 · completed
+- [Could a local warm pulse be hidden in a nearly correct daily mean?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-signal-20261229.html) · 2026-12-29 · completed
+- [Do archived weather forecasts contain the incoming solar energy at the river?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-shortwave-20261229.html) · 2026-12-29 · completed
+- [Can the riffle be measured beyond the earlier spring cases?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-seasons-20261229.html) · 2026-12-29 · completed
+- [How much should shallow storage change the response?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-residence-20261229.html) · 2026-12-29 · completed
+- [Can the two better branch forecasts coexist?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-paired-20261229.html) · 2026-12-29 · completed
+- [Are warm-water misses caused by the daily mean or by the hours of heating?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-misses-20261229.html) · 2026-12-29 · completed
+- [Does an explicit sunshine estimate improve a warm-water forecast?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-light-20261229.html) · 2026-12-29 · completed
+- [Can two decades of river measurements support a fair summer comparison?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-legacy-20261229.html) · 2026-12-29 · completed
+- [Does the measured water footprint support separate heating surfaces?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-geometry-20261229.html) · 2026-12-29 · completed
+- [Are severe events still missed after checking the thermometer clock?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-gauge-20261229.html) · 2026-12-29 · completed
+- [Does daily heating alter the peak more than the mean?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-extrema-20261229.html) · 2026-12-29 · completed
+- [How much do repeated forecast dates change the answer?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-episode-20261229.html) · 2026-12-29 · completed
+- [How quickly do the different Feather branches warm?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-carry-20261229.html) · 2026-12-29 · completed
+- [Can a shared analogue represent water above and below the Afterbay?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-branch-20261229.html) · 2026-12-29 · completed
+- [Can the river remember a recent release through a hot spell?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-anchor-20261229.html) · 2026-12-29 · completed
+- [Do past water, flow and reservoir states identify a more realistic warm spell?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-analogue-20261229.html) · 2026-12-29 · completed
+- [Do the hours of heating need to move separately from the daily average?](https://tripofisch.com/sturgeon/lab-notebook/feather-energy-amplitude-20261229.html) · 2026-12-29 · completed
 - [Can a forecast survive a one-hour uncertainty in the last reading?](https://tripofisch.com/sturgeon/lab-notebook/delta-start-uncertainty-20261229.html) · 2026-12-29 · completed
+- [Can the physical Bay Model test transport in the numerical model?](https://tripofisch.com/sturgeon/lab-notebook/delta-sausalito-record-20261229.html) · 2026-12-29 · completed
+- [Where should a Chipps Island flow restriction appear in a useful model?](https://tripofisch.com/sturgeon/lab-notebook/delta-sausalito-pulse-20261229.html) · 2026-12-29 · completed
 - [Can the missing November gauges judge an unchanged earlier prediction?](https://tripofisch.com/sturgeon/lab-notebook/delta-restored-verification-20261229.html) · 2026-12-29 · completed
 - [How sensitive are the reported results to stale and missing gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-minimum-availability-20261229.html) · 2026-12-29 · completed
 - [Is there a single decay time for gauge information?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-timing-20261229.html) · 2026-12-29 · completed
 - [Can a flow-meter tide calculation predict the local salt pulse?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-tide-20261229.html) · 2026-12-29 · completed
+- [Can a whole tide be estimated across repeated gaps?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-sparse-20261229.html) · 2026-12-29 · completed
 - [Does the size of the correction reveal the risk of applying it?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-risk-20261229.html) · 2026-12-29 · completed
 - [Does using an average over the first day borrow information that would never be available at forecast launch?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-relative-20261229.html) · 2026-12-29 · completed
 - [Can adjacent gauges predict corrections for a site they never observe?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-proximity-20261229.html) · 2026-12-29 · completed
 - [What survives a real reporting outage or a missing local meter?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-outage-20261229.html) · 2026-12-29 · completed
 - [Does nonlinear mixing at a salt front make clock-time estimates fail?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-log-20261229.html) · 2026-12-29 · completed
 - [Does a one-endpoint sampling assumption change the inferred borrowing between sites?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-location-20261229.html) · 2026-12-29 · completed
+- [Can the meter phase error survive a bad clock?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-latency-20261229.html) · 2026-12-29 · completed
 - [Can prior readings and tide amplitudes route a correction through the marsh, without seeing the target?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-forks-20261229.html) · 2026-12-29 · completed
 - [Can a tide forecast turn itself off where the salt swings are unpredictable?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-coherence-20261229.html) · 2026-12-29 · completed
 - [How much does a time-aware last reading help at a conductivity gauge?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-baseline-20261229.html) · 2026-12-29 · completed

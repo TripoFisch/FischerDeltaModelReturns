@@ -1,0 +1,5546 @@
+{
+  "aug19": {
+    "minref": {
+      "hydro": {
+        "geometry": {
+          "flow_fractions": {},
+          "vegetation": {}
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.9799007770807703e-07,
+        "peak_residual_m3": 2.072265625,
+        "first_delta_m3": 0.0,
+        "initial_m3": 182486940.390625,
+        "earlier_m3": 182486940.390625,
+        "setting_diff": 20,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 4.986697290866961,
+          "southern": 8.532524083302604,
+          "transfer": -2.6633883400774923,
+          "broad": -26.992818459310378,
+          "threemile": 97.67540850484419
+        },
+        "absolute_flow_m3_s": {
+          "281": 60.25324246749386,
+          "282": 52.60514511913846,
+          "283": 47.038399197567266,
+          "285": 245.6903562775244,
+          "286": 281.5802230945907,
+          "295": 50.01336421509179,
+          "296": 31.924003973163746,
+          "297": 34.45994873842712,
+          "299": 31.88542767823489,
+          "301": 17.444185039527103
+        },
+        "daily_store_m3": {
+          "281": 252015.8783482143,
+          "282": 73332.44977678571,
+          "283": 283620.15401785716,
+          "285": 774384.0982142857,
+          "286": 1567862.25,
+          "295": 32797.70228794643,
+          "296": 330708.0050223214,
+          "297": 4616407.357142857,
+          "299": 241267.77901785713,
+          "301": 359551.4910714286
+        },
+        "minimum": 0.0,
+        "residual": 2.5490025214653624e-08,
+        "budget": {
+          "mass_start": 4863282262613.663,
+          "mass_end": 5395189552677.133,
+          "in": 90379672741001.44,
+          "out": 89847765326972.78,
+          "unaccounted": -123965.1875,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 8514231306022.392,
+          "mass_end": 4851854994000.015,
+          "in": 46737443319385.67,
+          "out": 50399825863441.76,
+          "unaccounted": 6232033.7109375,
+          "substeps_most": 16
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "9f42be365a35ad6f305512ab308a4ca8c1cadccac17e3b7749e89bb4c9a62963",
+          "volume": "1113bcc933d6b1275f1453f53f8f619a19d3d67ee767643879fa32368377f96d",
+          "pool_volume": "fb355ffcd13dafc49ab9c6832aaa8fd26df7d89c0219a4e012b5f9f6cfae6db5",
+          "opening_flow": "92b09fcb8830af7facb9296ae1e43d6ea4bf4f51f9206b9b9f88c24cd7f49746",
+          "qext": "39ac2ed4972aa0a7fc272a4f35fb3ddde879631fde2c2e51a2364c88319db174",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2762711153793118e-07,
+        "rms": 1.7837210069812344e-09,
+        "negative": 0,
+        "lowest": -7.900125304032483e-19,
+        "highest": 74.4984914993275,
+        "opened": 2838,
+        "bad": 0
+      },
+      "match": {
+        "source": "original",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 20,
+          "initial": 0,
+          "flux": 87426,
+          "volume": 8949
+        }
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "1ff9a0ad06f8f79a2e15565430cee9321083d6082e261c1ee33554be3ffe8ba0"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "85e6cc20c3aaa11a82f9078790aa58142dbe40a843ceba0b7101abfb51cad85c"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "eedd6e427392ad7e183901e70be59f8989567aa82dc1955f1bf81e85758e51e0"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f4c8233a3e5977d11566c78abe681ebeeab7e62741bec6d1275aba61bcc73581"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "b8ffedc8b74c95544bbd3f1506760fd8795489a5ce40abbc870e8a099027f03f"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "2ad91571c045302a4b6622a8f5395c7c03979faceba0dfc0608f0f9f62f164bd"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "33d2975f3d61da6a7fa8919140698d0c8ec7eb6e5e4aa198513d44b32a14873a"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "c9a44de6ad7febec1b7e68d7df4f5129790f1e5cdb330c5c2a9718b61af52fc6"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "dd592c131dd34d8c195042ef23232d4bedf3f0e26b4899c778b98a7dbac11978"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictmin": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.03112208582024333,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 3.4924596548080444e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.957523698399236e-07,
+        "peak_residual_m3": 2.025390625,
+        "first_delta_m3": 5422.40625,
+        "initial_m3": 182492362.796875,
+        "earlier_m3": 182486940.390625,
+        "setting_diff": 2058,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 6.027093299640534,
+          "southern": 8.978749825368777,
+          "transfer": -2.1049750594954406,
+          "broad": -26.903128509661034,
+          "threemile": 97.7313422001307
+        },
+        "absolute_flow_m3_s": {
+          "281": 87.64849013494816,
+          "282": 59.66681556939517,
+          "283": 61.07347023901012,
+          "285": 244.41611685985256,
+          "286": 277.61003372925916,
+          "295": 47.79365310977612,
+          "296": 30.408465482853536,
+          "297": 32.00407069205632,
+          "299": 28.41646505633299,
+          "301": 16.730500741131394
+        },
+        "daily_store_m3": {
+          "281": 403554.89508928574,
+          "282": 73911.41350446429,
+          "283": 284664.8816964286,
+          "285": 775181.2946428572,
+          "286": 1568199.3214285714,
+          "295": 32824.51506696428,
+          "296": 332675.73883928574,
+          "297": 4519698.767857143,
+          "299": 242249.53348214287,
+          "301": 361691.31584821426
+        },
+        "minimum": 0.0,
+        "residual": 1.9692144847326373e-08,
+        "budget": {
+          "mass_start": 4864828437568.939,
+          "mass_end": 5396784073363.075,
+          "in": 90443052147746.88,
+          "out": 89911096607751.64,
+          "unaccounted": 95798.90625,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 8514231306022.392,
+          "mass_end": 4853379057567.857,
+          "in": 46770475760817.93,
+          "out": 50431334262322.94,
+          "unaccounted": 6253050.4765625,
+          "substeps_most": 16
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "1d50a1622bacbe67ac0288999df5083f07412408839a7ac6857c8e075711f52e",
+          "volume": "b37f77053f8891556f1be0a8dcf6c55e267184ecb1f22083072b6e22978ebd07",
+          "pool_volume": "ffd3d3659b9777dc671d65e332b9fc2420fb3fefff7507efab5b3fef768e29db",
+          "opening_flow": "8954fab070ed8de9fa9479ebd29b46033f6b2b2e9336cb2989c68b4f773cbe28",
+          "qext": "31cb01b6ed92ea86cac2703b43c3d0d59d6cefd7381ce443a6c28edd09a2ea1b",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.1175203915459592e-10,
+        "rms": 1.96290318929081e-12,
+        "negative": 0,
+        "lowest": -3.195404483000059e-18,
+        "highest": 74.59384064159882,
+        "opened": 2839,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 2059,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92728
+        }
+      },
+      "inventory": {
+        "total": 8514231306022.392,
+        "relative_error": 0.0,
+        "transferred": 38378796.73527808
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "97a287536cdc9f3fcc4ee00aef2e420c8e3c4bd47169d4633f27e973e0ea4b83"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "465a590fa29131b4fb30de5626f6e0d9bf400f5cfa7f04d0e4b643e2a88d2728"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "5ab5aaa29687c878afc00d8a6f81109ae8d8c0640bf45c060d7f7b2a76cc069f"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f4c8233a3e5977d11566c78abe681ebeeab7e62741bec6d1275aba61bcc73581"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "697e2637a120077b10e6ab21204311aa93ca74c2194111d5f97b95d4ae2360dc"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "77ea3b145dc7b18bded2bff9999ebe0c7e561b92ec5a2420d9ab745dbf53e2a6"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "f453dccfdd9e918977c76de38d4267d58948af1f3ef59da1747943c7cb0a9226"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "8b6fd001dcd5f5db418c81265aa768b3f28ab1023780451508335dadef9db124"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "4825f0af01c82da95658ff0a7c619e7c2135b4e21141ec41a78d662a83fc2efc"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "523d91e014bec9f1a23251df559e5702be08a72990fa1150bc584c132e701cfc"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.08200888575529218,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 4.656612873077393e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.9618992624732187e-07,
+        "peak_residual_m3": 2.083984375,
+        "first_delta_m3": 14289.71875,
+        "initial_m3": 182501230.109375,
+        "earlier_m3": 182486940.390625,
+        "setting_diff": 2796,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 8.574737847496253,
+          "southern": 10.991352089931983,
+          "transfer": -1.5910423254978332,
+          "broad": -27.08206703766787,
+          "threemile": 97.59402326113056
+        },
+        "absolute_flow_m3_s": {
+          "281": 122.19223470797593,
+          "282": 82.97288113261115,
+          "283": 79.3580368673318,
+          "285": 243.40337769892795,
+          "286": 271.99222466826717,
+          "295": 44.02560261563947,
+          "296": 27.839762877430147,
+          "297": 27.775294813628694,
+          "299": 23.31600906044176,
+          "301": 15.507751810473449
+        },
+        "daily_store_m3": {
+          "281": 657833.4107142857,
+          "282": 75118.53180803571,
+          "283": 286538.7745535714,
+          "285": 776260.3482142857,
+          "286": 1569010.8035714286,
+          "295": 32875.36411830357,
+          "296": 337509.1121651786,
+          "297": 4377713.535714285,
+          "299": 244051.140625,
+          "301": 366940.60379464284
+        },
+        "minimum": 0.0,
+        "residual": 2.9334510518463636e-08,
+        "budget": {
+          "mass_start": 4866865233191.465,
+          "mass_end": 5397944134275.6045,
+          "in": 90536541448558.16,
+          "out": 90005462404706.9,
+          "unaccounted": -142767.109375,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 8514231306022.392,
+          "mass_end": 4855366682607.012,
+          "in": 46821166373371.71,
+          "out": 50480037341479.91,
+          "unaccounted": 6344692.8125,
+          "substeps_most": 16
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "0809544665facf7ec0d429bde17dbd835a530943f5cb762709830004efa30e63",
+          "volume": "741c61a3bbd7516f8e4f1850177ebe06de8278f226e2ae128ce095afb09df363",
+          "pool_volume": "219c14ce8ef688ecc594dd00403319a58e063651aa4581175495922bd744bda5",
+          "opening_flow": "a47d751e5ffb4141a402f3d62d3e34c66d2d1613cfc8eb8e1f7ff3182a55a2c6",
+          "qext": "ec862ea1a0af38ce44782ecd6dca5bdb964929c0b33ccb2a04f10ffbd9cf7c57",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 2.656730059752611e-08,
+        "rms": 4.336506891146706e-10,
+        "negative": 0,
+        "lowest": -1.3877787807814457e-17,
+        "highest": 74.7926244021998,
+        "opened": 2837,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 2805,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92750
+        }
+      },
+      "inventory": {
+        "total": 8514231306022.392,
+        "relative_error": 0.0,
+        "transferred": 101130829.56804186
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "07b281da59da0990223196f04ccaf806590679dffd0c95083100a3311deb7029"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "cf63fe9a3bb5de9d1006ad7cfd448aef39136b975af046ee6ed2be665e2c1488"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "38ac759442fd6881f77419021fc6ab5dd0af95e0a8ab5f24435f0681e41821a7"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f4c8233a3e5977d11566c78abe681ebeeab7e62741bec6d1275aba61bcc73581"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "14c72d89da7b35aeaaf64c096303e7ff2c4dab2c5e38c08e1ab6b7d35d9c953c"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "4e3b22f238c54ba69e07ce219fc1c707aa1fe4953d6cf6f1053075421b386169"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "67ac56afc08b73e3ada16e6dc54cc80fce26a0d5a90b203aed55d015a97d58bb"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "940a19a626091eb592e3b45e08a7d7bfd7a3c6600ee05f7df361148343ca1925"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "64ce0c865c41955e5f2ac45d52ab97967ab85b3e0e415354b92d39b7a31f972e"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "7272e9aa4aa9635954618d726007a00f7b95b0690b7e2d6d0bd91e6c272fdddf"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "classcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.22194758557667654,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 9.313225746154785e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.965147898976396e-07,
+        "peak_residual_m3": 2.083984375,
+        "first_delta_m3": 38674.46875,
+        "initial_m3": 182525614.859375,
+        "earlier_m3": 182486940.390625,
+        "setting_diff": 2652,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 15.631459257945174,
+          "southern": 16.804602928725735,
+          "transfer": -0.35398080203745014,
+          "broad": -27.558129421314263,
+          "threemile": 96.87471049517718
+        },
+        "absolute_flow_m3_s": {
+          "281": 170.72921046572515,
+          "282": 122.94304104088363,
+          "283": 105.60352134418541,
+          "285": 243.84317705934657,
+          "286": 261.6882106060253,
+          "295": 35.30424181791854,
+          "296": 21.96095293858346,
+          "297": 18.03554345079869,
+          "299": 16.96467077016409,
+          "301": 12.615700100592163
+        },
+        "daily_store_m3": {
+          "281": 1377567.3080357143,
+          "282": 77244.90569196429,
+          "283": 289326.4776785714,
+          "285": 778799.7767857143,
+          "286": 1572102.6964285714,
+          "295": 33004.85491071428,
+          "296": 346909.5128348214,
+          "297": 3862714.464285714,
+          "299": 246697.41294642858,
+          "301": 377130.91964285716
+        },
+        "minimum": 0.0,
+        "residual": 1.4465928815923297e-08,
+        "budget": {
+          "mass_start": 4869865315696.541,
+          "mass_end": 5398764210849.48,
+          "in": 90704287433008.75,
+          "out": 90175388608302.94,
+          "unaccounted": 70447.125,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 8514231306022.392,
+          "mass_end": 4858279019834.852,
+          "in": 46913581795520.99,
+          "out": 50569540422463.23,
+          "unaccounted": 6340754.6953125,
+          "substeps_most": 16
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "ecd1a44bb32e3a5c53e3f6c259971aee1102ba88e3ab7ee8aca7c0f195ad9ac5",
+          "volume": "081ca0f665f1347a70992f27b64391bf8ba8bc23106f630a8c5fad62a3584289",
+          "pool_volume": "724e57f79a13793469efe79c1270159e030952b4732edd5beecdab2e6ce03d75",
+          "opening_flow": "82c22072da1c21d4f9105b791f0a0c5278ba2605c607e1c812a4bca46f0fa684",
+          "qext": "b793027ae833fc4779dc81c2f47b91e7fca7d2f8b37a154771984f493efdb2aa",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.878141126922619e-08,
+        "rms": 2.512075911260067e-10,
+        "negative": 0,
+        "lowest": -2.601971995876398e-18,
+        "highest": 75.28996614251234,
+        "opened": 2837,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 2652,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92749
+        }
+      },
+      "inventory": {
+        "total": 8514231306022.392,
+        "relative_error": 0.0,
+        "transferred": 273698919.8581423
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "52ace56898829c9c1db3680ec3f4e77b39ae3f9664eba7f0f973927725447e3f"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "d057bf33c44c9064e9490c550d3d8f37a4d2ebcc54b5eedf613189a9c99e46cc"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "4cc69c8f9a0d1b3d1f82405077413ff66e7f2eb78bd6b95264247bc9c7c9ebc4"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f4c8233a3e5977d11566c78abe681ebeeab7e62741bec6d1275aba61bcc73581"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "b6a43a982f3a6d7fa84f9ba33a3e98674dc82480ed62287c844ddc0b64b0acec"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "b8e290324ac4770810a768e09aceff63cfeba7089656aee2771fef2c45a9af19"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e204cab1e3faf1a865f4cd6db5c5cd0de68a26756c961044854510ee00aa5ca0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "02f1d7d7e9f48a175dd3f9665b15caeaff44f6617633385b3834049ccd11ae48"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "37c4d8c1b8e4909ba24be2933bd160237ec4ffec4771ddc7ce9df3155f970425"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "059472e300fb0778162f99ca49881719b368795cd20fe602b4c62bbbb72f846a"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "sep03": {
+    "minref": {
+      "hydro": {
+        "geometry": {
+          "flow_fractions": {},
+          "vegetation": {}
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.7445272601039326e-07,
+        "peak_residual_m3": 2.0546875,
+        "first_delta_m3": 0.0,
+        "initial_m3": 176002440.671875,
+        "earlier_m3": 176002440.671875,
+        "setting_diff": 345,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 5.683355516888985,
+          "southern": 8.997801049920131,
+          "transfer": -3.2789427773982642,
+          "broad": -29.458216703071866,
+          "threemile": 97.3188396611118
+        },
+        "absolute_flow_m3_s": {
+          "281": 65.95882920416382,
+          "282": 58.4671412900142,
+          "283": 53.12011092632643,
+          "285": 260.39667629158225,
+          "286": 300.1516252794037,
+          "295": 55.23790829613923,
+          "296": 35.51313903602625,
+          "297": 38.27125099867431,
+          "299": 33.33878926369953,
+          "301": 19.02155629420835
+        },
+        "daily_store_m3": {
+          "281": 275255.94196428574,
+          "282": 79932.34709821429,
+          "283": 308957.484375,
+          "285": 844219.5,
+          "286": 1710841.857142857,
+          "295": 36006.35546875,
+          "296": 360810.09709821426,
+          "297": 5021559.714285715,
+          "299": 265240.0535714286,
+          "301": 392682.5546875
+        },
+        "minimum": 0.0,
+        "residual": 4.472444286129625e-09,
+        "budget": {
+          "mass_start": 5999599611160.434,
+          "mass_end": 7404495588294.106,
+          "in": 112629970151736.28,
+          "out": 111225074201435.48,
+          "unaccounted": 26832.875,
+          "substeps_most": 15
+        },
+        "warm": {
+          "mass_start": 8412173784987.985,
+          "mass_end": 6005661987087.2,
+          "in": 49127580824054.03,
+          "out": 51534097247820.83,
+          "unaccounted": 4625866.015625,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "52fef5010e2cb3a8ccc1e7dab5df055263aba42d06f746efe3323edea2dd803b",
+          "volume": "cef4c768ffee987e9c72ec2b92b3e2105141949f62056bc3bc566d7d5de11806",
+          "pool_volume": "f79eaa13db477009266f8c3244afef502f1ac4caf8fa606a1515c0e3bbe5bb98",
+          "opening_flow": "f63984498a4cb6d920bad290f1b07fbfea03df1a44f6c5c968c206cce329db14",
+          "qext": "7a9751785a2e0e3db4a36ffc8cabf9f5d8da45c06162bff7def6b6defeff6b98",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2763348209743374e-07,
+        "rms": 2.1721110504457835e-09,
+        "negative": 0,
+        "lowest": -2.372406638522119e-18,
+        "highest": 72.8908289871731,
+        "opened": 2825,
+        "bad": 0
+      },
+      "match": {
+        "source": "original",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 345,
+          "initial": 0,
+          "flux": 72671,
+          "volume": 5188
+        }
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "79e8d91cf1ead1f5a6cf6dc3ce68ec080c882dab5685963d63e500d8b1cf3593"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "ba8f838a4556c4c0f4c5be9a091c6254ce6a805061df80c54ad7294dc93b6a28"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "91549f09aa4c7519a703f7b466089b9dcc80ff07cadc671b12f4056e976bf6c7"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f2efcd0de53a9ac0efd38bac8ccf4ef1b9493b32e562d61cf8064dd27481c5be"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "d886654f8166c58ee55bf350baaa14f3c70ae3d070e0f05979d8e706200b44d0"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "6f58d1c6c34641e2e735439c2f7725ff88aa4ef0d5bdc812c9417b77ed29bf84"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "77d3ff2e1f75d94d4e281026685ca0d4391602ca111a3f590750081cbaec7197"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8ca5143418766fae24f4e182c847231db24a16a1fba494010a609ea46226d5b4"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "b057faea97986b9c58094fdcf713a14bf543e690d13fa217ca5e8bb56670207a"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictmin": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.03112208582024333,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 3.4924596548080444e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.7395880995522003e-07,
+        "peak_residual_m3": 2.056640625,
+        "first_delta_m3": 4616.21875,
+        "initial_m3": 176007056.890625,
+        "earlier_m3": 176002440.671875,
+        "setting_diff": 2345,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 6.88609618075665,
+          "southern": 9.535282788005595,
+          "transfer": -2.6207847922392715,
+          "broad": -29.35356962583619,
+          "threemile": 97.33747316759434
+        },
+        "absolute_flow_m3_s": {
+          "281": 95.75368073699065,
+          "282": 67.0532959090222,
+          "283": 67.64584434010774,
+          "285": 259.1521292613368,
+          "286": 295.76771646012213,
+          "295": 52.65903952356016,
+          "296": 33.73721435010463,
+          "297": 35.41541018313728,
+          "299": 29.525578496538472,
+          "301": 18.20526304781679
+        },
+        "daily_store_m3": {
+          "281": 440527.6183035714,
+          "282": 80642.06138392857,
+          "283": 310239.52008928574,
+          "285": 845096.7410714285,
+          "286": 1711186.107142857,
+          "295": 36036.59235491072,
+          "296": 363190.25334821426,
+          "297": 4922256.25,
+          "299": 266427.7433035714,
+          "301": 395273.62165178574
+        },
+        "minimum": 0.0,
+        "residual": 6.690596670480956e-08,
+        "budget": {
+          "mass_start": 6000543389819.073,
+          "mass_end": 7406033730394.305,
+          "in": 112709897088880.61,
+          "out": 111304406346833.22,
+          "unaccounted": -401472.15625,
+          "substeps_most": 15
+        },
+        "warm": {
+          "mass_start": 8412173784987.985,
+          "mass_end": 6006382510637.019,
+          "in": 49162661341686.36,
+          "out": 51568456801992.38,
+          "unaccounted": 4185955.0546875,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "b3f9d87e2c3b6dd468bbf6940b850baead65622450e3aa3c70b75ef1ceffea53",
+          "volume": "cac864d4569a86137ea3f8e111905e4823d66bfae41ac9e1f736cc437673d0b2",
+          "pool_volume": "328fc3cc21691b071012f1c215f8d2878ed19505465c1104dff9a1631d4d4e59",
+          "opening_flow": "6bcb92342c1da8812ad8a8cb7fc53bbff3f87b82b3750501ff6c3745221a6cc0",
+          "qext": "fc193212bc6edecd794c40efe2c8d503915aa032169bb4118da5dc2bfa02966a",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 7.764314891309319e-08,
+        "rms": 1.6411364720360167e-09,
+        "negative": 0,
+        "lowest": -2.2895630843293526e-18,
+        "highest": 72.91562876858649,
+        "opened": 2823,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 2348,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92729
+        }
+      },
+      "inventory": {
+        "total": 8412173784987.985,
+        "relative_error": 0.0,
+        "transferred": 244753678.55030966
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "fc9181ef7719ae174dc511267cf16fd7c57f92ce0221dcdc3a78794c013558de"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "ead0ce2faf0709029fce195cca5cb5fdbc660322330ffdc635e17d915b775a60"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "b79906772e7ddfe67b4189f4934fa9efb9fbace8b05cba75e94f7dcc0aa67718"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f2efcd0de53a9ac0efd38bac8ccf4ef1b9493b32e562d61cf8064dd27481c5be"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "8d1bc3248e1245a05e70fccabac7168598bfafd5a80604158230a00ab01058a9"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "27bbf1b627e3dc86dd5f09e9702cbec1b8879a838a5d145fab984a66d400d9fb"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "47fff7108bdb057f62b38e7674604dfc2f2f5c302fdbebdabd4fdbfb8356948b"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "e78d22981e08ab885325ec906fd1e9963e7ee2d92a2ce298a09e392d29b1e1ae"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "a0a2deef5fcef45783610da0a91b226768b3f7e73791397c2dfd739168eb477b"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6086cdd379a0d5fb1153d8d4c92e8adecb79acfa1438bbe5c0c8a554f5859178"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.08200888575529218,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 4.656612873077393e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.7531537927172644e-07,
+        "peak_residual_m3": 2.10546875,
+        "first_delta_m3": 12164.65625,
+        "initial_m3": 176014605.328125,
+        "earlier_m3": 176002440.671875,
+        "setting_diff": 2871,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 9.798285504991544,
+          "southern": 11.84754936041593,
+          "transfer": -2.030262408921281,
+          "broad": -29.552642501332606,
+          "threemile": 97.11819999073705
+        },
+        "absolute_flow_m3_s": {
+          "281": 133.0895322107518,
+          "282": 91.42900816966537,
+          "283": 86.63518569049184,
+          "285": 258.25894085927274,
+          "286": 289.5846367872704,
+          "295": 48.32458394500778,
+          "296": 30.764118449983282,
+          "297": 30.556301420241304,
+          "299": 24.503756975902,
+          "301": 16.819623855117243
+        },
+        "daily_store_m3": {
+          "281": 718228.7566964285,
+          "282": 82040.13616071429,
+          "283": 312413.61383928574,
+          "285": 846323.3214285715,
+          "286": 1712079.107142857,
+          "295": 36096.12779017857,
+          "296": 368820.7784598214,
+          "297": 4773613.696428572,
+          "299": 268512.84151785716,
+          "301": 401394.6707589286
+        },
+        "minimum": 0.0,
+        "residual": 5.482195452169898e-09,
+        "budget": {
+          "mass_start": 6001721328993.638,
+          "mass_end": 7406377701057.381,
+          "in": 112827458799049.3,
+          "out": 111422802394082.94,
+          "unaccounted": -32902.609375,
+          "substeps_most": 15
+        },
+        "warm": {
+          "mass_start": 8412173784987.985,
+          "mass_end": 6007226482035.404,
+          "in": 49215876716558.36,
+          "out": 51620828484193.78,
+          "unaccounted": 4464682.84375,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "db9e3e599f9153fda5cff03b4722350ab4e0566130e953f0f4a214e3e7c63ca3",
+          "volume": "688cb6e1aed29681e63bb178b428901cd5fa048f2315ca950e8fc9c1980375d9",
+          "pool_volume": "432f4d0a7cce6db1c9c5d8ada4370dfbe29e4b736625eecbd3734abc6c56a2c4",
+          "opening_flow": "b6cee059677b223f62f9aeafe410c8dbf442c94c10b47120e5712cc49e481be9",
+          "qext": "0e4802ab3060005bac4edeee8ac68a80a3e2d48a34f593316f5e1f858beb5d87",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 6.964132030857421e-08,
+        "rms": 1.218292528344086e-09,
+        "negative": 0,
+        "lowest": -8.573361783452835e-18,
+        "highest": 73.03070831166067,
+        "opened": 2823,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 2828,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92743
+        }
+      },
+      "inventory": {
+        "total": 8412173784987.985,
+        "relative_error": 0.0,
+        "transferred": 644943162.8186069
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "e52c9faa507f62d09e4f3b24f226e80db71c5cc7a9b10ceb37c0067e105449d2"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "53c6bc4f041a6a5f203d5f28e684abee9004106d5b48986be96dbcdbca8e72db"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "70ba157d16cab433d0d9d5234726993dc91e41da3e75616c938d0f88aff00c2c"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f2efcd0de53a9ac0efd38bac8ccf4ef1b9493b32e562d61cf8064dd27481c5be"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "8282436c8177284e46acbadccd45a4d11e6789d07e2868ee67e32250ba854311"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "1a967ad271816db8c2f18c500547ab4f0838ce12b039f48300f31fcf85c72d6b"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "f777dd9787d050a31d1036842b85c4e2516ffec2557eaafc91843f6a8fcc8175"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "24cde0840f672c9fc1f4169c2e124f99ceeeecaab468cf133a19802fccdadbb3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3e62c6efb0b0b28bee347221f0f7221fb92194ad0c6903398f69227adaa6f092"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f64fe3b2f7a457f19bdb6a13e9fa6874f3d5269e0da43d169523dba6ba9340a0"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "classcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.22194758557667654,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 9.313225746154785e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.746612333147958e-07,
+        "peak_residual_m3": 2.048828125,
+        "first_delta_m3": 32922.15625,
+        "initial_m3": 176035362.828125,
+        "earlier_m3": 176002440.671875,
+        "setting_diff": 2073,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 17.505608649924397,
+          "southern": 18.09655956386973,
+          "transfer": -0.5884570923175604,
+          "broad": -30.0055352179851,
+          "threemile": 96.25418610558918
+        },
+        "absolute_flow_m3_s": {
+          "281": 184.9132647592434,
+          "282": 132.99821661563132,
+          "283": 114.10780591557509,
+          "285": 259.095888150612,
+          "286": 278.37647553856505,
+          "295": 38.47496187771183,
+          "296": 24.071142404757087,
+          "297": 19.562218993617865,
+          "299": 17.78787838613258,
+          "301": 13.604037718226513
+        },
+        "daily_store_m3": {
+          "281": 1504114.9464285714,
+          "282": 84442.17410714286,
+          "283": 315552.40848214284,
+          "285": 849121.8928571428,
+          "286": 1715433.75,
+          "295": 36240.905970982145,
+          "296": 379346.9581473214,
+          "297": 4216349.928571428,
+          "299": 271485.96651785716,
+          "301": 412815.76227678574
+        },
+        "minimum": 0.0,
+        "residual": 3.1903342217754636e-08,
+        "budget": {
+          "mass_start": 6003364943482.707,
+          "mass_end": 7405013188262.196,
+          "in": 113035319054280.98,
+          "out": 111633671001028.9,
+          "unaccounted": 191527.40625,
+          "substeps_most": 15
+        },
+        "warm": {
+          "mass_start": 8412173784987.985,
+          "mass_end": 6008243039027.621,
+          "in": 49314218167099.95,
+          "out": 51718153184158.69,
+          "unaccounted": 4271098.3671875,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "bc2bd31cbb3b54d40ba2c5e5304187a724c4fda5bc9358514cabf5dbdec2c00a",
+          "volume": "27e4768478528cf037ffa377177b9b1b248418fdeeeb8d18d4c0833b72096330",
+          "pool_volume": "32a0df5ede9e5ab960cdd140cf5328743ca8efb38270989b09f8beaf3fc40487",
+          "opening_flow": "90bcc09945b774ae643f0be9e0c7c481bf532881ec52f4ab46c7f285075a0e09",
+          "qext": "603d854a1342ff5f9aa3dc01af702f709eb0e72ebd8f00f4826f6813479b1bc7",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 9.287035162090492e-08,
+        "rms": 1.8595187072896876e-09,
+        "negative": 0,
+        "lowest": -5.483813628198048e-18,
+        "highest": 73.48063744521541,
+        "opened": 2825,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 2080,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92755
+        }
+      },
+      "inventory": {
+        "total": 8412173784987.985,
+        "relative_error": 0.0,
+        "transferred": 1745464244.5564244
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "31f34fac1d8ff35ec6782235fd8cd13e24ae258e0e848c4192871c32ad0e27cc"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "76fa60127e3549684420637861eb92e22ddf94862d1e6bd4a03e2f19c9542c51"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "f8996ba2da5c8bf5a15a5a17e666ade219620834b3933d036abfc6b6acd00ee1"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f2efcd0de53a9ac0efd38bac8ccf4ef1b9493b32e562d61cf8064dd27481c5be"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "9dbbbf9e0a12e3aa6cfc0988ad7d82a83b45e53f5dbc9e8fe30b013fa4c9360f"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "07fefc35e01af152b27d98074ad435c6d3a7edf24be97a6d28ff310b5409a748"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "3d33436b6452ce21906c9e88b6f1a005e21132005e5fcf0f3fc52942d6a159ca"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "2f927c57e838f58e9f2ee1a05dd24c6d777a28df2988a52f6c3d921aba518c36"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "80cccd88399f2a945282f6dbbf91d757177a190f3175692cdcf5d3f8a2695b2e"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "d9cdc63826999c219a99728e0cf571e19d96cf1863e3d98d8273eb262f58b483"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "oct03": {
+    "minref": {
+      "hydro": {
+        "geometry": {
+          "flow_fractions": {},
+          "vegetation": {}
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.743989226144171e-07,
+        "peak_residual_m3": 2.052734375,
+        "first_delta_m3": 0.0,
+        "initial_m3": 171220416.5625,
+        "earlier_m3": 171220416.5625,
+        "setting_diff": 0,
+        "step_diff": 2,
+        "mean_flow_m3_s": {
+          "upper_east": 4.281934912955862,
+          "southern": 7.496642355475896,
+          "transfer": -2.493012069207099,
+          "broad": -36.17928519890096,
+          "threemile": 61.807004598120876
+        },
+        "absolute_flow_m3_s": {
+          "281": 67.99106075643702,
+          "282": 59.00921650505107,
+          "283": 55.756258229976375,
+          "285": 259.889634141765,
+          "286": 300.7253100962169,
+          "295": 57.563968225884885,
+          "296": 37.378082119462,
+          "297": 40.73851380934606,
+          "299": 32.09667401844571,
+          "301": 19.49278087786984
+        },
+        "daily_store_m3": {
+          "281": 273763.57589285716,
+          "282": 79384.01116071429,
+          "283": 306828.75223214284,
+          "285": 835249.8482142857,
+          "286": 1693233.8214285714,
+          "295": 35933.02455357143,
+          "296": 358374.60770089284,
+          "297": 4973975.267857143,
+          "299": 266940.85491071426,
+          "301": 390547.7421875
+        },
+        "minimum": 0.0,
+        "residual": 2.812596983052612e-08,
+        "budget": {
+          "mass_start": 9731063889500.03,
+          "mass_end": 9353907892121.217,
+          "in": 132566469031301.89,
+          "out": 132943625302376.31,
+          "unaccounted": 273695.609375,
+          "substeps_most": 15
+        },
+        "warm": {
+          "mass_start": 10272454546288.498,
+          "mass_end": 9761272738231.22,
+          "in": 63358356908157.33,
+          "out": 63869540854418.65,
+          "unaccounted": 2138204.0390625,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "61b430d398f01db2385a5c5e7644f8784a0ffa2779c3edcdf7f0df521d52757a",
+          "volume": "510af4c6b466a05a897f37b1a471c9a51e01e96dac8504c98ba1ea74b633d37b",
+          "pool_volume": "89f73b66898c7c7bd0e97d31ea227a66112fa563d19b75b39e869b8fe45f7335",
+          "opening_flow": "fe26d71907a30a17b1e9d07e9f7c9e7bea13639ebe0b3dcb92529e2d1e1dfed8",
+          "qext": "f77d115cc943bb7946729e802a9ba9615b2d746fac8619d8878588cb31856574",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 9.850134894847892e-08,
+        "rms": 2.4291403603925742e-09,
+        "negative": 0,
+        "lowest": -3.2482390943657948e-16,
+        "highest": 77.01504994991129,
+        "opened": 2804,
+        "bad": 0
+      },
+      "match": {
+        "source": "original",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 2,
+          "settings": 0,
+          "initial": 0,
+          "flux": 103661,
+          "volume": 14963
+        }
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "b0125328cdb8f73a4ad65c1ce547867e599af1d75614b1d0a3af42a09802aeda"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "fe4d6481a7d603d161d47990fe47a763f82974b5d44c6ed41c9ab25ddab2c422"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "107f5437341184909b5d39a8cc9d6bfa30194a093c57d675e0e40f634001fca6"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "9a614c9d7f5047db520e35c44b3f9feb73024cc97188ab7f6df96069ab79a151"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "fb7bd86128bb8bead51ec44e8ff9f43c3082a959fe107bb296175a98bb6512a0"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "e5a070bf872f9370e2153e795a50ef45fcd01101637fccec7d1edb6b72a0895e"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "3a3c615407ab8b3e33fd251cfb0939c1d9941614dfe4f679752bfd682a76bfca"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "65c7e5d2424af9609796ece56bb5b81b137856981525116a83dcd881d9cdceaf"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "8a864ca8f5d5280a64de432c22b372ce02f0b92adf8ef2ec902d8ed2023ee73f"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictmin": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.03112208582024333,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 3.4924596548080444e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.7261424083927346e-07,
+        "peak_residual_m3": 2.052734375,
+        "first_delta_m3": 3423.75,
+        "initial_m3": 171223840.3125,
+        "earlier_m3": 171220416.5625,
+        "setting_diff": 635,
+        "step_diff": 2,
+        "mean_flow_m3_s": {
+          "upper_east": 4.97745940702716,
+          "southern": 7.6246845224666195,
+          "transfer": -1.9488923418379964,
+          "broad": -36.111478689976686,
+          "threemile": 61.81705963916131
+        },
+        "absolute_flow_m3_s": {
+          "281": 98.43713285617224,
+          "282": 70.46402496001535,
+          "283": 70.97289170005307,
+          "285": 258.7438843802342,
+          "286": 296.1323391942987,
+          "295": 54.7349392208049,
+          "296": 35.41221544111613,
+          "297": 37.6001484445675,
+          "299": 28.190913165967064,
+          "301": 18.614430206084055
+        },
+        "daily_store_m3": {
+          "281": 438020.6026785714,
+          "282": 80193.78348214286,
+          "283": 308220.17633928574,
+          "285": 836145.3928571428,
+          "286": 1693652.3214285714,
+          "295": 35966.93666294643,
+          "296": 361157.3426339286,
+          "297": 4884468.910714285,
+          "299": 268233.23214285716,
+          "301": 393579.13058035716
+        },
+        "minimum": 0.0,
+        "residual": 6.0062194773997405e-09,
+        "budget": {
+          "mass_start": 9732388167790.82,
+          "mass_end": 9354574366539.547,
+          "in": 132666478952366.72,
+          "out": 133044292812072.86,
+          "unaccounted": 58454.859375,
+          "substeps_most": 15
+        },
+        "warm": {
+          "mass_start": 10272454546288.498,
+          "mass_end": 9762036088729.918,
+          "in": 63403867780914.24,
+          "out": 63914288719549.234,
+          "unaccounted": 2481076.4140625,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "7111ce4bc388c93cfb469ea1579a15e1d0f6855499a9f88aecd9d462d7f8ad10",
+          "volume": "7d95c64101b24e2a954bd7603c46bcc935dd2bc60ff5e6dd440d86d3a27792d1",
+          "pool_volume": "ec3aa46f52b9aa9c55ec9f87af01bd8b741ee5f4975cc9526545b32bb50e275f",
+          "opening_flow": "a9167e48a226f1feb41ecdc561d486cf1e9ccd6ba7514e3e7e3c0b74d052f816",
+          "qext": "cc0fa2f68e4d64b3047de217af08f99b9eb8b28de078e24468339eeecb420970",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.157353598177786e-07,
+        "rms": 2.6925817506024253e-09,
+        "negative": 0,
+        "lowest": -6.984342217016241e-16,
+        "highest": 77.16043132643198,
+        "opened": 2803,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 635,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92736
+        }
+      },
+      "inventory": {
+        "total": 10272454546288.498,
+        "relative_error": 0.0,
+        "transferred": 727409893.4866847
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "82093e715e7e9a5c77ccd7891badfe99a99f7e74b2ecbb4a0d6855a76e0ae2ad"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "d3e40437567e587459ec2a5cec2b8d8e26182fced755c300d208b2c8ec0799a6"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "9ed45273ff4b2386d00598b00fa1bd3072d1283569ee7f6c3a5030ea9bb48a3d"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "9a614c9d7f5047db520e35c44b3f9feb73024cc97188ab7f6df96069ab79a151"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "1d90cc5979d5976a38aea249da19ef8e2d9a544104ef017e95ca87d96d7118a8"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "544692d46b9e2bbacdce4ec0fe2b9659b36461411413ec6397b8388712153ca6"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "173a285ca49aa530a983ba484625a9343247a0211fde24e89903114a48589343"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "90f4c07c5397465b02e29666e796fc1ed7a8ab864e48b31e43eec6d150c6b8f4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "2a2fca1a891211c8ed4d60ddd498ad85ce3568f395a4a38ea9115144c64e822e"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "da07ba47fdb15a3f65a2486ce7cc4dcf2d4b2d9b350b45077c10df3f1e7aa056"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.08200888575529218,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 4.656612873077393e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.745808206448437e-07,
+        "peak_residual_m3": 2.02734375,
+        "first_delta_m3": 9021.625,
+        "initial_m3": 171229438.1875,
+        "earlier_m3": 171220416.5625,
+        "setting_diff": 664,
+        "step_diff": 2,
+        "mean_flow_m3_s": {
+          "upper_east": 7.395327425295753,
+          "southern": 9.633480018625656,
+          "transfer": -1.561247948911928,
+          "broad": -36.400102148331435,
+          "threemile": 61.56358162020998
+        },
+        "absolute_flow_m3_s": {
+          "281": 136.0527510828235,
+          "282": 95.64594188664434,
+          "283": 90.37702449401175,
+          "285": 258.08312276895305,
+          "286": 289.70766583056974,
+          "295": 49.979885256479655,
+          "296": 32.1216522015646,
+          "297": 32.29140078342365,
+          "299": 23.584670591393543,
+          "301": 17.12025389899495
+        },
+        "daily_store_m3": {
+          "281": 714153.1294642857,
+          "282": 81626.01450892857,
+          "283": 310401.84375,
+          "285": 837463.4107142857,
+          "286": 1694725.9107142857,
+          "295": 36034.146484375,
+          "296": 367063.0597098214,
+          "297": 4741212.017857143,
+          "299": 270311.6651785714,
+          "301": 400005.34933035716
+        },
+        "minimum": 0.0,
+        "residual": 1.0282699038703533e-08,
+        "budget": {
+          "mass_start": 9734117435826.457,
+          "mass_end": 9352507727813.805,
+          "in": 132811956639670.81,
+          "out": 133193566447776.47,
+          "unaccounted": 100093.0,
+          "substeps_most": 15
+        },
+        "warm": {
+          "mass_start": 10272454546288.498,
+          "mass_end": 9762875564472.635,
+          "in": 63470608741656.63,
+          "out": 63980189757468.99,
+          "unaccounted": 2033996.4921875,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "ee0edecd4d6ef5181959a1a695afafecb8bf880cd5b6b61db4a4e36c30d60ebc",
+          "volume": "21a9b56f29527c3e17853f03d2aa0014f27d49cf6417b7d85d242391cc9b1e94",
+          "pool_volume": "9f436410e155461e46b56f472531db7128498d2de0ea9805ea67db520b80f5e1",
+          "opening_flow": "0939e29ed05dd5f8b3f83e6627ed31fcfc0dd3cc745d18d30c6518ae327c42e6",
+          "qext": "1d558fd7c30dcb830af3acf2581a43c47f360be14931d80a7637dfb79e253796",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2445231335720688e-07,
+        "rms": 3.1627964782000313e-09,
+        "negative": 0,
+        "lowest": -3.3763189883883656e-16,
+        "highest": 77.41879248998207,
+        "opened": 2803,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 664,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92749
+        }
+      },
+      "inventory": {
+        "total": 10272454546288.498,
+        "relative_error": 0.0,
+        "transferred": 1916776246.835514
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "7c3582c71a74644696d204415d03451b6e406b8a35c22cd397237c2f90efc663"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "9b02ad6fbb127390fa4009ae710e6a1a99291f50ee039f244082b109914e4c7d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "b6af51b7f4240f808fe1494971cc4c1807645f10348fabb57eb47a60b1194c34"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "9a614c9d7f5047db520e35c44b3f9feb73024cc97188ab7f6df96069ab79a151"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "0cd957e7e86c21a43439e1ffc9d6414e472ebff6866501b667aad99555ae615b"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "e5dff1998a11850fd528a847ee3742ff3503549a551bea1fe3d4f953b9fe1806"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "2b1b33c565f73df1c0843bd62f2ee5dd8ef53e43e79fa5d5c94832884cbaa505"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "0d300fb93d81852f97a5155c02a0cacf06f796253fc37df0a931a80d02231e42"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3cc2e687fc89586f6ba43c8daba5496ebdaaf70e4fbcd445b66c2a1fb03f31e3"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "e5740ce8e6da53be92831275a762fbb015a9b4efbab605e10da6c58feb298b67"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "classcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.22194758557667654,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 9.313225746154785e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.753198758398204e-07,
+        "peak_residual_m3": 2.109375,
+        "first_delta_m3": 24416.875,
+        "initial_m3": 171244833.4375,
+        "earlier_m3": 171220416.5625,
+        "setting_diff": 699,
+        "step_diff": 2,
+        "mean_flow_m3_s": {
+          "upper_east": 14.072369308458523,
+          "southern": 15.253175741458367,
+          "transfer": -0.5147360918557434,
+          "broad": -37.002380586930066,
+          "threemile": 60.69898676028704
+        },
+        "absolute_flow_m3_s": {
+          "281": 187.28482559669231,
+          "282": 136.9055337983397,
+          "283": 117.23422458661362,
+          "285": 259.3285845523522,
+          "286": 278.2394242046996,
+          "295": 39.60546013959111,
+          "296": 25.01370874921226,
+          "297": 20.744125399908437,
+          "299": 17.220570010745163,
+          "301": 13.795042436387915
+        },
+        "daily_store_m3": {
+          "281": 1493898.4955357143,
+          "282": 83979.1328125,
+          "283": 313508.26339285716,
+          "285": 840338.3035714285,
+          "286": 1698328.8392857143,
+          "295": 36189.044921875,
+          "296": 377365.52790178574,
+          "297": 4185821.8571428573,
+          "299": 273226.65625,
+          "301": 411197.2667410714
+        },
+        "minimum": 0.0,
+        "residual": 1.2447164367061372e-08,
+        "budget": {
+          "mass_start": 9736384241916.428,
+          "mass_end": 9346260738649.49,
+          "in": 133056428864918.25,
+          "out": 133446552489375.56,
+          "unaccounted": 121190.375,
+          "substeps_most": 15
+        },
+        "warm": {
+          "mass_start": 10272454546288.498,
+          "mass_end": 9763604626144.498,
+          "in": 63587067846161.25,
+          "out": 64095920111101.53,
+          "unaccounted": 2344796.28125,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "e525d7e817ae4df9c073ed7251c54291dcc687c1623f6a88c6efa6c19701d1d4",
+          "volume": "08333da43f34a76dd43a2cfbc4b98c18d8c0610054053b2482285d7151669c36",
+          "pool_volume": "81e6d37f9f7dda43bd54cbf056409afc7111dd3f63c305d58cfa6f4f19acbf3a",
+          "opening_flow": "8e480eae1bbcc32c3a239ebe586af084c21889b7532e4dbc9c0ea224a56da190",
+          "qext": "6aab558a4f00928004ea8e9d774be953a15893bea3772d593cf8470501a6ec79",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2200731686783832e-07,
+        "rms": 3.458118028959326e-09,
+        "negative": 0,
+        "lowest": -6.861024408897935e-16,
+        "highest": 77.77716807921205,
+        "opened": 2800,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 699,
+          "initial": 2,
+          "flux": 185471,
+          "volume": 92757
+        }
+      },
+      "inventory": {
+        "total": 10272454546288.498,
+        "relative_error": 0.0,
+        "transferred": 5187533718.544795
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "f779b56a643c8a24774fe598f48390b1e688c1efd0ad46796939aefe4465523e"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "fc6a2c6486aae0910a39663ec5cc4ea91d7f284274255f4ee0f9f1d7db39e508"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "125181eaa6765a3a19a2f940d59161c7a4ec5a8a4e0582d946da50b816573b56"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "9a614c9d7f5047db520e35c44b3f9feb73024cc97188ab7f6df96069ab79a151"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "6f0a9abba9b0c41e685d192720a8381dcffa10df9ff6e6158a2f5845140f922d"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "461b52f653721ff00129ef0a6516d72846f1e93410ae5f13f4d98e6b1ebaa1b6"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0142303724044004482ddbbad54c328c9cdb88b32a6cbfff4d677629c3c3310"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a4fedd56bf04c4b8c788116df2759b39a7bdaa728128cdb356a8d5c4a89bd875"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "68ba0989c2894a2301cf09e4c32362c35335c8e40fbf77af11c6a5daa7d2e4b2"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "fe7de7a553202e53ca931609542938cec3eae35007cb77452eb2590d2e46bc0d"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "oct18": {
+    "minref": {
+      "hydro": {
+        "geometry": {
+          "flow_fractions": {},
+          "vegetation": {}
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.8304795241977133e-07,
+        "peak_residual_m3": 2.11328125,
+        "first_delta_m3": 0.0,
+        "initial_m3": 170115254.734375,
+        "earlier_m3": 170115254.734375,
+        "setting_diff": 0,
+        "step_diff": 1,
+        "mean_flow_m3_s": {
+          "upper_east": 3.2471362892205695,
+          "southern": 4.947741324100496,
+          "transfer": -2.1238717082444403,
+          "broad": -41.72163676016221,
+          "threemile": 23.93035701367383
+        },
+        "absolute_flow_m3_s": {
+          "281": 68.21813806796831,
+          "282": 57.611888919530124,
+          "283": 56.260094723150516,
+          "285": 256.17983480436925,
+          "286": 297.3005487839765,
+          "295": 58.06571773379036,
+          "296": 37.87116585630325,
+          "297": 41.52081677644433,
+          "299": 31.280361747480043,
+          "301": 19.510002044813604
+        },
+        "daily_store_m3": {
+          "281": 269475.7410714286,
+          "282": 78073.30636160714,
+          "283": 301745.22321428574,
+          "285": 821403.7678571428,
+          "286": 1664853.267857143,
+          "295": 35478.676060267855,
+          "296": 352615.81584821426,
+          "297": 4881993.803571428,
+          "299": 263567.85491071426,
+          "301": 384521.98102678574
+        },
+        "minimum": 0.0,
+        "residual": 1.2958639991094416e-08,
+        "budget": {
+          "mass_start": 10413548178492.398,
+          "mass_end": 11126001694731.111,
+          "in": 136488536338491.55,
+          "out": 135776082687307.4,
+          "unaccounted": -134945.421875,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 11837393481527.387,
+          "mass_end": 10428459317137.709,
+          "in": 61237023257764.89,
+          "out": 62645953961896.66,
+          "unaccounted": -3460257.9140625,
+          "substeps_most": 14
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "ddc3c6f75cf605974a6a8adf6aa5b91f6c8a656b0f18c7c37cf5a5a787178bc1",
+          "volume": "51c7971636ac7b1eb394a08410bab57023c63debce81cf1f52c9b876a5ee580b",
+          "pool_volume": "30309a436ed1c6f6ffc7c431d88132878ee2413a7941071ae76245174247b4b0",
+          "opening_flow": "dd366e51a57b00298d3a51c9cb825e26b6188fc2d9d56809736a7cbe9edeaa60",
+          "qext": "eac2e375bcce51651375d2acd133877620737c4bc3180d7bde7edc25b8e5a5c3",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.020889880021681e-07,
+        "rms": 2.6625132677339243e-09,
+        "negative": 0,
+        "lowest": -4.505907258336406e-16,
+        "highest": 76.24416482963241,
+        "opened": 2763,
+        "bad": 0
+      },
+      "match": {
+        "source": "original",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 1,
+          "settings": 0,
+          "initial": 0,
+          "flux": 81579,
+          "volume": 10772
+        }
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "9d020f36765efe0d289826f7eb41eabad78c569574052dd81c9b526187ce988e"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "397c9e21bc1f77dd66db397b1106559b972c58c6c5579997d0e60e78a6e17bd3"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "f1885465a6077b2a56719ba1ce955dba4f6fcd311bd5e959dbb4e89141e5a742"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "c82a81628eecb2a9a683948634195a62b4f40f28667f1b3ac3f6e4386311948d"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "ab6546f2881b144b1e5203b9de82d60e54f59e323b47b9e8638e31c478858a62"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "d872b704f1423fd5ae0bf072f128d812b0e50300f9e202f4c9e3adf1c4c71539"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "1faf1d8a806c123482a17a2d05d957cadffba50bda068e7bc7553ea322f11e79"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "656d11a0d3a4da7fe5a4e81dfd74b958adcebecb018b1a84c7b9aaab6ec70d49"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "d63178153d7db8db94dd3d54c42e574d7fb4370c26374107467d58ebada2629e"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictmin": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.03112208582024333,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 3.4924596548080444e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.828285885317776e-07,
+        "peak_residual_m3": 2.046875,
+        "first_delta_m3": 6389.8125,
+        "initial_m3": 170121644.546875,
+        "earlier_m3": 170115254.734375,
+        "setting_diff": 0,
+        "step_diff": 1,
+        "mean_flow_m3_s": {
+          "upper_east": 3.622821882078868,
+          "southern": 4.928086217069197,
+          "transfer": -1.7084188014527575,
+          "broad": -41.70885237748365,
+          "threemile": 23.910069929218725
+        },
+        "absolute_flow_m3_s": {
+          "281": 98.60096079835091,
+          "282": 71.08547799844833,
+          "283": 71.79211256948359,
+          "285": 255.0862454105139,
+          "286": 292.65461046229825,
+          "295": 55.131878216821136,
+          "296": 35.827387934311574,
+          "297": 38.267021010438576,
+          "299": 27.429996205685523,
+          "301": 18.607564953615935
+        },
+        "daily_store_m3": {
+          "281": 431126.58035714284,
+          "282": 78932.60714285714,
+          "283": 303203.203125,
+          "285": 822236.625,
+          "286": 1665212.6964285714,
+          "295": 35512.08928571428,
+          "296": 355619.3046875,
+          "297": 4799614.214285715,
+          "299": 264923.125,
+          "301": 387793.78571428574
+        },
+        "minimum": 0.0,
+        "residual": 3.912909603757557e-08,
+        "budget": {
+          "mass_start": 10414184488409.37,
+          "mass_end": 11128312989074.129,
+          "in": 136592575568104.16,
+          "out": 135878446659941.77,
+          "unaccounted": -407497.625,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 11837393481527.387,
+          "mass_end": 10428939105996.498,
+          "in": 61281322178195.336,
+          "out": 62689773117447.484,
+          "unaccounted": -3436278.7421875,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "cd6cc177d88c985bc9d83f58381fa97f5030bc3d0b248071bd677cabd0dba2ab",
+          "volume": "4c72726b7f0898a177664e84102928c91365d7b226f9a7a976c8380aa53eeb1d",
+          "pool_volume": "6b0862cc3c090456a8a1c0ed228638ed804a24e51f3588093b98820d3feb5a21",
+          "opening_flow": "f23039d9456481737577cd0b7e5d6fc83c46dd8cb0c17bdbd79c95cde2e7e903",
+          "qext": "eac2e375bcce51651375d2acd133877620737c4bc3180d7bde7edc25b8e5a5c3",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.0578118678672595e-07,
+        "rms": 2.8266814543461555e-09,
+        "negative": 0,
+        "lowest": -6.534536715968207e-16,
+        "highest": 76.39199109088804,
+        "opened": 2762,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 0,
+          "initial": 2,
+          "flux": 185470,
+          "volume": 92739
+        }
+      },
+      "inventory": {
+        "total": 11837393481527.387,
+        "relative_error": 0.0,
+        "transferred": 1061169629.3011059
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "36fe5b0e876d6dcd9f9794b237f774783d28047f808805ae040db38a8dc39298"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "56c8dde90848e9ec0be1830bf352915ea6dcedbcfd136f2398d8729fab98f1e7"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "a6c9c744527d56efa8b069014bfb243f3638412d6d089f37e34834bfe0bf2985"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "c82a81628eecb2a9a683948634195a62b4f40f28667f1b3ac3f6e4386311948d"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "7f49ce0a2d7122891078129074d0269ec5ac36862616b03bd6bca2ddec44a0b8"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "36cfb8202e11abe9fa74ed81866c226ef864527091f756b69482043c24670396"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "1faf1d8a806c123482a17a2d05d957cadffba50bda068e7bc7553ea322f11e79"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "8c087ce79466a1466d2ca0852a4e330a02121bbd2f97891f71ba575c22b8abb8"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "bdf3bcf0e4cc42522739a7bd755f7ead6cb84c1bdcca883cfa23f9c851b97cee"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "79e388b6a4abfac08302a0ceb1f221cc02a7f7df77dcf730ff062e3ea49f31ec"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.08200888575529218,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 4.656612873077393e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.831964470504342e-07,
+        "peak_residual_m3": 2.08984375,
+        "first_delta_m3": 16837.8125,
+        "initial_m3": 170132092.546875,
+        "earlier_m3": 170115254.734375,
+        "setting_diff": 1,
+        "step_diff": 1,
+        "mean_flow_m3_s": {
+          "upper_east": 5.704508433424053,
+          "southern": 6.825811410377759,
+          "transfer": -1.4976073505046468,
+          "broad": -42.08120960766627,
+          "threemile": 23.620179202067593
+        },
+        "absolute_flow_m3_s": {
+          "281": 135.84592281924265,
+          "282": 96.49020407185428,
+          "283": 91.2369508345737,
+          "285": 254.5196449818193,
+          "286": 286.1969849118438,
+          "295": 50.22640301374393,
+          "296": 32.421354863884126,
+          "297": 32.806571954728234,
+          "299": 22.773391910664653,
+          "301": 17.07958293760044
+        },
+        "daily_store_m3": {
+          "281": 702767.171875,
+          "282": 80365.6953125,
+          "283": 305360.47321428574,
+          "285": 823536.7857142857,
+          "286": 1666281.9464285714,
+          "295": 35578.90764508928,
+          "296": 361535.203125,
+          "297": 4661955.875,
+          "299": 266977.70089285716,
+          "301": 394231.546875
+        },
+        "minimum": 0.0,
+        "residual": 1.943873549468443e-08,
+        "budget": {
+          "mass_start": 10414661169979.902,
+          "mass_end": 11129867165178.023,
+          "in": 136741863655961.44,
+          "out": 136026657863211.16,
+          "unaccounted": 202447.84375,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 11837393481527.387,
+          "mass_end": 10429230828710.057,
+          "in": 61345463572757.414,
+          "out": 62753623195442.055,
+          "unaccounted": -3030132.6875,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "3633e276dd1d5fcc9b595b5079c2e6c7d66ecfe78cc1ab1ced22dc3173931b90",
+          "volume": "57ca8426420030197a7b97324611a013c832e6cc34550101030529b5499b4afb",
+          "pool_volume": "4acc46b2a721a2d418b0bc3bf5623fe4799c14443549c4fb653db757b760409e",
+          "opening_flow": "cdffde9d7105baa1bc24b4e09b680e4f12fab0de004c795bd15932d8e20d1238",
+          "qext": "eac2e375bcce51651375d2acd133877620737c4bc3180d7bde7edc25b8e5a5c3",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.0915552758834811e-07,
+        "rms": 2.9863465039045033e-09,
+        "negative": 0,
+        "lowest": -5.996164252416036e-16,
+        "highest": 76.64931230903652,
+        "opened": 2761,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 1,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92750
+        }
+      },
+      "inventory": {
+        "total": 11837393481527.387,
+        "relative_error": 0.0,
+        "transferred": 2796256632.636576
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "07c911e729999879b13a7f7a7c8543b8e2901aecd31ae0931c47eb52f742c1ae"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8552de22397b4e89e8bbca8291d6df7aac72a50545298b29ac9e52611f2e7aef"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "671b3061eafde4a99826b42bea0d694ce2fe521f3ae8af701b3266e07e42b52f"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "c82a81628eecb2a9a683948634195a62b4f40f28667f1b3ac3f6e4386311948d"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "b72acce9782ac018fdecf2e0bc980bede606fec3ef4d919024897e92a7d064e1"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "2c672657f5a52f8a8a0808b7159c0e1ddb8301a27d2340fadcf7aa763179e148"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "67c1be70afd5774876f370184c3d42acfab7203181b1d8fe8e365a487f92512d"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "acded5de6749eb3f288603de35a6d139e7b34e56bdcdc952b32cb567b9df23b4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "fed6a81966240899e36b6f53e7d3b05d309f50c2b50866c1cff3b6b56883265a"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "93d5c70595c34a213afa8348b7ac2065f504439075067687e8cfe8f941c83250"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "classcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.22194758557667654,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 9.313225746154785e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.793273361899341e-07,
+        "peak_residual_m3": 2.0263671875,
+        "first_delta_m3": 45569.1875,
+        "initial_m3": 170160823.921875,
+        "earlier_m3": 170115254.734375,
+        "setting_diff": 2,
+        "step_diff": 1,
+        "mean_flow_m3_s": {
+          "upper_east": 11.704572509289608,
+          "southern": 12.099716726260208,
+          "transfer": -0.7404658049081696,
+          "broad": -42.802320333712345,
+          "threemile": 22.743057482011086
+        },
+        "absolute_flow_m3_s": {
+          "281": 186.06643962295587,
+          "282": 137.1890479179126,
+          "283": 117.4038546442531,
+          "285": 255.89760936535285,
+          "286": 274.77782167778497,
+          "295": 39.726558345093274,
+          "296": 25.201444247007622,
+          "297": 21.15655414661691,
+          "299": 16.563270322705243,
+          "301": 13.743023718125361
+        },
+        "daily_store_m3": {
+          "281": 1469023.9285714286,
+          "282": 82668.98660714286,
+          "283": 308337.1785714286,
+          "285": 826296.5803571428,
+          "286": 1669743.875,
+          "295": 35728.07114955357,
+          "296": 371546.8097098214,
+          "297": 4115420.3928571427,
+          "299": 269780.98214285716,
+          "301": 405110.71428571426
+        },
+        "minimum": 0.0,
+        "residual": 3.7773308965196024e-08,
+        "budget": {
+          "mass_start": 10414430474239.457,
+          "mass_end": 11130468517346.832,
+          "in": 136988451773443.9,
+          "out": 136272414123724.03,
+          "unaccounted": 393387.5,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 11837393481527.387,
+          "mass_end": 10428937503557.861,
+          "in": 61451273132539.99,
+          "out": 62859725623629.19,
+          "unaccounted": -3486880.328125,
+          "substeps_most": 15
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "1b1f8a9ee6181dff863b43262ff6f32607707e52ca80522ebb5cd4b29b2ea63b",
+          "volume": "a37b614e97d04bf6784b3c3c9339039aa4a4a7e6df9ee76866c7eb013512cbd9",
+          "pool_volume": "902dc8df3a88c1df2c1ad98d205599b05215c804471f2ed7bfdc8f2724013910",
+          "opening_flow": "1755fa6a1d1c61a13a03b6312c6118f7fc8b16ca6111283d54ced07bcb2f9730",
+          "qext": "eac2e375bcce51651375d2acd133877620737c4bc3180d7bde7edc25b8e5a5c3",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2031902671031476e-07,
+        "rms": 3.3453386512528423e-09,
+        "negative": 0,
+        "lowest": -5.727099971237964e-16,
+        "highest": 76.9598269645144,
+        "opened": 2760,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 2,
+          "initial": 2,
+          "flux": 185470,
+          "volume": 92752
+        }
+      },
+      "inventory": {
+        "total": 11837393481527.387,
+        "relative_error": 0.0,
+        "transferred": 7567745891.80912
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "8f6f6019646fcd05d9aacbca1cd4ce6ec7c8d92d19605c00cd69d021c6ac48f7"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "cf96d634a1b217659014dd244dfe58fb25a2c38c9f1e1bec48dc0412b0fff5cd"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "fdf41f2683ddbf480ccb10a17645fe6fb292d6564871a917fe51e4de9d5c7bea"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "c82a81628eecb2a9a683948634195a62b4f40f28667f1b3ac3f6e4386311948d"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "9c3fb9082feaa33f5ba7bc704d97f7e8243d34ede392153c23e60041d92aad47"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "b372de27a83ae91c7ca9ce7b37419a30294f5bf6205bffaf0435d8943f48969c"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "06d15813402121ffa83e279dc698e454cc0141508816e9c7fcf394958794ab6f"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "7b2138fdaf652fa0bcee0d937ec0932c38285fb6006fb6f999c824bc7074e6f6"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3a858c193f11e4a20ac49f275f7507675c72b2d9aff25c85285a00c3edb98892"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "675c4cb004d4f95491a5d89e1b5206133da7646ebe03e5d02cb80b8508c2d45d"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "nov02": {
+    "minref": {
+      "hydro": {
+        "geometry": {
+          "flow_fractions": {},
+          "vegetation": {}
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.860786736593522e-07,
+        "peak_residual_m3": 2.068359375,
+        "first_delta_m3": 0.0,
+        "initial_m3": 168231701.1875,
+        "earlier_m3": 168231701.1875,
+        "setting_diff": 0,
+        "step_diff": 1,
+        "mean_flow_m3_s": {
+          "upper_east": 2.756456288427765,
+          "southern": 5.358602340615955,
+          "transfer": -1.5737271030961966,
+          "broad": -42.35434397250887,
+          "threemile": 25.13745697575163
+        },
+        "absolute_flow_m3_s": {
+          "281": 67.50302928492856,
+          "282": 57.27087124632413,
+          "283": 55.99877364509518,
+          "285": 253.4951693936739,
+          "286": 294.07869181331404,
+          "295": 57.63761426032232,
+          "296": 37.590042420199126,
+          "297": 41.21042520939262,
+          "299": 31.042956657293654,
+          "301": 19.371541874336323
+        },
+        "daily_store_m3": {
+          "281": 267398.83370535716,
+          "282": 77625.09263392857,
+          "283": 300039.0089285714,
+          "285": 814970.7232142857,
+          "286": 1650222.6607142857,
+          "295": 35170.757533482145,
+          "296": 350222.5859375,
+          "297": 4854594.375,
+          "299": 261821.20535714287,
+          "301": 381884.9698660714
+        },
+        "minimum": 0.0,
+        "residual": 9.48570912711603e-09,
+        "budget": {
+          "mass_start": 11720063084919.861,
+          "mass_end": 9404568220119.656,
+          "in": 128980722022056.84,
+          "out": 131296216998030.16,
+          "unaccounted": 111173.109375,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 11030584837476.648,
+          "mass_end": 11733500545157.639,
+          "in": 74299051710848.03,
+          "out": 73596133366866.25,
+          "unaccounted": -2636300.796875,
+          "substeps_most": 16
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "dbd4f625282f41fbca55e7f3b5a1dd0c88f16b5dc44f0ad624e0e07f57af3dce",
+          "volume": "c44ae1309be45b326fa15356f970de00130d837362cde4e1302b989cad631dac",
+          "pool_volume": "cba13ac3235ae9ce15ab7fb7b0248c3d97477d2672e8cf25385e796374a9b771",
+          "opening_flow": "8b6452fd6f2ea0f212f10334dd610d944233e7f1dbc289f51fa7269785fa1bae",
+          "qext": "f8f7b1e8392ebb6ef4889165b3c8522f18dbef295d15e483c2ac8394a33562c6",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2531146588884998e-07,
+        "rms": 3.138720225721529e-09,
+        "negative": 0,
+        "lowest": -2.0032548680379265e-17,
+        "highest": 74.84026511290313,
+        "opened": 2790,
+        "bad": 0
+      },
+      "match": {
+        "source": "original",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 1,
+          "settings": 0,
+          "initial": 0,
+          "flux": 102427,
+          "volume": 18001
+        }
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "49cb0ca02ff0025a8a0da117ea2ca899c8a15506721cb6e100901c7ccb11b26f"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "d9ec2472b1c1fbecf9598316a08ba4f8e81de8beba70206035c3d28b4fdf9d93"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "91de53c136b3dce2ac2ff6f896e714affc57e5ebdc024288729c6e5f478affa5"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f92ea2a4b85a1a594a8699fe991ef6f93dcf0757db61b514a83b9dab430e4d71"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "cb871d6c6010367010437c10b654e23acf057b48979c032916a94c3e92aa0362"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "5d3742fe06886e991f90c0cc6023e7c36a97ba3d2f33e0336eb1698501337e4b"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "88a37ad90942b790080273c112864a57a5f099213f197198108f1b121ee54a72"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "953c0cdefc736b3bc15ae1d757b8923e845e4c454b9498e013b71b9db4e5b655"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "fef0d034fa261a168de7b7c5922b1d9e87cb8947d66b6a9172c1e3bf56521fdb"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictmin": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.03112208582024333,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 3.4924596548080444e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.8194563868365756e-07,
+        "peak_residual_m3": 2.056640625,
+        "first_delta_m3": 5274.65625,
+        "initial_m3": 168236975.84375,
+        "earlier_m3": 168231701.1875,
+        "setting_diff": 0,
+        "step_diff": 1,
+        "mean_flow_m3_s": {
+          "upper_east": 2.9091726438925853,
+          "southern": 5.064835275514312,
+          "transfer": -1.1640055912966278,
+          "broad": -42.314545836935324,
+          "threemile": 25.148063931421984
+        },
+        "absolute_flow_m3_s": {
+          "281": 97.54949755754899,
+          "282": 70.74800614374578,
+          "283": 71.35550649154429,
+          "285": 252.40319420375107,
+          "286": 289.4890707385327,
+          "295": 54.728706642502125,
+          "296": 35.56287167333612,
+          "297": 37.99436859267215,
+          "299": 27.20458198801286,
+          "301": 18.476017465374927
+        },
+        "daily_store_m3": {
+          "281": 427673.61383928574,
+          "282": 78429.96484375,
+          "283": 301425.26339285716,
+          "285": 815766.9732142857,
+          "286": 1650548.1785714286,
+          "295": 35202.03125,
+          "296": 353028.7354910714,
+          "297": 4768381.571428572,
+          "299": 263092.85491071426,
+          "301": 384941.09933035716
+        },
+        "minimum": 0.0,
+        "residual": 3.7411986326758e-08,
+        "budget": {
+          "mass_start": 11722320152146.91,
+          "mass_end": 9405433043799.914,
+          "in": 129075312401482.44,
+          "out": 131392199948384.72,
+          "unaccounted": 438555.28125,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 11030584837476.648,
+          "mass_end": 11735653789312.422,
+          "in": 74353905277485.75,
+          "out": 73648833320140.22,
+          "unaccounted": -3005509.75,
+          "substeps_most": 16
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "db0de5dbec3bc5852220956724d1961039951727b1136357b50a7e5d122e6355",
+          "volume": "0b76cca2dfd331744ed5befa072c8e5b723adaee164bcafe5b9efd35c5149d17",
+          "pool_volume": "97302aba6e060470ed4087dfe95fc5e7a0972497a99db246459799921ee5f10e",
+          "opening_flow": "6f40ccfd7950167d9727579733087a89b007e94341897d7fb2c2bd611bd78495",
+          "qext": "f8f7b1e8392ebb6ef4889165b3c8522f18dbef295d15e483c2ac8394a33562c6",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.174301193434613e-07,
+        "rms": 2.830335619969133e-09,
+        "negative": 0,
+        "lowest": -1.1102230246251565e-16,
+        "highest": 74.87164070966266,
+        "opened": 2789,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 0,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92742
+        }
+      },
+      "inventory": {
+        "total": 11030584837476.648,
+        "relative_error": 0.0,
+        "transferred": 972304884.5063773
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "e1613da93267923769d3d3de8139560812f2e2923fb02d0488548dc206b752c4"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5f493a90971806f7bb13d729c2ae9cc395ffdc2557d885d9db00a5dfd0d95df3"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "3721e07736aa122964b2aa8841ddb6e9543a1991e1feb982f562a4d03ab49a1e"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f92ea2a4b85a1a594a8699fe991ef6f93dcf0757db61b514a83b9dab430e4d71"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "6209536b92a3e791e93e066fbcc11fad9170c589113447c3fb1bb29e5202beff"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "ec8ba905c082f15f61b4bcd3c18a2d223fda4f5a26bee19e7f0f77955f2e01d1"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "88a37ad90942b790080273c112864a57a5f099213f197198108f1b121ee54a72"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "eee20eed4c708a749d8df137386cbb34bf51541679b1dbf73a8841f63593ea72"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "ff82849458311e1b58b7ed5a276f6be99badffad5252e6be133d04182bd6fca0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "55f30db44d1430bf073ca87eb527772b69e4819be116c6d54d890eed5fff400f"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.08200888575529218,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 4.656612873077393e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.822168117270066e-07,
+        "peak_residual_m3": 2.048828125,
+        "first_delta_m3": 13899.09375,
+        "initial_m3": 168245600.28125,
+        "earlier_m3": 168231701.1875,
+        "setting_diff": 1,
+        "step_diff": 1,
+        "mean_flow_m3_s": {
+          "upper_east": 4.684766125577014,
+          "southern": 6.626276097373136,
+          "transfer": -0.9703176633140665,
+          "broad": -42.66375970778366,
+          "threemile": 24.89847481527203
+        },
+        "absolute_flow_m3_s": {
+          "281": 134.4084792742284,
+          "282": 95.73711294259891,
+          "283": 90.38348305616749,
+          "285": 251.8185049447098,
+          "286": 283.10933265322205,
+          "295": 49.88318652266837,
+          "296": 32.199917261030464,
+          "297": 32.61385453006785,
+          "299": 22.516529591809515,
+          "301": 16.964687724789467
+        },
+        "daily_store_m3": {
+          "281": 696860.453125,
+          "282": 79804.453125,
+          "283": 303493.3035714286,
+          "285": 817018.2053571428,
+          "286": 1651528.357142857,
+          "295": 35265.64369419643,
+          "296": 358712.2109375,
+          "297": 4627349.696428572,
+          "299": 265064.00446428574,
+          "301": 391124.63727678574
+        },
+        "minimum": 0.0,
+        "residual": 5.678137372930897e-09,
+        "budget": {
+          "mass_start": 11724974450668.373,
+          "mass_end": 9405098108704.822,
+          "in": 129211461808391.23,
+          "out": 131531338216930.8,
+          "unaccounted": 66576.015625,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 11030584837476.648,
+          "mass_end": 11738090851413.982,
+          "in": 74431700718947.77,
+          "out": 73724191917622.67,
+          "unaccounted": -2787387.765625,
+          "substeps_most": 16
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "da14b90de494fcce332be38fbe7683bdf9419972ab7b9551a70240328e98daf0",
+          "volume": "8febccce47c5d099b28ac1354236cb66a747eac50fe464a6b75bf1a41753f5d7",
+          "pool_volume": "6fce2716b7412e6e4d6787bfc6dc103238937f3cbf1e939238a363497b7abbc9",
+          "opening_flow": "9730a2c2a5a5347458982a53fedf2e153be9360cfc33279de29d9f10c64ee14d",
+          "qext": "f8f7b1e8392ebb6ef4889165b3c8522f18dbef295d15e483c2ac8394a33562c6",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2035899892571243e-07,
+        "rms": 3.140785192699035e-09,
+        "negative": 0,
+        "lowest": -6.947257898395056e-17,
+        "highest": 74.931410418035,
+        "opened": 2787,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 1,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92747
+        }
+      },
+      "inventory": {
+        "total": 11030584837476.648,
+        "relative_error": 0.0,
+        "transferred": 2562091777.9530954
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "6e72a5c5adeb543991229d0c5b0c923c9fa1231b70df333837e455a64d0d1018"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "86c0473b7dbd5f18669383addc4fe91e2f9d7733c2b497f42c535e1a3787f4f5"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "fdffa1bdbfab9744bb04b162bc30298bfd9456adbac73baf1d491f8fc033d0c2"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f92ea2a4b85a1a594a8699fe991ef6f93dcf0757db61b514a83b9dab430e4d71"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "2d5f87cf0f4dc3ee34236bacc7664947f14d8d7289e25ef5fe8648216a5cb18f"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "a357e88b9ebf0dd59ce037f2552c1ad5040478a8f792d39bd32540dcda4ab966"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8f254db691f4aa2f811a5fdf52d453f702250ad239e39abcd718a07c27259d88"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4934a99e33477b46f617816ffab2557cc14b4cadd2e684e3e40bf7a1cede0d78"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "36364d60ed6abb3657cb7624abfd1b1a984ff21d1937d005d1600a3b90232484"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "74228504b51730061133fc2ae37ba0bdbcf5b2c6fd2521e322fe6b34ea215fa7"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "classcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.22194758557667654,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 9.313225746154785e-10
+        },
+        "steps": 6048,
+        "split": 0,
+        "balance": 3.843265911083589e-07,
+        "peak_residual_m3": 2.080078125,
+        "first_delta_m3": 37616.21875,
+        "initial_m3": 168269317.40625,
+        "earlier_m3": 168231701.1875,
+        "setting_diff": 2,
+        "step_diff": 1,
+        "mean_flow_m3_s": {
+          "upper_east": 10.05840080398475,
+          "southern": 11.316295759983953,
+          "transfer": -0.2999687642468849,
+          "broad": -43.37220217317845,
+          "threemile": 24.08432976002731
+        },
+        "absolute_flow_m3_s": {
+          "281": 183.98053103915714,
+          "282": 135.76013987766032,
+          "283": 116.24303590370683,
+          "285": 253.15824426256032,
+          "286": 271.8525587991707,
+          "295": 39.48142815572173,
+          "296": 25.053845160584416,
+          "297": 21.098791656311647,
+          "299": 16.459187354553524,
+          "301": 13.652056437977224
+        },
+        "daily_store_m3": {
+          "281": 1456112.7142857143,
+          "282": 82027.57366071429,
+          "283": 306376.18973214284,
+          "285": 819706.75,
+          "286": 1654862.1607142857,
+          "295": 35410.74274553572,
+          "296": 368445.68303571426,
+          "297": 4080927.2321428573,
+          "299": 267769.17633928574,
+          "301": 401698.5379464286
+        },
+        "minimum": 0.0,
+        "residual": 3.182299766195951e-08,
+        "budget": {
+          "mass_start": 11727661476597.031,
+          "mass_end": 9404018469937.336,
+          "in": 129435431842113.95,
+          "out": 131759075221983.0,
+          "unaccounted": 373209.34375,
+          "substeps_most": 16
+        },
+        "warm": {
+          "mass_start": 11030584837476.648,
+          "mass_end": 11740757054210.969,
+          "in": 74556607080698.27,
+          "out": 73846432034100.47,
+          "unaccounted": -2829863.46875,
+          "substeps_most": 16
+        },
+        "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+        "own_water_sha256": {
+          "flow": "f282648cd0f903998ffa7b130d732d99b2f06ee32b94ea233613b0ecbd60fdd6",
+          "volume": "d00a368ffb44d0e9bb8cb844d8a2f0c670a39831b90c6ec4ae941b2b8015fd15",
+          "pool_volume": "03bf18cb48333799fdf7482ec82fd878c0996736c7fa851ea27c57e635dd26b1",
+          "opening_flow": "c092f14c71d4a7e8b106c529127510a1f26e876a311b1a58a93cb3580405500c",
+          "qext": "f8f7b1e8392ebb6ef4889165b3c8522f18dbef295d15e483c2ac8394a33562c6",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "af47f500c135bfedb7af4c2c9ed70582cd0923823295f2cd81df07159f49ca7e"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2568865034332324e-07,
+        "rms": 3.368153127171956e-09,
+        "negative": 0,
+        "lowest": -5.402710378069432e-18,
+        "highest": 75.17913543204985,
+        "opened": 2786,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57792,
+          "count": 0,
+          "settings": 2,
+          "initial": 2,
+          "flux": 185472,
+          "volume": 92754
+        }
+      },
+      "inventory": {
+        "total": 11030584837476.648,
+        "relative_error": 0.0,
+        "transferred": 6934005734.931571
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "bcaac1d2e219f37b687b26c601b537cf59e1f7231478363b60b0107539b53c66"
+        },
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "ends": {
+          "shape": [
+            4032,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "2a07da5a2a5fc86a214e7606d433a8b2e969ee03770a6d8c7464d4130392a25e"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "4540e5cea498ff3240a80a73c387d79e9ae8e17cb7bf5f486ac7695be7269f3f"
+        },
+        "old": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "f92ea2a4b85a1a594a8699fe991ef6f93dcf0757db61b514a83b9dab430e4d71"
+        },
+        "liberty": {
+          "shape": [
+            4033
+          ],
+          "dtype": "float64",
+          "sha256": "b8203b271f932b9102f6fb3c9db9491ce80760cb42455c7a02ef7478b0baaeca"
+        },
+        "ports": {
+          "shape": [
+            4032,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "c4de403dbe504f0950a300684156ce04d7f0f45fd7f850753013819b14a794cd"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e24a3d795bdd3bd88a46437f72af7efe74e36cc706c4753b01f1834707b1d8c8"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "3d4e159c8d5418831266fdf82c8997940ed18ab1252ca7b81a5f9aa55a5a652b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "db93e37ae099c562f5ad854d47728dd1d10b786b2284c0eaac713ec669e91510"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "f7187da879a2afacc494c98e63db6ef290ebe868c5eda680f2c0e251b3cec91a"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6beed5d2d71d254ef9e21c181838e21f4975e8409299f3db12a4711c9eff8415"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "nov19": {
+    "minref": {
+      "hydro": {
+        "geometry": {
+          "flow_fractions": {},
+          "vegetation": {}
+        },
+        "steps": 6048,
+        "split": 1,
+        "balance": 3.734241568389492e-07,
+        "peak_residual_m3": 2.07421875,
+        "first_delta_m3": 0.0,
+        "initial_m3": 153709336.1015625,
+        "earlier_m3": 153709336.1015625,
+        "setting_diff": 0,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 5.2803998962007315,
+          "southern": 5.998964100266361,
+          "transfer": -2.5281333518415563,
+          "broad": -35.283292437017145,
+          "threemile": 98.39833410206928
+        },
+        "absolute_flow_m3_s": {
+          "281": 73.17300338206294,
+          "282": 60.505735524612604,
+          "283": 59.57047344279479,
+          "285": 263.0376967723186,
+          "286": 306.31862159779513,
+          "295": 63.55829156764332,
+          "296": 41.967338363928945,
+          "297": 46.06577745043115,
+          "299": 31.24609007829628,
+          "301": 20.872719891358354
+        },
+        "daily_store_m3": {
+          "281": 285620.9570783133,
+          "282": 82820.13817771085,
+          "283": 319607.561746988,
+          "285": 863239.563253012,
+          "286": 1749297.0180722892,
+          "295": 37821.58339608434,
+          "296": 373195.0380271084,
+          "297": 5140675.246987952,
+          "299": 283109.1935240964,
+          "301": 407876.0184487952
+        },
+        "minimum": 0.0,
+        "residual": 8.969820278376599e-10,
+        "budget": {
+          "mass_start": 8903205835965.03,
+          "mass_end": 9621818978610.576,
+          "in": 131704641588100.0,
+          "out": 130986028453440.47,
+          "unaccounted": 7986.015625,
+          "substeps_most": 18
+        },
+        "warm": {
+          "mass_start": 8630695561360.015,
+          "mass_end": 8927126656057.518,
+          "in": 57186750886625.02,
+          "out": 56890318407410.48,
+          "unaccounted": -1384517.046875,
+          "substeps_most": 14
+        },
+        "package": "579c43ba8bd230f2f9fe02fdb6446e70c2c193861452e2dff46b63a18ea63a3d",
+        "own_water_sha256": {
+          "flow": "a2306f085adec3911eeed1af3665d27a18a8478abe1ede46398b3ce0276ba523",
+          "volume": "ed7bb9b3ceb8826461baef271c8a5ad60d69931b65d672eb1aa077ddf3b44956",
+          "pool_volume": "eb1fa767868dcc200ac3b3d4deb2edeb59f74a2c1f66f9dfc954eb6660356c5f",
+          "opening_flow": "00abc048655dbb557aa65834f1a5004f3f0aa843231c018b0de6f7ad453eae1f",
+          "qext": "269a10d99b754c9d4a09fb52cc0191831527be0d22641ee4d1177d93c6143bd5",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "01bc0192aa1964b6007210ce2d08334d9177727518afa39e55a460b6c6eb0752"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.3220554273627848e-07,
+        "rms": 3.095048019619613e-09,
+        "negative": 0,
+        "lowest": -7.486556497726288e-16,
+        "highest": 73.19111162938601,
+        "opened": 2826,
+        "bad": 0
+      },
+      "match": {
+        "source": "original",
+        "differences": {
+          "t": 0,
+          "y": 57104,
+          "count": 0,
+          "settings": 0,
+          "initial": 0,
+          "flux": 96217,
+          "volume": 11538
+        }
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "57669a6e71747703b8e41e8a551f29d032af1ae3fdff417eb99e9ea95cec614c"
+        },
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "ends": {
+          "shape": [
+            3984,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "2ce6d6b8ee04521de22388c16d2ad9708a44e2751c25da78c1403628de88c15f"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "963ac21291ebcffc2003364746a1a75716bc7a992548ee5548351408893e724d"
+        },
+        "old": {
+          "shape": [
+            3985
+          ],
+          "dtype": "float64",
+          "sha256": "5bffea1e3e70189fb803b01c0b1b3d4f538b176be3ab3aa28b0566e4a595ae0a"
+        },
+        "liberty": {
+          "shape": [
+            3985
+          ],
+          "dtype": "float64",
+          "sha256": "33eeeb9017fbb9d6b933b7979b3074b1be25f2f66c20545194492e24d39c72be"
+        },
+        "ports": {
+          "shape": [
+            3984,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "415b6dd736e6eb916b89e67ecdf1e1d2e2745c79cc818d9f248de3be2211908c"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "c5f4810446e8e4b4ea4e164539ffcd0b0481dfd4a24dd7a790d540297fe7bbb2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "641c04c2401893cda13c2f2771dd042b1c847b8dc922ef1f793285dcdd3cd619"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "ab0cd1ad2205d24de295eaf61e3f6e0e9f092c7deba771a1b55b1e3995cd5545"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "cbc76f82bdb793db11f931a145f03ca6b190b2eece76fcea4f9345a398ac8f06"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictmin": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.03112208582024333,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 3.4924596548080444e-10
+        },
+        "steps": 6048,
+        "split": 1,
+        "balance": 3.7231156247012063e-07,
+        "peak_residual_m3": 2.04296875,
+        "first_delta_m3": -2067.5625,
+        "initial_m3": 153707268.5390625,
+        "earlier_m3": 153709336.1015625,
+        "setting_diff": 378,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 6.8177059751273275,
+          "southern": 7.025938381164348,
+          "transfer": -2.0188259709141136,
+          "broad": -35.31842813123182,
+          "threemile": 98.30506266484105
+        },
+        "absolute_flow_m3_s": {
+          "281": 105.45596628954043,
+          "282": 76.71311541582644,
+          "283": 76.58300168686603,
+          "285": 262.08350825003055,
+          "286": 301.36551087034724,
+          "295": 60.24263701156805,
+          "296": 39.624150798942175,
+          "297": 42.36276023959494,
+          "299": 27.600384321735323,
+          "301": 19.881630549531913
+        },
+        "daily_store_m3": {
+          "281": 456383.7063253012,
+          "282": 83868.94032379518,
+          "283": 321382.4774096386,
+          "285": 864090.0361445784,
+          "286": 1749659.656626506,
+          "295": 37860.842620481926,
+          "296": 376892.6989834337,
+          "297": 5063714.765060241,
+          "299": 284756.6972891566,
+          "301": 411912.6438253012
+        },
+        "minimum": 0.0,
+        "residual": 2.452495228956693e-08,
+        "budget": {
+          "mass_start": 8902869001416.336,
+          "mass_end": 9625902716432.238,
+          "in": 131810882932100.75,
+          "out": 131087849435427.28,
+          "unaccounted": 218342.4375,
+          "substeps_most": 18
+        },
+        "warm": {
+          "mass_start": 8630695561360.015,
+          "mass_end": 8926607332361.885,
+          "in": 57229607056332.445,
+          "out": 56933693881364.03,
+          "unaccounted": -1403966.546875,
+          "substeps_most": 14
+        },
+        "package": "579c43ba8bd230f2f9fe02fdb6446e70c2c193861452e2dff46b63a18ea63a3d",
+        "own_water_sha256": {
+          "flow": "d9b5bb484c3a67e224f4be97075e6bf510df9061c0f03cbb0c8784593c1cf16d",
+          "volume": "0471bef10a1aae77ff8fe89236b150c57501ae5218e91e866ac9f8181ac6d558",
+          "pool_volume": "4ca80026c094f7995efcf916914023fdb0eb71ee1dcee590447b323ca189a354",
+          "opening_flow": "91fbebae647dfc198e7b2bb25b4d27cbeb0aa52f5695ca92a819dadf3e9e04db",
+          "qext": "044f08d419a32e1c4b1131ea2e5e9e5d74e32c5317c0580a0f96a20e401746f2",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "01bc0192aa1964b6007210ce2d08334d9177727518afa39e55a460b6c6eb0752"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.138114573854339e-07,
+        "rms": 2.704761391364308e-09,
+        "negative": 0,
+        "lowest": -1.7573903382556927e-15,
+        "highest": 73.27037789431598,
+        "opened": 2825,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57104,
+          "count": 0,
+          "settings": 378,
+          "initial": 2,
+          "flux": 183262,
+          "volume": 91632
+        }
+      },
+      "inventory": {
+        "total": 8630695561360.015,
+        "relative_error": 0.0,
+        "transferred": 714708776.5710568
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "e39e3f3160cbe87e312383b7e56d0f1707fffdc3c7483e5e80d4e74c3e2c3e70"
+        },
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "ends": {
+          "shape": [
+            3984,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "eb38e360350309933c9d227a98c3563a105af302b65a7bde34e21cbcbdb878d2"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "6e8abb251195b017a9c970d41f53e3e49ab8bf73c3e7206b4dc183d8fff9d486"
+        },
+        "old": {
+          "shape": [
+            3985
+          ],
+          "dtype": "float64",
+          "sha256": "5bffea1e3e70189fb803b01c0b1b3d4f538b176be3ab3aa28b0566e4a595ae0a"
+        },
+        "liberty": {
+          "shape": [
+            3985
+          ],
+          "dtype": "float64",
+          "sha256": "6b2b36b7ec6c4fee5c1cba382dbb3811fa2600e5afc1ed2d9870b82b1c0e0357"
+        },
+        "ports": {
+          "shape": [
+            3984,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "5d829e356414c4b502922cb834a332c999acde232d7cea192d2defdddf4e0fe2"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "6e270ccf5fea25198be4949cc221f4df55e5aa1b48231b3ce7c79d2572eb1b3c"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "641c04c2401893cda13c2f2771dd042b1c847b8dc922ef1f793285dcdd3cd619"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "8e1fb036151a70cb0bb61edbaba3bced8f52f6d0b34b70f33be6d09922544e6b"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "e38de0ec1e02b5c98ae7f83c483c9198c20a1b4e58229e5051541ff96078491d"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "5015366b8adcd50968aad1db6d1adae12a507d3b09273ca7bab35b4c761dee63"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "strictcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.08200888575529218,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 4.656612873077393e-10
+        },
+        "steps": 6048,
+        "split": 1,
+        "balance": 3.69727897745376e-07,
+        "peak_residual_m3": 2.05859375,
+        "first_delta_m3": -5448.34375,
+        "initial_m3": 153703887.7578125,
+        "earlier_m3": 153709336.1015625,
+        "setting_diff": 91,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 10.583319913463136,
+          "southern": 10.354321712021619,
+          "transfer": -1.6091317831504925,
+          "broad": -35.74662980141799,
+          "threemile": 97.8813695079576
+        },
+        "absolute_flow_m3_s": {
+          "281": 144.53971753736965,
+          "282": 104.19086192782414,
+          "283": 97.76587792905795,
+          "285": 261.8318428405482,
+          "286": 294.46875094409927,
+          "295": 54.711092917600936,
+          "296": 35.73291036159728,
+          "297": 36.19507375070461,
+          "299": 22.96005072362906,
+          "301": 18.20617524749014
+        },
+        "daily_store_m3": {
+          "281": 742983.4721385542,
+          "282": 85429.36954066265,
+          "283": 323772.4518072289,
+          "285": 865560.2439759036,
+          "286": 1750976.9277108433,
+          "295": 37940.59309111446,
+          "296": 383249.7068900602,
+          "297": 4919525.006024096,
+          "299": 287015.5662650602,
+          "301": 418845.1863704819
+        },
+        "minimum": 0.0,
+        "residual": 1.2853178413624553e-08,
+        "budget": {
+          "mass_start": 8902046643086.63,
+          "mass_end": 9628877608036.01,
+          "in": 131965316320660.81,
+          "out": 131238485241291.84,
+          "unaccounted": -114419.59375,
+          "substeps_most": 18
+        },
+        "warm": {
+          "mass_start": 8630695561360.015,
+          "mass_end": 8925573601939.035,
+          "in": 57286844351264.43,
+          "out": 56991964653033.68,
+          "unaccounted": -1657651.7265625,
+          "substeps_most": 14
+        },
+        "package": "579c43ba8bd230f2f9fe02fdb6446e70c2c193861452e2dff46b63a18ea63a3d",
+        "own_water_sha256": {
+          "flow": "3f623b7702e31250e18d3e812e19e1dfbae4573bbfe4a02411506a7882e23a6c",
+          "volume": "905f5030cb90d1655efc2237518dcd2e352f749e2f94c3606061d421343f5e55",
+          "pool_volume": "579dce8afaa5a9dc1b6e7fb35024638257ef043f29aee0e19c29352e069919a2",
+          "opening_flow": "71a5b941a7ba79bf69ec969b7f70b96cfa9909e45722df3417e8cce82fce68de",
+          "qext": "21ea672690d51b464c54e0d4449ffb69f8db14d2866595faa52c8dae6f2586d7",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "01bc0192aa1964b6007210ce2d08334d9177727518afa39e55a460b6c6eb0752"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.2322574876076154e-07,
+        "rms": 2.965225533926397e-09,
+        "negative": 0,
+        "lowest": -1.0706045422359573e-15,
+        "highest": 73.45554382941964,
+        "opened": 2825,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57104,
+          "count": 0,
+          "settings": 91,
+          "initial": 2,
+          "flux": 183264,
+          "volume": 91644
+        }
+      },
+      "inventory": {
+        "total": 8630695561360.015,
+        "relative_error": 0.0,
+        "transferred": 1883307910.1657135
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "5f1eb3ef17c04e200756954d28a8a548d3eb956093afc55e809fe6373989e449"
+        },
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "ends": {
+          "shape": [
+            3984,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "12cfb915501fb761c4eaeb4f36d75789f208a1c0cf7339295bd21254b547e750"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "fd16db6d57b008dba75c306bba7f7d72dbd41b5669fcd8d9e236cc78826ed324"
+        },
+        "old": {
+          "shape": [
+            3985
+          ],
+          "dtype": "float64",
+          "sha256": "5bffea1e3e70189fb803b01c0b1b3d4f538b176be3ab3aa28b0566e4a595ae0a"
+        },
+        "liberty": {
+          "shape": [
+            3985
+          ],
+          "dtype": "float64",
+          "sha256": "adfe70c41e34b6627e02115237a60171c32390c4215a949c6d073862401194a5"
+        },
+        "ports": {
+          "shape": [
+            3984,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "a18d835cd9b89f6606aed152171f3a18a90f200bc8237ad3a681fd401bce5714"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "055f200877e3eacc3be1ad3978236d5a0753d1db2395184d7dd5caac4645e454"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "641c04c2401893cda13c2f2771dd042b1c847b8dc922ef1f793285dcdd3cd619"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "2a165dffd7518b862a09f62f9ff45945b5d7ace6220589d203dce0d4518cfab4"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "4aa536fe18cb8d68e2f174ee8e3fdca73127b2c7bac2c20fd46c76dbf99557d1"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "e6e86dac25123bb18fae60a2614418b96c493c1ba095502018de88120dbfb778"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "classcut": {
+      "hydro": {
+        "geometry": {
+          "transfer": 0.22194758557667654,
+          "storage_error": 2.4706674631841114e-16,
+          "storage_combined": 9.313225746154785e-10
+        },
+        "steps": 6048,
+        "split": 1,
+        "balance": 3.690186012474729e-07,
+        "peak_residual_m3": 2.15625,
+        "first_delta_m3": -14746.03125,
+        "initial_m3": 153694590.0703125,
+        "earlier_m3": 153709336.1015625,
+        "setting_diff": 885,
+        "step_diff": 0,
+        "mean_flow_m3_s": {
+          "upper_east": 18.952663806633627,
+          "southern": 17.27881605093924,
+          "transfer": -0.21757701123469925,
+          "broad": -36.36886731360901,
+          "threemile": 96.82214790724787
+        },
+        "absolute_flow_m3_s": {
+          "281": 196.01725613526685,
+          "282": 146.3002425577851,
+          "283": 124.93807517067646,
+          "285": 263.93482812772316,
+          "286": 282.3156720853534,
+          "295": 43.33004216959393,
+          "296": 27.80803008364122,
+          "297": 23.55959453926717,
+          "299": 16.748341085115662,
+          "301": 14.683968139200351
+        },
+        "daily_store_m3": {
+          "281": 1549000.1159638555,
+          "282": 87778.8891189759,
+          "283": 326947.4706325301,
+          "285": 868616.9096385542,
+          "286": 1755009.3072289156,
+          "295": 38114.524755271086,
+          "296": 393335.6125753012,
+          "297": 4334217.506024096,
+          "299": 290012.0602409639,
+          "301": 429828.46875
+        },
+        "minimum": 0.0,
+        "residual": 1.7791789335016715e-08,
+        "budget": {
+          "mass_start": 8899997185125.8,
+          "mass_end": 9632555615430.746,
+          "in": 132219384135702.78,
+          "out": 131486825547050.97,
+          "unaccounted": -158346.875,
+          "substeps_most": 18
+        },
+        "warm": {
+          "mass_start": 8630695561360.015,
+          "mass_end": 8923563304426.248,
+          "in": 57371502898440.72,
+          "out": 57078633828785.6,
+          "unaccounted": -1326588.8828125,
+          "substeps_most": 14
+        },
+        "package": "579c43ba8bd230f2f9fe02fdb6446e70c2c193861452e2dff46b63a18ea63a3d",
+        "own_water_sha256": {
+          "flow": "9f4511b27aafd95fe16f85183eb41347445ba6001bda2d79026fffd694753233",
+          "volume": "ff95c0a726057e9f77434c51323626878b40b6633b8c383b099b6f778988f025",
+          "pool_volume": "c88ca75e799864cd429777049ba41d59a08c1124d02b69b35331fe426fca92c9",
+          "opening_flow": "f505afa7171047f69912f9fd9e07c3b05d2b4f39eb5a2c3eb2a9fd324634bd4e",
+          "qext": "41da5cebab3afe1854f5e320eeabd41444d950644face4959745af29f84b7b7c",
+          "basin_volume": [
+            "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+            "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+          ],
+          "basin_flow": [
+            "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+            "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+          ]
+        },
+        "region_sha256": {
+          "dsm2.toml": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+          "river_channels.toml": "32a9fa850e0098d6e3b4ba98b6042c12048c95b06a17f08577691a68fbd34dfc",
+          "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc",
+          "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+          "river_channels/cosumnes.json": "bc352d6932e5657b4bc2c6c61b8f20877432b1eca03d30fe252145738955485a",
+          "ground/mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+          "ground/new_hope.json": "322b6de5eaea908325126c671fe6cb3661ef4e0665cb8e82d286fbf56fb0e03a",
+          "ground/north_of_mokelumne.json": "e0ba2f54b64bb257c2d72ab9deb29bbb6bd949b01e8a67a67ba02892ca7ab471",
+          "ground/west_of_snodgrass.json": "4b78400f9a853a3116568aef545523ff4d7fe1e9352c1ea56d98f7b0a09c64be"
+        },
+        "observation_store_sha256": "01bc0192aa1964b6007210ce2d08334d9177727518afa39e55a460b6c6eb0752"
+      },
+      "law": {
+        "count": 6048,
+        "worst": 1.4405989468631482e-07,
+        "rms": 3.435515245838727e-09,
+        "negative": 0,
+        "lowest": -9.35428612150291e-16,
+        "highest": 73.93007881692294,
+        "opened": 2823,
+        "bad": 0
+      },
+      "match": {
+        "source": "minref",
+        "differences": {
+          "t": 0,
+          "y": 57104,
+          "count": 0,
+          "settings": 885,
+          "initial": 2,
+          "flux": 183264,
+          "volume": 91651
+        }
+      },
+      "inventory": {
+        "total": 8630695561360.015,
+        "relative_error": 0.0,
+        "transferred": 5096955527.55102
+      },
+      "arrays": {
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "24c50c16d5339714e373f6405231f06cfc8dc7fbc30ad93c6820d3c4e7876a90"
+        },
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "ends": {
+          "shape": [
+            3984,
+            5,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "7f9f733809d3cbe1c269e31e38378fb0497aaeb6797b1ab7f9c73ea9a5742b6e"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            5
+          ],
+          "dtype": "float64",
+          "sha256": "6fa7952e4d85f68e963f36a6148c1641eeff97b0b46de29176d4c530e30c06d5"
+        },
+        "old": {
+          "shape": [
+            3985
+          ],
+          "dtype": "float64",
+          "sha256": "5bffea1e3e70189fb803b01c0b1b3d4f538b176be3ab3aa28b0566e4a595ae0a"
+        },
+        "liberty": {
+          "shape": [
+            3985
+          ],
+          "dtype": "float64",
+          "sha256": "264040431841bd6fb91f4e11f395a7c81db6fc7a7c3498421448f3ddde366e66"
+        },
+        "ports": {
+          "shape": [
+            3984,
+            1
+          ],
+          "dtype": "float64",
+          "sha256": "24c7455f7238d468baec8f0ba290e01ceb3d36b0efddb1e09bc53169b368ed3d"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "82b6e8e3d8ebccbd9e2cb2eace828e3cb88c6a5b133a249143a17dd14bea0eac"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "641c04c2401893cda13c2f2771dd042b1c847b8dc922ef1f793285dcdd3cd619"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "8826fe560dc3b3c07cebdc4719212d8d4753f2b9513fb36e8719bef30a36bad6"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "79d9c54012286264ea4bc747de8f919a05f43bff52ed0c761ee746f914d1c3b9"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "11b992c4463275b6091223a1fbb5c02f991651ac42ead14a5d1b977f5391e76f"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  }
+}

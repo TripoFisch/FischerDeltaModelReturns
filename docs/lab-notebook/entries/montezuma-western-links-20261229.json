@@ -1,0 +1,125 @@
+{
+  "id": "montezuma-western-links-20261229",
+  "title": "Are the two short routes between Sunrise Club and Cygnus really open?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Both parallel paths were visibly open at their forks and the elevation surface supported passage. A separate right-angle turn and hairpin near Sunrise need closer work. No channel met the threshold for a uniform width change.",
+  "results": [
+    "All twelve channel endpoints were tested on six unique nodes. Every channel had an end-to-end low path below +1.5 m NAVD88 within 75 m of its mapped axis. The 469–481 and 480 branches stayed connected through the +0.5 m and four-metre narrowing checks, as did Cygnus reach 474.",
+    "On the shared path, 476 failed after eroding the low ground by two metres per side. The 479 path survived two metres but failed at four. The +1.5 m path on 479 disappeared when the corridor narrowed to 40 m. Photographs at three flagged points showed a sharp turn, a narrow side arm and a hairpin by an embankment.",
+    "Channel 479 median measured-to-modeled width ratios were 0.81 and 0.73 at +1 m, but 0.93 and 0.88 at +1.5 m. Channel 476 stayed around 0.88–0.90. Channel 469 was roughly 20% wider at +1 m and 6–7% wider at +1.5 m. None met the four-way 15% rule.",
+    "In the half-metre band from +1 to +1.5 m the two origins gave 479 about 89% and 81% of modeled cross-sectional area. The two Sunrise reaches had fewer than 4% of their transects supported at +0.5 m. Their median minimum surface near +0.74 m differs from +0.10 m in the other four reaches."
+  ],
+  "physics": "The survey favors a connected network. A sharp bend or a misplaced mapped line can distort a simple width estimate. Hydroflattened levels alone cannot reveal how much salt crosses the questionable stretches.",
+  "prediction": "No forecast or hydraulic solution was changed. No new width multiplier qualified.",
+  "decision": "Keep both routes. Test the actual course through the tight bends with the current widths held fixed. Seek independent bed or crossing evidence before adding or eliminating a link.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Before requesting detailed data, corrected an endpoint count in the plan. The six named channels form a loop with six distinct node IDs (389, 390, 391, 381, 382 and 443). All twelve endpoints are retained. Use 3 US survey feet, about 0.91 m, for nominal metre spacing."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked both forks and three flagged positions on independent aerial imagery. Retained all observed limitations and withheld uniform width changes."
+    }
+  ],
+  "question": "Could narrow crossovers or wrong widths erase the observed difference between nearby sloughs?",
+  "method": [
+    "Project both routes onto public terrain. Check connected water corridors, transect widths, narrowings, endpoint and coordinate uncertainty against actual cross sections and photographs."
+  ],
+  "measured": [
+    "Bank openings, connected paths, widths at three stages, datum and support at both sampling origins."
+  ],
+  "limitations": [
+    "Hydroflattened surfaces give limited evidence of water at one stage. They do not measure submerged ground, private operations or conveyance."
+  ],
+  "reproduction": [
+    "Follow western-links.md for the two tile acquisitions, the exact order of offline checks and the two hydraulic archive families."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/western-links-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Prior registered route positions",
+      "path": "tools/validation/bay_montezuma_20261229/western-routes.json"
+    },
+    {
+      "label": "Original site coordinates",
+      "path": "tools/validation/bay_montezuma_20261229/west-gauge-map.json"
+    },
+    {
+      "label": "Physical sources",
+      "path": "tools/validation/bay_montezuma_20261229/western-contrast.md"
+    },
+    {
+      "label": "DWR datum and conversions",
+      "path": "tools/validation/bay_montezuma_20261229/terrain-guide.md"
+    },
+    {
+      "label": "Sources, photos and method",
+      "path": "tools/validation/bay_montezuma_20261229/western-links.md"
+    },
+    {
+      "label": "Public map clips",
+      "path": "tools/validation/bay_montezuma_20261229/western_tiles.py"
+    },
+    {
+      "label": "Archive width extraction",
+      "path": "tools/validation/bay_montezuma_20261229/western_xsections.py"
+    },
+    {
+      "label": "Both archive families",
+      "path": "tools/validation/bay_montezuma_20261229/west-transects.json"
+    },
+    {
+      "label": "Connectivity and width calculations",
+      "path": "tools/validation/bay_montezuma_20261229/western_corridor.py"
+    },
+    {
+      "label": "Maps, hashes and full transects",
+      "path": "tools/validation/bay_montezuma_20261229/western-links.json"
+    },
+    {
+      "label": "Approach limits",
+      "path": "tools/validation/bay_montezuma_20261229/western_limits.py"
+    },
+    {
+      "label": "Low-path locations",
+      "path": "tools/validation/bay_montezuma_20261229/western-limits.json"
+    },
+    {
+      "label": "Flagged aerial checks",
+      "path": "tools/validation/bay_montezuma_20261229/western_detail.py"
+    },
+    {
+      "label": "Intertidal area sensitivity",
+      "path": "tools/validation/bay_montezuma_20261229/western_check.py"
+    },
+    {
+      "label": "Area comparisons and detailed image hashes",
+      "path": "tools/validation/bay_montezuma_20261229/western-banks.json"
+    }
+  ]
+}

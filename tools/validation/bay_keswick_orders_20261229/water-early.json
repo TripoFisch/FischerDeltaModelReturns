@@ -1,0 +1,80 @@
+{
+ "SHA": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA&SensorNums=6,15,76,23,94,200&dur_code=D&Start=2022-10-01&End=2023-03-08",
+  "retrieved": 1798513466.6024442,
+  "modified": null,
+  "sha256": "bb7a8f7bd341fc4679d90b900f9747bae5a818e326fd27b93f351c69d081d70a",
+  "status": 200,
+  "bytes": 164073,
+  "file": "early-SHA.bin",
+  "rows": {
+   "SHA6": 159,
+   "SHA15": 159,
+   "SHA76": 159,
+   "SHA23": 159,
+   "SHA94": 159,
+   "SHA200": 159
+  }
+ },
+ "KES": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=KES&SensorNums=6,15,76,23&dur_code=D&Start=2022-10-01&End=2023-03-08",
+  "retrieved": 1798513468.6961224,
+  "modified": null,
+  "sha256": "ae09f9170befdca0f0c09a9f8ffb427ff4b763205852c40d22a8db465fa71af5",
+  "status": 200,
+  "bytes": 108592,
+  "file": "early-KES.bin",
+  "rows": {
+   "KES6": 159,
+   "KES15": 159,
+   "KES76": 159,
+   "KES23": 159
+  }
+ },
+ "event": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=KES&SensorNums=7&dur_code=E&Start=2022-10-01&End=2023-03-08",
+  "retrieved": 1798513470.7794218,
+  "modified": null,
+  "sha256": "c4e8193280bd7476d337e9f549df6c14f0602f244305aacbaf6b58d2c23070bf",
+  "status": 200,
+  "bytes": 3530,
+  "file": "early-schedule.bin",
+  "rows": {
+   "KES7": 21
+  }
+ },
+ "SHA2022-12-20": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA,KES&SensorNums=15,76,23&dur_code=H&Start=2022-12-20&End=2023-01-29",
+  "retrieved": 1798513472.9973466,
+  "modified": null,
+  "sha256": "522bd366524ed7f84a2dd401c408a9f275e6303662cda00846377f8fe376d929",
+  "status": 200,
+  "bytes": 975966,
+  "file": "early-SHA2022-12-20.bin",
+  "rows": {
+   "SHA15": 961,
+   "KES15": 961,
+   "SHA76": 961,
+   "KES76": 961,
+   "SHA23": 961,
+   "KES23": 961
+  }
+ },
+ "SHA2023-01-29": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA,KES&SensorNums=15,76,23&dur_code=H&Start=2023-01-29&End=2023-03-08",
+  "retrieved": 1798513475.3126843,
+  "modified": null,
+  "sha256": "ecc31b3cdea5d4ac77dda0e5c2be9ba5f5fb56dece37b8b097263672ba924b87",
+  "status": 200,
+  "bytes": 921522,
+  "file": "early-SHA2023-01-29.bin",
+  "rows": {
+   "SHA15": 913,
+   "KES15": 913,
+   "SHA76": 913,
+   "KES76": 913,
+   "SHA23": 913,
+   "KES23": 913
+  }
+ }
+}

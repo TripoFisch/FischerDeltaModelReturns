@@ -1,0 +1,152 @@
+{
+  "id": "freeport-phase-point-20261229",
+  "title": "Should the measured current be projected in the direction of the gauge?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Using the actual simulated point changed flow error by much less than the phase fit.",
+  "question": "The first three days fit both velocity and derivative but inference may depend on discharge versus transfer through a cell. Different sampling locations and clocks change the conclusion.",
+  "method": [
+    "Repeat the frozen projection at the end sections, midpoint, originally projected location and actual channel smooth interpolation in the model. Establish when flow is averaged relative to reporting, preserve the original sign convention and all four targets. Compare whether discrepancies can be explained by a small location shift. Use offsets and public metadata only, no optimization against targets."
+  ],
+  "measured": [
+    "Require 80% of a full 14 days per site and ≥90% of 21-day fit readings with no gaps longer than 12 h. Show exception counts. Score raw RMSE and bias by station and start, day 14, both weeks and the full window. Compare against persistence, a 25-hour level alone and available paired solver or issued references with exact support. Require lower mean and median, no individual weekly loss over 5% against the reference and gains in both periods before follow-up. Check 15-minute clock offsets, ±3% observation scale, and the original USGS quality flags. A gauge-output win cannot establish a change to hydraulic transport."
+  ],
+  "results": [
+    "The original transfer estimate averaged 265.82 m³/s. Interpolating the simultaneous endpoint discharges gave 263.65, and sampling the internal section gave 263.45. End positions ranged from 248.60 to 269.67.",
+    "The three-day fit at the mapped native point gave 117.86 m³/s, improved all 24 tests and all 48 weeks, with direction correct 96.44% of the time. Endpoints gave 120.55 and 117.05 after calibration. The water replay itself reproduced all archived transfers."
+  ],
+  "limitations": [
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Time-centered water flux and an instantaneous local reading can differ. Two channels have only endpoint states. The other two have a single interior sample.",
+  "prediction": "The large phase error survives the point check. Picking a site by its lowest error would be misleading.",
+  "decision": "Use the mapped location and keep the point calculation as an independent diagnostic.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-phase-point-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Phase calibration",
+      "path": "tools/validation/bay_reaches_20261229/current.py"
+    },
+    {
+      "label": "Measurement archive and restrictions",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "Comparison by location",
+      "path": "tools/validation/bay_reaches_20261229/meter_pair.py"
+    },
+    {
+      "label": "Discharge archive hashes",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Paired labels and signs",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "Early windows and delayed cutoffs",
+      "path": "tools/validation/bay_reaches_20261229/stress_flow.py"
+    },
+    {
+      "label": "Prelaunch stresses",
+      "path": "tools/validation/bay_reaches_20261229/current-stress-summary.csv"
+    },
+    {
+      "label": "Details by issue and gauge",
+      "path": "tools/validation/bay_reaches_20261229/current-stress-checks.csv"
+    },
+    {
+      "label": "Input extraction",
+      "path": "tools/validation/bay_reaches_20261229/admittance.py"
+    },
+    {
+      "label": "Missingness and timing",
+      "path": "tools/validation/bay_reaches_20261229/meter_recovery.py"
+    },
+    {
+      "label": "Results by uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/meter-recovery.csv"
+    },
+    {
+      "label": "Meter cases",
+      "path": "tools/validation/bay_reaches_20261229/meter-recovery-cases.csv"
+    },
+    {
+      "label": "Point extraction",
+      "path": "tools/validation/bay_reaches_20261229/sample_flow.py"
+    },
+    {
+      "label": "Comparison",
+      "path": "tools/validation/bay_reaches_20261229/section_score.py"
+    },
+    {
+      "label": "Clock and reach differences",
+      "path": "tools/validation/bay_reaches_20261229/section-differences.csv"
+    },
+    {
+      "label": "Point results",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-points.csv"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-points.csv"
+    },
+    {
+      "label": "Gauge section replay · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-gauge-section.json"
+    },
+    {
+      "label": "Gauge section replay · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-gauge-section.json"
+    },
+    {
+      "label": "Gauge section replay · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-gauge-section.json"
+    },
+    {
+      "label": "Gauge section replay · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-gauge-section.json"
+    },
+    {
+      "label": "Gauge section replay · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-gauge-section.json"
+    },
+    {
+      "label": "Gauge section replay · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-gauge-section.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

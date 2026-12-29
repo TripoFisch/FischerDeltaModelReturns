@@ -1,0 +1,488 @@
+{
+ "sources": {
+  "ne_10m_land.zip": {
+   "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+   "retrieved": "2026-12-29T03:31:25.683713+00:00",
+   "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+   "bytes": 3269070
+  },
+  "california.jpeg": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/84000/84032/california_amo_2014175.jpg/jcr%3Acontent/renditions/cq5dam.web.1280.1280.jpeg",
+   "retrieved": "2026-12-29T03:31:27.031467+00:00",
+   "sha256": "63fae6ef74abd5c188138795208326d9979e276372961701c664f2f7f6238c0f",
+   "bytes": 155540
+  }
+ },
+ "profiles": {
+  "original": {
+   "points": [
+    {
+     "position": [
+      -121.0,
+      35.0
+     ],
+     "land": false,
+     "distance_m": 26351.30051080203,
+     "land_fraction": 0.032428439561151864
+    },
+    {
+     "position": [
+      -121.0,
+      35.5
+     ],
+     "land": true,
+     "distance_m": 3290.7791515576587,
+     "land_fraction": 0.5744766837782401
+    },
+    {
+     "position": [
+      -121.5,
+      36.0
+     ],
+     "land": true,
+     "distance_m": 309.4728815672037,
+     "land_fraction": 0.576737031615987
+    },
+    {
+     "position": [
+      -122.0,
+      36.5
+     ],
+     "land": false,
+     "distance_m": 4324.029754563684,
+     "land_fraction": 0.2832368642623124
+    },
+    {
+     "position": [
+      -122.5,
+      37.0
+     ],
+     "land": false,
+     "distance_m": 19422.328192537723,
+     "land_fraction": 0.07663345173883733
+    },
+    {
+     "position": [
+      -123.0,
+      37.5
+     ],
+     "land": false,
+     "distance_m": 21235.333392694178,
+     "land_fraction": 7.398355315290162e-05
+    },
+    {
+     "position": [
+      -123.0,
+      38.0
+     ],
+     "land": true,
+     "distance_m": 687.3703056074309,
+     "land_fraction": 0.20907258224385175
+    },
+    {
+     "position": [
+      -123.5,
+      38.5
+     ],
+     "land": false,
+     "distance_m": 16049.557546918542,
+     "land_fraction": 0.12927869503103637
+    },
+    {
+     "position": [
+      -124.0,
+      39.0
+     ],
+     "land": false,
+     "distance_m": 22834.06987165747,
+     "land_fraction": 0.0067699449217036205
+    }
+   ],
+   "legs": [
+    {
+     "length_m": 55473.02715653878,
+     "land_m": 4382.667953799919,
+     "nearest_m": 0.0
+    },
+    {
+     "length_m": 71567.81283475526,
+     "land_m": 71567.81283475526,
+     "nearest_m": 0.0
+    },
+    {
+     "length_m": 71381.0193517013,
+     "land_m": 59599.81378280442,
+     "nearest_m": 0.0
+    },
+    {
+     "length_m": 71196.62231550904,
+     "land_m": 0.0,
+     "nearest_m": 4324.029754563684
+    },
+    {
+     "length_m": 71014.50094765988,
+     "land_m": 0.0,
+     "nearest_m": 19370.297030985024
+    },
+    {
+     "length_m": 55473.67816460319,
+     "land_m": 687.5063694352284,
+     "nearest_m": 0.0
+    },
+    {
+     "length_m": 70653.2814297848,
+     "land_m": 1520.8521014254736,
+     "nearest_m": 0.0
+    },
+    {
+     "length_m": 70474.04698302293,
+     "land_m": 0.0,
+     "nearest_m": 13076.726915510473
+    }
+   ],
+   "clearance": false
+  },
+  "connected": {
+   "points": [
+    {
+     "position": [
+      -121.0,
+      35.0
+     ],
+     "land": false,
+     "distance_m": 26351.30051080203,
+     "land_fraction": 0.032428439561151864
+    },
+    {
+     "position": [
+      -121.5,
+      35.5
+     ],
+     "land": false,
+     "distance_m": 26502.5075784777,
+     "land_fraction": 0.019164801527154114
+    },
+    {
+     "position": [
+      -122.0,
+      36.0
+     ],
+     "land": false,
+     "distance_m": 30863.690905591717,
+     "land_fraction": 0.007247806035768649
+    },
+    {
+     "position": [
+      -122.0,
+      36.5
+     ],
+     "land": false,
+     "distance_m": 4324.029754563684,
+     "land_fraction": 0.2832368642623124
+    },
+    {
+     "position": [
+      -122.5,
+      37.0
+     ],
+     "land": false,
+     "distance_m": 19422.328192537723,
+     "land_fraction": 0.07663345173883733
+    },
+    {
+     "position": [
+      -123.0,
+      37.5
+     ],
+     "land": false,
+     "distance_m": 21235.333392694178,
+     "land_fraction": 7.398355315290162e-05
+    },
+    {
+     "position": [
+      -123.5,
+      38.0
+     ],
+     "land": false,
+     "distance_m": 41494.72267760155,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -123.5,
+      38.5
+     ],
+     "land": false,
+     "distance_m": 16049.557546918542,
+     "land_fraction": 0.12927869503103637
+    },
+    {
+     "position": [
+      -124.0,
+      39.0
+     ],
+     "land": false,
+     "distance_m": 22834.06987165747,
+     "land_fraction": 0.0067699449217036205
+    }
+   ],
+   "legs": [
+    {
+     "length_m": 71742.47536983628,
+     "land_m": 0.0,
+     "nearest_m": 24401.858070017384
+    },
+    {
+     "length_m": 71556.9891169598,
+     "land_m": 0.0,
+     "nearest_m": 26415.467949971917
+    },
+    {
+     "length_m": 55465.14704370189,
+     "land_m": 0.0,
+     "nearest_m": 4324.029754563684
+    },
+    {
+     "length_m": 71196.62231550904,
+     "land_m": 0.0,
+     "nearest_m": 4324.029754563684
+    },
+    {
+     "length_m": 71014.50094765988,
+     "land_m": 0.0,
+     "nearest_m": 19370.297030985024
+    },
+    {
+     "length_m": 70834.53521933209,
+     "land_m": 0.0,
+     "nearest_m": 12763.009149994325
+    },
+    {
+     "length_m": 55479.71518404768,
+     "land_m": 0.0,
+     "nearest_m": 16049.557546918542
+    },
+    {
+     "length_m": 70474.04698302293,
+     "land_m": 0.0,
+     "nearest_m": 13076.726915510473
+    }
+   ],
+   "clearance": true
+  },
+  "outer": {
+   "points": [
+    {
+     "position": [
+      -121.5,
+      35.0
+     ],
+     "land": false,
+     "distance_m": 61495.47926717301,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -122.0,
+      35.5
+     ],
+     "land": false,
+     "distance_m": 64806.09329160874,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -122.5,
+      36.0
+     ],
+     "land": false,
+     "distance_m": 63692.96872477579,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -122.5,
+      36.5
+     ],
+     "land": false,
+     "distance_m": 47365.85361438745,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -123.0,
+      37.0
+     ],
+     "land": false,
+     "distance_m": 57152.69024145001,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -123.5,
+      37.5
+     ],
+     "land": false,
+     "distance_m": 48510.63304418803,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -124.0,
+      38.0
+     ],
+     "land": false,
+     "distance_m": 85394.80106872332,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -124.0,
+      38.5
+     ],
+     "land": false,
+     "distance_m": 48978.07639173213,
+     "land_fraction": 0.0
+    },
+    {
+     "position": [
+      -124.5,
+      39.0
+     ],
+     "land": false,
+     "distance_m": 65796.79354461854,
+     "land_fraction": 0.0
+    }
+   ],
+   "legs": [
+    {
+     "length_m": 71731.48878942891,
+     "land_m": 0.0,
+     "nearest_m": 61489.27950625274
+    },
+    {
+     "length_m": 71549.77166953975,
+     "land_m": 0.0,
+     "nearest_m": 63199.369489357465
+    },
+    {
+     "length_m": 55461.008640835666,
+     "land_m": 0.0,
+     "nearest_m": 47365.85361438745
+    },
+    {
+     "length_m": 71193.11886790187,
+     "land_m": 0.0,
+     "nearest_m": 47365.85361438745
+    },
+    {
+     "length_m": 71014.49333556367,
+     "land_m": 0.0,
+     "nearest_m": 47340.10824281709
+    },
+    {
+     "length_m": 70837.91432936215,
+     "land_m": 0.0,
+     "nearest_m": 48510.63304418803
+    },
+    {
+     "length_m": 55483.63999385102,
+     "land_m": 0.0,
+     "nearest_m": 48978.07639173213
+    },
+    {
+     "length_m": 70480.59470453266,
+     "land_m": 0.0,
+     "nearest_m": 47286.39228912925
+    }
+   ],
+   "clearance": true
+  }
+ },
+ "donors": {
+  "points": [
+   {
+    "position": [
+     -120.7542,
+     35.1689
+    ],
+    "land": false,
+    "distance_m": 120.07692554427905,
+    "land_fraction": 0.5020253004997984
+   },
+   {
+    "position": [
+     -121.8914,
+     36.6089
+    ],
+    "land": false,
+    "distance_m": 117.14114942747428,
+    "land_fraction": 0.46695612611608983
+   },
+   {
+    "position": [
+     -122.9736,
+     37.9942
+    ],
+    "land": true,
+    "distance_m": 250.929962840301,
+    "land_fraction": 0.2382933097576762
+   }
+  ],
+  "legs": [
+   {
+    "length_m": 189901.70120204758,
+    "land_m": 170532.31353891478,
+    "nearest_m": 0.0
+   },
+   {
+    "length_m": 181158.67399632686,
+    "land_m": 34620.106872995144,
+    "nearest_m": 0.0
+   }
+  ],
+  "clearance": false
+ },
+ "barometer": {
+  "9414290": {
+   "separation_m": 51639.084270644424,
+   "position": [
+    -123.0,
+    38.0
+   ],
+   "land": true,
+   "distance_m": 687.3703056074309,
+   "land_fraction": 0.20907258224385175
+  },
+  "9416841": {
+   "separation_m": 26767.11060683074,
+   "position": [
+    -124.0,
+    39.0
+   ],
+   "land": false,
+   "distance_m": 22834.06987165747,
+   "land_fraction": 0.0067699449217036205
+  },
+  "9413450": {
+   "separation_m": 15505.780372006398,
+   "position": [
+    -122.0,
+    36.5
+   ],
+   "land": false,
+   "distance_m": 4324.029754563684,
+   "land_fraction": 0.2832368642623124
+  },
+  "9412110": {
+   "separation_m": 29217.788805918044,
+   "position": [
+    -121.0,
+    35.0
+   ],
+   "land": false,
+   "distance_m": 26351.30051080203,
+   "land_fraction": 0.032428439561151864
+  }
+ }
+}

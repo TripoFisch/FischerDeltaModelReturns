@@ -1,0 +1,2106 @@
+{
+ "aug19": {
+  "case": "aug19",
+  "issue": 1787126400,
+  "ground_setting": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+  "tidal_pools": "tidal_pools.toml",
+  "configured": [
+   "mccormack_williamson"
+  ],
+  "configured_uncompiled": [
+   "mccormack_williamson"
+  ],
+  "nearby": [
+   403,
+   406,
+   408,
+   409,
+   410,
+   412,
+   413,
+   417,
+   418,
+   420,
+   421,
+   422,
+   432
+  ],
+  "archive_matches": true,
+  "pools": {
+   "clifton_court": {
+    "links": [
+     72
+    ],
+    "common": [],
+    "source": "OpenStreetMap way/4909086; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 45982.803786574616,
+    "montezuma_mouth_m": 38486.87448004617
+   },
+   "decker_island": {
+    "links": [
+     414,
+     416
+    ],
+    "common": []
+   },
+   "discovery_bay": {
+    "links": [
+     197,
+     198
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/11837351, way/4909024, relation/1240908, way/4908684; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 645,
+    "bradmoor_min_m": 39572.55531548746,
+    "montezuma_mouth_m": 32444.191960767745
+   },
+   "franks_tract": {
+    "links": [
+     102,
+     103,
+     216,
+     219,
+     224,
+     225,
+     232
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/2110099; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 27971.16501190085,
+    "montezuma_mouth_m": 23020.484028797673
+   },
+   "liberty": {
+    "links": [
+     322
+    ],
+    "common": [],
+    "source": "NHD Waterbody - Large Scale 113904837; U.S. Geological Survey, National Hydrography Dataset (public domain)",
+    "vertices": 1500,
+    "bradmoor_min_m": 20106.64612396061,
+    "montezuma_mouth_m": 23502.658123868066
+   },
+   "little_franks_tract": {
+    "links": [
+     220
+    ],
+    "common": [],
+    "source": "i06_Bathy_NCRO_20200220_LittleFranksTract, its sounded 50 m bins (ref:dwr2020littlefranks)",
+    "vertices": 318,
+    "bradmoor_min_m": 26117.599181365797,
+    "montezuma_mouth_m": 21130.785905571873
+   },
+   "mildred": {
+    "links": [
+     127,
+     129,
+     130,
+     136
+    ],
+    "common": []
+   },
+   "tule_red": {
+    "links": [
+     228
+    ],
+    "common": []
+   },
+   "yolo_flyway": {
+    "links": [
+     713
+    ],
+    "common": []
+   }
+  },
+  "local": {
+   "reservoir_connection": [],
+   "gate": [
+    {
+     "name": "montezuma_salinity_control",
+     "from_obj": "channel",
+     "from_identifier": "512",
+     "to_node": 418
+    },
+    {
+     "name": "roaring_river_slough_intake",
+     "from_obj": "channel",
+     "from_identifier": "529",
+     "to_node": 418
+    }
+   ],
+   "boundary_flow": [],
+   "source_flow": [
+    {
+     "name": "dicu_div_403",
+     "node": 403,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_406",
+     "node": 406,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_408",
+     "node": 408,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_409",
+     "node": 409,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_410",
+     "node": 410,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_412",
+     "node": 412,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_413",
+     "node": 413,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_417",
+     "node": 417,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_418",
+     "node": 418,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_420",
+     "node": 420,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_421",
+     "node": 421,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_422",
+     "node": 422,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_432",
+     "node": 432,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_403",
+     "node": 403,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_406",
+     "node": 406,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_408",
+     "node": 408,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_409",
+     "node": 409,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_410",
+     "node": 410,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_412",
+     "node": 412,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_413",
+     "node": 413,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_417",
+     "node": 417,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_418",
+     "node": 418,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_420",
+     "node": 420,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_421",
+     "node": 421,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_422",
+     "node": 422,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_432",
+     "node": 432,
+     "sign": 1,
+     "fillin": "last"
+    }
+   ]
+  },
+  "expanded": {
+   "date": "2026-08-12",
+   "block_names": [
+    "new_hope",
+    "west_of_snodgrass"
+   ],
+   "rivers": [
+    "cosumnes"
+   ],
+   "ground": {
+    "mccormack_williamson": {
+     "bradmoor_distance_m": 30180.144282431207,
+     "montezuma_mouth_m": 30376.680450326334,
+     "active": false,
+     "outlets": [
+      253,
+      254,
+      255,
+      256,
+      258,
+      259,
+      260,
+      449
+     ]
+    },
+    "new_hope": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      274,
+      275
+     ]
+    },
+    "west_of_snodgrass": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      254,
+      342,
+      455
+     ]
+    }
+   }
+  },
+  "pool_map": "e8bfd0cf42b193a1f410a5d8e17aa2651b46753b30a0e53e0435da86ac384f6e",
+  "counts": [
+   484,
+   553,
+   9
+  ]
+ },
+ "sep03": {
+  "case": "sep03",
+  "issue": 1788422400,
+  "ground_setting": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+  "tidal_pools": "tidal_pools.toml",
+  "configured": [
+   "mccormack_williamson"
+  ],
+  "configured_uncompiled": [
+   "mccormack_williamson"
+  ],
+  "nearby": [
+   403,
+   406,
+   408,
+   409,
+   410,
+   412,
+   413,
+   417,
+   418,
+   420,
+   421,
+   422,
+   432
+  ],
+  "archive_matches": true,
+  "pools": {
+   "clifton_court": {
+    "links": [
+     72
+    ],
+    "common": [],
+    "source": "OpenStreetMap way/4909086; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 45982.803786574616,
+    "montezuma_mouth_m": 38486.87448004617
+   },
+   "decker_island": {
+    "links": [
+     414,
+     416
+    ],
+    "common": []
+   },
+   "discovery_bay": {
+    "links": [
+     197,
+     198
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/11837351, way/4909024, relation/1240908, way/4908684; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 645,
+    "bradmoor_min_m": 39572.55531548746,
+    "montezuma_mouth_m": 32444.191960767745
+   },
+   "franks_tract": {
+    "links": [
+     102,
+     103,
+     216,
+     219,
+     224,
+     225,
+     232
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/2110099; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 27971.16501190085,
+    "montezuma_mouth_m": 23020.484028797673
+   },
+   "liberty": {
+    "links": [
+     322
+    ],
+    "common": [],
+    "source": "NHD Waterbody - Large Scale 113904837; U.S. Geological Survey, National Hydrography Dataset (public domain)",
+    "vertices": 1500,
+    "bradmoor_min_m": 20106.64612396061,
+    "montezuma_mouth_m": 23502.658123868066
+   },
+   "little_franks_tract": {
+    "links": [
+     220
+    ],
+    "common": [],
+    "source": "i06_Bathy_NCRO_20200220_LittleFranksTract, its sounded 50 m bins (ref:dwr2020littlefranks)",
+    "vertices": 318,
+    "bradmoor_min_m": 26117.599181365797,
+    "montezuma_mouth_m": 21130.785905571873
+   },
+   "mildred": {
+    "links": [
+     127,
+     129,
+     130,
+     136
+    ],
+    "common": []
+   },
+   "tule_red": {
+    "links": [
+     228
+    ],
+    "common": []
+   },
+   "yolo_flyway": {
+    "links": [
+     713
+    ],
+    "common": []
+   }
+  },
+  "local": {
+   "reservoir_connection": [],
+   "gate": [
+    {
+     "name": "montezuma_salinity_control",
+     "from_obj": "channel",
+     "from_identifier": "512",
+     "to_node": 418
+    },
+    {
+     "name": "roaring_river_slough_intake",
+     "from_obj": "channel",
+     "from_identifier": "529",
+     "to_node": 418
+    }
+   ],
+   "boundary_flow": [],
+   "source_flow": [
+    {
+     "name": "dicu_div_403",
+     "node": 403,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_406",
+     "node": 406,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_408",
+     "node": 408,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_409",
+     "node": 409,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_410",
+     "node": 410,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_412",
+     "node": 412,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_413",
+     "node": 413,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_417",
+     "node": 417,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_418",
+     "node": 418,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_420",
+     "node": 420,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_421",
+     "node": 421,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_422",
+     "node": 422,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_432",
+     "node": 432,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_403",
+     "node": 403,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_406",
+     "node": 406,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_408",
+     "node": 408,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_409",
+     "node": 409,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_410",
+     "node": 410,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_412",
+     "node": 412,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_413",
+     "node": 413,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_417",
+     "node": 417,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_418",
+     "node": 418,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_420",
+     "node": 420,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_421",
+     "node": 421,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_422",
+     "node": 422,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_432",
+     "node": 432,
+     "sign": 1,
+     "fillin": "last"
+    }
+   ]
+  },
+  "expanded": {
+   "date": "2026-08-27",
+   "block_names": [
+    "new_hope",
+    "west_of_snodgrass"
+   ],
+   "rivers": [
+    "cosumnes"
+   ],
+   "ground": {
+    "mccormack_williamson": {
+     "bradmoor_distance_m": 30180.144282431207,
+     "montezuma_mouth_m": 30376.680450326334,
+     "active": false,
+     "outlets": [
+      253,
+      254,
+      255,
+      256,
+      258,
+      259,
+      260,
+      449
+     ]
+    },
+    "new_hope": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      274,
+      275
+     ]
+    },
+    "west_of_snodgrass": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      254,
+      342,
+      455
+     ]
+    }
+   }
+  },
+  "pool_map": "e8bfd0cf42b193a1f410a5d8e17aa2651b46753b30a0e53e0435da86ac384f6e",
+  "counts": [
+   484,
+   553,
+   9
+  ]
+ },
+ "oct03": {
+  "case": "oct03",
+  "issue": 1791014400,
+  "ground_setting": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+  "tidal_pools": "tidal_pools.toml",
+  "configured": [
+   "mccormack_williamson"
+  ],
+  "configured_uncompiled": [
+   "mccormack_williamson"
+  ],
+  "nearby": [
+   403,
+   406,
+   408,
+   409,
+   410,
+   412,
+   413,
+   417,
+   418,
+   420,
+   421,
+   422,
+   432
+  ],
+  "archive_matches": true,
+  "pools": {
+   "clifton_court": {
+    "links": [
+     72
+    ],
+    "common": [],
+    "source": "OpenStreetMap way/4909086; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 45982.803786574616,
+    "montezuma_mouth_m": 38486.87448004617
+   },
+   "decker_island": {
+    "links": [
+     414,
+     416
+    ],
+    "common": []
+   },
+   "discovery_bay": {
+    "links": [
+     197,
+     198
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/11837351, way/4909024, relation/1240908, way/4908684; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 645,
+    "bradmoor_min_m": 39572.55531548746,
+    "montezuma_mouth_m": 32444.191960767745
+   },
+   "franks_tract": {
+    "links": [
+     102,
+     103,
+     216,
+     219,
+     224,
+     225,
+     232
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/2110099; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 27971.16501190085,
+    "montezuma_mouth_m": 23020.484028797673
+   },
+   "liberty": {
+    "links": [
+     322
+    ],
+    "common": [],
+    "source": "NHD Waterbody - Large Scale 113904837; U.S. Geological Survey, National Hydrography Dataset (public domain)",
+    "vertices": 1500,
+    "bradmoor_min_m": 20106.64612396061,
+    "montezuma_mouth_m": 23502.658123868066
+   },
+   "little_franks_tract": {
+    "links": [
+     220
+    ],
+    "common": [],
+    "source": "i06_Bathy_NCRO_20200220_LittleFranksTract, its sounded 50 m bins (ref:dwr2020littlefranks)",
+    "vertices": 318,
+    "bradmoor_min_m": 26117.599181365797,
+    "montezuma_mouth_m": 21130.785905571873
+   },
+   "mildred": {
+    "links": [
+     127,
+     129,
+     130,
+     136
+    ],
+    "common": []
+   },
+   "tule_red": {
+    "links": [
+     228
+    ],
+    "common": []
+   },
+   "yolo_flyway": {
+    "links": [
+     713
+    ],
+    "common": []
+   }
+  },
+  "local": {
+   "reservoir_connection": [],
+   "gate": [
+    {
+     "name": "montezuma_salinity_control",
+     "from_obj": "channel",
+     "from_identifier": "512",
+     "to_node": 418
+    },
+    {
+     "name": "roaring_river_slough_intake",
+     "from_obj": "channel",
+     "from_identifier": "529",
+     "to_node": 418
+    }
+   ],
+   "boundary_flow": [],
+   "source_flow": [
+    {
+     "name": "dicu_div_403",
+     "node": 403,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_406",
+     "node": 406,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_408",
+     "node": 408,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_409",
+     "node": 409,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_410",
+     "node": 410,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_412",
+     "node": 412,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_413",
+     "node": 413,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_417",
+     "node": 417,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_418",
+     "node": 418,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_420",
+     "node": 420,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_421",
+     "node": 421,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_422",
+     "node": 422,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_432",
+     "node": 432,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_403",
+     "node": 403,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_406",
+     "node": 406,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_408",
+     "node": 408,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_409",
+     "node": 409,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_410",
+     "node": 410,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_412",
+     "node": 412,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_413",
+     "node": 413,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_417",
+     "node": 417,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_418",
+     "node": 418,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_420",
+     "node": 420,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_421",
+     "node": 421,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_422",
+     "node": 422,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_432",
+     "node": 432,
+     "sign": 1,
+     "fillin": "last"
+    }
+   ]
+  },
+  "expanded": {
+   "date": "2026-09-26",
+   "block_names": [
+    "new_hope",
+    "west_of_snodgrass"
+   ],
+   "rivers": [
+    "cosumnes"
+   ],
+   "ground": {
+    "mccormack_williamson": {
+     "bradmoor_distance_m": 30180.144282431207,
+     "montezuma_mouth_m": 30376.680450326334,
+     "active": false,
+     "outlets": [
+      253,
+      254,
+      255,
+      256,
+      258,
+      259,
+      260,
+      449
+     ]
+    },
+    "new_hope": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      274,
+      275
+     ]
+    },
+    "west_of_snodgrass": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      254,
+      342,
+      455
+     ]
+    }
+   }
+  },
+  "pool_map": "e8bfd0cf42b193a1f410a5d8e17aa2651b46753b30a0e53e0435da86ac384f6e",
+  "counts": [
+   484,
+   553,
+   9
+  ]
+ },
+ "oct18": {
+  "case": "oct18",
+  "issue": 1792310400,
+  "ground_setting": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+  "tidal_pools": "tidal_pools.toml",
+  "configured": [
+   "mccormack_williamson"
+  ],
+  "configured_uncompiled": [
+   "mccormack_williamson"
+  ],
+  "nearby": [
+   403,
+   406,
+   408,
+   409,
+   410,
+   412,
+   413,
+   417,
+   418,
+   420,
+   421,
+   422,
+   432
+  ],
+  "archive_matches": true,
+  "pools": {
+   "clifton_court": {
+    "links": [
+     72
+    ],
+    "common": [],
+    "source": "OpenStreetMap way/4909086; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 45982.803786574616,
+    "montezuma_mouth_m": 38486.87448004617
+   },
+   "decker_island": {
+    "links": [
+     414,
+     416
+    ],
+    "common": []
+   },
+   "discovery_bay": {
+    "links": [
+     197,
+     198
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/11837351, way/4909024, relation/1240908, way/4908684; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 645,
+    "bradmoor_min_m": 39572.55531548746,
+    "montezuma_mouth_m": 32444.191960767745
+   },
+   "franks_tract": {
+    "links": [
+     102,
+     103,
+     216,
+     219,
+     224,
+     225,
+     232
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/2110099; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 27971.16501190085,
+    "montezuma_mouth_m": 23020.484028797673
+   },
+   "liberty": {
+    "links": [
+     322
+    ],
+    "common": [],
+    "source": "NHD Waterbody - Large Scale 113904837; U.S. Geological Survey, National Hydrography Dataset (public domain)",
+    "vertices": 1500,
+    "bradmoor_min_m": 20106.64612396061,
+    "montezuma_mouth_m": 23502.658123868066
+   },
+   "little_franks_tract": {
+    "links": [
+     220
+    ],
+    "common": [],
+    "source": "i06_Bathy_NCRO_20200220_LittleFranksTract, its sounded 50 m bins (ref:dwr2020littlefranks)",
+    "vertices": 318,
+    "bradmoor_min_m": 26117.599181365797,
+    "montezuma_mouth_m": 21130.785905571873
+   },
+   "mildred": {
+    "links": [
+     127,
+     129,
+     130,
+     136
+    ],
+    "common": []
+   },
+   "tule_red": {
+    "links": [
+     228
+    ],
+    "common": []
+   },
+   "yolo_flyway": {
+    "links": [
+     713
+    ],
+    "common": []
+   }
+  },
+  "local": {
+   "reservoir_connection": [],
+   "gate": [
+    {
+     "name": "montezuma_salinity_control",
+     "from_obj": "channel",
+     "from_identifier": "512",
+     "to_node": 418
+    },
+    {
+     "name": "roaring_river_slough_intake",
+     "from_obj": "channel",
+     "from_identifier": "529",
+     "to_node": 418
+    }
+   ],
+   "boundary_flow": [],
+   "source_flow": [
+    {
+     "name": "dicu_div_403",
+     "node": 403,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_406",
+     "node": 406,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_408",
+     "node": 408,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_409",
+     "node": 409,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_410",
+     "node": 410,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_412",
+     "node": 412,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_413",
+     "node": 413,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_417",
+     "node": 417,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_418",
+     "node": 418,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_420",
+     "node": 420,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_421",
+     "node": 421,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_422",
+     "node": 422,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_432",
+     "node": 432,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_403",
+     "node": 403,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_406",
+     "node": 406,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_408",
+     "node": 408,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_409",
+     "node": 409,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_410",
+     "node": 410,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_412",
+     "node": 412,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_413",
+     "node": 413,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_417",
+     "node": 417,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_418",
+     "node": 418,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_420",
+     "node": 420,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_421",
+     "node": 421,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_422",
+     "node": 422,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_432",
+     "node": 432,
+     "sign": 1,
+     "fillin": "last"
+    }
+   ]
+  },
+  "expanded": {
+   "date": "2026-10-11",
+   "block_names": [
+    "new_hope",
+    "west_of_snodgrass"
+   ],
+   "rivers": [
+    "cosumnes"
+   ],
+   "ground": {
+    "mccormack_williamson": {
+     "bradmoor_distance_m": 30180.144282431207,
+     "montezuma_mouth_m": 30376.680450326334,
+     "active": false,
+     "outlets": [
+      253,
+      254,
+      255,
+      256,
+      258,
+      259,
+      260,
+      449
+     ]
+    },
+    "new_hope": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      274,
+      275
+     ]
+    },
+    "west_of_snodgrass": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      254,
+      342,
+      455
+     ]
+    }
+   }
+  },
+  "pool_map": "e8bfd0cf42b193a1f410a5d8e17aa2651b46753b30a0e53e0435da86ac384f6e",
+  "counts": [
+   484,
+   553,
+   9
+  ]
+ },
+ "nov02": {
+  "case": "nov02",
+  "issue": 1793606400,
+  "ground_setting": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+  "tidal_pools": "tidal_pools.toml",
+  "configured": [
+   "mccormack_williamson"
+  ],
+  "configured_uncompiled": [
+   "mccormack_williamson"
+  ],
+  "nearby": [
+   403,
+   406,
+   408,
+   409,
+   410,
+   412,
+   413,
+   417,
+   418,
+   420,
+   421,
+   422,
+   432
+  ],
+  "archive_matches": true,
+  "pools": {
+   "clifton_court": {
+    "links": [
+     72
+    ],
+    "common": [],
+    "source": "OpenStreetMap way/4909086; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 45982.803786574616,
+    "montezuma_mouth_m": 38486.87448004617
+   },
+   "decker_island": {
+    "links": [
+     414,
+     416
+    ],
+    "common": []
+   },
+   "discovery_bay": {
+    "links": [
+     197,
+     198
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/11837351, way/4909024, relation/1240908, way/4908684; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 645,
+    "bradmoor_min_m": 39572.55531548746,
+    "montezuma_mouth_m": 32444.191960767745
+   },
+   "franks_tract": {
+    "links": [
+     102,
+     103,
+     216,
+     219,
+     224,
+     225,
+     232
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/2110099; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 27971.16501190085,
+    "montezuma_mouth_m": 23020.484028797673
+   },
+   "liberty": {
+    "links": [
+     322
+    ],
+    "common": [],
+    "source": "NHD Waterbody - Large Scale 113904837; U.S. Geological Survey, National Hydrography Dataset (public domain)",
+    "vertices": 1500,
+    "bradmoor_min_m": 20106.64612396061,
+    "montezuma_mouth_m": 23502.658123868066
+   },
+   "little_franks_tract": {
+    "links": [
+     220
+    ],
+    "common": [],
+    "source": "i06_Bathy_NCRO_20200220_LittleFranksTract, its sounded 50 m bins (ref:dwr2020littlefranks)",
+    "vertices": 318,
+    "bradmoor_min_m": 26117.599181365797,
+    "montezuma_mouth_m": 21130.785905571873
+   },
+   "mildred": {
+    "links": [
+     127,
+     129,
+     130,
+     136
+    ],
+    "common": []
+   },
+   "tule_red": {
+    "links": [
+     228
+    ],
+    "common": []
+   },
+   "yolo_flyway": {
+    "links": [
+     713
+    ],
+    "common": []
+   }
+  },
+  "local": {
+   "reservoir_connection": [],
+   "gate": [
+    {
+     "name": "montezuma_salinity_control",
+     "from_obj": "channel",
+     "from_identifier": "512",
+     "to_node": 418
+    },
+    {
+     "name": "roaring_river_slough_intake",
+     "from_obj": "channel",
+     "from_identifier": "529",
+     "to_node": 418
+    }
+   ],
+   "boundary_flow": [],
+   "source_flow": [
+    {
+     "name": "dicu_div_403",
+     "node": 403,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_406",
+     "node": 406,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_408",
+     "node": 408,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_409",
+     "node": 409,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_410",
+     "node": 410,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_412",
+     "node": 412,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_413",
+     "node": 413,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_417",
+     "node": 417,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_418",
+     "node": 418,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_420",
+     "node": 420,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_421",
+     "node": 421,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_422",
+     "node": 422,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_432",
+     "node": 432,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_403",
+     "node": 403,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_406",
+     "node": 406,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_408",
+     "node": 408,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_409",
+     "node": 409,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_410",
+     "node": 410,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_412",
+     "node": 412,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_413",
+     "node": 413,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_417",
+     "node": 417,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_418",
+     "node": 418,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_420",
+     "node": 420,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_421",
+     "node": 421,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_422",
+     "node": 422,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_432",
+     "node": 432,
+     "sign": 1,
+     "fillin": "last"
+    }
+   ]
+  },
+  "expanded": {
+   "date": "2026-10-26",
+   "block_names": [
+    "new_hope",
+    "west_of_snodgrass"
+   ],
+   "rivers": [
+    "cosumnes"
+   ],
+   "ground": {
+    "mccormack_williamson": {
+     "bradmoor_distance_m": 30180.144282431207,
+     "montezuma_mouth_m": 30376.680450326334,
+     "active": false,
+     "outlets": [
+      253,
+      254,
+      255,
+      256,
+      258,
+      259,
+      260,
+      449
+     ]
+    },
+    "new_hope": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      274,
+      275
+     ]
+    },
+    "west_of_snodgrass": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      254,
+      342,
+      455
+     ]
+    }
+   }
+  },
+  "pool_map": "e8bfd0cf42b193a1f410a5d8e17aa2651b46753b30a0e53e0435da86ac384f6e",
+  "counts": [
+   484,
+   553,
+   9
+  ]
+ },
+ "nov19": {
+  "case": "nov19",
+  "issue": 1795089600,
+  "ground_setting": "48d13739926e92a2dd7e7bff6f35dd14ae80da25e42f25571f88f59dc43e860b",
+  "tidal_pools": "tidal_pools.toml",
+  "configured": [
+   "mccormack_williamson"
+  ],
+  "configured_uncompiled": [],
+  "nearby": [
+   403,
+   406,
+   408,
+   409,
+   410,
+   412,
+   413,
+   417,
+   418,
+   420,
+   421,
+   422,
+   432
+  ],
+  "archive_matches": true,
+  "pools": {
+   "clifton_court": {
+    "links": [
+     72
+    ],
+    "common": [],
+    "source": "OpenStreetMap way/4909086; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 45982.803786574616,
+    "montezuma_mouth_m": 38486.87448004617
+   },
+   "decker_island": {
+    "links": [
+     414,
+     416
+    ],
+    "common": []
+   },
+   "discovery_bay": {
+    "links": [
+     197,
+     198
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/11837351, way/4909024, relation/1240908, way/4908684; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 645,
+    "bradmoor_min_m": 39572.55531548746,
+    "montezuma_mouth_m": 32444.191960767745
+   },
+   "franks_tract": {
+    "links": [
+     102,
+     103,
+     216,
+     219,
+     224,
+     225,
+     232
+    ],
+    "common": [],
+    "source": "OpenStreetMap relation/2110099; \u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "vertices": 1500,
+    "bradmoor_min_m": 27971.16501190085,
+    "montezuma_mouth_m": 23020.484028797673
+   },
+   "liberty": {
+    "links": [
+     322
+    ],
+    "common": [],
+    "source": "NHD Waterbody - Large Scale 113904837; U.S. Geological Survey, National Hydrography Dataset (public domain)",
+    "vertices": 1500,
+    "bradmoor_min_m": 20106.64612396061,
+    "montezuma_mouth_m": 23502.658123868066
+   },
+   "little_franks_tract": {
+    "links": [
+     220
+    ],
+    "common": [],
+    "source": "i06_Bathy_NCRO_20200220_LittleFranksTract, its sounded 50 m bins (ref:dwr2020littlefranks)",
+    "vertices": 318,
+    "bradmoor_min_m": 26117.599181365797,
+    "montezuma_mouth_m": 21130.785905571873
+   },
+   "mccormack_williamson": {
+    "links": [
+     258,
+     260,
+     449
+    ],
+    "common": [],
+    "source": "ground/mccormack_williamson.json: its 100 m cells of 3DEP ground (ref:usgs3dep_image) at or below 1.46 m NAVD88",
+    "vertices": 1500,
+    "bradmoor_min_m": 36135.51834286602,
+    "montezuma_mouth_m": 37286.970496072885
+   },
+   "mildred": {
+    "links": [
+     127,
+     129,
+     130,
+     136
+    ],
+    "common": []
+   },
+   "tule_red": {
+    "links": [
+     228
+    ],
+    "common": []
+   },
+   "yolo_flyway": {
+    "links": [
+     713
+    ],
+    "common": []
+   }
+  },
+  "local": {
+   "reservoir_connection": [],
+   "gate": [
+    {
+     "name": "montezuma_salinity_control",
+     "from_obj": "channel",
+     "from_identifier": "512",
+     "to_node": 418
+    },
+    {
+     "name": "roaring_river_slough_intake",
+     "from_obj": "channel",
+     "from_identifier": "529",
+     "to_node": 418
+    }
+   ],
+   "boundary_flow": [],
+   "source_flow": [
+    {
+     "name": "dicu_div_403",
+     "node": 403,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_406",
+     "node": 406,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_408",
+     "node": 408,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_409",
+     "node": 409,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_410",
+     "node": 410,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_412",
+     "node": 412,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_413",
+     "node": 413,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_417",
+     "node": 417,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_418",
+     "node": 418,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_420",
+     "node": 420,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_421",
+     "node": 421,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_422",
+     "node": 422,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_div_432",
+     "node": 432,
+     "sign": -1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_403",
+     "node": 403,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_406",
+     "node": 406,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_408",
+     "node": 408,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_409",
+     "node": 409,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_410",
+     "node": 410,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_412",
+     "node": 412,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_413",
+     "node": 413,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_417",
+     "node": 417,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_418",
+     "node": 418,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_420",
+     "node": 420,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_421",
+     "node": 421,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_422",
+     "node": 422,
+     "sign": 1,
+     "fillin": "last"
+    },
+    {
+     "name": "dicu_drain_432",
+     "node": 432,
+     "sign": 1,
+     "fillin": "last"
+    }
+   ]
+  },
+  "expanded": {
+   "date": "2026-11-12",
+   "block_names": [
+    "new_hope",
+    "west_of_snodgrass"
+   ],
+   "rivers": [
+    "cosumnes"
+   ],
+   "ground": {
+    "mccormack_williamson": {
+     "bradmoor_distance_m": 30180.144282431207,
+     "montezuma_mouth_m": 30376.680450326334,
+     "active": false,
+     "outlets": [
+      253,
+      254,
+      255,
+      256,
+      258,
+      259,
+      260,
+      449
+     ]
+    },
+    "new_hope": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      274,
+      275
+     ]
+    },
+    "west_of_snodgrass": {
+     "bradmoor_distance_m": 28478.833556964993,
+     "montezuma_mouth_m": 27564.382622037436,
+     "active": true,
+     "outlets": [
+      254,
+      342,
+      455
+     ]
+    }
+   }
+  },
+  "pool_map": "e8bfd0cf42b193a1f410a5d8e17aa2651b46753b30a0e53e0435da86ac384f6e",
+  "counts": [
+   484,
+   553,
+   10
+  ]
+ }
+}

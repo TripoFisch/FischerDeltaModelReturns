@@ -1,0 +1,84 @@
+{
+  "id": "feather-energy-geometry-20261229",
+  "title": "Does the measured water footprint support separate heating surfaces?",
+  "date": "2026-12-29",
+  "phase": "Feather heat",
+  "status": "completed",
+  "summary": "Connected water from FOW toward Gridley covered about 0.39 km² in two 2022 satellite scenes.",
+  "question": "A narrow low-flow channel joins an outlet from a broad shallow basin. What can the training-date imagery actually tell us about solar contact?",
+  "method": [
+    "Use only the existing two training-period Sentinel-2 acquisitions and the previously inspected orthophoto, with official facility geometry as context. Measure visible connected water area within fixed, disclosed channel and reservoir windows and check sensitivity to greener versus near-infrared contrast, scene-classified water, and vegetation or shore margins. Preserve the failure if none of the existing windows spans the feature. Use published basin dimensions separately."
+  ],
+  "measured": [
+    "Do not infer bed depth or water routes from a single image. Disclose cloud, crop, coordinate and apparent-bank sensitivity. No coefficient tuning or forecast verdict from this check."
+  ],
+  "results": [
+    "The largest water component from green versus near-infrared contrast measured 0.3848 and 0.3949 km² in the lower window.",
+    "The upper windows had disconnected water patches. The apparent offset near the riffle reached roughly 98 metres. The crop also clipped the reservoir."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 study. Forecasts use only observations through 08 UTC launch and NOAA forecasts from the prior day at 12 UTC with both field and index dated by launch. Preserve effective and reported clocks. Fit 2021–22 and select in 2023. Previously studied 2024 and 2026 observations remain retrospective checks. Freeze before any new August and September Robinson Riffle observations for 2024 and 2026. No 2025 or reserved periods. No change to live forecasts, alerts or biological advice.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_feather.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A stable surface footprint supports a heat-exchange sensitivity. Neither a disconnected pixel nor a station offset proves a dry channel.",
+  "prediction": "No direct forecast comparison here. The radiation study tests the footprint and alternatives.",
+  "decision": "Keep only the lower footprint as an image-supported scale. Use disclosed scenarios elsewhere.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_energy_20261229/geometry-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier temperature tests",
+      "path": "tools/validation/bay_spawn_exposure_20261229/comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/footprint_feather.py",
+      "label": "footprint_feather.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/footprint.json",
+      "label": "footprint.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/verify_feather.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

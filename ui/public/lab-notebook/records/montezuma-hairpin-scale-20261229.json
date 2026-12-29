@@ -1,0 +1,80 @@
+{
+  "id": "montezuma-hairpin-scale-20261229",
+  "title": "Should the surveyed Sunrise turns change the water resistance or salt mixing?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The two Sunrise turns support small hydraulic changes. A much larger relative change is plausible in the distance over which salt spreads. Both can be represented without changing the network.",
+  "results": [
+    "The two hydraulic packages agree on 3,228 m of channel, 16 salt cells and the original 32.61 m dispersion length. The five section widths match the first survey reconstruction at all three levels.",
+    "At +1 m, width averages 23.0 m, depth 1.32 m and hydraulic radius 1.28 m. The recovered route adds 2.21 velocity heads in the geometric proxy, or 1.84 on the least curved alternative. Including all tight turns without credit for older roughness gives 2.74 heads. Manning resistance would change from 0.03450 to 0.03520 or 0.03536.",
+    "Fischer’s long-time estimate gives 41.92 m compared with 38.09 m allowing incomplete mixing during transit. The two other levels give 44.04 and 44.09 m for long-time spreading. The +1 m development distance averages 1,768 m, ranging from 568 to 2,831 m at individual sections."
+  ],
+  "physics": "Both stronger resistance and wider spreading are testable on the original grid. The channel exceeds the steady-flow development distance at the reference level, but a tide can reverse before water traverses it.",
+  "prediction": "No concentration, water-level or discharge observations entered this calculation. It establishes no gain in accuracy.",
+  "decision": "Test the two resistance and two dispersion estimates separately at the registered central level. Leave the other reaches, starting conditions and public settings intact.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The repeated section checks passed. Registered two test ranges for the next study."
+    }
+  ],
+  "question": "Do the recovered bends in channel 479 imply a physically resolvable change in either resistance or lateral mixing?",
+  "method": [
+    "Compare the two frozen input geometries, reconstructed water corridors and bend angles. Calculate two bounds for energy loss and estimate longitudinal dispersion from the available transverse mixing distance."
+  ],
+  "measured": [
+    "Reference Manning coefficient and dispersion length, section depth and radius at three levels, internal transport faces, excess velocity head, distance to the well-mixed limit and two dispersion length estimates."
+  ],
+  "limitations": [
+    "These are sensitivity bounds based on the existing model cross sections and an aerial bank trace. Neither actual bend losses nor the effective salt mixing length has been surveyed."
+  ],
+  "reproduction": [
+    "In the same protected-data-free development setup, run `python -Bu hairpin_scale.py` in this study after reproducing the western route and transect checks."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/hairpin-scale-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Prior channel paths",
+      "path": "tools/validation/bay_montezuma_20261229/western-orientation.json"
+    },
+    {
+      "label": "Reference width measurements",
+      "path": "tools/validation/bay_montezuma_20261229/west-transects.json"
+    },
+    {
+      "label": "Section and mixing calculation",
+      "path": "tools/validation/bay_montezuma_20261229/hairpin_scale.py"
+    },
+    {
+      "label": "Measured scales and sensitivities",
+      "path": "tools/validation/bay_montezuma_20261229/hairpin-scale.json"
+    },
+    {
+      "label": "Original cross section integration",
+      "path": "tools/validation/bay_montezuma_20261229/marsh_axis.py"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "delta-meter-latency-20261229",
+  "title": "Can the meter phase error survive a bad clock?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Averaging three plausible clocks cannot repair an unknown timestamp error.",
+  "question": "The rare loss after moving history a quarter hour warns against a correction driven by one sample.",
+  "method": [
+    "Compute the calibration three times, with timing offsets −15, 0 and +15 minutes applied solely inside pre-issue data. Average the three transfers or shrink only the derivative term according to their spread. Test on the original and previously shifted start histories. Retain unaltered post-issue verification stamps and the three-day fit. Never estimate a lag from the later period."
+  ],
+  "measured": [
+    "Require same support and controls as the preceding test. Count eligible site-starts with 24 readings or more. Report the full set, both weeks and the last day. No region-wide relaxation for a few wins. No use of subsequent gauge readings at issue. This is a historical reconstruction only."
+  ],
+  "results": [
+    "With unshifted inputs the three-clock mean gave 117.77 m³/s versus 117.80 for the strict fit and 265.82 for unmodified flow. Shrinking the derivative by disagreement gave 120.62.",
+    "An early quarter-hour error still had a worst full-period loss of 30.86% under averaging and 18.70% under shrinkage. The latter won 24 of 24 under a late clock, at 167.64 m³/s."
+  ],
+  "limitations": [
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A consistent time shift biases all three fits in the same direction.",
+  "prediction": "The asymmetric loss remains too large for unseen timekeeping errors.",
+  "decision": "Reject both automatic clock fixes. Keep exact UTC and require independent support for a timing change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-meter-latency-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Phase calibration",
+      "path": "tools/validation/bay_reaches_20261229/current.py"
+    },
+    {
+      "label": "Measurement archive and restrictions",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "Comparison by location",
+      "path": "tools/validation/bay_reaches_20261229/meter_pair.py"
+    },
+    {
+      "label": "Discharge archive hashes",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Paired labels and signs",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "Early windows and delayed cutoffs",
+      "path": "tools/validation/bay_reaches_20261229/stress_flow.py"
+    },
+    {
+      "label": "Prelaunch stresses",
+      "path": "tools/validation/bay_reaches_20261229/current-stress-summary.csv"
+    },
+    {
+      "label": "Details by issue and gauge",
+      "path": "tools/validation/bay_reaches_20261229/current-stress-checks.csv"
+    },
+    {
+      "label": "Input extraction",
+      "path": "tools/validation/bay_reaches_20261229/admittance.py"
+    },
+    {
+      "label": "Missingness and timing",
+      "path": "tools/validation/bay_reaches_20261229/meter_recovery.py"
+    },
+    {
+      "label": "Results by uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/meter-recovery.csv"
+    },
+    {
+      "label": "Meter cases",
+      "path": "tools/validation/bay_reaches_20261229/meter-recovery-cases.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

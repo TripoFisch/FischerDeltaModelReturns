@@ -1,0 +1,97 @@
+{
+  "id": "montezuma-wetland-mouth-20261229",
+  "title": "Which side of the gates serves the restored Montezuma Wetlands?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The restored Phase I wetland has a real entrance north of the salinity gates. The mapped entrance lies too far from a model node to connect it there directly.",
+  "results": [
+    "The 2021 site map places a breach in the west levee north of the controls. Water crosses the corresponding bank in the 2022 aerial view. The older 2020 view shows a continuous bank. The 2022 monitoring report identifies about 500 acres opened in October 2020, excluding two cells.",
+    "The DWR elevation surface shows a 27 m low corridor below +1.5 m NAVD88 across an 80 m transect. A 23 m corridor remains below +0.5 m. A four-connected path survived five metres of erosion and both prescribed distances. Hydroflattened water conceals the submerged bed.",
+    "The crossing projects 71 m from the channel 513 axis, 1,905 m from gate junction 418, 7,371 m from junction 420 and 359 m from the first interior calculation point. National Steel projects 3,952 m along 513. The two distinct archive geometries have no reservoir connection at either endpoint. The six station assignments and ground lists agree.",
+    "A metre of water over all 500 acres would be 2.02 million m³. This generous scale bound does not specify available wetted area, transport or volume at a particular time."
+  ],
+  "physics": "A true one-bank entrance on the marsh side is supported. The nominal hydraulic channel top widths and the neighboring drainage flows do not resolve the interior tide. Additional compiled pool checks are needed before numerical use.",
+  "prediction": "No hydraulic or forecast improvement was tested.",
+  "decision": "Reject direct attachment to the gate or far endpoint. Check the actual storage inventory and test a no-storage internal channel split before adding any new tide-driven exchange.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Confirmed bank position from the published project map, two aerial views and independent terrain. Repeated virtual-section extraction in smaller strips after hitting the helper memory limit."
+    }
+  ],
+  "question": "Does the first restored phase have a distinct physical entrance and unrepresented tidal space close to Collinsville?",
+  "method": [
+    "Use the regional water-board dates and project limits. Match aerial, surface and bank evidence to the mapped network, check existing storage and exclude planned or unrelated ground."
+  ],
+  "measured": [
+    "Physical mouth, estimated bank width, channel and node offsets, gate side, possible overlap and upper bound on additional active volume."
+  ],
+  "limitations": [
+    "The public topography cannot give a submerged invert. A visual connection does not measure exchange."
+  ],
+  "reproduction": [
+    "Follow wetland-mouth.md to reproduce the paired aerial requests, independent terrain clip and channel alignment. Use all six original geometry and station assignments."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/wetland-mouth-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Approach study",
+      "path": "tools/validation/bay_montezuma_20261229/marsh-axis-plan.md"
+    },
+    {
+      "label": "Graph and gate audit",
+      "path": "tools/validation/bay_montezuma_20261229/gate-audit-plan.md"
+    },
+    {
+      "label": "Public height source",
+      "path": "tools/validation/bay_montezuma_20261229/terrain-guide.md"
+    },
+    {
+      "label": "Sources and map interpretation",
+      "path": "tools/validation/bay_montezuma_20261229/wetland-mouth.md"
+    },
+    {
+      "label": "Aerial service requests",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_east.py"
+    },
+    {
+      "label": "Local projection and relief clip",
+      "path": "tools/validation/bay_montezuma_20261229/east_origin.py"
+    },
+    {
+      "label": "Channel and terrain test",
+      "path": "tools/validation/bay_montezuma_20261229/wetland_mouth.py"
+    },
+    {
+      "label": "Source receipts and geometry",
+      "path": "tools/validation/bay_montezuma_20261229/wetland-crossing.json"
+    },
+    {
+      "label": "Crossing criteria",
+      "path": "tools/validation/bay_montezuma_20261229/terrain_paths.py"
+    }
+  ]
+}

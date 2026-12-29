@@ -1,0 +1,80 @@
+{
+ "SHA": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA&SensorNums=6,15,76,23,94,200&dur_code=D&Start=2024-10-01&End=2024-12-12",
+  "retrieved": 1798513455.9677906,
+  "modified": null,
+  "sha256": "4eacece78336f67ebe7e6a6bbace7610f28cd4773b29d542aef1903dc89d17fe",
+  "status": 200,
+  "bytes": 75656,
+  "file": "nov-SHA.bin",
+  "rows": {
+   "SHA6": 73,
+   "SHA15": 73,
+   "SHA76": 73,
+   "SHA23": 73,
+   "SHA94": 73,
+   "SHA200": 73
+  }
+ },
+ "KES": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=KES&SensorNums=6,15,76,23&dur_code=D&Start=2024-10-01&End=2024-12-12",
+  "retrieved": 1798513458.0615852,
+  "modified": null,
+  "sha256": "c5d936b147e6be022895dd3052b442115e96d4347a287a6b21c7792d70e6df32",
+  "status": 200,
+  "bytes": 50082,
+  "file": "nov-KES.bin",
+  "rows": {
+   "KES6": 73,
+   "KES15": 73,
+   "KES76": 73,
+   "KES23": 73
+  }
+ },
+ "event": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=KES&SensorNums=7&dur_code=E&Start=2024-10-01&End=2024-12-12",
+  "retrieved": 1798513460.1284888,
+  "modified": null,
+  "sha256": "af56b0b42ce7d293e0a76842872740f3ec9a24ebb8b28fc163247d4ee9c3f062",
+  "status": 200,
+  "bytes": 5751,
+  "file": "nov-schedule.bin",
+  "rows": {
+   "KES7": 34
+  }
+ },
+ "SHA2024-10-27": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA,KES&SensorNums=15,76,23&dur_code=H&Start=2024-10-27&End=2024-12-06",
+  "retrieved": 1798513462.340477,
+  "modified": null,
+  "sha256": "00aabf856e00836127d65eff443a95dbab93d13a2fe1a8e605fb923f04a96c33",
+  "status": 200,
+  "bytes": 983278,
+  "file": "nov-SHA2024-10-27.bin",
+  "rows": {
+   "SHA15": 961,
+   "KES15": 961,
+   "SHA76": 961,
+   "KES76": 961,
+   "SHA23": 961,
+   "KES23": 961
+  }
+ },
+ "SHA2024-12-06": {
+  "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SHA,KES&SensorNums=15,76,23&dur_code=H&Start=2024-12-06&End=2024-12-12",
+  "retrieved": 1798513464.4913797,
+  "modified": null,
+  "sha256": "f402c125fbb0ae8eeab33d4ed7795a54742eea39e01aae0c8bc1cd7e004b0c93",
+  "status": 200,
+  "bytes": 147759,
+  "file": "nov-SHA2024-12-06.bin",
+  "rows": {
+   "SHA15": 145,
+   "KES15": 145,
+   "SHA76": 145,
+   "KES76": 145,
+   "SHA23": 145,
+   "KES23": 145
+  }
+ }
+}

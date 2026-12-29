@@ -1,0 +1,84 @@
+{
+  "id": "montezuma-channel-cut-20261229",
+  "title": "Can we put a junction inside Montezuma Slough without changing its tides?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The inserted node conserved water exactly, but the full-grid solution changed by more than the preregistered numerical tolerance. A repeat with the original single reach stayed identical.",
+  "results": [
+    "Sturgeon reproduced the original paths at all twelve monitored positions and all 4,032 and 3,984 five-minute output times when the reach stayed intact. Neither prescribed stage nor the two recorded gate settings changed.",
+    "At the nearest interior section the maximum differences were 0.00117 ft and 154.30 ft³/s on October 3, then 0.00031 ft and 80.32 ft³/s on November 19. National Steel itself differed by at most 2.06 and 1.14 ft³/s. The largest discharge shifts occurred at the remote Martinez open boundary even though its level was identical.",
+    "Both copies of the new joint had identical instantaneous flows throughout both windows and warm-up. Water depth in the reach stayed above 10 m. Moving the split one more interval downstream also failed, with peak differences of 156.91 and 107.37 ft³/s."
+  ],
+  "physics": "The original cross sections, midpoint integration and water balance survived the split. Unexplained differences elsewhere in the network prevent attributing a regional change to added storage alone.",
+  "prediction": "No forecast improvement is claimed. The original identity test failed twice. The remaining four starts did not qualify for this test.",
+  "decision": "Withhold a full-network attachment. Probe numerical convergence and local response with identical prescribed ends in a separate study.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The first split missed the identity limit on both geometries. The original control repeated exactly. The second internal section also failed."
+    }
+  ],
+  "question": "Does promoting an existing interior section to a node preserve every measured position and the water budget?",
+  "method": [
+    "Split the hydraulic reach at existing interval boundaries, preserve all original water and operating rules, and compare five-minute controls before introducing storage."
+  ],
+  "measured": [
+    "Maximum monitored stage and flow deviations, water continuity and original initialization on the two archive families."
+  ],
+  "limitations": [
+    "A hydraulic identity does not prove that splitting a transport grid leaves salt transport unchanged."
+  ],
+  "reproduction": [
+    "Use the path_water.py environment. Run channel_cut.py with arguments 1 oct03 nov19, then 0 oct03 nov19 and 2 oct03 nov19. Run channel_cut.py collect. The zero case does not split the reach."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/channel-cut-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Original hydraulic reference",
+      "path": "tools/validation/bay_montezuma_20261229/path_water.py"
+    },
+    {
+      "label": "Physical mouth",
+      "path": "tools/validation/bay_montezuma_20261229/wetland-crossing.json"
+    },
+    {
+      "label": "Original pressure settings",
+      "path": "tools/validation/bay_montezuma_20261229/pressure-guide.md"
+    },
+    {
+      "label": "Hydraulic split and sensor continuity",
+      "path": "tools/validation/bay_montezuma_20261229/channel_cut.py"
+    },
+    {
+      "label": "Both primary runs and four alternatives",
+      "path": "tools/validation/bay_montezuma_20261229/channel-cut.json"
+    },
+    {
+      "label": "Actual geometric inventory",
+      "path": "tools/validation/bay_montezuma_20261229/storage-inventory.json"
+    }
+  ]
+}

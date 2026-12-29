@@ -1,0 +1,208 @@
+{
+  "id": "sherman-circuit-balance-20261229",
+  "title": "Can projection onto the new initial stage-volume curve remove a geometry artifact?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Conserving salt and uniform-stage capacity does not ensure identical initial water.",
+  "question": "Moving storage between links that start at different stages can change the initial volume even under exact uniform-stage conservation. Can matching the original initial volume retain a real flow improvement?",
+  "method": [
+    "At October 3 measure the difference in initial water across the edited pair under observed initial surface gradients. Retain the two entrance levels exactly and vary only the degrees of freedom allowed by continuity. Compare linear surface to mass-preserving interior elevation where the solver accepts an independent interior stage. Test the closest alternative of moving the new flow state only. If inconsistent, reject the conversion or explicitly bound the induced restart perturbation across the six starts. No sea or channel boundary correction."
+  ],
+  "measured": [
+    "First check each against a physically identical no-change rerun. Require stable convergence, verified operations, nonnegative concentrations, a bounded water ledger and full-trace salt residual below 1e-6. Require channel water balance across the changed area, common timestamps and the same forcings. Require lower mean and non-worse median relative conductivity error overall and in week two, no 5% site loss in any of the seven bands, no loss in held-reading wins overall or at excluded sites, no loss of matched DSM2 full-period win counts, and no flow station more than 5% worse. Compare against both the guarded restart and any revised numerical control. A rough geometry estimate can justify a survey, never promotion on its own. Treat changed adaptive time steps and forcing operations as possible confounds."
+  ],
+  "results": [
+    "In the October 3 replay a 7.37 cm difference between the two upstream surfaces led to about 38,959 m³ extra water in the long 35% case. At 0.04%, 0.2% and 1% the differences were 44.5, about 223 and about 1,113 m³.",
+    "The 1% start across six dates ranged from 676 m³ less to 2,057 more. The model exposes only two end elevations for this added reach. Zeroing the new current changed mean station differences at 0.2% by less than 0.001 µS/cm."
+  ],
+  "limitations": [
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Transferring the same share of salt mass cannot balance the water when the new inlet starts at a different stage. A midpoint section is not an independently initialized water elevation.",
+  "prediction": "A clean equal-volume contrast at nonuniform stage was unavailable.",
+  "decision": "Withhold a physical interpretation of the slight gain. Do not alter sea level or an endpoint to force equal volume.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/sherman-circuit-balance-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Hydraulic and restart checks",
+      "path": "tools/validation/bay_reaches_20261229/hydraulic.md"
+    },
+    {
+      "label": "Build isolated math library",
+      "path": "tools/validation/bay_reaches_20261229/marsh_build.py"
+    },
+    {
+      "label": "One-way endpoint audit",
+      "path": "tools/validation/bay_reaches_20261229/strip_trial.py"
+    },
+    {
+      "label": "Vegetation classification",
+      "path": "tools/validation/bay_reaches_20261229/habitat.json"
+    },
+    {
+      "label": "Parallel storage transfer",
+      "path": "tools/validation/bay_reaches_20261229/axial.py"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/westport-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/westport-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/westport-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/westport-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/westport-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/westport-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Full water replay",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "Discharge by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/westport-q.csv"
+    },
+    {
+      "label": "Paired control · Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/westportmin-review.json"
+    },
+    {
+      "label": "Paired control · Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/westportmin-ec.csv"
+    },
+    {
+      "label": "Paired control · Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/westportmin-qual.json"
+    },
+    {
+      "label": "Paired control · Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/westportmin-receipts.json"
+    },
+    {
+      "label": "Paired control · Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/westportmin-extended.json"
+    },
+    {
+      "label": "Paired control · Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/westportmin-extended.csv"
+    },
+    {
+      "label": "Paired control · Discharge by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/westportmin-q.csv"
+    },
+    {
+      "label": "Alternative connection",
+      "path": "tools/validation/bay_reaches_20261229/circuit.py"
+    },
+    {
+      "label": "Vanishing-width controls",
+      "path": "tools/validation/bay_reaches_20261229/zero_inlet.py"
+    },
+    {
+      "label": "Restricted-start review",
+      "path": "tools/validation/bay_reaches_20261229/subset_review.py"
+    },
+    {
+      "label": "October probes",
+      "path": "tools/validation/bay_reaches_20261229/inletpilot-pilot.json"
+    },
+    {
+      "label": "October station responses",
+      "path": "tools/validation/bay_reaches_20261229/inletpilot-ec.csv"
+    },
+    {
+      "label": "October discharge responses",
+      "path": "tools/validation/bay_reaches_20261229/inletpilot-q.csv"
+    },
+    {
+      "label": "October ledgers",
+      "path": "tools/validation/bay_reaches_20261229/inletpilot-receipts.json"
+    },
+    {
+      "label": "Failed negative flow check",
+      "path": "tools/validation/bay_reaches_20261229/oct18-sidewater-law.json"
+    },
+    {
+      "label": "Failed water trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-sidewater-hydro.json"
+    },
+    {
+      "label": "Wider inlet · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-sidewater-inventory.json"
+    },
+    {
+      "label": "Wider inlet · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-sidewater-inventory.json"
+    },
+    {
+      "label": "Wider inlet · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-sidewater-inventory.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

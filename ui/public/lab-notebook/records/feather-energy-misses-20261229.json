@@ -1,0 +1,92 @@
+{
+  "id": "feather-energy-misses-20261229",
+  "title": "Are warm-water misses caused by the daily mean or by the hours of heating?",
+  "date": "2026-12-29",
+  "phase": "Feather heat",
+  "status": "completed",
+  "summary": "Most hourly error came from the forecast daily level, even outside development.",
+  "question": "For a missed six-hour or continuous warm episode, which part of the temperature trajectory would have to change?",
+  "method": [
+    "On complete daylight-checked records compare the selected mean plus selected daily phase, the actual mean plus predicted phase, and predicted mean plus the actual phase. Keep these two uses of future measurements diagnostic only. Split squared hourly error exactly into daily mean and within-day terms, include degree-hours, and separate warm episodes that continue from launch from those that begin afterward. Keep 2024 and 2026 water outcomes closed until the freeze."
+  ],
+  "measured": [
+    "No component substitution that uses later observations counts as a forecast. Preserve cases where replacing either component hurts, the number of distinct target days and clearly warm readings above the threshold plus 0.3°C."
+  ],
+  "results": [
+    "Daily means explained 86.6%, 87.7% and 90.3% of hourly squared error in the 2023, 2024 and 2026 complete four-site panels.",
+    "Using the actual daily mean for diagnosis would reduce missed six-hour warm periods from 111 to 23 in 2024 and 153 to 45 in 2026. Substituting the actual shape alone left 119 and 160 misses."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 study. Forecasts use only observations through 08 UTC launch and NOAA forecasts from the prior day at 12 UTC with both field and index dated by launch. Preserve effective and reported clocks. Retain earlier physics fits in 2021–22. For these separate alternatives use archived analogues through 2022 only, with daily station records beginning in 2002 and outlet reach data beginning in 2014. Select in 2023. Previously studied 2024 and 2026 observations remain retrospective checks. Freeze before any new August and September Robinson Riffle observations for 2024 and 2026. No 2025 or reserved periods. No change to live forecasts, alerts or biological advice.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_feather.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A mean error and a zero-mean daily shape error have an exact additive squared-error budget on complete days.",
+  "prediction": "These substitutions require later observations. Neither is counted as a forecast.",
+  "decision": "Prioritize release-water temperature, mixing and changing operations before further phase refinements.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_energy_20261229/misses-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier temperature tests",
+      "path": "tools/validation/bay_spawn_exposure_20261229/comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/signal_feather.py",
+      "label": "signal_feather.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/causes-2023.json",
+      "label": "causes-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/causes-2024.json",
+      "label": "causes-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/causes-2026.json",
+      "label": "causes-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/verify_feather.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

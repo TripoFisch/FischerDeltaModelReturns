@@ -1,0 +1,11 @@
+# Does daily heating alter the peak more than the mean?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+Do surface heating and thermal storage predict daily extremes better when modeled independently of the daily average?
+
+Separate low and high temperature departures from the same mean. Fit an asymmetric daily cycle on the earlier training years, driven by forecast afternoon temperature, air range and delayed cooling. Compare a short and a long evening-memory component, a direct extreme regression and preservation of the recent profile. Score daily minima, maxima, sustained duration, false alarms and warm degree-hours on complete days. Choose the lowest combined minimum and maximum RMSE in 2023. Retain the 0.3°C sensitivity around each reporting screen. Use 39 launch dates per year in late May through July as the original panel. Add launches at fourteen-day spacing on August 3, August 17, August 31 and September 14 ending September 28. These dates avoid the earlier archived Robinson Riffle samples ending August 2. The other gauges are already open. Keep the original model restricted to its valid season. For an additional weather subset prioritize June 9, July 1, August 3 and August 31. Use only supported starts. If the public solar field cannot be matched, report it unavailable and use an astronomical envelope and issued air in independent alternatives.
+
+Require better extrema RMSE at both ends and no loss in measured sustained exposure, false alarms, persistent warm days or day-fourteen error. Treat a lagged response as a hypothesis. No inference of riverbed temperature without a direct bed observation.
+
+Sturgeon 2.1.3 study. Forecasts use only observations through 08 UTC launch and NOAA forecasts from the prior day at 12 UTC with both field and index dated by launch. Preserve effective and reported clocks. Retain earlier physics fits in 2021–22. For these separate alternatives use archived analogues through 2022 only, with daily station records beginning in 2002 and outlet reach data beginning in 2014. Select in 2023. Previously studied 2024 and 2026 observations remain retrospective checks. Freeze before any new August and September Robinson Riffle observations for 2024 and 2026. No 2025 or reserved periods. No change to live forecasts, alerts or biological advice.

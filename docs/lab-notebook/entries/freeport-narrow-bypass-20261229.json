@@ -1,0 +1,124 @@
+{
+  "id": "freeport-narrow-bypass-20261229",
+  "title": "What is channel 333 on the ground?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Dead Horse Cut is a tidal connector alongside a recently inundated tract.",
+  "question": "The largest implausible current keeps appearing in one modeled reach from node 256 to 260. Is it a tidal branch, open floodplain, or engineered diversion?",
+  "method": [
+    "Map the actual water route, identifiable bridges or crossings and adjoining channels using source geometry, aerial or satellite imagery and agency metadata. Verify the reported dimensions and possible structures. Look for physical reasons to limit short-period flow. Keep the model unchanged without evidence and a separate experiment."
+  ],
+  "measured": [
+    "Report mapped footprint and uncertainty independently of predictions. No geometry promotion from a photograph."
+  ],
+  "results": [
+    "The aerial view shows dry agricultural parcels east of the channel in 2022. The two August 2025 Sentinel scenes show extensive water on that side. The mapped 1,133 m path links the upstream fork to the mouth near the main river.",
+    "The median persistent-water width across sampled sections was 42 to 44 m depending on classification. The mapped axis was usually on water. The connected floodplain and the lower junction make a uniform width difficult to interpret."
+  ],
+  "limitations": [
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Compare the USGS Thornton quadrangle and EBMUD’s 2024 field questions with the imagery. A narrow channel and a large lateral opening should not share a single rectangular section.",
+  "prediction": "Optical measurements cannot establish depth or resistance. No field evidence here establishes a rapid or an artificial gate across the channel.",
+  "decision": "Retain the main route. Survey the opening toward the tract separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-narrow-bypass-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "2022 image request",
+      "path": "tools/validation/bay_reaches_20261229/walnut_air.py"
+    },
+    {
+      "label": "Aerial source",
+      "path": "tools/validation/bay_reaches_20261229/walnut-aerial.json"
+    },
+    {
+      "label": "Satellite requests",
+      "path": "tools/validation/bay_reaches_20261229/walnut_scenes.py"
+    },
+    {
+      "label": "Satellite checksums",
+      "path": "tools/validation/bay_reaches_20261229/walnut-imagery.json"
+    },
+    {
+      "label": "Mapped sections",
+      "path": "tools/validation/bay_reaches_20261229/walnut.py"
+    },
+    {
+      "label": "Mask results",
+      "path": "tools/validation/bay_reaches_20261229/walnut-section.json"
+    },
+    {
+      "label": "DWR survey access",
+      "path": "tools/validation/bay_reaches_20261229/dwr_walnut.py"
+    },
+    {
+      "label": "Elevation provenance",
+      "path": "tools/validation/bay_reaches_20261229/walnut-dwr-gate.json"
+    },
+    {
+      "label": "Crossing width",
+      "path": "tools/validation/bay_reaches_20261229/cut_grade.py"
+    },
+    {
+      "label": "Transect heights",
+      "path": "tools/validation/bay_reaches_20261229/walnut-transects.csv"
+    },
+    {
+      "label": "Open lengths",
+      "path": "tools/validation/bay_reaches_20261229/walnut-crossing.json"
+    },
+    {
+      "label": "Model face locations",
+      "path": "tools/validation/bay_reaches_20261229/walnut-faces.csv"
+    },
+    {
+      "label": "Actual pool presence",
+      "path": "tools/validation/bay_reaches_20261229/walnut-presence.json"
+    },
+    {
+      "label": "Pool check",
+      "path": "tools/validation/bay_reaches_20261229/compiled_pool.py"
+    },
+    {
+      "label": "Native block",
+      "path": "tools/validation/bay_reaches_20261229/addmarsh.py"
+    },
+    {
+      "label": "Map transform",
+      "path": "tools/validation/bay_reaches_20261229/dutch_map.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

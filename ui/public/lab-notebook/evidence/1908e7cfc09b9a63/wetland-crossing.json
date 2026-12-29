@@ -1,0 +1,775 @@
+{
+ "photos": {
+  "east2022.jpg": {
+   "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022/ImageServer/exportImage?bbox=-121.906,38.065,-121.841,38.116&bboxSR=4326&imageSR=3857&size=1340,1340&format=jpg&f=image",
+   "sha256": "e2ee3bbd269cdbe5dbab4f59e7e4926454a3eadb11c99345e19533855215e399",
+   "bytes": 265874
+  },
+  "east2020.jpg": {
+   "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020/ImageServer/exportImage?bbox=-121.906,38.065,-121.841,38.116&bboxSR=4326&imageSR=3857&size=1340,1340&format=jpg&f=image",
+   "sha256": "78018554dd33a1a3a822954e074da565030b7067c7c4f69d04b6426341334bbf",
+   "bytes": 317952
+  }
+ },
+ "location": [
+  -121.88892537313433,
+  38.10363621834491
+ ],
+ "mouth_pixels": [
+  352,
+  326
+ ],
+ "gate_pixels": [
+  400,
+  596
+ ],
+ "gate": [
+  -121.88659701492539,
+  38.09332950466559
+ ],
+ "straight_gate_m": 1161.7861147083267,
+ "nearest": {
+  "513": {
+   "offset_m": 70.66820447874849,
+   "reach": {
+    "id": 513,
+    "up": 418,
+    "down": 420,
+    "start_m": 0.0,
+    "end_m": 9275.9784,
+    "width_m": 106.2,
+    "manning": 0.02,
+    "dispersion_m": 414.5,
+    "bottom_m": [
+     -9.93,
+     -4.34
+    ]
+   }
+  },
+  "512": {
+   "offset_m": 1101.6196108386184,
+   "reach": {
+    "id": 512,
+    "up": 417,
+    "down": 418,
+    "start_m": 0.0,
+    "end_m": 2204.9232,
+    "width_m": 80.8,
+    "manning": 0.02,
+    "dispersion_m": 414.5,
+    "bottom_m": [
+     -9.28,
+     -8.44
+    ]
+   }
+  },
+  "529": {
+   "offset_m": 1108.3058919422508,
+   "reach": {
+    "id": 529,
+    "up": 432,
+    "down": 418,
+    "start_m": 0.0,
+    "end_m": 1804.7208,
+    "width_m": 63.8,
+    "manning": 0.024,
+    "dispersion_m": 414.5,
+    "bottom_m": [
+     -2.24,
+     -1.57
+    ]
+   }
+  },
+  "530": {
+   "offset_m": 2337.7213527721365,
+   "reach": {
+    "id": 530,
+    "up": 433,
+    "down": 432,
+    "start_m": 0.0,
+    "end_m": 2647.4928,
+    "width_m": 60.1,
+    "manning": 0.024,
+    "dispersion_m": 414.5,
+    "bottom_m": [
+     -1.89,
+     -2.24
+    ]
+   }
+  },
+  "574": {
+   "offset_m": 2969.167933284893,
+   "reach": {
+    "id": 574,
+    "up": 328,
+    "down": 227,
+    "start_m": 0.0,
+    "end_m": 5221.8336,
+    "width_m": 924.6,
+    "manning": 0.022,
+    "dispersion_m": 548.6,
+    "bottom_m": [
+     -1.27,
+     -2.93
+    ]
+   }
+  },
+  "511": {
+   "offset_m": 3092.177388771366,
+   "reach": {
+    "id": 511,
+    "up": 464,
+    "down": 417,
+    "start_m": 0.0,
+    "end_m": 1740.1032,
+    "width_m": 96.3,
+    "manning": 0.02,
+    "dispersion_m": 414.5,
+    "bottom_m": [
+     -10.09,
+     -9.28
+    ]
+   }
+  }
+ },
+ "first": 513,
+ "fraction": 0.205349240594978,
+ "drawn_m": {
+  "axis": 70.66820447874849,
+  "first": 1882.5543624199843,
+  "second": 7285.019654242944
+ },
+ "normal": [
+  -0.9232133008154214,
+  0.38428791445671845
+ ],
+ "tangent": [
+  -0.38428791445671845,
+  -0.9232133008154214
+ ],
+ "relief": {
+  "source": {
+   "bbox": [
+    6592831,
+    1798782,
+    6594431,
+    1800382
+   ],
+   "url": "https://gis.water.ca.gov/arcgisimg/rest/services/elevation/SFBay_Delta_Zone2_Hydroflattened_2025_LIDAR/ImageServer/exportImage?bbox=6592831,1798782,6594431,1800382&bboxSR=6418&imageSR=6418&size=1600,1600&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&f=image",
+   "bytes": 8322345,
+   "sha256": "83ee8fc64fba2945a17141df33eed052fe9f6aa64131768e582bc50735979a42"
+  },
+  "surface": {
+   "bounds": [
+    6592831.0,
+    1798782.0,
+    6594431.0,
+    1800382.0
+   ],
+   "crs": 6418,
+   "nodata": null,
+   "analysis_cells": 96641,
+   "valid": 96641,
+   "min_m": -0.41999998569851876,
+   "max_m": 4.393933320184756
+  },
+  "straight": {
+   "checks": {
+    "25": {
+     "controls_m": {
+      "-100": 3.5491922042804043,
+      "0": -0.41999998569851876,
+      "100": 2.4273752954244188
+     },
+     "intervals": {
+      "0.5": [
+       {
+        "start_m": -3,
+        "end_m": 22,
+        "width_m": 26,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.079769237228599,
+         3.489887173599115
+        ],
+        "passes": true
+       }
+      ],
+      "1.0": [
+       {
+        "start_m": -4,
+        "end_m": 23,
+        "width_m": 28,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.079769237228599,
+         3.489887173599115
+        ],
+        "passes": true
+       }
+      ],
+      "1.5": [
+       {
+        "start_m": -6,
+        "end_m": 24,
+        "width_m": 31,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.079769237228599,
+         3.489887173599115
+        ],
+        "passes": true
+       }
+      ]
+     }
+    },
+    "40": {
+     "controls_m": {
+      "-100": 3.5491922042804043,
+      "0": -0.41999998569851876,
+      "100": 2.758395868659413
+     },
+     "intervals": {
+      "0.5": [
+       {
+        "start_m": 0,
+        "end_m": 22,
+        "width_m": 23,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.090258676084674,
+         3.489887173599115
+        ],
+        "passes": true
+       }
+      ],
+      "1.0": [
+       {
+        "start_m": -2,
+        "end_m": 23,
+        "width_m": 26,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.090258676084674,
+         3.489887173599115
+        ],
+        "passes": true
+       }
+      ],
+      "1.5": [
+       {
+        "start_m": -2,
+        "end_m": 24,
+        "width_m": 27,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.090258676084674,
+         3.489887173599115
+        ],
+        "passes": true,
+        "supported": true,
+        "repeats": [
+         "25",
+         "55"
+        ]
+       }
+      ]
+     }
+    },
+    "55": {
+     "controls_m": {
+      "-100": 3.5491922042804043,
+      "0": 2.458707166559841,
+      "100": 2.758395868659413
+     },
+     "intervals": {
+      "0.5": [
+       {
+        "start_m": 6,
+        "end_m": 22,
+        "width_m": 17,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.076026638419549,
+         3.5872560471546113
+        ],
+        "passes": true
+       }
+      ],
+      "1.0": [
+       {
+        "start_m": 5,
+        "end_m": 23,
+        "width_m": 19,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.076026638419549,
+         3.5872560471546113
+        ],
+        "passes": true
+       }
+      ],
+      "1.5": [
+       {
+        "start_m": 3,
+        "end_m": 24,
+        "width_m": 22,
+        "low_m": -0.41999998569851876,
+        "crest_m": -0.41999998569851876,
+        "central": true,
+        "high_banks": true,
+        "rises_m": [
+         4.079769237228599,
+         3.614967259956187
+        ],
+        "passes": true
+       }
+      ]
+     }
+    }
+   },
+   "passes": true
+  },
+  "winding": {
+   "1.5": {
+    "40": {
+     "3": 1,
+     "5": 1
+    },
+    "25": {
+     "3": 1,
+     "5": 1
+    }
+   },
+   "1.0": {
+    "40": {
+     "3": 1,
+     "5": 1
+    },
+    "25": {
+     "3": 1,
+     "5": 1
+    }
+   },
+   "0.5": {
+    "40": {
+     "3": 1,
+     "5": 1
+    },
+    "25": {
+     "3": 1,
+     "5": 1
+    }
+   }
+  }
+ },
+ "cases": {
+  "aug19": {
+   "endpoints": [
+    418,
+    420
+   ],
+   "above_gate": false,
+   "length_m": 9275.9784,
+   "x_m": 1904.815120215419,
+   "end_m": 7371.163279784581,
+   "adjacent_node_allowed": false,
+   "computation_m": [
+    0.0,
+    1545.9964,
+    3091.9928,
+    4637.9892,
+    6183.9856,
+    7729.982,
+    9275.9784
+   ],
+   "nearest_computation_m": 1545.9964,
+   "widths_m": [
+    [
+     63.32804230992547,
+     65.75196406441627,
+     71.37463819581755
+    ],
+    [
+     84.59432813100408,
+     86.93483619447937,
+     89.27915010703252
+    ],
+    [
+     96.40283421544567,
+     98.1542987985635,
+     100.20091312472589
+    ],
+    [
+     112.87037764321018,
+     119.19397935755349,
+     125.5175810718968
+    ],
+    [
+     125.60887024933116,
+     128.03879907766918,
+     130.46872790600725
+    ],
+    [
+     91.47436507004963,
+     94.15088465010875,
+     96.82740423016787
+    ],
+    [
+     94.5796816686702,
+     95.99000543266885,
+     97.40032919666749
+    ],
+    [
+     116.08376846316006,
+     119.35996493302036,
+     122.74298492182056
+    ],
+    [
+     69.47922692607011,
+     71.57500448139702,
+     91.65095387523901
+    ],
+    [
+     75.13215211253528,
+     79.57921351004693,
+     84.15283857062518
+    ],
+    [
+     100.42360702621595,
+     104.24733720356645,
+     107.20004620925093
+    ],
+    [
+     112.08533015556681,
+     117.37757667834494,
+     119.1834977208277
+    ],
+    [
+     134.1276288344062,
+     145.26661525535624,
+     150.4998289919016
+    ]
+   ],
+   "pools": [
+    "clifton_court",
+    "decker_island",
+    "discovery_bay",
+    "franks_tract",
+    "liberty",
+    "little_franks_tract",
+    "mildred",
+    "tule_red",
+    "yolo_flyway"
+   ],
+   "connections": {
+    "boundary_flow": [],
+    "source_flow": [
+     {
+      "name": "dicu_div_418",
+      "node": 418,
+      "sign": -1,
+      "fillin": "last"
+     },
+     {
+      "name": "dicu_div_420",
+      "node": 420,
+      "sign": -1,
+      "fillin": "last"
+     },
+     {
+      "name": "dicu_drain_418",
+      "node": 418,
+      "sign": 1,
+      "fillin": "last"
+     },
+     {
+      "name": "dicu_drain_420",
+      "node": 420,
+      "sign": 1,
+      "fillin": "last"
+     }
+    ],
+    "reservoir_connection": [],
+    "transfer": [],
+    "ground": [
+     {
+      "name": "new_hope",
+      "origin": [
+       -121.58,
+       38.14999
+      ],
+      "meters": [
+       17382.600000000002,
+       18781.2
+      ]
+     },
+     {
+      "name": "west_of_snodgrass",
+      "origin": [
+       -121.58,
+       38.14999
+      ],
+      "meters": [
+       17382.600000000002,
+       18781.2
+      ]
+     }
+    ]
+   },
+   "gates": [
+    {
+     "name": "montezuma_salinity_control",
+     "from_obj": "channel",
+     "from_identifier": "512",
+     "to_node": 418
+    },
+    {
+     "name": "roaring_river_slough_intake",
+     "from_obj": "channel",
+     "from_identifier": "529",
+     "to_node": 418
+    }
+   ],
+   "samples": {
+    "NSL": 3952.3416
+   }
+  },
+  "nov19": {
+   "endpoints": [
+    418,
+    420
+   ],
+   "above_gate": false,
+   "length_m": 9275.9784,
+   "x_m": 1904.815120215419,
+   "end_m": 7371.163279784581,
+   "adjacent_node_allowed": false,
+   "computation_m": [
+    0.0,
+    1545.9964,
+    3091.9928,
+    4637.9892,
+    6183.9856,
+    7729.982,
+    9275.9784
+   ],
+   "nearest_computation_m": 1545.9964,
+   "widths_m": [
+    [
+     63.32804230992547,
+     65.75196406441627,
+     71.37463819581755
+    ],
+    [
+     84.59432813100408,
+     86.93483619447937,
+     89.27915010703252
+    ],
+    [
+     96.40283421544567,
+     98.1542987985635,
+     100.20091312472589
+    ],
+    [
+     112.87037764321018,
+     119.19397935755349,
+     125.5175810718968
+    ],
+    [
+     125.60887024933116,
+     128.03879907766918,
+     130.46872790600725
+    ],
+    [
+     91.47436507004963,
+     94.15088465010875,
+     96.82740423016787
+    ],
+    [
+     94.5796816686702,
+     95.99000543266885,
+     97.40032919666749
+    ],
+    [
+     116.08376846316006,
+     119.35996493302036,
+     122.74298492182056
+    ],
+    [
+     69.47922692607011,
+     71.57500448139702,
+     91.65095387523901
+    ],
+    [
+     75.13215211253528,
+     79.57921351004693,
+     84.15283857062518
+    ],
+    [
+     100.42360702621595,
+     104.24733720356645,
+     107.20004620925093
+    ],
+    [
+     112.08533015556681,
+     117.37757667834494,
+     119.1834977208277
+    ],
+    [
+     134.1276288344062,
+     145.26661525535624,
+     150.4998289919016
+    ]
+   ],
+   "pools": [
+    "clifton_court",
+    "decker_island",
+    "discovery_bay",
+    "franks_tract",
+    "liberty",
+    "little_franks_tract",
+    "mccormack_williamson",
+    "mildred",
+    "tule_red",
+    "yolo_flyway"
+   ],
+   "connections": {
+    "boundary_flow": [],
+    "source_flow": [
+     {
+      "name": "dicu_div_418",
+      "node": 418,
+      "sign": -1,
+      "fillin": "last"
+     },
+     {
+      "name": "dicu_div_420",
+      "node": 420,
+      "sign": -1,
+      "fillin": "last"
+     },
+     {
+      "name": "dicu_drain_418",
+      "node": 418,
+      "sign": 1,
+      "fillin": "last"
+     },
+     {
+      "name": "dicu_drain_420",
+      "node": 420,
+      "sign": 1,
+      "fillin": "last"
+     }
+    ],
+    "reservoir_connection": [],
+    "transfer": [],
+    "ground": [
+     {
+      "name": "new_hope",
+      "origin": [
+       -121.58,
+       38.14999
+      ],
+      "meters": [
+       17382.600000000002,
+       18781.2
+      ]
+     },
+     {
+      "name": "west_of_snodgrass",
+      "origin": [
+       -121.58,
+       38.14999
+      ],
+      "meters": [
+       17382.600000000002,
+       18781.2
+      ]
+     }
+    ]
+   },
+   "gates": [
+    {
+     "name": "montezuma_salinity_control",
+     "from_obj": "channel",
+     "from_identifier": "512",
+     "to_node": 418
+    },
+    {
+     "name": "roaring_river_slough_intake",
+     "from_obj": "channel",
+     "from_identifier": "529",
+     "to_node": 418
+    }
+   ],
+   "samples": {
+    "NSL": 3952.3416
+   }
+  }
+ },
+ "starts": {
+  "aug19": {
+   "input_geometry": "aug19",
+   "flags": "ae16a7b773dd62abf48ad8b83b7f3e024460f8af16a925e29936aee4697f120c",
+   "blocks_match": true,
+   "samples_match": true
+  },
+  "sep03": {
+   "input_geometry": "aug19",
+   "flags": "b89b491cadd1e9a9f232ae2b36870c70e76303696f85ea8675c48e39ba350c4c",
+   "blocks_match": true,
+   "samples_match": true
+  },
+  "oct03": {
+   "input_geometry": "aug19",
+   "flags": "6578ea46866a3e223cb3814cc87975f16b557da3abed3555ce051a160f795967",
+   "blocks_match": true,
+   "samples_match": true
+  },
+  "oct18": {
+   "input_geometry": "aug19",
+   "flags": "ca45c01e8a70b78b5d0c79d1e82f2e9793229cbf5efc0e1da30e1416a86ff4f5",
+   "blocks_match": true,
+   "samples_match": true
+  },
+  "nov02": {
+   "input_geometry": "aug19",
+   "flags": "bf1e4c343993072aa16a2cc84f0e1cf805fc52bba273d4d3aefe4e10d7c2bed0",
+   "blocks_match": true,
+   "samples_match": true
+  },
+  "nov19": {
+   "input_geometry": "nov19",
+   "flags": "d2d5a0f032556a54b888b76cfd0ca60f89302ac4f8226fc722b76df77f5353b8",
+   "blocks_match": true,
+   "samples_match": true
+  }
+ },
+ "ceiling_m3": 2023428.2112,
+ "ideal_m3s": 142.1649560054275
+}

@@ -1,0 +1,92 @@
+{
+  "id": "feather-energy-episode-20261229",
+  "title": "How much do repeated forecast dates change the answer?",
+  "date": "2026-12-29",
+  "phase": "Feather heat",
+  "status": "completed",
+  "summary": "Counting each measured date once did not rescue the early-season historical pair.",
+  "question": "Would the same comparison hold if each measured day counted once, or if one two-week episode were removed?",
+  "method": [
+    "Preserve the registered calendar. Pair the earlier branch blend in its valid season, held temperature, last daily mean, primary thermal forecast and the frozen analogue combination. Score each launch and observation, equalize measured dates per gauge, then restrict to non-overlapping forecast windows. Repeat leaving each of these windows out. Preserve the late-season upper riffle as a separate test. Show event misses and false alarms and ±0.3°C verification sensitivity on complete 24-hour days."
+  ],
+  "measured": [
+    "Require gains in daily and week-two error under all three weightings, both years and the one-episode deletions. Require consistent tails and individual gauges and no increase in false calls or missed events. Repeated starts cannot establish independent replication."
+  ],
+  "results": [
+    "With one vote per gauge-date, early 2024 error increased from 0.757 to 0.824°C and early 2026 from 0.836 to 0.976°C against the earlier branch model.",
+    "On three disjoint early fortnights the paired method also lost, at 1.241 against 1.197°C in 2024 and 0.908 against 0.721°C in 2026. Omitting each fortnight in turn kept the overall loss in both years."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 study. Forecasts use only observations through 08 UTC launch and NOAA forecasts from the prior day at 12 UTC with both field and index dated by launch. Preserve effective and reported clocks. Retain earlier physics fits in 2021–22. For these separate alternatives use archived analogues through 2022 only, with daily station records beginning in 2002 and outlet reach data beginning in 2014. Select in 2023. Previously studied 2024 and 2026 observations remain retrospective checks. Freeze before any new August and September Robinson Riffle observations for 2024 and 2026. No 2025 or reserved periods. No change to live forecasts, alerts or biological advice.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_feather.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Overlapping launches repeatedly count the same warm episode. Equal weighting and disjoint windows reveal that dependence.",
+  "prediction": "The fresh late-season four-gauge comparison beat the held daily average in both years, yet the 2026 gain reversed when one fortnight was omitted.",
+  "decision": "Preserve gauge-date and episode scores next to the complete forecast history. No promotion.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_energy_20261229/episode-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier temperature tests",
+      "path": "tools/validation/bay_spawn_exposure_20261229/comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/episode_feather.py",
+      "label": "episode_feather.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/overlap-2023.json",
+      "label": "overlap-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/overlap-2024.json",
+      "label": "overlap-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/overlap-2026.json",
+      "label": "overlap-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/verify_feather.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

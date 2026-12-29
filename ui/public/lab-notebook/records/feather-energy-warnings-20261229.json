@@ -1,0 +1,100 @@
+{
+  "id": "feather-energy-warnings-20261229",
+  "title": "Do better continuous forecasts catch the warm exposures that matter?",
+  "date": "2026-12-29",
+  "phase": "Feather heat",
+  "status": "completed",
+  "summary": "Daily crossings, six-hour exposures and coincident low flow gave different answers.",
+  "question": "Do changes in timing, heat storage or calibrated uncertainty detect sustained warmth without more false alarms?",
+  "method": [
+    "At every gauge count 17.5°C and 20.5°C daily exceedances, at least six hours of exposure, the continuous longest run and degree-hours over the threshold. Include multi-day episodes and a similarly timed forecast at Gridley when flow is below the pre-2023 lower quartile. Retain the original spring reference where valid and compare the measured last day as a repeating control. Report day fourteen separately and pair all scores to the same valid readings. Use no fish observations, mortality estimates or habitat decisions. Use 39 launch dates per year in late May through July as the original panel. Add launches at fourteen-day spacing on August 3, August 17, August 31 and September 14 ending September 28. These dates avoid the earlier archived Robinson Riffle samples ending August 2. The other gauges are already open. Keep the original model restricted to its valid season. For an additional weather subset prioritize June 9, July 1, August 3 and August 31. Use only supported starts. If the public solar field cannot be matched, report it unavailable and use an astronomical envelope and issued air in independent alternatives."
+  ],
+  "measured": [
+    "A credible gain must reduce misses and false alarms or hold both while reducing duration error. Report numerator, denominator, unique target days, timing and measurement sensitivity. Keep the screens illustrative even on a favorable result."
+  ],
+  "results": [
+    "The paired forecast missed every fresh daily 17.5°C crossing and 25 of 31 six-hour warm days. Repeating yesterday missed 15 six-hour days but raised 11 false alarms against three.",
+    "At Gridley on the early 2024 panel, combining the paired temperature with held flow detected one of seven warm low-flow days and raised 27 false alarms. Using the earlier flow trajectory cut false alarms to two but still missed six days."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 study. Forecasts use only observations through 08 UTC launch and NOAA forecasts from the prior day at 12 UTC with both field and index dated by launch. Preserve effective and reported clocks. Fit 2021–22 and select in 2023. Previously studied 2024 and 2026 observations remain retrospective checks. Freeze before any new August and September Robinson Riffle observations for 2024 and 2026. No 2025 or reserved periods. No change to live forecasts, alerts or biological advice.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_feather.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Water temperature and discharge can jointly screen physical exposure. No occupancy or fish outcomes were measured.",
+  "prediction": "Better mean temperature error is insufficient when the missed and false events move in opposite directions.",
+  "decision": "Reject these warnings for operational use. Preserve daily, sustained, cumulative and paired-flow measures separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_energy_20261229/warnings-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier temperature tests",
+      "path": "tools/validation/bay_spawn_exposure_20261229/comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/skill_feather.py",
+      "label": "skill_feather.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/assess_feather.py",
+      "label": "assess_feather.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/episodes-2024.json",
+      "label": "episodes-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/episodes-2026.json",
+      "label": "episodes-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/pair-events-2024.json",
+      "label": "pair-events-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/pair-events-2026.json",
+      "label": "pair-events-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/verify_feather.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

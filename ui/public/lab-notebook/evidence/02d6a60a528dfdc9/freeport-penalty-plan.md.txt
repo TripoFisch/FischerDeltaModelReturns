@@ -1,0 +1,11 @@
+# Can a meter adjust a loop without forcing all of the recorded lag into it?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Imposing every inferred phase response demanded an extra 2.26 to 3.69 m/s in channel 333. What if an uncertain measurement is allowed to disagree?
+
+Replace hard phase constraints with an observation-error penalty. Against the kinetic energy objective compare (1) one network self-response of slack, (2) four self-responses of slack, and (3) an independent comparison using the local channel inertia instead of loop response. Keep all three, the degree of fit, implied head and signed displacement. Require the previous velocity cap before evaluating tracer movement.
+
+First check each against a physically identical no-change rerun. Require stable convergence, verified operations, nonnegative concentrations, a bounded water ledger and full-trace salt residual below 1e-6. Require channel water balance across the changed area, common timestamps and the same forcings. Require lower mean and non-worse median relative conductivity error overall and in week two, no 5% site loss in any of the seven bands, no loss in held-reading wins overall or at excluded sites, no loss of matched DSM2 full-period win counts, and no flow station more than 5% worse. Compare against both the guarded restart and any revised numerical control. A rough geometry estimate can justify a survey, never promotion on its own. Treat changed adaptive time steps and forcing operations as possible confounds. Also require zero time-integrated change within roundoff on each branch including the last partial cycle, a zero result with no forcing and no new transfer through gates or pumps. Always treat this as a diagnostic inverse problem until a full water and momentum solve verifies it.
+
+Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications.

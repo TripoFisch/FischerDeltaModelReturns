@@ -1,0 +1,96 @@
+{
+  "id": "feather-energy-anchor-20261229",
+  "title": "Can the river remember a recent release through a hot spell?",
+  "date": "2026-12-29",
+  "phase": "Feather heat",
+  "status": "completed",
+  "summary": "A fourteen-day return toward the seasonal temperature level helped in 2024 but lost in 2026.",
+  "question": "A fitted calendar can erase a persistent shift from cold released water. Which part of the temperature should be carried forward?",
+  "method": [
+    "Represent the branch as a slow level plus the rapid air-memory response. Compare exponential return to the seasonal baseline over one, three, seven and fourteen days, an adaptive response from the previous fortnight of water changes, and keeping a persistent departure from the fitted fast thermal component. Fit only on 2021 and 2022 anomalies. Compare held recent means and the original branch blend on its valid season. Select with 2023 matched daily RMSE. Use 39 launch dates per year in late May through July as the original panel. Add launches at fourteen-day spacing on August 3, August 17, August 31 and September 14 ending September 28. These dates avoid the earlier archived Robinson Riffle samples ending August 2. The other gauges are already open. Keep the original model restricted to its valid season. For an additional weather subset prioritize June 9, July 1, August 3 and August 31. Use only supported starts. If the public solar field cannot be matched, report it unavailable and use an astronomical envelope and issued air in independent alternatives."
+  ],
+  "measured": [
+    "Use the same thermometer, clock, issue and measured days for comparisons. Retain the last measurement, recent average, earlier thermal model on its valid months and matched peer product if available. Report daily RMSE, MAE, bias and 90th percentile absolute error, week two and day fourteen separately, along with detection, false alarms and missed exposure. Require lower all-day and week-two errors, no increase on day fourteen or tails, no thermometer over 5% worse and consistent timing and input sensitivity. No model decision from a single extreme or a reused outcome."
+  ],
+  "results": [
+    "Daily development RMSE fell from 1.549°C with a fixed offset to 1.254°C with fourteen-day decay. Adaptive decay gave 1.282°C.",
+    "Across the original starts the new thermal response moved 2024 error from 0.769 to 0.711°C. In 2026 it moved from 0.811 to 0.929°C and final-day error rose from 0.958 to 1.185°C."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 study. Forecasts use only observations through 08 UTC launch and NOAA forecasts from the prior day at 12 UTC with both field and index dated by launch. Preserve effective and reported clocks. Fit 2021–22 and select in 2023. Previously studied 2024 and 2026 observations remain retrospective checks. Freeze before any new August and September Robinson Riffle observations for 2024 and 2026. No 2025 or reserved periods. No change to live forecasts, alerts or biological advice.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_feather.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A slowly changing thermal component is plausible, but its lifetime varied across summer conditions.",
+  "prediction": "The 2026 loss at Gridley alone exceeded the site guard.",
+  "decision": "Reject a fixed restoring time as a general replacement.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_energy_20261229/anchor-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier temperature tests",
+      "path": "tools/validation/bay_spawn_exposure_20261229/comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/fit_feather.py",
+      "label": "fit_feather.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/flow_feather.py",
+      "label": "flow_feather.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/selection.json",
+      "label": "selection.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/episodes-2024.json",
+      "label": "episodes-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/episodes-2026.json",
+      "label": "episodes-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_energy_20261229/verify_feather.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

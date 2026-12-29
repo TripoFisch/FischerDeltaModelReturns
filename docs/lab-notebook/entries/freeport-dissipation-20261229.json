@@ -1,0 +1,176 @@
+{
+  "id": "freeport-dissipation-20261229",
+  "title": "Will hydraulic resistance send the induced current around the narrow branch?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Adding friction moves the excessive current to another channel.",
+  "question": "A minimum-energy current can still accelerate a small channel excessively. Can friction and inertia cost together give a more credible return flow?",
+  "method": [
+    "Use the preceding tidal day mean wetted area and median absolute discharge to linearize Manning resistance around the background state. Add the equivalent inertial term at the M2 frequency. Test that hydraulic impedance and a separate minimum velocity norm weighted by path length. Include a soft phase constraint on the hydraulic alternative and repeat the hard-constraint screen. Keep the same rank, energy and storage checks."
+  ],
+  "measured": [
+    "First check each against a physically identical no-change rerun. Require stable convergence, verified operations, nonnegative concentrations, a bounded water ledger and full-trace salt residual below 1e-6. Require channel water balance across the changed area, common timestamps and the same forcings. Require lower mean and non-worse median relative conductivity error overall and in week two, no 5% site loss in any of the seven bands, no loss in held-reading wins overall or at excluded sites, no loss of matched DSM2 full-period win counts, and no flow station more than 5% worse. Compare against both the guarded restart and any revised numerical control. A rough geometry estimate can justify a survey, never promotion on its own. Treat changed adaptive time steps and forcing operations as possible confounds. Also require zero time-integrated change within roundoff on each branch including the last partial cycle, a zero result with no forcing and no new transfer through gates or pumps. Always treat this as a diagnostic inverse problem until a full water and momentum solve verifies it."
+  ],
+  "results": [
+    "Friction plus inertia required up to 2.84 m/s extra. Minimizing a length-weighted velocity norm required up to 3.06. Neither cleared any start. The largest response could shift from 333 to 332 or 365.",
+    "A combined pressure and observation penalty cleared only two starts in six and still needed up to 1.42 m/s. The apparent in-sample meter improvement from 265.82 to 171.65 m³/s cannot support a flow change."
+  ],
+  "limitations": [
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The whole return path is constrained. Raising the cost on one narrow branch cannot create missing mobile storage.",
+  "prediction": "No common physically admissible comparison for transport remains.",
+  "decision": "Reject rerouting by friction cost alone.",
+  "physics_verdict": "rejected",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-dissipation-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Phase calibration",
+      "path": "tools/validation/bay_reaches_20261229/current.py"
+    },
+    {
+      "label": "Measurement archive and restrictions",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "Comparison by location",
+      "path": "tools/validation/bay_reaches_20261229/meter_pair.py"
+    },
+    {
+      "label": "Discharge archive hashes",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Paired labels and signs",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "Closed circulation and momentum",
+      "path": "tools/validation/bay_reaches_20261229/closed_current.py"
+    },
+    {
+      "label": "Friction and phase attribution",
+      "path": "tools/validation/bay_reaches_20261229/dissipation.py"
+    },
+    {
+      "label": "Discharge projections",
+      "path": "tools/validation/bay_reaches_20261229/score_loop.py"
+    },
+    {
+      "label": "Station changes",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-cycle.csv"
+    },
+    {
+      "label": "Affected sections",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-cycle.csv"
+    },
+    {
+      "label": "Held-out signal",
+      "path": "tools/validation/bay_reaches_20261229/meter-transfer.csv"
+    },
+    {
+      "label": "Cycle balance · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-cycle-proof.json"
+    },
+    {
+      "label": "Cycle balance · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-cycle-proof.json"
+    },
+    {
+      "label": "Cycle balance · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-cycle-proof.json"
+    },
+    {
+      "label": "Cycle balance · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-cycle-proof.json"
+    },
+    {
+      "label": "Cycle balance · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-cycle-proof.json"
+    },
+    {
+      "label": "Cycle balance · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-cycle-proof.json"
+    },
+    {
+      "label": "Constrained costs · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-soft-proof.json"
+    },
+    {
+      "label": "Constrained costs · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-soft-proof.json"
+    },
+    {
+      "label": "Constrained costs · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-soft-proof.json"
+    },
+    {
+      "label": "Constrained costs · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-soft-proof.json"
+    },
+    {
+      "label": "Constrained costs · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-soft-proof.json"
+    },
+    {
+      "label": "Constrained costs · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-soft-proof.json"
+    },
+    {
+      "label": "Excursion by source · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-local-motion.json"
+    },
+    {
+      "label": "Excursion by source · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-local-motion.json"
+    },
+    {
+      "label": "Excursion by source · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-local-motion.json"
+    },
+    {
+      "label": "Excursion by source · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-local-motion.json"
+    },
+    {
+      "label": "Excursion by source · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-local-motion.json"
+    },
+    {
+      "label": "Excursion by source · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-local-motion.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "keswick-orders-state-20261229",
+  "title": "Were changing releases preceded by detectable storage pressure?",
+  "date": "2026-12-29",
+  "phase": "Scheduled releases",
+  "status": "completed",
+  "summary": "Shasta storage changed from having very little room to being substantially above the recorded seasonal reference during the difficult winter launches.",
+  "question": "Do storage, inflow, prior reservoir drawdown and branch discharge distinguish rapidly rising Keswick releases from steady operations?",
+  "method": [
+    "Collect time-labelled historical CDEC reservoir storage and flow for Shasta and Keswick. Cross-check native units, elevation and availability, direct releases where available, quality flags and timing versus the original downstream KWK20 archive. Use the measured future only to diagnose after launch. Fit no operational coefficients to the 22 development episodes."
+  ],
+  "measured": [
+    "Keep reservoir storage and discharge separate. Compute daily changes on matched support. Check clock sensitivity and alternative reported flow sensors. Treat prior-to-future associations as exploratory diagnostics only."
+  ],
+  "results": [
+    "On 30 January 2024 the latest storage was about 8,000 acre-feet below the last admissible reference. On 20 February it was about 202,000 acre-feet above it. We kept the two-day observation delay.",
+    "Storage minus reference reproduced the reported excess to the acre-foot across earlier matched days. The 2026 mean absolute discrepancy was 0.09 acre-feet. Unallocated daily storage change averaged 4.68 m³/s in absolute value in 2026."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 retrospective study. Initial dates are the 22 prior November 2024, January–February 2023, December 2023 and January–February 2024 issues. All are development here. Historical flow or storage fits stop in 2022. No 2025 or protected periods. Keep nominal forecast issue at 12 UTC, observations through 10 UTC and 20 hours for source publication, then 14 complete forecast days starting 08 UTC. Compare controls on matching gauge, day, quantity and issue only. No future observations, later release schedules or revised forcing enter any scored forecast. Archived files cannot establish individual operational receipt. No change to production.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_orders.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The seasonal reference changes substantially, even at an unchanged physical reservoir capacity.",
+  "prediction": "These checks establish consistency of the supplied quantities. They do not predict operations.",
+  "decision": "Carry the time-labelled limit and water ledger forward in experiments. Keep the inlet and outlet meters distinct.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_keswick_orders_20261229/state-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_tributary_route_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier release diagnostic",
+      "path": "tools/validation/bay_tributary_route_20261229/release-check.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/measure_orders.py",
+      "label": "measure_orders.py"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/state_orders.py",
+      "label": "state_orders.py"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/fit.json",
+      "label": "fit.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/water-new.json",
+      "label": "water-new.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/meters-new.json",
+      "label": "meters-new.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/release-early.json",
+      "label": "release-early.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/release-nov.json",
+      "label": "release-nov.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/release-wet.json",
+      "label": "release-wet.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/release-new.json",
+      "label": "release-new.json"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_keswick_orders_20261229/verify_orders.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

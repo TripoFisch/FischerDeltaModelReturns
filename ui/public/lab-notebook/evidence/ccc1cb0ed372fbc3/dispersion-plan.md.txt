@@ -1,0 +1,11 @@
+# What uncertainty is missing from the discharge ensemble?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+The natural-inflow ensemble misses most measured river values. Is the absent variation from meter noise, operating changes or directional bias?
+
+Compare the raw 10th through 90th percentiles of the incoming-weather ensemble with three causal alternatives. First allow a 5% meter sensitivity around those bounds. Then add empirical 2018–22 winter distributions of same-lead daily flow changes, in absolute and relative units. Finally combine centered inflow spread with historical changes conditioned on whether the start was above the historical 95th percentile winter outlet flow. Keep group support, conditional coverage, width, interval score and final-day misses. No 2023 or later outcomes for fitting. Use the earlier 22 issues as development. Freeze before the six new upper-river launches at 12 UTC each Saturday January 17 through February 21, 2026. The last target ends March 8 at 08 UTC, before the daylight transition. Do not access any 2025 records or protected windows. Permit daily inputs only when both their effective day has ended and their observation label has passed, then add a daily processing allowance. Repeat with an extra day's delay and a one-hour observation embargo.
+
+Require central 80% empirical coverage within five percentage points overall and at day fourteen, and a lower proper interval score than the raw band on both development and challenge. Reject a candidate that gains coverage only by wider, lower-skill bands.
+
+Sturgeon 2.1.3 retrospective study. Initial dates are the 22 prior November 2024, January–February 2023, December 2023 and January–February 2024 issues. All are development here. Historical flow or storage fits stop in 2022. No 2025 or protected periods. Keep nominal forecast issue at 12 UTC, observations through 10 UTC and 20 hours for source publication, then 14 complete forecast days starting 08 UTC. Compare controls on matching gauge, day, quantity and issue only. No future observations, later release schedules or revised forcing enter any scored forecast. Archived files cannot establish individual operational receipt. No change to production.
