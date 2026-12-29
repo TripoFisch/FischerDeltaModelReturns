@@ -1,0 +1,210 @@
+{
+  "id": "salt-memory-uncorrelated-20261229",
+  "title": "Does a history of skill at one station explain a disagreement across several measurements of the same water?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Agreement with a pair of other instruments did not reliably identify a persistent local offset.",
+  "question": "Nearby instruments can disagree temporarily on the salinity of a moving front. Local support is less credible if timing and mean both differ inconsistently over two recent days.",
+  "method": [
+    "Use all earlier gauges to form a robust cross-station displacement signal with and without the target. Use only stations whose earlier measured patterns are synchronized on a training subset. Test using the second portion as a temporal holdout before the issue. Use zero adjustment if fewer than two independent partners. Contrast a shared normalized change with a local offset. Freeze full lists of support and calculate a negative control by reversing the inferred signal."
+  ],
+  "measured": [
+    "Use each of the original six dated launches plus September 18, with the first observed result used only after sealing every raw prediction for that launch. Do not let a later initialization train an earlier issue. Require at least 24 valid target readings per scored band and the previous support rule of 126 occupied hours in seven days and a recent reading before any adjustment. Preserve the physical model elsewhere. Measure magnitude, excluded stations, paired hold, deletion of each entire station or start and DSM2 QUAL at five and seven sites on the matching three launches. Keep first five days, week two and day 14 separate. Retain the original seven-window 5 percent station stress gate. Show unmodified control results on identical samples. No direct promotion on known data."
+  ],
+  "results": [
+    "Of 301 station starts, 272 had recent history and 89 had at least two screened partners across seven dates.",
+    "The leave-target-out rule gave 436.99 µS/cm, inclusion 432.04 and the capped rule 436.68, against 431.04 for the impulse and 433.93 for the release on the six dates.",
+    "Reversing the shared adjustment gave 459.41. Eleven full-period records deteriorated more than 5% under the first rule and thirteen under inclusion."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Development test for an optional meter estimate, separate from transport. Seven earlier dates and comparisons have been examined already. The purely historical instrument forecasts use only prior readings. A prediction with a hydraulic input has later boundary information and is conditional. Reporting delay, seasonal dependence and shared sensors prevent interpreting the total as independent samples. No unmonitored location acquires skill from a successful meter."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Correlation across consecutive blocks can reflect a common tide or common forcing. Partner gauges are distinct records without demonstrated physical independence.",
+  "prediction": "The September check improved from 493.88 to 462.90 under the first rule but its largest increase was 14.5%.",
+  "decision": "Reject cross-gauge replacement. Require a water pathway or independent timing evidence.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/salt-memory-uncorrelated-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "background",
+      "path": "tools/validation/bay_reaches_20261229/background.py"
+    },
+    {
+      "label": "bg tides",
+      "path": "tools/validation/bay_reaches_20261229/bg_tides.py"
+    },
+    {
+      "label": "effect clock",
+      "path": "tools/validation/bay_reaches_20261229/effect_clock.py"
+    },
+    {
+      "label": "effect lock",
+      "path": "tools/validation/bay_reaches_20261229/effect-lock.json"
+    },
+    {
+      "label": "pointwave",
+      "path": "tools/validation/bay_reaches_20261229/pointwave.py"
+    },
+    {
+      "label": "renewal",
+      "path": "tools/validation/bay_reaches_20261229/renewal.py"
+    },
+    {
+      "label": "displace",
+      "path": "tools/validation/bay_reaches_20261229/displace.py"
+    },
+    {
+      "label": "displace extra",
+      "path": "tools/validation/bay_reaches_20261229/displace_extra.py"
+    },
+    {
+      "label": "point motion",
+      "path": "tools/validation/bay_reaches_20261229/point-motion.json"
+    },
+    {
+      "label": "sep18 point motion",
+      "path": "tools/validation/bay_reaches_20261229/sep18-point-motion.json"
+    },
+    {
+      "label": "background qual",
+      "path": "tools/validation/bay_reaches_20261229/background-qual.json"
+    },
+    {
+      "label": "background skill",
+      "path": "tools/validation/bay_reaches_20261229/background-skill.json"
+    },
+    {
+      "label": "bg margin",
+      "path": "tools/validation/bay_reaches_20261229/bg-margin.csv"
+    },
+    {
+      "label": "bg harmonic",
+      "path": "tools/validation/bay_reaches_20261229/bg-harmonic.csv"
+    },
+    {
+      "label": "aug19 bg tide",
+      "path": "tools/validation/bay_reaches_20261229/aug19-bg-tide.csv"
+    },
+    {
+      "label": "sep03 bg tide",
+      "path": "tools/validation/bay_reaches_20261229/sep03-bg-tide.csv"
+    },
+    {
+      "label": "oct03 bg tide",
+      "path": "tools/validation/bay_reaches_20261229/oct03-bg-tide.csv"
+    },
+    {
+      "label": "oct18 bg tide",
+      "path": "tools/validation/bay_reaches_20261229/oct18-bg-tide.csv"
+    },
+    {
+      "label": "nov02 bg tide",
+      "path": "tools/validation/bay_reaches_20261229/nov02-bg-tide.csv"
+    },
+    {
+      "label": "nov19 bg tide",
+      "path": "tools/validation/bay_reaches_20261229/nov19-bg-tide.csv"
+    },
+    {
+      "label": "sep18 bg tide",
+      "path": "tools/validation/bay_reaches_20261229/sep18-bg-tide.csv"
+    },
+    {
+      "label": "background ideal",
+      "path": "tools/validation/bay_reaches_20261229/background-ideal.json"
+    },
+    {
+      "label": "background ideal summary",
+      "path": "tools/validation/bay_reaches_20261229/background-ideal-summary.csv"
+    },
+    {
+      "label": "background ideal terms",
+      "path": "tools/validation/bay_reaches_20261229/background-ideal-terms.csv"
+    },
+    {
+      "label": "background ideal values",
+      "path": "tools/validation/bay_reaches_20261229/background-ideal-values.csv"
+    },
+    {
+      "label": "background low",
+      "path": "tools/validation/bay_reaches_20261229/background-low.json"
+    },
+    {
+      "label": "background low summary",
+      "path": "tools/validation/bay_reaches_20261229/background-low-summary.csv"
+    },
+    {
+      "label": "background low terms",
+      "path": "tools/validation/bay_reaches_20261229/background-low-terms.csv"
+    },
+    {
+      "label": "background low values",
+      "path": "tools/validation/bay_reaches_20261229/background-low-values.csv"
+    },
+    {
+      "label": "background high",
+      "path": "tools/validation/bay_reaches_20261229/background-high.json"
+    },
+    {
+      "label": "background high summary",
+      "path": "tools/validation/bay_reaches_20261229/background-high-summary.csv"
+    },
+    {
+      "label": "background high terms",
+      "path": "tools/validation/bay_reaches_20261229/background-high-terms.csv"
+    },
+    {
+      "label": "background high values",
+      "path": "tools/validation/bay_reaches_20261229/background-high-values.csv"
+    },
+    {
+      "label": "background daygap",
+      "path": "tools/validation/bay_reaches_20261229/background-daygap.json"
+    },
+    {
+      "label": "background daygap summary",
+      "path": "tools/validation/bay_reaches_20261229/background-daygap-summary.csv"
+    },
+    {
+      "label": "background daygap terms",
+      "path": "tools/validation/bay_reaches_20261229/background-daygap-terms.csv"
+    },
+    {
+      "label": "background daygap values",
+      "path": "tools/validation/bay_reaches_20261229/background-daygap-values.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "identity": "1b2b7d32b5d52361e0a8b11d5b6c9a52b4ef1888006d8eeac3fb33022b23f542",
+  "freeze": "9053fdf85aea3e7b2ef774a01a65ee6dd16dbaa8910be67461622704b30e3505",
+  "selected": "degree2",
+  "estimate_bytes": 10226676832,
+  "forecast_modes_allowed": false,
+  "reference": {
+    "source": "af72cbc7154879022091b198d9638d0dfd975ba7f5eaa84bf8571aac310df844",
+    "n": 53626,
+    "start": 97,
+    "stop": 593,
+    "rows": 32,
+    "interval": 16,
+    "modes": {
+      "semi": {
+        "frequency": 0.00014051890500261054,
+        "real_power_w": {
+          "in": 336259820.20545834,
+          "loss": 292430463.10347104,
+          "export": 43829357.10201051,
+          "rotation": -1.3983481039758772e-09
+        },
+        "peak_volume_m3s": {
+          "west": 282669.6331750641,
+          "east": 22432.766737025784,
+          "source": 0.0,
+          "storage": 303552.39572704345
+        },
+        "velocity_max_ms": 4.289801723933713,
+        "errors": {
+          "continuity": 1.305069811882439e-12,
+          "domain": 4.759050565816463e-14,
+          "momentum": 8.545689804802265e-17,
+          "power": 6.901971976680249e-14,
+          "rotation": 4.158534621000437e-18
+        }
+      },
+      "daily": {
+        "frequency": 7.292115730970143e-05,
+        "real_power_w": {
+          "in": 6842425.66858282,
+          "loss": 5084666.126010029,
+          "export": 1757759.5424479032,
+          "rotation": -2.913225216616411e-11
+        },
+        "peak_volume_m3s": {
+          "west": 35082.78787635529,
+          "east": 4592.748667217169,
+          "source": 0.0,
+          "storage": 37676.60158601314
+        },
+        "velocity_max_ms": 0.7167730124837929,
+        "errors": {
+          "continuity": 2.430376450599086e-12,
+          "domain": 9.283346779618898e-13,
+          "momentum": 8.16975021712579e-17,
+          "power": 1.825207911051417e-11,
+          "rotation": 4.257591324656345e-18
+        }
+      },
+      "pressure": {
+        "frequency": 1.4544410433286079e-05,
+        "real_power_w": {
+          "in": 1850071.9505753417,
+          "loss": 462276.1008462896,
+          "export": 1387795.8497289512,
+          "rotation": 0.0
+        },
+        "peak_volume_m3s": {
+          "west": 4466.24924487099,
+          "east": 4468.637172668555,
+          "source": 7633.223964053575,
+          "storage": 132.38013912728618
+        },
+        "velocity_max_ms": 0.32578658625465495,
+        "errors": {
+          "continuity": 3.14578600382447e-14,
+          "domain": 2.2980600918886702e-14,
+          "momentum": 7.395300853983992e-17,
+          "power": 5.449283670874181e-14,
+          "rotation": 0.0
+        },
+        "pressure_Pa": [
+          -1500.0,
+          -750.0
+        ],
+        "eta_domain_error_m3s": 4.820021605187119e-10
+      }
+    },
+    "state": {
+      "min_bed_depth_m": 1.0,
+      "min_h_m": -0.8774163208462575,
+      "dry_steps": 11,
+      "dry_nodes_max": 4736,
+      "shallow_steps": 11,
+      "shallow_nodes_max": 5719,
+      "stage_range_m": [
+        -1.878341476814389,
+        1.7231829695401912
+      ],
+      "ambient_peak_ms": 3.675101678428443
+    },
+    "direct": {
+      "matched": 32,
+      "failures": {},
+      "batch": true,
+      "native_seconds": 10.77984023699537,
+      "total_seconds": 10.786550361022819
+    },
+    "private": {
+      "file": "hold-full.npz",
+      "sha256": "cefcfd2be041456facfbaa29f1b9abf9ac2fa2c23e19fb472dbefd1907cb7720"
+    }
+  },
+  "result": {
+    "core_seconds": 1.7855793919879943,
+    "algorithms": {
+      "direct": {
+        "samples": 32,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 27,
+          "strong_wrong": 18,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 0.0,
+          "max": 0.0,
+          "peak": 3.501498973923381,
+          "ratio": 1.0,
+          "flow": 0.0001315528324994375,
+          "new_flow": 2.6372543231900636e-05,
+          "volume": 0.003531487678628764,
+          "residual": 0.0,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 97,
+          "max": 97,
+          "peak": 113,
+          "ratio": 97,
+          "flow": 401,
+          "new_flow": 225,
+          "volume": 337,
+          "residual": 97,
+          "iterations": 97
+        },
+        "flow_rmse": 1.1323677391378062e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": true,
+          "residual": true,
+          "potential": true
+        },
+        "pass": true,
+        "fallback": {}
+      },
+      "stale": {
+        "samples": 21,
+        "counts": {
+          "strict": 651,
+          "released": 628,
+          "wrong": 21,
+          "strong_wrong": 12,
+          "introduced": 2,
+          "strong_introduced": 1
+        },
+        "maxima": {
+          "rms": 0.015506186714055245,
+          "max": 0.4681628086155129,
+          "peak": 3.500882692618764,
+          "ratio": 1.1454771083615631,
+          "flow": 394.73593344434613,
+          "new_flow": 54.6312298359084,
+          "volume": 1173.4617585634787,
+          "residual": 0.2744692993499824,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 561,
+          "max": 561,
+          "peak": 113,
+          "ratio": 449,
+          "flow": 561,
+          "new_flow": 113,
+          "volume": 561,
+          "residual": 561,
+          "iterations": 97
+        },
+        "flow_rmse": 46.39431391956747,
+        "criteria": {
+          "published": false,
+          "strict": false,
+          "domain": false,
+          "speed": false,
+          "residual": false,
+          "potential": true
+        },
+        "pass": false,
+        "fallback": {
+          "carrier depth below 0.1 m": 11
+        },
+        "seconds": {
+          "loop": 0.12118253897642717,
+          "setup": 1.7855793919879943,
+          "per": 0.00577059709411558,
+          "projected_s": 5.61233201243158,
+          "projected_s603": 73.8959490834718,
+          "speedup": 1.920741718971279
+        }
+      },
+      "boundary": {
+        "samples": 21,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 21,
+          "strong_wrong": 13,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 0.014521761685081607,
+          "max": 0.2764920860735201,
+          "peak": 3.500882692618764,
+          "ratio": 1.020532030013572,
+          "flow": 6.080491766624618e-05,
+          "new_flow": 3.286707453753479e-05,
+          "volume": 0.0017072609462047694,
+          "residual": 0.2744746234610083,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 561,
+          "max": 561,
+          "peak": 113,
+          "ratio": 497,
+          "flow": 241,
+          "new_flow": 465,
+          "volume": 417,
+          "residual": 561,
+          "iterations": 97
+        },
+        "flow_rmse": 9.845369690826518e-06,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": false,
+          "residual": false,
+          "potential": true
+        },
+        "pass": false,
+        "fallback": {
+          "carrier depth below 0.1 m": 11
+        },
+        "seconds": {
+          "loop": 0.2237666720757261,
+          "setup": 1.7855793919879943,
+          "per": 0.010655555813129814,
+          "projected_s": 5.714916145530879,
+          "projected_s603": 75.82901884156172,
+          "speedup": 1.8862639385225821
+        }
+      },
+      "iterate": {
+        "samples": 21,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 21,
+          "strong_wrong": 13,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 2.5751608224357114e-10,
+          "max": 5.960464477539063e-08,
+          "peak": 3.501498973923381,
+          "ratio": 1.0,
+          "flow": 0.0001315528324994375,
+          "new_flow": 2.041286984422186e-05,
+          "volume": 0.0023264298142748885,
+          "residual": 1.0178058025534758e-11,
+          "iterations": 19
+        },
+        "row": {
+          "rms": 113,
+          "max": 113,
+          "peak": 113,
+          "ratio": 97,
+          "flow": 401,
+          "new_flow": 241,
+          "volume": 561,
+          "residual": 513,
+          "iterations": 417
+        },
+        "flow_rmse": 1.1443197168349261e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": true,
+          "residual": true,
+          "potential": true
+        },
+        "pass": true,
+        "fallback": {
+          "carrier depth below 0.1 m": 11
+        },
+        "seconds": {
+          "loop": 4.906580428068992,
+          "setup": 1.7855793919879943,
+          "per": 0.23364668705090436,
+          "projected_s": 10.397729901524144,
+          "projected_s603": 164.07079055605982,
+          "speedup": 1.0367494000219426
+        }
+      }
+    }
+  }
+}

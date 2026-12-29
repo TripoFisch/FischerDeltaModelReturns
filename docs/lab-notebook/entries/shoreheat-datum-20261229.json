@@ -1,0 +1,94 @@
+{
+  "id": "shoreheat-datum-20261229",
+  "title": "Do wetting thresholds change support around the thermometers?",
+  "date": "2026-12-29",
+  "phase": "Water temperature from tidal creek to coastal inlet",
+  "status": "completed",
+  "summary": "Changing the depth convention and idealized tide did not bring either slough point into the modeled ocean-connected water.",
+  "question": "How much does the choice of depth field change which side of the modeled bank the instrument appears to occupy?",
+  "method": [
+    "As part of the map check, inspect both available depths at each node. Compare the mesh hydraulic depth with native source-node depth if available and keep these separate. Use projected positions in UTM zone 10. Interpolate depth linearly within each triangle. Require at least 0.1 m of water and an ocean-connected graph of neighboring nodes with depth at least 0.1 m. Check topology independently of the station records.",
+    "Compute the zero-level geometry, plus 16 evenly spaced phases of a spatially flat 1 m amplitude tide as an explicit sensitivity. Keep exact mean-level distance to the nearest connected wet triangle or clipped section thereof and projected coordinates. Keep separate occupancy fractions and average positive depths for each resolution around each site. Compare with mapped water in the same projected footprints. Do not use measured temperature to select a depth."
+  ],
+  "measured": [
+    "Mark any station on land under that geometry as unsupported. Report the spread of mean depths on supported phases and whether the two depth conventions change support. Require overlap rather than relying on nearest assignment."
+  ],
+  "results": [
+    "For 16 idealized tidal phases on every grid, both slough points lacked connected support. Both pier points were wet in every phase.",
+    "At San Francisco, hydraulic depth changed from 5.58 to 4.54 m across resolutions. At Alameda it changed from 6.66 to 8.06 m.",
+    "The original San Francisco source-node depth interpolated to 4.25 m, compared with the original hydraulic value of 5.58 m. No depth was selected by minimizing a thermometer miss."
+  ],
+  "limitations": [
+    "The spatially uniform tide is a geometric probe. The source convention, reference surface, storage and any intervening berm all limit the meaning of the point calculation.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "A missing triangle cannot be restored solely by adding a vertical water level. The depth fields also differ from a measured mixed-layer depth.",
+  "prediction": "The static sensitivity identifies a representation gap. It does not measure tide or temperature forecast skill.",
+  "decision": "Investigate the branch geography independently of the thermometer time series.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Investigate the branch geography independently of the thermometer time series."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_shoreheat_20261229/shoreheat-datum-plan.md"
+    },
+    {
+      "label": "Alviso sensor and weather experiment",
+      "path": "tools/validation/bay_seasons_20261229/review.json"
+    },
+    {
+      "label": "Alviso geometry and summer experiment",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "Bay inlet shapes and baseline meshes",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_shoreheat_20261229/README.md"
+    },
+    {
+      "label": "heat_geometry.py",
+      "path": "tools/validation/bay_shoreheat_20261229/heat_geometry.py"
+    },
+    {
+      "label": "geometry.json",
+      "path": "tools/validation/bay_shoreheat_20261229/geometry.json"
+    },
+    {
+      "label": "geometry.sha256",
+      "path": "tools/validation/bay_shoreheat_20261229/geometry.sha256"
+    },
+    {
+      "label": "observations.md",
+      "path": "tools/validation/bay_shoreheat_20261229/observations.md"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_shoreheat_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_shoreheat_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_shoreheat_20261229/checks.txt"
+    }
+  ]
+}

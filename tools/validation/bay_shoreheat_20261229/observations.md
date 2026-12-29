@@ -1,0 +1,19 @@
+# What is visible at the four thermometers?
+
+## Two slough locations
+
+We inspected the original-colour and map panels for the two requested areas. These are 3.6 km squares with a 3 m grid around each registered USGS coordinate. The source is [USDA National Agriculture Imagery Program 2022, distributed by the California Department of Fish and Wildlife](https://catalog.data.gov/dataset/naip-2022-4-band-60cm-california-c05ed), CC BY. The 60 cm four-band product was sampled by nearest neighbour. The [queries](aerial.json) and [receipts](images.json) retain geographic extents and hashes. Both tile indexes identify 19 May and 8 September 2022 as possible acquisition dates. The actual pixel dates and tide stages are unknown.
+
+**Alviso Slough, 11169750.** The point sits beside the edge of a gently turning watercourse. Embankments and separate ponds lie on both sides. The mapped shoreline puts the exact coordinate outside its polygon. Within 15 m, 43% of pixels are mapped as water and 59% pass the central spectral screen. The nearest connected triangle is 50 m away, and 94% of samples on the straight line to it fall in mapped water. A distinct vertical mosaic seam is visible west of the probe. The bank uncertainty and unknown probe offset preclude shifting the station to fit the model.
+
+**A8 feeder, 372525121584701.** The ring marking this position lies by a narrow link at the eastern margin of a broad green pond, next to a dike and the slough through the developed area. The channel toward the Bay turns east, then north and northwest around the settlement. A direct move to the nearest connected model cell runs across an embanked pond margin. Only 19% of that line falls in mapped water and 24% passes the central spectral screen. Within 15 m of the instrument, 71% of pixels are mapped water and 86% pass the central screen. The direct line should not be used as the flow path.
+
+Five different [pixel masks](corridor.json) connected the feeder neighbourhood to the model footprint without filling gaps. The agreement mask reached the mesh over 987 m on cardinal moves. Giving preference to pixels farther from shore produced 993 m with median pixel clearance near 11 m, but with a minimum of just one 3 m pixel. Narrow crossings, vegetation, roof reflections and unresolved control structures can all influence this apparent route. The shortwave screen labels some buildings and vegetation as water. A dark pond can fail it. No hydraulic connection through the A8 structure is asserted.
+
+The [published instrument context](../bay_alviso_20261229/README.md) places the near-bed probes on the slough side. It also explains why a pond with only a single intake would have an inconsistent water budget. No bed profile, gate opening, release coordinate or transport law was inferred from brightness.
+
+## Two pier locations
+
+NOAA describes [San Francisco](https://www.tidesandcurrents.noaa.gov/stationhome.html?id=9414290) at the Golden Gate and a [pier complex at Alameda](https://tidesandcurrents.noaa.gov/benchmarks/9414750.html). The [station metadata](clock.json) gives the historical files' coordinates. All 16 idealized tide phases kept the points in a marine-connected triangle in every tested mesh and both depth fields. Refinement changed hydraulic depths by over a metre. The present-day station listing is not evidence of the exact water sensor height in 2016 or 2017. Its December 2026 San Francisco temperature caution does not identify a historical fault in these two sampled periods. NOAA describes [the temperature flags](https://api.tidesandcurrents.noaa.gov/api/prod/responseHelp.html). All flagged bins in the tested periods were also blank.
+
+These geometry checks are distinct from the thermometer forecast. The latter fits the point readings at the true locations and does not sample a displaced hydrodynamic cell.

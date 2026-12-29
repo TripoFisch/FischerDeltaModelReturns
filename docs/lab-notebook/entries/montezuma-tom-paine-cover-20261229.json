@@ -1,0 +1,92 @@
+{
+  "id": "montezuma-tom-paine-cover-20261229",
+  "title": "Is vegetation uniform along Tom Paine Slough?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Two DWR drone surveys specifically targeted aquatic vegetation, but no image tiles arrived. The survey metadata alone cannot show where plants obstruct the slough.",
+  "results": [
+    "DWR published survey descriptions for November 22, 2021 and November 9, 2023. The listed ground resolution is approximately 1.4 and 1.5 cm respectively. The imagery covers a flight line along Tom Paine. Neither description identified external ground control.",
+    "Both metadata requests succeeded. Six 0.5 m image requests in the DWR channel projection timed out. A second attempt used the service’s native UTM projection and smaller 300 m squares. All four requests also timed out.",
+    "No sampled axis or off-axis position had a usable pair. There is no measured green fraction or rank contrast. The zero valid contrasts represent missing coverage."
+  ],
+  "physics": "The agency flight descriptions support the existence of relevant photography. They do not establish plant coverage, depth or site resistance.",
+  "prediction": "No model or gauge score was inspected for this comparison.",
+  "decision": "Withhold the drone interpretation. Use independently available agricultural imagery and a separate satellite scene in a new registered study.",
+  "physics_verdict": "withheld",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The archived URLs and metadata succeeded, but both image export methods timed out. Preserved the null result and moved the alternate source to a separate question."
+    }
+  ],
+  "question": "Do the same reaches look different in two independent autumn drone surveys?",
+  "method": [
+    "Sample center and lateral profiles at fixed distances from the DWR axes. Check three thresholds, missing or dark pixels and consistency between years."
+  ],
+  "measured": [
+    "Visible green fraction, coverage, between-reach variation and position sensitivity. No gauge score enters this test."
+  ],
+  "limitations": [
+    "RGB imagery can miss submerged plants and confuse banks and water. It cannot establish seasonal roughness in 2026."
+  ],
+  "reproduction": [
+    "Run tp_cover_fetch.py and tp_cover_native.py to request bounded DWR imagery and record the returned hashes or missing responses. Run tp_cover_scan.py offline to audit coverage. Server availability may change. The receipt summaries retain the two source links and credit Michael Baldwin, P.E., DWR NCRO, without republishing raw tiles."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-cover-plan.md"
+    },
+    {
+      "label": "Earlier geometry",
+      "path": "tools/validation/bay_montezuma_20261229/tp-map.md"
+    },
+    {
+      "label": "Stage model",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-hydraulics-plan.md"
+    },
+    {
+      "label": "tp cover fetch.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_cover_fetch.py"
+    },
+    {
+      "label": "tp cover native.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_cover_native.py"
+    },
+    {
+      "label": "tp cover scan.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_cover_scan.py"
+    },
+    {
+      "label": "tp cover fetch.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-cover-fetch.json"
+    },
+    {
+      "label": "tp cover native.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-cover-native.json"
+    },
+    {
+      "label": "tp cover checks.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-cover-checks.json"
+    },
+    {
+      "label": "fetch labels.py",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_labels.py"
+    },
+    {
+      "label": "axis profile.py",
+      "path": "tools/validation/bay_montezuma_20261229/axis_profile.py"
+    },
+    {
+      "label": "axis dwr.py",
+      "path": "tools/validation/bay_montezuma_20261229/axis_dwr.py"
+    }
+  ]
+}

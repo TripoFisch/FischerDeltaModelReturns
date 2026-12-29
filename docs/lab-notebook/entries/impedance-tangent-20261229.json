@@ -1,0 +1,95 @@
+{
+  "id": "impedance-tangent-20261229",
+  "title": "Can turning along the river mouth ease the strain in its surrounding water?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Combining a turn parallel to the opening with an interior correction met all gradient checks, with one launch exception.",
+  "question": "Do launch and continuity survive if velocities are allowed to turn parallel to the opening, preserving the full target normal speed?",
+  "method": [
+    "At the same 12 endpoints keep the assigned normal component but add a free speed parallel to each mouth. Where more than one normal is assigned, freeze the endpoint. Recompute the same rounded sixth-degree edge shape at every touched triangle, which must preserve the old midpoint and integrated transport on every adjacent edge and the exact prescribed mouth normal. Independently check those properties.",
+    "Over the common time-specific triangular patch, repeatedly project the worst ratio above 1.90 onto its local linear supporting plane. Use both the original points and a 40-division triangular grid. Permit up to 200 projections per time and return the best iterate including zero. Cap each tangential change at the magnitude of that endpoint's original shift. Try a separate unrestricted projection if bounded movement is insufficient. Recheck survivors on an 80-division grid, all native launch points, the dynamic offset and the old closure and speed checks.",
+    "As a distinct alternative, jointly vary the same bounded tangent speeds and the interior-only bubbles from the previous study, minimizing the same peak and retaining the best iterate. All coefficients must be solved using the current time alone. Reserve the mixed forcing on three geometries as transfer for any complete solution."
+  ],
+  "measured": [
+    "Use the unchanged gradient ratio ≤2 and 1.10 maximum speed test. Require the previous launch, closure and transport tests too. Reject any failure. A stopped projection without a feasible solution is inconclusive about other shapes."
+  ],
+  "results": [
+    "Bounded and unrestricted turning on their own peaked at 2.123 times the old gradient. Joint turning with interior freedom passed at 1.951 on the independent 80-division grid in development.",
+    "The joint alternative passed all gates on the shoreline-refined and full grids. On the stronger original mesh it passed gradient on the 40-division lattice but failed launch direction once at channel 464, opening 27, row 148.",
+    "The independent 80-division grid was reserved for passing alternatives. It was not examined in that one failed case."
+  ],
+  "limitations": [
+    "Changing the velocity parallel to an opening may affect later trajectories. This is a numerical test with no observed local velocity field and no bank-friction or turbulence closure.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "Changing both shared and interior velocity components provides freedom to suppress a local gradient without changing through-flow.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Preserve the sign failure. Test the distance from the mapped axis to the launch independently of the chosen instantaneous velocity shape.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Preserve the sign failure. Test the distance from the mapped axis to the launch independently of the chosen instantaneous velocity shape."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-tangent-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "turn_control.py",
+      "path": "tools/validation/bay_impedance_20261229/turn_control.py"
+    },
+    {
+      "label": "tangent.json",
+      "path": "tools/validation/bay_impedance_20261229/tangent.json"
+    },
+    {
+      "label": "tangent.sha256",
+      "path": "tools/validation/bay_impedance_20261229/tangent.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

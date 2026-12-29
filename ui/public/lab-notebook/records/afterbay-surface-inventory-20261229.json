@@ -1,0 +1,132 @@
+{
+  "id": "afterbay-surface-inventory-20261229",
+  "title": "Which thermal satellite images show the Afterbay during the forecast seasons?",
+  "date": "2026-12-29",
+  "phase": "Afterbay thermal satellite check",
+  "status": "completed",
+  "summary": "Fifteen public thermal scenes cover the study box before local water quality screening.",
+  "question": "Can small public thermal scenes identify actual surface conditions near the reservoir release?",
+  "method": [
+    "Query the Microsoft Planetary Computer Landsat Collection 2 Level 2 catalog for May 15 through July 28 in each of five eligible years. Retain Tier 1 daytime Level 2 science products from Landsat 8 or 9 covering the study box. For each of three 25-day windows select the lowest scene cloud cover, breaking ties by proximity to the midpoint and then item ID. Freeze scene choice before surface inspection. Preserve provenance, acquisition and known processing time, cloud, scale and quality references. Stop on service restrictions or any rate limit."
+  ],
+  "measured": [
+    "Collect no more than 15 small spatial windows and retain no signed access query strings. Preserve partial coverage, source limits and any failures. Do not treat missing images as absence of warm water."
+  ],
+  "results": [
+    "Among 100 candidate catalog entries, 39 passed the platform, processing and full-footprint checks. All fifteen 25-day periods have a selected image.",
+    "A total of 180 byte ranges supplied 17,219,909 bytes of image blocks and headers. Only three local bands per scene were retained. The sensor and processing identifiers remain explicit."
+  ],
+  "limitations": [
+    "Historical skin-temperature survey of Thermalito Afterbay only. Up to 15 small Landsat Level 2 windows over 2021, 2022, 2023, 2024 and 2026. No 2025, credentials, paid access, USGS API or operating changes. The U.S. Geological Survey supplies public Landsat data through the Microsoft Planetary Computer. Preserve stable unsigned identifiers only. Use earlier DWR thermometer and release archives. Local geometry, bathymetry, channel depth and release temperatures remain distinct questions.",
+    "Warm-season daytime overpasses. The site is an approximate point below the dam. Water classifications, thermometer location and the heat carried by the release are separate uncertainties. No operational change."
+  ],
+  "reproduction": [
+    "Verify the study with python -B verify_final.py public. Use the archived inputs and exact offline replay instructions in reproduce.md for the numerical comparison."
+  ],
+  "physics": "An image can cover a site and still leave no usable measurement at that site. Clouds, uncertainty and the amount of resolvable water must be checked independently.",
+  "prediction": "Scene availability does not establish a day-ahead forecast or a complete summer record.",
+  "decision": "Use the frozen selection only. Do not substitute clearer local pixels from other dates after inspection.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_surface_20261229/inventory-plan.md"
+    },
+    {
+      "label": "Release accounting and station geometry",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Earlier outlet thermometer",
+      "path": "tools/validation/bay_afterbay_history_20261229/README.md"
+    },
+    {
+      "label": "Missing warm periods",
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/catalog.json",
+      "label": "Catalog responses and exclusions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/geometry.json",
+      "label": "Connected water summary"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/lt_catalog.py",
+      "label": "Bounded public catalog"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/lt_select.py",
+      "label": "Cloud and footprint ranking"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/lt_fetch.py",
+      "label": "Public imagery windows"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/lt_mask.py",
+      "label": "Water support"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/lt_surface.py",
+      "label": "Surface thermal analysis"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/lt_gauges.py",
+      "label": "Gauge alignment and timing"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/scenes.json",
+      "label": "Chosen products"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_surface_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

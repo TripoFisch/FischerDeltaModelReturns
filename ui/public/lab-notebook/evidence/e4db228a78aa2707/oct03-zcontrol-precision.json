@@ -1,0 +1,120 @@
+{
+ "reference": "nbase",
+ "identical": {
+  "stations": {
+   "source": "1db8a1f48e168adfd9b120a92733fb41440dfd30ab19b9d5fb4fe3f9821415f6",
+   "repeat": "1db8a1f48e168adfd9b120a92733fb41440dfd30ab19b9d5fb4fe3f9821415f6",
+   "columns": [
+    "y",
+    "t",
+    "ends",
+    "volume",
+    "old",
+    "liberty",
+    "ports"
+   ]
+  },
+  "-checks": {
+   "source": "325f0adf1742b4acc9f10d720951d0f98fad2672ef358e2c300568c1685214c0",
+   "repeat": "325f0adf1742b4acc9f10d720951d0f98fad2672ef358e2c300568c1685214c0",
+   "columns": [
+    "t",
+    "ec",
+    "own"
+   ]
+  },
+  "-history": {
+   "source": "e7c8ab1f7f42772db7b91bd9bbeb86f87fc4d3fddfe5973c09e93a5c4e16f55d",
+   "repeat": "e7c8ab1f7f42772db7b91bd9bbeb86f87fc4d3fddfe5973c09e93a5c4e16f55d",
+   "columns": [
+    "heads",
+    "raw",
+    "startc",
+    "startcn",
+    "startcp",
+    "startv",
+    "warmc",
+    "warmcn",
+    "warmcp",
+    "warmv",
+    "updatedc",
+    "updatedcn",
+    "updatedcp",
+    "updatedv",
+    "endc",
+    "endcn",
+    "endcp",
+    "endv",
+    "tp_flow",
+    "tp_volume",
+    "reach_flow",
+    "reach_volume",
+    "local_flow",
+    "local_volume",
+    "cell_columns"
+   ]
+  }
+ },
+ "raw": "101f78e30cbf695e32a9e966a4d7f369e2f599f921e3a8b9852955a0cf4ba415",
+ "branches": [
+  [
+   4423,
+   2
+  ],
+  [
+   4712,
+   2
+  ]
+ ],
+ "balances": {
+  "native": {
+   "traffic_m3": 3914825.6084471224,
+   "summed_m3": 0.00033138519331465943,
+   "signed_m3": 0.00033136769135921895,
+   "absolute_ppm": 8.46487753118864e-05,
+   "net_ppm": 8.464430462603957e-05,
+   "peak": 2.7944919906985888e-06,
+   "step": 18,
+   "passed": true
+  },
+  "packed": {
+   "traffic_m3": 3914825.604119897,
+   "summed_m3": 5.091246485710144,
+   "signed_m3": -0.005583405494689941,
+   "absolute_ppm": 1.3005040327600292,
+   "net_ppm": -0.001426220746286644,
+   "peak": 0.003843069076538086,
+   "step": 4964,
+   "passed": false
+  },
+  "packed_storage": {
+   "traffic_m3": 3914825.6084471224,
+   "summed_m3": 5.090405470565519,
+   "signed_m3": 0.0009178122288346913,
+   "absolute_ppm": 1.3002892030699442,
+   "net_ppm": 0.00023444523987334293,
+   "peak": 0.003839524539174022,
+   "step": 4964,
+   "passed": false
+  },
+  "packed_flow": {
+   "traffic_m3": 3914825.604119897,
+   "summed_m3": 0.06633819818307529,
+   "signed_m3": -0.006169850032165414,
+   "absolute_ppm": 0.016945377621230964,
+   "net_ppm": -0.0015760216816995288,
+   "peak": 4.9488760851090774e-05,
+   "step": 3439,
+   "passed": true
+  }
+ },
+ "removed_fractions": {
+  "flow": 0.00016519920839772861,
+  "storage": 0.9870343913252335
+ },
+ "quantization": true,
+ "files": {
+  "zcontrol": "f276f992ff2c5f4432b10eb559c190388331f7ec276cde9b24bd00d147e1b3f0",
+  "nbase": "60e925c5389bb616dae15b7c39f1f97fccfa5a4bb69869444a70bcc420ec158e"
+ }
+}

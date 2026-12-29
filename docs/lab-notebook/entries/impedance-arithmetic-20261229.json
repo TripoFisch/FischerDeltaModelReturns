@@ -1,0 +1,107 @@
+{
+  "id": "impedance-arithmetic-20261229",
+  "title": "Do two budget flags come from the velocity or the summation precision?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The two strict budget failures disappear when both stored velocities are widened before their sum.",
+  "question": "Why do the native whole-batch totals miss two strict tolerances while the independent recomputation passed the same 506 stored fields?",
+  "method": [
+    "Read the exact archived float32 output from the original 506 mixed-tide cases. The whole-batch primary result shows two stricter-than-release budget misses in both candidates. Keep them as failed controls. Recompute each discharge in three ways without any new optimization. First use the current edge reader. Second promote both original float32 velocity endpoints to float64 before the addition. Third independently sum scalar endpoint products in native Python double precision with math.fsum. Do this on the complete exercise across all mesh resolutions including the original development forcing.",
+    "Separate representation and integration. On the exact failing contact rows evaluate a fresh native direct correction and the trial iterative correction. Record the current and widened sums, true source target, signed miss, row, contact, edge count, section area, whether the solver actually used the fallback, and velocities after publication. Keep whole-step and activation clocks fixed. Test whether widening changes the prescribed target, nominal velocity, or only the audit arithmetic.",
+    "Finally challenge the arithmetic repair on a mixed-scale positive and negative synthetic section with known endpoint values that are exactly representable as float32. Both sides must widen before their sum. Compare a second independent alternative, evaluating half contributions separately before summation, to the same scalar reference."
+  ],
+  "measured": [
+    "All published velocity values must be unchanged and all archived masks preserved. Require the two wide formulas to agree with the scalar reference within 0.00000001 m³/s and all previously registered discharge thresholds to pass without changing tolerance. Keep the primary whole-batch failure separate. Do not revise the installed reader."
+  ],
+  "results": [
+    "Both methods failed at older contact 13, rows 98 and 404. Signed differences of −0.000118 and −0.000120 m³/s shrank to about −0.000024 and −0.000022 m³/s using the same stored fields.",
+    "Double endpoint addition, separate endpoint products and an independent compensated scalar sum all passed 23,622 strict section checks. Even the original arithmetic passed every release tolerance.",
+    "Four compact endpoint witnesses preserve the 42 individual edges at all 762 grid-times and reproduce the original flagged locations."
+  ],
+  "limitations": [
+    "Extending arithmetic precision cannot create a measurement more precise than field hardware. This test concerns the internal model audit only.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "The single-precision addition happens before the multiplication by the physical area. The velocity field was unchanged in these recalculations.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Retain wider section integration for a separate software review. The original failed whole-call result stands.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retain wider section integration for a separate software review. The original failed whole-call result stands."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-arithmetic-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "audit_width.py",
+      "path": "tools/validation/bay_impedance_20261229/audit_width.py"
+    },
+    {
+      "label": "arithmetic.json",
+      "path": "tools/validation/bay_impedance_20261229/arithmetic.json"
+    },
+    {
+      "label": "arithmetic.sha256",
+      "path": "tools/validation/bay_impedance_20261229/arithmetic.sha256"
+    },
+    {
+      "label": "evidence.json",
+      "path": "tools/validation/bay_impedance_20261229/evidence.json"
+    },
+    {
+      "label": "witness.py",
+      "path": "tools/validation/bay_impedance_20261229/witness.py"
+    },
+    {
+      "label": "Private research archive identity",
+      "path": "tools/validation/bay_impedance_20261229/bundle.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

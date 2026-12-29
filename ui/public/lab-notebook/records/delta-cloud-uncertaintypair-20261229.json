@@ -1,0 +1,622 @@
+{
+  "id": "delta-cloud-uncertaintypair-20261229",
+  "title": "Does a small overall benefit transfer across days and held-out meters after input uncertainty?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The small numerical gain persists against the earlier explicit calculation subjected to the very same input change.",
+  "question": "The same issues provide both reference and sensitivity trials. Treating each timestamp as independent would hide systematic deterioration.",
+  "method": [
+    "Compare each shifted initialization with both the release and the previously computed explicit-clock sensitivity. Decompose signed and centered errors, count the maximum tail and omitted-meter losses, preserve every failed stress and the disjoint September test. Use fixed release eligibility. Do not transmute a numerical clock into an improved physical process. Report number of internal operations."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "For the two-thirds method, 136 of 233 full station-starts improved under each of seven matched perturbations. The mean reduction across perturbations was 0.60 µS/cm, with maximum same-input loss 0.42%.",
+    "The 48 excluded-station records improved in 35 cases on each variant. Their average reduction was 1.47 µS/cm and the largest relative increase was 0.27%. The centered and analytic alternatives reduced this group's mean by 0.85 and 1.35.",
+    "For the nominal two-thirds arm the mean squared bias term fell 1,903 (µS/cm)² and the centered term rose 21.5. September 18 remained separate. Its comparison used the same new clock, without reusing these input perturbations as extra dates."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. September 18 has already been used by earlier experiments. It is disjoint from the main six, with no matched DSM2 comparison supplied here."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Exclusion applies to adjustment of the physical starting field. It does not imply that every source, gauge or boundary was independently measured.",
+  "prediction": "A consistent mean gain on common support is preferable to a single local result. Most advantages remain small in relation to individual errors.",
+  "decision": "Preserve these controls and require a consistent warmup with an independently reconstructed earlier week.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-uncertaintypair-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "mechanism checks",
+      "path": "tools/validation/bay_reaches_20261229/mechanism-checks.md"
+    },
+    {
+      "label": "branch metrics",
+      "path": "tools/validation/bay_reaches_20261229/branch_metrics.py"
+    },
+    {
+      "label": "input shifts rms",
+      "path": "tools/validation/bay_reaches_20261229/input-shifts-rms.csv"
+    },
+    {
+      "label": "pairclock",
+      "path": "tools/validation/bay_reaches_20261229/pairclock.py"
+    },
+    {
+      "label": "shift pairs",
+      "path": "tools/validation/bay_reaches_20261229/shift_pairs.py"
+    },
+    {
+      "label": "shift pairs",
+      "path": "tools/validation/bay_reaches_20261229/shift-pairs.csv"
+    },
+    {
+      "label": "restart audit",
+      "path": "tools/validation/bay_reaches_20261229/restart-audit.csv"
+    },
+    {
+      "label": "exchange restart",
+      "path": "tools/validation/bay_reaches_20261229/exchange_restart.py"
+    },
+    {
+      "label": "clock uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/clock_uncertainty.py"
+    },
+    {
+      "label": "passage",
+      "path": "tools/validation/bay_reaches_20261229/passage.py"
+    },
+    {
+      "label": "stability",
+      "path": "tools/validation/bay_reaches_20261229/stability.py"
+    },
+    {
+      "label": "twotides",
+      "path": "tools/validation/bay_reaches_20261229/twotides.py"
+    },
+    {
+      "label": "september medtwothirds forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medtwothirds-forecast.json"
+    },
+    {
+      "label": "september tides summary",
+      "path": "tools/validation/bay_reaches_20261229/september-tides-summary.csv"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "centralshift timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/centralshift-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-extended.csv"
+    },
+    {
+      "label": "strongshift timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/strongshift-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-extended.csv"
+    },
+    {
+      "label": "analyticshift timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/analyticshift-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-extended.csv"
+    },
+    {
+      "label": "marshrob timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-verification.csv"
+    },
+    {
+      "label": "oct18 centralref clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-centralref-clock.json"
+    },
+    {
+      "label": "oct18 centralup clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-centralup-clock.json"
+    },
+    {
+      "label": "oct18 centrallow clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-centrallow-clock.json"
+    },
+    {
+      "label": "oct18 centralfast clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-centralfast-clock.json"
+    },
+    {
+      "label": "oct18 centralslow clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-centralslow-clock.json"
+    },
+    {
+      "label": "oct18 centralmap clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-centralmap-clock.json"
+    },
+    {
+      "label": "oct18 centralswap clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-centralswap-clock.json"
+    },
+    {
+      "label": "oct18 centralanti clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-centralanti-clock.json"
+    },
+    {
+      "label": "oct18 strongref clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-strongref-clock.json"
+    },
+    {
+      "label": "oct18 strongup clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-strongup-clock.json"
+    },
+    {
+      "label": "oct18 stronglow clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-stronglow-clock.json"
+    },
+    {
+      "label": "oct18 strongfast clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-strongfast-clock.json"
+    },
+    {
+      "label": "oct18 strongslow clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-strongslow-clock.json"
+    },
+    {
+      "label": "oct18 strongmap clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-strongmap-clock.json"
+    },
+    {
+      "label": "oct18 strongswap clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-strongswap-clock.json"
+    },
+    {
+      "label": "oct18 stronganti clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-stronganti-clock.json"
+    },
+    {
+      "label": "oct18 analyticref clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-analyticref-clock.json"
+    },
+    {
+      "label": "oct18 analyticup clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-analyticup-clock.json"
+    },
+    {
+      "label": "oct18 analyticlow clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-analyticlow-clock.json"
+    },
+    {
+      "label": "oct18 analyticfast clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-analyticfast-clock.json"
+    },
+    {
+      "label": "oct18 analyticslow clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-analyticslow-clock.json"
+    },
+    {
+      "label": "oct18 analyticmap clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-analyticmap-clock.json"
+    },
+    {
+      "label": "oct18 analyticswap clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-analyticswap-clock.json"
+    },
+    {
+      "label": "oct18 analyticanti clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-analyticanti-clock.json"
+    },
+    {
+      "label": "nov02 centralref clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-centralref-clock.json"
+    },
+    {
+      "label": "nov02 centralup clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-centralup-clock.json"
+    },
+    {
+      "label": "nov02 centrallow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-centrallow-clock.json"
+    },
+    {
+      "label": "nov02 centralfast clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-centralfast-clock.json"
+    },
+    {
+      "label": "nov02 centralslow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-centralslow-clock.json"
+    },
+    {
+      "label": "nov02 centralmap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-centralmap-clock.json"
+    },
+    {
+      "label": "nov02 centralswap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-centralswap-clock.json"
+    },
+    {
+      "label": "nov02 centralanti clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-centralanti-clock.json"
+    },
+    {
+      "label": "nov02 strongref clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-strongref-clock.json"
+    },
+    {
+      "label": "nov02 strongup clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-strongup-clock.json"
+    },
+    {
+      "label": "nov02 stronglow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-stronglow-clock.json"
+    },
+    {
+      "label": "nov02 strongfast clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-strongfast-clock.json"
+    },
+    {
+      "label": "nov02 strongslow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-strongslow-clock.json"
+    },
+    {
+      "label": "nov02 strongmap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-strongmap-clock.json"
+    },
+    {
+      "label": "nov02 strongswap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-strongswap-clock.json"
+    },
+    {
+      "label": "nov02 stronganti clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-stronganti-clock.json"
+    },
+    {
+      "label": "nov02 analyticref clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-analyticref-clock.json"
+    },
+    {
+      "label": "nov02 analyticup clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-analyticup-clock.json"
+    },
+    {
+      "label": "nov02 analyticlow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-analyticlow-clock.json"
+    },
+    {
+      "label": "nov02 analyticfast clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-analyticfast-clock.json"
+    },
+    {
+      "label": "nov02 analyticslow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-analyticslow-clock.json"
+    },
+    {
+      "label": "nov02 analyticmap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-analyticmap-clock.json"
+    },
+    {
+      "label": "nov02 analyticswap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-analyticswap-clock.json"
+    },
+    {
+      "label": "nov02 analyticanti clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-analyticanti-clock.json"
+    },
+    {
+      "label": "nov19 centralref clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-centralref-clock.json"
+    },
+    {
+      "label": "nov19 centralup clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-centralup-clock.json"
+    },
+    {
+      "label": "nov19 centrallow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-centrallow-clock.json"
+    },
+    {
+      "label": "nov19 centralfast clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-centralfast-clock.json"
+    },
+    {
+      "label": "nov19 centralslow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-centralslow-clock.json"
+    },
+    {
+      "label": "nov19 centralmap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-centralmap-clock.json"
+    },
+    {
+      "label": "nov19 centralswap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-centralswap-clock.json"
+    },
+    {
+      "label": "nov19 centralanti clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-centralanti-clock.json"
+    },
+    {
+      "label": "nov19 strongref clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-strongref-clock.json"
+    },
+    {
+      "label": "nov19 strongup clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-strongup-clock.json"
+    },
+    {
+      "label": "nov19 stronglow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-stronglow-clock.json"
+    },
+    {
+      "label": "nov19 strongfast clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-strongfast-clock.json"
+    },
+    {
+      "label": "nov19 strongslow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-strongslow-clock.json"
+    },
+    {
+      "label": "nov19 strongmap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-strongmap-clock.json"
+    },
+    {
+      "label": "nov19 strongswap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-strongswap-clock.json"
+    },
+    {
+      "label": "nov19 stronganti clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-stronganti-clock.json"
+    },
+    {
+      "label": "nov19 analyticref clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-analyticref-clock.json"
+    },
+    {
+      "label": "nov19 analyticup clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-analyticup-clock.json"
+    },
+    {
+      "label": "nov19 analyticlow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-analyticlow-clock.json"
+    },
+    {
+      "label": "nov19 analyticfast clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-analyticfast-clock.json"
+    },
+    {
+      "label": "nov19 analyticslow clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-analyticslow-clock.json"
+    },
+    {
+      "label": "nov19 analyticmap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-analyticmap-clock.json"
+    },
+    {
+      "label": "nov19 analyticswap clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-analyticswap-clock.json"
+    },
+    {
+      "label": "nov19 analyticanti clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-analyticanti-clock.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "afterbay-recovery-kernel-20261229",
+  "title": "Can a travel-time response reproduce the measured-volume reservoir calculation?",
+  "date": "2026-12-29",
+  "phase": "Heat loss and recovery at the Afterbay",
+  "status": "completed",
+  "summary": "The physical water-age calculation recovered the earlier time-stepping solution as the steps shortened.",
+  "question": "Is the contribution from different water ages equivalent to the earlier serial-basin heat budget when flow is fixed?",
+  "method": [
+    "Derive the kernel for a unit atmospheric change using the probability a released parcel was still in the reservoir at each earlier lag. Use a mixed volume and two successive mixed volumes with one third of storage in the first pool. Integrate triangular daily weights, confirm the constant-input limit and compare the continuous formulation with increasingly fine numerical steps."
+  ],
+  "measured": [
+    "Require nonnegative individual weights, causal support, analytic mass checks and convergence of the earlier reservoir balance toward the equivalent continuous result."
+  ],
+  "results": [
+    "For seven lifetime distributions and seven flow rates, steady gain differed from the analytic limit by at most 3.47 × 10⁻¹⁶. Every daily weight was nonnegative.",
+    "The two-basin discrepancy declined from 0.0816°C with eight steps per day to 0.00518°C with 128. The unsupported, sign and timing checks passed."
+  ],
+  "limitations": [
+    "Historical extension of the six earlier seasonal comparisons. Only weather information, branch temperatures, release and storage data known at forecast issue are available to the test. Dates and lower Feather outcomes have appeared in earlier work. No fresh dates, 2025, fitted reach constants or production changes. Release age, flow path and heat fluxes remain hypotheses.",
+    "The water-age response is exact only for the idealized constant flow and heat flux. Each thermal threshold indicates modeled habitat conditions. No fish or exposure response is inferred."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public to check the evidence. Follow reproduce.md for numerical calculations against the previous seasonal archives."
+  ],
+  "physics": "The two approaches describe the same linear release response for fixed flow.",
+  "prediction": "The numerical check does not establish the true travel time or flow path.",
+  "decision": "Keep the age calculation for physical comparisons.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_recovery_20261229/kernel-plan.md"
+    },
+    {
+      "label": "Previous transfer",
+      "path": "tools/validation/bay_afterbay_turnover_20261229/README.md"
+    },
+    {
+      "label": "Reservoir budget",
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md"
+    },
+    {
+      "label": "Two clocks and seasonal targets",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/synthetic.json",
+      "label": "Convergence and conservation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_source.py",
+      "label": "Matched dates and dependencies"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_kernel.py",
+      "label": "Causal water age response"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_tests.py",
+      "label": "Physical and forecast invariants"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_paths.py",
+      "label": "Transfer candidates"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_run.py",
+      "label": "Six-period comparison"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/results.json",
+      "label": "All gate decisions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

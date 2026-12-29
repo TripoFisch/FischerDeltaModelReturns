@@ -1,0 +1,111 @@
+{
+  "identity": "1b2b7d32b5d52361e0a8b11d5b6c9a52b4ef1888006d8eeac3fb33022b23f542",
+  "reference": {
+    "source": "a6a75032e7ed1d8dfeb3642425d52a4ad54ba984f22382d175461ec5a0459f92",
+    "n": 8429,
+    "start": 97,
+    "stop": 602,
+    "rows": 506,
+    "interval": 1,
+    "modes": {
+      "semi": {
+        "frequency": 0.00014051890500261054,
+        "real_power_w": {
+          "in": 317783561.48654705,
+          "loss": 274025498.0823837,
+          "export": 43758063.396570355,
+          "rotation": 1.1653451954236256e-09
+        },
+        "peak_volume_m3s": {
+          "west": 276541.8739738381,
+          "east": 22949.907418176095,
+          "source": 0.0,
+          "storage": 297331.2640042931
+        },
+        "velocity_max_ms": 3.2974215497439134,
+        "errors": {
+          "continuity": 2.7348636709046304e-10,
+          "domain": 2.0368705065135276e-11,
+          "momentum": 1.4856720261128774e-16,
+          "power": 2.389363962092817e-11,
+          "rotation": 3.6671034523381374e-18
+        }
+      },
+      "daily": {
+        "frequency": 7.292115730970143e-05,
+        "real_power_w": {
+          "in": 7104002.182172702,
+          "loss": 5250817.04224176,
+          "export": 1853185.1481394835,
+          "rotation": 3.2773588037066775e-11
+        },
+        "peak_volume_m3s": {
+          "west": 34853.47076845422,
+          "east": 4851.733516322215,
+          "source": 0.0,
+          "storage": 37421.28572359579
+        },
+        "velocity_max_ms": 0.66260740569119,
+        "errors": {
+          "continuity": 1.376981432466737e-09,
+          "domain": 1.3362961614085673e-10,
+          "momentum": 1.0155195182038267e-16,
+          "power": 1.1554812642808403e-09,
+          "rotation": 4.6133977944773056e-18
+        }
+      },
+      "pressure": {
+        "frequency": 1.4544410433286079e-05,
+        "real_power_w": {
+          "in": 1996837.3296638199,
+          "loss": 497615.0467945358,
+          "export": 1499222.2828692575,
+          "rotation": -1.8487235698902926e-18
+        },
+        "peak_volume_m3s": {
+          "west": 4507.42390092725,
+          "east": 4805.095003449206,
+          "source": 8015.632692128932,
+          "storage": 143.99536595239456
+        },
+        "velocity_max_ms": 0.3060803190424585,
+        "errors": {
+          "continuity": 2.3340544677650164e-14,
+          "domain": 4.40344319018449e-15,
+          "momentum": 9.181962706953861e-17,
+          "power": 1.3292366374685997e-14,
+          "rotation": 9.258258258831414e-25
+        },
+        "pressure_Pa": [
+          -1500.0,
+          -750.0
+        ],
+        "eta_domain_error_m3s": 9.518243356306371e-11
+      }
+    },
+    "state": {
+      "min_bed_depth_m": 1.0,
+      "min_h_m": -0.9061147191311814,
+      "dry_steps": 149,
+      "dry_nodes_max": 1215,
+      "shallow_steps": 163,
+      "shallow_nodes_max": 1480,
+      "stage_range_m": [
+        -1.9143913547276599,
+        1.8384243267267057
+      ],
+      "ambient_peak_ms": 3.833731461474282
+    },
+    "direct": {
+      "matched": 506,
+      "failures": {},
+      "batch": true,
+      "native_seconds": 20.327308552979957,
+      "total_seconds": 20.36582989699673
+    },
+    "private": {
+      "file": "hold-original.npz",
+      "sha256": "1f470fb105833ca50097b5bb2c1f64d598e418ba7f3e68062a035a9d36d7b372"
+    }
+  }
+}

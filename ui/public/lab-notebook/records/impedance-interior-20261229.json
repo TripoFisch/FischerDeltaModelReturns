@@ -1,0 +1,95 @@
+{
+  "id": "impedance-interior-20261229",
+  "title": "Can an internal velocity correction reduce the last excess shear without touching any edge?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A fixed boundary trace left excessive gradients after two separate interior corrections.",
+  "question": "Can operators over a triangle’s interior spread the remaining sixth-degree velocity gradients while keeping every agreed boundary and transfer location?",
+  "method": [
+    "After eliminating the discontinuities, the endpoint-smoothed sixth-degree trial still reached 2.29 times the old maximum slope on the 24-hour sample. Keep its exact boundary values and all prior edge checks. Give each affected triangle a local vector field made of its three barycentric coordinates multiplied together and multiplied by any scalar polynomial through degree two, separately in each component. This shape vanishes on every edge and its gradient vanishes at the three vertices. A vertex already above the limit is therefore a precise impossibility for this method.",
+    "Measure the peak ratio at all vertices and on a separate triangular lattice of 40 subdivisions. Keep every original point, including the nonuniform edge quadrature. Compare the least-squared gradient correction with a minimax alternative that visits the worst violation, takes a minimum-norm projection step on that supporting half-plane, and repeats. Use the target of 1.90 times the earlier patch maximum to leave a margin, step factor 1.10 and at most 200 corrections per time and triangle. No smoothing across incompatible interfaces. Do not alter a different triangle because one failed.",
+    "Require the original gradient, launch, continuity and volume checks again with unchanged tests. Keep the prescribed native release and dynamic offset. Check all three derivatives against directional differences. Use a second independent lattice of 80 subdivisions for surviving alternatives and include every changed time in the later candidate transfer if feasible. Record any blocked portion explicitly."
+  ],
+  "measured": [
+    "Reject any movement of the corrected edge, failure of the original velocity or sign tests, or within-patch peak-gradient factor over two on any checked control. A necessary vertex or boundary test can end an infeasible alternative early. Preserve the mathematical reason separately from numerical failure or iteration limits."
+  ],
+  "results": [
+    "At the three vertices the largest ratio was 1.039. On a grid with 40 subdivisions it reached 2.431 before changing the interior.",
+    "The energy-based correction reached 2.564. The half-plane projection met its local objective in two trials and exhausted 200 steps in ten. Its final ratio reached 5.528.",
+    "Neither alternative qualified for the finer mesh sampling or mixed forcing."
+  ],
+  "limitations": [
+    "A smooth field chosen by a minimax rule is a numerical representation. It cannot establish the actual shear at a physical opening. Dense lattice checks bound the samples, not the exact supremum.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "The corrector vanishes on every edge. It can change internal slopes and normal derivatives but cannot independently adjust the along-edge velocity.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Reject these two fixed-trace corrections. The iteration cap does not prove that all interior-only corrections are impossible.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject these two fixed-trace corrections. The iteration cap does not prove that all interior-only corrections are impossible."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-interior-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "inner_control.py",
+      "path": "tools/validation/bay_impedance_20261229/inner_control.py"
+    },
+    {
+      "label": "interior.json",
+      "path": "tools/validation/bay_impedance_20261229/interior.json"
+    },
+    {
+      "label": "interior.sha256",
+      "path": "tools/validation/bay_impedance_20261229/interior.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

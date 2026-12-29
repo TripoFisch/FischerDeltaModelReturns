@@ -1,0 +1,140 @@
+{
+  "id": "afterbay-heat-timing-20261229",
+  "title": "Did we reproduce the earlier forecast on the same dates?",
+  "date": "2026-12-29",
+  "phase": "Feather reservoir heat transport",
+  "status": "completed",
+  "summary": "The previous forecasts and the main issue clocks reproduced on all 117 starts.",
+  "question": "Can water, branch flows, storage and weather be aligned to the earlier forecast start without learning from later observations?",
+  "method": [
+    "Recreate the three existing summers and compare complete issue outputs with the earlier branch model. Test each input with later values masked, require matching archive clocks, count unsupported branch combinations and compare delayed and alternate summer timestamps."
+  ],
+  "measured": [
+    "Preserve the time checks, archive identity, common valid support and fallback behavior for every launch. Do not use any satellite measurement as a forecast input."
+  ],
+  "results": [
+    "There were 31, 39 and 37 eligible starting states among 39 starts per year in 2023, 2024 and 2026. The final day had additional restrictions where future projections were unavailable.",
+    "The comparison retained 1,638, 1,638 and 1,424 lower Feather station-days on 65, 65 and 64 distinct target dates respectively. The forecast inputs matched those reconstructed after removing later measurements."
+  ],
+  "limitations": [
+    "Historical forecast reconstruction using the earlier California release and temperature archives, NOAA GEFS control air and 39 launches in each of 2023, 2024 and 2026. Dates and known warm days have been studied. Satellite evidence informs the physical hypothesis only. No image, future reading, year-specific tuning, 2025 data or held-back date enters a predictor. The stations cannot establish actual storage geometry, exchange, inlet or discharge temperature, management action or animal response. Local research only.",
+    "Calibration and transfer dates were previously reviewed. Model storage and heat fluxes are idealized. A comparison on calendar days cannot verify real-time observation delivery, release depth or biological effects."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public to check the evidence. See reproduce.md for the offline numerical checks."
+  ],
+  "physics": "A temperature estimate for a branch is unstable at small discharge or when releases do not add to the recorded total.",
+  "prediction": "The timing test preserves the comparison's historical cutoff. It cannot establish what had actually arrived at a forecasting desk.",
+  "decision": "Retain the source checks and leave unsupported forecasts unchanged.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_heat_20261229/timing-plan.md"
+    },
+    {
+      "label": "Earlier one-pool test",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Surface measurements",
+      "path": "tools/validation/bay_afterbay_surface_20261229/README.md"
+    },
+    {
+      "label": "Weekly threshold audit",
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/starts-2023.json",
+      "label": "starts-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/starts-2024.json",
+      "label": "starts-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/starts-2026.json",
+      "label": "starts-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_source.py",
+      "label": "Issue-only river and forecast inputs"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_budget.py",
+      "label": "Energy budget"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_tests.py",
+      "label": "Synthetic invariants"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_model.py",
+      "label": "Reservoir alternatives"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_score.py",
+      "label": "Temperature and exposure scores"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_run.py",
+      "label": "Earlier selection and transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/selection.json",
+      "label": "2023 ranking"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/transfer.json",
+      "label": "Later checks"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

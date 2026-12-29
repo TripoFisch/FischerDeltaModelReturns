@@ -1,0 +1,98 @@
+{
+  "id": "shoreheat-corridor-20261229",
+  "title": "Is a straight snap to the nearest wet triangle plausible?",
+  "date": "2026-12-29",
+  "phase": "Water temperature from tidal creek to coastal inlet",
+  "status": "completed",
+  "summary": "The straight feeder-to-mesh line spends most of its length outside the mapped channel.",
+  "question": "Does an aerially continuous water route from each Alviso meter to the connected Bay mesh follow the same direction as the nearest wet triangle?",
+  "method": [
+    "For each of the two prior image windows, solve a four-neighbor shortest path through the three frozen water masks. Also test mapped shoreline alone and agreement between mapped shoreline and the central water mask. Begin at the nearest eligible pixel within 30 m of the station or report no support. End on the nearest reachable pixel in the full-grid wet footprint at zero level. Require positive depth above 0.1 m and connection to a marine open boundary.",
+    "Keep route length, direct projection distance, direction and bottleneck clearance. Use an alternative center-biased path minimizing length times one plus 25 m divided by distance to the nearest dry pixel. Keep the same four-neighbor adjacency and a separate eight-neighbor diagnostic for grid alignment. Do not connect across missing tiles or fill a dry gap. Evaluate the straight line to the prior nearest hydro point on each mask for the fraction beyond mapped water."
+  ],
+  "measured": [
+    "Do not create a new connection from proximity alone. A continuous candidate requires support across masks and a plausible bank-following route without an intervening barrier. If there is no agreement or bed information, retain the discrepancy and identify the missing field evidence."
+  ],
+  "results": [
+    "Only 19% of the 685 m direct line crosses mapped water. Spectral support varied from 20% to 26%. The main slough direct line had 94% mapped support.",
+    "All five four-neighbor masks connected the feeder neighborhood to the mesh over at least 981 m. The combined aerial and bank mask yielded 987 m, 993 m with a center preference and 797 m when diagonal moves were permitted.",
+    "Median clearance along the combined center-preferring path was nearly 11 m. A narrow part had just one 3 m pixel of clearance."
+  ],
+  "limitations": [
+    "The distance transform measures plan-view clearance. Neither it nor a continuous water photograph identifies navigability, clearance under crossings, gate openings or channel flow. A grid path gives a candidate corridor, not a definitive centerline.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Several masks identify a winding route, but a continuous surface appearance cannot establish an open bed or a working gate.",
+  "prediction": "The route comparison has no observed discharge or point-transport score.",
+  "decision": "Reject a direct snap at the feeder. Preserve the bend candidate for a hydraulic test with actual bed and gate evidence.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject a direct snap at the feeder. Preserve the bend candidate for a hydraulic test with actual bed and gate evidence."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_shoreheat_20261229/shoreheat-corridor-plan.md"
+    },
+    {
+      "label": "Alviso sensor and weather experiment",
+      "path": "tools/validation/bay_seasons_20261229/review.json"
+    },
+    {
+      "label": "Alviso geometry and summer experiment",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "Bay inlet shapes and baseline meshes",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_shoreheat_20261229/README.md"
+    },
+    {
+      "label": "shore_walk.py",
+      "path": "tools/validation/bay_shoreheat_20261229/shore_walk.py"
+    },
+    {
+      "label": "corridor.json",
+      "path": "tools/validation/bay_shoreheat_20261229/corridor.json"
+    },
+    {
+      "label": "geometry.json",
+      "path": "tools/validation/bay_shoreheat_20261229/geometry.json"
+    },
+    {
+      "label": "observations.md",
+      "path": "tools/validation/bay_shoreheat_20261229/observations.md"
+    },
+    {
+      "label": "images.json",
+      "path": "tools/validation/bay_shoreheat_20261229/images.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_shoreheat_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_shoreheat_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_shoreheat_20261229/checks.txt"
+    }
+  ]
+}

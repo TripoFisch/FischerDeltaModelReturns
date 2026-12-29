@@ -1,0 +1,105 @@
+{
+  "id": "marineheat-weather-20261229",
+  "title": "Can the archived summer air reproduce the published slough forecasts exactly?",
+  "date": "2026-12-29",
+  "phase": "Water temperature on a marine edge",
+  "status": "completed",
+  "summary": "The same retrospective summer weather reproduced the two published slough input series exactly.",
+  "question": "Can one historical control forecast provide consistent point forcing both near the Gate and inland?",
+  "method": [
+    "Use only the eight previously received NOAA GEFS retrospective control files for 15 and 29 July in 2016 and 2017. Reconfirm checksums and generation class. Re-extract 2 m fields at the two existing slough and two pier positions. Require exact agreement with the published Alviso air series, valid issue seconds, 96 monotonic lead times per station, bilinear and nearest spatial values, and the original 336 h cutoff.",
+    "Check prior temperature clocks through the published USGS July retrieval envelopes. Keep accepted, unique, approved, unqualified samples within 90 s of quarter hours. Reuse nominal quarter times for the Alviso summer control, with a separate true-time sensitivity. Other tests use the exact same sensor clock choices as in the prior study. Verify an exact replay of every earlier slough fit and key weather terms before considering new results."
+  ],
+  "measured": [
+    "Any failed weather clock, missing issue, unsupported station or failed reconstruction remains explicit. Exact same-source weather and reproduction of the prior local and air controls are required before seasonal scoring."
+  ],
+  "results": [
+    "Eight GEFSv12 archive parts supplied 96 forecast leads per launch through hour 336 at four locations. Every extracted 2 m series at the earlier two gauges matched the archived pairs.",
+    "The six scored slough cases reproduced the five historical water controls and the fortnight air response to within 10⁻⁹°C. On the actual instrument clock, the fortnight error changed from 0.730821 to 0.730804°C."
+  ],
+  "limitations": [
+    "GEFSv12 retrospective products were generated after the historical launches and use a different spatial resolution after day 10. Holding these dates fixed controls sampling without establishing the reliability of a historical issue.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The common weather source preserves forecast lead and avoids substituting observed future air.",
+  "prediction": "No real-time availability is established. The input fields were generated after the nominal launches.",
+  "decision": "Retain the matched source for historical comparison only.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retain the matched source for historical comparison only."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_marineheat_20261229/marineheat-weather-plan.md"
+    },
+    {
+      "label": "Previous pier and creek comparison",
+      "path": "tools/validation/bay_shoreheat_20261229/README.md"
+    },
+    {
+      "label": "Survey depths and geometric support",
+      "path": "tools/validation/bay_shoreheat_20261229/geometry.json"
+    },
+    {
+      "label": "Earlier summer temperature records",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "Preceding weather archive and fixed measurements",
+      "path": "tools/validation/bay_seasons_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_marineheat_20261229/README.md"
+    },
+    {
+      "label": "weather.json",
+      "path": "tools/validation/bay_marineheat_20261229/weather.json"
+    },
+    {
+      "label": "weather.sha256",
+      "path": "tools/validation/bay_marineheat_20261229/weather.sha256"
+    },
+    {
+      "label": "summer_air.py",
+      "path": "tools/validation/bay_marineheat_20261229/summer_air.py"
+    },
+    {
+      "label": "moorings.py",
+      "path": "tools/validation/bay_marineheat_20261229/moorings.py"
+    },
+    {
+      "label": "typed.json",
+      "path": "tools/validation/bay_marineheat_20261229/typed.json"
+    },
+    {
+      "label": "warm.json",
+      "path": "tools/validation/bay_marineheat_20261229/warm.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_marineheat_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_marineheat_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_marineheat_20261229/checks.txt"
+    }
+  ]
+}

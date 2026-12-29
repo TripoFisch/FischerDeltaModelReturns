@@ -1,0 +1,94 @@
+{
+  "id": "shoreheat-geometry-20261229",
+  "title": "Where does each coastal thermometer sit in the modeled water?",
+  "date": "2026-12-29",
+  "phase": "Water temperature from tidal creek to coastal inlet",
+  "status": "completed",
+  "summary": "The two NOAA pier locations have marine mesh support. Neither USGS slough location does.",
+  "question": "Do the station positions fall in a resolved tidal channel, a small side pool or a mesh gap, and is an air-only reservoir a physically credible comparison?",
+  "method": [
+    "Interrogate the archived survey-based 2021 coastal meshes at the published NOAA coordinates and the USGS donor locations. Use original triangles, node depths and tidal connectivity. Report the actual containing triangle or the nearest point on a wet triangle, phase-averaged local depth, and wetted fraction on a 250 m and a 1 km disk. Sample a regular lattice of 25 m spacing and repeat at 50 m. Keep different resolutions separate.",
+    "Use available earlier imagery if it covers the stations at suitable scale. Read public pier descriptions to distinguish a probe on a pier from the open channel. Preserve unsupported time and depth claims. Do not feed a nearest wet displacement into the thermometer scoring."
+  ],
+  "measured": [
+    "Compare local depths and support across grids. Do not treat a displacement over 250 m, tiny resolved fraction, or cross-grid disagreement in depth as proof of a representative water column. Mesh shape must remain explanatory and cannot tune temperatures."
+  ],
+  "results": [
+    "The two connected pier cells contained the reported coordinates on the original, shoreline-refined and full meshes.",
+    "Alviso Slough station 11169750 lay 50.36 m outside the connected mesh. Station 372525121584701 on the feeder lay 684.59 m away.",
+    "At the feeder, none of 317 samples within 250 m lay in model water. Mapped water covered about 28% of those samples."
+  ],
+  "limitations": [
+    "The survey and instrument clocks differ. A triangle depth represents bathymetry, not the effective heat capacity or the depth of a thermometer.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Proximity to a hydrographic edge does not establish horizontal support. The thermal model uses independent station histories.",
+  "prediction": "There is no evidence here for assigning a temperature observation to the nearest modeled cell.",
+  "decision": "Keep the true thermometer coordinates. Check individual waterway routes before proposing a hydraulic link.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the true thermometer coordinates. Check individual waterway routes before proposing a hydraulic link."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_shoreheat_20261229/shoreheat-geometry-plan.md"
+    },
+    {
+      "label": "Alviso sensor and weather experiment",
+      "path": "tools/validation/bay_seasons_20261229/review.json"
+    },
+    {
+      "label": "Alviso geometry and summer experiment",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "Bay inlet shapes and baseline meshes",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_shoreheat_20261229/README.md"
+    },
+    {
+      "label": "heat_geometry.py",
+      "path": "tools/validation/bay_shoreheat_20261229/heat_geometry.py"
+    },
+    {
+      "label": "geometry.json",
+      "path": "tools/validation/bay_shoreheat_20261229/geometry.json"
+    },
+    {
+      "label": "geometry.sha256",
+      "path": "tools/validation/bay_shoreheat_20261229/geometry.sha256"
+    },
+    {
+      "label": "observations.md",
+      "path": "tools/validation/bay_shoreheat_20261229/observations.md"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_shoreheat_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_shoreheat_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_shoreheat_20261229/checks.txt"
+    }
+  ]
+}

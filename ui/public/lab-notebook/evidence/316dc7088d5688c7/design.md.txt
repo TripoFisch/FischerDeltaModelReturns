@@ -1,0 +1,9 @@
+# How quickly should cold water warm again?
+
+A [previous trial](../bay_afterbay_turnover_20261229/README.md) retained the coldest air temperature relative to the initial air estimate for as long as the forecast ran. That helped in three late seasons, but it worsened the May–July 2023 and 2024 forecasts and gave more false alarms in all three late seasons. The persistence time in that experiment had no physical limit.
+
+Here we let each daily air forecast replace the earlier cold anomaly when it becomes colder. Otherwise the anomaly decays with the reservoir's initial rate of water replacement. A separate physical response averages the resulting heat change over different water ages. The principal comparison applies one third of storage in a first basin and two thirds downstream. Alternative paths include a narrow front, two distinct travel times and broader or narrower age distributions. The memory step is a proposed response of the effective atmospheric forcing. It is separate from physical residence and could count the same persistence twice. Full air forecasts without this step form one control.
+
+Daily and day-14 error must fall at FTA and across the lower Feather in all six comparisons. No increase in combined error or site damage over 0.05°C. No additional missed or false warning under all previously registered seasonal thermal screens and measurement perturbations. Preserve exact support and all adverse results. Reviewed periods cannot justify production.
+
+Historical extension of the six earlier seasonal comparisons. Only weather information, branch temperatures, release and storage data known at forecast issue are available to the test. Dates and lower Feather outcomes have appeared in earlier work. No fresh dates, 2025, fitted reach constants or production changes. Release age, flow path and heat fluxes remain hypotheses.

@@ -1,0 +1,152 @@
+{
+  "id": "afterbay-fall-coverage-20261229",
+  "title": "Can the reservoir heat model be applied after midsummer?",
+  "date": "2026-12-29",
+  "phase": "Feather reservoir seasonal transfer",
+  "status": "completed",
+  "summary": "The later-season extension has 319 eligible initial reservoir states across 333 starts.",
+  "question": "Do the low branch, intake proxy, Afterbay volume, water temperature and release measurements exist on later launches?",
+  "method": [
+    "Retrieve only the extra public CDEC data needed for July 23 through November 20 in 2023, 2024 and 2026. Preserve URL receipts, hashes, units and raw timing. Compare the overlapping start of this history with earlier branch data and check coverage, closure, duplicates, flags and clock alternatives. Record missing inputs before scoring."
+  ],
+  "measured": [
+    "Bound each request, pause between calls, stop on rate limits or denied access and preserve partial coverage. No later reading may be substituted for a missing earlier one."
+  ],
+  "results": [
+    "The 30 new public CDEC responses contain 17,440,813 bytes. All 7,866 overlapping time and sensor pairs agree with the earlier archive, including quality flags.",
+    "Of 111 starts per year, 105, 110 and 104 passed the source screens. In the transfer calculations the correction retained the same missing dates as the original thermal pulse."
+  ],
+  "limitations": [
+    "Research-only extension from 39 spring and midsummer launches to the distinct August 1 through November 19 daily starts in 2023, 2024 and 2026. None of the earlier two-pool target dates overlap the new targets. Autumn water temperatures have been studied with other forecasters. Only the new branch measurements are fresh inputs. Use pre-existing weather and station archives, new bounded CDEC release data, no USGS or 2025 data. No forecast, public model or warning change.",
+    "These dates were studied on other thermal methods. Air forcing was issued historically. Exact availability at launch of all original field observations and subsequent revisions is unresolved. No operational or biological conclusion."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public and the exact archived inputs and data layout in reproduce.md for numerical reproduction."
+  ],
+  "physics": "A branch correction requires a trustworthy split and a known release temperature proxy. Unavailable information cannot be supplied by later discharge measurements.",
+  "prediction": "The records preserve measurement time. Actual receipt timing for the water data remains uncertain.",
+  "decision": "Retain the verified records and the earlier forecast wherever the branch inputs do not qualify.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_fall_20261229/coverage-plan.md"
+    },
+    {
+      "label": "Serial basin comparison",
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md"
+    },
+    {
+      "label": "Late-season pulse",
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md"
+    },
+    {
+      "label": "Water supply accounting",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/archive-2023.json",
+      "label": "archive-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/archive-2024.json",
+      "label": "archive-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/archive-2026.json",
+      "label": "archive-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/starts-2023.json",
+      "label": "starts-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/starts-2024.json",
+      "label": "starts-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/starts-2026.json",
+      "label": "starts-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_source.py",
+      "label": "Bounded CDEC inputs and seals"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_records.py",
+      "label": "Clock and overlap checks"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_week.py",
+      "label": "Storage cycle comparison"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_model.py",
+      "label": "Frozen forecast pathways"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_score.py",
+      "label": "Daily and ecological scores"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_run.py",
+      "label": "Three calendar replays"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_layout.py",
+      "label": "Exact input copy convention"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/transfer.json",
+      "label": "Transfer criteria"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

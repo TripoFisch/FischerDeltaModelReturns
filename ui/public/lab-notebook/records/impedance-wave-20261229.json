@@ -1,0 +1,107 @@
+{
+  "id": "impedance-wave-20261229",
+  "title": "How much does a moving Bay change the six restored crossings?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A constant-depth response lost many section budgets even in the smaller moving tide.",
+  "question": "Can a fixed-depth crossing response still balance all 31 contacts when the background already carries tide and water depth changes?",
+  "method": [
+    "Rebuild the model's real 8,429-node coastal geometry with the six experimental openings in the previous study. Keep the same 31 crossings and 603 quarter-hour flow samples. Use the first 97 time samples, spanning exactly 24 hours, for development. Prescribe a 12.420601 h sinusoidal tide of amplitude 0.25 m at the ocean boundary, starting at crest. Solve with the existing rotating weak-form Sturgeon pressure-wave experiment at mean depth with its original friction and radiation scheme. Apply its predicted varying levels and nodal velocity together. These are controlled probes, not a reconstruction of the actual 2026 tide.",
+    "Compare the unmodified potential solver in match_crossings with a constant-depth basis evaluated using the actual mismatch between section volume at the moving level and each native target. Measure the simple version first. Then try dividing the correction multiplied by native mean depth by the actual depth at that vertex, where all nodes remain wet. Preserve original adjustment to every layer. Do not use a basis for a changed wet mask.",
+    "Record all exposures below the tracer minimum depth, native solve failures, level extremes, speeds, old and new contact flux, area-weighted normal errors, regional boundary budget, speed error and computational cost. Keep unsupported steps visible. Rebuild direct totals from final rounded velocity on the same geometry. Use a fixed unit-scale pulse at each crossing to verify the original zero-background basis independently."
+  ],
+  "measured": [
+    "Use the preceding study’s target tolerance of 0.0001 m³/s plus 0.00001 times absolute target. Also check the released solver's absolute 0.01 plus relative 0.000002 criterion. Require RMS vector error below 0.001 m/s, maximum below 0.01 m/s relative to the direct solution on every supported step, no unexplained added boundary flux above 0.01 m³/s, and no greater than 10% peak increase. Do not infer safety in a dry component from fully wet steps."
+  ],
+  "results": [
+    "The 97 quarter-hour frames covered 24 hours. Total depth stayed above 0.435 m and the background speed reached 1.059 m/s.",
+    "Out of 3,007 section-times, a stale response missed 2,999 strict tolerances and 2,691 release tolerances. Its largest error was 45.91 m³/s.",
+    "Scaling by the depth ratio still missed 2,816 strict budgets. The direct solve passed all 3,007 when the stored velocity endpoints were widened before integration."
+  ],
+  "limitations": [
+    "The stage and current modes are internally generated scenarios. Prescribed network flow and tide are intentionally independent to exercise the operator. No field skill comparison is implied.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "Changing the depth changes how discharge is distributed across each opening and the interior pressure response.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Reject the unchanged response and depth-only scaling in a moving Bay.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject the unchanged response and depth-only scaling in a moving Bay."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-wave-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "wave_fields.py",
+      "path": "tools/validation/bay_impedance_20261229/wave_fields.py"
+    },
+    {
+      "label": "wave.json",
+      "path": "tools/validation/bay_impedance_20261229/wave.json"
+    },
+    {
+      "label": "wave.sha256",
+      "path": "tools/validation/bay_impedance_20261229/wave.sha256"
+    },
+    {
+      "label": "pressure_audit.py",
+      "path": "tools/validation/bay_impedance_20261229/pressure_audit.py"
+    },
+    {
+      "label": "development.json",
+      "path": "tools/validation/bay_impedance_20261229/development.json"
+    },
+    {
+      "label": "development.sha256",
+      "path": "tools/validation/bay_impedance_20261229/development.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

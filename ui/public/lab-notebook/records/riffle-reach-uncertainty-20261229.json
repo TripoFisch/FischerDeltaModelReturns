@@ -1,0 +1,152 @@
+{
+  "id": "riffle-reach-uncertainty-20261229",
+  "title": "Do 2023 residuals yield useful bounds for later riffle exposure?",
+  "date": "2026-12-29",
+  "phase": "Robinson Riffle and hatchery releases",
+  "status": "completed",
+  "summary": "Day-14 interval coverage fell sharply in 2026.",
+  "question": "Can the final day be accompanied by a reliable historical interval?",
+  "method": [
+    "Use 2023 signed differences by lead for 10th and 90th percentiles. Compare empirical coverage, mean width, interval score and the probability error for daily means above 17.5°C. Preserve the count of distinct target dates. A separate held-mean method uses its own 2023 residuals."
+  ],
+  "measured": [
+    "In both 2024 and 2026 require 75–85% coverage over the full fortnight and at day 14, a smaller interval score and no worse excursion probability score than persistence. Report the limits of calibration on overlapping water records."
+  ],
+  "results": [
+    "The 2023 choice gave nominal 80% coverage of 85.4% and 54.2% on day 14. Its average interval width was 3.03°C. The last-mean control covered 94.8% and 65.6% at 3.25°C width.",
+    "The physical response covered 92.7% and 71.9% at day 14. No method met the predeclared checks for coverage and interval and probability scores in both periods."
+  ],
+  "limitations": [
+    "Historical research on Robinson Riffle, upstream of the Thermalito Afterbay return. Fit on 2023 alone. Keep all 96 daily starts from August 3 to November 6 inclusive in 2024 and 2026 after freezing the methods. The four 14-day windows through September 28 were previously reviewed. Later dates were available in source archives and have appeared in other lower Feather studies. No 2025, held-out reserve or future water inputs. Preserve the original model and public products.",
+    "Validation here concerns a single thermometer and historical launches. Water delivery time and actual hatchery operations are unknown. The forecast and warning checks were set before opening these transfer scores."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for checksums. See reproduce.md for the 2023 fit, input seals and frozen later transfers."
+  ],
+  "physics": "A common residual distribution overlooks unusual water changes and the dependence between successive forecasts.",
+  "prediction": "The 2023 errors are an unreliable guide to subsequent extremes.",
+  "decision": "Reject these bands for public uncertainty forecasts.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_reach_20261229/uncertainty-plan.md"
+    },
+    {
+      "label": "Previous independent riffle trials",
+      "path": "tools/validation/bay_feather_energy_20261229/README.md"
+    },
+    {
+      "label": "Hourly tributary archive",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "label": "Paired forecast sources",
+      "path": "tools/validation/bay_thermal_source_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_band.py",
+      "label": "Historical error bands"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/residuals.json",
+      "label": "Development errors"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/bands-2024.json",
+      "label": "bands-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/bands-2026.json",
+      "label": "bands-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_source.py",
+      "label": "Archive ledger"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_data.py",
+      "label": "Causal water inputs"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_energy.py",
+      "label": "Physical scenarios"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_model.py",
+      "label": "Constrained forecasts"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_fit.py",
+      "label": "2023 development"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_metrics.py",
+      "label": "Paired daily and hourly errors"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_gate.py",
+      "label": "Frozen transfer criteria"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_transfer.py",
+      "label": "Later evaluation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/forecast.json",
+      "label": "Selected forecast"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/results.json",
+      "label": "All transfer decisions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

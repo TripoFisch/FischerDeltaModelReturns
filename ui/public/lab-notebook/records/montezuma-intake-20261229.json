@@ -1,0 +1,221 @@
+{
+  "id": "montezuma-intake-20261229",
+  "title": "Could a return tide explain the November water levels?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Allowing a return tide substantially improved the November pressure difference across Tom Paine’s intake. It also increased salt error near Tracy by up to a third.",
+  "results": [
+    "The pre-issue rule used 72 hours of paired levels ending six hours before launch. It indicated possible two-way flow for August 19, October 3 and November 19. A 0.05 ft relative elevation change made August uncertain. November 2 did not trigger. The separate forced November 2 run therefore contributed no change to the regional policy scores.",
+    "On November 2 the pressure difference error fell from 0.811 ft to 0.340 ft with the original coefficient in both directions and to 0.292 ft at half return capacity. Tom Paine conductivity error rose from 438.42 to 461.92 and 454.72 µS/cm respectively. On November 19 the pressure errors were 0.572, 0.248 and 0.215 ft. No Tom Paine conductivity reading was available in that original issue.",
+    "The full return model reversed 53 and 45 times on the November runs. Both had a subdivided interval, so we withheld integrated volumes for those windows. No outward flow occurred in August. October 3 had 22 reversals and about 115,089 m³ outward, yet pressure error rose from 0.424 to 0.447 ft. Using the surveyed side of the inside sensor preserved the signs of the comparisons.",
+    "Over 233 pairs, conductivity error rose from 433.925 to 433.969 or 433.960 µS/cm. Both alternatives retained 14 of 21 wins against DSM2 QUAL and 96 of 231 versus holding steady. At Old River near Tracy on November 19, days 3–5 error rose 33.4% at full and 26.9% at half return capacity."
+  ],
+  "physics": "A return tide can account for much of the November pressure response. The pre-issue pressure proxy also activated in October, when it made the comparison worse. Neither the historical agency assumptions nor the sensor pair identifies the actual 2026 gate settings.",
+  "prediction": "Both alternatives failed the salt comparison despite a better pressure difference during the November events. The conditional pre-issue policy did not improve mean field performance.",
+  "decision": "Reject operational activation from this proxy. Preserve the pressure diagnostic, the November 2 nontriggered test and the Tracy salt veto. Seek independent opening histories and paired pressure measurements.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Before changing any dynamics, the clock assertion found that November 19 uses a 172 h prelaunch period and a 332 h verification period. Read the original extra 48 five-minute inputs and verify the other 6,000 samples exactly. The other five starts have 168 h prelaunch and 336 h verification. No timestamp shift."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the two inlet responses and separate pre-issue activation test. Pressure gains alone did not justify changing the intake."
+    }
+  ],
+  "question": "Does the pressure history before launch support two-way exchange at the Tom Paine intake?",
+  "method": [
+    "Check both instruments on fixed pre-launch windows. Only in a separate replay allow flow back through the existing openings at full or half of their inward coefficient."
+  ],
+  "measured": [
+    "Regional and local historical stage, conductance, gate flow direction, volume, stability and uncertainty under different pressure windows."
+  ],
+  "limitations": [
+    "No measured gate log. Inlet stage sites and modeled nodes are separated. The pressure criteria are hypotheses, and a common tidal signal also has other explanations."
+  ],
+  "reproduction": [
+    "Run tp_intake_sources.py and tp_intake_pressure.py first. Run tp_intake.py with each November date and the two other triggered dates for intref, intfull and inthalf in that order. Run tp_response.py tp-intake-stage nov02,nov19,aug19,oct03 intref intfull inthalf. Then run tp_benchmark.py tp-intake intfull inthalf. Ineligible cases use their unchanged original trajectories."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/intake-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Three pressure sites",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-shapes.json"
+    },
+    {
+      "label": "Archived forcing",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-demand.json"
+    },
+    {
+      "label": "Gauges",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-screen.json"
+    },
+    {
+      "label": "Original regional checks",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-entrance-plan.md"
+    },
+    {
+      "label": "Physical model context",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-sources.json"
+    },
+    {
+      "label": "Command driver",
+      "path": "tools/validation/bay_montezuma_20261229/tp_demand.py"
+    },
+    {
+      "label": "tp intake.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_intake.py"
+    },
+    {
+      "label": "tp intake sources.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_intake_sources.py"
+    },
+    {
+      "label": "tp intake pressure.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_intake_pressure.py"
+    },
+    {
+      "label": "tp intake sources.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-intake-sources.json"
+    },
+    {
+      "label": "tp intake pressure.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-intake-pressure.json"
+    },
+    {
+      "label": "tp response.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_response.py"
+    },
+    {
+      "label": "tp benchmark.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_benchmark.py"
+    },
+    {
+      "label": "tp switch.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_switch.py"
+    },
+    {
+      "label": "tp intake stage response.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-intake-stage-response.json"
+    },
+    {
+      "label": "tp intake benchmark.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-intake-benchmark.json"
+    },
+    {
+      "label": "tp intake checks.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-intake-checks.json"
+    },
+    {
+      "label": "tp intake competitor.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-intake-competitor.json"
+    },
+    {
+      "label": "tp intake regional.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-intake-regional.json"
+    },
+    {
+      "label": "intfull flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/intfull-flow.json"
+    },
+    {
+      "label": "inthalf flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/inthalf-flow.json"
+    },
+    {
+      "label": "aug19 intref trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-intref-trace.json"
+    },
+    {
+      "label": "aug19 intfull trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-intfull-trace.json"
+    },
+    {
+      "label": "aug19 inthalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-inthalf-trace.json"
+    },
+    {
+      "label": "nov02 intref trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-intref-trace.json"
+    },
+    {
+      "label": "nov02 intfull trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-intfull-trace.json"
+    },
+    {
+      "label": "nov02 inthalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-inthalf-trace.json"
+    },
+    {
+      "label": "nov19 intref trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-intref-trace.json"
+    },
+    {
+      "label": "nov19 intfull trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-intfull-trace.json"
+    },
+    {
+      "label": "nov19 inthalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-inthalf-trace.json"
+    },
+    {
+      "label": "oct03 intref trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-intref-trace.json"
+    },
+    {
+      "label": "oct03 intfull trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-intfull-trace.json"
+    },
+    {
+      "label": "oct03 inthalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-inthalf-trace.json"
+    },
+    {
+      "label": "aug19 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-nbase-trace.json"
+    },
+    {
+      "label": "sep03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-nbase-trace.json"
+    },
+    {
+      "label": "oct03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-nbase-trace.json"
+    },
+    {
+      "label": "oct18 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-nbase-trace.json"
+    },
+    {
+      "label": "nov02 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-nbase-trace.json"
+    },
+    {
+      "label": "nov19 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-nbase-trace.json"
+    }
+  ]
+}

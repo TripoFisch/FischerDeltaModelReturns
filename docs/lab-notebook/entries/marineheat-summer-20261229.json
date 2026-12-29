@@ -1,0 +1,114 @@
+{
+  "id": "marineheat-summer-20261229",
+  "title": "Does the exchange advantage survive a summer transfer?",
+  "date": "2026-12-29",
+  "phase": "Water temperature on a marine edge",
+  "status": "completed",
+  "summary": "The earlier slough winner lost all six summer comparisons.",
+  "question": "Do the exact slough winner and older weather controls retain their seasonal order when tested in July?",
+  "method": [
+    "Without changing any method or spatial rule, rerun all 25 frozen shoreheat formulas for 15 and 29 July at 00 UTC in 2016 and 2017. Predict 14 days after each launch from 14 days before it. Use the original USGS Alviso and feeder archive where available. Record previously missing, qualified and resampled support. Use archived GEFS controls and the exact same lead cutoff. The previous summer controls and gauge outcomes are known. The exchange methods have not yet been scored for these summer dates.",
+    "Keep the strongest previous control short and preregistered exchange alternative slow as the primary pair. Report at least the latest temperature, last-day mean, 48-hour and 168-hour anomaly memories, and the previously successful fortnight24. Require an archival weather clock including all steps through hour 336 and no replacement by measured weather. Use the earlier 80% coverage and one-hour freshness rules. Repeat all target-hidden and clock tests. Retain 24°C exposure only as a diagnostic."
+  ],
+  "measured": [
+    "A successful transfer needs lower overall and both annual RMSEs than short and fortnight24, lower week-two error and no loss greater than 0.1°C in any retained site and launch, including warm and cold exposure checks. Report agreement with previously published summer baselines and preserve failures."
+  ],
+  "results": [
+    "In July the 72-hour water renewal increased temperature RMSE from 0.731°C with the prior fortnight air response and 1.073°C with the day-one air reference to 1.513°C. The slow model ran 1.224°C warm on 7,940 readings.",
+    "The slow exchange estimate increased the sum of absolute degree-hour errors above 24°C by 1,199 relative to the fortnight control. On 29 July 2017 at Alviso the additional RMSE reached 1.358°C over 14 days and 1.627°C in week two.",
+    "All six eligible July launches lost to both controls. The feeder failed the required history gate for both 2016 launches. November and March still favour slow exchange in the aggregate."
+  ],
+  "limitations": [
+    "The slough probe temperatures and older summer results were already known. This is a test of a different physical predictor on a known climate window.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The constant heat loss and external temperature proxy leave a substantial warm-season error. Its cause is unresolved.",
+  "prediction": "The slough gains at the change of seasons fail the summer transfer.",
+  "decision": "Reject the fixed exchange model as a year-round default. Keep the two air references for the next comparison.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject the fixed exchange model as a year-round default. Keep the two air references for the next comparison."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_marineheat_20261229/marineheat-summer-plan.md"
+    },
+    {
+      "label": "Previous pier and creek comparison",
+      "path": "tools/validation/bay_shoreheat_20261229/README.md"
+    },
+    {
+      "label": "Survey depths and geometric support",
+      "path": "tools/validation/bay_shoreheat_20261229/geometry.json"
+    },
+    {
+      "label": "Earlier summer temperature records",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "Preceding weather archive and fixed measurements",
+      "path": "tools/validation/bay_seasons_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_marineheat_20261229/README.md"
+    },
+    {
+      "label": "warm.json",
+      "path": "tools/validation/bay_marineheat_20261229/warm.json"
+    },
+    {
+      "label": "warm.sha256",
+      "path": "tools/validation/bay_marineheat_20261229/warm.sha256"
+    },
+    {
+      "label": "typed.py",
+      "path": "tools/validation/bay_marineheat_20261229/typed.py"
+    },
+    {
+      "label": "response.py",
+      "path": "tools/validation/bay_marineheat_20261229/response.py"
+    },
+    {
+      "label": "core.sha256",
+      "path": "tools/validation/bay_marineheat_20261229/core.sha256"
+    },
+    {
+      "label": "reservoir.py",
+      "path": "tools/validation/bay_marineheat_20261229/reservoir.py"
+    },
+    {
+      "label": "baseline.json",
+      "path": "tools/validation/bay_marineheat_20261229/baseline.json"
+    },
+    {
+      "label": "Private research archive identity",
+      "path": "tools/validation/bay_marineheat_20261229/bundle.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_marineheat_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_marineheat_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_marineheat_20261229/checks.txt"
+    }
+  ]
+}

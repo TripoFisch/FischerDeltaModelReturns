@@ -1,0 +1,132 @@
+{
+  "id": "afterbay-fall-weekly-20261229",
+  "title": "Does the managed water volume still change weekly?",
+  "date": "2026-12-29",
+  "phase": "Feather reservoir seasonal transfer",
+  "status": "completed",
+  "summary": "The historical weekday pattern did not predict recent storage changes.",
+  "question": "A historical report describes an operating cycle. Is its signature present in recent storage and flow records?",
+  "method": [
+    "Use changes in recorded storage on matched, complete days to compare weekday and weekend increments, one-week repeat and persistence. Separate the signs of release and storage. Calculate implied net inflow from releases and storage change. Label missing withdrawals and transfers as unobserved. Compare last-week change with zero change on shorter and 14-day horizons."
+  ],
+  "measured": [
+    "Keep observations separate from forecasts. Repeated operating days or storage changes do not establish power generation, pumping or flow underneath the bridge."
+  ],
+  "results": [
+    "The mean daily change was equivalent to −11.1 and −16.0 m³/s on weekdays in 2023 and 2024. On weekends it averaged +29.6 and +34.8 m³/s. The 2026 averages were +0.4 and −1.1 m³/s.",
+    "Repeating the previous seven daily increments gave day-14 volume error of 16.85, 17.79 and 8.94 million m³. Holding the current level gave 7.31, 6.87 and 4.32 million m³."
+  ],
+  "limitations": [
+    "Research-only extension from 39 spring and midsummer launches to the distinct August 1 through November 19 daily starts in 2023, 2024 and 2026. None of the earlier two-pool target dates overlap the new targets. Autumn water temperatures have been studied with other forecasters. Only the new branch measurements are fresh inputs. Use pre-existing weather and station archives, new bounded CDEC release data, no USGS or 2025 data. No forecast, public model or warning change.",
+    "These dates were studied on other thermal methods. Air forcing was issued historically. Exact availability at launch of all original field observations and subsequent revisions is unresolved. No operational or biological conclusion."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public and the exact archived inputs and data layout in reproduce.md for numerical reproduction."
+  ],
+  "physics": "Storage responds to several transfers. Neither an observed decline nor a negative balance after adding the release proves pumping at a particular plant.",
+  "prediction": "A repeated volume-increment schedule lost in all three years at day 14.",
+  "decision": "Do not impose a fixed operating calendar or carry the past week's net change forward.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_fall_20261229/weekly-plan.md"
+    },
+    {
+      "label": "Serial basin comparison",
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md"
+    },
+    {
+      "label": "Late-season pulse",
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md"
+    },
+    {
+      "label": "Water supply accounting",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/weekly.json",
+      "label": "Storage and release timing"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_source.py",
+      "label": "Bounded CDEC inputs and seals"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_records.py",
+      "label": "Clock and overlap checks"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_week.py",
+      "label": "Storage cycle comparison"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_model.py",
+      "label": "Frozen forecast pathways"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_score.py",
+      "label": "Daily and ecological scores"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_run.py",
+      "label": "Three calendar replays"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_layout.py",
+      "label": "Exact input copy convention"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/transfer.json",
+      "label": "Transfer criteria"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

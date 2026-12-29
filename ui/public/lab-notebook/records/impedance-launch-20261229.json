@@ -1,0 +1,99 @@
+{
+  "id": "impedance-launch-20261229",
+  "title": "Can a moving launch offset stay on its mapped channel axis?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "One minimum setback overshot a nearly stationary current. A bounded move along the channel axis corrected it.",
+  "question": "Why does one velocity reversal remain at channel 464 in the joint profile, and can it be avoided without moving the launch to the middle of an entire mesh edge?",
+  "method": [
+    "Keep the bounded endpoint plus interior candidate from the preceding tangential study fixed. Its 7.5-second dynamic distance with 1 mm floor failed at opening 27 and forcing row 148. The previously registered center alternative passed sign. Report distance and speed at every existing sign failure, including the fixed offset. Keep the original errors and mean-depth sensitivity. Use projected coordinates as double precision, as in the earlier Rust travel test.",
+    "At the original axis intercept first remove the 1 mm floor in favor of a 1 µm numerical guard. Independently use a bound on the direction of the actual normal velocity on the line from intercept to proposed location. Degree six along a straight segment allows interpolation in the Bernstein basis. If all seven coefficients preserve at least one half of the face-normal speed, retain the point. Otherwise halve the proposed distance at most 20 times. Report failures below 1 mm and 1 µm separately. Check recovery at interleaved locations and independent dense samples plus containment and crossing assignment.",
+    "As a different alternate, distribute launch in four Gauss positions along each opening using local depth times quadrature weight as the share of total volume. Apply the same guard and no depth-independent clamping of shares. Also retain the previously tested center launch as a separate benchmark. Record the number of crossings routed to a different nearest opening, dry states, edge displacements from the axis and any sign errors. Recompute all existing time frames and geometries. Do not pick the best position by row except the declared shortening rule."
+  ],
+  "measured": [
+    "Require all active velocities to point in the right direction at every retained launch, strictly inside the face triangle with the same assigned opening. Record submillimeter steps separately. Require all four weighted positions for the distributed version and normalized fractions within 10⁻¹⁰. A method that needs steps below the original floor is for numerical study only. No new periods are reserved here."
+  ],
+  "results": [
+    "The failing flow was −0.000615 m³/s. The face speed was about 0.94 µm/s and the point 1 mm away was already moving the other way at 0.54 µm/s.",
+    "Checking the direction throughout the short line and halving the setback as needed changed one of 4,572 opening-times. A distance of 0.25 mm passed. Every guarded point stayed in the designated triangle and nearest opening.",
+    "A simple smaller floor required a minimum 7.08 µm. Centering each opening passed the sign test but moved positions by up to 73.6 m. Four depth-weighted points passed with up to 226 m displacement and two submillimeter steps."
+  ],
+  "limitations": [
+    "An instantaneous sign check cannot establish later particle trajectories or prove a location offset smaller than real geometry uncertainty. The polynomial argument holds exactly for exact arithmetic. Here its coefficients and independent checks use floating point.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "The shortest travel is smaller than the geographic precision of any input here. The result describes numerical placement at one time, with no measured particle transport.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Keep the bounded line check for numerical study. Require full moving trajectories and independent observations before using this profile in the forecast.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the bounded line check for numerical study. Require full moving trajectories and independent observations before using this profile in the forecast."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-launch-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "launch.py",
+      "path": "tools/validation/bay_impedance_20261229/launch.py"
+    },
+    {
+      "label": "launch.json",
+      "path": "tools/validation/bay_impedance_20261229/launch.json"
+    },
+    {
+      "label": "launch.sha256",
+      "path": "tools/validation/bay_impedance_20261229/launch.sha256"
+    },
+    {
+      "label": "tangent.json",
+      "path": "tools/validation/bay_impedance_20261229/tangent.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

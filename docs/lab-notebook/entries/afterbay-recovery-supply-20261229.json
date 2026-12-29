@@ -1,0 +1,152 @@
+{
+  "id": "afterbay-recovery-supply-20261229",
+  "title": "Is heating constrained by incoming cold water?",
+  "date": "2026-12-29",
+  "phase": "Heat loss and recovery at the Afterbay",
+  "status": "completed",
+  "summary": "Preserving warm departures helped early forecasts but raised later final-day error.",
+  "question": "Can a fast return to warming or a response tied to seasonal cooling distinguish the earlier and later tests?",
+  "method": [
+    "Compare a symmetric warm counterpart, the mean of warm and cold paths and a version preserving positive deviations while attenuating older negative departures. Test an alternate path driven only when the starting release proxy exceeds inlet temperature. Use an earlier fitted seasonal air curve to distinguish warming and cooling portions of the year without selecting individual dates."
+  ],
+  "measured": [
+    "Daily and day-14 error must fall at FTA and across the lower Feather in all six comparisons. No increase in combined error or site damage over 0.05°C. No additional missed or false warning under all previously registered seasonal thermal screens and measurement perturbations. Preserve exact support and all adverse results. Reviewed periods cannot justify production."
+  ],
+  "results": [
+    "The warm alternative reduced early 2024 daily and day-14 error from 0.809 and 0.800°C to 0.762 and 0.727°C. Missed warm-week calls went from 70 to 46. The corresponding 2026 calls went from 60 to 43.",
+    "The same variant raised final-day errors in all three later periods. Averaging cold and warm responses passed three of six joint tests. Gating on incoming water or the seasonal curve passed none."
+  ],
+  "limitations": [
+    "Historical extension of the six earlier seasonal comparisons. Only weather information, branch temperatures, release and storage data known at forecast issue are available to the test. Dates and lower Feather outcomes have appeared in earlier work. No fresh dates, 2025, fitted reach constants or production changes. Release age, flow path and heat fluxes remain hypotheses.",
+    "The water-age response is exact only for the idealized constant flow and heat flux. Each thermal threshold indicates modeled habitat conditions. No fish or exposure response is inferred."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public to check the evidence. Follow reproduce.md for numerical calculations against the previous seasonal archives."
+  ],
+  "physics": "The sign of a temperature departure matters. A particular intake or storage mechanism remains unverified.",
+  "prediction": "The early gains warrant an independent test. They do not extend to the whole year.",
+  "decision": "Retain the separate warm and cold responses for research.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_recovery_20261229/supply-plan.md"
+    },
+    {
+      "label": "Previous transfer",
+      "path": "tools/validation/bay_afterbay_turnover_20261229/README.md"
+    },
+    {
+      "label": "Reservoir budget",
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md"
+    },
+    {
+      "label": "Two clocks and seasonal targets",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-spring-2023.json",
+      "label": "scores-spring-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-spring-2024.json",
+      "label": "scores-spring-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-spring-2026.json",
+      "label": "scores-spring-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-later-2023.json",
+      "label": "scores-later-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-later-2024.json",
+      "label": "scores-later-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-later-2026.json",
+      "label": "scores-later-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/events-spring-2024.json",
+      "label": "events-spring-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/events-spring-2026.json",
+      "label": "events-spring-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_source.py",
+      "label": "Matched dates and dependencies"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_kernel.py",
+      "label": "Causal water age response"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_tests.py",
+      "label": "Physical and forecast invariants"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_paths.py",
+      "label": "Transfer candidates"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_run.py",
+      "label": "Six-period comparison"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/results.json",
+      "label": "All gate decisions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Does a more accurate clock preserve the initial field when gauge or mapping inputs change?
+
+Registered December 29, 2026 UTC before evaluation.
+
+The half and two-thirds updates improved the mean and did not set off a single standard full-calendar local tolerance. The stiffness-weighted update has its own mathematical reference. These three must be judged on the same perturbed set.
+
+Recompute the earlier seven initial uncertainty arms for the centered, two-thirds and minimal stable analytic weights. Preserve previously locked observation increments for the weekly plus displacement field. Stress the inputs by coherent scale, quarter-hour clock, registration at a cell center, reversing alternate increment order and a contrary change under the original convention. Check exact reproduction on a normal run, unchanged water, budgets, all seven original lead windows, the late supplements and two extra stations at either bank. Count the excluded gauges separately.
+
+Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%.
+
+Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. September 18 has already been used by earlier experiments. It is disjoint from the main six, with no matched DSM2 comparison supplied here.

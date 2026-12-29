@@ -1,0 +1,144 @@
+{
+  "id": "riffle-target-timing-20261229",
+  "title": "When did the hatchery and riffle actually cool?",
+  "date": "2026-12-29",
+  "phase": "Hatchery temperature schedule and riffle forecasts",
+  "status": "completed",
+  "summary": "The strongest measured decline varied by year and by thermometer.",
+  "question": "Does the sharpest measured drop occur near a scheduled temperature change and propagate downstream?",
+  "method": [
+    "After freezing predictions, measure the greatest three-day mean decline within ten days either side of September 1 and compare with the actual drop across that date at ORF and FRA. Require complete days for the strongest shift and report the timing separately with unflagged data and both clocks. These are attribution diagnostics excluded from all forecasts."
+  ],
+  "measured": [
+    "Report the offsets and magnitude at both thermometers. Do not infer a measured gate change, hydraulic travel time or fish response from a correlation between temperatures."
+  ],
+  "results": [
+    "In 2023 the steepest three-day change at ORF was −3.17°C on the September boundary. At the riffle it was −2.94°C a day later. The strongest ORF drop in 2024 was −4.19°C two days early.",
+    "The 2024 cross-boundary riffle window was incomplete. In 2026 the sharpest observed riffle decline was −4.10°C three days early while the complete ORF windows did not show a matching decline. The alternate clock retained these dates."
+  ],
+  "limitations": [
+    "Historical sensitivity to documented operating objectives. DWR's March 2006 Oroville plan section 1.1.2 and March 2021 drought plan establish temperature targets available before these forecasts. Actual operations, compliance and temperature at the intake are unknown. Freeze on 2023 and transfer to the previously reviewed 2024 and 2026 summers. No 2025, fresh reserve, future readings or production changes.",
+    "The pre-existing public objectives predate these starts. Cooling dates can vary with actual operations. The hatchery thermometer is a proxy and habitat thresholds are indicators only."
+  ],
+  "reproduction": [
+    "Check the archived DWR sections in design.md and use python -B verify_final.py public. Follow reproduce.md to run the sealed numerical comparisons."
+  ],
+  "physics": "A missed reading removes a whole six-day comparison. These offsets cannot be interpreted as travel times or measured operating dates.",
+  "prediction": "The diagnostic supports an earlier-change hypothesis. It was excluded from all predictors.",
+  "decision": "Test timing independently and preserve missingness.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_target_20261229/timing-plan.md"
+    },
+    {
+      "label": "Archived hatchery station identity",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Previous weather, warm days and uncertainty",
+      "path": "tools/validation/bay_riffle_reach_20261229/README.md"
+    },
+    {
+      "label": "Earlier operation and weather controls",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/timing-2023.json",
+      "label": "timing-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/timing-2024.json",
+      "label": "timing-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/timing-2026.json",
+      "label": "timing-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/rx_source.py",
+      "label": "Gauge identity and fixed inputs"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/rx_schedule.py",
+      "label": "Public temperature calendar"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/rx_model.py",
+      "label": "Reach transport"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/rx_measured.py",
+      "label": "Source and timing checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/rx_fit.py",
+      "label": "Development choices"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/rx_empty.py",
+      "label": "Guard empty fraction summary"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/rx_transfer.py",
+      "label": "Fresh calculations"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/choice.json",
+      "label": "2023 selection"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/results.json",
+      "label": "River and warning decisions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_target_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

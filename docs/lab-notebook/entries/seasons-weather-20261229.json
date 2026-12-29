@@ -1,0 +1,111 @@
+{
+  "id": "seasons-weather-20261229",
+  "title": "Is a matched autumn and spring air reforecast available?",
+  "date": "2026-12-29",
+  "phase": "South Bay seasonal temperature",
+  "status": "completed",
+  "summary": "The original 16-day product supplied November weather but could not cover March.",
+  "question": "Can the earlier retrospective weather sensitivity be repeated on exactly the new two-week water intervals?",
+  "method": [
+    "For the four launch dates retrieve NOAA GEFSv12 retrospective control-member 2 m air temperature at UTC hour zero from the public archive. Use only Days 1–10 and 10–16, two files per launch with 3 seconds or more between requests. Limit the entire retrieval to 350 MB. Preserve unavailable files and stop on rate limitations. Verify the URL, SHA-256, bytes, source date and modification date.",
+    "Retain only temperature fields at 2 m in Celsius. Require exact origin timestamps, monotone distinct valid hours, valid times equal to issue plus lead, control member, geographic grid, no missing nearby pixels and no interval longer than six hours to lead 336. Use the earlier spatial rule, center-based bilinear values at the documented station coordinates. Keep nearest-cell values. Use the first file where both supply a transition point and retain the difference at the day-ten handoff.",
+    "Use no observed future weather and no gauge data to fill a missing weather interval. Compare a 6-hour common cadence against the original forecast steps. The historical origins label reforecasts made afterward. Separate all weather-assisted claims from station-only forecasts."
+  ],
+  "measured": [
+    "Require full support and matching units, provenance and clocks before including any weather-derived value. Preserve any date with missing weather for station-only scoring."
+  ],
+  "results": [
+    "Both autumn forecasts had 96 distinct lead times through hour 336. Data were archived well after issue time.",
+    "The 15 March Days 1–10 product returned 80 lead times. Its Days 10–16 counterpart returned HTTP 404. The collector stopped and never requested March 29.",
+    "The original comparison used 179,502,972 bytes. All four water forecasts retained their own station-only controls."
+  ],
+  "limitations": [
+    "An archive control member generated later cannot demonstrate the skill or latency of a live issued forecast. The spatial grid cannot resolve either shoreline or individual sluices.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Temperatures are GEFS retrospective control fields at 2 m above the surface. They are external forcing and are distinct from measured near-bed water.",
+  "prediction": "Only the two November issues support a weather-assisted result in the original test.",
+  "decision": "Leave both original March forecasts without weather. Register the Wednesday product as a separate follow-up.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Leave both original March forecasts without weather. Register the Wednesday product as a separate follow-up."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_seasons_20261229/seasons-weather-plan.md"
+    },
+    {
+      "label": "USGS station and gate context",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "Summer transfer controls",
+      "path": "tools/validation/bay_alviso_20261229/transfer.json"
+    },
+    {
+      "label": "Summer weather and exposure checks",
+      "path": "tools/validation/bay_alviso_20261229/audit.json"
+    },
+    {
+      "label": "Aerial context",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Model coverage at the pond complex",
+      "path": "tools/validation/bay_berms_20261229/ownership.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_seasons_20261229/README.md"
+    },
+    {
+      "label": "seasonal_weather.py",
+      "path": "tools/validation/bay_seasons_20261229/seasonal_weather.py"
+    },
+    {
+      "label": "seasonal_forcing.py",
+      "path": "tools/validation/bay_seasons_20261229/seasonal_forcing.py"
+    },
+    {
+      "label": "weather.json",
+      "path": "tools/validation/bay_seasons_20261229/weather.json"
+    },
+    {
+      "label": "forcing.json",
+      "path": "tools/validation/bay_seasons_20261229/forcing.json"
+    },
+    {
+      "label": "weather.sha256",
+      "path": "tools/validation/bay_seasons_20261229/weather.sha256"
+    },
+    {
+      "label": "forcing.sha256",
+      "path": "tools/validation/bay_seasons_20261229/forcing.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_seasons_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_seasons_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_seasons_20261229/checks.txt"
+    }
+  ]
+}

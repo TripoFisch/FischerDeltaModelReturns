@@ -1,0 +1,144 @@
+{
+  "id": "riffle-downstream-continuity-20261229",
+  "title": "Can a heat pulse pass through a reservoir without creating extra energy?",
+  "date": "2026-12-29",
+  "phase": "Bringing a documented inlet change down the Feather",
+  "status": "completed",
+  "summary": "The atmospheric and inlet responses closed the heat balance for the two candidate storage geometries.",
+  "question": "Does the age distribution transfer an inlet change and atmospheric heating with the same heat budget?",
+  "method": [
+    "Construct inlet kernels for one mixed pool and two unequal volumes using the density of departure age discounted for atmospheric exchange. Integrate the daily-average overlap weights. Check zero and constant changes, nonnegativity, the sum of stationary air and inlet gains, repeated release support, and agreement with increasingly fine earlier finite-balance steps."
+  ],
+  "measured": [
+    "For positive replacement rates require nonnegative causal weights, total unit gain within 10⁻¹⁰ and convergence to the earlier independent balance as the step decreases. Unsupported launches must retain the existing forecast."
+  ],
+  "results": [
+    "Across seven rates the combined steady gains differed from one by less than 1.6 × 10⁻¹⁵. All inlet weights were nonnegative and the pulse began only after the imposed change.",
+    "The maximum two-volume discrepancy against the previous time steps fell from 0.0756 to 0.00505°C as steps per day rose from eight to 128. The unsupported-flow test left the previous forecast intact."
+  ],
+  "limitations": [
+    "Transfer the public DWR operating scenario through observed flow fractions to three lower Feather stations. Weather forecast and 96 overlapping launches per summer as previously archived. The upstream and lower data have been examined. Actual withdrawal temperature, pumping and route-specific travel times are unknown. No new measured outcome, 2025, operational update or access to later water as an input.",
+    "Later summers have been studied previously. Temperature in the reservoir supply, mixing along the two paths and actual operating instructions are not observed here. Historical gains do not establish forecast skill on unseen years."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public, then the numerical checks in reproduce.md using the original public archives."
+  ],
+  "physics": "For fixed release and the specified geometries, the inlet transfer complements the earlier atmospheric response.",
+  "prediction": "A correct numerical balance cannot identify the real withdrawal path.",
+  "decision": "Retain the inlet calculation as a physical reference.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_downstream_20261229/continuity-plan.md"
+    },
+    {
+      "label": "Feather River operating calendar",
+      "path": "tools/validation/bay_riffle_target_20261229/design.md"
+    },
+    {
+      "label": "Upstream thermal response",
+      "path": "tools/validation/bay_riffle_target_20261229/README.md"
+    },
+    {
+      "label": "Earlier mixed river calculation",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "label": "Conserved water-age calculation",
+      "path": "tools/validation/bay_afterbay_recovery_20261229/methods.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/synthetic.json",
+      "label": "Physical consistency"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/paths-2023.json",
+      "label": "paths-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/paths-2024.json",
+      "label": "paths-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/paths-2026.json",
+      "label": "paths-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/rz_source.py",
+      "label": "Paired archives"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/rz_flux.py",
+      "label": "Passive heat transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/rz_route.py",
+      "label": "Branch calculations"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/rz_fit.py",
+      "label": "Development selection"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/rz_run.py",
+      "label": "Year transfers"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/choice.json",
+      "label": "2023 ranking"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/results.json",
+      "label": "Decision checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_downstream_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

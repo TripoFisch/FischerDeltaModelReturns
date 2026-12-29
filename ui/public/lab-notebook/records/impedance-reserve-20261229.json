@@ -1,0 +1,115 @@
+{
+  "id": "impedance-reserve-20261229",
+  "title": "Do moving-depth pressure alternatives survive mixed tides and a second grid?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The compact pressure approximation failed a stronger tide. A full iterative solve continued to agree with the direct calculation.",
+  "question": "What survives when tidal range increases, an additional daily signal and a weather anomaly enter, or shoreline resolution changes?",
+  "method": [
+    "Freeze the main comparison and all error criteria before scoring transfer. Retain the original velocity and adjusted velocity as separate controls. Use original-grid rows 97 through 602 at original quarter hours. The held scenario has a semidiurnal amplitude of 0.70 m and a diurnal amplitude of 0.20 m with phase π/3 and period 23.93447 h. Add a five-day pressure disturbance of amplitude 1,500 Pa and spatially smooth offshore-to-inshore gradient, including an inverse-barometer level at the open ocean. Use the earlier pressure-wave code and verify the forcing units and phase. Retain the same activated branch positions. This is a stress, not the weather on those dates.",
+    "As a geometric test, sample every fourth reserved row beginning with row 97 on the shoreline-refined mesh. Include the full mesh on a fixed subset if the 3 GiB limit permits. Use tide-response derivatives for each independent mode. Force the direct algorithm on any wet-mask change or disconnected forcing and record each affected interval. Do not regularize shallow depths to make an accelerated calculation pass.",
+    "Evaluate each old and new opening. Track the fraction of fully wet states qualifying for the candidate, anomalous velocities, weak-flow direction and the number of direct fallbacks. Record the same threshold failures and compare available-case errors and all-step cost, including setup. If the higher-degree space cannot be built cost-effectively, retain the direct and preconditioned comparisons."
+  ],
+  "measured": [
+    "Accept transfer only if all input cases are supported by the direct reference and every accelerated calculation stays within the unmodified development gates, and if end-to-end time including setup decreases on the original reserved period. Record a comparison on eligible fully wet steps even if the entire cohort fails."
+  ],
+  "results": [
+    "In 506 mixed steps on the original mesh, 343 stayed above the 0.1 m cutoff. The second-order space missed the 0.001 residual target, reaching 0.00718.",
+    "Planned workspace estimates of 3.14 and 10.23 GB excluded the compact basis on the two larger meshes before allocation. Neither has an observed result for that basis.",
+    "The iterative comparison passed on all 343, 83 and 21 eligible wet times. The full reference used all 506, 127 and 32 times, including shallow or dry events."
+  ],
+  "limitations": [
+    "The pressure scenario was chosen independently of actual meteorology. These are alternative forcings on already seen hydraulic inputs. They cannot be called a forecast holdout.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "The mixed tide challenges the variation around mean depth. The compact response can fit the boundary and still fail interior continuity.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Stop this reduced-space design. Test the full iterative solver with native shallow fallbacks and measured wall time.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Stop this reduced-space design. Test the full iterative solver with native shallow fallbacks and measured wall time."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-reserve-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "challenge.py",
+      "path": "tools/validation/bay_impedance_20261229/challenge.py"
+    },
+    {
+      "label": "reserve.sha256",
+      "path": "tools/validation/bay_impedance_20261229/reserve.sha256"
+    },
+    {
+      "label": "reserve-original.json",
+      "path": "tools/validation/bay_impedance_20261229/reserve-original.json"
+    },
+    {
+      "label": "reserve-sleeve.json",
+      "path": "tools/validation/bay_impedance_20261229/reserve-sleeve.json"
+    },
+    {
+      "label": "reserve-full.json",
+      "path": "tools/validation/bay_impedance_20261229/reserve-full.json"
+    },
+    {
+      "label": "forcing-original.json",
+      "path": "tools/validation/bay_impedance_20261229/forcing-original.json"
+    },
+    {
+      "label": "forcing-sleeve.json",
+      "path": "tools/validation/bay_impedance_20261229/forcing-sleeve.json"
+    },
+    {
+      "label": "forcing-full.json",
+      "path": "tools/validation/bay_impedance_20261229/forcing-full.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

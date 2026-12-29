@@ -1,0 +1,106 @@
+{
+  "id": "seasons-ledger-20261229",
+  "title": "How many seasonal forecast checks are independent records?",
+  "date": "2026-12-29",
+  "phase": "South Bay seasonal temperature",
+  "status": "completed",
+  "summary": "The original publishing code counted a paired check twice. The scores were preserved.",
+  "question": "Does the publication step verify each two-site case exactly once instead of counting it as two distinct issue-level checks?",
+  "method": [
+    "After computing the two frozen ledgers the reporting step stopped at its check-count assertion, before publishing any scores. It assumed two checks for each site pair. The checks field in seasonal_score.py is one dictionary per issue and stress, already combining both sites. Preserve both inputs, the failed assertion and the original report code.",
+    "Revise the output-only guard to require all four dates, each with exactly ten specified scenarios. Require two site records under each of those forty dictionaries. Verify the new report source against the frozen source with the sole change to the count assertion. Confirm the same 80 site records and every trace from the two seasonal summaries. Do not rerun any prediction or alter any exclusion."
+  ],
+  "measured": [
+    "Require 40 jointly formed issue checks, 80 underlying thermometer windows and exact frozen input hashes. Report the number of valid pairs separately from available sites. Stop on a second mismatch."
+  ],
+  "results": [
+    "The initial report stopped on its assertion of 80 checks. Four dates and ten scenarios give 40 paired checks, containing 80 thermometer windows.",
+    "The correction required those 40 paired checks, both station keys for every check, all dates and all scenarios. It verified that the reporting source differs by one assertion only.",
+    "The 1,240 traces and 40 eligible pairs in the published result match the original seasonal ledgers."
+  ],
+  "limitations": [
+    "An issue-level record is not an independent sample of weather or gauge accuracy. Four forecast starts and two locations still define the scope.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "This corrects the count of retained comparisons. No change to the heat calculation follows from it.",
+  "prediction": "The repaired publication used the same existing forecast ledgers, without recomputing any predicted temperature.",
+  "decision": "Use the corrected output guard, retain the original failure and count individual station windows separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Use the corrected output guard, retain the original failure and count individual station windows separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_seasons_20261229/seasons-ledger-plan.md"
+    },
+    {
+      "label": "USGS station and gate context",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "Summer transfer controls",
+      "path": "tools/validation/bay_alviso_20261229/transfer.json"
+    },
+    {
+      "label": "Summer weather and exposure checks",
+      "path": "tools/validation/bay_alviso_20261229/audit.json"
+    },
+    {
+      "label": "Aerial context",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Model coverage at the pond complex",
+      "path": "tools/validation/bay_berms_20261229/ownership.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_seasons_20261229/README.md"
+    },
+    {
+      "label": "publish.py",
+      "path": "tools/validation/bay_seasons_20261229/publish.py"
+    },
+    {
+      "label": "seasonal_report.py",
+      "path": "tools/validation/bay_seasons_20261229/seasonal_report.py"
+    },
+    {
+      "label": "seasonal_totals.py",
+      "path": "tools/validation/bay_seasons_20261229/seasonal_totals.py"
+    },
+    {
+      "label": "ledger.sha256",
+      "path": "tools/validation/bay_seasons_20261229/ledger.sha256"
+    },
+    {
+      "label": "report.json",
+      "path": "tools/validation/bay_seasons_20261229/report.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_seasons_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_seasons_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_seasons_20261229/checks.txt"
+    }
+  ]
+}

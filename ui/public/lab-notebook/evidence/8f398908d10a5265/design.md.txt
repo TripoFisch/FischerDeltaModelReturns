@@ -1,0 +1,9 @@
+# Heat transport through Thermalito Afterbay
+
+The [2005 Oroville report](https://sitesreservoirproject.riptideweb.com/references/REF17/_Ch19_IndianTrustAssets/DWR_2005_App/DWR_2005_App_Part1.pdf#page=185) describes a northern inlet, a constriction near State Route 162, irrigation diversions and a southern pool near the river release. It also describes pumping that can reverse the usual pathway. The [satellite analysis](../bay_afterbay_surface_20261229/README.md) shows a daytime contrast and a much warmer surface than the downstream branch thermometer. No image or temperature derived from an image can enter a forecast.
+
+Compare a single mixed volume against two in series. Also split each into a moving lower layer with a surface exposed to atmospheric forcing. Both carry heat. An equal and opposite exchange transfers it between them. Keep the entering and departing volumes equal, hold total storage at the recent observed volume and perturb the steady initial atmospheric balance in the direction of the previously archived air forecast. These are hypotheses. The actual inlet temperature, effective storage, withdrawal depth, water transferred at other gates and heat loss are unresolved.
+
+Test the original forecast and its earlier one-pool alternatives, the proposed routes and isolated pathway differences. Only the portion of the forecast affected by the Afterbay changes. Report the fraction actually affected. Keep the three receiving stations and the nine-station comparison. Distinguish the well studied 2023 development launches from the later two summers. The comparison is exploratory. All these calendar dates have been studied before.
+
+The [weekly warning test](../bay_bounded_heat_20261229/README.md) will retain its original incoming data, constraints, threshold, missing-data bounds, timing and interpretation. The surface comparison comes only after the forecast methods are frozen and evaluated.

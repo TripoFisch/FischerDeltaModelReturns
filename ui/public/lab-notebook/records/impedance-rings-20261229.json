@@ -1,0 +1,98 @@
+{
+  "id": "impedance-rings-20261229",
+  "title": "Can one shared velocity field repair the opening without a shear jump?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The continuous patch stopped the jumps but changed earlier midpoint flows or made velocity gradients too steep.",
+  "question": "Can local edge bubbles carry a correction continuously through the bank triangles while preserving their original water budgets?",
+  "method": [
+    "A change confined to a single triangle can leave a jump parallel to its neighboring edges even when the normal component agrees. Before using the new profile results, freeze a separate compatible representation. Move the endpoint velocities of each opened face onto the target mean normal velocity using the smallest nodal adjustment. Keep the original tangential component. For a node shared by two mouths impose both normals together, checking consistency. Cover every triangle incident on these nodes. The field outside this union is unchanged.",
+    "First add one shared quadratic velocity correction normal to each adjacent non-target edge with shape s(1−s). Choose its coefficient so the integrated depth-weighted change along that edge is zero. Its extension in both neighboring triangles uses the product of the same two barycentric coordinates. Then challenge it with an extra symmetric quartic edge function s(1−s)(2s−1)² to require both exact integrated flow and the original midpoint velocity. Keep the old physical discharge on other faces. On the six mouths require the specified section discharge and constant normal velocity. Track the precise change in divergence integral attributable to the original product-of-means discrepancy there.",
+    "Compare continuous movement, land, old and new flow error, peak speed, gradient and local volume diagnostics on the same original-grid day, then freeze any viable approach before testing the previously reserved tide scenario. Use high-order quadrature on edge profiles and verify analytic gradients. Keep the previous travel-limited and original launch points fixed. Reject any unsupported topology. Report the number of modified nodes, edges and triangles."
+  ],
+  "measured": [
+    "Require all old midpoint and exact edge flows retained to within 0.000001 m³/s of their respective originals, new discharge tolerance as in the moving-Bay plan, no lateral velocity or depth transport jumps above 0.000001 in SI units, maximum speed within 10% and peak gradient at most twice the original maximum on the affected patch. Require correct opening and launch sign. No new runtime carrier or release code."
+  ],
+  "results": [
+    "Across 12 nodes, 26 triangles and 57 touched edges, the quadratic shape kept integrated flux and changed 5,141 tested midpoint readings. Its gradient ratio reached 2.12.",
+    "The quartic shape passed every old and new flow test. Maximum velocity jump parallel to shared edges stayed below 2 × 10⁻¹⁶ m/s. Its gradient ratio reached 3.57 against a limit of two."
+  ],
+  "limitations": [
+    "Continuity at shared edges does not guarantee low interior strain. Exact edge-integrated discharge is insufficient to establish credible field velocity, exchange or particle motion.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "A shared polynomial can match the old midpoint and integral. Its interior slope remains unconstrained by both quantities.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Reject both first patch shapes. Keep the continuity and integral conditions for alternatives.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject both first patch shapes. Keep the continuity and integral conditions for alternatives."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-rings-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "velocities.py",
+      "path": "tools/validation/bay_impedance_20261229/velocities.py"
+    },
+    {
+      "label": "profile_audit.py",
+      "path": "tools/validation/bay_impedance_20261229/profile_audit.py"
+    },
+    {
+      "label": "trial.json",
+      "path": "tools/validation/bay_impedance_20261229/trial.json"
+    },
+    {
+      "label": "trial.sha256",
+      "path": "tools/validation/bay_impedance_20261229/trial.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

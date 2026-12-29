@@ -1,0 +1,246 @@
+{
+  "id": "salt-memory-envelope-20261229",
+  "title": "Can we reduce harm using the recent history of a point rather than the future error?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Requiring an excess above a plausible calibration change made a small difference and protected some of the most sensitive cases.",
+  "question": "Only part of a measured displacement from the predicted mean may be resolvable over instrument variation and a changing tide.",
+  "method": [
+    "Subtract three percent of the recent mean from the agreed magnitude. Use the excess only when trend also agrees and compare the surviving local amplitude with the 25-hour variability and a physically small excursion capped by three percent of the predicted mean. Stress with common shifts, a lost final day, late readings and an isolated final pulse."
+  ],
+  "measured": [
+    "Use each of the original six dated launches plus September 18, with the first observed result used only after sealing every raw prediction for that launch. Do not let a later initialization train an earlier issue. Require at least 24 valid target readings per scored band and the previous support rule of 126 occupied hours in seven days and a recent reading before any adjustment. Preserve the physical model elsewhere. Measure magnitude, excluded stations, paired hold, deletion of each entire station or start and DSM2 QUAL at five and seven sites on the matching three launches. Keep first five days, week two and day 14 separate. Retain the original seven-window 5 percent station stress gate. Show unmodified control results on identical samples. No direct promotion on known data."
+  ],
+  "results": [
+    "103 station starts had recent and weekly offsets in agreement with movement. Subtracting the scale allowance left 85 active starts.",
+    "The floor and half-tide response averaged 430.61 µS/cm across the six launches, compared with 430.50 without the floor and 431.04 without the background. Capping the excess at 3% of the initial predicted mean gave 430.94.",
+    "The floor with both travel and short decay averaged 431.00. All three retained 19 of 21 nominal DSM2 wins and 98 of 231 holding wins."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Development test for an optional meter estimate, separate from transport. Seven earlier dates and comparisons have been examined already. The purely historical instrument forecasts use only prior readings. A prediction with a hydraulic input has later boundary information and is conditional. Reporting delay, seasonal dependence and shared sensors prevent interpreting the total as independent samples. No unmonitored location acquires skill from a successful meter."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A common 3% change and a 30% single final pulse are sensitivity tests. No instrument was removed as faulty.",
+  "prediction": "The added cap supplied no evidence of a better late-period forecast.",
+  "decision": "Retain a sensitivity test. Prefer the simpler time limit for an independent trial.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/salt-memory-envelope-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "packet",
+      "path": "tools/validation/bay_reaches_20261229/packet.py"
+    },
+    {
+      "label": "packet qual",
+      "path": "tools/validation/bay_reaches_20261229/packet_qual.py"
+    },
+    {
+      "label": "effect clock",
+      "path": "tools/validation/bay_reaches_20261229/effect_clock.py"
+    },
+    {
+      "label": "effect lock",
+      "path": "tools/validation/bay_reaches_20261229/effect-lock.json"
+    },
+    {
+      "label": "pointwave",
+      "path": "tools/validation/bay_reaches_20261229/pointwave.py"
+    },
+    {
+      "label": "renewal",
+      "path": "tools/validation/bay_reaches_20261229/renewal.py"
+    },
+    {
+      "label": "displace",
+      "path": "tools/validation/bay_reaches_20261229/displace.py"
+    },
+    {
+      "label": "displace extra",
+      "path": "tools/validation/bay_reaches_20261229/displace_extra.py"
+    },
+    {
+      "label": "point motion",
+      "path": "tools/validation/bay_reaches_20261229/point-motion.json"
+    },
+    {
+      "label": "sep18 point motion",
+      "path": "tools/validation/bay_reaches_20261229/sep18-point-motion.json"
+    },
+    {
+      "label": "packet qual",
+      "path": "tools/validation/bay_reaches_20261229/packet-qual.json"
+    },
+    {
+      "label": "packet skill",
+      "path": "tools/validation/bay_reaches_20261229/packet-skill.json"
+    },
+    {
+      "label": "pd margin",
+      "path": "tools/validation/bay_reaches_20261229/pd-margin.csv"
+    },
+    {
+      "label": "pd harmonic",
+      "path": "tools/validation/bay_reaches_20261229/pd-harmonic.csv"
+    },
+    {
+      "label": "aug19 pd tide",
+      "path": "tools/validation/bay_reaches_20261229/aug19-pd-tide.csv"
+    },
+    {
+      "label": "sep03 pd tide",
+      "path": "tools/validation/bay_reaches_20261229/sep03-pd-tide.csv"
+    },
+    {
+      "label": "oct03 pd tide",
+      "path": "tools/validation/bay_reaches_20261229/oct03-pd-tide.csv"
+    },
+    {
+      "label": "oct18 pd tide",
+      "path": "tools/validation/bay_reaches_20261229/oct18-pd-tide.csv"
+    },
+    {
+      "label": "nov02 pd tide",
+      "path": "tools/validation/bay_reaches_20261229/nov02-pd-tide.csv"
+    },
+    {
+      "label": "nov19 pd tide",
+      "path": "tools/validation/bay_reaches_20261229/nov19-pd-tide.csv"
+    },
+    {
+      "label": "sep18 pd tide",
+      "path": "tools/validation/bay_reaches_20261229/sep18-pd-tide.csv"
+    },
+    {
+      "label": "packet ideal",
+      "path": "tools/validation/bay_reaches_20261229/packet-ideal.json"
+    },
+    {
+      "label": "packet ideal summary",
+      "path": "tools/validation/bay_reaches_20261229/packet-ideal-summary.csv"
+    },
+    {
+      "label": "packet ideal terms",
+      "path": "tools/validation/bay_reaches_20261229/packet-ideal-terms.csv"
+    },
+    {
+      "label": "packet ideal values",
+      "path": "tools/validation/bay_reaches_20261229/packet-ideal-values.csv"
+    },
+    {
+      "label": "packet low",
+      "path": "tools/validation/bay_reaches_20261229/packet-low.json"
+    },
+    {
+      "label": "packet low summary",
+      "path": "tools/validation/bay_reaches_20261229/packet-low-summary.csv"
+    },
+    {
+      "label": "packet low terms",
+      "path": "tools/validation/bay_reaches_20261229/packet-low-terms.csv"
+    },
+    {
+      "label": "packet low values",
+      "path": "tools/validation/bay_reaches_20261229/packet-low-values.csv"
+    },
+    {
+      "label": "packet high",
+      "path": "tools/validation/bay_reaches_20261229/packet-high.json"
+    },
+    {
+      "label": "packet high summary",
+      "path": "tools/validation/bay_reaches_20261229/packet-high-summary.csv"
+    },
+    {
+      "label": "packet high terms",
+      "path": "tools/validation/bay_reaches_20261229/packet-high-terms.csv"
+    },
+    {
+      "label": "packet high values",
+      "path": "tools/validation/bay_reaches_20261229/packet-high-values.csv"
+    },
+    {
+      "label": "packet daygap",
+      "path": "tools/validation/bay_reaches_20261229/packet-daygap.json"
+    },
+    {
+      "label": "packet daygap summary",
+      "path": "tools/validation/bay_reaches_20261229/packet-daygap-summary.csv"
+    },
+    {
+      "label": "packet daygap terms",
+      "path": "tools/validation/bay_reaches_20261229/packet-daygap-terms.csv"
+    },
+    {
+      "label": "packet daygap values",
+      "path": "tools/validation/bay_reaches_20261229/packet-daygap-values.csv"
+    },
+    {
+      "label": "packet late",
+      "path": "tools/validation/bay_reaches_20261229/packet-late.json"
+    },
+    {
+      "label": "packet late summary",
+      "path": "tools/validation/bay_reaches_20261229/packet-late-summary.csv"
+    },
+    {
+      "label": "packet late terms",
+      "path": "tools/validation/bay_reaches_20261229/packet-late-terms.csv"
+    },
+    {
+      "label": "packet late values",
+      "path": "tools/validation/bay_reaches_20261229/packet-late-values.csv"
+    },
+    {
+      "label": "packet spike",
+      "path": "tools/validation/bay_reaches_20261229/packet-spike.json"
+    },
+    {
+      "label": "packet spike summary",
+      "path": "tools/validation/bay_reaches_20261229/packet-spike-summary.csv"
+    },
+    {
+      "label": "packet spike terms",
+      "path": "tools/validation/bay_reaches_20261229/packet-spike-terms.csv"
+    },
+    {
+      "label": "packet spike values",
+      "path": "tools/validation/bay_reaches_20261229/packet-spike-values.csv"
+    },
+    {
+      "label": "background",
+      "path": "tools/validation/bay_reaches_20261229/background.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "impedance-profile-20261229",
+  "title": "Does the local inlet profile survive a moving tide and ambient current?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Keeping the correction in one triangle nearly eliminated reversed launches but created abrupt changes parallel to the bank.",
+  "question": "Can the existing depth-aware launch prescription preserve local sign and water budget when a current already passes along a bank?",
+  "method": [
+    "Use the six openings and the original full-precision geometry with no new case selection. Pair the earlier cubic local transport prescription with the actual variable depth and the native moving-background correction. Compare the original fixed launch, the earlier 7.5-second adaptive travel distance at mean depth, and that same rule evaluated using each time’s actual mean opening depth. Use the same offset floor and cap. For a second alternative center the entry halfway along the edge before applying the same distance rule. Keep a moved location only when it still occupies the same triangle and returns to the same named crossing.",
+    "Apply the full-depth trace and integrate volume with Simpson’s rule along the three triangle edges. Test interior normal continuity, the difference between face mean and depth-weighted velocity, peak speed and local velocity gradients. In addition to the earlier 171 interior samples per changed triangle, check the analytical velocity gradient at each vertex against a finite difference. Keep the full-field reference peak, both mean and maximum within-cell gradient and magnitude of the typical tangential jump before and after the change. Require all three nodes to have at least the tracer’s 0.1 m depth. Track every unavailable opening.",
+    "Use the development tide first. Freeze the main candidate, its fixed alternatives, and all tests now. Then assess the mixed tide and pressure on the same later rows already reserved for pressure-space comparison. Retain all three resolutions. Neither the development nor the extended model fields are gauge measurements."
+  ],
+  "measured": [
+    "Require every eligible opening to pass the same signed discharge, zero wrong-way launch and no new lateral flux tests as before. Fail peak increases over 10%. Report separately a gradient screen of twice the original largest velocity-gradient magnitude within the touched triangles at each time. Reject a change that increases total squared tangential discontinuities across the adjacent interior edges. Retain phase, rounding and geometry failures in full. No numerical pass suffices for promotion."
+  ],
+  "results": [
+    "The mild scenario had 56 opposing velocities at the original release points. The local profile removed all 56 with the depth-aware offset. Its tangential jump reached 0.257 m/s, speed ratio 1.121 and gradient ratio 2.94.",
+    "The stronger original mesh had 390 opposing point velocities. One remained with the dynamic offset. Tangential jump reached 0.434, 0.501 and 0.471 m/s across the three meshes.",
+    "The midpoint alternative passed direction. The edge integrations used four-point Gauss quadrature, exact for these transport polynomials. The registered Simpson rule is exact for the local polynomial as well, but no separate Simpson calculation is reported."
+  ],
+  "limitations": [
+    "Sign reversal may be a true countercurrent in a bend. A uniform normal profile tests the model’s internal assumptions, and does not establish the natural velocity across a wide section. The proposed formulas do not change the production interpolator.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "Local normal continuity does not guarantee a consistent velocity along the shared edges.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Reject the isolated cell profile. Extend the correction to the triangles around both ends of the opening.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject the isolated cell profile. Extend the correction to the triangles around both ends of the opening."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-profile-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "velocities.py",
+      "path": "tools/validation/bay_impedance_20261229/velocities.py"
+    },
+    {
+      "label": "profile_audit.py",
+      "path": "tools/validation/bay_impedance_20261229/profile_audit.py"
+    },
+    {
+      "label": "trial.json",
+      "path": "tools/validation/bay_impedance_20261229/trial.json"
+    },
+    {
+      "label": "challenge.json",
+      "path": "tools/validation/bay_impedance_20261229/challenge.json"
+    },
+    {
+      "label": "challenge.sha256",
+      "path": "tools/validation/bay_impedance_20261229/challenge.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

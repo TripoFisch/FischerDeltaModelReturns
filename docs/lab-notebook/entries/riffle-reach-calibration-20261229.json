@@ -1,0 +1,156 @@
+{
+  "id": "riffle-reach-calibration-20261229",
+  "title": "Can a physically constrained estimate learn additional heat storage?",
+  "date": "2026-12-29",
+  "phase": "Robinson Riffle and hatchery releases",
+  "status": "completed",
+  "summary": "The combined 2023 choice reduced full-period daily error but lost the disjoint comparisons.",
+  "question": "How much transferable information remains after the heat calculation?",
+  "method": [
+    "Fit regularized linear corrections to departures on 2023 only. Compare weather, an upstream branch effect and a flow-scaled energy response separately and together. Lock coefficients and the lowest development error among changed forecasts before scoring 2024 and 2026. Report gains and losses of all alternatives including the fixed physical approach."
+  ],
+  "measured": [
+    "Require lower daily and day-14 root mean square error versus holding either the last reported hour or the last daily mean in each later year. Also require no daily or final-day damage versus the earlier analogue on its four matched independent starts, no daily error increase after that block or under either clock stress, and no additional misses or false alarms against repeating the last day for mean temperature and six-hour exposure above 17.5°C. Report all tests and alternatives. A pass supports further independent study only."
+  ],
+  "results": [
+    "The 2023 fit selected the full set of predictors, with a development error of 1.619°C. The later daily errors were 1.140 and 1.414°C. Its day-14 error of 1.701°C in 2026 lost to both persistence controls.",
+    "Against the held daily mean, the fitted forecast reduced six-hour false calls from 114 to 54 and 175 to 109. Misses rose from 84 to 98 and 120 to 177."
+  ],
+  "limitations": [
+    "Historical research on Robinson Riffle, upstream of the Thermalito Afterbay return. Fit on 2023 alone. Keep all 96 daily starts from August 3 to November 6 inclusive in 2024 and 2026 after freezing the methods. The four 14-day windows through September 28 were previously reviewed. Later dates were available in source archives and have appeared in other lower Feather studies. No 2025, held-out reserve or future water inputs. Preserve the original model and public products.",
+    "Validation here concerns a single thermometer and historical launches. Water delivery time and actual hatchery operations are unknown. The forecast and warning checks were set before opening these transfer scores."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for checksums. See reproduce.md for the 2023 fit, input seals and frozen later transfers."
+  ],
+  "physics": "Coefficients fitted to one year cannot identify the cause of a changing seasonal pattern.",
+  "prediction": "The full daily gain obscured missed heat and poorer disjoint forecasts.",
+  "decision": "Reject this calibration for forecast use.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_reach_20261229/calibration-plan.md"
+    },
+    {
+      "label": "Previous independent riffle trials",
+      "path": "tools/validation/bay_feather_energy_20261229/README.md"
+    },
+    {
+      "label": "Hourly tributary archive",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "label": "Paired forecast sources",
+      "path": "tools/validation/bay_thermal_source_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/development.json",
+      "label": "development.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/temperature-2024.json",
+      "label": "temperature-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/temperature-2026.json",
+      "label": "temperature-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/exposure-2024.json",
+      "label": "exposure-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/exposure-2026.json",
+      "label": "exposure-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_source.py",
+      "label": "Archive ledger"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_data.py",
+      "label": "Causal water inputs"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_energy.py",
+      "label": "Physical scenarios"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_model.py",
+      "label": "Constrained forecasts"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_fit.py",
+      "label": "2023 development"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_metrics.py",
+      "label": "Paired daily and hourly errors"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_gate.py",
+      "label": "Frozen transfer criteria"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/rr_transfer.py",
+      "label": "Later evaluation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/forecast.json",
+      "label": "Selected forecast"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/results.json",
+      "label": "All transfer decisions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_reach_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "afterbay-turnover-decomposition-20261229",
+  "title": "What portion of a corrected forecast actually comes from surface overturn?",
+  "date": "2026-12-29",
+  "phase": "Temperature and turnover in two Feather seasons",
+  "status": "completed",
+  "summary": "A pathway change and a convective adjustment have distinct effects in the release model.",
+  "question": "Can a changed mixing process be separated from imposing a constant temperature offset or transporting water through two pools?",
+  "method": [
+    "Separate a correction from changing vertical exchange or homogenizing an inversion from the full difference with a well mixed pool. Distinguish daily and subsampled air, changes in initial support, the duration of a modeled inversion and the change in the released temperature. Retain all sign-reversing and null results."
+  ],
+  "measured": [
+    "No attribution to actual convective mixing without observed depths. The model must show an appreciable distinct response and pass the same temperature and alarm checks before supporting a new test."
+  ],
+  "results": [
+    "Keeping fixed flow and all weather changes passed four of six temperature gates. Adding only a stronger exchange during cooling passed two. Isolated overturn, its half-strength version and the full stratified estimate passed none.",
+    "In early 2026 the daily overturn effect was zero. Three intervals created changes on two launch-days, with a maximum of 0.032°C. The extra exchange correction reached 0.214°C on that calendar."
+  ],
+  "limitations": [
+    "Six historical transfer combinations in 2023, 2024 and 2026 across the earlier May–July and August–November forecasts. Forecast starts and all outcomes were reviewed in prior studies. Test a mechanism without claiming new verification dates. No satellite values, future discharge, date-specific switches, held-back windows or fitted station offsets enter a predictor. These experiments will not change production.",
+    "These launch periods have appeared in previous studies. Sensor delivery times, temperature at withdrawal and heat fluxes are not resolved. No operating change."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public to verify the evidence and follow reproduce.md to restore the seasonal archives and exact-copy replay."
+  ],
+  "physics": "A change in atmospheric conductance or release timing can alter throughflow even without a simulated inversion. The calculations cannot identify actual layer depths.",
+  "prediction": "The more complex branch is unsupported by the joint evidence.",
+  "decision": "Keep the simpler model and retain the isolated heat diagnostics for further work.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_turnover_20261229/decomposition-plan.md"
+    },
+    {
+      "label": "Serial heat calculations",
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md"
+    },
+    {
+      "label": "Additional releases and later seasons",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "label": "Water surface evidence",
+      "path": "tools/validation/bay_afterbay_surface_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/paths-spring-2023.json",
+      "label": "paths-spring-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/paths-spring-2024.json",
+      "label": "paths-spring-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/paths-spring-2026.json",
+      "label": "paths-spring-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/paths-later-2023.json",
+      "label": "paths-later-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/paths-later-2024.json",
+      "label": "paths-later-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/paths-later-2026.json",
+      "label": "paths-later-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/scores-spring-2026.json",
+      "label": "scores-spring-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_source.py",
+      "label": "Matched starts"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_thermo.py",
+      "label": "Conserved convection test"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_tests.py",
+      "label": "Synthetic invariants"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_path.py",
+      "label": "Transfer pathways"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_score.py",
+      "label": "Forecast and habitat scores"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_run.py",
+      "label": "Six-period replay"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_layout.py",
+      "label": "Preserve input copies"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/results.json",
+      "label": "Full transfer results"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

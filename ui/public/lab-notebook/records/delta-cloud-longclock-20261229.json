@@ -1,0 +1,430 @@
+{
+  "id": "delta-cloud-longclock-20261229",
+  "title": "Does the benefit survive consistent treatment of the week before release?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Advancing the preceding week with the same exchange calculation slightly improved regional error but lost some of the nominal competitor advantage.",
+  "question": "The successful calculations changed only the forecast clock. A concentration reaching a gauge on the first day depends on the preceding week. An abrupt change of update at release can bias both directions.",
+  "method": [
+    "Repeat the native historical guard sequence with the alternative clock active from the start of the warmup. Compare two-thirds and analytic pair updates with a replayed explicit control. Require exact warm and output checks before using any score. First use the unchanged starting analysis algorithm. Test a fully regenerated adjustment only where the same previous observations and algorithm are available. Show withheld sites and gauge-level differences at release and the late effects."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "Restart checks reproduced the original field exactly under the explicit scheme. The two-thirds alternative took 53,107 warm and 106,429 forecast substeps, against 119,626 and 240,048. Maximum absolute warm imbalance relative to starting mass was under 7.20×10⁻⁷ and maximum forecast relative residual under 4.47×10⁻⁸.",
+    "With adjustment rebuilt from earlier observations, full mean fell from 433.93 to 431.81 µS/cm. The second week fell from 462.88 to 461.30. 186 of 233 improved, 97 of 231 beat holding. The separate October and November comparisons gave 13 of 15 strict and 15 of 21 wider wins over QUAL compared with 14 and 17 for a forecast-only clock change.",
+    "The original adjustment reused on the new start gave 431.80. Rebuilding on the analytic update gave 431.90. All five adjusted variants passed the original tolerance with the worst stressed increase below 4.35%. The two-thirds rebuilt result added 0.24 µS/cm at 17 restored records."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. September 18 has already been used by earlier experiments. It is disjoint from the main six, with no matched DSM2 comparison supplied here."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "History and forecast use the same numerical method in this experiment. Fewer substeps are an operation count. Runtime also depends on the implicit face solve and warm reconstruction.",
+  "prediction": "The explicit control had only 10 strict and 14 wider matches won. The continuous update gave back part of the improvement in the forecast-only trial. Direct tuning to recover those wins would be unsound.",
+  "decision": "Retain the continuous update and the explicit restart as experimental controls. Reserve operational use for broader disjoint evidence.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-longclock-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "mechanism checks",
+      "path": "tools/validation/bay_reaches_20261229/mechanism-checks.md"
+    },
+    {
+      "label": "branch metrics",
+      "path": "tools/validation/bay_reaches_20261229/branch_metrics.py"
+    },
+    {
+      "label": "input shifts rms",
+      "path": "tools/validation/bay_reaches_20261229/input-shifts-rms.csv"
+    },
+    {
+      "label": "pairclock",
+      "path": "tools/validation/bay_reaches_20261229/pairclock.py"
+    },
+    {
+      "label": "shift pairs",
+      "path": "tools/validation/bay_reaches_20261229/shift_pairs.py"
+    },
+    {
+      "label": "shift pairs",
+      "path": "tools/validation/bay_reaches_20261229/shift-pairs.csv"
+    },
+    {
+      "label": "restart audit",
+      "path": "tools/validation/bay_reaches_20261229/restart-audit.csv"
+    },
+    {
+      "label": "exchange restart",
+      "path": "tools/validation/bay_reaches_20261229/exchange_restart.py"
+    },
+    {
+      "label": "clock uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/clock_uncertainty.py"
+    },
+    {
+      "label": "passage",
+      "path": "tools/validation/bay_reaches_20261229/passage.py"
+    },
+    {
+      "label": "stability",
+      "path": "tools/validation/bay_reaches_20261229/stability.py"
+    },
+    {
+      "label": "twotides",
+      "path": "tools/validation/bay_reaches_20261229/twotides.py"
+    },
+    {
+      "label": "september medtwothirds forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medtwothirds-forecast.json"
+    },
+    {
+      "label": "september tides summary",
+      "path": "tools/validation/bay_reaches_20261229/september-tides-summary.csv"
+    },
+    {
+      "label": "aug19 restartbasebare trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartbasebare-trial.json"
+    },
+    {
+      "label": "aug19 restartbaserecent trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartbaserecent-trial.json"
+    },
+    {
+      "label": "aug19 restartbasefixed trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartbasefixed-trial.json"
+    },
+    {
+      "label": "aug19 restartstrongbare trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartstrongbare-trial.json"
+    },
+    {
+      "label": "aug19 restartstrongrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartstrongrecent-trial.json"
+    },
+    {
+      "label": "aug19 restartstrongfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartstrongfixed-trial.json"
+    },
+    {
+      "label": "aug19 restartlocalbare trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartlocalbare-trial.json"
+    },
+    {
+      "label": "aug19 restartlocalrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartlocalrecent-trial.json"
+    },
+    {
+      "label": "aug19 restartlocalfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/aug19-restartlocalfixed-trial.json"
+    },
+    {
+      "label": "sep03 restartbasebare trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartbasebare-trial.json"
+    },
+    {
+      "label": "sep03 restartbaserecent trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartbaserecent-trial.json"
+    },
+    {
+      "label": "sep03 restartbasefixed trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartbasefixed-trial.json"
+    },
+    {
+      "label": "sep03 restartstrongbare trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartstrongbare-trial.json"
+    },
+    {
+      "label": "sep03 restartstrongrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartstrongrecent-trial.json"
+    },
+    {
+      "label": "sep03 restartstrongfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartstrongfixed-trial.json"
+    },
+    {
+      "label": "sep03 restartlocalbare trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartlocalbare-trial.json"
+    },
+    {
+      "label": "sep03 restartlocalrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartlocalrecent-trial.json"
+    },
+    {
+      "label": "sep03 restartlocalfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/sep03-restartlocalfixed-trial.json"
+    },
+    {
+      "label": "oct03 restartbasebare trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartbasebare-trial.json"
+    },
+    {
+      "label": "oct03 restartbaserecent trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartbaserecent-trial.json"
+    },
+    {
+      "label": "oct03 restartbasefixed trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartbasefixed-trial.json"
+    },
+    {
+      "label": "oct03 restartstrongbare trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartstrongbare-trial.json"
+    },
+    {
+      "label": "oct03 restartstrongrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartstrongrecent-trial.json"
+    },
+    {
+      "label": "oct03 restartstrongfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartstrongfixed-trial.json"
+    },
+    {
+      "label": "oct03 restartlocalbare trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartlocalbare-trial.json"
+    },
+    {
+      "label": "oct03 restartlocalrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartlocalrecent-trial.json"
+    },
+    {
+      "label": "oct03 restartlocalfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/oct03-restartlocalfixed-trial.json"
+    },
+    {
+      "label": "oct18 restartbasebare trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartbasebare-trial.json"
+    },
+    {
+      "label": "oct18 restartbaserecent trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartbaserecent-trial.json"
+    },
+    {
+      "label": "oct18 restartbasefixed trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartbasefixed-trial.json"
+    },
+    {
+      "label": "oct18 restartstrongbare trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartstrongbare-trial.json"
+    },
+    {
+      "label": "oct18 restartstrongrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartstrongrecent-trial.json"
+    },
+    {
+      "label": "oct18 restartstrongfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartstrongfixed-trial.json"
+    },
+    {
+      "label": "oct18 restartlocalbare trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartlocalbare-trial.json"
+    },
+    {
+      "label": "oct18 restartlocalrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartlocalrecent-trial.json"
+    },
+    {
+      "label": "oct18 restartlocalfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/oct18-restartlocalfixed-trial.json"
+    },
+    {
+      "label": "nov02 restartbasebare trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartbasebare-trial.json"
+    },
+    {
+      "label": "nov02 restartbaserecent trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartbaserecent-trial.json"
+    },
+    {
+      "label": "nov02 restartbasefixed trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartbasefixed-trial.json"
+    },
+    {
+      "label": "nov02 restartstrongbare trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartstrongbare-trial.json"
+    },
+    {
+      "label": "nov02 restartstrongrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartstrongrecent-trial.json"
+    },
+    {
+      "label": "nov02 restartstrongfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartstrongfixed-trial.json"
+    },
+    {
+      "label": "nov02 restartlocalbare trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartlocalbare-trial.json"
+    },
+    {
+      "label": "nov02 restartlocalrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartlocalrecent-trial.json"
+    },
+    {
+      "label": "nov02 restartlocalfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/nov02-restartlocalfixed-trial.json"
+    },
+    {
+      "label": "nov19 restartbasebare trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartbasebare-trial.json"
+    },
+    {
+      "label": "nov19 restartbaserecent trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartbaserecent-trial.json"
+    },
+    {
+      "label": "nov19 restartbasefixed trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartbasefixed-trial.json"
+    },
+    {
+      "label": "nov19 restartstrongbare trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartstrongbare-trial.json"
+    },
+    {
+      "label": "nov19 restartstrongrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartstrongrecent-trial.json"
+    },
+    {
+      "label": "nov19 restartstrongfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartstrongfixed-trial.json"
+    },
+    {
+      "label": "nov19 restartlocalbare trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartlocalbare-trial.json"
+    },
+    {
+      "label": "nov19 restartlocalrecent trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartlocalrecent-trial.json"
+    },
+    {
+      "label": "nov19 restartlocalfixed trial",
+      "path": "tools/validation/bay_reaches_20261229/nov19-restartlocalfixed-trial.json"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "alltimes timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/alltimes-verification.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

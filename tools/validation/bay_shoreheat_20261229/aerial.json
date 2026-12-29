@@ -1,0 +1,49 @@
+{
+  "identity": "975db801ce665eb68c5dae03f3dc250e21b1a2df0a83540f44c2f8ed858c1f00",
+  "credit": "USDA National Agriculture Imagery Program 2022, distributed by the California Department of Fish and Wildlife. CC BY.",
+  "service": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer",
+  "catalog": "https://catalog.data.gov/dataset/naip-2022-4-band-60cm-california-c05ed",
+  "crs": 32610,
+  "limits": {
+    "tile": 8000000,
+    "index": 256000
+  },
+  "views": {
+    "11169750": {
+      "station": [
+        -121.998333333333,
+        37.44
+      ],
+      "point": [
+        588609.3744084435,
+        4144155.717776456
+      ],
+      "bounds": [
+        586809,
+        4142356,
+        590409,
+        4145956
+      ],
+      "index": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=586809%2C4142356%2C590409%2C4145956&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+      "tile": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=586809%2C4142356%2C590409%2C4145956&bboxSR=32610&imageSR=32610&size=1200%2C1200&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image"
+    },
+    "372525121584701": {
+      "station": [
+        -121.979613888889,
+        37.4234833333333
+      ],
+      "point": [
+        590285.2162728347,
+        4142341.0261634355
+      ],
+      "bounds": [
+        588485,
+        4140541,
+        592085,
+        4144141
+      ],
+      "index": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=588485%2C4140541%2C592085%2C4144141&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+      "tile": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=588485%2C4140541%2C592085%2C4144141&bboxSR=32610&imageSR=32610&size=1200%2C1200&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image"
+    }
+  }
+}

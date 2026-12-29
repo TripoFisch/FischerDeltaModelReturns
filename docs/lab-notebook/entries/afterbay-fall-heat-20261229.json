@@ -1,0 +1,140 @@
+{
+  "id": "afterbay-fall-heat-20261229",
+  "title": "Does the method improve thermal exposure and persistence?",
+  "date": "2026-12-29",
+  "phase": "Feather reservoir seasonal transfer",
+  "status": "completed",
+  "summary": "The two-pool adjustment reduced misses in two later seasons but increased some false calls.",
+  "question": "Do improvements in temperature also lower the chance of missing warm or cold weeks?",
+  "method": [
+    "On days one to fourteen and each of the two fully future weeks compare outside-temperature counts at the established 9–24 and 11.9–21.9°C limits, with misses, false calls, episode duration and independent date totals. Repeat after ±0.3°C measurement shifts. Keep weekly duration and first excursion separate from daily temperature and report missing support."
+  ],
+  "measured": [
+    "Require lower overall and day-14 temperature error at FTA and the three lower Feather stations in every year against the pulse forecast. No damage over 0.05°C at a station, aggregate regression, additional daily misses or new false alarms in the established indicator windows. Use timing, trajectory and block stress checks. Report sparse support. This historical replay cannot by itself justify production."
+  ],
+  "results": [
+    "For daily means outside 11.9–21.9°C, misses changed from 79 to 79, 51 to 47 and 91 to 89. False calls changed from 163 to 165, 60 to 62 and 69 to 68.",
+    "In 2026 the second-week outside-day count error fell from 0.300 to 0.293 days on average in absolute value. The rate of incorrect weekly occurrence calls rose from 3.47% to 3.79%."
+  ],
+  "limitations": [
+    "Research-only extension from 39 spring and midsummer launches to the distinct August 1 through November 19 daily starts in 2023, 2024 and 2026. None of the earlier two-pool target dates overlap the new targets. Autumn water temperatures have been studied with other forecasters. Only the new branch measurements are fresh inputs. Use pre-existing weather and station archives, new bounded CDEC release data, no USGS or 2025 data. No forecast, public model or warning change.",
+    "These dates were studied on other thermal methods. Air forcing was issued historically. Exact availability at launch of all original field observations and subsequent revisions is unresolved. No operational or biological conclusion."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public and the exact archived inputs and data layout in reproduce.md for numerical reproduction."
+  ],
+  "physics": "A small shift in daily temperature can move an entire week across an exposure threshold. Duration and the presence of any event are different questions.",
+  "prediction": "The daily and weekly comparisons do not justify changing thermal warnings.",
+  "decision": "Keep the recorded thermal outcomes and reject an alert change.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_fall_20261229/heat-plan.md"
+    },
+    {
+      "label": "Serial basin comparison",
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md"
+    },
+    {
+      "label": "Late-season pulse",
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md"
+    },
+    {
+      "label": "Water supply accounting",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/events-2023.json",
+      "label": "events-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/events-2024.json",
+      "label": "events-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/events-2026.json",
+      "label": "events-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_source.py",
+      "label": "Bounded CDEC inputs and seals"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_records.py",
+      "label": "Clock and overlap checks"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_week.py",
+      "label": "Storage cycle comparison"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_model.py",
+      "label": "Frozen forecast pathways"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_score.py",
+      "label": "Daily and ecological scores"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_run.py",
+      "label": "Three calendar replays"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/az_layout.py",
+      "label": "Exact input copy convention"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/transfer.json",
+      "label": "Transfer criteria"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_fall_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

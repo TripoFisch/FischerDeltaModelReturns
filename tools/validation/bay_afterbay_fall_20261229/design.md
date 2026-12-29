@@ -1,0 +1,9 @@
+# Distinct seasons for the thermal pathway test
+
+The [earlier study](../bay_afterbay_heat_20261229/README.md) found that applying a difference between two reservoir representations reduced daily errors in two summers, though it missed the warning checks. We will carry the one-third northern pool and fixed low branch forward as the primary candidate. Keep all prior physics and full fallback on missing inputs. Compare it with the [weather-conditioned temperature pulse](../bay_pulse_seasons_20261229/README.md), the earlier seasonal baseline and two persistence controls.
+
+The earlier spring and July weather launches ended July 17. The last forecast day was July 31. Here the first forecast starts August 1 and target days begin August 2. Run 111 daily starts through November 19 in each of 2023, 2024 and 2026. These dates have already been studied for other methods. No forecast receives a new thermal satellite image, a measured future flow, a new intervention or a fitted temperature offset.
+
+The new pulse model covers the Sacramento and Feather rivers, with no additional upstream riffle temperature forecast. Holding the known upstream temperature is sufficient for this comparison because the same low branch cancels in the modeled difference between the reservoirs. No absolute river temperature from the idealized heat model will be tested in place of the forecast.
+
+[California DWR's historical study](https://sitesreservoirproject.riptideweb.com/references/REF17/_Ch19_IndianTrustAssets/DWR_2005_App/DWR_2005_App_Part1.pdf#page=157) describes changes in weekly operation. Check for a repeat in recorded storage and release schedules separately. The high-risk layered model, split-flow alternatives, opposite sign, half effect and the decomposition into source terms remain diagnostics. Do not use them to choose a new candidate on the transfer periods.

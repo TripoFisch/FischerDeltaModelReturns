@@ -1,0 +1,9 @@
+# Can a change in inlet temperature help farther downstream?
+
+The [upstream study](../bay_riffle_target_20261229/README.md) compared an operating calendar published before the forecast dates with daily readings at the hatchery and Robinson Riffle. A three-day cooling adjustment ending on the change date, limited by the current hatchery temperature, reduced daily and day-14 errors in both summers. The warnings and some earlier forecasts were worse. The [underlying DWR documents](../bay_riffle_target_20261229/design.md) describe historical operating objectives. We are testing a scenario. There are no measured temperatures at all of the downstream boundaries.
+
+The upper river and the Afterbay return join above the outlet-side gauge FTA. A change in water going down the low-flow reach can affect the mixed river. Could a second part of that change pass through storage and arrive later? To avoid adding the same cooling twice we test the previous model's anticipated change and its longer seasonal signal separately.
+
+Transfer the public DWR operating scenario through observed flow fractions to three lower Feather stations. Weather forecast and 96 overlapping launches per summer as previously archived. The upstream and lower data have been examined. Actual withdrawal temperature, pumping and route-specific travel times are unknown. No new measured outcome, 2025, operational update or access to later water as an input.
+
+Require lower FTA and equal-station Feather daily and day-14 root mean square errors versus the earlier pulse forecast in both 2024 and 2026. Eight-site pooled error cannot rise, no site may worsen over 0.05°C. No additional missed or false daily departures from the existing two temperature windows under nominal and ±0.3°C target shifts. Preserve unfavorable episodes. Passing supports another research transfer only.

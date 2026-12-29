@@ -1,0 +1,11 @@
+# Thermal forecasts above the Afterbay return
+
+The [earlier Robinson Riffle comparison](../bay_feather_energy_20261229/README.md) missed all eight measured warm daily means in four later-season episodes each in 2024 and 2026. The station sits in the low-flow reach, upstream of the Afterbay release. That means changing the way we model release temperature downstream cannot directly repair this miss.
+
+Use ten days of history ending at the start, the new [archived branch temperatures and measured discharge](../bay_afterbay_fall_20261229/methods.md), and the [existing issued air forecasts](../bay_thermal_source_20261229/methods.md). Forecast all 14 target days without updating water values. The first comparison uses a heat response controlled by exposed area and discharge. The higher-risk versions try a varying light input, memory of the inlet temperature and a calibrated response to both. Radiation here is an assumption derived from air range and solar geometry.
+
+Historical research on Robinson Riffle, upstream of the Thermalito Afterbay return. Fit on 2023 alone. Keep all 96 daily starts from August 3 to November 6 inclusive in 2024 and 2026 after freezing the methods. The four 14-day windows through September 28 were previously reviewed. Later dates were available in source archives and have appeared in other lower Feather studies. No 2025, held-out reserve or future water inputs. Preserve the original model and public products.
+
+Require lower daily and day-14 root mean square error versus holding either the last reported hour or the last daily mean in each later year. Also require no daily or final-day damage versus the earlier analogue on its four matched independent starts, no daily error increase after that block or under either clock stress, and no additional misses or false alarms against repeating the last day for mean temperature and six-hour exposure above 17.5°C. Report all tests and alternatives. A pass supports further independent study only.
+
+The daily stress criteria use strict improvement against both persistence controls. Use the 2023 all-lead root mean square error to select among changed forecasts. Preserve the physical calculation separately and keep all comparisons. Test uncertainty independently of point accuracy.

@@ -1,0 +1,491 @@
+{
+  "identity": "8091138f85e4bd7cae816aeb4f9e7ebf0e9648535aa2df00250115db3bfa5fec",
+  "result": {
+    "core_seconds": 0.24471707397606224,
+    "algorithms": {
+      "direct": {
+        "samples": 97,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 56,
+          "strong_wrong": 44,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 0.0,
+          "max": 0.0,
+          "peak": 1.2196973483399793,
+          "ratio": 1.0,
+          "flow": 0.00012631536674234667,
+          "new_flow": 2.055592548799723e-05,
+          "volume": 0.0017233095325082104,
+          "residual": 0.0,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 0,
+          "max": 0,
+          "peak": 2,
+          "ratio": 0,
+          "flow": 43,
+          "new_flow": 33,
+          "volume": 32,
+          "residual": 0,
+          "iterations": 0
+        },
+        "flow_rmse": 1.130111091246517e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": true,
+          "residual": true,
+          "potential": true
+        },
+        "pass": true,
+        "fallback": {}
+      },
+      "stale": {
+        "samples": 97,
+        "counts": {
+          "strict": 2999,
+          "released": 2691,
+          "wrong": 56,
+          "strong_wrong": 44,
+          "introduced": 1,
+          "strong_introduced": 1
+        },
+        "maxima": {
+          "rms": 0.00426684801084885,
+          "max": 0.039196965781409195,
+          "peak": 1.225341952197229,
+          "ratio": 1.015747713286007,
+          "flow": 45.90500870366395,
+          "new_flow": 9.99737504930647,
+          "volume": 110.85249386223606,
+          "residual": 0.05678772166124707,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 29,
+          "max": 9,
+          "peak": 2,
+          "ratio": 82,
+          "flow": 36,
+          "new_flow": 88,
+          "volume": 94,
+          "residual": 4,
+          "iterations": 0
+        },
+        "flow_rmse": 7.440876161730618,
+        "criteria": {
+          "published": false,
+          "strict": false,
+          "domain": false,
+          "speed": false,
+          "residual": false,
+          "potential": true
+        },
+        "pass": false,
+        "fallback": {},
+        "seconds": {
+          "loop": 0.08634386910125613,
+          "setup": 0.24471707397606224,
+          "per": 0.0008901429804253209,
+          "projected_s": 0.33106094307731837,
+          "projected_s603": 0.7814732911725307,
+          "speedup": 8.557200332074796
+        }
+      },
+      "scale": {
+        "samples": 97,
+        "counts": {
+          "strict": 2816,
+          "released": 1940,
+          "wrong": 57,
+          "strong_wrong": 45,
+          "introduced": 1,
+          "strong_introduced": 1
+        },
+        "maxima": {
+          "rms": 0.00603829263673683,
+          "max": 0.07714260351906933,
+          "peak": 1.1981029139618038,
+          "ratio": 1.0238347118487185,
+          "flow": 9.824822480668658,
+          "new_flow": 0.7929562269487604,
+          "volume": 46.78328143872628,
+          "residual": 0.05678772166124707,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 28,
+          "max": 30,
+          "peak": 2,
+          "ratio": 29,
+          "flow": 37,
+          "new_flow": 57,
+          "volume": 29,
+          "residual": 4,
+          "iterations": 0
+        },
+        "flow_rmse": 1.0097078643427946,
+        "criteria": {
+          "published": false,
+          "strict": false,
+          "domain": false,
+          "speed": false,
+          "residual": false,
+          "potential": false
+        },
+        "pass": false,
+        "fallback": {},
+        "seconds": {
+          "loop": 0.10847048892173916,
+          "setup": 0.24471707397606224,
+          "per": 0.001118252463110713,
+          "projected_s": 0.3531875628978014,
+          "projected_s603": 0.9190233092318222,
+          "speedup": 8.021105807901764
+        }
+      },
+      "boundary": {
+        "samples": 97,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 56,
+          "strong_wrong": 44,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 0.0042423885278668,
+          "max": 0.030471840211410042,
+          "peak": 1.2252806708901498,
+          "ratio": 1.0213429204750821,
+          "flow": 0.00014197244490787853,
+          "new_flow": 1.818802900288574e-05,
+          "volume": 0.0013082654646439096,
+          "residual": 0.05675564030610385,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 29,
+          "max": 28,
+          "peak": 2,
+          "ratio": 82,
+          "flow": 5,
+          "new_flow": 28,
+          "volume": 1,
+          "residual": 4,
+          "iterations": 0
+        },
+        "flow_rmse": 1.2303451676343541e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": false,
+          "residual": false,
+          "potential": true
+        },
+        "pass": false,
+        "fallback": {},
+        "seconds": {
+          "loop": 0.1861739601008594,
+          "setup": 0.24471707397606224,
+          "per": 0.0019193191762975196,
+          "projected_s": 0.43089103407692164,
+          "projected_s603": 1.4020665372834666,
+          "speedup": 6.574643211379729
+        }
+      },
+      "scaled": {
+        "samples": 97,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 56,
+          "strong_wrong": 44,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 0.006045341511506635,
+          "max": 0.07852132815921331,
+          "peak": 1.2037729192997382,
+          "ratio": 1.0177212664786213,
+          "flow": 0.00017825972827267833,
+          "new_flow": 2.137757650189087e-05,
+          "volume": 0.0011406765702304256,
+          "residual": 0.05675564030610385,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 28,
+          "max": 28,
+          "peak": 2,
+          "ratio": 29,
+          "flow": 30,
+          "new_flow": 4,
+          "volume": 35,
+          "residual": 4,
+          "iterations": 0
+        },
+        "flow_rmse": 1.245949102220875e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": false,
+          "residual": false,
+          "potential": false
+        },
+        "pass": false,
+        "fallback": {},
+        "seconds": {
+          "loop": 0.21550016483524814,
+          "setup": 0.24471707397606224,
+          "per": 0.0022216511838685374,
+          "projected_s": 0.4602172388113104,
+          "projected_s603": 1.5843727378487904,
+          "speedup": 6.155690341707819
+        }
+      },
+      "iterate": {
+        "samples": 97,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 56,
+          "strong_wrong": 44,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 8.115253491002407e-11,
+          "max": 7.450580596923828e-09,
+          "peak": 1.2196973483399793,
+          "ratio": 1.0,
+          "flow": 0.00012631536674234667,
+          "new_flow": 2.055592548799723e-05,
+          "volume": 0.0017233091419370794,
+          "residual": 9.612456975873802e-12,
+          "iterations": 11
+        },
+        "row": {
+          "rms": 95,
+          "max": 95,
+          "peak": 2,
+          "ratio": 0,
+          "flow": 43,
+          "new_flow": 33,
+          "volume": 32,
+          "residual": 49,
+          "iterations": 25
+        },
+        "flow_rmse": 1.130111091246517e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": true,
+          "residual": true,
+          "potential": true
+        },
+        "pass": true,
+        "fallback": {},
+        "seconds": {
+          "loop": 0.7048872550949454,
+          "setup": 0.24471707397606224,
+          "per": 0.007266878918504592,
+          "projected_s": 0.9496043290710077,
+          "projected_s603": 4.626645061834331,
+          "speedup": 2.9833002286433206
+        }
+      },
+      "degree0": {
+        "samples": 97,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 56,
+          "strong_wrong": 44,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 0.0021909169396197004,
+          "max": 0.01889041342115559,
+          "peak": 1.2114866010604322,
+          "ratio": 1.007969707703027,
+          "flow": 0.00016269627485598903,
+          "new_flow": 1.6756204161083588e-05,
+          "volume": 0.0011120806913709202,
+          "residual": 0.09599694522447318,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 28,
+          "max": 28,
+          "peak": 2,
+          "ratio": 29,
+          "flow": 65,
+          "new_flow": 25,
+          "volume": 88,
+          "residual": 29,
+          "iterations": 0
+        },
+        "flow_rmse": 1.2442535631601671e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": false,
+          "residual": false,
+          "potential": true
+        },
+        "pass": false,
+        "fallback": {},
+        "seconds": {
+          "loop": 0.2824488218757324,
+          "setup": 0.33010014600586146,
+          "per": 0.0029118435244920864,
+          "projected_s": 0.6125489678815939,
+          "projected_s603": 2.08594179127459,
+          "speedup": 4.624862599696415
+        },
+        "basis": {
+          "count": 43,
+          "rank": 43,
+          "threshold": 2.3134417801079982e-09,
+          "bytes": 8789200
+        }
+      },
+      "degree1": {
+        "samples": 97,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 56,
+          "strong_wrong": 44,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 8.662509471875732e-05,
+          "max": 0.0010871855631116429,
+          "peak": 1.2197433528427855,
+          "ratio": 1.0000528568851763,
+          "flow": 0.00013855343240720686,
+          "new_flow": 2.3037109599499672e-05,
+          "volume": 0.001572444904297754,
+          "residual": 0.0046986829551214394,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 28,
+          "max": 28,
+          "peak": 2,
+          "ratio": 29,
+          "flow": 59,
+          "new_flow": 54,
+          "volume": 32,
+          "residual": 29,
+          "iterations": 0
+        },
+        "flow_rmse": 1.1193039579227409e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": true,
+          "residual": false,
+          "potential": true
+        },
+        "pass": false,
+        "fallback": {},
+        "seconds": {
+          "loop": 0.45466713997302577,
+          "setup": 0.4982227069558576,
+          "per": 0.004687290102814699,
+          "projected_s": 0.9528898469288833,
+          "projected_s603": 3.324658638953121,
+          "speedup": 2.9730139545181395
+        },
+        "basis": {
+          "count": 127,
+          "rank": 119,
+          "threshold": 2.3134417801079982e-09,
+          "bytes": 24540656
+        }
+      },
+      "degree2": {
+        "samples": 97,
+        "counts": {
+          "strict": 0,
+          "released": 0,
+          "wrong": 56,
+          "strong_wrong": 44,
+          "introduced": 0,
+          "strong_introduced": 0
+        },
+        "maxima": {
+          "rms": 9.142253358700125e-06,
+          "max": 0.00015395369709025864,
+          "peak": 1.2196992000944256,
+          "ratio": 1.0000021243401467,
+          "flow": 0.00012631536674234667,
+          "new_flow": 2.0534671250516112e-05,
+          "volume": 0.001410241268331447,
+          "residual": 0.00040874473754730866,
+          "iterations": 0
+        },
+        "row": {
+          "rms": 29,
+          "max": 28,
+          "peak": 2,
+          "ratio": 4,
+          "flow": 43,
+          "new_flow": 29,
+          "volume": 64,
+          "residual": 29,
+          "iterations": 0
+        },
+        "flow_rmse": 1.1146190687973613e-05,
+        "criteria": {
+          "published": true,
+          "strict": true,
+          "domain": true,
+          "speed": true,
+          "residual": true,
+          "potential": true
+        },
+        "pass": true,
+        "fallback": {},
+        "seconds": {
+          "loop": 0.6301439879462123,
+          "setup": 0.8927266559912823,
+          "per": 0.0064963297726413636,
+          "projected_s": 1.5228706439374946,
+          "projected_s603": 4.810013508894025,
+          "speedup": 1.8602727837168167
+        },
+        "basis": {
+          "count": 253,
+          "rank": 191,
+          "threshold": 2.3134417801079982e-09,
+          "bytes": 39718832
+        }
+      }
+    },
+    "unit_impulse_error": 1.0743276190536277e-10
+  },
+  "eligible": [
+    "degree2"
+  ],
+  "transfer": "degree2"
+}

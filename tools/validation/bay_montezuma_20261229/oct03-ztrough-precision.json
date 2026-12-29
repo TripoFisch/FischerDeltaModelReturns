@@ -1,0 +1,111 @@
+{
+ "reference": "btrough",
+ "identical": {
+  "stations": {
+   "source": "af0ba22810f1a2417569c4f71fb8fb13409338a97fe94ad0f552adc8f376ac17",
+   "repeat": "af0ba22810f1a2417569c4f71fb8fb13409338a97fe94ad0f552adc8f376ac17",
+   "columns": [
+    "y",
+    "t",
+    "ends",
+    "volume",
+    "old",
+    "liberty",
+    "ports"
+   ]
+  },
+  "-checks": {
+   "source": "ebb3c223f8cb24b8c7cae5c932d23e8bbaed3d15a3959cc7efc09b97a175e727",
+   "repeat": "ebb3c223f8cb24b8c7cae5c932d23e8bbaed3d15a3959cc7efc09b97a175e727",
+   "columns": [
+    "t",
+    "ec",
+    "own"
+   ]
+  },
+  "-history": {
+   "source": "3377622bf5a892b44fdb65565edfc884c53dc7e169f6686caec0813945c1eaeb",
+   "repeat": "3377622bf5a892b44fdb65565edfc884c53dc7e169f6686caec0813945c1eaeb",
+   "columns": [
+    "heads",
+    "raw",
+    "startc",
+    "startcn",
+    "startcp",
+    "startv",
+    "warmc",
+    "warmcn",
+    "warmcp",
+    "warmv",
+    "updatedc",
+    "updatedcn",
+    "updatedcp",
+    "updatedv",
+    "endc",
+    "endcn",
+    "endcp",
+    "endv",
+    "tp_flow",
+    "tp_volume",
+    "reach_flow",
+    "reach_volume",
+    "local_flow",
+    "local_volume",
+    "cell_columns"
+   ]
+  }
+ },
+ "raw": "5d34b7539a925bee4f14a5a2141428df27c17cf822c96946bcfb90c77a7331b7",
+ "branches": [],
+ "balances": {
+  "native": {
+   "traffic_m3": 3683116.403504011,
+   "summed_m3": 0.00015717598829922963,
+   "signed_m3": 0.00015716069744087235,
+   "absolute_ppm": 4.267472734494541e-05,
+   "net_ppm": 4.267057573617662e-05,
+   "peak": 2.364424787515418e-06,
+   "step": 2242,
+   "passed": true
+  },
+  "packed": {
+   "traffic_m3": 3683116.3978278637,
+   "summed_m3": 4.958600282669067,
+   "signed_m3": -0.002984762191772461,
+   "absolute_ppm": 1.3463056137985285,
+   "net_ppm": -0.000810390405671876,
+   "peak": 0.0037937164306640625,
+   "step": 5008,
+   "passed": false
+  },
+  "packed_storage": {
+   "traffic_m3": 3683116.403504011,
+   "summed_m3": 4.958054305401212,
+   "signed_m3": 0.0005703638946812362,
+   "absolute_ppm": 1.346157373870742,
+   "net_ppm": 0.00015485904657767762,
+   "peak": 0.00379535743093129,
+   "step": 5008,
+   "passed": false
+  },
+  "packed_flow": {
+   "traffic_m3": 3683116.3978278637,
+   "summed_m3": 0.06225170215475373,
+   "signed_m3": -0.0033979653890128247,
+   "absolute_ppm": 0.016901910075789887,
+   "net_ppm": -0.0009225788766862736,
+   "peak": 4.630039256880991e-05,
+   "step": 3195,
+   "passed": true
+  }
+ },
+ "removed_fractions": {
+  "flow": 0.00011011062466767943,
+  "storage": 0.9874770114670084
+ },
+ "quantization": true,
+ "files": {
+  "ztrough": "301450286fc3f9829c5a27be0008d0ab755e04bb261ad51acc484540eea4f81e",
+  "btrough": "e428a97115358ce93e2ef70104debf537ad96695e7f95b1bf3cbed0ddabb55bc"
+ }
+}

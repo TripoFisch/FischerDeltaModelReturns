@@ -1,0 +1,105 @@
+{
+  "id": "marineheat-typed-20261229",
+  "title": "Can the clock certificate survive a JSON round trip?",
+  "date": "2026-12-29",
+  "phase": "Water temperature on a marine edge",
+  "status": "completed",
+  "summary": "An input check stopped before the summer scores because JSON preserves coordinates as lists.",
+  "question": "Does the July control use the same USGS locations and sample offsets as its archived clock?",
+  "method": [
+    "The first wrapper stopped before computing a single July prediction. All four 'locations' fields are sequences of coordinate tuples in memory and lists after JSON publication. Direct Python equality fails. The original paired offsets peaked at 0 and 53 seconds. Preserve the stopped suffix warm.sha256, response.py and summer_air.py unchanged. Record the assertion and exact type differences in a replay check.",
+    "Create typed.py, replace only the water lookup by a reader that requires strict JSON equivalence across the entire clock after serialization, and check the same ±90 second bound. Compare every arrival with its equivalent JSON reading. If additional barriers arise, log them before further action. All forecasts continue to use frozen response.py and reservoir.py."
+  ],
+  "measured": [
+    "Require identical serialized clock objects in all four records. Reapply the original score rules without adding a single target or skipping any original check. Seal July NOAA results until the earlier studies finish."
+  ],
+  "results": [
+    "All four archive clocks differed in representation only in the locations field. Serializing the new report to the same JSON form removed every difference.",
+    "All reports passed the original 90-second bound. The largest observed offsets were 0 seconds in 2016 and 53 seconds in 2017. The initial failure is reproducible."
+  ],
+  "limitations": [
+    "Serialization tests certify the identity of past clock evidence. They cannot establish field calibration or observation accuracy.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "No coordinate, accepted reading or clock was adjusted.",
+  "prediction": "The summer score uses the frozen forecast equations. This check certifies data identity only.",
+  "decision": "Use the JSON comparison for this replay. Preserve the original failing reader and the exact clock records.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Use the JSON comparison for this replay. Preserve the original failing reader and the exact clock records."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_marineheat_20261229/marineheat-typed-plan.md"
+    },
+    {
+      "label": "Previous pier and creek comparison",
+      "path": "tools/validation/bay_shoreheat_20261229/README.md"
+    },
+    {
+      "label": "Survey depths and geometric support",
+      "path": "tools/validation/bay_shoreheat_20261229/geometry.json"
+    },
+    {
+      "label": "Earlier summer temperature records",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "Preceding weather archive and fixed measurements",
+      "path": "tools/validation/bay_seasons_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_marineheat_20261229/README.md"
+    },
+    {
+      "label": "typed.json",
+      "path": "tools/validation/bay_marineheat_20261229/typed.json"
+    },
+    {
+      "label": "typed.sha256",
+      "path": "tools/validation/bay_marineheat_20261229/typed.sha256"
+    },
+    {
+      "label": "typed.py",
+      "path": "tools/validation/bay_marineheat_20261229/typed.py"
+    },
+    {
+      "label": "summer_air.py",
+      "path": "tools/validation/bay_marineheat_20261229/summer_air.py"
+    },
+    {
+      "label": "warm.sha256",
+      "path": "tools/validation/bay_marineheat_20261229/warm.sha256"
+    },
+    {
+      "label": "warm.json",
+      "path": "tools/validation/bay_marineheat_20261229/warm.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_marineheat_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_marineheat_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_marineheat_20261229/checks.txt"
+    }
+  ]
+}

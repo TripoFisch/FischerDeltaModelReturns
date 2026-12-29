@@ -1,0 +1,192 @@
+{
+  "id": "afterbay-recovery-stability-20261229",
+  "title": "Could a replacement-time change explain the remaining errors?",
+  "date": "2026-12-29",
+  "phase": "Heat loss and recovery at the Afterbay",
+  "status": "completed",
+  "summary": "Late daily gains held up on unflagged readings. The final day depended on volume and flow.",
+  "question": "Do the responses depend on assumed volume and discharge or admitted release quality?",
+  "method": [
+    "Perturb effective volume by ±20%, outflow by ±5% independently at fixed share, and tighten the launch closure and return-share test. Compare equal-date and unflagged-only daily errors, every station, the last week and the final day. Use the earlier model where the additional pathway lacks evidence."
+  ],
+  "measured": [
+    "Daily and day-14 error must fall at FTA and across the lower Feather in all six comparisons. No increase in combined error or site damage over 0.05°C. No additional missed or false warning under all previously registered seasonal thermal screens and measurement perturbations. Preserve exact support and all adverse results. Reviewed periods cannot justify production."
+  ],
+  "results": [
+    "The primary launch screens admitted 425 of 450 states. Tightening them admitted 394. Removing incomplete or flagged targets retained daily improvement in all three later periods and deterioration in all three early periods.",
+    "Changing effective volume to 80% turned the small late 2024 final-day gain of 0.00037°C into a 0.0015°C loss. Equal-date weighting reversed the sign of the early 2026 daily result."
+  ],
+  "limitations": [
+    "Historical extension of the six earlier seasonal comparisons. Only weather information, branch temperatures, release and storage data known at forecast issue are available to the test. Dates and lower Feather outcomes have appeared in earlier work. No fresh dates, 2025, fitted reach constants or production changes. Release age, flow path and heat fluxes remain hypotheses.",
+    "The water-age response is exact only for the idealized constant flow and heat flux. Each thermal threshold indicates modeled habitat conditions. No fish or exposure response is inferred."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public to check the evidence. Follow reproduce.md for numerical calculations against the previous seasonal archives."
+  ],
+  "physics": "The measurements cannot pin down the effective volume or distinguish changes this small.",
+  "prediction": "The deciding final-day scores depend on assumptions and coverage.",
+  "decision": "Retain these checks with future tests.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_recovery_20261229/stability-plan.md"
+    },
+    {
+      "label": "Previous transfer",
+      "path": "tools/validation/bay_afterbay_turnover_20261229/README.md"
+    },
+    {
+      "label": "Reservoir budget",
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md"
+    },
+    {
+      "label": "Two clocks and seasonal targets",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/stress-spring-2023.json",
+      "label": "stress-spring-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/stress-spring-2024.json",
+      "label": "stress-spring-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/stress-spring-2026.json",
+      "label": "stress-spring-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/stress-later-2023.json",
+      "label": "stress-later-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/stress-later-2024.json",
+      "label": "stress-later-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/stress-later-2026.json",
+      "label": "stress-later-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-spring-2023.json",
+      "label": "scores-spring-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-spring-2024.json",
+      "label": "scores-spring-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-spring-2026.json",
+      "label": "scores-spring-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-later-2023.json",
+      "label": "scores-later-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-later-2024.json",
+      "label": "scores-later-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/scores-later-2026.json",
+      "label": "scores-later-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/paths-spring-2023.json",
+      "label": "paths-spring-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/paths-spring-2024.json",
+      "label": "paths-spring-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/paths-spring-2026.json",
+      "label": "paths-spring-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/paths-later-2023.json",
+      "label": "paths-later-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/paths-later-2024.json",
+      "label": "paths-later-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/paths-later-2026.json",
+      "label": "paths-later-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_source.py",
+      "label": "Matched dates and dependencies"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_kernel.py",
+      "label": "Causal water age response"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_tests.py",
+      "label": "Physical and forecast invariants"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_paths.py",
+      "label": "Transfer candidates"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/rc_run.py",
+      "label": "Six-period comparison"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/results.json",
+      "label": "All gate decisions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_recovery_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

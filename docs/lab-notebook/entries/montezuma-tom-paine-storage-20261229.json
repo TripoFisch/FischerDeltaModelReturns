@@ -1,0 +1,150 @@
+{
+  "id": "montezuma-tom-paine-storage-20261229",
+  "title": "Would a shallower Tom Paine improve water levels or worsen drawdown?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Making the surveyed head shallower often improved modeled salt and lowered water too far. Matching the original drag reversed that tradeoff. All four archived water ledgers failed the strict local guard.",
+  "results": [
+    "At a surface elevation of 2 ft the previous channel held about 25,708 m³. The direct, four-trough and thirteen-section sensitivities held 24,425, 20,280 and 17,205 m³. At the original roughness of 0.15, integrated drag increased by factors of 2.09, 18.07 and 7.46. Matching drag at this level required 0.05494 for the widest set of changes. This is a diagnostic value only.",
+    "The local October 3 ledger accumulated 1.334, 1.346, 1.284 and 1.239 parts per million in absolute step residuals. The unaltered replay and independent same-control run both gave 1.301. Whole-network continuity passed. None of the geometry cases passed the predeclared local 1 ppm cutoff, so the study stopped before August and November. The precision study checks these residuals separately.",
+    "For diagnosis only, Tom Paine raw stage error went from 2.480 ft to 2.485, 2.513 and 2.518 under the three shallowing cases and to 2.456 under fixed drag. TPI ranged from 0.774 to 0.783 ft and TPS from 0.460 to 0.462.",
+    "The corresponding conductivity errors were 210.63, 207.00, 202.51, 196.24 and 215.31 µS/cm. On all 41 addressed stations, the widest change at original roughness reduced mean error from 432.07 to 431.55. The matched-drag arm raised it to 432.20. All retained 19 wins in 40 comparisons with holding. These are failed-ledger results. They do not qualify for model selection or a DSM2 claim."
+  ],
+  "physics": "At the registered surface, shallowing altered resistance as well as storage. Matching integrated drag changed the direction of the error tradeoff. Partial bank support and an unresolved local ledger prevent attributing the apparent gain to improved geometry.",
+  "prediction": "Only conditional and numerically disqualified pilot errors were inspected. No candidate reached the three-date trial.",
+  "decision": "Stop the four alternatives under the original guard. Audit hydraulic storage and flow precision independently before considering a new test.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Before changing any dynamics, the clock assertion found that November 19 uses a 172 h prelaunch period and a 332 h verification period. Read the original extra 48 five-minute inputs and verify the other 6,000 samples exactly. The other five starts have 168 h prelaunch and 336 h verification. No timestamp shift."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Kept every local ledger failure, including the baseline, and recorded the separate failure diagnostics."
+    }
+  ],
+  "question": "What part of the observed response could be explained by the measured loss of low-stage storage versus the extra hydraulic resistance?",
+  "method": [
+    "Build three local scenarios from accepted DWR sounding lines and an independent unchanged-friction control. Keep the total starting salt inventory and count the water displaced."
+  ],
+  "measured": [
+    "Section capacity, resistance, pump commands, three water-level errors, conductivity, held geographic and numerical checks."
+  ],
+  "limitations": [
+    "The simplified bed transforms are sensitivity controls. The supporting survey is incomplete at higher stages. Only measured bank and demand evidence can qualify a physical change."
+  ],
+  "reproduction": [
+    "Run tp_storage_shapes.py with the frozen survey and geometry files. On October 3 run tp_safeguard.py tp_storage oct03 ARM separately for bdirect, btrough, bwide and bfriction.",
+    "Run tp_precision.py diagnose oct03 bdirect btrough bwide bfriction for pressure and conductivity diagnostics on the failed archives. These scores are excluded from selection."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-storage-plan.md"
+    },
+    {
+      "label": "Survey lines",
+      "path": "tools/validation/bay_montezuma_20261229/tp-track-check.json"
+    },
+    {
+      "label": "Source table",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-shapes.json"
+    },
+    {
+      "label": "Original command test",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-switch-plan.md"
+    },
+    {
+      "label": "Pressure and EC checks",
+      "path": "tools/validation/bay_montezuma_20261229/demand-switch-plan.md"
+    },
+    {
+      "label": "Area equations",
+      "path": "tools/validation/bay_montezuma_20261229/tp_hydro_section.py"
+    },
+    {
+      "label": "Prior operation",
+      "path": "tools/validation/bay_montezuma_20261229/tp_switch.py"
+    },
+    {
+      "label": "tp storage shapes.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_storage_shapes.py"
+    },
+    {
+      "label": "tp storage shapes.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-storage-shapes.json"
+    },
+    {
+      "label": "tp storage.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_storage.py"
+    },
+    {
+      "label": "tp safeguard.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_safeguard.py"
+    },
+    {
+      "label": "tp precision.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_precision.py"
+    },
+    {
+      "label": "tp response.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_response.py"
+    },
+    {
+      "label": "oct03 dref trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dref-trace.json"
+    },
+    {
+      "label": "oct03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-nbase-trace.json"
+    },
+    {
+      "label": "oct03 failed budget checks.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-failed-budget-checks.json"
+    },
+    {
+      "label": "oct03 failed budget response.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-failed-budget-response.json"
+    },
+    {
+      "label": "oct03 bdirect trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-bdirect-trace.json"
+    },
+    {
+      "label": "oct03 bdirect probe.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-bdirect-probe.json"
+    },
+    {
+      "label": "oct03 btrough trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-btrough-trace.json"
+    },
+    {
+      "label": "oct03 btrough probe.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-btrough-probe.json"
+    },
+    {
+      "label": "oct03 bwide trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-bwide-trace.json"
+    },
+    {
+      "label": "oct03 bwide probe.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-bwide-probe.json"
+    },
+    {
+      "label": "oct03 bfriction trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-bfriction-trace.json"
+    },
+    {
+      "label": "oct03 bfriction probe.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-bfriction-probe.json"
+    }
+  ]
+}

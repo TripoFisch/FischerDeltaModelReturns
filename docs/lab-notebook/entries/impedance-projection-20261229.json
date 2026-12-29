@@ -1,0 +1,97 @@
+{
+  "id": "impedance-projection-20261229",
+  "title": "Can a new boundary solve rescue a cheap interior calculation?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Recomputing the moving boundary fixed its flows but left a large imbalance inside the Bay.",
+  "question": "Does restoring the correct instantaneous normal velocities repair a stale interior pressure field as the banks flood or drain?",
+  "method": [
+    "Use only the same original grid and first tide scenario. Form the instantaneous section residual and split it across faces in proportion to current wet area. Keep the potential response at the original water depth, one unit load per physical face. Preserve the fixed-depth ocean reaction at its actual nodes. Recompute the constrained minimum-change boundary trace at the current areas, including all land and sea cells. Do not carry out a new interior potential solve.",
+    "Compare that projection with an interior correction scaled by the ratio of the old to current depth at each wet node and an otherwise identical boundary recovery. Keep signs and units fixed. Check both site and total error. Test each independently against the exact variable-depth calculation. Evaluate the divergence of the retained potential against the instantaneous stiffness matrix, including error away from boundaries."
+  ],
+  "measured": [
+    "Include the same speed, crossing, precision and conservation gates as the moving-Bay plan. Add the requirement that free-node potential-equation residual norm be at most 0.001 times the right-hand side norm. A small face error cannot excuse an unphysical interior. A depth-rescaled velocity without a corresponding potential remains a diagnostic."
+  ],
+  "results": [
+    "Both reconstructions passed all opening budgets. Their relative potential residual reached 0.05676 against a 0.001 limit.",
+    "The largest interior velocity error reached 0.03047 m/s with only boundary projection and 0.07852 m/s after depth scaling."
+  ],
+  "limitations": [
+    "No water observations are implied. Whether a pressure adjustment can recover target parcels in the network remains a distinct question.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "A correct boundary integral cannot determine a compatible interior velocity field.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Reject both partial corrections. Retain the full potential equation as an acceptance test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject both partial corrections. Retain the full potential equation as an acceptance test."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-projection-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "pressure_space.py",
+      "path": "tools/validation/bay_impedance_20261229/pressure_space.py"
+    },
+    {
+      "label": "pressure_audit.py",
+      "path": "tools/validation/bay_impedance_20261229/pressure_audit.py"
+    },
+    {
+      "label": "development.json",
+      "path": "tools/validation/bay_impedance_20261229/development.json"
+    },
+    {
+      "label": "development.sha256",
+      "path": "tools/validation/bay_impedance_20261229/development.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

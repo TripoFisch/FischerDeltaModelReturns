@@ -1,0 +1,99 @@
+{
+  "id": "impedance-modes-20261229",
+  "title": "Can the Bay pressure field move in a much smaller space?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Including second derivatives of the tide response passed the mild scenario. A full iterative solve was more accurate.",
+  "question": "Can a small set of instantaneous hydraulic responses carry quarter-hour flow while the tide changes the pressure operator?",
+  "method": [
+    "Use the same original grid and first 24-hour forcing. Construct the mean-depth finite-element stiffness matrix once. Compute a response at each physical wet join edge. Compute a separate scalar potential equal to one at all free nodes and zero on the fixed sea boundary. Include this conservation constraint in the trial space. Discard only numerically redundant columns by pivoted QR with relative tolerance 10⁻¹¹. Evaluate the Galerkin pressure on these columns at each changing tide step with the true instantaneous right-hand side.",
+    "For a deliberately high-risk alternative, augment the trial space first by the analytical change of each response with respect to each sine and cosine depth mode, then by applying the same operator again to the first derivatives. Precompute reduced matrices and nodal velocity responses. Constrain the normal boundary velocities with the existing trace recovery using the computed ocean reaction. Compare degree zero, one and two, in that order, without tuning from their errors. Check the real free-node residual after reconstruction. Include assembly, storage, setup and end-to-end timings.",
+    "Compare with a conventional solve by preconditioned conjugate gradients on the full system. Use a single sparse factorization at mean depth, relative residual target 10⁻¹¹, at most 60 iterations and no previous-sample guess on the primary run. Failure or changed wet mask requires the original solver. Count every fallback separately. Keep the direct solution and its own precision exceptions."
+  ],
+  "measured": [
+    "Use all original speed, discharge and storage gates, plus the free-node relative norm threshold of 0.001 for approximate modes and 0.0000001 for the iterative method. Require exact zero fallback on supported fully wet steps for a numerical gain. Compare runtime including setup for a 603-step replay, indicating which timings are extrapolated. Select the lowest degree passing all original-grid screens for transfer. If none passes, keep the highest degree as an explicitly rejected contrast. No speed-only acceptance."
+  ],
+  "results": [
+    "With stationary response vectors, adding first derivatives and then second derivatives lowered the worst relative equation error from 0.0960 through 0.00470 to 0.000409. Only the last met the 0.001 limit.",
+    "The retained space used 191 independent directions from 253 columns. Its maximum velocity difference was 0.000154 m/s.",
+    "The preconditioned full system needed at most 11 iterations. Its largest residual was below 10⁻¹¹ and maximum difference below 8 × 10⁻⁹ m/s."
+  ],
+  "limitations": [
+    "A reduced pressure solution can preserve integrated volume but still change local velocity direction or the trajectory of a particle. This study tests fidelity to the existing operator rather than a field reference.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py on the published reports. For the complete computation use the replay guide and the exact prior passage inputs."
+  ],
+  "physics": "The tide alters the pressure operator, so a sequence of linearized responses is more flexible than a fixed bank of flow corrections.",
+  "prediction": "The forcing tests numerical behavior. No gauge observations, issued forecasts or competitor results enter this comparison.",
+  "decision": "Carry the second-order space and full iterative solve into the mixed forcing test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Carry the second-order space and full iterative solve into the mixed forcing test."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_impedance_20261229/impedance-modes-plan.md"
+    },
+    {
+      "label": "Survey mesh and verified tide equations",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "Six opening definitions",
+      "path": "tools/validation/bay_passage_20261229/interfaces.json"
+    },
+    {
+      "label": "Constant-depth timing control",
+      "path": "tools/validation/bay_passage_20261229/cadence.json"
+    },
+    {
+      "label": "Current correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "pressure_space.py",
+      "path": "tools/validation/bay_impedance_20261229/pressure_space.py"
+    },
+    {
+      "label": "pressure_audit.py",
+      "path": "tools/validation/bay_impedance_20261229/pressure_audit.py"
+    },
+    {
+      "label": "development.json",
+      "path": "tools/validation/bay_impedance_20261229/development.json"
+    },
+    {
+      "label": "development.sha256",
+      "path": "tools/validation/bay_impedance_20261229/development.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_impedance_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_impedance_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_impedance_20261229/checks.txt"
+    }
+  ]
+}

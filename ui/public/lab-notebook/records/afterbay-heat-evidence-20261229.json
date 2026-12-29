@@ -1,0 +1,140 @@
+{
+  "id": "afterbay-heat-evidence-20261229",
+  "title": "Does an assumed warm surface resemble the spatial observations?",
+  "date": "2026-12-29",
+  "phase": "Feather reservoir heat transport",
+  "status": "completed",
+  "summary": "Three satellite scenes can be compared with an earlier model start within 24 hours.",
+  "question": "Do modelled initial conditions at least distinguish the signs of the total and internal temperature contrasts seen from space?",
+  "method": [
+    "After freezing and evaluating the forecast, separately compare the implied surface contrast and withdrawal offset at launches within one day before a valid satellite image. Give each image at most one comparable launch. Report missing support, vertical and horizontal direction, site offsets, sensitivity and date counts. Do not initialize forecasts from the images or change a parameter in response to them."
+  ],
+  "measured": [
+    "Indicative only. A surface snapshot cannot verify an effective mixed layer, actual withdrawal depth or bulk daily mean. No direct satellite forecast comparison or physical attribution."
+  ],
+  "results": [
+    "The coupled reservoir estimates give southern surface excesses of 1.31, 2.15 and 0.94°C at those starts. The later satellite differences were 2.81, 4.81 and 3.32°C.",
+    "On June 15, 2026, the coupled initial surface was 24.61°C, about 4.50°C over the modeled deeper water. The later southern skin median was 27.76°C, about 7.68°C above a conditional release proxy."
+  ],
+  "limitations": [
+    "Historical forecast reconstruction using the earlier California release and temperature archives, NOAA GEFS control air and 39 launches in each of 2023, 2024 and 2026. Dates and known warm days have been studied. Satellite evidence informs the physical hypothesis only. No image, future reading, year-specific tuning, 2025 data or held-back date enters a predictor. The stations cannot establish actual storage geometry, exchange, inlet or discharge temperature, management action or animal response. Local research only.",
+    "Calibration and transfer dates were previously reviewed. Model storage and heat fluxes are idealized. A comparison on calendar days cannot verify real-time observation delivery, release depth or biological effects."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public to check the evidence. See reproduce.md for the offline numerical checks."
+  ],
+  "physics": "A later surface snapshot, an effective upper layer and a perfectly mixed branch estimate describe different quantities. They do not resolve the actual vertical profile.",
+  "prediction": "These three descriptive comparisons cannot validate a transfer coefficient or a subdaily outlet prediction.",
+  "decision": "Keep the separate surface and channel observations. Seek direct depths before attributing the gap to vertical exchange.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_heat_20261229/evidence-plan.md"
+    },
+    {
+      "label": "Earlier one-pool test",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Surface measurements",
+      "path": "tools/validation/bay_afterbay_surface_20261229/README.md"
+    },
+    {
+      "label": "Weekly threshold audit",
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/overpasses.json",
+      "label": "Earlier thermal states and satellite skin temperature"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/starts-2023.json",
+      "label": "starts-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/starts-2026.json",
+      "label": "starts-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_source.py",
+      "label": "Issue-only river and forecast inputs"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_budget.py",
+      "label": "Energy budget"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_tests.py",
+      "label": "Synthetic invariants"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_model.py",
+      "label": "Reservoir alternatives"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_score.py",
+      "label": "Temperature and exposure scores"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/hz_run.py",
+      "label": "Earlier selection and transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/selection.json",
+      "label": "2023 ranking"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/transfer.json",
+      "label": "Later checks"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_heat_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

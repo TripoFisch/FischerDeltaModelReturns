@@ -1,0 +1,156 @@
+{
+  "id": "afterbay-turnover-transition-20261229",
+  "title": "Does the day of a cooling front matter?",
+  "date": "2026-12-29",
+  "phase": "Temperature and turnover in two Feather seasons",
+  "status": "completed",
+  "summary": "Holding the largest forecast cooling reached so far improved both daily and final-day error in all three later periods.",
+  "question": "Would a rolling three-day air signal or piecewise seasonal tendency better preserve gradual cooling and recovery?",
+  "method": [
+    "Keep the air-only reservoir calculation. Compare a trailing three-day projected mean relative to initial air, a smooth response to that departure and a separate reservoir trajectory that accepts only cooling departures. Include a recovery variant that stops accepting added heat after a warm interval while retaining the modeled lag. These rules may use the complete air product at issue."
+  ],
+  "measured": [
+    "Require the primary forecast to improve both daily and final-day error at FTA and across all three receiving stations in all six combinations. No overall worsening at other gauges or over 0.05°C damage at any station. No additional missed or false thermal events in either seasonal definition. Keep paired coverage, issue timing, perturbations and block uncertainty. No deployment from exploratory dates."
+  ],
+  "results": [
+    "The later day-14 errors changed from 1.276 to 1.223°C, 0.872 to 0.851°C and 1.017 to 0.988°C. A rolling three-day response and a graded decline each passed the temperature tests in three of six periods.",
+    "In the earlier 2024 season the coldest-departure treatment raised daily error from 0.809 to 0.826°C and confirmed warm misses from 70 to 90."
+  ],
+  "limitations": [
+    "Six historical transfer combinations in 2023, 2024 and 2026 across the earlier May–July and August–November forecasts. Forecast starts and all outcomes were reviewed in prior studies. Test a mechanism without claiming new verification dates. No satellite values, future discharge, date-specific switches, held-back windows or fitted station offsets enter a predictor. These experiments will not change production.",
+    "These launch periods have appeared in previous studies. Sensor delivery times, temperature at withdrawal and heat fluxes are not resolved. No operating change."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public to verify the evidence and follow reproduce.md to restore the seasonal archives and exact-copy replay."
+  ],
+  "physics": "This limiting scenario makes the modeled reservoir retain an earlier cooling signal. Different rates of heating and cooling could contribute, but permanent suppression of reheating is unverified.",
+  "prediction": "The later result does not transfer across the seasonal and thermal checks.",
+  "decision": "Reject permanent cooling memory. Investigate finite recovery times and source changes separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_turnover_20261229/transition-plan.md"
+    },
+    {
+      "label": "Serial heat calculations",
+      "path": "tools/validation/bay_afterbay_heat_20261229/README.md"
+    },
+    {
+      "label": "Additional releases and later seasons",
+      "path": "tools/validation/bay_afterbay_fall_20261229/README.md"
+    },
+    {
+      "label": "Water surface evidence",
+      "path": "tools/validation/bay_afterbay_surface_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/scores-spring-2023.json",
+      "label": "scores-spring-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/scores-spring-2024.json",
+      "label": "scores-spring-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/scores-spring-2026.json",
+      "label": "scores-spring-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/scores-later-2023.json",
+      "label": "scores-later-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/scores-later-2024.json",
+      "label": "scores-later-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/scores-later-2026.json",
+      "label": "scores-later-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/events-spring-2024.json",
+      "label": "events-spring-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_source.py",
+      "label": "Matched starts"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_thermo.py",
+      "label": "Conserved convection test"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_tests.py",
+      "label": "Synthetic invariants"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_path.py",
+      "label": "Transfer pathways"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_score.py",
+      "label": "Forecast and habitat scores"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_run.py",
+      "label": "Six-period replay"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/bl_layout.py",
+      "label": "Preserve input copies"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/results.json",
+      "label": "Full transfer results"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_turnover_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}
