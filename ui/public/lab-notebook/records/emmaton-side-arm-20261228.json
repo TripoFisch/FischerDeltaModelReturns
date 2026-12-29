@@ -1,0 +1,129 @@
+{
+  "id": "emmaton-side-arm-20261228",
+  "title": "Does sampling the Emmaton side channel recover the observed tide?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Reading the Emmaton side channel reduced error in all six runs. Salt peaks still arrived early.",
+  "question": "How much of the error at Emmaton comes from treating a bank instrument as a fully mixed junction?",
+  "method": [
+    "Use the branch in the station registry. Project the gauge onto its mapped axis, normalize by arc length and sample at the matching solver distance. Keep original sampling as control and record the two adjacent cell centres to bound spatial uncertainty. No change to salt, flows or correction. Quantify 12.4206 h amplitude and peak time by joint least squares with intercept, trend, 12 h and diurnal constituents on exactly the observed timestamps. Positive time means model peaks late. Require 75% support to interpret tide. Show the raw profile across the bank. Previous four-case probe used older starts so these are repeat checks on new controls, not independent validation."
+  ],
+  "measured": [
+    "Require no change to the other 42 stations. Promote the sampled position only for this station in local research if whole and week-two RMSE improve in a majority of starts and median absolute timing and amplitude errors both improve with enough observations in at least four starts. No choosing a different cell from the results. Report root mean square error (RMSE), mean absolute error and bias at all 43 sites including eight withheld, exact matching every 15 minutes, minimum 24 readings per comparison, full, 0-48, 48-120, 120-240, 240-336, week two and day 14 hours. Preserve times, water, forcing and holdout, nonnegative tracer and relative budget below 1e-6. Block adoption on any full-run or week-two RMSE regression above 5% on a supported gauge, worsening median paired relative RMSE or loss of aggregate wins over holding on either all sites or the withheld group for whole and week two. Show adverse bands including the last day. No tuning to these results. Only local research promotion."
+  ],
+  "results": [
+    "The mapped point is 1,002.74 m along the 1,273.15 m model reach. The gauge is 126.64 m off the mapped axis. The terrain grid gives about \u22125.76 m NAVD88 at the point and below \u221213 m nearby.",
+    "Moving the comparison from the mixed junction cut median paired error by 15.50% across full runs and 14.89% in week two. All six starts improved in both periods. The other 42 station outputs stayed unchanged.",
+    "The median absolute timing error fell from 1.77 to 1.62 hours and the amplitude error from 596 to 391 \u00b5S/cm. Week-two wins against holding rose from 21 to 23 of 48 at the excluded gauges."
+  ],
+  "limitations": [
+    "Use Sturgeon 2.1.3 d4fb95ab plus the registered Franks Tract prior-tide trial. Freeze the cases, observations and historical controls from bay_franks_20261228/receipts.json and native-scores.json (local notebook e9bfa627). Use 2026 Aug 19, Sep 3, Oct 3 and 18, Nov 2 at 08 UTC for 336 hours, Nov 19 at 12 UTC for 332. No information after issue for starting corrections. Eight evaluation sites excluded from the corrections. Every start has been seen. Preserve the protected reserve. Historical forcing can include later reconstruction. Holding uses the latest reading in six hours before issue. No matched DSM2 conductivity prediction here. Report no forecast or production gain from replays.",
+    "The side channel is not laterally uniform. Weak tides and two weeks of measurements limit separation of closely spaced constituents."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_west_delta_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "The branch distance follows the mapped gauge and leaves the hydraulic and tracer calculation intact. Position explains only part of the timing discrepancy.",
+  "prediction": "The original and projected point both beat holding in two of six full runs. The full-run regional count stayed at 94 of 231.",
+  "decision": "Select the projected point for Emmaton in the joint local replay. Leave the other stations alone.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Select the projected point for Emmaton in the joint local replay. Leave the other stations alone."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_west_delta_20261228/emmaton-side-arm-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_franks_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier native-scores.json",
+      "path": "tools/validation/bay_franks_20261228/native-scores.json"
+    },
+    {
+      "label": "arm.py",
+      "path": "tools/validation/bay_west_delta_20261228/arm.py"
+    },
+    {
+      "label": "channels.png",
+      "path": "tools/validation/bay_west_delta_20261228/channels.png"
+    },
+    {
+      "label": "locations.json",
+      "path": "tools/validation/bay_west_delta_20261228/locations.json"
+    },
+    {
+      "label": "transect.json",
+      "path": "tools/validation/bay_west_delta_20261228/transect.json"
+    },
+    {
+      "label": "emmaton-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/emmaton-scores.json"
+    },
+    {
+      "label": "emmaton-decision.json",
+      "path": "tools/validation/bay_west_delta_20261228/emmaton-decision.json"
+    },
+    {
+      "label": "emmaton-tide.json",
+      "path": "tools/validation/bay_west_delta_20261228/emmaton-tide.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_west_delta_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_west_delta_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "test_west.py",
+      "path": "tools/validation/bay_west_delta_20261228/test_west.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_west_delta_20261228/matched.md"
+    },
+    {
+      "label": "aug19-arm.npz",
+      "path": "tools/validation/bay_west_delta_20261228/aug19-arm.npz"
+    },
+    {
+      "label": "nov02-arm.npz",
+      "path": "tools/validation/bay_west_delta_20261228/nov02-arm.npz"
+    },
+    {
+      "label": "nov19-arm.npz",
+      "path": "tools/validation/bay_west_delta_20261228/nov19-arm.npz"
+    },
+    {
+      "label": "oct03-arm.npz",
+      "path": "tools/validation/bay_west_delta_20261228/oct03-arm.npz"
+    },
+    {
+      "label": "oct18-arm.npz",
+      "path": "tools/validation/bay_west_delta_20261228/oct18-arm.npz"
+    },
+    {
+      "label": "sep03-arm.npz",
+      "path": "tools/validation/bay_west_delta_20261228/sep03-arm.npz"
+    }
+  ]
+}

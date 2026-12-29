@@ -1,0 +1,103 @@
+{
+ "minimum": 0.0,
+ "residual": 3.210813168602466e-08,
+ "budget": {
+  "mass_start": 4863339165977.285,
+  "mass_end": 5395225522128.799,
+  "in": 90379674632825.56,
+  "out": 89847788432826.78,
+  "unaccounted": 156152.734375,
+  "substeps_most": 16
+ },
+ "initial": {
+  "river": {
+   "issue": 1787126400,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 25,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 180.92,
+     "model": 107.012773753965,
+     "skipped": "incomplete set of split gauges"
+    }
+   ],
+   "added": 0.0,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1787126400,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 24,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 316.04,
+     "model": 120.89427794277209,
+     "difference": 197.13246017816545,
+     "raw": 195.14572205722794,
+     "bins": [
+      213.89734267840717,
+      201.1476812973961,
+      185.14741097922786,
+      178.86673725700018
+     ],
+     "added": 5647256802.905229,
+     "limited": 0
+    }
+   ],
+   "added": 5647256802.905273,
+   "unit": "uS/cm m3"
+  },
+  "retained": 1681643940.318751,
+  "bound": 4155281918.2738843,
+  "meters": [
+   [
+    348.8298611111111,
+    109.49695830734034
+   ],
+   [
+    316.04,
+    120.89427794277209
+   ],
+   [
+    257.19,
+    99.36884656830208
+   ]
+  ],
+  "pool_before": 146.54141485643436,
+  "pool_after": 257.19,
+  "mismatch": 0.0001373291015625,
+  "fallback": {
+   "active": false,
+   "reason": "support or sign",
+   "reports": [
+    {
+     "hours": 25,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "hours": 25,
+     "observed": 180.92,
+     "model": 107.012773753965,
+     "difference": 68.47962624603498,
+     "raw": 73.90722624603498
+    }
+   ]
+  },
+  "ledger": 2.830445304625499e-17
+ },
+ "max_change": 1.6498603396692602
+}

@@ -1,0 +1,11 @@
+# What if we carry the surface and bed flow separately through reversing bends?
+
+Registered before evaluation on December 28, 2026 UTC.
+
+Can a different time response to flow reversal reproduce the observed vertical contrast at Emmaton?
+
+On the fixed reference water and the existing six-stream Emmaton cross section, preserve each half area, throughflow and both end flows. Compare (a) a depth-only persistent bias from a one-seventh power velocity profile, (b) bank circulation in equilibrium with instantaneous speed, (c) a lower flow with finite adjustment time D/u* taken from section depth and friction velocity. Store equal and opposite differences in upper and lower discharge and keep the profiles volume-continuous. Reproduce the original six-lane reference. Check the observed upper-minus-lower daily contrast at the bank and all 43 original section samplers.
+
+Retain only a version that improves the full-domain checks and recovers the sign and 0.5 to 2 times the vertical contrast on most paired days under both day boundaries. No scoring at an unverified elevation. Keep controls and the sensitivity to the mounting. Rerun every geometry surviving the screening checks across six dates. Keep forcing and observation masks fixed. Check finite nonnegative tracer and relative transport residual below 1e-6. Reject any supported conductivity RMSE loss above 5 percent on any of seven intervals, fewer wins against holding for all or excluded gauges, or higher mean or median paired percentage RMSE on whole or week two. Use 24 or more readings and compare all 43 stations. Require no discharge RMSE loss above 5 percent at the four sites or more than 15 minutes worse median reversal timing. No tuning to failed windows.
+
+Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.

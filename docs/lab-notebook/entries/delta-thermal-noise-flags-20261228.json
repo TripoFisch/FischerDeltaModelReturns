@@ -1,0 +1,84 @@
+{
+  "id": "delta-thermal-noise-flags-20261228",
+  "title": "Would a more robust issue temperature reduce misleading range flags?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Smoother starts did not consistently improve range checks.",
+  "question": "Does a robust issue estimate reduce thermal flag errors and large misses even at stations with small mean bias?",
+  "method": [
+    "Use exactly the flag definitions and sensitivity margin in delta-thermal-crossings on all alternative issue estimators. Compare inside and outside separately and by lead and group. Report upper-tail absolute error with the unchanged control."
+  ],
+  "measured": [
+    "Require improved balanced error where both classes have 20 or more station-days. Do not equate an observed range with fish presence or absence."
+  ],
+  "results": [
+    "The 25-hour correction improved two river checks and three interior checks. The combined outlier rule improved three and two.",
+    "Trend adjustment improved no river checks. The full paired tallies preserve missing and near-threshold cases."
+  ],
+  "limitations": [
+    "Use Sturgeon 2.1.3 plus bay_thermal_year_20261227/annualheat.json and annualheat.npz and the fixed bay_seasonal_heat_20261228/summer.json control. Historical measurement cutoffs at 08 UTC daily July 1 through November 19, 2026. Only six interior and six inflow series. Require identical eligible dates, at least 18 matched hours per verification day and successful poison and control tests. Weather after issue and protected reserve data are unavailable to the methods. No matching DSM2 temperature series. Operational receipt support is inadequate. No deployment.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the temperature section in reproduce.md and the input hashes in receipts.json. The calibrated method is optional. Keep measurement-time evaluation separate from live operations."
+  ],
+  "physics": "The temperature interval is a limited habitat indicator.",
+  "prediction": "No consistent change in false or missed warnings was established.",
+  "decision": "Leave the warnings as they are.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Leave the warnings as they are."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-thermal-noise-flags-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "thermal_anchor.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_anchor.py"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "anchor-checks.json",
+      "path": "tools/validation/bay_hybrid_20261228/anchor-checks.json"
+    },
+    {
+      "label": "anchor-flags.json",
+      "path": "tools/validation/bay_hybrid_20261228/anchor-flags.json"
+    },
+    {
+      "label": "anchor-scores.json",
+      "path": "tools/validation/bay_hybrid_20261228/anchor-scores.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    }
+  ]
+}

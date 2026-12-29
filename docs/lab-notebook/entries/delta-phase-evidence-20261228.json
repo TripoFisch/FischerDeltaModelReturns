@@ -1,0 +1,100 @@
+{
+  "id": "delta-phase-evidence-20261228",
+  "title": "Can recent tidal swings explain a gauge without suppressing real changes?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "The influence of the initial reading should shrink as the water moves.",
+  "question": "A constant reading can lock in an unrepresentative tidal phase. The forecast may carry useful swings even if its background level is wrong.",
+  "method": [
+    "At eligible inputs only, reconstruct a mean, variance and latest value from the last aligned 25 hours. Require at least 24 pairs over 18 hours with the latest observation no older than one hour. Predict changes relative to that measured mean, preserving the modeled within-block swing. Test replacing the level entirely, a first-order relaxation to the modeled mean over one 25-hour cycle, and an initial constant mean discrepancy that decays as the modeled water is replaced, using the issue-day ratio of volume to outgoing flux. Freeze mechanisms before evaluation."
+  ],
+  "measured": [
+    "Apply delta-forecast-components including seven intervals, no use of withheld observations, finite nonnegative EC before display and identical scores at unsupported sites. Require at least 97 wins. Historical point estimates only. No adjustment of physical transport."
+  ],
+  "results": [
+    "Maintaining the last tidal level won 112 of 231 against holding, while one-day relaxation won 100 and fixed residence time won 98. Their worst increases across horizons were 724%, 39.6% and 15.8%.",
+    "Estimated residence time cut mean relative errors 0.647%. It still produced 15 negative predictions before clipping and failed at Undine Road. The other two had 2,029 and 86 negative values."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "Adding a fixed offset can exceed the water's concentration as the channel freshens.",
+  "prediction": "All three failed the physical or error limits. Changes were confined to input-site estimates.",
+  "decision": "Reject additive corrections. Test variation in water renewal and a multiplicative estimate.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject additive corrections. Test variation in water renewal and a multiplicative estimate."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-phase-evidence-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "gauge_prediction.py",
+      "path": "tools/validation/bay_hybrid_20261228/gauge_prediction.py"
+    },
+    {
+      "label": "point-inputs.json",
+      "path": "tools/validation/bay_hybrid_20261228/point-inputs.json"
+    },
+    {
+      "label": "point-effects.json",
+      "path": "tools/validation/bay_hybrid_20261228/point-effects.json"
+    },
+    {
+      "label": "point-paired.json",
+      "path": "tools/validation/bay_hybrid_20261228/point-paired.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "days.md",
+      "path": "tools/validation/bay_hybrid_20261228/days.md"
+    },
+    {
+      "label": "holding.md",
+      "path": "tools/validation/bay_hybrid_20261228/holding.md"
+    }
+  ]
+}

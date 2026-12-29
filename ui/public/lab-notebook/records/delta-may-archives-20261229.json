@@ -1,0 +1,144 @@
+{
+  "id": "delta-may-archives-20261229",
+  "title": "Can we recover two earlier springs with enough prior water and weather?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "All 44 weather cycles passed and 6,746 earlier station-days supported the paired comparison.",
+  "question": "The short spring result in 2026 represents one set of weather events. Earlier water archives start too late to give a complete 180-day lookback.",
+  "method": [
+    "Use the same calendar in 2023 and 2024. Add only December of the previous year to each frozen hourly thermometer archive, use the same sensor, plausibility, conflict and UTC rules. Recover all 45 air fields from one NOAA GEFS c00 run initialized 20 hours before the water issue. Require both index and field modification times no later than issue, matching 2 m temperature, location, valid times and complete fields."
+  ],
+  "measured": [
+    "Require at least 20 complete weather origins in each year, every station represented in each region and at least 80% of station-days in each group. Check the unchanged measurement mask. No imputation, tuning or substitute dates."
+  ],
+  "results": [
+    "The 1,980 weather fields had the expected timing. We joined the preceding December to each year of water history. All twelve stations contributed. The four panels had 1,818, 1,804, 1,486 and 1,638 usable station-days out of 1,848 each.",
+    "The weakest panel covered 80.4% of possible station-days. MOK supplied just 86 of 308 in 2024. A support assertion reversed date and station axes before scoring. Fixing its indexing retained every saved 2023 prediction and target exactly. The original and corrected hashes are preserved."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3, development study. Use the existing 12 stations in two groups, 22 daily 08 UTC starts May 26 to June 16 in each of 2023 and 2024. Score the next 336 hours through June 30. Water history stops at issue by measurement time. Original receipt time is unknown. Require at least 18 paired hours for a daily mean. Keep unsupported sites on the reference. Overlapping dates, prior use as input history, and small geographic coverage limit independence. No protected windows or new fitting. Preserve the controls, dates, source records and all adverse changes.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "The history and weather timing meet the requirements for a retrospective comparison. Water delivery times remain unknown.",
+  "prediction": "This validates the inputs and paired support. No skill claim follows from coverage.",
+  "decision": "Accept the clock and common masks for this test. Keep the missing ratios visible.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Accept the clock and common masks for this test. Keep the missing ratios visible."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-may-archives-plan.md"
+    },
+    {
+      "label": "Weather inputs and heat response",
+      "path": "tools/validation/notebook_source_snapshots/7b54fa07731ad2cc/weather_memory.py.txt"
+    },
+    {
+      "label": "Weather input tests",
+      "path": "tools/validation/notebook_source_snapshots/74afdca24f0d325d/test_river_weather_memory.py.txt"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "may_data.py",
+      "path": "tools/validation/bay_hybrid_20261228/may_data.py"
+    },
+    {
+      "label": "may_trial.py",
+      "path": "tools/validation/bay_hybrid_20261228/may_trial.py"
+    },
+    {
+      "label": "may_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/may_report.py"
+    },
+    {
+      "label": "may.md",
+      "path": "tools/validation/bay_hybrid_20261228/may.md"
+    },
+    {
+      "label": "may-choice.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-choice.json"
+    },
+    {
+      "label": "may-checked.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-checked.json"
+    },
+    {
+      "label": "may-results.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-results.json"
+    },
+    {
+      "label": "may-air-2023.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-air-2023.json"
+    },
+    {
+      "label": "may-air-2024.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-air-2024.json"
+    },
+    {
+      "label": "december-2022.json",
+      "path": "tools/validation/bay_hybrid_20261228/december-2022.json"
+    },
+    {
+      "label": "december-2023.json",
+      "path": "tools/validation/bay_hybrid_20261228/december-2023.json"
+    },
+    {
+      "label": "may-predictions-2023.npz",
+      "path": "tools/validation/bay_hybrid_20261228/may-predictions-2023.npz"
+    },
+    {
+      "label": "may-predictions-2024.npz",
+      "path": "tools/validation/bay_hybrid_20261228/may-predictions-2024.npz"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    },
+    {
+      "label": "long-weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "extended_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/extended_report.py"
+    }
+  ]
+}

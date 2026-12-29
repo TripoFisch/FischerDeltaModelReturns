@@ -1,0 +1,92 @@
+{
+  "id": "delta-air-station-support-20261228",
+  "title": "How much do gaps in hourly measurements change the comparison?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The result did not depend on restricting day means to the measured hours.",
+  "question": "Weather forecasts always give a full 24 hours but a partial day can miss the daily high or low.",
+  "method": [
+    "Compare daily RMSE changes separately on days with 18 to 23 readings and all 24 available. On partial days recalculate using the issued full-day forecast against the available readings and then paired hours only. Run the same comparison for every station and year, reporting missing cases. Include the two unsupported sites in all tables."
+  ],
+  "measured": [
+    "Keep all primary scores. Treat any reversal of benefit as sensitivity to observation support. Require no new station degradation above 5% to generalize the result to incomplete days. Missing hours are not proven random or field failures."
+  ],
+  "results": [
+    "Among 66,672 eligible daily means, 57,246 had all 24 hours and 9,426 had 18 to 23. All 36 station-year groups had partial observations.",
+    "On partial days no comparison reversed the direction of change between paired hours and full forecast days. Largest increases were 2.79% and 2.57% under the two definitions."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "This measures sensitivity to missing hours. It cannot establish what the water temperature was during them.",
+  "prediction": "The partial-day results remained under the registered 5% station threshold.",
+  "decision": "Keep all supported days and publish coverage separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Keep all supported days and publish coverage separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-station-support-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "thermal_peaks.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_peaks.py"
+    },
+    {
+      "label": "weather-hourly.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-hourly.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather-leads.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-leads.md"
+    },
+    {
+      "label": "lead_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/lead_report.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

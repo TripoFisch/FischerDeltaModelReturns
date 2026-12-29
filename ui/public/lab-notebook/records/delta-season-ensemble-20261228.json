@@ -1,0 +1,88 @@
+{
+  "id": "delta-season-ensemble-20261228",
+  "title": "Do previous years warn of seasonal extremes before recent errors grow?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Earlier seasons helped characterize extremes more reliably than adjacent leads.",
+  "question": "Will adding earlier weather years or other lead times cover sudden changes more reliably?",
+  "method": [
+    "Test two separate alternatives. For 2024 and 2026 blend the current group error distribution equally with residuals at the same lead from up to 28 start days either side of the current calendar position, using all previously scored years in chronological order. Use 2023 as history only for that comparison. Separately for all three years pool available earlier same-group residuals from neighboring leads within two days scaled by the square root of the lead ratio, respecting complete target-day cutoff separately at each lead. Only common eligible verification cases."
+  ],
+  "measured": [
+    "Use the same criteria as delta-temperature-intervals and delta-temperature-probability over every available group, year and margin for each alternative. Report the missing year and minimum observed coverage. Separate range and classification decisions."
+  ],
+  "results": [
+    "Using calendar history for 2024 and 2026 covered 75.59% to 79.58% and improved all eight interval scores. The 2023 season supplied history without a score. Nearby leads improved 12 of 12 scores, with coverage as low as 72.79%.",
+    "The temperature-range probability comparison passed 12 of 16 calendar cases and 21 of 24 neighboring-lead cases. Neither met its probability criterion."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the uncertainty checks in reproduce.md with the locked temperature estimator and exact stored weather inputs."
+  ],
+  "physics": "Neighboring leads share verification dates, while earlier years can supply a different range of weather.",
+  "prediction": "The calendar alternative has only two evaluated seasons, so its support is weaker than the reflected method's.",
+  "decision": "Keep calendar history as a research comparison. Reject the adjacent-lead range and both probability changes.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Keep calendar history as a research comparison. Reject the adjacent-lead range and both probability changes."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-season-ensemble-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "temperature_ranges.py",
+      "path": "tools/validation/bay_hybrid_20261228/temperature_ranges.py"
+    },
+    {
+      "label": "range_context.py",
+      "path": "tools/validation/bay_hybrid_20261228/range_context.py"
+    },
+    {
+      "label": "alternatives-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/alternatives-summary.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "range_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/range_report.py"
+    },
+    {
+      "label": "ranges.md",
+      "path": "tools/validation/bay_hybrid_20261228/ranges.md"
+    }
+  ]
+}

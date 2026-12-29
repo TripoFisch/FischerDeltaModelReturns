@@ -1,0 +1,96 @@
+{
+  "id": "delta-air-reference-20261228",
+  "title": "Would a slower weather reference prevent an overreaction?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Averaging the starting air anomaly over several days improved averages without preserving all safety checks.",
+  "question": "A single-day reference can accidentally turn a brief temperature spike into a long apparent reversal.",
+  "method": [
+    "At the same scheduled origins as delta-forecast-air-change, take three and seven complete prior GEFS daily proxies including day zero. Use the recent mean air anomaly against the fitted seasonal air normal as a reference. Apply forecast daily anomalies minus that reference to the fixed first-order response, with either five days followed by free decay or all fourteen days. Keep the September event separate. Leave unsupported stations and incomplete inputs unchanged and report their counts."
+  ],
+  "measured": [
+    "Apply the original delta-forecast-air-change requirements. Denominators must agree. No fishing or operational change."
+  ],
+  "results": [
+    "Three prior days gave average RMSE gains of 9.68% with five weather days and 7.59% with fourteen. Four and two groups passed, respectively.",
+    "Seven prior days gave 9.89% and 10.38% average gains. Only four groups passed the short forcing and one passed the long forcing."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "A smoother starting reference reduces the effect of a short air spike but cannot determine water response.",
+  "prediction": "All four methods missed some part of the group review.",
+  "decision": "Do not adopt either historical reference as a standalone response.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Do not adopt either historical reference as a standalone response."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-reference-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "air_exchange.py",
+      "path": "tools/validation/bay_hybrid_20261228/air_exchange.py"
+    },
+    {
+      "label": "air-weights.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-weights.json"
+    },
+    {
+      "label": "air-exchange.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-exchange.json"
+    },
+    {
+      "label": "air-participation.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-participation.json"
+    },
+    {
+      "label": "air-choice.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-choice.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

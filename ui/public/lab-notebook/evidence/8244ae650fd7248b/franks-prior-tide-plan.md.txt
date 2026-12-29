@@ -1,0 +1,11 @@
+# Can the prior tide initialize water already inside Franks Tract?
+
+Registered December 28, 2026 UTC before evaluating this test.
+
+The gauge updates reach the False River and Dutch Slough channels at issue, while water they sent into the tract keeps its old salt. Does accounting for a tidal day of that stored water help?
+
+Test only the 25 hours ending at issue. Replay the signed conductivity increment already made on each wet channel end by the two western gauges. Hold those tide-mean increments constant over this past interval, mix them at each node in proportion to actual incoming channel discharge and include zero-increment external inflows. Advect this difference through the seven openings and across the two parts with the same water budgets. Do not change historical discharge or observations. Book the retained tracer change exactly once in the initial inventory. Compare both a single mixed store and the mapped +1 m split, each with and without this initialization. Leave Bacon Island, Holland Cut and the other seven withheld gauges out of the update.
+
+Use all six now-known windows and all 43 stations. Compare each initialized model against its own western-gauge control. Also compare split with memory against the original single store with western starts. Require nonnegative concentrations, unchanged water, unchanged clocks and starts outside the pool, pre-issue mass accounting within 1e-9 of inventory, prior and forecast donor draws below available volume, network residual below 1e-6 and tract residual below 1e-7. Stop for an unsupported bank or boundary source. Report full, early, week-two and day-14 errors against the last reading. Require full-period RMSE and MAE and week-two RMSE gains at both targets on at least five starts including August, with no supported full-period station losing over 5% RMSE. Keep all other outcomes as diagnostics. No coefficient selection.
+
+Use the preceding six input receipts and fixed regional FAL and DSJ rules with 18 or more represented hours. Test the sensitivity to this assumed prior history only. All six periods have now been seen. Mixed historical forcing, no external matched DSM2 conductivity predictions and no new holdout. No activation or operational forecasts.

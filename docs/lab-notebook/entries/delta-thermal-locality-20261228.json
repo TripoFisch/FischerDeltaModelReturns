@@ -1,0 +1,92 @@
+{
+  "id": "delta-thermal-locality-20261228",
+  "title": "Is the sequence of thermal errors portable from gauge to gauge?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Averaging local and regional histories slightly reduced the pooled excursion score.",
+  "question": "Temperature swings and timing vary across the watershed. Independent location estimates might improve over a shared one.",
+  "method": [
+    "On exactly the verified rows in delta-thermal-sequences test the site-only trajectories with reflected signs, an equal probability mixture of local and pooled reflected trajectories, and the unreflected pooled history retaining signed regional bias. Preserve the within-week dependence. Include mean absolute error of predicted days and event probability score, event prevalence and unaltered measurements."
+  ],
+  "measured": [
+    "Require lower excursion Brier score than pooled reflection and deterministic, with no increase in absolute count error, across every supported comparison. Report missing support and both periods. Do not infer fish abundance, catches or safe conditions."
+  ],
+  "results": [
+    "Across both indicators the mixed probability scored 0.0540, compared with 0.0545 locally, 0.0548 regionally and 0.0567 using signed regional errors.",
+    "The mixture beat the deterministic excursion estimate in 19 of 24 checks. Mean count error was 0.535 days. The local and signed alternatives gave 0.533 and 0.527, all above the 0.436 deterministic error."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "The earlier weeks are overlapping samples of local and regional temperature variation.",
+  "prediction": "No estimate protected both the count and the event score throughout.",
+  "decision": "Reject all three as replacements. Keep the supporting probability tables.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject all three as replacements. Keep the supporting probability tables."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-thermal-locality-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "weekly_exposure.py",
+      "path": "tools/validation/bay_hybrid_20261228/weekly_exposure.py"
+    },
+    {
+      "label": "weekly-exposure.json",
+      "path": "tools/validation/bay_hybrid_20261228/weekly-exposure.json"
+    },
+    {
+      "label": "weeks.md",
+      "path": "tools/validation/bay_hybrid_20261228/weeks.md"
+    },
+    {
+      "label": "week_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/week_report.py"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "delta-air-effective-days-20261228",
+  "title": "How many distinct weather events support an error bar?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Counting days instead of readings enlarged the range enough to overshoot elsewhere.",
+  "question": "Nearby instruments share weather, so a day of observations at six stations may contain less independent evidence than six unrelated measurements.",
+  "method": [
+    "Repeat the reflected residual interval on all 426 scheduled forecasts using the same 56 elapsed days, six-site pool, matching leads and support. Apply the finite rank correction to distinct available dates rather than the pooled number of station readings. Use equal mass per valid date and equal weights within each date. Compare this with keeping equal weights per reading but the same available-date rank correction. Reflect the residual distribution for the two temperature probabilities. Do not assume independent days."
+  ],
+  "measured": [
+    "For each method compare with the previous seasonal interval. Require 75 to 85 percent coverage, narrower mean width and lower interval score in each of 12 groups. Also require at least as many temperature probability wins as for the weather-only method. Show the worst fortnight."
+  ],
+  "results": [
+    "Weighting every valid date equally gave coverage of 76.43% to 85.27%. Correcting the rank alone gave 76.22% to 85.22%.",
+    "Each met nine of twelve joint range checks and improved 22 of 24 temperature probability comparisons relative to the seasonal model."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "One weather event can affect many sensors. Equal weights per date reduce the effect of exceptionally well observed mornings, but cannot restore independent samples.",
+  "prediction": "The wider range improved lower coverage and exceeded the upper bound. Several widths also failed to shrink.",
+  "decision": "Reject these replacements. Preserve the original interval benchmark.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject these replacements. Preserve the original interval benchmark."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-effective-days-plan.md"
+    },
+    {
+      "label": "Local heat response",
+      "path": "tools/validation/notebook_source_snapshots/7b54fa07731ad2cc/weather_memory.py.txt"
+    },
+    {
+      "label": "Weather input tests",
+      "path": "tools/validation/notebook_source_snapshots/74afdca24f0d325d/test_river_weather_memory.py.txt"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "weather_bands.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_bands.py"
+    },
+    {
+      "label": "weather-bands.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-bands.json"
+    },
+    {
+      "label": "weather-stress.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-stress.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    },
+    {
+      "label": "weather-risk.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-risk.md"
+    },
+    {
+      "label": "weather_risk_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_risk_report.py"
+    }
+  ]
+}

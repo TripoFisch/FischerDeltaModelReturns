@@ -1,0 +1,108 @@
+{
+  "id": "threemile-mesh-control-20261228",
+  "title": "Is the transport bridge integrating virtual sections consistently?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "The solver can move the intermediate sections without adding water.",
+  "question": "A moving midpoint changes how a transport cell sees the interior level and volume. Are the initial water and concentration unchanged?",
+  "method": [
+    "Audit section weights, initialization and the exported transport volumes on each test mesh with the original expanded model. Inspect whether apparent extra tracer resolution comes from new measured data. Prefer an identical-inventory identity test. Quantify any original mismatch and replay an exact disabled case before interpreting differences."
+  ],
+  "measured": [
+    "Require equal endpoint settings and per-channel initial volume within 1e-6 relative. Do not use new survey or future knowledge. Record negative checks and amend the protocol if any bridge changes are required."
+  ],
+  "results": [
+    "The source quadrature has endpoints weighted one quarter each and midpoint one half. Initializing a new point at the interpolated level makes two trapezoids give the same storage.",
+    "The resulting August volumes on 309 and 310 were 3,235,231.5 and 4,820,469 m³. Each agreed with the solver export before subdivision. All six layouts and dates passed the starting volume tolerance."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "These are existing virtual sections. No new bathymetry or new tracer cells were inferred.",
+  "prediction": "This check authorizes comparing dynamics. It supplies no skill evidence.",
+  "decision": "Retain midpoint initialization and the water check for experimental use.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Retain midpoint initialization and the water check for experimental use."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/threemile-mesh-control-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "mesh_trial.py",
+      "path": "tools/validation/bay_hybrid_20261228/mesh_trial.py"
+    },
+    {
+      "label": "path_trial.py",
+      "path": "tools/validation/bay_hybrid_20261228/path_trial.py"
+    },
+    {
+      "label": "path_review.py",
+      "path": "tools/validation/bay_hybrid_20261228/path_review.py"
+    },
+    {
+      "label": "mesh-checks.json",
+      "path": "tools/validation/bay_hybrid_20261228/mesh-checks.json"
+    },
+    {
+      "label": "mesh-signed.json",
+      "path": "tools/validation/bay_hybrid_20261228/mesh-signed.json"
+    },
+    {
+      "label": "aug19-meshfull-grid.json",
+      "path": "tools/validation/bay_hybrid_20261228/aug19-meshfull-grid.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "water.md",
+      "path": "tools/validation/bay_hybrid_20261228/water.md"
+    },
+    {
+      "label": "solver-builds.json",
+      "path": "tools/validation/bay_hybrid_20261228/solver-builds.json"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "id": "franks-portable-start-20261228",
+  "title": "Does the stored-water correction survive the unmodified transport solver?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "The portable one-pool calculation matched the instrumented results. Half a tidal day gave the same pass pattern.",
+  "question": "Can a portable prior-tide restart reproduce the mixed-store gain without instrumenting the transport solver? Does the choice of one or two tides control the result?",
+  "method": [
+    "Use the tagged 2.1.3 Python transport and native water, no probe, limiter or partition hooks. Reproduce the mixed western control and the prior 25 hours of signed storage correction independently on each of the six existing dates. Pass only the selected pool, available channel updates and water history through issue. Add a 12.5-hour transport sensitivity using exactly the same 25-hour gauge estimates. Keep the other independent regional restarts outside this paired component test. No new geometry, parameters, gauge sources or observation windows."
+  ],
+  "measured": [
+    "Demand simulation agreement within 1e-5 at all 43 gauges with the earlier western and mixed-history arms, identical timestamps and water hashes, nonnegative tracer, mass accounting and unchanged prior-tide selection rules. Report both lengths against the western baseline at full length and in week two. Check both target sites on five of six starts including August across RMSE, MAE and late RMSE and protect all eligible full-period records from over 5% loss. Suppress any inference of robust improvement if the shorter history reverses those conclusions. Unit-test zero increments, opposite signs, future-data exclusion, invalid volumes and unsupported boundaries. This tests local research readiness only."
+  ],
+  "results": [
+    "The released transport solver reproduced all six controls exactly. The 25-hour trial matched within 5 \u00d7 10^-13 \u00b5S/cm across all 43 sites. A repeat after formatting reproduced all 18 saved prediction files and their 18 run receipts byte for byte.",
+    "Both lengths improved Bacon on six starts and Holland on five under the three-part rule. Network budget errors stayed below 5 \u00d7 10^-8. No eligible gauge lost over 5% on full-period RMSE.",
+    "Bacon improved on all five supported last days. At Holland the November 19 last-day error rose from 43.61 to 43.64. That run ended four hours short."
+  ],
+  "limitations": [
+    "Use the previously frozen six starts, 2.1.3 commit d4fb95ab and regional dsm2.toml 9850a61d. The same known intervals and mixed-provenance forcing cannot validate an issued forecast. No DSM2 conductivity comparison, protected holdout, live switch or automatic update.",
+    "Requires a supported mixed pool. The two histories use the same 25-hour gauge estimates. Both use known dates and cannot certify an issued forecast."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_franks_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "The restart transfers the estimated concentration difference through observed channel corrections and simulated signed flows. No internal transport patch or regional constant is required.",
+  "prediction": "Across the six historical starts, 94 of 231 eligible comparisons beat holding, up from 92. At eight gauges excluded from the corrections, 23 of 48 beat holding in both runs.",
+  "decision": "Retain pool_start.py locally for a new as-issued test with the full regional configuration. No default or website change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Retain pool_start.py locally for a new as-issued test with the full regional configuration. No default or website change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_franks_20261228/franks-portable-start-plan.md"
+    },
+    {
+      "label": "pool_start.py",
+      "path": "tools/validation/bay_franks_20261228/pool_start.py"
+    },
+    {
+      "label": "bare.py",
+      "path": "tools/validation/bay_franks_20261228/bare.py"
+    },
+    {
+      "label": "native_scores.py",
+      "path": "tools/validation/bay_franks_20261228/native_scores.py"
+    },
+    {
+      "label": "native-scores.json",
+      "path": "tools/validation/bay_franks_20261228/native-scores.json"
+    },
+    {
+      "label": "native-decisions.json",
+      "path": "tools/validation/bay_franks_20261228/native-decisions.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_franks_20261228/matched.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_franks_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_franks_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_franks_20261228/receipts.json"
+    },
+    {
+      "label": "test_tract.py",
+      "path": "tools/validation/bay_franks_20261228/test_tract.py"
+    },
+    {
+      "label": "aug19-native.json",
+      "path": "tools/validation/bay_franks_20261228/aug19-native.json"
+    },
+    {
+      "label": "aug19-native.npz",
+      "path": "tools/validation/bay_franks_20261228/aug19-native.npz"
+    },
+    {
+      "label": "nov02-native.json",
+      "path": "tools/validation/bay_franks_20261228/nov02-native.json"
+    },
+    {
+      "label": "nov02-native.npz",
+      "path": "tools/validation/bay_franks_20261228/nov02-native.npz"
+    },
+    {
+      "label": "nov19-native.json",
+      "path": "tools/validation/bay_franks_20261228/nov19-native.json"
+    },
+    {
+      "label": "nov19-native.npz",
+      "path": "tools/validation/bay_franks_20261228/nov19-native.npz"
+    },
+    {
+      "label": "oct03-native.json",
+      "path": "tools/validation/bay_franks_20261228/oct03-native.json"
+    },
+    {
+      "label": "oct03-native.npz",
+      "path": "tools/validation/bay_franks_20261228/oct03-native.npz"
+    },
+    {
+      "label": "oct18-native.json",
+      "path": "tools/validation/bay_franks_20261228/oct18-native.json"
+    },
+    {
+      "label": "oct18-native.npz",
+      "path": "tools/validation/bay_franks_20261228/oct18-native.npz"
+    },
+    {
+      "label": "sep03-native.json",
+      "path": "tools/validation/bay_franks_20261228/sep03-native.json"
+    },
+    {
+      "label": "sep03-native.npz",
+      "path": "tools/validation/bay_franks_20261228/sep03-native.npz"
+    },
+    {
+      "label": "aug19-prior.json",
+      "path": "tools/validation/bay_franks_20261228/aug19-prior.json"
+    },
+    {
+      "label": "aug19-prior.npz",
+      "path": "tools/validation/bay_franks_20261228/aug19-prior.npz"
+    },
+    {
+      "label": "nov02-prior.json",
+      "path": "tools/validation/bay_franks_20261228/nov02-prior.json"
+    },
+    {
+      "label": "nov02-prior.npz",
+      "path": "tools/validation/bay_franks_20261228/nov02-prior.npz"
+    },
+    {
+      "label": "nov19-prior.json",
+      "path": "tools/validation/bay_franks_20261228/nov19-prior.json"
+    },
+    {
+      "label": "nov19-prior.npz",
+      "path": "tools/validation/bay_franks_20261228/nov19-prior.npz"
+    },
+    {
+      "label": "oct03-prior.json",
+      "path": "tools/validation/bay_franks_20261228/oct03-prior.json"
+    },
+    {
+      "label": "oct03-prior.npz",
+      "path": "tools/validation/bay_franks_20261228/oct03-prior.npz"
+    },
+    {
+      "label": "oct18-prior.json",
+      "path": "tools/validation/bay_franks_20261228/oct18-prior.json"
+    },
+    {
+      "label": "oct18-prior.npz",
+      "path": "tools/validation/bay_franks_20261228/oct18-prior.npz"
+    },
+    {
+      "label": "sep03-prior.json",
+      "path": "tools/validation/bay_franks_20261228/sep03-prior.json"
+    },
+    {
+      "label": "sep03-prior.npz",
+      "path": "tools/validation/bay_franks_20261228/sep03-prior.npz"
+    },
+    {
+      "label": "aug19-short.json",
+      "path": "tools/validation/bay_franks_20261228/aug19-short.json"
+    },
+    {
+      "label": "aug19-short.npz",
+      "path": "tools/validation/bay_franks_20261228/aug19-short.npz"
+    },
+    {
+      "label": "nov02-short.json",
+      "path": "tools/validation/bay_franks_20261228/nov02-short.json"
+    },
+    {
+      "label": "nov02-short.npz",
+      "path": "tools/validation/bay_franks_20261228/nov02-short.npz"
+    },
+    {
+      "label": "nov19-short.json",
+      "path": "tools/validation/bay_franks_20261228/nov19-short.json"
+    },
+    {
+      "label": "nov19-short.npz",
+      "path": "tools/validation/bay_franks_20261228/nov19-short.npz"
+    },
+    {
+      "label": "oct03-short.json",
+      "path": "tools/validation/bay_franks_20261228/oct03-short.json"
+    },
+    {
+      "label": "oct03-short.npz",
+      "path": "tools/validation/bay_franks_20261228/oct03-short.npz"
+    },
+    {
+      "label": "oct18-short.json",
+      "path": "tools/validation/bay_franks_20261228/oct18-short.json"
+    },
+    {
+      "label": "oct18-short.npz",
+      "path": "tools/validation/bay_franks_20261228/oct18-short.npz"
+    },
+    {
+      "label": "sep03-short.json",
+      "path": "tools/validation/bay_franks_20261228/sep03-short.json"
+    },
+    {
+      "label": "sep03-short.npz",
+      "path": "tools/validation/bay_franks_20261228/sep03-short.npz"
+    }
+  ]
+}

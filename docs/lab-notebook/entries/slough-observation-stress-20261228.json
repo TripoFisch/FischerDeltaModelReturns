@@ -1,0 +1,100 @@
+{
+  "id": "slough-observation-stress-20261228",
+  "title": "Would small sensor shifts change the hydraulic decision?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "Clock shifts and two-sided scaling preserved the main Threemile flow gain and most of the large salt losses.",
+  "question": "How sensitive are the local wins and the largest downstream losses to uncertainty at the gauges?",
+  "method": [
+    "Keep the official comparisons unshifted. For the three Threemile resistance tests, perturb observed flow by each combination of minus ten, zero or plus ten percent and a single quarter-hour early, on time or late. Use only interior pairs, preserving gaps. For every candidate and every conductivity station with 24 readings use the unmodified, minus three percent and plus three percent verification series. Recheck after excluding the single point with greatest absolute change in squared error, once per station run. No flag changes or replacements in the primary data."
+  ],
+  "measured": [
+    "Report robust wins, robust losses and sign ambiguity on supported runs. Check whether downstream losses above five percent survive every conductivity sensitivity. These are stress tests around historical instruments, not accuracy specifications. No model decision can be reversed on the strength of a shifted gauge."
+  ],
+  "results": [
+    "The weakest mapped-path improvement in any single flow stress test was 13.43%. Of 28 whole-run conductivity losses larger than 5%, 25 remained over that threshold in every sensitivity. The bend case retained 63 of 67 large losses.",
+    "The influence test removes only the reading that changed the squared-error difference most, for this secondary comparison. The main scores keep all eligible samples."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 84ed5c45). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These six development dates have been examined before. Apparent gains are descriptive. Sensor locations and provisional readings have uncertainty. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for the six starts and matching hashes. Recheck the saved comparisons in matched.md. Full numerical runs require the original private packages. The production runner is unnecessary."
+  ],
+  "physics": "A single spike is unlikely to explain the pattern. Drift, persistent bias and location differences remain possible.",
+  "prediction": "These perturbations measure sensitivity. They provide no probability of a sensor fault.",
+  "decision": "Keep the original comparison. Show both fragile and consistent outcomes. Do not shift the clocks or change measurements in the benchmark.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed the registered checks on the research guest. Keep the original comparison. Show both fragile and consistent outcomes. Do not shift the clocks or change measurements in the benchmark."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_slough_physics_20261228/slough-observation-stress-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_slough_physics_20261228/README.md"
+    },
+    {
+      "label": "gauge_stress.py",
+      "path": "tools/validation/bay_slough_physics_20261228/gauge_stress.py"
+    },
+    {
+      "label": "liberty-effects.json",
+      "path": "tools/validation/bay_slough_physics_20261228/liberty-effects.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_slough_physics_20261228/matched.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_slough_physics_20261228/receipts.json"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_slough_physics_20261228/reproduce.md"
+    },
+    {
+      "label": "residence-effects.json",
+      "path": "tools/validation/bay_slough_physics_20261228/residence-effects.json"
+    },
+    {
+      "label": "tables.py",
+      "path": "tools/validation/bay_slough_physics_20261228/tables.py"
+    },
+    {
+      "label": "test_slough.py",
+      "path": "tools/validation/bay_slough_physics_20261228/test_slough.py"
+    },
+    {
+      "label": "threemile-effects.json",
+      "path": "tools/validation/bay_slough_physics_20261228/threemile-effects.json"
+    },
+    {
+      "label": "uncertainty.json",
+      "path": "tools/validation/bay_slough_physics_20261228/uncertainty.json"
+    }
+  ]
+}

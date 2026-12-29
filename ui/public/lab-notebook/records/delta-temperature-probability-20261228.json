@@ -1,0 +1,84 @@
+{
+  "id": "delta-temperature-probability-20261228",
+  "title": "Could probabilities be more useful than a temperature cutoff?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Temperature probabilities improved many classifications but missed the most conservative requirement.",
+  "question": "The most accurate temperature did not reliably classify every thermal range. Can we estimate uncertainty about the range itself?",
+  "method": [
+    "Use the same past residuals, cohorts and common support as delta-temperature-intervals. Report the empirical fraction of forecasts plus residuals (truth minus prediction) within each stored temperature range, separately for the local, group and equal-weight predictions. Score squared probability error against the measured temperature classification, also excluding measurements within 0.3°C of either edge. Compare against deterministic and similarly calibrated guarded solar estimates."
+  ],
+  "measured": [
+    "Require a lower probability error than both deterministic estimates and the paired probabilistic baseline across all supported group, year, range and margin combinations, at least 20 observations on each side. Report paired support and reliability bins. This cannot justify changing fish guidance or predicting fish presence."
+  ],
+  "results": [
+    "The local version beat both deterministic cutoffs and the corresponding probabilistic solar forecast in 20 of 24 comparisons. Both pooling methods did so in 21 of 24.",
+    "For interior stations in 2023, excluding temperatures near the white sturgeon limits, the mixed probability error was 0.01831 versus 0.01793 for the seasonal cutoff. Low event counts and serial dependence matter."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the uncertainty checks in reproduce.md with the locked temperature estimator and exact stored weather inputs."
+  ],
+  "physics": "These probabilities refer only to a measured thermal range. A fish may be present outside it or absent inside it.",
+  "prediction": "Other cases improved, but the gain did not transfer to every group and margin.",
+  "decision": "Keep fish guidance unchanged. Preserve reliability bins and measured event counts.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Keep fish guidance unchanged. Preserve reliability bins and measured event counts."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-temperature-probability-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "temperature_ranges.py",
+      "path": "tools/validation/bay_hybrid_20261228/temperature_ranges.py"
+    },
+    {
+      "label": "bands-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/bands-summary.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "range_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/range_report.py"
+    },
+    {
+      "label": "ranges.md",
+      "path": "tools/validation/bay_hybrid_20261228/ranges.md"
+    }
+  ]
+}

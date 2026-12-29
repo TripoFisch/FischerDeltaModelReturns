@@ -1,0 +1,128 @@
+{
+  "id": "delta-buffer-recheck-20261229",
+  "title": "Does the extra thermal delay hold up over the longer summer series?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The spring method with extra delay lost to the three-day mean in four of six summer and autumn groups.",
+  "question": "Filtering the air signal by water retention first gave the smallest late-spring average error in both areas both years. It still lost day fourteen in 2023 against seasonal.",
+  "method": [
+    "Repeat the frozen day-five anchored memory calculation in may_trial on the 426 summer and autumn starts. Preserve every date, weather cycle, heat coefficient and observation. Require reproduction of spring-style smoothing for all three years. Pair against seasonal, five-day air and trailing three-day smoothing."
+  ],
+  "measured": [
+    "Require lower full and week two RMSE and MAE, no higher day fourteen RMSE or whole 90th percentile absolute error, and no station RMSE increase over 5% in each group against each reference. Show exceptions and day 14. The spring failure stands."
+  ],
+  "results": [
+    "At 66,672 matched station-days the delayed response passed all six groups against seasonal and five against shorter weather. Compared with smoothing the river RMSE in 2024 fell from 0.9723 to 0.9677°C and interior RMSE from 0.9056 to 0.9015°C.",
+    "In 2026 river day 14 RMSE rose to 1.1615°C, against 1.1505°C with five days of weather and 1.1428°C with smoothing. In 2023 and 2026 smoothing won on whole RMSE in both areas."
+  ],
+  "limitations": [
+    "Use Sturgeon 2.1.3 and the frozen 12 station temperatures, air history, short and extended inputs. Starts at 08 UTC daily July 1 through November 19 of 2023, 2024 and 2026, scored through day 14. Available water history by measurement time only, at least 18 paired hours a day. Reused development dates. No new decisions on the public model. Keep protected dates closed. Day counts and forecast tests share observations.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "Thermal delay can carry too much of a weather episode into the next. A second lag does not always predict that timing.",
+  "prediction": "The transfer requirement on the summer and autumn panels failed. The 2023 spring day fourteen loss also remains.",
+  "decision": "Keep the weather alternatives in research. Do not replace three-day smoothing with extra delay.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Keep the weather alternatives in research. Do not replace three-day smoothing with extra delay."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-buffer-recheck-plan.md"
+    },
+    {
+      "label": "Weather inputs and heat response",
+      "path": "tools/validation/notebook_source_snapshots/7b54fa07731ad2cc/weather_memory.py.txt"
+    },
+    {
+      "label": "Weather input tests",
+      "path": "tools/validation/notebook_source_snapshots/74afdca24f0d325d/test_river_weather_memory.py.txt"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "buffer_trial.py",
+      "path": "tools/validation/bay_hybrid_20261228/buffer_trial.py"
+    },
+    {
+      "label": "buffer_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/buffer_report.py"
+    },
+    {
+      "label": "buffer.md",
+      "path": "tools/validation/bay_hybrid_20261228/buffer.md"
+    },
+    {
+      "label": "buffer-results.json",
+      "path": "tools/validation/bay_hybrid_20261228/buffer-results.json"
+    },
+    {
+      "label": "buffer-2023.npz",
+      "path": "tools/validation/bay_hybrid_20261228/buffer-2023.npz"
+    },
+    {
+      "label": "buffer-2024.npz",
+      "path": "tools/validation/bay_hybrid_20261228/buffer-2024.npz"
+    },
+    {
+      "label": "buffer-2026.npz",
+      "path": "tools/validation/bay_hybrid_20261228/buffer-2026.npz"
+    },
+    {
+      "label": "may.md",
+      "path": "tools/validation/bay_hybrid_20261228/may.md"
+    },
+    {
+      "label": "may_trial.py",
+      "path": "tools/validation/bay_hybrid_20261228/may_trial.py"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    },
+    {
+      "label": "long-weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "extended_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/extended_report.py"
+    }
+  ]
+}

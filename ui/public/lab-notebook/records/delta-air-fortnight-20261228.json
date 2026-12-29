@@ -1,0 +1,104 @@
+{
+  "id": "delta-air-fortnight-20261228",
+  "title": "How much useful air forcing remains after the fifth day?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Later weather helped even after the water response began to fade.",
+  "question": "A long control run can drift and still have value as a slowly varying signal. The previous continuous blend lacked the decay rule.",
+  "method": [
+    "Against the retained five-day response keep the earlier constrained heat equation, taper and station fallbacks. Continue direct daily forcing through day 14 with (1) the original daily air anomaly, (2) the trailing three-day mean anomaly, and (3) the new daily value discounted after day five by the historical lag-one correlation of the regional air anomaly to the power of extra lead days. Fit that correlation on consecutive 2021 and 2022 days only."
+  ],
+  "measured": [
+    "On new and combined starts require smaller overall and second-week RMSE and MAE versus the five-day response, no day 14 or 90th percentile regression, no station loss over 5%. Also require gains over the seasonal model. Preserve the shorter method on failure."
+  ],
+  "results": [
+    "Using the trailing three-day mean of air anomalies after day five reduced mean relative error by 2.47% overall, 3.03% in week two and 1.77% on day fourteen versus the five-day weather input.",
+    "Direct daily updates reduced whole-period error 2.33% and discounting by the earlier air persistence reduced it 1.34%. All three passed the 12 group and calendar checks against the shorter and seasonal forecasts."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "The first five days share the same weather effect. The stored temperature and the effect of later air both decay according to the fitted heat response.",
+  "prediction": "These are additional improvements on previously examined summer and autumn dates. The calendars share many observations.",
+  "decision": "Advance the trailing mean to independent implementation and an earlier season test. No live change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Advance the trailing mean to independent implementation and an earlier season test. No live change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-fortnight-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "extended_heat.py",
+      "path": "tools/validation/bay_hybrid_20261228/extended_heat.py"
+    },
+    {
+      "label": "weather-fortnight.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-fortnight.json"
+    },
+    {
+      "label": "extra-values-2023.json",
+      "path": "tools/validation/bay_hybrid_20261228/extra-values-2023.json"
+    },
+    {
+      "label": "extra-values-2024.json",
+      "path": "tools/validation/bay_hybrid_20261228/extra-values-2024.json"
+    },
+    {
+      "label": "extra-values-2026.json",
+      "path": "tools/validation/bay_hybrid_20261228/extra-values-2026.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather-leads.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-leads.md"
+    },
+    {
+      "label": "lead_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/lead_report.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

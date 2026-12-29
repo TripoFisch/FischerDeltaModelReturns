@@ -1,0 +1,92 @@
+{
+  "id": "delta-air-thermal-peaks-20261228",
+  "title": "Does improving mean water temperature hide worse daily highs and lows?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The weather adjustment lowered hourly, daily high and daily low errors in all eighteen panels.",
+  "question": "Daily averages can cancel a cold morning and a warm afternoon. Fish encounter the full water cycle.",
+  "method": [
+    "Compare hold, guarded solar, seasonal and retained weather forecasts on identical hourly measurement support for each group, year, full fortnight, second week and day fourteen. Score hourly RMSE and daily minimum and maximum errors on days with all 24 measured hours. Show time of maximum as median absolute difference in hours on the fixed daily clock, averaging the times of ties. Require positive support and retain all day and station counts."
+  ],
+  "measured": [
+    "Identify any deterioration in either extreme RMSE or timing even with a better daily mean. Do not claim general protection against this problem without improvement or a tie across all panels."
+  ],
+  "results": [
+    "On 57,246 complete station-days, hourly RMSE fell from 1.008 to 0.953°C. High temperature RMSE fell from 1.101 to 1.043°C. Low temperature RMSE fell from 0.986 to 0.933°C.",
+    "On day fourteen the high and low errors fell from 1.276 to 1.245°C and from 1.220 to 1.192°C. Median absolute error in the time of the high tied in all eighteen comparisons."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "Changing the slowly varying thermal level can improve the magnitude of the daily extremes while leaving their timing unresolved.",
+  "prediction": "All three temperature magnitudes improved. The maximum timing statistic did not.",
+  "decision": "Keep the local weather method with a specific limitation on peak timing.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Keep the local weather method with a specific limitation on peak timing."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-thermal-peaks-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "thermal_peaks.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_peaks.py"
+    },
+    {
+      "label": "weather-hourly.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-hourly.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather-leads.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-leads.md"
+    },
+    {
+      "label": "lead_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/lead_report.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

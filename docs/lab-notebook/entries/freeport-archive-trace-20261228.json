@@ -1,0 +1,80 @@
+{
+  "id": "freeport-archive-trace-20261228",
+  "title": "Where did the seventeen-hour plateau enter the record?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The repeated low value was already in the source archive.",
+  "question": "Can the archived Freeport values be traced to CDEC, a downstream conversion, or a later revision?",
+  "method": [
+    "Check sensor 25 event values and flags for July 13 to 17 only. Verify clock convention and unit conversions against original code and matching times in the locked local archive. Compare the CDEC series with both USGS temperature channels before, during and after the event. Keep the measured record intact. Distinguish current revised values from information available when the forecast was made."
+  ],
+  "measured": [
+    "Require raw provenance to name the source of the anomaly. Archive labels alone cannot establish hardware failure. If the API is unavailable, report the remaining gap."
+  ],
+  "results": [
+    "The July CDEC response reproduced the archived 43.5°F values at all 17 common times. Conversion gives 6.39°C.",
+    "No data flag in this block identified the jump. The comparison spans July 14 at 21 UTC through July 15 at 13 UTC inclusive."
+  ],
+  "limitations": [
+    "Use Sturgeon 2.1.3 plus bay_thermal_year_20261227/annualheat.json and annualheat.npz and the fixed bay_seasonal_heat_20261228/summer.json control. Historical measurement cutoffs at 08 UTC daily July 1 through November 19, 2026. Only six interior and six inflow series. Require identical eligible dates, at least 18 matched hours per verification day and successful poison and control tests. Weather after issue and protected reserve data are unavailable to the methods. No matching DSM2 temperature series. Operational receipt support is inadequate. No deployment.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the temperature section in reproduce.md and the input hashes in receipts.json. The calibrated method is optional. Keep measurement-time evaluation separate from live operations."
+  ],
+  "physics": "The discrepancy predates the Sturgeon unit conversion. The source of the discrepancy remains unresolved.",
+  "prediction": "Storing the source response makes the replay auditable.",
+  "decision": "Preserve the response, timestamp comparison and both USGS series.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Preserve the response, timestamp comparison and both USGS series."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/freeport-archive-trace-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "freeport_feed.py",
+      "path": "tools/validation/bay_hybrid_20261228/freeport_feed.py"
+    },
+    {
+      "label": "freeport-feed.json",
+      "path": "tools/validation/bay_hybrid_20261228/freeport-feed.json"
+    },
+    {
+      "label": "cdec-fpt.json",
+      "path": "tools/validation/bay_hybrid_20261228/cdec-fpt.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    }
+  ]
+}

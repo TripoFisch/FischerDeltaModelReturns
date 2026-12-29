@@ -1,0 +1,98 @@
+import numpy as np
+import pytest
+from fdmr_plugins.transport.channel_memory import (
+    estimate,
+    parcel_weights,
+    surviving_fraction,
+)
+
+
+def test_reversal_and_drying():
+    result = surviving_fraction(
+        [0, 1, 3, 4, 5], [100, 110, 100, 0, 10], [60, -40, 0, 10]
+    )
+    np.testing.assert_allclose(result, [1.0, 0.5, 0.3, 0.0, 0.0])
+    np.testing.assert_allclose(surviving_fraction([0, 2], [100, 120], [0]), [1.0, 1.0])
+    with pytest.raises(ValueError):
+        surviving_fraction([0, 0], [10, 10], [1.0])
+
+
+def inputs():
+    clock = np.arange(31) * 3600
+    past = np.arange(-25, 1) * 3600
+    history = np.column_stack([past, np.full(26, 150.0), past])
+    return {
+        "clock": clock,
+        "volume": np.full(31, 72000.0),
+        "incoming": np.ones(30),
+        "targets": clock[1:],
+        "forecast": np.full(30, 100.0),
+        "readings": history,
+    }
+
+
+def test_noninvasive_and_elapsed():
+    d = inputs()
+    result = estimate(**d)
+    assert result[0] == pytest.approx(142.75)
+    np.testing.assert_array_equal(result[19:], 100.0)
+    np.testing.assert_array_equal(d["forecast"], 100.0)
+    d["readings"][:, 1] = 99.0
+    np.testing.assert_array_equal(estimate(**d), 100.0)
+
+
+def test_receipt_and_coverage():
+    d = inputs()
+    history = d["readings"]
+    ref = estimate(**d)
+    d["readings"] = np.vstack((history, [0, 900, 3600], [3600, 10, 3600]))
+    np.testing.assert_array_equal(estimate(**d), ref)
+    d["readings"] = np.vstack((history, [-3600, 200, 0]))
+    assert estimate(**d)[0] != ref[0]
+    d["readings"] = history[:-3]
+    np.testing.assert_array_equal(estimate(**d), 100.0)
+    d["readings"] = history[:, :2]
+    with pytest.raises(ValueError):
+        estimate(**d)
+    with pytest.raises(ValueError):
+        estimate(**d, replay="false")
+    np.testing.assert_allclose(estimate(**d, replay=True), ref)
+
+
+def test_clock_and_ambiguity():
+    d = inputs()
+    d["readings"] = np.vstack((d["readings"], [0, 40, 0]))
+    with pytest.raises(ValueError):
+        estimate(**d)
+    d = inputs()
+    d["targets"] = d["targets"].copy()
+    d["targets"][2] += 1
+    with pytest.raises(ValueError):
+        estimate(**d)
+
+
+def test_bracketing_reversal():
+    clock = [0, 1, 2, 3]
+    volume = [100, 120, 100, 110]
+    q = [12.0, -35.0, 12.0]
+    a = parcel_weights(clock, volume, q, 0.36, 20)
+    b = parcel_weights(clock, volume, np.diff(volume) - q, 0.64, 20)
+    np.testing.assert_allclose(a, b[::-1], atol=1.0e-12)
+    assert np.max(a) > 0.0 and np.min(a) >= 0.0 and np.max(a) <= 1.0
+
+
+def test_no_reentry():
+    np.testing.assert_array_equal(
+        parcel_weights([0, 1, 2], [10] * 3, [11, -11], 0.25, 8), 0.0
+    )
+    np.testing.assert_array_equal(
+        parcel_weights([0, 1, 2], [10] * 3, [0, 0], 0.5, 8), 0.0
+    )
+    np.testing.assert_array_equal(
+        parcel_weights([0, 1], [10, 10], [5], 0.0, 2), [0.5, 0.0]
+    )
+    for invalid in (np.nan, -1.0, 2.0):
+        with pytest.raises(ValueError):
+            parcel_weights([0, 1], [10, 10], [1], invalid, 1)
+    with pytest.raises(ValueError):
+        parcel_weights([0, 1, 3], [10] * 3, [0, 1], 0.5, 4)

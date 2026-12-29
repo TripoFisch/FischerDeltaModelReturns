@@ -1,0 +1,103 @@
+{
+ "minimum": 0.0,
+ "residual": 3.2108420694757136e-08,
+ "budget": {
+  "mass_start": 4863282251857.922,
+  "mass_end": 5395189424091.211,
+  "in": 90379674632825.56,
+  "out": 89847767616744.6,
+  "unaccounted": 156152.3125,
+  "substeps_most": 16
+ },
+ "initial": {
+  "river": {
+   "issue": 1787126400,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 25,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 175.49239999999998,
+     "model": 107.012773753965,
+     "skipped": "incomplete set of split gauges"
+    }
+   ],
+   "added": 0.0,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1787126400,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 24,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 316.04,
+     "model": 120.89427794277209,
+     "difference": 195.14572205722794,
+     "added": 5590342683.54145,
+     "limited": 0
+    }
+   ],
+   "added": 5590342683.541992,
+   "unit": "uS/cm m3"
+  },
+  "retained": 1664696015.461246,
+  "bound": 4172229843.131389,
+  "meters": [
+   [
+    348.8298611111111,
+    109.49695830734034
+   ],
+   [
+    316.04,
+    120.89427794277209
+   ],
+   [
+    257.19,
+    99.36884656830208
+   ]
+  ],
+  "pool_before": 146.09011842372894,
+  "pool_after": 257.19,
+  "mismatch": 0.0001373291015625,
+  "fallback": {
+   "active": false,
+   "reason": "support or sign",
+   "reports": [
+    {
+     "hours": 25,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "hours": 25,
+     "observed": 175.49239999999998,
+     "model": 107.012773753965,
+     "difference": 63.21485424603497,
+     "raw": 68.47962624603497
+    }
+   ]
+  },
+  "parcels": {
+   "279": {
+    "labels": 2,
+    "supported": 0,
+    "cells": 13
+   }
+  },
+  "ledger": 2.830445304625499e-17
+ },
+ "max_change": 0.0
+}

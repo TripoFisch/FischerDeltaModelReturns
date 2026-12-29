@@ -1,0 +1,99 @@
+{
+  "id": "new-york-transfer-20261228",
+  "title": "Can current timing learned before issue carry into later tides?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "Rotating the predicted tide from a two-day fit failed the New York screen.",
+  "question": "Can a two-day tidal phase estimate sharpen reversals in New York before a Bay test?",
+  "method": [
+    "Use original kills.sample(False) and the October source in scorecard_20261225 with meters n06010 and n07010 and historical section speeds. Start Oct 8 and Dec 9, spin up 48 hours, then 48 hours for an M2 fit with intercept and trend, then the next five days or available support. Fit through the cutoff only. Exclude interpolations reaching beyond it. Rotate only modeled 12.4206 h tide by at most a quarter period. No gain or water changes. Compare raw, adjusted and holding the last speed before issue. Match reversals of like direction once within three hours and require two readings either side."
+  ],
+  "measured": [
+    "Require 75% history support, lower typical reversal error and RMSE in a majority of pairs, no RMSE loss above 5% and no overall loss in directional agreement. A short speed test alone cannot authorize changing water or salt."
+  ],
+  "results": [
+    "Both October speed errors rose by more than 5%. Gains in December did not protect the other period."
+  ],
+  "limitations": [
+    "Data are development replays. Use no future information for corrections. Preserve earlier hidden windows. Leave operational forecasts alone. A pass qualifies a method for a separate Bay experiment only. Never transplant fitted coefficients or claim issued forecast skill.",
+    "These are historical point speeds."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_tidal_reach_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "A single constituent cannot separate every phase and amplitude error in 48 hours.",
+  "prediction": "Four meter and date pairs were checked at the same times.",
+  "decision": "Reject the phase adjustment and investigate the size of the reversing current.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Reject the phase adjustment and investigate the size of the reversing current."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_reach_20261228/new-york-transfer-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier joint-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/joint-scores.json"
+    },
+    {
+      "label": "current_transfer.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/current_transfer.py"
+    },
+    {
+      "label": "current-transfer.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-transfer.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_reach.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/test_tidal_reach.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/matched.md"
+    },
+    {
+      "label": "current-dec-n06010.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-dec-n06010.npz"
+    },
+    {
+      "label": "current-dec-n07010.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-dec-n07010.npz"
+    },
+    {
+      "label": "current-oct-n06010.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-oct-n06010.npz"
+    },
+    {
+      "label": "current-oct-n07010.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-oct-n07010.npz"
+    }
+  ]
+}

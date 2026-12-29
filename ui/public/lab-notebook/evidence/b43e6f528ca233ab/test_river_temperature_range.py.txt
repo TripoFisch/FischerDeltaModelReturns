@@ -1,0 +1,73 @@
+"""Eligibility, causality and finite ranks for the empirical ranges."""
+
+import numpy as np
+import pytest
+from fdmr_plugins.river_routing.temperature_range import intervals
+
+DAY = 86400
+
+
+def sample():
+    starts = np.arange(-72, 5) * DAY
+    observations = np.tile(np.arange(1.0, 7.0), (len(starts), 1))
+    return {
+        "issue": 0,
+        "lead": 14,
+        "prediction": np.ones(6) * 9,
+        "starts": starts,
+        "forecasts": np.zeros_like(observations),
+        "observations": observations,
+        "arrivals": np.broadcast_to(
+            starts[:, None] + 14 * DAY, observations.shape
+        ).copy(),
+    }
+
+
+def test_receipt_and_revision():
+    data = sample()
+    expected = np.tile([4.0, 14.0], (6, 1))
+    np.testing.assert_array_equal(intervals(**data), expected)
+    data["observations"][-19:] = 1.0e6
+    data["observations"][:2] = 1.0e6
+    np.testing.assert_array_equal(intervals(**data), expected)
+    data["arrivals"][:, 0] = 1
+    data["arrivals"][:, 1] = data["starts"]
+    a = intervals(**data)
+    assert np.isnan(a[:2]).all() and np.isfinite(a[2:]).all()
+
+
+def test_rank_and_support():
+    data = sample()
+    # Exactly 60 completed errors. The 49th one is the radius.
+    y = data["observations"]
+    y[:] = np.nan
+    y[2:22, :3] = np.arange(1.0, 61.0).reshape(20, 3)
+    ans = intervals(**data)
+    np.testing.assert_array_equal(ans[:3], np.tile([-40.0, 58.0], (3, 1)))
+    assert np.isnan(ans[3:]).all()
+    y[2, 0] = np.nan
+    assert np.isnan(intervals(**data)).all()
+
+
+def test_reconstruction_must_be_explicit():
+    d = sample()
+    expected = intervals(**d)
+    with pytest.raises(ValueError):
+        intervals(**d, replay=True)
+    del d["arrivals"]
+    with pytest.raises(ValueError):
+        intervals(**d)
+    with pytest.raises(ValueError):
+        intervals(**d, replay="false")
+    np.testing.assert_array_equal(expected, intervals(**d, replay=True))
+    d["starts"][2] = d["starts"][3]
+    with pytest.raises(ValueError):
+        intervals(**d, replay=True)
+
+
+@pytest.mark.parametrize("lead", [0, 15, True, 1.5])
+def test_lead(lead):
+    d = sample()
+    d["lead"] = lead
+    with pytest.raises(ValueError):
+        intervals(**d)

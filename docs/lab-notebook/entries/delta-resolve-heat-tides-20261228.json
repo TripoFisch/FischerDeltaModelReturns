@@ -1,0 +1,84 @@
+{
+  "id": "delta-resolve-heat-tides-20261228",
+  "title": "Does separating solar and lunar semidiurnal variability help?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Resolving both semidiurnal components helped average errors but failed spaced starts.",
+  "question": "A seven-day fit struggles to distinguish the two close frequencies. Does a longer record help?",
+  "method": [
+    "Fit the same three hourly waves and slow term, with a quadratic background over two adjacent 30-day windows. Require 20 well observed days per window. Replace only the old semidiurnal forecast harmonic with the stable part of the separated pair. Separately replace both the slow and semidiurnal terms together. Keep the anchor and daily solar response."
+  ],
+  "measured": [
+    "Require exact control where insufficient data, same tests as delta-spring-neap-heat and a synthetic check on the combined waves."
+  ],
+  "results": [
+    "Against the guard the separate wave pair reduced mean daily errors 0.60% and 0.62% in 2024, and 0.15% and 0.30% in 2026.",
+    "Spaced 2024 estimates lost 0.07% and 0.06%, with a 0.20% river loss on spaced 2026 starts. Adding the slow oscillation raised 2026 errors by 2.89% and 2.12%."
+  ],
+  "limitations": [
+    "Public sensor 25, 12 Delta stations. Compare all 142 starts at 08 UTC July 1 through November 19, 336 hours each. Explore only 2024 and 2026. No use of 2025. No production edits, sealed experiments stay sealed. No arrival archives or other model here. Same paired clocks, 18 of 24 hours per day. Reject any whole, second-week or last-day regression in daily RMSE, daily MAE or hourly RMSE in either group versus the guarded solar control. Check raw solar also. Require best daily RMSE in both groups, no site or month regression beyond 5%, no worse result on spaced starts and no dependence on one station for all gain. Keep temperature-only habitat flags separate. If a proposed meteorological cycle survives on both years, freeze the reference and use 2023 once after registration. No change to the 2025 result.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the temperature section in reproduce.md and the input hashes in receipts.json. The calibrated method is optional. Keep measurement-time evaluation separate from live operations."
+  ],
+  "physics": "Two close frequencies can be resolved over a longer window, but their fitted phases can vary.",
+  "prediction": "The small average gains were not consistent across disjoint starts.",
+  "decision": "Reject both replacements.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject both replacements."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-resolve-heat-tides-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "heat_waves.py",
+      "path": "tools/validation/bay_hybrid_20261228/heat_waves.py"
+    },
+    {
+      "label": "wave_review.py",
+      "path": "tools/validation/bay_hybrid_20261228/wave_review.py"
+    },
+    {
+      "label": "waves-2024-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/waves-2024-summary.json"
+    },
+    {
+      "label": "waves-2026-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/waves-2026-summary.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "delta-air-interval-energy-20261228",
+  "title": "Does the past error of the two heat estimates tell us how uncertain to be?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Pooling two error histories came close to the target while missing one check.",
+  "question": "A single sequence of weather predictions may understate the range of temperatures when a cold or warm period persists.",
+  "method": [
+    "Use the same pooled earlier errors as delta-air-calibration-interval. Recenter an equal mixture of seasonal and weather residuals at the weather estimate. Separately use the root-mean-square of the two radii, an equal-power combination that does not presume cancellation. Use the equal mixture for both sets of temperature probabilities. No outcome-dependent weights or site-specific switches."
+  ],
+  "measured": [
+    "Use all delta-air-effective-days rules on both alternatives with the same observations and dates."
+  ],
+  "results": [
+    "The distribution mixture delivered 74.67% to 84.52% coverage. The equal-power radius gave 74.86% to 84.65%.",
+    "Both met 11 of 12 joint comparisons. Their common probability estimate improved 22 of 24 scores."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "The methods share temperature observations and many forecast components. Averaging their errors does not remove common shocks.",
+  "prediction": "Minimum coverage remained below the registered 75% threshold.",
+  "decision": "Do not round a near miss up to a pass. Keep both as diagnostics.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Do not round a near miss up to a pass. Keep both as diagnostics."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-interval-energy-plan.md"
+    },
+    {
+      "label": "Local heat response",
+      "path": "tools/validation/notebook_source_snapshots/7b54fa07731ad2cc/weather_memory.py.txt"
+    },
+    {
+      "label": "Weather input tests",
+      "path": "tools/validation/notebook_source_snapshots/74afdca24f0d325d/test_river_weather_memory.py.txt"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "weather_bands.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_bands.py"
+    },
+    {
+      "label": "weather-bands.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-bands.json"
+    },
+    {
+      "label": "weather-stress.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-stress.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    },
+    {
+      "label": "weather-risk.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-risk.md"
+    },
+    {
+      "label": "weather_risk_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_risk_report.py"
+    }
+  ]
+}

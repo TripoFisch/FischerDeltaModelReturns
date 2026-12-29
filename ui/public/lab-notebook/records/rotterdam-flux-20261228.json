@@ -1,0 +1,87 @@
+{
+  "id": "rotterdam-flux-20261228",
+  "title": "Does entrained water retain a vertical signature at Rotterdam?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Temporary interface memory did not improve deep chloride error at Rotterdam.",
+  "question": "Can temporary memory of the moving layer interface recover a passing salt front?",
+  "method": [
+    "Map previous layer boundaries by wet area. Assign newly submerged strips a one-step donor anomaly. Remove its layer mean and limit uniformly to local extrema. Keep each current inventory exactly, with no change on thin layers, absent cores or missing history."
+  ],
+  "measured": [
+    "Repeat all six periods, three sensor checks and identical error, peak, timing and adverse-site criteria from rotterdam-transfer."
+  ],
+  "results": [
+    "Lower RMSE went from 492.37 to 492.71 mg/L and peak timing MAE from 83.42 to 83.84 minutes."
+  ],
+  "limitations": [
+    "Kinematic sensor test. A moving interface can also result from horizontal transport.",
+    "A layer fraction can move through horizontal transport too."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_tidal_reach_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "Inventory-balanced entrainment alone cannot resolve this bias.",
+  "prediction": "Peak magnitude improved slightly while timing and deep RMSE worsened.",
+  "decision": "Reject the moving-strip sensor reconstruction.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Reject the moving-strip sensor reconstruction."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam-flux-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier joint-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/joint-scores.json"
+    },
+    {
+      "label": "rotterdam_flux.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam_flux.py"
+    },
+    {
+      "label": "rotterdam-flux.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam-flux.json"
+    },
+    {
+      "label": "rotterdam_transfer.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam_transfer.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_reach.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/test_tidal_reach.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/matched.md"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "delta-air-footprint-20261228",
+  "title": "Do different water bodies respond to different weather footprints?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Fitting a separate weather footprint barely changed the average.",
+  "question": "The same point forecast may overstate warming in marine water and understate it inland. Fit only earlier meteorological exposure and water memory.",
+  "method": [
+    "Fit a normal for each native air series from the accepted 2021 and 2022 proxies. Use active faces of constrained least squares to fit prior water anomaly plus the four contemporaneous air anomalies. Require nonnegative gains with sum at most one. Also test a simpler two-column coastal versus inland contrast by averaging north and south at each longitude. Apply the same five-day decay, guard and calendar as delta-air-daily-test. Preserve zero-gain and uncalibrated stations. The fitted weights are exposures, not sensor locations."
+  ],
+  "measured": [
+    "Compare with the fixed single-point five-day forecast. Require the same strict whole-period, week two, day 14, tail and worst-site checks in each year and group. These are development comparisons. No live change."
+  ],
+  "results": [
+    "Across six comparisons the four-corner fit reduced mean relative water RMSE about 0.0072%. The coastal and inland split increased it by 0.0943%.",
+    "The four-corner fit passed all checks in only one group and year. The two-column estimate passed none. Reproducing the original weights reproduced all baseline scores."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "Historical covariance can identify a useful exposure without identifying the actual origin of heat.",
+  "prediction": "The extra spatial flexibility did not provide a reliable accuracy improvement.",
+  "decision": "Keep the fixed regional weather estimate and reject both fitted alternatives.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Keep the fixed regional weather estimate and reject both fitted alternatives."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-footprint-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "spatial_air.py",
+      "path": "tools/validation/bay_hybrid_20261228/spatial_air.py"
+    },
+    {
+      "label": "spatial-fits.json",
+      "path": "tools/validation/bay_hybrid_20261228/spatial-fits.json"
+    },
+    {
+      "label": "spatial-scores.json",
+      "path": "tools/validation/bay_hybrid_20261228/spatial-scores.json"
+    },
+    {
+      "label": "native-air.json",
+      "path": "tools/validation/bay_hybrid_20261228/native-air.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather-leads.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-leads.md"
+    },
+    {
+      "label": "lead_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/lead_report.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

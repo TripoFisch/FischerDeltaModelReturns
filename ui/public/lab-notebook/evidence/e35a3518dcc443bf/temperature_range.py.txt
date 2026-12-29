@@ -1,0 +1,77 @@
+"""Experimental 80% ranges for one fixed cohort, forecast method and lead.
+
+Supply daily temperature forecasts in degrees Celsius and mean temperatures
+with at least 18 acceptable hourly readings. Keep one row per UTC issue and
+one column per gauge, in the same order throughout. Each verification mean
+must carry its own publication or revision time. This is an empirical range
+with no guarantee of coverage at a given gauge or during weather extremes.
+"""
+
+import numpy as np
+
+_DAY = 86400
+
+
+def intervals(
+    issue: int,
+    lead: int,
+    prediction,
+    starts,
+    forecasts,
+    observations,
+    arrivals=None,
+    *,
+    replay: bool = False,
+):
+    """Return six pairs of limits, with NaN for unsupported estimates.
+
+    Lead 1 is the first 24 hours after issue. Historical forecasts must use
+    this same lead and method. All times are UTC seconds. The previous 56
+    fully elapsed issue dates include gaps. A day ending at the new issue
+    is still ineligible. Pass NaN for missing data. Only pass replay=True
+    for measurement-time reconstructions without receipt records.
+    """
+    if type(replay) is not bool or (arrivals is None) != replay:
+        raise ValueError(
+            "provide arrival times or explicitly request historical replay"
+        )
+    if type(lead) is not int or not 1 <= lead <= 14:
+        raise ValueError("expected an integer lead of 1 through 14 days")
+    if type(issue) is not int or issue % 3600:
+        raise ValueError("expected a UTC hour in seconds")
+    target = np.asarray(prediction, dtype=float)
+    clock = np.asarray(starts, dtype=float)
+    model = np.asarray(forecasts, dtype=float)
+    truth = np.asarray(observations, dtype=float)
+    if (
+        clock.ndim != 1
+        or target.shape != (6,)
+        or model.shape != (clock.size, 6)
+        or truth.shape != model.shape
+    ):
+        raise ValueError("expected six sites and one row per issue")
+    if (
+        not np.isfinite(clock).all()
+        or np.any((clock - issue) % _DAY)
+        or len(np.unique(clock)) != len(clock)
+    ):
+        raise ValueError("expected unique issue dates on the same daily clock")
+
+    end = clock + lead * _DAY
+    earlier = (end < issue) & (end >= issue - 56 * _DAY)
+    usable = earlier[:, None] & np.isfinite(model) & np.isfinite(truth)
+    if not replay:
+        arrived = np.asarray(arrivals, dtype=float)
+        if arrived.shape != truth.shape:
+            raise ValueError("expected one arrival per observation")
+        usable &= (arrived >= end[:, None]) & (arrived <= issue)
+
+    bounds = np.full((6, 2), np.nan)
+    n = int(usable.sum())
+    if n >= 60:
+        errors = np.abs(truth[usable] - model[usable])
+        rank = (4 * (n + 1) + 4) // 5
+        radius = np.partition(errors, rank - 1)[rank - 1]
+        keep = (usable.sum(axis=0) >= 20) & np.isfinite(target)
+        bounds[keep] = target[keep, None] + np.array([-radius, radius])
+    return bounds

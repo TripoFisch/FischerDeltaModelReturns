@@ -1,0 +1,180 @@
+{
+  "id": "franks-western-gauges-20261228",
+  "title": "Do the existing False River and Dutch Slough starts change the verdict?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "The regional starts at False River and Dutch Slough reduced some large misses. The split still lost in August.",
+  "question": "The paired replay uses Highway 4 and Victoria Canal for its restart. The regional configuration also updates both western branches. Does the split still help if their starting water is estimated from their own gauges?",
+  "method": [
+    "Use a fixed factorial comparison. Keep the two existing Old River starts in every arm. Apply the tagged regional DSJ and FAL settings exactly as written from only the preceding 25 hours at those two sites. Compare adding these two independent starts to the original mixed model, versus the same addition with the +1 m split, versus each corresponding model before that addition. Leave the eight original withheld sites out of initialization. Respect missing readings, account separately for mass added at issue, and require the same post-issue budget, observation and water checks. No new correlation lengths. Use the four development windows, then both additional windows in the same order, including any missing support."
+  ],
+  "measured": [
+    "Primary comparison is split versus mixed with the same western restart. Report full RMSE and MAE, bias, week two, day 14 and other original lead bands, plus last reading. Check the four-start screen and both additional periods separately. Require full and week-two gains at Holland and Bacon on three of the four and both extras with less than or equal to 5% full RMSE deterioration anywhere. Disclose changes on the two branches and the eight held sites. No substitution, parameter changes, new assimilation site or production promotion."
+  ],
+  "results": [
+    "With the two regional starts included, October 3 Bacon error fell from 162.62 to 132.87 \u00b5S/cm when split. Holland fell from 110.21 to 84.50. At False River it rose from 336.82 to 346.66 and at Dutch Slough from 424.79 to 436.32.",
+    "August Bacon rose from 88.92 to 92.57 and Holland rose from 111.38 to 115.31. The Dutch Slough correction was skipped by the existing gauge checks in August. The False River correction was positive."
+  ],
+  "limitations": [
+    "Use the earlier four hashes and exact issue cutoffs plus the August 19 and October 18 windows in franks-additional-windows-plan.md. The analysis tests interactions between two components on the same water. Other operational restarts, weather changes and a true forecast comparison are outside it. No direct DSM2 conductivity predictions or protected reserve.",
+    "The eight withheld sites are evaluation locations in this test. The production configuration includes other starts outside this experiment."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_franks_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "Starting salt on the western branches affects downstream water. The existing updates do not immediately adjust the water already in storage.",
+  "prediction": "The four initial starts passed and only one additional period passed. With the regional pair, 23 of 48 withheld station and start pairs beat holding both before and after the split.",
+  "decision": "Keep the existing branch settings as the baseline for testing stored salt. No split activation.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Keep the existing branch settings as the baseline for testing stored salt. No split activation."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_franks_20261228/franks-western-gauges-plan.md"
+    },
+    {
+      "label": "western.py",
+      "path": "tools/validation/bay_franks_20261228/western.py"
+    },
+    {
+      "label": "validate.py",
+      "path": "tools/validation/bay_franks_20261228/validate.py"
+    },
+    {
+      "label": "western-scores.json",
+      "path": "tools/validation/bay_franks_20261228/western-scores.json"
+    },
+    {
+      "label": "western-decisions.json",
+      "path": "tools/validation/bay_franks_20261228/western-decisions.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_franks_20261228/matched.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_franks_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_franks_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_franks_20261228/receipts.json"
+    },
+    {
+      "label": "test_tract.py",
+      "path": "tools/validation/bay_franks_20261228/test_tract.py"
+    },
+    {
+      "label": "aug19-west.json",
+      "path": "tools/validation/bay_franks_20261228/aug19-west.json"
+    },
+    {
+      "label": "aug19-west.npz",
+      "path": "tools/validation/bay_franks_20261228/aug19-west.npz"
+    },
+    {
+      "label": "nov02-west.json",
+      "path": "tools/validation/bay_franks_20261228/nov02-west.json"
+    },
+    {
+      "label": "nov02-west.npz",
+      "path": "tools/validation/bay_franks_20261228/nov02-west.npz"
+    },
+    {
+      "label": "nov19-west.json",
+      "path": "tools/validation/bay_franks_20261228/nov19-west.json"
+    },
+    {
+      "label": "nov19-west.npz",
+      "path": "tools/validation/bay_franks_20261228/nov19-west.npz"
+    },
+    {
+      "label": "oct03-west.json",
+      "path": "tools/validation/bay_franks_20261228/oct03-west.json"
+    },
+    {
+      "label": "oct03-west.npz",
+      "path": "tools/validation/bay_franks_20261228/oct03-west.npz"
+    },
+    {
+      "label": "oct18-west.json",
+      "path": "tools/validation/bay_franks_20261228/oct18-west.json"
+    },
+    {
+      "label": "oct18-west.npz",
+      "path": "tools/validation/bay_franks_20261228/oct18-west.npz"
+    },
+    {
+      "label": "sep03-west.json",
+      "path": "tools/validation/bay_franks_20261228/sep03-west.json"
+    },
+    {
+      "label": "sep03-west.npz",
+      "path": "tools/validation/bay_franks_20261228/sep03-west.npz"
+    },
+    {
+      "label": "aug19-west_split.json",
+      "path": "tools/validation/bay_franks_20261228/aug19-west_split.json"
+    },
+    {
+      "label": "aug19-west_split.npz",
+      "path": "tools/validation/bay_franks_20261228/aug19-west_split.npz"
+    },
+    {
+      "label": "nov02-west_split.json",
+      "path": "tools/validation/bay_franks_20261228/nov02-west_split.json"
+    },
+    {
+      "label": "nov02-west_split.npz",
+      "path": "tools/validation/bay_franks_20261228/nov02-west_split.npz"
+    },
+    {
+      "label": "nov19-west_split.json",
+      "path": "tools/validation/bay_franks_20261228/nov19-west_split.json"
+    },
+    {
+      "label": "nov19-west_split.npz",
+      "path": "tools/validation/bay_franks_20261228/nov19-west_split.npz"
+    },
+    {
+      "label": "oct03-west_split.json",
+      "path": "tools/validation/bay_franks_20261228/oct03-west_split.json"
+    },
+    {
+      "label": "oct03-west_split.npz",
+      "path": "tools/validation/bay_franks_20261228/oct03-west_split.npz"
+    },
+    {
+      "label": "oct18-west_split.json",
+      "path": "tools/validation/bay_franks_20261228/oct18-west_split.json"
+    },
+    {
+      "label": "oct18-west_split.npz",
+      "path": "tools/validation/bay_franks_20261228/oct18-west_split.npz"
+    },
+    {
+      "label": "sep03-west_split.json",
+      "path": "tools/validation/bay_franks_20261228/sep03-west_split.json"
+    },
+    {
+      "label": "sep03-west_split.npz",
+      "path": "tools/validation/bay_franks_20261228/sep03-west_split.npz"
+    }
+  ]
+}

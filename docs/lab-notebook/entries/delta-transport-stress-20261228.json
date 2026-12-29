@@ -1,0 +1,108 @@
+{
+  "id": "delta-transport-stress-20261228",
+  "title": "Can a water-based response clear all previous failures?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "A single plausible Mallard Island shift blocked all three water-weighted corrections.",
+  "question": "The same errors recur across multiple physical choices.",
+  "method": [
+    "Test nominal passes jointly. Probe low437, omit434, low434, low117 and west434 using the paired procedure. Among survivors take lowest nominal mean relative error, then smallest nominal worst increase. Freeze one candidate and run all 170 stresses of delta-ec-reliability. Keep all 43 scores, risk tests, exclusions and both matched horizons. Allow early stopping on failure only."
+  ],
+  "measured": [
+    "Require every matched and regional test in every condition. No promotion on incomplete evidence. Use development data only with the existing reserve closed."
+  ],
+  "results": [
+    "Each passed the four other paired probes. A 3% negative change in channel 437 caused each to miss the registered comparison.",
+    "For flow weighting, five-day QUAL wins decreased from 14 to 13 even as mean RMSE dropped from 851.02 to 848.67 µS/cm. The full-period win count increased to 15."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "The response depends on an instrument at a tidal transition. This perturbation does not establish a faulty instrument.",
+  "prediction": "The same failure under three laws rules out a claim of reliable gain.",
+  "decision": "Stop before a full family run and keep the guarded physical restart.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Stop before a full family run and keep the guarded physical restart."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-transport-stress-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "moving_water.py",
+      "path": "tools/validation/bay_hybrid_20261228/moving_water.py"
+    },
+    {
+      "label": "choose_moving.py",
+      "path": "tools/validation/bay_hybrid_20261228/choose_moving.py"
+    },
+    {
+      "label": "moving-choice.json",
+      "path": "tools/validation/bay_hybrid_20261228/moving-choice.json"
+    },
+    {
+      "label": "probe437-carryflux-robust-low-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/probe437-carryflux-robust-low-summary.json"
+    },
+    {
+      "label": "probe437-carryturn-robust-low-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/probe437-carryturn-robust-low-summary.json"
+    },
+    {
+      "label": "probe437-carryboth-robust-low-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/probe437-carryboth-robust-low-summary.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "days.md",
+      "path": "tools/validation/bay_hybrid_20261228/days.md"
+    },
+    {
+      "label": "holding.md",
+      "path": "tools/validation/bay_hybrid_20261228/holding.md"
+    }
+  ]
+}

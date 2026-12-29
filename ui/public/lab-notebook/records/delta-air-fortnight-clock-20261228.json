@@ -1,0 +1,100 @@
+{
+  "id": "delta-air-fortnight-clock-20261228",
+  "title": "Can we supply the whole fortnight with dated weather?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The archive supported matching control forecasts through day fourteen.",
+  "question": "The retained starting method accepts five days of weather. The interior Delta still missed a large shared cold spell in 2026.",
+  "method": [
+    "Recover the same GEFS control through day 14 for each of the 362 additional origins. Keep the exact day-six through day-fourteen phases f150, 156 and 162 plus 24-hour multiples from the same day-zero issue. Use the earlier archive tests and previously frozen short inputs. Combine with the existing 64 longer cycles. Record source receipt, metadata and support. No new model selection from missing samples."
+  ],
+  "measured": [
+    "At least 90 percent of the added origins in each year must be complete. Never use a newer forecast cycle or bridge a gap."
+  ],
+  "results": [
+    "All 362 additional forecasts supplied the required 27 later fields apiece. The same extension was verified against the 64 earlier cycles.",
+    "All 426 starts retained the original initialization and five-day inputs. The dated data contain no gaps in this comparison."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "The fields describe the control member of a weather model. They are not future air measurements.",
+  "prediction": "This establishes availability in an archive, without operational receipt proof.",
+  "decision": "Use the full set of matched starts and preserve the original shorter inputs for comparison.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Use the full set of matched starts and preserve the original shorter inputs for comparison."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-fortnight-clock-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "air_fortnight.py",
+      "path": "tools/validation/bay_hybrid_20261228/air_fortnight.py"
+    },
+    {
+      "label": "air-extra-2023.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-extra-2023.json"
+    },
+    {
+      "label": "air-extra-2024.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-extra-2024.json"
+    },
+    {
+      "label": "air-extra-2026.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-extra-2026.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather-leads.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-leads.md"
+    },
+    {
+      "label": "lead_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/lead_report.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

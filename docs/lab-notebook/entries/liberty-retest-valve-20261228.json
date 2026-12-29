@@ -1,0 +1,108 @@
+{
+  "id": "liberty-retest-valve-20261228",
+  "title": "Can we finally isolate the effect of an opening?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "The repaired one-way outlet let the same opening be split without changing the answer materially.",
+  "question": "Does the minimum-residual check valve preserve a coincident split as well as a shut branch?",
+  "method": [
+    "Use only the first predeclared one-way equation that passed the closed-layout check, as a numerical research control. Recheck the physically identical 90/10 coincident wet split at all six starts against the single-port solve using this same law. Compare gate inputs and integrated substeps. Check the endpoint law and full warm and replay series."
+  ],
+  "measured": [
+    "Require the same 1e-5 relative limit for full discharge, volume and EC. If it fails do not retain a coincident split. A fixed-layout study requires the separate all-closed control. No forecast promotion of the numerical experiment."
+  ],
+  "results": [
+    "All six coincident split checks passed on the direct minimum residual. The initial formulation passed just one.",
+    "The separate closed controls also passed on all six. The supported case retains the same operating rules and total conductance."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "The direct inequality addresses a spurious change in flow direction at the one-way orifice.",
+  "prediction": "This is a necessary numerical check for studying marsh outlets. It does not test a forecast.",
+  "decision": "Retain the control pair for local research. Keep public solver defaults intact.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Retain the control pair for local research. Keep public solver defaults intact."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/liberty-retest-valve-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "liberty_test.py",
+      "path": "tools/validation/bay_hybrid_20261228/liberty_test.py"
+    },
+    {
+      "label": "island_review.py",
+      "path": "tools/validation/bay_hybrid_20261228/island_review.py"
+    },
+    {
+      "label": "splitcheck-results.json",
+      "path": "tools/validation/bay_hybrid_20261228/splitcheck-results.json"
+    },
+    {
+      "label": "island-results.json",
+      "path": "tools/validation/bay_hybrid_20261228/island-results.json"
+    },
+    {
+      "label": "routes-effects.json",
+      "path": "tools/validation/bay_hybrid_20261228/routes-effects.json"
+    },
+    {
+      "label": "reach_field.md",
+      "path": "tools/validation/bay_hybrid_20261228/reach_field.md"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "water.md",
+      "path": "tools/validation/bay_hybrid_20261228/water.md"
+    },
+    {
+      "label": "solver-builds.json",
+      "path": "tools/validation/bay_hybrid_20261228/solver-builds.json"
+    }
+  ]
+}

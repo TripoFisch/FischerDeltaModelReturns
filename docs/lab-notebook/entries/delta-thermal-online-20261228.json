@@ -1,0 +1,88 @@
+{
+  "id": "delta-thermal-online-20261228",
+  "title": "Can past forecasts tell us which heat process to trust?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Previously verified forecast errors did not identify a useful combination.",
+  "question": "Can weights learned from completed forecasts capture the change from summer to fall?",
+  "method": [
+    "On every issue use the most recent 28 completed starts with day-14 verification already available. Fit a convex weight within station and lead day between delayed solar and a 25-hour hold. Require 14 complete lead errors. Alternatives pool leads by week or estimate a single equal-site weight across the group, with existing solar as fallback. No reuse of incomplete forecasts, future readings or weather."
+  ],
+  "measured": [
+    "Use delta-thermal-anomalies gates. Check the learning cutoff independently for every contributing start. Include the first cold starts even when the forecast is unchanged."
+  ],
+  "results": [
+    "The daily horizon model increased river and interior error by 4.16% and 8.36%. Weekly learning raised them 3.76% and 6.67%.",
+    "Pooling the lead times reduced these losses to 3.44% and 6.09%. Support followed the same daily measurement masks."
+  ],
+  "limitations": [
+    "Use Sturgeon 2.1.3 plus bay_thermal_year_20261227/annualheat.json and annualheat.npz and the fixed bay_seasonal_heat_20261228/summer.json control. Historical measurement cutoffs at 08 UTC daily July 1 through November 19, 2026. Only six interior and six inflow series. Require identical eligible dates, at least 18 matched hours per verification day and successful poison and control tests. Weather after issue and protected reserve data are unavailable to the methods. No matching DSM2 temperature series. Operational receipt support is inadequate. No deployment.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the temperature section in reproduce.md and the input hashes in receipts.json. The calibrated method is optional. Keep measurement-time evaluation separate from live operations."
+  ],
+  "physics": "Overlapping errors leave fewer independent weather episodes than the day count suggests.",
+  "prediction": "Every weighting alternative failed.",
+  "decision": "Reject the three adaptive combinations.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject the three adaptive combinations."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-thermal-online-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "thermal_memory.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_memory.py"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "temperature-fit.json",
+      "path": "tools/validation/bay_hybrid_20261228/temperature-fit.json"
+    },
+    {
+      "label": "temperature-checks.json",
+      "path": "tools/validation/bay_hybrid_20261228/temperature-checks.json"
+    },
+    {
+      "label": "temperature-flags.json",
+      "path": "tools/validation/bay_hybrid_20261228/temperature-flags.json"
+    },
+    {
+      "label": "temperature-scores.json",
+      "path": "tools/validation/bay_hybrid_20261228/temperature-scores.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    }
+  ]
+}

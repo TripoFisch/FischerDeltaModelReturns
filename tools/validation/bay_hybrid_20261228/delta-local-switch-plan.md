@@ -1,0 +1,11 @@
+# Does the same model recover its reference when extra physics is disabled?
+
+Registered before evaluation on December 28, 2026 UTC.
+
+What can we guarantee by switching the transport at particular faces?
+
+Keep one shared Sturgeon water solve and mixed nodes. Add a conservative donor switch on the sending cell at each interior and outgoing end face. Check blank policy and explicit reference on one selected cell. Test cell-mean advection on four whole reaches (41, 51, 436, 438), a narrower junction-only alternative and a second alternative using the cell mean at only the two bank-side end cells per selected reach. These are the four previously losing reaches. No other site or time switch. Test synthetic reversed flows and mass closure. No external DSM2 output enters any model state.
+
+Require exact identity with the guarded baseline when the switch is off. For a candidate require lower Antioch median RMSE and MAE, a majority of supported improvements there, no loss of interior QUAL wins over the whole and days 1 to 5 and lower matched mean RMSE over all 21 interior pairs. Rerun every geometry surviving the screening checks across six dates. Keep forcing and observation masks fixed. Check finite nonnegative tracer and relative transport residual below 1e-6. Reject any supported conductivity RMSE loss above 5 percent on any of seven intervals, fewer wins against holding for all or excluded gauges, or higher mean or median paired percentage RMSE on whole or week two. Use 24 or more readings and compare all 43 stations. Require no discharge RMSE loss above 5 percent at the four sites or more than 15 minutes worse median reversal timing. No tuning to failed windows.
+
+Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.

@@ -1,0 +1,87 @@
+{
+  "id": "rotterdam-front-20261228",
+  "title": "Can a sharp salt front explain the middle sensor?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "A sharp front moved the peaks closer in time while worsening the deep and middle records.",
+  "question": "What happens if the middle layer is an unresolved interface?",
+  "method": [
+    "Independently test the zero-width limit of a stable interface. Fill the middle by area with upper and lower water in the proportion fixed by inventory, retain thin or unstable profiles and the outer readings. No fitted parameters."
+  ],
+  "measured": [
+    "Use the exact six periods, three sensors and peak, timing and error vetoes of rotterdam-transfer."
+  ],
+  "results": [
+    "Lower RMSE rose to 494.15 mg/L. Peak timing MAE fell to 82.74 minutes. February middle and vertical contrast errors broke the 5% limit."
+  ],
+  "limitations": [
+    "An extreme stratification limit, without changing the solved transport.",
+    "The two limiting concentrations do not establish the actual halocline."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_tidal_reach_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "The unresolved interface limit preserves the inventory but makes sensor transitions abrupt.",
+  "prediction": "Two local vetoes failed.",
+  "decision": "Reject the sharp profile and keep the earlier Rotterdam treatment.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Reject the sharp profile and keep the earlier Rotterdam treatment."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam-front-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier joint-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/joint-scores.json"
+    },
+    {
+      "label": "rotterdam_front.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam_front.py"
+    },
+    {
+      "label": "rotterdam-front.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam-front.json"
+    },
+    {
+      "label": "rotterdam_transfer.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam_transfer.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_reach.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/test_tidal_reach.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/matched.md"
+    }
+  ]
+}

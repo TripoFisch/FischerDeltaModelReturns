@@ -1,0 +1,129 @@
+"""Issue cutoffs, thermal response and fallback for the optional local method."""
+
+from dataclasses import replace
+
+import numpy as np
+import pytest
+from fdmr_plugins.river_routing.seasonal_memory import calibrate, predict
+
+HOUR = 3600
+DAY = 24 * HOUR
+CAL = 365 * DAY
+SPLITS = [(n * CAL, (n + 1) * CAL) for n in range(4)]
+ISSUE = 4 * CAL + DAY
+
+
+@pytest.fixture
+def series():
+    t = np.arange(HOUR, ISSUE + DAY, HOUR)
+    y = 17.0 + 5 * np.sin(2 * np.pi * t / CAL) + 2 * np.cos(2 * np.pi * t / (13 * DAY))
+    return np.column_stack((t, y, t))
+
+
+def call(m, a, **kwargs):
+    return predict(
+        m,
+        a,
+        ISSUE,
+        solar=np.ones(336) * 18.0,
+        cycles=np.ones(336) * 19.0,
+        suspect=False,
+        **kwargs,
+    )
+
+
+def test_cutoff_and_phase(series):
+    m = calibrate(series, SPLITS, ISSUE - DAY)
+    assert 0 < m.daily_retention < 1 and 0 < m.confidence < 1
+    source = series.copy()
+    source[source[:, 0] > ISSUE - DAY, 1] = -10.0
+    assert m == calibrate(source, SPLITS, ISSUE - DAY)
+    y = call(m, series)
+    assert y.shape == (336,) and np.isfinite(y).all()
+    series[series[:, 0] > ISSUE, 1] = 1.0e9
+    np.testing.assert_array_equal(y, call(m, series))
+    late = series[:, 0] == ISSUE
+    series[late, 2] = ISSUE + HOUR
+    series[late, 1] = 1.0e9
+    np.testing.assert_array_equal(call(m, series), call(m, series[~late]))
+    assert not np.allclose(y, call(m, series))
+
+
+def test_limited_coverage(series):
+    assert calibrate(series, SPLITS[:2], ISSUE) is None
+    assert calibrate(series[series[:, 0] > 2 * CAL], SPLITS, ISSUE) is None
+    constant = series.copy()
+    constant[:, 1] = 16
+    assert calibrate(constant, SPLITS, ISSUE) is None
+    m = calibrate(series, SPLITS, ISSUE - DAY)
+    np.testing.assert_array_equal(
+        call(m, series[series[:, 0] <= ISSUE - 3 * HOUR]), 18.0
+    )
+    np.testing.assert_array_equal(call(m, series[-34:]), 18.0)
+    np.testing.assert_array_equal(call(None, series), 18.0)
+    guarded = predict(
+        m, series, ISSUE, solar=np.full(336, 18.0), cycles=None, suspect=True
+    )
+    np.testing.assert_array_equal(guarded, 18.0)
+
+
+def test_training_clocks(series):
+    with pytest.raises(ValueError, match="earlier"):
+        calibrate(series, SPLITS, 3 * CAL)
+    with pytest.raises(ValueError, match="overlapping"):
+        calibrate(series, [SPLITS[0], SPLITS[0]], ISSUE)
+    with pytest.raises(ValueError, match="receipt"):
+        calibrate(series[:, :2], SPLITS, ISSUE)
+    m = calibrate(series[:, :2], SPLITS, ISSUE, replay=True)
+    with pytest.raises(ValueError, match="retrospective"):
+        call(m, series)
+    assert np.isfinite(call(m, series[:, :2], replay=True)).all()
+    with pytest.raises(ValueError, match="future"):
+        call(replace(m, cutoff=ISSUE + HOUR), series, replay=True)
+    with pytest.raises(ValueError, match="distinct"):
+        call(m, np.repeat(series[:, :2], 2, axis=0), replay=True)
+
+
+def test_analytic_relaxation(series):
+    m = calibrate(series, SPLITS, ISSUE - DAY)
+    local = replace(
+        m, curve=(17.0, 0.0, 0.0, 0.0, 0.0), daily_retention=0.5, confidence=0.5
+    )
+    series[:, 1] = 19.0
+    y = call(local, series)
+    np.testing.assert_allclose(
+        y[23::24], 0.5 * (18.0 + 17.0 + 2.0 * 0.5 ** np.arange(1, 15))
+    )
+    np.testing.assert_array_equal(call(replace(local, confidence=0.0), series), 18.0)
+
+
+def test_mislabelled_availability(series):
+    m = calibrate(series, SPLITS, ISSUE)
+    with pytest.raises(TypeError):
+        calibrate(series, SPLITS, ISSUE, replay="false")
+    with pytest.raises(TypeError):
+        call(m, series, replay="false")
+    with pytest.raises(TypeError):
+        replace(m, retrospective="false")
+    with pytest.raises(ValueError, match="receipt"):
+        call(m, series, replay=True)
+    with pytest.raises(ValueError, match="boundary"):
+        call(replace(m, day_end=HOUR), series)
+    revised = series.copy()
+    revised[0, 2] = ISSUE + HOUR
+    revised[0, 1] = 1.0e6
+    assert calibrate(revised, SPLITS, ISSUE) == calibrate(series[1:], SPLITS, ISSUE)
+
+
+def test_january_to_december_with_leap_year():
+    from datetime import UTC, datetime
+
+    def tick(y, m, d):
+        return int(datetime(y, m, d, 8, tzinfo=UTC).timestamp())
+
+    periods = [(tick(y, 1, 1), tick(y, 12, 4)) for y in range(2019, 2023)]
+    t = np.arange(periods[0][0], periods[-1][1] + HOUR, HOUR)
+    temp = 17.0 + 2.0 * np.sin(2 * np.pi * t / (17 * DAY))
+    m = calibrate(np.column_stack((t, temp, t)), periods, periods[-1][1])
+    assert m.day_end == 8 * HOUR
+    assert 0.0 < m.daily_retention < 1.0

@@ -1,0 +1,84 @@
+{
+  "id": "delta-temperature-intervals-20261228",
+  "title": "Can earlier misses give a useful temperature range?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Past errors improved interval scores but gave narrow ranges during some warm spells.",
+  "question": "A two-week point estimate conceals uncertainty. Can we give a range using completed forecasts alone?",
+  "method": [
+    "Evaluate the fixed guarded solar and seasonal estimates on the same 24-hour target means and supported days. Use only errors from earlier starts whose full target day ended strictly before issue. Construct central 80% ranges using signed residual percentiles by station and lead, by six-station group and lead or a half-weight mixture. Use the most recent 56 elapsed starts of the same year, at least 20 site and 60 group records. Apply one mask to all alternatives. Compare interval width, measured coverage and the mean width plus ten times the error outside it."
+  ],
+  "measured": [
+    "Require the paired seasonal method to lower the interval score over the corresponding baseline in every year and group overall and in week two. Overall coverage for any recommendation must be 75 to 85 percent in every group and year. Print day 14 and spaced starts too. No cross-year training, live or independent coverage claim."
+  ],
+  "results": [
+    "All three methods improved the paired score in 12 of 12 group and year comparisons across the full horizon and week two. They used 52,575 supported daily forecasts. The point estimates and histories were fixed.",
+    "Nominal 80% coverage ranged from 67.0% to 80.6% using each gauge, 72.1% to 81.8% using its group, and 70.0% to 82.0% using both. None passed every coverage requirement."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the uncertainty checks in reproduce.md with the locked temperature estimator and exact stored weather inputs."
+  ],
+  "physics": "Past signed misses are correlated across nearby starts. A quiet training window can leave a forecast poorly protected.",
+  "prediction": "Better interval scores did not ensure that the ranges contained enough measurements.",
+  "decision": "Reject the three signed-error ranges for general use.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject the three signed-error ranges for general use."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-temperature-intervals-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "temperature_ranges.py",
+      "path": "tools/validation/bay_hybrid_20261228/temperature_ranges.py"
+    },
+    {
+      "label": "bands-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/bands-summary.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "range_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/range_report.py"
+    },
+    {
+      "label": "ranges.md",
+      "path": "tools/validation/bay_hybrid_20261228/ranges.md"
+    }
+  ]
+}

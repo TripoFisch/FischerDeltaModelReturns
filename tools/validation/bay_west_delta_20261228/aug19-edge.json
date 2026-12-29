@@ -1,0 +1,57 @@
+{
+  "arm": "edge",
+  "case": "aug19",
+  "dutch": {
+    "issue": 1787126400,
+    "gauges": [
+      {
+        "site": "DSJ",
+        "channel": 274,
+        "hours": 24,
+        "skipped": "outside conductivity checks"
+      },
+      {
+        "site": "FAL",
+        "channel": 279,
+        "hours": 25,
+        "observed": 316.04,
+        "model": 120.89427794277209,
+        "difference": 195.14572205722794,
+        "added": 5590342683.54145,
+        "limited": 0
+      }
+    ],
+    "added": 5590342683.541992,
+    "unit": "uS/cm m3",
+    "extra_inventory": 0.0
+  },
+  "pool": {
+    "meters": {
+      "Dutch Slough at Jersey Island": [
+        348.8298611111111,
+        109.49695830734034
+      ],
+      "False River near Oakley": [
+        316.04,
+        120.89427794277209
+      ],
+      "Holland Cut near Bethel Island": [
+        257.19,
+        99.36884656830208
+      ]
+    },
+    "original": 146.09011842372894,
+    "updated": 257.19,
+    "added": 4172229843.1308594
+  },
+  "residual": 3.2108420694757136e-08,
+  "minimum": 0.0,
+  "budget": {
+    "mass_start": 4863282251857.922,
+    "mass_end": 5395189424091.211,
+    "in": 90379674632825.56,
+    "out": 89847767616744.6,
+    "unaccounted": 156152.3125,
+    "substeps_most": 16
+  }
+}

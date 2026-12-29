@@ -1,0 +1,88 @@
+{
+  "id": "morgan-front-20261228",
+  "title": "Does daily heating obscure a river temperature change?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "Removing the last three days of predictable cycling improved Morgan City temperature estimates.",
+  "question": "Is a trend hidden within the last three days?",
+  "method": [
+    "Remove a linear trend and 24-hour and lunar semidiurnal components from the eligible last 72 hours of seasonal residuals. Use only the fitted level at the latest available sample, clipped to past extremes. Leave the 14-day decay unchanged. Fall back on weak support."
+  ],
+  "measured": [
+    "Use morgan-response criteria for both delays, against the same control and holding."
+  ],
+  "results": [
+    "On 25 starts the two-hour full RMSE fell from 0.9943 to 0.9480 degrees Celsius. At six hours it fell from 1.0025 to 0.9608. Both weeks and the category checks passed.",
+    "Individual starts still lost. Eleven and twelve full-period errors respectively were over 5% worse."
+  ],
+  "limitations": [
+    "No future trend extrapolation. A daily residual is not a direct measurement of mixing.",
+    "The 25 starts overlap and a thermal anomaly has different physics from conductivity."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_tidal_reach_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "A fitted level can follow a front without projecting the slope forward.",
+  "prediction": "The pooled result passed the transfer screen.",
+  "decision": "Use the estimator as a hypothesis in the Delta. Leave Morgan City production alone.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Use the estimator as a hypothesis in the Delta. Leave Morgan City production alone."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_reach_20261228/morgan-front-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier joint-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/joint-scores.json"
+    },
+    {
+      "label": "morgan_front.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/morgan_front.py"
+    },
+    {
+      "label": "morgan-front.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/morgan-front.json"
+    },
+    {
+      "label": "morgan_response.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/morgan_response.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_reach.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/test_tidal_reach.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/matched.md"
+    }
+  ]
+}

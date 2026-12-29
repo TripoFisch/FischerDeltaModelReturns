@@ -1,0 +1,104 @@
+{
+  "id": "delta-air-spring-alternatives-20261228",
+  "title": "Which part of late weather was fragile in the spring replay?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Using the earlier persistence of air to discount later forecasts passed the follow-up spring checks.",
+  "question": "The preselected extended method increased river error at day fourteen and in the upper tail while improving the spring averages.",
+  "method": [
+    "On the same fixed 22 starts, revisit the four already registered alternatives in delta-air-fortnight and delta-air-two-paths. Compare each with the shorter method and seasonal response using the same masks. Require the shorter and previously tested smoothed predictions to reproduce their saved scores. Show results when omitting a single issue for diagnosis and keep every date in primary estimates. No new coefficients."
+  ],
+  "measured": [
+    "Record all outcomes under the previous spring checks. The spring comparison is now exploratory. Do not replace the frozen choice or relabel it as an independent pass."
+  ],
+  "results": [
+    "The discounted response was the only one of the five extensions to pass against both references in both groups. It reached day 14 river RMSE of 1.3061°C, against 1.3075 for the five-day pulse.",
+    "Removing one issue at a time preserved the discounted-versus-short checks in 21 of 22 river and 22 of 22 interior subsets. The earlier trailing mean retained two river and 19 interior passes. The same date was never removed from a primary result."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "The decay comes from consecutive earlier air anomalies and is distinct from water retention. It reduces the impact of uncertain later air forecasts.",
+  "prediction": "The spring scores had been inspected before testing these alternatives. The result is exploratory.",
+  "decision": "Preserve the frozen spring failure. Carry the discounted rule as a candidate for a fresh dated test, with no default change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Preserve the frozen spring failure. Carry the discounted rule as a candidate for a fresh dated test, with no default change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-spring-alternatives-plan.md"
+    },
+    {
+      "label": "Weather inputs and heat response",
+      "path": "tools/validation/notebook_source_snapshots/7b54fa07731ad2cc/weather_memory.py.txt"
+    },
+    {
+      "label": "Weather input tests",
+      "path": "tools/validation/notebook_source_snapshots/74afdca24f0d325d/test_river_weather_memory.py.txt"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "spring_after.py",
+      "path": "tools/validation/bay_hybrid_20261228/spring_after.py"
+    },
+    {
+      "label": "spring-thermal.json",
+      "path": "tools/validation/bay_hybrid_20261228/spring-thermal.json"
+    },
+    {
+      "label": "spring-alternatives.json",
+      "path": "tools/validation/bay_hybrid_20261228/spring-alternatives.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    },
+    {
+      "label": "long-weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "extended_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/extended_report.py"
+    }
+  ]
+}

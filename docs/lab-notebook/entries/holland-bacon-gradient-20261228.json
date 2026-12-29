@@ -1,0 +1,93 @@
+{
+  "id": "holland-bacon-gradient-20261228",
+  "title": "Is the missing freshening already visible at Holland Cut?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "The bias at Holland Cut was the larger part of the Bacon Island error in October and on both November starts. September had a larger error between the gauges.",
+  "question": "The first budget identifies persistent supply through channel 115 and net transport into the north end of 106. How much of the Bacon Island error is already present at the upstream gauge? Does the model carry the wrong conductivity into Holland Cut or change it by the wrong amount on the way to Bacon Island?",
+  "method": [
+    "Regenerate the four repaired water histories and grouped transport controls from the signed historical packages. Add a read-only observation at Holland Cut near Bethel Island in 117. Match predictions, observations and baseline on the original clocks. Require exact equality of the ten other station series to the recorded control, original station coordinates and transport budget. Calculate Bacon error = Holland error + error in the change from Holland to Bacon. Report same-time pairs, plus Holland 6, 12 and 24 hours earlier than Bacon. Keep the original issue boundary, never use a pre-issue lead as a predicted outcome. Report observed and modeled mean changes, signed errors, timing coverage, RMSE and the last-reading comparison. Do not select a best lag."
+  ],
+  "measured": [
+    "Require at least 24 valid pairs at each lag. Compare absolute mean upstream error and absolute mean error in the difference. Prioritize one mechanism only where its contribution is larger and in the direction of Bacon bias at all four offsets. If supported periods disagree, report by start. Do not pool missing starts, substitute a different solver, or adjust any initialization, speed or concentration. Stop if the inputs, station histories, water hashes or tracer budget fail to reproduce. A station difference is not a measured travel time or a causal salt source."
+  ],
+  "results": [
+    "Same-time mean errors at Holland were +10.8, +127.6, +111.3 and +118.9 \u00b5S/cm. The change from Holland to Bacon added +24.0, +63.2, +10.3 and +49.7 \u00b5S/cm of error.",
+    "Measured conductivity dropped between gauges on both November starts. The model showed a rise. All three earlier Holland time offsets retained the same priority on every start.",
+    "The ten original predictions matched at every time. Relative mass residuals were at most 3.81 \u00d7 10\u207b\u2078."
+  ],
+  "limitations": [
+    "Archive periods start September 3, October 3, November 2 and November 19, 2026. Use frozen-20261204 for the first three and nov19-frozen for the fourth. Require the make_fields checks against bay_tidal_flux_20261228 and identical held-out Bacon observations, plus the archived Holland verification rows. Match availability exactly and check for absent hold values. Holland supplied initialization information. Measured boundary forcing in historical replays prevents a live skill claim. No post-issue station data allowed in state preparation. No protected reserve, production edits or DSM2 forecast claim.",
+    "Different gauges do not follow a single parcel. Travel time and dispersion cannot be inferred from mean gradients alone."
+  ],
+  "reproduction": [
+    "Run python gradient.py --check in tools/validation/bay_exchange_20261228. The methods page documents the full hydraulic and transport regeneration."
+  ],
+  "physics": "Three periods warrant an upstream source check. Channel mixing and the separate September gradient still need investigation.",
+  "prediction": "On matching pairs, holding the last measurement beat Sturgeon at Bacon Island all four times. At Holland, Sturgeon won only in September.",
+  "decision": "Keep the original model. Trace both ends of channel 117.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the local compute server after the 2.1.3 checkpoint. Keep the original model. Trace both ends of channel 117."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_exchange_20261228/holland-bacon-gradient-plan.md"
+    },
+    {
+      "label": "Input and first test hashes",
+      "path": "tools/validation/bay_exchange_20261228/gradient-inputs.json"
+    },
+    {
+      "label": "gradient.md",
+      "path": "tools/validation/bay_exchange_20261228/gradient.md"
+    },
+    {
+      "label": "gradient.py",
+      "path": "tools/validation/bay_exchange_20261228/gradient.py"
+    },
+    {
+      "label": "gradient.json",
+      "path": "tools/validation/bay_exchange_20261228/gradient.json"
+    },
+    {
+      "label": "test_gradient.py",
+      "path": "tools/validation/bay_exchange_20261228/test_gradient.py"
+    },
+    {
+      "label": "exchange.py",
+      "path": "tools/validation/bay_exchange_20261228/exchange.py"
+    },
+    {
+      "label": "inputs.json",
+      "path": "tools/validation/bay_exchange_20261228/inputs.json"
+    },
+    {
+      "label": "sep03-hol.npz",
+      "path": "tools/validation/bay_exchange_20261228/sep03-hol.npz"
+    },
+    {
+      "label": "oct03-hol.npz",
+      "path": "tools/validation/bay_exchange_20261228/oct03-hol.npz"
+    },
+    {
+      "label": "nov02-hol.npz",
+      "path": "tools/validation/bay_exchange_20261228/nov02-hol.npz"
+    },
+    {
+      "label": "nov19-hol.npz",
+      "path": "tools/validation/bay_exchange_20261228/nov19-hol.npz"
+    }
+  ]
+}

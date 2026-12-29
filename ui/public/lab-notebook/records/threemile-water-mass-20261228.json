@@ -1,0 +1,108 @@
+{
+  "id": "threemile-water-mass-20261228",
+  "title": "Can longer current paths delay the turning tide?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "A longer acceleration path alone reduced discharge scatter but increased the net error.",
+  "question": "Both mapped reaches are longer than their hydraulic lengths. How does accelerating water along the full length affect the observed discharge and transport?",
+  "method": [
+    "Use the minimum check valve and a separate, isolated Rust build. Change the local time derivative and its Jacobian by the mapped to native length ratio on both reaches. Preserve surveyed storage, end pressures, steady momentum and original friction. Run unmodified duplicate first and compare archived minimum-valve endpoints. Evaluate all six against that baseline and the accepted guarded solver."
+  ],
+  "measured": [
+    "Reject a changed control or a valve violation. Require lower median discharge RMSE and nonincreasing signed-volume error on four starts or more at 310, no drop in full and first-five-day QUAL wins and lower mean matched conductivity RMSE versus both controls. Keep physical lengths and friction independent of scores. Rerun every geometry surviving the screening checks across six dates. Keep forcing and observation masks fixed. Check finite nonnegative tracer and relative transport residual below 1e-6. Reject any supported conductivity RMSE loss above 5 percent on any of seven intervals, fewer wins against holding for all or excluded gauges, or higher mean or median paired percentage RMSE on whole or week two. Use 24 or more readings and compare all 43 stations. Require no discharge RMSE loss above 5 percent at the four sites or more than 15 minutes worse median reversal timing. No tuning to failed windows."
+  ],
+  "results": [
+    "The disabled solver matched flow, volume, conductivity, operating settings and subdivisions exactly. With acceleration changed, median Threemile discharge RMSE fell from 220.30 to 215.98 m³/s.",
+    "The net-volume error increased in all six cases. Mean paired conductivity RMSE against measurements rose 1.12 µS/cm. Nine station starts exceeded the 5% limit."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "Altering only the local derivative leaves the steady drag and volume untouched. It cannot repair the residual discharge in these tests.",
+  "prediction": "The one-way outlet passed while the forecast comparison failed.",
+  "decision": "Reject acceleration alone.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject acceleration alone."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/threemile-water-mass-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "path_build.py",
+      "path": "tools/validation/bay_hybrid_20261228/path_build.py"
+    },
+    {
+      "label": "path_trial.py",
+      "path": "tools/validation/bay_hybrid_20261228/path_trial.py"
+    },
+    {
+      "label": "path_review.py",
+      "path": "tools/validation/bay_hybrid_20261228/path_review.py"
+    },
+    {
+      "label": "lengths-checks.json",
+      "path": "tools/validation/bay_hybrid_20261228/lengths-checks.json"
+    },
+    {
+      "label": "lengths-signed.json",
+      "path": "tools/validation/bay_hybrid_20261228/lengths-signed.json"
+    },
+    {
+      "label": "waterlengths-paired.json",
+      "path": "tools/validation/bay_hybrid_20261228/waterlengths-paired.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "water.md",
+      "path": "tools/validation/bay_hybrid_20261228/water.md"
+    },
+    {
+      "label": "solver-builds.json",
+      "path": "tools/validation/bay_hybrid_20261228/solver-builds.json"
+    }
+  ]
+}

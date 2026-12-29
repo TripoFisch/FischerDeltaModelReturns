@@ -1,0 +1,127 @@
+{
+ "minimum": 0.0,
+ "residual": 3.8150226743590974e-08,
+ "budget": {
+  "mass_start": 9730819049125.705,
+  "mass_end": 9353889174286.428,
+  "in": 132566820595703.0,
+  "out": 132943750841775.23,
+  "unaccounted": 371232.953125,
+  "substeps_most": 15
+ },
+ "initial": {
+  "river": {
+   "issue": 1791014400,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 0,
+     "skipped": "insufficient or stale readings"
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 232.54780000000002,
+     "model": 282.96090322248426,
+     "skipped": "incomplete set of split gauges"
+    }
+   ],
+   "added": 0.0,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1791014400,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 25,
+     "observed": 877.16,
+     "model": 1329.0067530061215,
+     "difference": -451.8467530061215,
+     "added": -12089104891.087025,
+     "limited": 0
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 985.41,
+     "model": 1424.3798576528345,
+     "difference": -438.96985765283455,
+     "added": -12740002894.601765,
+     "limited": 0
+    }
+   ],
+   "added": -24829107785.689453,
+   "unit": "uS/cm m3"
+  },
+  "retained": -4188851798.1471744,
+  "bound": 0.0,
+  "meters": [
+   [
+    877.16,
+    1329.0067530061217
+   ],
+   [
+    985.41,
+    1424.3798576528345
+   ],
+   [
+    537.18,
+    600.8384556549045
+   ]
+  ],
+  "pool_before": 693.0615142465505,
+  "pool_after": 693.0615142465505,
+  "mismatch": -0.001262664794921875,
+  "fallback": {
+   "active": true,
+   "reports": [
+    {
+     "hours": 25,
+     "observed": 537.18,
+     "model": 600.8384556549045,
+     "difference": -47.54305565490452,
+     "raw": -63.658455654904515
+    },
+    {
+     "hours": 25,
+     "observed": 232.54780000000002,
+     "model": 282.96090322248426,
+     "difference": -43.43666922248424,
+     "raw": -50.41310322248424
+    }
+   ],
+   "added": -1435758774.625,
+   "n": 413,
+   "delta": -43.43666922248424
+  },
+  "parcels": {
+   "279": {
+    "labels": 2,
+    "supported": 0,
+    "cells": 13
+   },
+   "274": {
+    "labels": 4,
+    "supported": 0,
+    "cells": 18
+   },
+   "117": {
+    "labels": 7,
+    "supported": 0,
+    "cells": 14
+   },
+   "229": {
+    "labels": 5,
+    "supported": 0,
+    "cells": 5
+   }
+  },
+  "ledger": 1.2935452425097114e-16
+ },
+ "max_change": 6.61164921868729
+}

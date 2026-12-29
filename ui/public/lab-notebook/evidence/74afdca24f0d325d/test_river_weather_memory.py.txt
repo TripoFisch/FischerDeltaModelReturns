@@ -1,0 +1,158 @@
+"""Clock, support, and physical limits for the optional five-day air input."""
+
+from dataclasses import replace
+import numpy as np
+import pytest
+from fdmr_plugins.river_routing import weather_memory as wx
+
+H = 3600
+DAY = 24 * H
+T = 2000 * DAY + 8 * H
+MODEL = wx.water.SeasonalMemory(
+    T - DAY, 8 * H, False, (14.0, 0.0, 0.0, 0.0, 0.0), 0.91, 0.5
+)
+HEAT = wx.HeatBalance(MODEL, T - DAY, (14.0, 0.0, 0.0, 0.0, 0.0), 0.8, 0.2, False)
+HISTORY = np.array([(T - j * H, 14.0, T - j * H) for j in reversed(range(24))])
+
+
+def vintage(origin=T, air=18.0, stamp=T):
+    start = origin - 20 * H
+    fields = tuple(
+        (start + (24 * d + h) * H, air) for d in range(6) for h in (6, 12, 18)
+    )
+    return wx.AirCycle(start, stamp, fields)
+
+
+def run(
+    model=MODEL, heat=HEAT, air=vintage(), samples=HISTORY, bad=False, replay=False
+):
+    return wx.predict(
+        model,
+        heat,
+        air,
+        samples,
+        T,
+        solar=np.full(336, 14.0),
+        cycles=np.full(336, 14.0),
+        suspect=bad,
+        replay=replay,
+    )
+
+
+def test_impulse_decay():
+    field = run()
+    assert field.shape == (336,) and min(field) > 14.0
+    assert field[23] == pytest.approx(14.0 + 0.5 * 0.8 * 0.2 * 4.0)
+    assert field[143] - 14.0 == pytest.approx(0.8**2 * (field[119] - 14.0))
+    assert np.allclose(run(air=vintage(air=10.0)), 28.0 - field)
+    assert np.allclose(run(air=vintage(air=14.0)), 14.0)
+
+
+def test_air_clock_and_missing_input():
+    for air in (
+        None,
+        vintage(stamp=T + 1),
+        vintage(stamp=None),
+        vintage(origin=T - DAY, stamp=T - H),
+    ):
+        assert np.all(run(air=air) == 14.0)
+    assert np.array_equal(
+        run(), run(air=vintage(stamp=None), samples=HISTORY[:, :2], replay=True)
+    )
+    assert np.all(run(heat=None) == 14.0) and np.all(run(bad=True) == 14.0)
+    assert np.all(run(samples=HISTORY[:17]) == 14.0)
+    assert np.all(run(samples=HISTORY[:-3]) == 14.0)
+    extra = np.array([(T - H, 100.0, T + 1), (T + H, 99.0, T + H)])
+    assert np.array_equal(run(), run(samples=np.vstack([HISTORY, extra])))
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("gain", -0.1),
+        ("gain", np.nan),
+        ("retention", 0.9),
+        ("retention", -0.5),
+        ("air_curve", (0.0,)),
+    ],
+)
+def test_passive_weights(key, value):
+    with pytest.raises(ValueError):
+        replace(HEAT, **{key: value})
+
+
+def test_forbidden_combinations():
+    with pytest.raises(ValueError):
+        run(heat=replace(HEAT, cutoff=T + H))
+    with pytest.raises(ValueError):
+        run(heat=replace(HEAT, retrospective=True))
+    with pytest.raises(ValueError):
+        run(model=replace(MODEL, confidence=0.6))
+    with pytest.raises(ValueError):
+        replace(vintage(), fields=vintage().fields[1:])
+    with pytest.raises(ValueError):
+        replace(vintage(), fields=vintage().fields[::-1])
+    with pytest.raises(ValueError):
+        vintage(air=296.0)
+    with pytest.raises(ValueError):
+        vintage(stamp=T - DAY)
+
+
+def test_calibration_inputs():
+    end = T - DAY
+    times = np.arange(end - 729 * DAY, end + 1, DAY)
+    dates = np.arange(times[0] - 23 * H, end + 1, H)
+    daily = np.column_stack((times, 12.0 + np.sin(np.arange(730)), times - H))
+    readings = np.column_stack(
+        (dates, 14.0 + np.sin(np.arange(len(dates)) / 24), dates)
+    )
+    seasons = [(end - 730 * DAY, end - 365 * DAY), (end - 365 * DAY, end)]
+
+    def fit(a, obs=readings):
+        return wx.calibrate(MODEL, obs, a, seasons, end)
+
+    original = fit(daily)
+    assert original is not None and original.retention + original.gain <= 1.0
+    assert fit(np.vstack((daily, [T, 19.0, T - H]))) == original
+    assert fit(np.vstack((daily, [end, 80.0, T]))) == original
+    assert fit(daily[:-100]) is None
+    assert fit(daily, readings[-96:]) is None
+    with pytest.raises(ValueError):
+        fit(daily[:, :2])
+    with pytest.raises(ValueError):
+        fit(daily[::-1])
+
+
+def test_full_vintage_respects_clock_and_first_five_days():
+    cycle = vintage()
+    extra = tuple(
+        (cycle.initialized + h * H, 18.0) for h in wx.FortnightAir._leads[18:]
+    )
+    extended = wx.FortnightAir(cycle.initialized, T, cycle.fields + extra)
+    q = run(air=extended)
+    short = run()
+    np.testing.assert_array_equal(q[:120], short[:120])
+    assert np.all(q[120:] > short[120:])
+    modified = replace(extended, fields=extended.fields[:-1] + ((extra[-1][0], 4.0),))
+    assert np.array_equal(q[:312], run(air=modified)[:312])
+    assert q[-1] > run(air=modified)[-1]
+    assert np.all(run(air=replace(extended, arrived=T + 1)) == 14.0)
+    with pytest.raises(ValueError):
+        replace(extended, fields=cycle.fields)
+    with pytest.raises(ValueError):
+        replace(cycle, fields=extended.fields)
+
+
+def test_late_forcing_is_a_trailing_average():
+    initial = T - 20 * H
+    fields = tuple(
+        (initial + h * H, 17.0 if h // 24 == 5 else 14.0)
+        for h in wx.FortnightAir._leads
+    )
+    forecast = run(air=wx.FortnightAir(initial, T, fields))
+    response = (forecast[23::24] - 14.0) / (0.5 * 0.8 ** np.arange(1, 15))
+    np.testing.assert_allclose(
+        response[1:] - 0.8 * response[:-1],
+        np.array([0.0, 0.0, 0.0, 0.6, 0.2, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+        atol=1.0e-10,
+    )

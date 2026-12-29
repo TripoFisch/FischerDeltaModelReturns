@@ -1,0 +1,112 @@
+{
+  "id": "delta-air-map-inputs-20261228",
+  "title": "How much weather variation exists within the regional forecast?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The four surrounding grid values reproduced the original regional air input.",
+  "question": "A single interpolation point cannot distinguish inland heating from marine cooling. Can we reconstruct a coarse regional footprint without moving a thermometer?",
+  "method": [
+    "Using the identical checksum-verified GEFS fields recover the native two-metre air values at the four corners of the original interpolation, latitudes 38 and 38.5 north and longitudes 122 and 121.5 west. Use the earlier training and all 426 five-day weather records. Match GRIB lead, control identifier, checksum and timestamps against each earlier receipt. Reproduce the original weighted mean to numerical tolerance before use. No new source or higher resolution claim."
+  ],
+  "measured": [
+    "Require agreement within 1e-9°C on every accepted record, retaining unavailable dates. Preserve the earlier history and development windows."
+  ],
+  "results": [
+    "The extraction checked 1,007 accepted fields for 2021 and 1,011 for 2022. It also checked 2,556 per evaluation season.",
+    "The weighted combination matched the earlier input within 1e-9°C for all 9,686 accepted messages. Day-level completeness stayed unchanged."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "All four values belong to the same forecast vintage and half-degree grid. This does not increase its resolution.",
+  "prediction": "The comparison establishes reproducible sampling only.",
+  "decision": "Use the four native air series to test local response differences.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Use the four native air series to test local response differences."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-map-inputs-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "native_air.py",
+      "path": "tools/validation/bay_hybrid_20261228/native_air.py"
+    },
+    {
+      "label": "native-air.json",
+      "path": "tools/validation/bay_hybrid_20261228/native-air.json"
+    },
+    {
+      "label": "native-air-2021.json",
+      "path": "tools/validation/bay_hybrid_20261228/native-air-2021.json"
+    },
+    {
+      "label": "native-air-2022.json",
+      "path": "tools/validation/bay_hybrid_20261228/native-air-2022.json"
+    },
+    {
+      "label": "native-air-2023.json",
+      "path": "tools/validation/bay_hybrid_20261228/native-air-2023.json"
+    },
+    {
+      "label": "native-air-2024.json",
+      "path": "tools/validation/bay_hybrid_20261228/native-air-2024.json"
+    },
+    {
+      "label": "native-air-2026.json",
+      "path": "tools/validation/bay_hybrid_20261228/native-air-2026.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather-leads.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-leads.md"
+    },
+    {
+      "label": "lead_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/lead_report.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

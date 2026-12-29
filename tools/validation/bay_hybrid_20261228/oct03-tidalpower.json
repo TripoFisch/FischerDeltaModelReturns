@@ -1,0 +1,752 @@
+{
+ "minimum": 0.0,
+ "residual": 3.819529923067103e-08,
+ "budget": {
+  "mass_start": 9725447436780.662,
+  "mass_end": 9350090048194.488,
+  "in": 132566820595703.0,
+  "out": 132942178355755.55,
+  "unaccounted": 371466.375,
+  "substeps_most": 15
+ },
+ "initial": {
+  "sites": [
+   {
+    "gauge": "Sacramento R at Mallard Island",
+    "channel": 437,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 9381.443333333335,
+    "model": 10518.094829708967,
+    "difference": -1136.6514963756326,
+    "half": [
+     -689.2422161640484,
+     -988.0099244435514
+    ],
+    "persistent": -689.2422161640484,
+    "signal": -855.2081963756326,
+    "used": -855.2081963756326
+   },
+   {
+    "gauge": "Grizzly Bay",
+    "channel": 572,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 16095.72,
+    "model": 14938.240364320216,
+    "difference": 1157.4796356797833,
+    "half": [
+     18.49413733818801,
+     1330.7219340213787
+    ],
+    "persistent": 18.49413733818801,
+    "signal": 674.6080356797834,
+    "used": 674.6080356797834
+   },
+   {
+    "gauge": "Hunter Cut at Montezuma Slough",
+    "channel": 528,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 13272.95,
+    "model": 11825.598936489143,
+    "difference": 1447.3510635108578,
+    "half": [
+     1570.7748468539883,
+     568.2895364844895
+    ],
+    "persistent": 568.2895364844895,
+    "signal": 1049.1625635108578,
+    "used": 1049.1625635108578
+   },
+   {
+    "gauge": "Montezuma Slough at Beldon Landing",
+    "channel": 517,
+    "correction": 0.0,
+    "hours": 0,
+    "skipped": "insufficient or stale readings"
+   },
+   {
+    "gauge": "Montezuma Slough at Roaring River",
+    "channel": 512,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 5402.29,
+    "model": 6587.9239998037965,
+    "difference": -1185.6339998037965,
+    "half": [
+     -946.7141659105,
+     -1100.4164336970907
+    ],
+    "persistent": -946.7141659105,
+    "signal": -1023.5652998037965,
+    "used": -1023.5652998037965
+   },
+   {
+    "gauge": "Montezuma Slough at National Steel",
+    "channel": 513,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 5071.04,
+    "model": 6275.829162758161,
+    "difference": -1204.7891627581612,
+    "half": [
+     -1272.7550029965366,
+     -832.5609225197891
+    ],
+    "persistent": -832.5609225197891,
+    "signal": -1052.6579627581611,
+    "used": -1052.6579627581611
+   },
+   {
+    "gauge": "Sacramento R near Sherman Island",
+    "channel": 434,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 1507.68,
+    "model": 3055.5917147504165,
+    "difference": -1547.9117147504164,
+    "half": [
+     -1358.7790507816637,
+     -1646.5835787191684
+    ],
+    "persistent": -1358.7790507816637,
+    "signal": -1502.6813147504165,
+    "used": -1502.6813147504165
+   },
+   {
+    "gauge": "Threemile Slough at San Joaquin R",
+    "channel": 310,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 661.91,
+    "model": 943.5635347205713,
+    "difference": -281.6535347205713,
+    "half": [
+     0.0,
+     -553.5020399065811
+    ],
+    "persistent": 0.0,
+    "signal": -261.7962347205713,
+    "used": -261.7962347205713
+   },
+   {
+    "gauge": "Sacramento R at Rio Vista Bridge",
+    "channel": 430,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 144.81,
+    "model": 219.6995741431837,
+    "difference": -74.8895741431837,
+    "half": [
+     -19.306284897132972,
+     -120.47286338923445
+    ],
+    "persistent": -19.306284897132972,
+    "signal": -69.8895741431837,
+    "used": -69.8895741431837
+   },
+   {
+    "gauge": "Cache Slough at Liberty Island",
+    "channel": 404,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 152.28,
+    "model": 142.9357410466153,
+    "difference": 9.344258953384696,
+    "half": [
+     7.809639005284758,
+     0.8788789014846747
+    ],
+    "persistent": 0.8788789014846747,
+    "signal": 4.344258953384696,
+    "used": 4.344258953384696
+   },
+   {
+    "gauge": "Georgiana Slough at Sacramento R",
+    "channel": 366,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 127.86,
+    "model": 128.15025447085304,
+    "difference": -0.2902544708530428,
+    "half": [
+     -0.0,
+     0.0
+    ],
+    "persistent": 0.0,
+    "signal": -0.0,
+    "used": -0.0
+   },
+   {
+    "gauge": "Sacramento R at Hood",
+    "channel": 417,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 124.28,
+    "model": 122.83265139277815,
+    "difference": 1.4473486072218549,
+    "half": [
+     0.0,
+     -0.0
+    ],
+    "persistent": 0.0,
+    "signal": 0.0,
+    "used": 0.0
+   },
+   {
+    "gauge": "False River near Oakley",
+    "channel": 279,
+    "correction": -369.7370948462097,
+    "hours": 25,
+    "observed": 985.41,
+    "model": 1424.3798576528345,
+    "difference": -438.96985765283455,
+    "half": [
+     101.40139119202085,
+     -228.14231680527092
+    ],
+    "persistent": 0.0,
+    "signal": -39.67046280662487,
+    "used": -39.67046280662487
+   },
+   {
+    "gauge": "Dutch Slough at Jersey Island",
+    "channel": 274,
+    "correction": -371.6263652589072,
+    "hours": 25,
+    "observed": 877.16,
+    "model": 1329.0067530061215,
+    "difference": -451.8467530061215,
+    "half": [
+     -17.937130870687373,
+     -89.87404462374184
+    ],
+    "persistent": -17.937130870687373,
+    "signal": -53.90558774721432,
+    "used": -53.90558774721432
+   },
+   {
+    "gauge": "Holland Cut near Bethel Island",
+    "channel": 117,
+    "correction": -31.30177060613556,
+    "hours": 25,
+    "observed": 537.18,
+    "model": 600.8384556549045,
+    "difference": -63.658455654904515,
+    "half": [
+     -20.425023473802582,
+     -12.057546623735178
+    ],
+    "persistent": -12.057546623735178,
+    "signal": -16.241285048768955,
+    "used": -16.241285048768955
+   },
+   {
+    "gauge": "Old R at Highway 4",
+    "channel": 90,
+    "correction": -18.493140146524997,
+    "hours": 0,
+    "skipped": "insufficient or stale readings"
+   },
+   {
+    "gauge": "Turner Cut near Holt",
+    "channel": 172,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 214.33,
+    "model": 201.55500501178082,
+    "difference": 12.774994988219191,
+    "half": [
+     2.132996102629952,
+     10.557193873808462
+    ],
+    "persistent": 2.132996102629952,
+    "signal": 6.345094988219191,
+    "used": 6.345094988219191
+   },
+   {
+    "gauge": "Victoria Canal near Byron",
+    "channel": 229,
+    "correction": -31.950017469457812,
+    "hours": 25,
+    "observed": 239.74,
+    "model": 282.96090322248426,
+    "difference": -43.22090322248425,
+    "half": [
+     -2.803000037023799,
+     -5.354371469029059
+    ],
+    "persistent": -2.803000037023799,
+    "signal": -4.078685753026441,
+    "used": -4.078685753026441
+   },
+   {
+    "gauge": "Victoria Island",
+    "channel": 135,
+    "correction": -23.646643844868027,
+    "hours": 25,
+    "observed": 228.46,
+    "model": 282.3732116294056,
+    "difference": -53.913211629405595,
+    "half": [
+     -24.394070710608556,
+     -22.431464858466597
+    ],
+    "persistent": -22.431464858466597,
+    "signal": -23.412767784537568,
+    "used": -23.412767784537568
+   },
+   {
+    "gauge": "West Canal at Clifton Court Intake",
+    "channel": 232,
+    "correction": -21.76696507672588,
+    "hours": 25,
+    "observed": 356.5,
+    "model": 434.90694410978807,
+    "difference": -78.40694410978807,
+    "half": [
+     -47.06120675240416,
+     -44.82875131372031
+    ],
+    "persistent": -44.82875131372031,
+    "signal": -45.94497903306219,
+    "used": -45.94497903306219
+   },
+   {
+    "gauge": "Old R at Clifton Court Intake",
+    "channel": 82,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 324.67,
+    "model": 403.87771697712384,
+    "difference": -79.20771697712382,
+    "half": [
+     -62.455787309285185,
+     -76.47944664496242
+    ],
+    "persistent": -62.455787309285185,
+    "signal": -69.46761697712382,
+    "used": -69.46761697712382
+   },
+   {
+    "gauge": "Old R upstream of Mountain House Creek",
+    "channel": 77,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 667.21,
+    "model": 568.1729770889474,
+    "difference": 99.03702291105265,
+    "half": [
+     82.45797514478348,
+     75.5834706773218
+    ],
+    "persistent": 75.5834706773218,
+    "signal": 79.02072291105264,
+    "used": 79.02072291105264
+   },
+   {
+    "gauge": "Old R above Doughty Cut",
+    "channel": 60,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 493.87666666666667,
+    "model": 470.5456309436195,
+    "difference": 23.331035723047137,
+    "half": [
+     -3.6193368973987816,
+     50.6450992566183
+    ],
+    "persistent": 0.0,
+    "signal": 8.514735723047137,
+    "used": 8.514735723047137
+   },
+   {
+    "gauge": "Union Island",
+    "channel": 58,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 487.13,
+    "model": 438.5811755156428,
+    "difference": 48.54882448435717,
+    "half": [
+     37.34282683048872,
+     30.527022138225778
+    ],
+    "persistent": 30.527022138225778,
+    "signal": 33.93492448435717,
+    "used": 33.93492448435717
+   },
+   {
+    "gauge": "Old R near Tracy",
+    "channel": 71,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 570.42,
+    "model": 614.0802821695968,
+    "difference": -43.660282169596826,
+    "half": [
+     -18.578139427149207,
+     -34.517224912044
+    ],
+    "persistent": -18.578139427149207,
+    "signal": -26.54768216959683,
+    "used": -26.54768216959683
+   },
+   {
+    "gauge": "Old R at Tracy Wildlife Association",
+    "channel": 71,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 583.24,
+    "model": 614.0802821695968,
+    "difference": -30.840282169596776,
+    "half": [
+     -5.558939427149209,
+     -21.127224912044
+    ],
+    "persistent": -5.558939427149209,
+    "signal": -13.343082169596777,
+    "used": -13.343082169596777
+   },
+   {
+    "gauge": "Doughty Cut above Grant Line Canal",
+    "channel": 205,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 515.56,
+    "model": 566.9167192264704,
+    "difference": -51.35671922647043,
+    "half": [
+     -25.59060011561896,
+     -46.18923833732182
+    ],
+    "persistent": -25.59060011561896,
+    "signal": -35.88991922647043,
+    "used": -35.88991922647043
+   },
+   {
+    "gauge": "Grant Line Canal East",
+    "channel": 206,
+    "correction": 0.0,
+    "hours": 0,
+    "skipped": "insufficient or stale readings"
+   },
+   {
+    "gauge": "Grant Line Canal",
+    "channel": 213,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 470.58,
+    "model": 420.19443775723295,
+    "difference": 50.38556224276704,
+    "half": [
+     38.45629964629079,
+     34.080024839243215
+    ],
+    "persistent": 34.080024839243215,
+    "signal": 36.26816224276704,
+    "used": 36.26816224276704
+   },
+   {
+    "gauge": "Middle R at Undine Road",
+    "channel": 126,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 502.22,
+    "model": 439.7178935376087,
+    "difference": 62.50210646239134,
+    "half": [
+     52.17149902953489,
+     42.69951389524766
+    ],
+    "persistent": 42.69951389524766,
+    "signal": 47.43550646239134,
+    "used": 47.43550646239134
+   },
+   {
+    "gauge": "Middle R at Tracy Blvd",
+    "channel": 133,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 356.96,
+    "model": 291.78196481470985,
+    "difference": 65.17803518529013,
+    "half": [
+     50.43768395453408,
+     58.50078641604631
+    ],
+    "persistent": 50.43768395453408,
+    "signal": 54.46923518529013,
+    "used": 54.46923518529013
+   },
+   {
+    "gauge": "Tom Paine Slough near Pescadero",
+    "channel": 185,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 1715.36,
+    "model": 1649.9648308262372,
+    "difference": 65.39516917376272,
+    "half": [
+     6.304114321832088,
+     21.56462402569298
+    ],
+    "persistent": 6.304114321832088,
+    "signal": 13.934369173762732,
+    "used": 13.934369173762732
+   },
+   {
+    "gauge": "San Joaquin R at Mossdale Bridge",
+    "channel": 6,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 396.29,
+    "model": 462.1648236195757,
+    "difference": -65.8748236195757,
+    "half": [
+     -51.939040461986515,
+     -56.0332067771648
+    ],
+    "persistent": -51.939040461986515,
+    "signal": -53.98612361957569,
+    "used": -53.98612361957569
+   },
+   {
+    "gauge": "San Joaquin R at Garwood Bridge",
+    "channel": 14,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 388.42,
+    "model": 205.3387525510117,
+    "difference": 183.0812474489883,
+    "half": [
+     143.74432001887666,
+     199.11297487910008
+    ],
+    "persistent": 143.74432001887666,
+    "signal": 171.4286474489883,
+    "used": 171.4286474489883
+   },
+   {
+    "gauge": "Rough and Ready Island",
+    "channel": 20,
+    "correction": 0.0,
+    "hours": 25,
+    "observed": 438.64,
+    "model": 203.9476555599753,
+    "difference": 234.6923444400247,
+    "half": [
+     226.87519781756956,
+     216.1910910624799
+    ],
+    "persistent": 216.1910910624799,
+    "signal": 221.5331444400247,
+    "used": 221.5331444400247
+   }
+  ],
+  "added": -5616475783.630859,
+  "maximum": 937.3410251818998,
+  "channels": {
+   "6": {
+    "n": 8,
+    "amount": -5853706.773636694,
+    "peak": 32.97016417553246,
+    "distance": 0.3507470594468581
+   },
+   "14": {
+    "n": 4,
+    "amount": 13079430.740226446,
+    "peak": 107.45364941482862,
+    "distance": 0.5749947112333403
+   },
+   "20": {
+    "n": 3,
+    "amount": 79261270.65140109,
+    "peak": 167.40877461822106,
+    "distance": 0.5546778573191804
+   },
+   "58": {
+    "n": 0,
+    "amount": 0.0,
+    "peak": 0.0,
+    "distance": 1.0
+   },
+   "60": {
+    "n": 2,
+    "amount": 3619.321462797036,
+    "peak": 0.07224927852132537,
+    "distance": 0.7737872340425532
+   },
+   "71": {
+    "n": 3,
+    "amount": -205995.36652294564,
+    "peak": 7.107794529561491,
+    "distance": 0.6566844919786097
+   },
+   "77": {
+    "n": 2,
+    "amount": 892390.9223730178,
+    "peak": 22.04818142747653,
+    "distance": 0.29410420475319926
+   },
+   "82": {
+    "n": 3,
+    "amount": -7190751.804859016,
+    "peak": 40.85366347757548,
+    "distance": 0.677819937909624
+   },
+   "117": {
+    "n": 8,
+    "amount": -1335567.7811674257,
+    "peak": 1.7641013979305167,
+    "distance": 0.40229761649130347
+   },
+   "126": {
+    "n": 9,
+    "amount": 781020.1842725696,
+    "peak": 34.87479140385336,
+    "distance": 0.2745853772483065
+   },
+   "133": {
+    "n": 6,
+    "amount": 2383703.7167594843,
+    "peak": 34.47885230307933,
+    "distance": 0.49448419797257004
+   },
+   "135": {
+    "n": 2,
+    "amount": -1636077.3109605506,
+    "peak": 13.483441800944307,
+    "distance": 0.2089056269384138
+   },
+   "172": {
+    "n": 2,
+    "amount": 299492.42153056635,
+    "peak": 2.1278345706898065,
+    "distance": 0.3285049146404552
+   },
+   "185": {
+    "n": 0,
+    "amount": 0.0,
+    "peak": 0.0,
+    "distance": 0.03920265780730897
+   },
+   "205": {
+    "n": 3,
+    "amount": -1403103.9562674938,
+    "peak": 13.466160136503532,
+    "distance": 0.4809248554913295
+   },
+   "213": {
+    "n": 4,
+    "amount": 3282048.6850096346,
+    "peak": 15.539864110023895,
+    "distance": 0.47709384460141274
+   },
+   "229": {
+    "n": 3,
+    "amount": -167920.7852466797,
+    "peak": 1.2489207640173656,
+    "distance": 0.4305921052631579
+   },
+   "232": {
+    "n": 1,
+    "amount": -1666697.7666436255,
+    "peak": 16.155753093424476,
+    "distance": 0.15272373540856032
+   },
+   "274": {
+    "n": 6,
+    "amount": -497973.89613066433,
+    "peak": 2.8585592689756028,
+    "distance": 0.6438687104298566
+   },
+   "279": {
+    "n": 5,
+    "amount": -123672.46032219152,
+    "peak": 0.1419647166641096,
+    "distance": 0.6273867359620381
+   },
+   "310": {
+    "n": 7,
+    "amount": -40512236.76456764,
+    "peak": 62.79493905422433,
+    "distance": 0.5819499220398056
+   },
+   "404": {
+    "n": 2,
+    "amount": 997477.9937451907,
+    "peak": 2.018614631268984,
+    "distance": 0.49838187702265374
+   },
+   "430": {
+    "n": 8,
+    "amount": -43320089.88839337,
+    "peak": 14.71535233196718,
+    "distance": 0.5961811470755254
+   },
+   "434": {
+    "n": 19,
+    "amount": -5433577516.382672,
+    "peak": 631.8811050279712,
+    "distance": 0.3748647851312813
+   },
+   "437": {
+    "n": 10,
+    "amount": -732516439.0755879,
+    "peak": 82.08026539894546,
+    "distance": 0.5444518112229522
+   },
+   "512": {
+    "n": 0,
+    "amount": 0.0,
+    "peak": 0.0,
+    "distance": 0.9861763892728781
+   },
+   "513": {
+    "n": 22,
+    "amount": -628649554.5391501,
+    "peak": 937.3410251818998,
+    "distance": 0.4260835277494825
+   },
+   "528": {
+    "n": 0,
+    "amount": 0.0,
+    "peak": 0.0,
+    "distance": 1.0
+   },
+   "572": {
+    "n": 13,
+    "amount": 1181201066.2861052,
+    "peak": 365.9202084901235,
+    "distance": 0.738405751001972
+   }
+  },
+  "active": 155,
+  "ledger": 1.6601723167250997e-16,
+  "fallback": {
+   "active": true,
+   "reports": [
+    {
+     "hours": 25,
+     "observed": 537.18,
+     "model": 600.8384556549045,
+     "difference": -47.54305565490452,
+     "raw": -63.658455654904515
+    },
+    {
+     "hours": 25,
+     "observed": 239.74,
+     "model": 282.96090322248426,
+     "difference": -36.02870322248425,
+     "raw": -43.22090322248425
+    }
+   ],
+   "added": -1190895336.0371094,
+   "n": 413,
+   "delta": -36.02870322248425
+  }
+ },
+ "max_change": 437.7775819036269
+}

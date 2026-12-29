@@ -1,0 +1,118 @@
+{
+ "minimum": 0.0,
+ "residual": 3.447737241204348e-08,
+ "budget": {
+  "mass_start": 8903760017766.543,
+  "mass_end": 9622244425643.484,
+  "in": 131704641317958.4,
+  "out": 130986157217059.72,
+  "unaccounted": 306978.25,
+  "substeps_most": 18
+ },
+ "initial": {
+  "river": {
+   "issue": 1795089600,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 25,
+     "observed": 394.32,
+     "model": 625.7979350201089,
+     "difference": -231.47793502010887,
+     "added": -3821793801.8311286,
+     "limited": 0
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 341.13,
+     "model": 454.3563920297024,
+     "difference": -113.22639202970242,
+     "added": -1028622089.0951939,
+     "limited": 0
+    }
+   ],
+   "added": -4850415890.925781,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1795089600,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 25,
+     "observed": 729.6211,
+     "model": 1050.0527365858482,
+     "difference": -320.4316365858482,
+     "added": -8020201608.596543,
+     "limited": 0
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 660.96,
+     "model": 950.4656117980124,
+     "difference": -289.5056117980124,
+     "added": -8108466852.686491,
+     "limited": 0
+    }
+   ],
+   "added": -16128668461.283203,
+   "unit": "uS/cm m3"
+  },
+  "retained": -2387737529.8806996,
+  "bound": 0.0,
+  "meters": [
+   [
+    729.6211,
+    1050.0527365858484
+   ],
+   [
+    660.96,
+    950.4656117980121
+   ],
+   [
+    384.7733333333333,
+    600.3459370035612
+   ]
+  ],
+  "pool_before": 598.6408859962298,
+  "pool_after": 598.6408859962298,
+  "mismatch": 0.00179290771484375,
+  "fallback": {
+   "active": false,
+   "reason": "existing pair"
+  },
+  "parcels": {
+   "279": {
+    "labels": 2,
+    "supported": 0,
+    "cells": 13
+   },
+   "274": {
+    "labels": 5,
+    "supported": 0,
+    "cells": 18
+   },
+   "90": {
+    "labels": 1,
+    "supported": 0,
+    "cells": 6
+   },
+   "229": {
+    "labels": 12,
+    "supported": 3,
+    "cells": 5,
+    "residual": 5.530090948729707e-17,
+    "maximum": 0.31254693313684356,
+    "supported_m3": 307735.59375
+   }
+  },
+  "ledger": 2.0083815846334701e-16
+ },
+ "max_change": 18.362729885270596
+}

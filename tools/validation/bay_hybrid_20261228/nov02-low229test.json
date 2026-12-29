@@ -1,0 +1,133 @@
+{
+ "minimum": 0.0,
+ "residual": 6.852260209245302e-09,
+ "budget": {
+  "mass_start": 11720063077383.5,
+  "mass_end": 9404569845501.648,
+  "in": 128980644500221.12,
+  "out": 131296137812411.89,
+  "unaccounted": 80308.921875,
+  "substeps_most": 16
+ },
+ "initial": {
+  "river": {
+   "issue": 1793606400,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 0,
+     "skipped": "insufficient or stale readings"
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 361.97166666666664,
+     "model": 466.3146916468273,
+     "skipped": "incomplete set of split gauges"
+    }
+   ],
+   "added": 0.0,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1793606400,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 25,
+     "observed": 844.6933333333333,
+     "model": 979.3443871285434,
+     "difference": -134.65105379521015,
+     "added": -3764323598.2350183,
+     "limited": 0
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 756.5633333333333,
+     "model": 945.7065114531505,
+     "difference": -189.1431781198172,
+     "added": -5611338933.868701,
+     "limited": 0
+    }
+   ],
+   "added": -9375662532.105469,
+   "unit": "uS/cm m3"
+  },
+  "retained": -1721399240.219611,
+  "bound": 0.0,
+  "meters": [
+   [
+    844.6933333333333,
+    979.3443871285434
+   ],
+   [
+    756.5633333333333,
+    945.7065114531506
+   ],
+   [
+    523.6666666666666,
+    606.4342227980745
+   ]
+  ],
+  "pool_before": 641.1273203928541,
+  "pool_after": 641.1273203928541,
+  "mismatch": 0.0008602142333984375,
+  "fallback": {
+   "active": true,
+   "reports": [
+    {
+     "hours": 25,
+     "observed": 523.6666666666666,
+     "model": 606.4342227980746,
+     "difference": -67.05755613140802,
+     "raw": -82.76755613140801
+    },
+    {
+     "hours": 25,
+     "observed": 361.97166666666664,
+     "model": 466.3146916468273,
+     "difference": -93.48387498016069,
+     "raw": -104.34302498016069
+    }
+   ],
+   "added": -2340369806.3710938,
+   "n": 413,
+   "delta": -67.05755613140802
+  },
+  "parcels": {
+   "279": {
+    "labels": 2,
+    "supported": 0,
+    "cells": 13
+   },
+   "274": {
+    "labels": 4,
+    "supported": 0,
+    "cells": 18
+   },
+   "117": {
+    "labels": 10,
+    "supported": 3,
+    "cells": 14,
+    "residual": 0.0,
+    "maximum": 0.0,
+    "supported_m3": 833727.6428571427
+   },
+   "229": {
+    "labels": 8,
+    "supported": 2,
+    "cells": 5,
+    "residual": 6.23576276964846e-20,
+    "maximum": 0.6822330182689029,
+    "supported_m3": 238836.4
+   }
+  },
+  "ledger": 7.331266852048074e-17
+ },
+ "max_change": 0.16329682044801075
+}

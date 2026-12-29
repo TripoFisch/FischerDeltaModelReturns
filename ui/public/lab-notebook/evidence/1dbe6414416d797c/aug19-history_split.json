@@ -1,0 +1,55 @@
+{
+  "sha256": "21ae09fa3468bc91731cdd6b841f7310d859b7104cc5870223a3103076d1e804",
+  "minimum": 2.096325074395875e-16,
+  "max_change": 162.05907626068512,
+  "budget": 3.212354172068053e-08,
+  "issue": 1787126400,
+  "start": 142.4802869329327,
+  "steps": 4032,
+  "relative_mass": 2.1906693399080217e-14,
+  "relative_water": 4.783037602392739e-06,
+  "net_lateral_m3": 0.0,
+  "net_lateral_load": 0.0,
+  "volume_m3": [
+    28266474.0,
+    43959344.0
+  ],
+  "min_sector": 101.76189655390361,
+  "max_draw": 0.0015173667676952824,
+  "max_partition_residual": 4.626946987050219e-14,
+  "west_volume_fraction": 0.4756458103656769,
+  "western": {
+    "issue": 1787126400,
+    "gauges": [
+      {
+        "site": "DSJ",
+        "channel": 274,
+        "hours": 24,
+        "skipped": "outside conductivity checks"
+      },
+      {
+        "site": "FAL",
+        "channel": 279,
+        "hours": 25,
+        "observed": 316.04,
+        "model": 120.89427794277209,
+        "difference": 195.14572205722794,
+        "added": 5590342683.54145,
+        "limited": 0
+      }
+    ],
+    "added": 5590342683.541992,
+    "unit": "uS/cm m3"
+  },
+  "past": {
+    "increments": [
+      59.944154764788905,
+      23.27854826097213
+    ],
+    "added": 1529132894.5929668,
+    "residual": 3.9806411534150926e-17,
+    "begin": 1787036400,
+    "end": 1787126400,
+    "max_draw": 0.01122607823645217
+  }
+}

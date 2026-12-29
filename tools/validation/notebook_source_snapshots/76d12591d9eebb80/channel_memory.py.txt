@@ -1,0 +1,176 @@
+"""Optional gauge conductivity estimate from surviving channel water.
+
+For the offline research comparison only. The caller maps the gauge, validates
+its location and readings, and supplies one complete forecast that was
+available at issue. Never pass the result into transport, a boundary condition
+or an observation archive. An unmeasured site should keep the original values.
+"""
+
+import numpy as np
+
+_HOUR = 3600
+_CYCLE = 25 * _HOUR
+
+
+def surviving_fraction(clock, volume, incoming):
+    """Fraction of the original channel volume still present, starting at 1.
+
+    Use increasing UTC seconds and wet volumes (m³) including the starting
+    instant. Each signed upstream flow (m³/s, positive into the reach) is the
+    mean over one interval. This approximation assumes one-dimensional
+    displacement with exchange only through the two ends. If either end
+    passes a label, the label is lost even when the current later reverses.
+    """
+    t, v, q = (np.asarray(a, dtype=float) for a in (clock, volume, incoming))
+    if (
+        t.ndim != 1
+        or len(t) < 2
+        or t.shape != v.shape
+        or q.shape != (len(t) - 1,)
+        or not all(np.isfinite(a).all() for a in (t, v, q))
+        or np.any(np.diff(t) <= 0)
+        or np.any(v < 0)
+        or v[0] <= 0
+    ):
+        raise ValueError("invalid channel water history")
+    displacement = np.r_[0.0, np.cumsum(q * np.diff(t))]
+    # An original position m survives if all prior positions m + displacement
+    # stayed between zero and the instantaneous volume.
+    low = np.maximum.accumulate(-displacement)
+    high = np.minimum.accumulate(v - displacement)
+    return np.maximum(0.0, high - low) / v[0]
+
+
+def _recent(readings, issue, replay):
+    a = np.asarray(readings, dtype=float)
+    if type(replay) is not bool or a.ndim != 2 or a.shape[1] != (2 if replay else 3):
+        raise ValueError(
+            "require measured time, conductivity and arrival time, or explicit two-column replay"
+        )
+    keep = (a[:, 0] >= issue - _CYCLE) & (a[:, 0] <= issue)
+    if not replay:
+        keep &= (a[:, 2] >= a[:, 0]) & (a[:, 2] <= issue)
+    accepted = a[keep]
+    # Revisions can replace readings only once they have actually arrived.
+    # Refuse conflicting records with identical publication times.
+    by_time = {}
+    for row in accepted:
+        when, ec = row[:2]
+        receipt = when if replay else row[2]
+        prev = by_time.get(when)
+        if prev is None or receipt > prev[0]:
+            by_time[when] = (receipt, ec)
+        elif receipt == prev[0] and ec != prev[1]:
+            raise ValueError("conflicting readings at one time")
+    pairs = sorted((t, x) for t, (_, x) in by_time.items() if np.isfinite(x) and x > 0)
+    if (
+        len(pairs) < 24
+        or pairs[-1][0] - pairs[0][0] < 18 * _HOUR
+        or issue - pairs[-1][0] > _HOUR
+    ):
+        return None
+    return np.asarray([x for _, x in pairs])
+
+
+def estimate(clock, volume, incoming, targets, forecast, readings, *, replay=False):
+    """Return a separate point estimate at model target times in µS/cm.
+
+    Water times begin at issue, and the forecast starts one reporting step
+    later. The full initial 25-hour model mean must be available at issue.
+    Targets must be regularly spaced, at instants on the water clock. Use
+    timestamps in UTC seconds. Supply only quality-accepted measurements as
+    (time, conductivity, receipt time), or two columns with replay=True when
+    reconstructing historical measurement-time cases. Late observations never
+    enter. Insufficient evidence leaves the forecast unchanged.
+    """
+    t = np.asarray(clock, dtype=float)
+    survival = surviving_fraction(t, volume, incoming)
+    stamps = np.asarray(targets, dtype=float)
+    y = np.asarray(forecast, dtype=float)
+    if (
+        stamps.ndim != 1
+        or stamps.shape != y.shape
+        or len(y) < 2
+        or not np.isfinite(y).all()
+        or np.any(y < 0)
+    ):
+        raise ValueError("expected a finite nonnegative time series")
+    dt = stamps[0] - t[0]
+    idx = np.searchsorted(t, stamps)
+    if (
+        not np.isfinite(stamps).all()
+        or dt <= 0
+        or _CYCLE % dt
+        or np.any(np.diff(stamps) != dt)
+        or stamps[-1] < t[0] + _CYCLE
+        or idx[-1] >= len(t)
+        or not np.array_equal(t[idx], stamps)
+    ):
+        raise ValueError("missing or misaligned forecast steps")
+    data = _recent(readings, t[0], replay)
+    reference = y[: int(_CYCLE / dt)].mean()
+    if data is None or reference <= 0:
+        return y.copy()
+    # Ignore the part of the difference consistent with instrument uncertainty
+    # and variation over one tidal day. The allowance is a study assumption.
+    measured = data.mean()
+    residual = measured - reference
+    allowance = max(5.0, 0.03 * measured)
+    signal = max(0.0, abs(residual) - allowance - data.std())
+    return y * (1.0 + np.sign(residual) * signal / reference * survival[idx])
+
+
+def parcel_weights(clock, volume, incoming, location, cells):
+    """Average directional support of a point sample at the end of a tide.
+
+    Use the same hydraulic conventions as surviving_fraction. Supply a
+    normalized volume coordinate in [0, 1] and a positive equal-volume cell
+    count. Model steps are uniform so releases have equal weight. Support
+    is conditional on surviving and moving to that side of the sampling
+    point. It is not the probability of observing a given concentration.
+    This operator neither inserts salt nor chooses the strength of an update.
+    """
+    t = np.asarray(clock, dtype=float)
+    v = np.asarray(volume, dtype=float)
+    q = np.asarray(incoming, dtype=float)
+    if (
+        type(cells) is not int
+        or cells <= 0
+        or not np.isscalar(location)
+        or not 0 <= location <= 1
+    ):
+        raise ValueError("expected a known sensor location and positive cell count")
+    if (
+        t.ndim != 1
+        or len(t) < 2
+        or t.shape != v.shape
+        or q.shape != (len(t) - 1,)
+        or not all(np.isfinite(a).all() for a in (t, v, q))
+        or np.any(np.diff(t) != t[1] - t[0])
+        or t[1] <= t[0]
+        or np.any(v <= 0)
+    ):
+        raise ValueError("expected uniform steps and a wet channel")
+    cumulative = np.r_[0.0, np.cumsum(q * np.diff(t))]
+    # For a label released at k, its coordinate at each later step s is
+    # origin[k] + cumulative[s]. One pair of suffix bounds checks every s.
+    origin = location * v[:-1] - cumulative[:-1]
+    minimum = np.minimum.accumulate(cumulative[:0:-1])[::-1]
+    clearance = np.minimum.accumulate((v - cumulative)[:0:-1])[::-1]
+    live = (origin + minimum >= 0) & (origin <= clearance)
+    offset = (origin[live] + cumulative[-1]) / v[-1] - location
+    center = (np.arange(cells) + 0.5) / cells - location
+    weights = np.zeros(cells)
+    for side in (-1, 1):
+        # Integration of max(0, 1 - distance/span) over surviving spans.
+        # Sorting keeps memory linear even on a long or finely meshed reach.
+        spans = np.sort(side * offset[side * offset > 0])
+        if spans.size:
+            mask = side * center >= 0
+            distance = side * center[mask]
+            first = np.searchsorted(spans, distance, side="right")
+            inverse = np.r_[np.cumsum(1.0 / spans[::-1])[::-1], 0.0]
+            weights[mask] = (
+                spans.size - first - distance * inverse[first]
+            ) / spans.size
+    return np.clip(weights, 0.0, 1.0)

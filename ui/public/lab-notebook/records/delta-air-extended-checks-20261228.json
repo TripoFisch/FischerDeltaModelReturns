@@ -1,0 +1,108 @@
+{
+  "id": "delta-air-extended-checks-20261228",
+  "title": "Does forcing past day five damage the tails or habitat indicators?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The additional weather tightened the ranges and improved measured highs and lows, with one small calibration failure.",
+  "question": "Overall error decreases need testing against risk metrics, support, and periods where temperatures changed rapidly.",
+  "method": [
+    "Against the five-day pulse hold earlier methods and observed targets fixed. Repeat the thermal indicator tests, highs and lows on complete days, and the same 56-day pooled weather range for the sole three-day-smoothed candidate. Repeat the complete water calculation with plus and minus 0.3°C starting shifts. Recheck the 12 seasonal and weekly interval panels with the original observations, and inspect 2026 cooling and 2024 warming blocks."
+  ],
+  "measured": [
+    "Retain only as a research alternative on point checks. No interval promotion unless all 12 coverage, width and score checks pass. No biology change on any adverse count. Show all stress losses."
+  ],
+  "results": [
+    "All twelve aggregate range checks passed against the five-day weather method. Coverage was 75.23% to 84.49%. The 2026 cold block still missed 568 of 1,043 daily means. High and low errors fell in all six year and region groups.",
+    "With a positive starting shift of 0.3°C the river day 14 error in 2026 rose from 1.18181 to 1.18233°C. The opposite shift passed. Only 29 of 48 raw indicator comparisons protected both error counts. Excluding the half-degree edge yielded 40."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "Air input can explain part of the longer movement of temperature. Highly correlated cooling errors remain.",
+  "prediction": "All nominal point and aggregate interval checks passed, without a reliable range for every event or a robust improvement for fish indicators.",
+  "decision": "Keep the full forecast and its empirical ranges as optional research results. Leave existing live and biological behavior unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Keep the full forecast and its empirical ranges as optional research results. Leave existing live and biological behavior unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-extended-checks-plan.md"
+    },
+    {
+      "label": "Weather inputs and heat response",
+      "path": "tools/validation/notebook_source_snapshots/7b54fa07731ad2cc/weather_memory.py.txt"
+    },
+    {
+      "label": "Weather input tests",
+      "path": "tools/validation/notebook_source_snapshots/74afdca24f0d325d/test_river_weather_memory.py.txt"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "extended_safety.py",
+      "path": "tools/validation/bay_hybrid_20261228/extended_safety.py"
+    },
+    {
+      "label": "full-thermal.json",
+      "path": "tools/validation/bay_hybrid_20261228/full-thermal.json"
+    },
+    {
+      "label": "weather-fits.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-fits.json"
+    },
+    {
+      "label": "weather-fortnight.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-fortnight.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    },
+    {
+      "label": "long-weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "extended_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/extended_report.py"
+    }
+  ]
+}

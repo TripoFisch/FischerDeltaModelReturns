@@ -1,0 +1,201 @@
+{
+  "id": "dutch-big-break-20261228",
+  "title": "Does correcting both western routes fix Dutch Slough salt supply?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Keeping both western routes in the pre-run estimate reduced Dutch Slough error on five dates and left August unchanged.",
+  "question": "Does extending the existing pre-issue correction to the parallel flooded basin improve both the gauge and downstream predictions?",
+  "method": [
+    "The delivery audit found channel 215 supplied 81 to 83 percent of water routed from junction 223 into 274. The original DSJ reach includes the narrow channel 275 but omits the two broad connected channels 215 and 260 between its same two ends. Include both in the DSJ reach, retaining the original innovation, exponential length, cell bounds and all other settings. Check wet connectivity. As a sensitivity substitute the two broad channels for the narrow reach, leaving 275 untouched and connected via 215 and 260. Do not carry a new correction beyond the existing branch limits. Keep normal tides and transport. Verify the inventory change and all other starts."
+  ],
+  "measured": [
+    "Both-route candidate only. Require a majority of Dutch Slough full and week-two errors lower, and lower medians of paired RMSE change for each of Dutch, Bacon Island and Holland Cut for whole and week two. Require no deterioration of median Dutch MAE or absolute bias. Show sensitivity and station errors at Antioch and Jersey Point. Report root mean square error (RMSE), mean absolute error and bias at all 43 sites including eight withheld, exact matching every 15 minutes, minimum 24 readings per comparison, full, 0-48, 48-120, 120-240, 240-336, week two and day 14 hours. Preserve times, water, forcing and holdout, nonnegative tracer and relative budget below 1e-6. Block adoption on any full-run or week-two RMSE regression above 5% on a supported gauge, worsening median paired relative RMSE or loss of aggregate wins over holding on either all sites or the withheld group for whole and week two. Show adverse bands including the last day. No tuning to these results. Only local research promotion."
+  ],
+  "results": [
+    "The median paired full-run error fell 7.69% and mean absolute error fell 9.37%. Five of six starts improved in week two. The August measurement failed the existing channel plausibility check.",
+    "Across the Delta, 103 supported full runs improved and 34 worsened. The largest full-run increase was 0.09% at Middle River at Tracy Boulevard. The largest week-two increase was 0.59% at False River.",
+    "Keeping both routes won 95 of 231 comparisons with holding. Replacing the narrow route in the correction achieved 94. Both had 23 of 48 wins across excluded sites."
+  ],
+  "limitations": [
+    "Use Sturgeon 2.1.3 d4fb95ab plus the registered Franks Tract prior-tide trial. Freeze the cases, observations and historical controls from bay_franks_20261228/receipts.json and native-scores.json (local notebook e9bfa627). Use 2026 Aug 19, Sep 3, Oct 3 and 18, Nov 2 at 08 UTC for 336 hours, Nov 19 at 12 UTC for 332. No information after issue for starting corrections. Eight evaluation sites excluded from the corrections. Every start has been seen. Preserve the protected reserve. Historical forcing can include later reconstruction. Holding uses the latest reading in six hours before issue. No matched DSM2 conductivity prediction here. Report no forecast or production gain from replays.",
+    "A common pre-run correction cannot prove that every part of a shallow flooded basin has the same salinity."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_west_delta_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "The same ends connect via 275 and via 215 and 260. The original correction covered only the former. All three reaches were already in the water solver.",
+  "prediction": "The additional win came at Dutch Slough on November 19. The gauge still lost the other five comparisons against holding.",
+  "decision": "Keep the original narrow channel and include the parallel path in the research restart. Carry both into the joint trial.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Keep the original narrow channel and include the parallel path in the research restart. Carry both into the joint trial."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_west_delta_20261228/dutch-big-break-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_franks_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier native-scores.json",
+      "path": "tools/validation/bay_franks_20261228/native-scores.json"
+    },
+    {
+      "label": "dutch.py",
+      "path": "tools/validation/bay_west_delta_20261228/dutch.py"
+    },
+    {
+      "label": "channels.png",
+      "path": "tools/validation/bay_west_delta_20261228/channels.png"
+    },
+    {
+      "label": "delivery.json",
+      "path": "tools/validation/bay_west_delta_20261228/delivery.json"
+    },
+    {
+      "label": "dutch-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/dutch-scores.json"
+    },
+    {
+      "label": "dutch-decision.json",
+      "path": "tools/validation/bay_west_delta_20261228/dutch-decision.json"
+    },
+    {
+      "label": "dutch-tide.json",
+      "path": "tools/validation/bay_west_delta_20261228/dutch-tide.json"
+    },
+    {
+      "label": "trial.py",
+      "path": "tools/validation/bay_west_delta_20261228/trial.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_west_delta_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_west_delta_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "test_west.py",
+      "path": "tools/validation/bay_west_delta_20261228/test_west.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_west_delta_20261228/matched.md"
+    },
+    {
+      "label": "aug19-both.json",
+      "path": "tools/validation/bay_west_delta_20261228/aug19-both.json"
+    },
+    {
+      "label": "aug19-both.npz",
+      "path": "tools/validation/bay_west_delta_20261228/aug19-both.npz"
+    },
+    {
+      "label": "nov02-both.json",
+      "path": "tools/validation/bay_west_delta_20261228/nov02-both.json"
+    },
+    {
+      "label": "nov02-both.npz",
+      "path": "tools/validation/bay_west_delta_20261228/nov02-both.npz"
+    },
+    {
+      "label": "nov19-both.json",
+      "path": "tools/validation/bay_west_delta_20261228/nov19-both.json"
+    },
+    {
+      "label": "nov19-both.npz",
+      "path": "tools/validation/bay_west_delta_20261228/nov19-both.npz"
+    },
+    {
+      "label": "oct03-both.json",
+      "path": "tools/validation/bay_west_delta_20261228/oct03-both.json"
+    },
+    {
+      "label": "oct03-both.npz",
+      "path": "tools/validation/bay_west_delta_20261228/oct03-both.npz"
+    },
+    {
+      "label": "oct18-both.json",
+      "path": "tools/validation/bay_west_delta_20261228/oct18-both.json"
+    },
+    {
+      "label": "oct18-both.npz",
+      "path": "tools/validation/bay_west_delta_20261228/oct18-both.npz"
+    },
+    {
+      "label": "sep03-both.json",
+      "path": "tools/validation/bay_west_delta_20261228/sep03-both.json"
+    },
+    {
+      "label": "sep03-both.npz",
+      "path": "tools/validation/bay_west_delta_20261228/sep03-both.npz"
+    },
+    {
+      "label": "aug19-broad.json",
+      "path": "tools/validation/bay_west_delta_20261228/aug19-broad.json"
+    },
+    {
+      "label": "aug19-broad.npz",
+      "path": "tools/validation/bay_west_delta_20261228/aug19-broad.npz"
+    },
+    {
+      "label": "nov02-broad.json",
+      "path": "tools/validation/bay_west_delta_20261228/nov02-broad.json"
+    },
+    {
+      "label": "nov02-broad.npz",
+      "path": "tools/validation/bay_west_delta_20261228/nov02-broad.npz"
+    },
+    {
+      "label": "nov19-broad.json",
+      "path": "tools/validation/bay_west_delta_20261228/nov19-broad.json"
+    },
+    {
+      "label": "nov19-broad.npz",
+      "path": "tools/validation/bay_west_delta_20261228/nov19-broad.npz"
+    },
+    {
+      "label": "oct03-broad.json",
+      "path": "tools/validation/bay_west_delta_20261228/oct03-broad.json"
+    },
+    {
+      "label": "oct03-broad.npz",
+      "path": "tools/validation/bay_west_delta_20261228/oct03-broad.npz"
+    },
+    {
+      "label": "oct18-broad.json",
+      "path": "tools/validation/bay_west_delta_20261228/oct18-broad.json"
+    },
+    {
+      "label": "oct18-broad.npz",
+      "path": "tools/validation/bay_west_delta_20261228/oct18-broad.npz"
+    },
+    {
+      "label": "sep03-broad.json",
+      "path": "tools/validation/bay_west_delta_20261228/sep03-broad.json"
+    },
+    {
+      "label": "sep03-broad.npz",
+      "path": "tools/validation/bay_west_delta_20261228/sep03-broad.npz"
+    }
+  ]
+}

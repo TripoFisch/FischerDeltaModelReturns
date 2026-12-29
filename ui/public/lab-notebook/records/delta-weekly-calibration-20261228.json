@@ -1,0 +1,92 @@
+{
+  "id": "delta-weekly-calibration-20261228",
+  "title": "Do forecast probabilities mean what they say?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "All six weather-based probability methods beat the recent local frequency in each of 24 combinations.",
+  "question": "A lower average event error can come from assigning a small probability on every day. A first-time reader needs a meaningful baseline.",
+  "method": [
+    "Using the same 6,873 matched station-weeks compare all original probabilities with the frequency of an outside day in the same local gauge's eligible prior target weeks available before issue. Include the exact independence comparator. Group forecasts into fixed tenths, showing observed frequency and sample support. Give probability score gains and losses versus the historical rate and report the pooled and most local forecasts separately."
+  ],
+  "measured": [
+    "Past observations must predate issue. Do not issue an operational probability or claim calibration by binning overlapping dates. Reject any blanket superiority claim on an adverse year or group."
+  ],
+  "results": [
+    "For the white sturgeon temperature range the local frequency baseline scored 0.1349. Weather alone scored 0.0364 and reflected regional weeks scored 0.0298.",
+    "For the green range the same scores were 0.2512, 0.1088 and 0.0798. The evidence includes probability bins with their sizes and observed event frequencies."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "Past weeks establish a simple baseline on the same thermometer. The recent frequency and the test cases include related events.",
+  "prediction": "Every comparison favored adding weather over using the local past frequency. This does not demonstrate calibrated absolute probabilities.",
+  "decision": "Keep local frequency as a reference and avoid issuing a probability from these reconstructions.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Keep local frequency as a reference and avoid issuing a probability from these reconstructions."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-weekly-calibration-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "weekly_decisions.py",
+      "path": "tools/validation/bay_hybrid_20261228/weekly_decisions.py"
+    },
+    {
+      "label": "weekly-decisions.json",
+      "path": "tools/validation/bay_hybrid_20261228/weekly-decisions.json"
+    },
+    {
+      "label": "weekly-exposure.json",
+      "path": "tools/validation/bay_hybrid_20261228/weekly-exposure.json"
+    },
+    {
+      "label": "weeks.md",
+      "path": "tools/validation/bay_hybrid_20261228/weeks.md"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

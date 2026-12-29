@@ -1,0 +1,103 @@
+{
+  "id": "prism-transfer-20261228",
+  "title": "Can we correct the size of a reversing current and preserve its direction?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "A correction to reversible exchange kept signs intact but missed a speed safeguard.",
+  "question": "Can two days of signed current history constrain reversible transport?",
+  "method": [
+    "Reuse the four New York current tests. Compare the smaller of positive and negative gross speed sums over joint pre-issue pairs. Scale only this reversing fraction in the five-day prediction, retaining the signed net, sample signs and shape within each direction. Keep the original on under 75% support or missing directions."
+  ],
+  "measured": [
+    "Require joint MAE and RMSE gains in most pairs, no loss over 5%, unchanged reversal matches, no crossing moved more than five minutes and median absolute timing loss at most one minute."
+  ],
+  "results": [
+    "Three of four pairs improved on both speed scores. In the fourth, RMSE rose from 0.156 to 0.179 m/s."
+  ],
+  "limitations": [
+    "Only the model supplies future speeds. A point velocity integral measures displacement, not the total tidal volume. Same data limits as new-york-transfer.",
+    "A meter speed integral is not a volume flux."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_tidal_reach_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "Separate scales by direction preserve the mean displacement.",
+  "prediction": "The December loss at n07010 exceeded 5%.",
+  "decision": "Reject this transfer. Check independent quadratic damping.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Reject this transfer. Check independent quadratic damping."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_reach_20261228/prism-transfer-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier joint-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/joint-scores.json"
+    },
+    {
+      "label": "prism_transfer.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/prism_transfer.py"
+    },
+    {
+      "label": "prism-transfer.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/prism-transfer.json"
+    },
+    {
+      "label": "current_transfer.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/current_transfer.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_reach.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/test_tidal_reach.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/matched.md"
+    },
+    {
+      "label": "current-dec-n06010.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-dec-n06010.npz"
+    },
+    {
+      "label": "current-dec-n07010.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-dec-n07010.npz"
+    },
+    {
+      "label": "current-oct-n06010.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-oct-n06010.npz"
+    },
+    {
+      "label": "current-oct-n07010.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/current-oct-n07010.npz"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+ "minimum": 0.0,
+ "residual": 3.2113717681812684e-08,
+ "budget": {
+  "mass_start": 4861723004073.792,
+  "mass_end": 5394543462916.413,
+  "in": 90379674632825.56,
+  "out": 89846854330110.94,
+  "unaccounted": 156128.0,
+  "substeps_most": 16
+ },
+ "initial": {
+  "river": {
+   "issue": 1787126400,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 25,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 180.92,
+     "model": 107.012773753965,
+     "skipped": "incomplete set of split gauges"
+    }
+   ],
+   "added": 0.0,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1787126400,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 24,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 316.04,
+     "model": 120.89427794277209,
+     "difference": 195.14572205722794,
+     "added": 5590342683.54145,
+     "limited": 0
+    }
+   ],
+   "added": 5590342683.541992,
+   "unit": "uS/cm m3"
+  },
+  "retained": 1664696015.461246,
+  "bound": 4172229843.131389,
+  "meters": [
+   [
+    348.8298611111111,
+    109.49695830734034
+   ],
+   [
+    316.04,
+    120.89427794277209
+   ],
+   [
+    257.19,
+    99.36884656830208
+   ]
+  ],
+  "pool_before": 146.09011842372894,
+  "pool_after": 257.19,
+  "mismatch": 0.0001373291015625,
+  "fallback": {
+   "active": false,
+   "reason": "support or sign",
+   "reports": [
+    {
+     "hours": 25,
+     "skipped": "outside conductivity checks"
+    },
+    {
+     "hours": 25,
+     "observed": 180.92,
+     "model": 107.012773753965,
+     "difference": 68.47962624603498,
+     "raw": 73.90722624603498
+    }
+   ]
+  },
+  "fractions": {
+   "exchange": 0.6262795093379248,
+   "onevolume": 0.0,
+   "minimum": 0.0
+  },
+  "adjustment": -1559247784.130016,
+  "ledger": 5.582267128566957e-17
+ },
+ "max_change": 15.742596558232123
+}

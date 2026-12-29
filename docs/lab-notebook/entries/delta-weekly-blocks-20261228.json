@@ -1,0 +1,92 @@
+{
+  "id": "delta-weekly-blocks-20261228",
+  "title": "Are the exposure results stable without consecutive forecasts?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Keeping whole weeks together beat independence for each of the fourteen calendar offsets.",
+  "question": "The same weather can appear in many correlated station-weeks.",
+  "method": [
+    "Use each of the fourteen possible 14-day offsets starting July 1. Within each offset compare deterministic weather and seasonal counts on the complete weeks from delta-thermal-duration. Compare the previous paired probability scores for the joint pooled alternative, deterministic weather and independence. Show absolute error and Brier differences for each offset and each range on equal support. Keep all dates and both periods in the original report."
+  ],
+  "measured": [
+    "Require the same direction on all offsets before reporting consistency. Count unsupported blocks. No inference of independent locations or new holdout data."
+  ],
+  "results": [
+    "Probability scores for both indicators improved in all fourteen offsets against both independent draws and past local frequency. Against the deterministic prediction the improvement held in 13 white and 14 green offsets.",
+    "Weather reduced count error versus the seasonal forecast on 12 offsets for the white range and all 14 for green. Every offset had supported weeks."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "Within each offset the starts are fourteen days apart. Adjacent offsets still share weather and stations.",
+  "prediction": "The advantage over independent daily draws was consistent. Some comparisons against other references reversed.",
+  "decision": "Report all offsets and avoid claiming universal improvement for count prediction.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Report all offsets and avoid claiming universal improvement for count prediction."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-weekly-blocks-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "weekly_decisions.py",
+      "path": "tools/validation/bay_hybrid_20261228/weekly_decisions.py"
+    },
+    {
+      "label": "weekly-decisions.json",
+      "path": "tools/validation/bay_hybrid_20261228/weekly-decisions.json"
+    },
+    {
+      "label": "weekly-exposure.json",
+      "path": "tools/validation/bay_hybrid_20261228/weekly-exposure.json"
+    },
+    {
+      "label": "weeks.md",
+      "path": "tools/validation/bay_hybrid_20261228/weeks.md"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

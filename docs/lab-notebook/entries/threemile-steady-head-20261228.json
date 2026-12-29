@@ -1,0 +1,104 @@
+{
+  "id": "threemile-steady-head-20261228",
+  "title": "What happened to the missing net water?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "Applying the full current loss helped both the tide and the net flow, yet damaged salinity.",
+  "question": "A tide-only correction reduced discharge RMS but biased net transport further in the wrong direction. Does applying the mapped loss to the complete velocity recover both?",
+  "method": [
+    "Use original loop-pressure geometry, not measured flows, to compare a full signed quadratic loss without subtraction of the mean, a one-step pressure projection of that loss and a dynamic version with additional mapped inertia. Include flow, acceleration and resistance of the current in both directions. Use conservative correction of the existing Saint-Venant solution at issue."
+  ],
+  "measured": [
+    "Use threemile-loop-pressure physical and broad rules. Require all six hydrographs, nonincreasing signed-volume error on at least four starts and lower median discharge RMSE. Check each competitive count, station, excluded group, interval and hold. Do not enable default without a coupled solve. Rerun every geometry surviving the screening checks across six dates. Keep forcing and observation masks fixed. Check finite nonnegative tracer and relative transport residual below 1e-6. Reject any supported conductivity RMSE loss above 5 percent on any of seven intervals, fewer wins against holding for all or excluded gauges, or higher mean or median paired percentage RMSE on whole or week two. Use 24 or more readings and compare all 43 stations. Require no discharge RMSE loss above 5 percent at the four sites or more than 15 minutes worse median reversal timing. No tuning to failed windows."
+  ],
+  "results": [
+    "With mapped drag and inertia, median discharge RMSE fell from 220.30 to 172.56 m³/s. Reversal error fell from 5.52 to 4.57 minutes. All six net-volume errors fell.",
+    "The full correction won 17 of 21 QUAL cases but raised mean matched RMSE by 5.24 µS/cm. September Bacon Island error rose 16.47%. Static and one-step variants also missed broad checks."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "A closed-path adjustment preserves storage while preventing the rest of the free surface from responding.",
+  "prediction": "More wins did not compensate for larger losses and one fewer win against holding.",
+  "decision": "Reject the projections and test the physical path in the full momentum solver.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject the projections and test the physical path in the full momentum solver."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/threemile-steady-head-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "loop_pressure.py",
+      "path": "tools/validation/bay_hybrid_20261228/loop_pressure.py"
+    },
+    {
+      "label": "steady_head.py",
+      "path": "tools/validation/bay_hybrid_20261228/steady_head.py"
+    },
+    {
+      "label": "signed_transport.py",
+      "path": "tools/validation/bay_hybrid_20261228/signed_transport.py"
+    },
+    {
+      "label": "steady-signed.json",
+      "path": "tools/validation/bay_hybrid_20261228/steady-signed.json"
+    },
+    {
+      "label": "watersteady-effects.json",
+      "path": "tools/validation/bay_hybrid_20261228/watersteady-effects.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "water.md",
+      "path": "tools/validation/bay_hybrid_20261228/water.md"
+    },
+    {
+      "label": "solver-builds.json",
+      "path": "tools/validation/bay_hybrid_20261228/solver-builds.json"
+    }
+  ]
+}

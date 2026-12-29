@@ -1,0 +1,341 @@
+{
+  "oct": {
+    "start": "2026-10-08",
+    "end": "2026-10-24",
+    "issue": 1791763200,
+    "scored_until": 1792195200,
+    "units": "m/s",
+    "files": {
+      "second/01302020.json": "5680b1b1586af9615fcfb9ea6a6f081d90eec5a2b24d39660ed61cf5e04735cf",
+      "second/01358000.json": "392d8e44ad9a4790ed930da295ebefc767d406858830289f9173c0e5a08d527b",
+      "second/01378500.json": "22111fca06b1948e449cce6a430840bff02ac52dacc4bb8e0fae9d2abb3ee073",
+      "second/01389500.json": "c245c3b9eaaa9e8f056145b0505b7dc3199c10450222bfcdf285bfc5316b9d0c",
+      "second/01391500.json": "3d685b549465905f1086541e489244442bbe022733ebdce49ac1b2ec9d0d6779",
+      "second/01403060.json": "ec43a04fb72bbaa8d28f6be657881ecb98fccc7d20ba1bdf76a30025702927a2",
+      "second/8516945.json": "c37daa7df0406ead3e366ca35327d957f11bbd5f88214c9b71617e32fe47c31b",
+      "second/8531680.json": "10a838c0be28949d7713e25b83d046810d03c6518a8c8d46ce7f1c5c7cfffe87",
+      "second/n06010.json": "d4e4c99964518922eb850afff3ad1a89762219404dd2dc51b508ad36a2026895",
+      "second/n07010.json": "8677c9a98e2a78f0764677dcb682f236164b8014a6d1af1804dc06a6d28e29cd"
+    },
+    "sites": {
+      "n06010": {
+        "metadata": {
+          "channel": "kill-van-kull",
+          "old": 7,
+          "matched": 9,
+          "nearest": "kill-van-kull",
+          "nearest_point": 9,
+          "bin": 4,
+          "ebb": 75.0,
+          "depth": 6.55
+        },
+        "fit": {
+          "pairs": 575,
+          "applied": true,
+          "issue": 1791763200,
+          "raw_delay_minutes": -11.187931611274376,
+          "delay_minutes": -11.187931611274376,
+          "model_amplitude": 1.0205695509890025,
+          "observed_amplitude": 0.5742823872277198,
+          "mean_removed": 0.0011171857708998022
+        },
+        "last_reading": [
+          1791763140,
+          -0.27462312205750783
+        ],
+        "scores": {
+          "raw": {
+            "pairs": 1440,
+            "bias": 0.11014206905618597,
+            "mae": 0.21060580695606715,
+            "rmse": 0.24978113196489687,
+            "sign_agreement": 0.8736111111111111,
+            "wrong_sign": 182,
+            "zero_pairs": 0,
+            "observed_events": 24,
+            "predicted_events": 20,
+            "matched": 20,
+            "missed": 4,
+            "extra": 0,
+            "median_signed_minutes": 1.8516056140263875,
+            "median_abs_minutes": 40.75349495410919
+          },
+          "adjusted": {
+            "pairs": 1440,
+            "bias": 0.11014206905618597,
+            "mae": 0.22820213319817037,
+            "rmse": 0.2722099936103841,
+            "sign_agreement": 0.8666666666666667,
+            "wrong_sign": 192,
+            "zero_pairs": 0,
+            "observed_events": 24,
+            "predicted_events": 20,
+            "matched": 20,
+            "missed": 4,
+            "extra": 0,
+            "median_signed_minutes": -11.78226900100708,
+            "median_abs_minutes": 30.666352518399556
+          },
+          "hold": {
+            "pairs": 1440,
+            "bias": -0.26190722295299235,
+            "mae": 0.4095132956226022,
+            "rmse": 0.4954813104850496,
+            "sign_agreement": 0.5055555555555555,
+            "wrong_sign": 712,
+            "zero_pairs": 0,
+            "observed_events": 24,
+            "predicted_events": 0,
+            "matched": 0,
+            "missed": 24,
+            "extra": 0,
+            "median_signed_minutes": null,
+            "median_abs_minutes": null
+          }
+        }
+      },
+      "n07010": {
+        "metadata": {
+          "channel": "newark-bay-south",
+          "old": 1,
+          "matched": 0,
+          "nearest": "shooters-bergen",
+          "nearest_point": 2,
+          "bin": 2,
+          "ebb": 200.0,
+          "depth": 4.6
+        },
+        "fit": {
+          "pairs": 575,
+          "applied": true,
+          "issue": 1791763200,
+          "raw_delay_minutes": -58.14217766961844,
+          "delay_minutes": -58.14217766961844,
+          "model_amplitude": 0.39491308232399935,
+          "observed_amplitude": 0.18345716387611366,
+          "mean_removed": 0.003301351250049035
+        },
+        "last_reading": [
+          1791762900,
+          -0.12883409885661384
+        ],
+        "scores": {
+          "raw": {
+            "pairs": 1440,
+            "bias": 0.09877559935144167,
+            "mae": 0.13357253202511338,
+            "rmse": 0.16893077624514768,
+            "sign_agreement": 0.7611111111111111,
+            "wrong_sign": 344,
+            "zero_pairs": 0,
+            "observed_events": 62,
+            "predicted_events": 21,
+            "matched": 19,
+            "missed": 43,
+            "extra": 2,
+            "median_signed_minutes": -3.110544800758362,
+            "median_abs_minutes": 15.95878450870514
+          },
+          "adjusted": {
+            "pairs": 1440,
+            "bias": 0.09877559935144167,
+            "mae": 0.16105277989267847,
+            "rmse": 0.1894701992527939,
+            "sign_agreement": 0.7395833333333334,
+            "wrong_sign": 375,
+            "zero_pairs": 0,
+            "observed_events": 62,
+            "predicted_events": 20,
+            "matched": 18,
+            "missed": 44,
+            "extra": 2,
+            "median_signed_minutes": -32.14797581831614,
+            "median_abs_minutes": 49.648865040143335
+          },
+          "hold": {
+            "pairs": 1440,
+            "bias": -0.05071907523488025,
+            "mae": 0.1517882723363082,
+            "rmse": 0.17539432357462015,
+            "sign_agreement": 0.5840277777777778,
+            "wrong_sign": 599,
+            "zero_pairs": 0,
+            "observed_events": 62,
+            "predicted_events": 0,
+            "matched": 0,
+            "missed": 62,
+            "extra": 0,
+            "median_signed_minutes": null,
+            "median_abs_minutes": null
+          }
+        }
+      }
+    }
+  },
+  "dec": {
+    "start": "2026-12-09",
+    "end": "2026-12-25",
+    "issue": 1797120000,
+    "scored_until": 1797552000,
+    "units": "m/s",
+    "files": {
+      "obs.sqlite": "954c2d25e9f7fe31a401d270675672d80f2494f1f25f722c8a25c7c99244a6ac",
+      "more/currentn06010_20261209.json": "ce0669f1ad1f53da1c87fd5d810bbd1a1fd83a040cd8d0e888c194ba7ce76124",
+      "more/currentn07010_20261209.json": "f61b1392226e5f5520cac66da290b73550513152a0608197e8a3f23cc73a9adc"
+    },
+    "sites": {
+      "n06010": {
+        "metadata": {
+          "channel": "kill-van-kull",
+          "old": 7,
+          "matched": 9,
+          "nearest": "kill-van-kull",
+          "nearest_point": 9,
+          "bin": 4,
+          "ebb": 75.0,
+          "depth": 6.55
+        },
+        "fit": {
+          "pairs": 575,
+          "applied": true,
+          "issue": 1797120000,
+          "raw_delay_minutes": 8.363174520818148,
+          "delay_minutes": 8.363174520818148,
+          "model_amplitude": 0.7345288370465828,
+          "observed_amplitude": 0.6188610902496786,
+          "mean_removed": -0.001435919637481818
+        },
+        "last_reading": [
+          1797119820,
+          -0.7016029114695175
+        ],
+        "scores": {
+          "raw": {
+            "pairs": 1440,
+            "bias": 0.10665933250372203,
+            "mae": 0.21287380009613072,
+            "rmse": 0.24741718330788112,
+            "sign_agreement": 0.8659722222222223,
+            "wrong_sign": 193,
+            "zero_pairs": 0,
+            "observed_events": 22,
+            "predicted_events": 23,
+            "matched": 20,
+            "missed": 2,
+            "extra": 3,
+            "median_signed_minutes": 12.408023750782013,
+            "median_abs_minutes": 37.87802227934202
+          },
+          "adjusted": {
+            "pairs": 1440,
+            "bias": 0.10665933250372203,
+            "mae": 0.2089347979699113,
+            "rmse": 0.2440847686328079,
+            "sign_agreement": 0.8673611111111111,
+            "wrong_sign": 191,
+            "zero_pairs": 0,
+            "observed_events": 22,
+            "predicted_events": 23,
+            "matched": 20,
+            "missed": 2,
+            "extra": 3,
+            "median_signed_minutes": 15.38912880619367,
+            "median_abs_minutes": 38.94085931777954
+          },
+          "hold": {
+            "pairs": 1440,
+            "bias": -0.68863261700609,
+            "mae": 0.6900129119521431,
+            "rmse": 0.7959455620043657,
+            "sign_agreement": 0.5097222222222222,
+            "wrong_sign": 706,
+            "zero_pairs": 0,
+            "observed_events": 22,
+            "predicted_events": 0,
+            "matched": 0,
+            "missed": 22,
+            "extra": 0,
+            "median_signed_minutes": null,
+            "median_abs_minutes": null
+          }
+        }
+      },
+      "n07010": {
+        "metadata": {
+          "channel": "newark-bay-south",
+          "old": 1,
+          "matched": 0,
+          "nearest": "shooters-bergen",
+          "nearest_point": 2,
+          "bin": 2,
+          "ebb": 200.0,
+          "depth": 4.6
+        },
+        "fit": {
+          "pairs": 575,
+          "applied": true,
+          "issue": 1797120000,
+          "raw_delay_minutes": -33.45097260137975,
+          "delay_minutes": -33.45097260137975,
+          "model_amplitude": 0.2910765424960097,
+          "observed_amplitude": 0.21690146501206695,
+          "mean_removed": 0.0023541079546970907
+        },
+        "last_reading": [
+          1797119760,
+          -0.25126682458759936
+        ],
+        "scores": {
+          "raw": {
+            "pairs": 1440,
+            "bias": 0.10922900608765036,
+            "mae": 0.12779628551456848,
+            "rmse": 0.15624490658265877,
+            "sign_agreement": 0.8083333333333333,
+            "wrong_sign": 276,
+            "zero_pairs": 0,
+            "observed_events": 34,
+            "predicted_events": 21,
+            "matched": 21,
+            "missed": 13,
+            "extra": 0,
+            "median_signed_minutes": 22.28440639972687,
+            "median_abs_minutes": 28.989758698145547
+          },
+          "adjusted": {
+            "pairs": 1440,
+            "bias": 0.10922900608765036,
+            "mae": 0.1291839453881845,
+            "rmse": 0.1527403920884868,
+            "sign_agreement": 0.8131944444444444,
+            "wrong_sign": 269,
+            "zero_pairs": 0,
+            "observed_events": 34,
+            "predicted_events": 23,
+            "matched": 21,
+            "missed": 13,
+            "extra": 2,
+            "median_signed_minutes": 9.373272037506103,
+            "median_abs_minutes": 33.30576910575231
+          },
+          "hold": {
+            "pairs": 1440,
+            "bias": -0.16397748134689077,
+            "mae": 0.23239281448007823,
+            "rmse": 0.25505653638445125,
+            "sign_agreement": 0.5826388888888889,
+            "wrong_sign": 601,
+            "zero_pairs": 0,
+            "observed_events": 34,
+            "predicted_events": 0,
+            "matched": 0,
+            "missed": 34,
+            "extra": 0,
+            "median_signed_minutes": null,
+            "median_abs_minutes": null
+          }
+        }
+      }
+    }
+  }
+}

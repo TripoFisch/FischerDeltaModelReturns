@@ -1,0 +1,96 @@
+{
+  "id": "delta-heat-balance-20261228",
+  "title": "Can the body of water itself set the response to a forecast heat wave?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Averaging two predictions through a five-day weather pulse passed all six initial checks.",
+  "question": "The seasonal anomaly memory combines slow hydrology and repeated weather. Counting both as air response could overstate the transfer.",
+  "method": [
+    "Fit next water departure from normal to its earlier departure and the corresponding same-day GEFS proxy anomaly in 2021 and 2022 only. Constrain both coefficients nonnegative and their sum at most one. Compare the effect of air alone added to the seasonal forecast, a coupled replacement retaining the earlier endpoint and hourly tidal cycle, and an equal blend of the coupled and seasonal predictions. Evaluate forcing through day five with free decay and through day fourteen. No local tuning after evaluation."
+  ],
+  "measured": [
+    "Apply the same six group and season gates as delta-forecast-air-change. Report tails, worst sites, support and the September diagnostic under the identical mask. Keep unsupported and flagged estimates unchanged."
+  ],
+  "results": [
+    "The five-day blend improved mean relative daily RMSE by 9.27%. The fourteen-day version improved it 11.37% but passed only four checks.",
+    "Using just the fitted equation for the evolving background passed three checks at each horizon. Adding only a pulse passed three with short forcing and none with continuous forcing."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "Constrained weights keep yesterday’s temperature and today’s weather from amplifying one another. These fitted relations do not identify a full thermodynamic budget.",
+  "prediction": "One out of twelve candidate responses met the fixed scheduled criteria.",
+  "decision": "Lock the five-day blend for the separate calendar. Do not change any forecast yet.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Lock the five-day blend for the separate calendar. Do not change any forecast yet."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-heat-balance-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "air_exchange.py",
+      "path": "tools/validation/bay_hybrid_20261228/air_exchange.py"
+    },
+    {
+      "label": "air-weights.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-weights.json"
+    },
+    {
+      "label": "air-exchange.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-exchange.json"
+    },
+    {
+      "label": "air-participation.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-participation.json"
+    },
+    {
+      "label": "air-choice.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-choice.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

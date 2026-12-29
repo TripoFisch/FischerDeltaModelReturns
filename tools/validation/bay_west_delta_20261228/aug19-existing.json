@@ -1,0 +1,64 @@
+{
+  "issue": 1787126400,
+  "gauges": [
+    {
+      "site": "LIB",
+      "channel": 404,
+      "hours": 25,
+      "observed": 140.92,
+      "model": 114.03565362361641,
+      "difference": 26.884346376383576,
+      "added": 426084595.24972373,
+      "limited": 3
+    },
+    {
+      "site": "MSD",
+      "channel": 6,
+      "hours": 25,
+      "observed": 475.58,
+      "model": 491.6591238139506,
+      "difference": -16.079123813950616,
+      "added": -84462589.89001337,
+      "limited": 0
+    },
+    {
+      "site": "SRH",
+      "channel": 417,
+      "hours": 25,
+      "observed": 129.56,
+      "model": 127.83334028049268,
+      "confirm": [
+        {
+          "site": "SDC",
+          "channel": 421,
+          "hours": 0,
+          "skipped": "insufficient or stale readings"
+        },
+        {
+          "site": "GSS",
+          "channel": 366,
+          "hours": 25,
+          "observed": 130.94,
+          "model": 127.66657878145242,
+          "difference": 3.2734212185475826
+        }
+      ],
+      "local_difference": 1.7266597195073246,
+      "skipped": "incomplete conductivity confirmation"
+    },
+    {
+      "site": "TRN",
+      "channel": 172,
+      "hours": 25,
+      "observed": 177.64,
+      "model": 115.60183603509651,
+      "difference": 62.038163964903475,
+      "added": 185894543.53301257,
+      "limited": 0
+    }
+  ],
+  "added": 527516548.8925781,
+  "unit": "uS/cm m3",
+  "residual": 3.2119968827167803e-08,
+  "minimum": 0.0
+}

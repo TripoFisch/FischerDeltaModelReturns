@@ -1,0 +1,105 @@
+{
+ "minimum": 0.0,
+ "residual": 6.853330482640242e-09,
+ "budget": {
+  "mass_start": 11719322572936.56,
+  "mass_end": 9403918827434.566,
+  "in": 128980644500221.12,
+  "out": 131296048326039.52,
+  "unaccounted": 80316.390625,
+  "substeps_most": 16
+ },
+ "initial": {
+  "river": {
+   "issue": 1793606400,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 0,
+     "skipped": "insufficient or stale readings"
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 373.16666666666663,
+     "model": 466.3146916468273,
+     "skipped": "incomplete set of split gauges"
+    }
+   ],
+   "added": 0.0,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1793606400,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 25,
+     "observed": 819.3525333333334,
+     "model": 979.3443871285434,
+     "difference": -159.99185379520998,
+     "added": -4472754529.51635,
+     "limited": 0
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 756.5633333333333,
+     "model": 945.7065114531505,
+     "difference": -189.1431781198172,
+     "added": -5611338933.868701,
+     "limited": 0
+    }
+   ],
+   "added": -10084093463.386719,
+   "unit": "uS/cm m3"
+  },
+  "retained": -1753472755.876913,
+  "bound": 0.0,
+  "meters": [
+   [
+    819.3525333333334,
+    979.3443871285434
+   ],
+   [
+    756.5633333333333,
+    945.7065114531506
+   ],
+   [
+    523.6666666666666,
+    606.4342227980745
+   ]
+  ],
+  "pool_before": 640.3481836629257,
+  "pool_after": 640.3481836629257,
+  "mismatch": -4.00543212890625e-05,
+  "fallback": {
+   "active": true,
+   "reports": [
+    {
+     "hours": 25,
+     "observed": 523.6666666666666,
+     "model": 606.4342227980746,
+     "difference": -67.05755613140802,
+     "raw": -82.76755613140801
+    },
+    {
+     "hours": 25,
+     "observed": 373.16666666666663,
+     "model": 466.3146916468273,
+     "difference": -81.9530249801607,
+     "raw": -93.1480249801607
+    }
+   ],
+   "added": -2340369806.3710938,
+   "n": 413,
+   "delta": -67.05755613140802
+  },
+  "ledger": 3.4136719266742695e-18
+ },
+ "max_change": 21.84674086776579
+}

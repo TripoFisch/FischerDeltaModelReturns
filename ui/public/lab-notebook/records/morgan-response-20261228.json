@@ -1,0 +1,88 @@
+{
+  "id": "morgan-response-20261228",
+  "title": "Does thermal memory follow the preceding river conditions?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "Learning thermal memory reduced continuous error but increased first-week category mistakes.",
+  "question": "Does estimating persistence help more than changing the initial anomaly?",
+  "method": [
+    "Keep the 72-hour amplitude. Fit a zero-intercept AR(1) to adjacent daily seasonal anomalies over the preceding 60 days at each issue and both reporting delays. Require 20 samples in a day and 20 consecutive pairs somewhere. Bound decay time at one to thirty days. Fall back to fourteen days on weak support."
+  ],
+  "measured": [
+    "Require no worse errors overall or in either week and no category losses at either delay with an actual gain. Count cases with over 5% loss, inspect seasons, lead and holding."
+  ],
+  "results": [
+    "At two hours the full RMSE fell from 0.9943 to 0.9711 degrees Celsius. At six hours it fell from 1.0025 to 0.9797.",
+    "Two starts at each delay required the existing fallback. The first-week category count failed at both delays."
+  ],
+  "limitations": [
+    "Same Morgan City 25 starts and as-of requirements as morgan-transfer. Effective thermal memory is not a measurement of travel time.",
+    "Historical daily anomalies can have gaps and revisions."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_tidal_reach_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "Effective memory can vary with the recent environment. It is not a measurement of residence time.",
+  "prediction": "An aggregate gain did not protect the categories.",
+  "decision": "Keep the fixed decay. Do not carry this estimate into Delta salt.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Keep the fixed decay. Do not carry this estimate into Delta salt."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_reach_20261228/morgan-response-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier joint-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/joint-scores.json"
+    },
+    {
+      "label": "morgan_response.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/morgan_response.py"
+    },
+    {
+      "label": "morgan-response.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/morgan-response.json"
+    },
+    {
+      "label": "morgan_transfer.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/morgan_transfer.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_reach.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/test_tidal_reach.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/matched.md"
+    }
+  ]
+}

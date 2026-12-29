@@ -1,0 +1,108 @@
+{
+  "id": "delta-ec-reliability-20261228",
+  "title": "Can the smallest worst-case change survive independent instrument assumptions?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "The smallest worst-case increase still depended on one input channel.",
+  "question": "A stable aggregate benefit alone could hide damage to a single short event.",
+  "method": [
+    "If a nominal candidate from delta-ec-parcel-average passes, use all 34 single-channel omissions and both one-cell location changes and both three percent calibration changes, one input channel at a time as in delta-ec-sensitivity. Use identical scoring rows. Allow early rejection on a failed family and identify incomplete families."
+  ],
+  "measured": [
+    "Require all perturbations to pass delta-ec-worst-instrument for local research use. Only consider replacing an already qualified method if it also reduces mean relative error and at least matches competitor and holding wins. No production or reserve run."
+  ],
+  "results": [
+    "Thirty-three of 34 omissions passed. Without channel 434 the mean matched error increased from 853.079 to 853.082 µS/cm. Week-two mean relative error at excluded stations rose 0.003%.",
+    "This omission still gave 97 wins against holding and lowered average relative error 0.157%. Both matched win counts were unchanged. Position and calibration families stopped after the omission failure."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "The tiny difference cannot identify a fault in the instrument. The predeclared condition required no increase.",
+  "prediction": "The apparent advantage was too fragile under this exclusion.",
+  "decision": "Reject quietmean under the registered rule. No change to the control.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject quietmean under the registered rule. No change to the control."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-ec-reliability-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "instrument_stress.py",
+      "path": "tools/validation/bay_hybrid_20261228/instrument_stress.py"
+    },
+    {
+      "label": "stress_check.py",
+      "path": "tools/validation/bay_hybrid_20261228/stress_check.py"
+    },
+    {
+      "label": "risk-stress-scope.json",
+      "path": "tools/validation/bay_hybrid_20261228/risk-stress-scope.json"
+    },
+    {
+      "label": "risk-robust-omit-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/risk-robust-omit-summary.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "days.md",
+      "path": "tools/validation/bay_hybrid_20261228/days.md"
+    },
+    {
+      "label": "holding.md",
+      "path": "tools/validation/bay_hybrid_20261228/holding.md"
+    },
+    {
+      "label": "salt.md",
+      "path": "tools/validation/bay_hybrid_20261228/salt.md"
+    },
+    {
+      "label": "paired_review.py",
+      "path": "tools/validation/bay_hybrid_20261228/paired_review.py"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "delta-survivor-reliability-20261228",
+  "title": "Can weighting the evidence once protect a variable point sample?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Both conservative corrections lost support when one input was withheld.",
+  "question": "Unweighted parcel averages failed one Mallard input test. Requiring agreement between half tides cost other matched wins.",
+  "method": [
+    "Use the original full tidal discrepancy and mean surviving response without a separate half-tide gate. Compare a multiplicative gain of signal squared over signal squared plus prior residual variance, and an additive rule subtracting a further prior residual standard deviation in amplitude after the original dead band. No site exceptions. Require the nominal joint rules of delta-salt-uncertain-footprint. Check each surviving trial first under low437, omit434, low434 and low117. Test the smaller nominal worst-case increase first on ties about eligibility."
+  ],
+  "measured": [
+    "Apply the unchanged delta-ec-reliability checks over all 170 tests to the first passing probe. Test on the same development data only. Any failed test or incomplete family forbids promotion. Keep the historical control if no candidate qualifies."
+  ],
+  "results": [
+    "The variance weight reduced mean relative error 0.321%. The uncertainty margin reduced it 0.234%. Their largest increases were 2.93% and 2.10%. Both won 97 comparisons with holding.",
+    "Both passed the three negative calibration probes. Omitting channel 434 reduced five-day wins from 14 to 13 for the variance weight. The margin increased the full matched mean RMSE from 853.07905 to 853.08001 µS/cm."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "Neither mechanism resolves an absent neighboring input. Very small sign changes need independent confirmation.",
+  "prediction": "The second failure is much smaller than credible field resolution. It still missed the registered non-increase rule.",
+  "decision": "Stop before the remaining input perturbations and retain the physical control.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Stop before the remaining input perturbations and retain the physical control."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-survivor-reliability-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "survivor.py",
+      "path": "tools/validation/bay_hybrid_20261228/survivor.py"
+    },
+    {
+      "label": "select_survivor.py",
+      "path": "tools/validation/bay_hybrid_20261228/select_survivor.py"
+    },
+    {
+      "label": "survivor-choice.json",
+      "path": "tools/validation/bay_hybrid_20261228/survivor-choice.json"
+    },
+    {
+      "label": "survivor-effects.json",
+      "path": "tools/validation/bay_hybrid_20261228/survivor-effects.json"
+    },
+    {
+      "label": "survivor-paired.json",
+      "path": "tools/validation/bay_hybrid_20261228/survivor-paired.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "days.md",
+      "path": "tools/validation/bay_hybrid_20261228/days.md"
+    },
+    {
+      "label": "holding.md",
+      "path": "tools/validation/bay_hybrid_20261228/holding.md"
+    },
+    {
+      "label": "probe434-fullmargin-robust-omit-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/probe434-fullmargin-robust-omit-summary.json"
+    },
+    {
+      "label": "probe434-fullgain-robust-omit-summary.json",
+      "path": "tools/validation/bay_hybrid_20261228/probe434-fullgain-robust-omit-summary.json"
+    }
+  ]
+}

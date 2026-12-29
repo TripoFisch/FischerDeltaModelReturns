@@ -1,0 +1,88 @@
+{
+  "id": "delta-air-daily-test-20261228",
+  "title": "Does retaining less weather influence as water turns over work on other dates?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Fading the weather adjustment improved the extra and full calendars in all six year and region groups.",
+  "question": "The immediate attenuation of the five-day blend passed both scheduled calendars. Their verification dates overlap other forecasts.",
+  "method": [
+    "Freeze the single relation seasonal plus memory raised to lead in days times the change from seasonal to half5. Use the earlier daily heat fit, calibration and station fallbacks. Evaluate daily means from eligible weather vintages on the remaining 362 origins. Include hold, solar and seasonal. Verify recovery against the original two schedules and report the development event separately. Publish the daily lead curves, means and worst stations for both new and combined starts. This adds no independent seasons."
+  ],
+  "measured": [
+    "Require all six group and year checks of delta-forecast-air-change separately for the remaining and combined dates. Preserve the exact rule for a zero day-14 tolerance. No live change."
+  ],
+  "results": [
+    "Across all 426 overlapping starts and 66,672 station-days, river RMSE fell from 1.028 to 0.971°C and interior RMSE from 0.904 to 0.847°C. Holding the last reading gave 1.404 and 1.202°C.",
+    "Day 14 improved from 1.236 to 1.208°C in rivers and 1.145 to 1.114°C inside the Delta. The largest adverse site change was 0.91% at Vernalis on the new dates in 2026. All 10,078 earlier station-days were reproduced."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "A five-day weather input retains a diminishing thermal effect. The test does not imply independent weather events or full heat exchange.",
+  "prediction": "All registered average, tail and maximum-site comparisons passed. Each calendar includes overlapping target dates.",
+  "decision": "Retain weather attenuation for local temperature research and require an independent implementation check before use.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Retain weather attenuation for local temperature research and require an independent implementation check before use."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-daily-test-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "air_everyday.py",
+      "path": "tools/validation/bay_hybrid_20261228/air_everyday.py"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    },
+    {
+      "label": "weather-daily.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-daily.json"
+    },
+    {
+      "label": "weather-choice.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-choice.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    }
+  ]
+}

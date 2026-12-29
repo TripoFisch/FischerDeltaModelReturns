@@ -1,0 +1,38 @@
+{
+  "arm": "both",
+  "case": "aug19",
+  "dutch": {
+    "issue": 1787126400,
+    "gauges": [
+      {
+        "site": "DSJ",
+        "channel": 274,
+        "hours": 24,
+        "skipped": "outside conductivity checks"
+      },
+      {
+        "site": "FAL",
+        "channel": 279,
+        "hours": 25,
+        "observed": 316.04,
+        "model": 120.89427794277209,
+        "difference": 195.14572205722794,
+        "added": 5590342683.54145,
+        "limited": 0
+      }
+    ],
+    "added": 5590342683.541992,
+    "unit": "uS/cm m3",
+    "extra_inventory": 0.0
+  },
+  "residual": 3.2122169603659344e-08,
+  "minimum": 0.0,
+  "budget": {
+    "mass_start": 4859110022014.791,
+    "mass_end": 5393460943155.828,
+    "in": 90379674632825.56,
+    "out": 89845323867769.69,
+    "unaccounted": 156085.15625,
+    "substeps_most": 16
+  }
+}

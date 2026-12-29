@@ -1,0 +1,88 @@
+{
+  "id": "delta-air-transfer-20261228",
+  "title": "Can a physically motivated weather response improve the other start dates?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The selected heat response improved every group average on the other dates but violated two safeguards.",
+  "question": "We have measured three weather mechanisms at the same 33 starts. Interleaved origins use different forecast vintages while overlapping some of the same weather events.",
+  "method": [
+    "Among the two original changes, four slower references and six earlier heat fits first prefer a method clearing every original delta-forecast-air-change rule. If more than one passes choose the smallest equal-weight mean of the six paired relative daily RMSE changes. If none passes, freeze the smallest mean as a diagnostic only. Record the input file digests, the chosen response and the original failures before evaluating the second set. Repeat all five lead intervals, tails, sensor support and prior tests with the unchanged inputs and forecasts on the new season dates."
+  ],
+  "measured": [
+    "Require every original and every transfer gate before research use. Count gains and losses regardless of qualification. No retuning and no claim of independent events or deployment."
+  ],
+  "results": [
+    "Whole-period and second-week RMSE and mean absolute error fell in all six groups. Four groups passed every rule.",
+    "The 2026 river day 14 error grew from 1.218 to 1.233°C. At Old River at Highway 4 the all-day error increased from 0.792 to 0.872°C, up 10.19%."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "Weather improved estimates of the shared background while the effect persisted too strongly in some cases.",
+  "prediction": "Good mean performance concealed two failures on a different calendar.",
+  "decision": "Do not promote this blend. Test delayed arrival and gradual decay as separate hypotheses.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Do not promote this blend. Test delayed arrival and gradual decay as separate hypotheses."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-transfer-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "weather_transfer.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_transfer.py"
+    },
+    {
+      "label": "air-choice.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-choice.json"
+    },
+    {
+      "label": "air-transfer.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-transfer.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

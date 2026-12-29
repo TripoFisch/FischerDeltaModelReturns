@@ -1,0 +1,176 @@
+{
+  "id": "continuous-delta-pins-20261228",
+  "title": "Can a continuous sampling station be confused with a nearby discrete site?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "The largest location disagreement appeared at Rio Vista. Middle River had a terrain conflict.",
+  "question": "Which conductivity comparisons change when sampling at the coordinates published for continuous monitoring?",
+  "method": [
+    "Compare current coordinates with the independently listed continuous EMM, RVB and OBI and agency alternatives for MDM, VCU and TSL, retaining the original longitude and latitude reference where applicable. Project along the same directed reach. Keep the nearest wrong-channel alternative visible as unsupported. Repeat every start. Inspect dynamic vertical support at Emmaton using the paired bank run and compare with the bank average. Report branch failures at all forecast intervals."
+  ],
+  "measured": [
+    "Do not move an intake based on a better fit. Archive per-site differences and require mapped wet support and a verified station identity before adopting any new position. Catalog changes after issue are diagnostics only."
+  ],
+  "results": [
+    "Moving the modeled Rio Vista sample 247.5 m along the same channel increased conductivity error on every start. Middle River moved 16.5 m. Its reported pin lay above modeled water at all 8,048 times, while the agency pin stayed submerged. Five of six scores improved slightly.",
+    "The Threemile alternative worsened all five eligible starts. At Bacon Island and Victoria Canal the changed sampling distances had very small effects."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 84ed5c45). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These six development dates have been examined before. Apparent gains are descriptive. Sensor locations and provisional readings have uncertainty. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for the six starts and matching hashes. Recheck the saved comparisons in matched.md. Full numerical runs require the original private packages. The production runner is unnecessary."
+  ],
+  "physics": "The pin, intake and terrain pixel may represent different places. Equivalent mean stage omits local water slope.",
+  "prediction": "Catalog coordinates alone provide no dependable gain.",
+  "decision": "Keep the current positions. Verify deployment metadata before adopting any coordinate. Flag the Middle River pin for field review.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed the registered checks on the research guest. Keep the current positions. Verify deployment metadata before adopting any coordinate. Flag the Middle River pin for field review."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_slough_physics_20261228/continuous-delta-pins-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_slough_physics_20261228/README.md"
+    },
+    {
+      "label": "aug19-along.json",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-along.json"
+    },
+    {
+      "label": "aug19-positions.json",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-positions.json"
+    },
+    {
+      "label": "aug19-positions.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-positions.npz"
+    },
+    {
+      "label": "depth_score.py",
+      "path": "tools/validation/bay_slough_physics_20261228/depth_score.py"
+    },
+    {
+      "label": "field_position_notes.md",
+      "path": "tools/validation/bay_slough_physics_20261228/field_position_notes.md"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_slough_physics_20261228/matched.md"
+    },
+    {
+      "label": "nov02-along.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-along.json"
+    },
+    {
+      "label": "nov02-positions.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-positions.json"
+    },
+    {
+      "label": "nov02-positions.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-positions.npz"
+    },
+    {
+      "label": "nov19-along.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-along.json"
+    },
+    {
+      "label": "nov19-positions.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-positions.json"
+    },
+    {
+      "label": "nov19-positions.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-positions.npz"
+    },
+    {
+      "label": "oct03-along.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-along.json"
+    },
+    {
+      "label": "oct03-positions.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-positions.json"
+    },
+    {
+      "label": "oct03-positions.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-positions.npz"
+    },
+    {
+      "label": "oct18-along.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-along.json"
+    },
+    {
+      "label": "oct18-positions.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-positions.json"
+    },
+    {
+      "label": "oct18-positions.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-positions.npz"
+    },
+    {
+      "label": "pin-effects.json",
+      "path": "tools/validation/bay_slough_physics_20261228/pin-effects.json"
+    },
+    {
+      "label": "pin-scores.json",
+      "path": "tools/validation/bay_slough_physics_20261228/pin-scores.json"
+    },
+    {
+      "label": "pins.json",
+      "path": "tools/validation/bay_slough_physics_20261228/pins.json"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_slough_physics_20261228/receipts.json"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_slough_physics_20261228/reproduce.md"
+    },
+    {
+      "label": "sensor.py",
+      "path": "tools/validation/bay_slough_physics_20261228/sensor.py"
+    },
+    {
+      "label": "sep03-along.json",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-along.json"
+    },
+    {
+      "label": "sep03-positions.json",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-positions.json"
+    },
+    {
+      "label": "sep03-positions.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-positions.npz"
+    },
+    {
+      "label": "tables.py",
+      "path": "tools/validation/bay_slough_physics_20261228/tables.py"
+    },
+    {
+      "label": "test_slough.py",
+      "path": "tools/validation/bay_slough_physics_20261228/test_slough.py"
+    }
+  ]
+}

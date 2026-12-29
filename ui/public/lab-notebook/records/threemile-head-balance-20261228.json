@@ -1,0 +1,108 @@
+{
+  "id": "threemile-head-balance-20261228",
+  "title": "Does the solver preserve a steady energy profile through changes in area?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "The two alternate momentum formulas exactly balanced a synthetic steady water surface at constant total head.",
+  "question": "The hydraulic equations average wetted area at multiple sections. Can that average leave a force at a constant total head?",
+  "method": [
+    "Derive a gradient based on mean velocity times discharge difference plus averaged storage area times the change in kinetic head. Compare original momentum flux on synthetic converging and widening sections at equal discharge and equal total head. Check soundness with reversed orientation, constant area and finite differences of both endpoint Jacobians. Include both slow and fast solver implementations."
+  ],
+  "measured": [
+    "Require zero steady residual in the inviscid idealized case to roundoff, agreement on constant section, and relative Jacobian error below 1e-6 on smooth wet samples. Keep as a separate smooth-flow approximation because it trades flux conservation for better variable-section balance."
+  ],
+  "results": [
+    "For unequal endpoint areas, using storage-weighted hydrostatic force with the native momentum flux left a residual even at constant discharge and total head. Both alternatives removed it to roundoff.",
+    "Both reversed orientations and constant-area identities passed. Independent finite differences verified the four endpoint derivatives. All 146 isolated pressure-build tests passed."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "One method changes advection and the other the pressure quadrature. The identity applies to wet, smooth, inviscid flow.",
+  "prediction": "Analytic balance alone cannot establish accuracy on real tides.",
+  "decision": "Retain the two checks for comparative experiments only.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Retain the two checks for comparative experiments only."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/threemile-head-balance-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "pressure_kernel.rs",
+      "path": "tools/validation/bay_hybrid_20261228/pressure_kernel.rs"
+    },
+    {
+      "label": "pressure_build.py",
+      "path": "tools/validation/bay_hybrid_20261228/pressure_build.py"
+    },
+    {
+      "label": "pressure_trial.py",
+      "path": "tools/validation/bay_hybrid_20261228/pressure_trial.py"
+    },
+    {
+      "label": "pressure-checks.json",
+      "path": "tools/validation/bay_hybrid_20261228/pressure-checks.json"
+    },
+    {
+      "label": "pressure-signed.json",
+      "path": "tools/validation/bay_hybrid_20261228/pressure-signed.json"
+    },
+    {
+      "label": "waterpressure-effects.json",
+      "path": "tools/validation/bay_hybrid_20261228/waterpressure-effects.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "water.md",
+      "path": "tools/validation/bay_hybrid_20261228/water.md"
+    },
+    {
+      "label": "solver-builds.json",
+      "path": "tools/validation/bay_hybrid_20261228/solver-builds.json"
+    }
+  ]
+}

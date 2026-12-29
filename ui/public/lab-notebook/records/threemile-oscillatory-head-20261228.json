@@ -1,0 +1,104 @@
+{
+  "id": "threemile-oscillatory-head-20261228",
+  "title": "Can unsteady resistance vanish in steady flow?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "Removing a moving background from the pressure loss still affected net transport.",
+  "question": "A sea-tide correction improved local currents but retained a mean circulation. Can we retain the mapped loss only during acceleration and deceleration?",
+  "method": [
+    "Compute signed friction head from full velocities. Subtract a causal exponential low pass of the signed velocity product using the M2 inverse angular frequency as its response time. Test zero lag-response memory in the projected circulation, then carry circulation inertia, then include extra mapped acceleration. Initialize with the prior tidal day and use earlier values alone for the filter. Keep the unaltered water supply and the original storage geometry."
+  ],
+  "measured": [
+    "Repeat threemile-steady-head, including four improved signed volumes, lower discharge RMSE and lower QUAL mean with no lost wins, direction, closure and all-site screens. Check exact zero forcing for a constant velocity. No adoption without an online, coupled test. Rerun every geometry surviving the screening checks across six dates. Keep forcing and observation masks fixed. Check finite nonnegative tracer and relative transport residual below 1e-6. Reject any supported conductivity RMSE loss above 5 percent on any of seven intervals, fewer wins against holding for all or excluded gauges, or higher mean or median paired percentage RMSE on whole or week two. Use 24 or more readings and compare all 43 stations. Require no discharge RMSE loss above 5 percent at the four sites or more than 15 minutes worse median reversal timing. No tuning to failed windows."
+  ],
+  "results": [
+    "Carrying the circulation reduced median discharge RMSE to 195.83 m³/s, won 17 QUAL comparisons and 97 against holding, but worsened all six signed-volume errors.",
+    "A single step improved one volume. Adding mapped inertia improved none and the largest full-period salt loss reached 6.47%."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 8d4000f2). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These development windows have been examined before. Sensor locations and provisional readings carry uncertainty. Historical forcing can include reconstructed values. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for run order and input hashes. See matched.md for station support. Full hydraulic and transport reruns need the original private packages."
+  ],
+  "physics": "Filtering head does not remove the slow component of the resulting current when resistance varies over a tide.",
+  "prediction": "No method cleared the combined transport and station screens.",
+  "decision": "Reject the three unsteady loss models.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject the three unsteady loss models."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/threemile-oscillatory-head-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "impedance.py",
+      "path": "tools/validation/bay_hybrid_20261228/impedance.py"
+    },
+    {
+      "label": "impedance_check.py",
+      "path": "tools/validation/bay_hybrid_20261228/impedance_check.py"
+    },
+    {
+      "label": "impedance-results.json",
+      "path": "tools/validation/bay_hybrid_20261228/impedance-results.json"
+    },
+    {
+      "label": "impedance-signed.json",
+      "path": "tools/validation/bay_hybrid_20261228/impedance-signed.json"
+    },
+    {
+      "label": "waterimpedance-effects.json",
+      "path": "tools/validation/bay_hybrid_20261228/waterimpedance-effects.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_hybrid_20261228/matched.md"
+    },
+    {
+      "label": "common_screen.py",
+      "path": "tools/validation/bay_hybrid_20261228/common_screen.py"
+    },
+    {
+      "label": "water.md",
+      "path": "tools/validation/bay_hybrid_20261228/water.md"
+    },
+    {
+      "label": "solver-builds.json",
+      "path": "tools/validation/bay_hybrid_20261228/solver-builds.json"
+    }
+  ]
+}

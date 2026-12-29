@@ -1,0 +1,83 @@
+{
+  "id": "rotterdam-transfer-20261228",
+  "title": "Can a salt profile tell us where to sample inside a channel?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "A continuous salt profile slightly reduced deep error but delayed some Rotterdam peaks.",
+  "question": "Does preserving layer averages while reconstructing the local sensor value improve the Dutch wedge?",
+  "method": [
+    "Replay Lekhaven aug25, jan25, pia, oct, autumn and feb22nl in scorecard_20261225/eighteenth/evidence. Use the observed upper, middle and lower levels and fixed tide windows. Reconstruct the three cell means in cumulative wet area with a monotonized central minmod slope, factor two, bounded faces and constant exterior cells. Preserve each cell inventory. Keep original sampling if any layer is at most 1 mm. Score matched depths and deep minus upper differences, principal lunar tide and deep peaks."
+  ],
+  "measured": [
+    "Require lower pooled deep RMSE and peak MAE, no worse peak timing or absolute peak bias, no over 5% RMSE loss at any depth or contrast in any period. Reject failures before transfer."
+  ],
+  "results": [
+    "Across six periods, lower RMSE fell from 492.37 to 492.17 mg/L. Peak timing MAE increased from 83.42 to 83.56 minutes over 73 events."
+  ],
+  "limitations": [
+    "Data are development replays. Use no future information for corrections. Preserve earlier hidden windows. Leave operational forecasts alone. A pass qualifies a method for a separate Bay experiment only. Never transplant fitted coefficients or claim issued forecast skill.",
+    "The timing difference amounts to one ten-minute interval across the events."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_tidal_reach_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "Reconstruction preserves layer inventories but cannot add missing salt.",
+  "prediction": "Timing missed the stated requirement.",
+  "decision": "Do not transfer the static profile. Test short-lived entrainment and a sharp front separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Do not transfer the static profile. Test short-lived entrainment and a sharp front separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam-transfer-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier joint-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/joint-scores.json"
+    },
+    {
+      "label": "rotterdam_transfer.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam_transfer.py"
+    },
+    {
+      "label": "rotterdam-transfer.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/rotterdam-transfer.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_reach.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/test_tidal_reach.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/matched.md"
+    }
+  ]
+}

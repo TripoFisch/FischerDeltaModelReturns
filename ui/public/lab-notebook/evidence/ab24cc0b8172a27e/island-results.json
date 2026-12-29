@@ -1,0 +1,3836 @@
+{
+ "easttest": {
+  "flow": {
+   "106": {
+    "timing_min": [
+     15.68126147488753,
+     15.656572925051053
+    ],
+    "abs_amp": [
+     22.76619984704149,
+     22.72404566017397
+    ],
+    "rmse": [
+     56.51819646865799,
+     56.54426190029306
+    ],
+    "wins": 0,
+    "worst": 0.0006510055244541846,
+    "safe": true
+   },
+   "144": {
+    "timing_min": [
+     25.943075830737747,
+     25.959720222155255
+    ],
+    "abs_amp": [
+     128.88534917445668,
+     128.91258618636735
+    ],
+    "rmse": [
+     135.10184844219873,
+     135.12592534773887
+    ],
+    "wins": 0,
+    "worst": 0.00024133497031919582,
+    "safe": true
+   },
+   "310": {
+    "timing_min": [
+     5.5210200399160385,
+     5.551413736740749
+    ],
+    "abs_amp": [
+     249.60109760891714,
+     249.09362710221473
+    ],
+    "rmse": [
+     220.29714722149959,
+     220.00690860563196
+    ],
+    "wins": 6,
+    "worst": -0.0009820262586746065,
+    "safe": true
+   },
+   "430": {
+    "timing_min": [
+     27.576078206300735,
+     27.473708099126817
+    ],
+    "abs_amp": [
+     44.8265190776774,
+     45.74641727574931
+    ],
+    "rmse": [
+     636.0445598425338,
+     633.4672964696088
+    ],
+    "wins": 6,
+    "worst": -0.003313105913765102,
+    "safe": true
+   }
+  },
+  "water": true,
+  "endpoints": true,
+  "valveminimumshut": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 111,
+     "worse": 122,
+     "median": 1.6576726269646007e-06,
+     "mean": -0.0014810120028737096,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.03533016277846312
+     ],
+     "losses": [],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 26,
+     "worse": 22,
+     "median": -9.537708013989619e-05,
+     "mean": -7.66554362376775e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0015066697998894994
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 112,
+     "worse": 117,
+     "median": 1.6717004475770787e-06,
+     "mean": -0.0006500267479876275,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06597333812082627
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.055664387639216585
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06597333812082627
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 20,
+     "median": -3.824939222605081e-05,
+     "mean": -3.983921905296252e-05,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.0010819148929787701
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 118,
+     "worse": 112,
+     "median": -6.469934600117542e-07,
+     "mean": -0.0015070570010263427,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.054712031687235936
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.054712031687235936
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 21,
+     "median": -0.0001136331257823428,
+     "mean": -5.437887259124879e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0010030258597559503
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 115,
+     "worse": 118,
+     "median": 1.6101320158269598e-06,
+     "mean": -0.0024672090899059813,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.030575074866898085
+     ],
+     "losses": [],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 29,
+     "worse": 19,
+     "median": -9.012546685121427e-05,
+     "mean": -5.865351072128104e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.001942648270007311
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 130,
+     "worse": 103,
+     "median": -1.1366512645732814e-05,
+     "mean": -0.0014224645623799083,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.007980840618930049
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 29,
+     "worse": 19,
+     "median": -4.0478868121617216e-05,
+     "mean": 7.016793402904128e-06,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.003346019078574137
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 124,
+     "worse": 109,
+     "median": -2.924947980739716e-06,
+     "mean": -0.0015225290700676304,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.01019131560285363
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 29,
+     "worse": 19,
+     "median": -6.218411326670736e-05,
+     "mean": -4.474054340473773e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.002628512677521809
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 114,
+     "better": 121,
+     "worse": 99,
+     "median": -2.2328144723741628e-05,
+     "mean": -0.0009505528793320768,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.028011130287847283
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 28,
+     "worse": 16,
+     "median": -0.00011841762235536635,
+     "mean": 5.457645634223873e-05,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.003915305851174636
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 4,
+   "median": [
+    -0.05391800974097205,
+    -0.055758893945137
+   ],
+   "second": -0.057968449317520876,
+   "site": true,
+   "qual": true
+  },
+  "prior": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 111,
+     "worse": 121,
+     "median": 1.2498592506626854e-06,
+     "mean": -0.0014763591193325818,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.035330260089578076
+     ],
+     "losses": [],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 26,
+     "worse": 22,
+     "median": -0.00010793451071928792,
+     "mean": -7.731100771038592e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0015064493020194964
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 112,
+     "worse": 117,
+     "median": 1.6539974893036792e-06,
+     "mean": -0.0006506643854184839,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06597334802505293
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.055664454537386485
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06597334802505293
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 20,
+     "median": -3.827338271017665e-05,
+     "mean": -4.046491492933067e-05,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.001081827649009655
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 117,
+     "worse": 113,
+     "median": -6.256665301464589e-07,
+     "mean": -0.0015077636529743572,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.054712018962856726
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.054712018962856726
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 21,
+     "median": -0.00011385209056078915,
+     "mean": -5.477804368817863e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0010030081623209615
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 114,
+     "worse": 119,
+     "median": 2.226454943939013e-06,
+     "mean": -0.0024677888941471485,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.03057515192766053
+     ],
+     "losses": [],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 29,
+     "worse": 19,
+     "median": -9.910683721869903e-05,
+     "mean": -5.8651584978052785e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0019424916296798477
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 129,
+     "worse": 104,
+     "median": -1.1422545513982383e-05,
+     "mean": -0.0013722733902461562,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.007980763991102598
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 29,
+     "worse": 19,
+     "median": -4.080717018308905e-05,
+     "mean": 4.851971963398942e-06,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.003344764481239856
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 123,
+     "worse": 110,
+     "median": -2.6678583123463457e-06,
+     "mean": -0.001502920693378062,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.010191499884283922
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 29,
+     "worse": 19,
+     "median": -6.405669490460131e-05,
+     "mean": -4.6054894706113054e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0026279136903134275
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 114,
+     "better": 120,
+     "worse": 100,
+     "median": -2.2146487026196127e-05,
+     "mean": -0.0008372919529312895,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.02801632262492844
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 28,
+     "worse": 16,
+     "median": -0.00011827578361486484,
+     "mean": 5.2296168522385e-05,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.003913998088031987
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 4,
+   "median": [
+    -0.05391801362064341,
+    -0.05575894857368552
+   ],
+   "second": -0.057968428772772085,
+   "site": true,
+   "qual": true
+  },
+  "passed": false
+ },
+ "northtest": {
+  "flow": {
+   "106": {
+    "timing_min": [
+     15.68126147488753,
+     15.666327331463496
+    ],
+    "abs_amp": [
+     22.76619984704149,
+     22.758094986474603
+    ],
+    "rmse": [
+     56.51819646865799,
+     56.55900064478343
+    ],
+    "wins": 0,
+    "worst": 0.0009615180426767456,
+    "safe": true
+   },
+   "144": {
+    "timing_min": [
+     25.943075830737747,
+     25.964498137434322
+    ],
+    "abs_amp": [
+     128.88534917445668,
+     128.89265047862443
+    ],
+    "rmse": [
+     135.10184844219873,
+     135.11967167690457
+    ],
+    "wins": 0,
+    "worst": 0.00018932671009519453,
+    "safe": true
+   },
+   "310": {
+    "timing_min": [
+     5.5210200399160385,
+     5.5840149750312165
+    ],
+    "abs_amp": [
+     249.60109760891714,
+     249.42947431241777
+    ],
+    "rmse": [
+     220.29714722149959,
+     220.19443613017432
+    ],
+    "wins": 6,
+    "worst": -0.00031226522007710145,
+    "safe": true
+   },
+   "430": {
+    "timing_min": [
+     27.576078206300735,
+     27.459769240021707
+    ],
+    "abs_amp": [
+     44.8265190776774,
+     44.49055500113582
+    ],
+    "rmse": [
+     636.0445598425338,
+     633.2754771493576
+    ],
+    "wins": 6,
+    "worst": -0.003211814671884028,
+    "safe": true
+   }
+  },
+  "water": true,
+  "endpoints": true,
+  "valveminimumshut": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 146,
+     "worse": 87,
+     "median": -2.1275316159383052e-05,
+     "mean": -0.0003160346243204265,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.053365384729208286
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.053365384729208286
+      ]
+     ],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 34,
+     "worse": 14,
+     "median": -0.00021149061371905295,
+     "mean": -0.00040394654202165333,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0013407186866671796
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 130,
+     "worse": 99,
+     "median": -7.953842280865514e-06,
+     "mean": 0.0003608426984220349,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06529914495830136
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.061996652081361944
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06529914495830136
+      ],
+      [
+       "sep03",
+       "Cache Slough at Liberty Island",
+       0.05498554346060119
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 30,
+     "worse": 17,
+     "median": -0.00010377932278052908,
+     "mean": -0.00014122432387513772,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.001923900454246832
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 140,
+     "worse": 90,
+     "median": -1.452227826578532e-05,
+     "mean": -5.0981342970290635e-05,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.0640154934884432
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.05906998568553421
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.0640154934884432
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 33,
+     "worse": 15,
+     "median": -0.00023407083018989216,
+     "mean": -0.0002825012485298261,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0014679074442293472
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 142,
+     "worse": 91,
+     "median": -1.4827749263638049e-05,
+     "mean": -0.0005395403080238782,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.05081524843691139
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.05081524843691139
+      ]
+     ],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 36,
+     "worse": 12,
+     "median": -0.00026620803048250745,
+     "mean": -0.00035695640619804353,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0030052033828697733
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 156,
+     "worse": 77,
+     "median": -6.150640469307609e-05,
+     "mean": -0.0003491856735178834,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.03726744303417561
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 37,
+     "worse": 11,
+     "median": -0.0003738079277458479,
+     "mean": -0.0005568159956354162,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0036671914679755452
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 152,
+     "worse": 81,
+     "median": -4.385327188012136e-05,
+     "mean": -0.00038888794511298454,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.041623020857245674
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 36,
+     "worse": 12,
+     "median": -0.0003356949984494107,
+     "mean": -0.0005198261552295337,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0026202821381920874
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 113,
+     "better": 139,
+     "worse": 81,
+     "median": -7.163673309400917e-05,
+     "mean": -0.00022817100339846605,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.03298249131434792
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 33,
+     "worse": 11,
+     "median": -0.00041335398759241175,
+     "mean": -0.0005516299898638226,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.005410948127013584
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 3,
+   "median": [
+    -0.00743699926138669,
+    -0.006546428412369798
+   ],
+   "second": 0.0024798853170908686,
+   "site": false,
+   "qual": false
+  },
+  "prior": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 147,
+     "worse": 86,
+     "median": -2.2367705418325954e-05,
+     "mean": -0.00031137957675758584,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.053365483735461294
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.053365483735461294
+      ]
+     ],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 34,
+     "worse": 14,
+     "median": -0.00021072902107977534,
+     "mean": -0.00040460280126704035,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0013404982253339948
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 132,
+     "worse": 97,
+     "median": -7.400739723848092e-06,
+     "mean": 0.00036020493322787186,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06529915485626392
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.06199671938081175
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06529915485626392
+      ],
+      [
+       "sep03",
+       "Cache Slough at Liberty Island",
+       0.05498559572157983
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 30,
+     "worse": 17,
+     "median": -0.0001035640632850172,
+     "mean": -0.0001418502054669726,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.0019238131368989441
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 141,
+     "worse": 89,
+     "median": -1.5416853910259867e-05,
+     "mean": -5.1688150976340523e-05,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06401548065182408
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.059069887461217885
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06401548065182408
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 33,
+     "worse": 15,
+     "median": -0.0002342629151448754,
+     "mean": -0.0002829006124158429,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0014679815732824072
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 142,
+     "worse": 91,
+     "median": -1.7147626672139786e-05,
+     "mean": -0.0005401203977659922,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.050815327011123214
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.050815327011123214
+      ]
+     ],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 36,
+     "worse": 12,
+     "median": -0.0002646483967093308,
+     "mean": -0.00035695543941073837,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.003005399082305844
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 155,
+     "worse": 78,
+     "median": -6.836593174689371e-05,
+     "mean": -0.00029834628621578843,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.037267744354156196
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 37,
+     "worse": 11,
+     "median": -0.00037277542546293674,
+     "mean": -0.0005589818769533634,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0036659364690429966
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 154,
+     "worse": 79,
+     "median": -4.677052902642246e-05,
+     "mean": -0.00036916811447061854,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.041623210872520154
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 36,
+     "worse": 12,
+     "median": -0.00033641732580798334,
+     "mean": -0.0005211417126964076,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.002619683155900769
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 113,
+     "better": 139,
+     "worse": 81,
+     "median": -6.546529945463845e-05,
+     "mean": -0.00011423061256464485,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.03298287816053025
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 33,
+     "worse": 11,
+     "median": -0.0004143337536192314,
+     "mean": -0.0005539107076739345,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.005409638415553352
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 3,
+   "median": [
+    -0.007437047040603606,
+    -0.006546016015114786
+   ],
+   "second": 0.002479754501468312,
+   "site": false,
+   "qual": false
+  },
+  "passed": false
+ },
+ "bothtest": {
+  "flow": {
+   "106": {
+    "timing_min": [
+     15.68126147488753,
+     15.643357975284257
+    ],
+    "abs_amp": [
+     22.76619984704149,
+     22.715355429632197
+    ],
+    "rmse": [
+     56.51819646865799,
+     56.584931830228356
+    ],
+    "wins": 0,
+    "worst": 0.0016024706889641305,
+    "safe": true
+   },
+   "144": {
+    "timing_min": [
+     25.943075830737747,
+     25.981149385372795
+    ],
+    "abs_amp": [
+     128.88534917445668,
+     128.9204809620446
+    ],
+    "rmse": [
+     135.10184844219873,
+     135.14343526697962
+    ],
+    "wins": 0,
+    "worst": 0.0004259362510772302,
+    "safe": true
+   },
+   "310": {
+    "timing_min": [
+     5.5210200399160385,
+     5.615330931544303
+    ],
+    "abs_amp": [
+     249.60109760891714,
+     248.91149425026668
+    ],
+    "rmse": [
+     220.29714722149959,
+     219.89672758045384
+    ],
+    "wins": 6,
+    "worst": -0.0014720217538862768,
+    "safe": true
+   },
+   "430": {
+    "timing_min": [
+     27.576078206300735,
+     27.357560914754867
+    ],
+    "abs_amp": [
+     44.8265190776774,
+     45.46430056989266
+    ],
+    "rmse": [
+     636.0445598425338,
+     630.7046675052161
+    ],
+    "wins": 6,
+    "worst": -0.00653443027893863,
+    "safe": true
+   }
+  },
+  "water": true,
+  "endpoints": true,
+  "valveminimumshut": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 133,
+     "worse": 100,
+     "median": -1.736229282378546e-05,
+     "mean": -0.0017003142653501393,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.09160502310599203
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.09160502310599203
+      ]
+     ],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 33,
+     "worse": 15,
+     "median": -0.00033483136313677803,
+     "mean": -0.0004740233120179437,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.002694645556863258
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 120,
+     "worse": 109,
+     "median": -6.380052053636991e-06,
+     "mean": -0.00030607219995056913,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.13112239562158526
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.11268244394089214
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.13112239562158526
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 20,
+     "median": -0.00016508394653411251,
+     "mean": -0.00018171444704934348,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.0028606747627168967
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 133,
+     "worse": 97,
+     "median": -1.183560229395968e-05,
+     "mean": -0.0013574465342325254,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.12041904338137972
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.10207978910614438
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.12041904338137972
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 32,
+     "worse": 16,
+     "median": -0.0004193534019523917,
+     "mean": -0.00033623051712407845,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0019171977383200286
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 131,
+     "worse": 102,
+     "median": -1.4518987136421585e-05,
+     "mean": -0.0028805881347669605,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.08497403304974535
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.08497403304974535
+      ]
+     ],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 33,
+     "worse": 15,
+     "median": -0.0003643931416010167,
+     "mean": -0.0004163599929057318,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0036659744600202283
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 147,
+     "worse": 86,
+     "median": -8.643854320007468e-05,
+     "mean": -0.0017213614876270744,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.04024439097577856
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 36,
+     "worse": 12,
+     "median": -0.00047548786111300026,
+     "mean": -0.000539229697397254,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.006717542904139756
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 148,
+     "worse": 85,
+     "median": -7.328400368597191e-05,
+     "mean": -0.0018224486129216361,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.056255069407456185
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.056255069407456185
+      ]
+     ],
+     "safe": false
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 37,
+     "worse": 11,
+     "median": -0.0004180143842145029,
+     "mean": -0.0005550046286782044,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.004997000620081975
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 114,
+     "better": 140,
+     "worse": 80,
+     "median": -0.00012227882844226265,
+     "mean": -0.0012023430607086508,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.060147590176785545
+     ],
+     "losses": [
+      [
+       "nov02",
+       "Cache Slough at Liberty Island",
+       0.060147590176785545
+      ]
+     ],
+     "safe": false
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 35,
+     "worse": 9,
+     "median": -0.0005887391843264237,
+     "mean": -0.00048690541836310424,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.009045213936357446
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 4,
+   "median": [
+    -0.04958611984842298,
+    -0.052526509018734235
+   ],
+   "second": -0.05234045325208625,
+   "site": true,
+   "qual": false
+  },
+  "prior": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 136,
+     "worse": 97,
+     "median": -1.961400417200108e-05,
+     "mean": -0.0016956577961592851,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.09160512570640464
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.09160512570640464
+      ]
+     ],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 34,
+     "worse": 14,
+     "median": -0.0003363177713256306,
+     "mean": -0.0004746799425650895,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0026944247974412037
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 120,
+     "worse": 109,
+     "median": -5.826948626145248e-06,
+     "mean": -0.000306710580701821,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.13112240613112822
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.11268251445233503
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.13112240613112822
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 20,
+     "median": -0.00016486870023637266,
+     "mean": -0.0001823409068407509,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.002860587363729427
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 133,
+     "worse": 97,
+     "median": -1.1825138324230955e-05,
+     "mean": -0.0013581537757596778,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.12041902986429036
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.10207968689284848
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.12041902986429036
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 32,
+     "worse": 16,
+     "median": -0.0004194892725936032,
+     "mean": -0.0003366301730267766,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.001917271900629735
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 131,
+     "worse": 102,
+     "median": -1.5559757969087775e-05,
+     "mean": -0.002881169197974092,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.08497411417816408
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.08497411417816408
+      ]
+     ],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 34,
+     "worse": 14,
+     "median": -0.00036026079931496876,
+     "mean": -0.0004163598984757249,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0036661702883813803
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 146,
+     "worse": 87,
+     "median": -9.30750412241445e-05,
+     "mean": -0.0016709801004537814,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.0402446931605447
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 36,
+     "worse": 12,
+     "median": -0.00047252835452164365,
+     "mean": -0.0005413962123003967,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.006716284091006814
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 147,
+     "worse": 86,
+     "median": -6.622068946205125e-05,
+     "mean": -0.0018027963706065556,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.05625526209194271
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.05625526209194271
+      ]
+     ],
+     "safe": false
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 37,
+     "worse": 11,
+     "median": -0.0004172753979371728,
+     "mean": -0.0005563207379879444,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0049964002178988914
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 114,
+     "better": 140,
+     "worse": 80,
+     "median": -0.00011800211514047861,
+     "mean": -0.0010889972945290628,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.060152944830525946
+     ],
+     "losses": [
+      [
+       "nov02",
+       "Cache Slough at Liberty Island",
+       0.060152944830525946
+      ]
+     ],
+     "safe": false
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 35,
+     "worse": 9,
+     "median": -0.0005910078218891775,
+     "mean": -0.0004891868800519346,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.009043899490674268
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 4,
+   "median": [
+    -0.049586121920108306,
+    -0.05252656021744734
+   ],
+   "second": -0.0523404313010572,
+   "site": true,
+   "qual": false
+  },
+  "passed": false
+ },
+ "easttestslow": {
+  "flow": {
+   "106": {
+    "timing_min": [
+     15.68126147488753,
+     15.656572925051053
+    ],
+    "abs_amp": [
+     22.76619984704149,
+     22.72404566017397
+    ],
+    "rmse": [
+     56.51819646865799,
+     56.54426190029306
+    ],
+    "wins": 0,
+    "worst": 0.0006510055244541846,
+    "safe": true
+   },
+   "144": {
+    "timing_min": [
+     25.943075830737747,
+     25.959720222155255
+    ],
+    "abs_amp": [
+     128.88534917445668,
+     128.91258618636735
+    ],
+    "rmse": [
+     135.10184844219873,
+     135.12592534773887
+    ],
+    "wins": 0,
+    "worst": 0.00024133497031919582,
+    "safe": true
+   },
+   "310": {
+    "timing_min": [
+     5.5210200399160385,
+     5.551413736740749
+    ],
+    "abs_amp": [
+     249.60109760891714,
+     249.09362710221473
+    ],
+    "rmse": [
+     220.29714722149959,
+     220.00690860563196
+    ],
+    "wins": 6,
+    "worst": -0.0009820262586746065,
+    "safe": true
+   },
+   "430": {
+    "timing_min": [
+     27.576078206300735,
+     27.473708099126817
+    ],
+    "abs_amp": [
+     44.8265190776774,
+     45.74641727574931
+    ],
+    "rmse": [
+     636.0445598425338,
+     633.4672964696088
+    ],
+    "wins": 6,
+    "worst": -0.003313105913765102,
+    "safe": true
+   }
+  },
+  "water": true,
+  "endpoints": true,
+  "valveminimumshut": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 112,
+     "worse": 121,
+     "median": 1.5980867354133661e-06,
+     "mean": -0.0015731158096140834,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.028774680189752405
+     ],
+     "losses": [],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 26,
+     "worse": 22,
+     "median": -9.516263300885815e-05,
+     "mean": -7.496329492015493e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0014864773688199205
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 112,
+     "worse": 117,
+     "median": 1.6717004475770787e-06,
+     "mean": -0.0006712075217343422,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06431813348339126
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.055006698499041204
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06431813348339126
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 20,
+     "median": -3.824939222605081e-05,
+     "mean": -3.983926637960252e-05,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.0010819148929791496
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 118,
+     "worse": 112,
+     "median": -6.469934600117542e-07,
+     "mean": -0.0016216906204948665,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.04850604122982383
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 21,
+     "median": -0.00011363309152171466,
+     "mean": -5.436586465698968e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0010029737625706474
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 117,
+     "worse": 116,
+     "median": -2.3329781338404517e-07,
+     "mean": -0.0026380322390390184,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.02227045098380691
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 29,
+     "worse": 19,
+     "median": -9.02012444475744e-05,
+     "mean": -5.768400944109209e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.001930266432175485
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 127,
+     "worse": 106,
+     "median": -6.745421566846977e-06,
+     "mean": -0.00152733353396817,
+     "worst": [
+      "sep03",
+      "Sacramento R at Rio Vista Bridge",
+      0.0033416416895648013
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 27,
+     "worse": 21,
+     "median": -1.8417579942705092e-05,
+     "mean": 7.953397892366114e-06,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.003213692314498103
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 124,
+     "worse": 109,
+     "median": -2.924947980739716e-06,
+     "mean": -0.0016350366789203267,
+     "worst": [
+      "nov19",
+      "Sacramento R at Rio Vista Bridge",
+      0.007630101693996483
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 29,
+     "worse": 19,
+     "median": -5.600335117900247e-05,
+     "mean": -4.334305531809322e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.002565140406599464
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 114,
+     "better": 120,
+     "worse": 100,
+     "median": -1.7746264944118303e-05,
+     "mean": -0.0010844875973924537,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.01994741620165845
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 28,
+     "worse": 16,
+     "median": -0.0001222305876381369,
+     "mean": 4.8931904979672746e-05,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.0036126569712579145
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 5,
+   "median": [
+    -0.059689932300615756,
+    -0.061999009066703414
+   ],
+   "second": -0.06463794499010483,
+   "site": true,
+   "qual": true
+  },
+  "prior": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 112,
+     "worse": 120,
+     "median": 1.1642392655072692e-06,
+     "mean": -0.001568462918268455,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.02877477688471481
+     ],
+     "losses": [],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 26,
+     "worse": 22,
+     "median": -0.00010496554659594347,
+     "mean": -7.561886252920693e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0014862568753956074
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 112,
+     "worse": 117,
+     "median": 1.6539974893036792e-06,
+     "mean": -0.0006718451595690095,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06431814337223898
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.0550067653555329
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06431814337223898
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 20,
+     "median": -3.827338271017665e-05,
+     "mean": -4.046496225597066e-05,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.0010818276490100346
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 117,
+     "worse": 113,
+     "median": -6.256665301464589e-07,
+     "mean": -0.0016223972680927143,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.048506028580315656
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 21,
+     "median": -0.00011385205630017276,
+     "mean": -5.4765035770078985e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0010029560651365794
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 116,
+     "worse": 117,
+     "median": 1.7080149039171706e-07,
+     "mean": -0.002638612029387857,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.022270527423595046
+     ],
+     "losses": [],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 29,
+     "worse": 19,
+     "median": -9.917541036569963e-05,
+     "mean": -5.768208196405501e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0019301097937837566
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 127,
+     "worse": 106,
+     "median": -8.082993716887083e-06,
+     "mean": -0.0014771423598262884,
+     "worst": [
+      "sep03",
+      "Sacramento R at Rio Vista Bridge",
+      0.003341295708680909
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 27,
+     "worse": 21,
+     "median": -1.8725454849585576e-05,
+     "mean": 5.788605405809818e-06,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.003212437882626985
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 123,
+     "worse": 110,
+     "median": -2.6678582254633836e-06,
+     "mean": -0.0016154282925818437,
+     "worst": [
+      "nov19",
+      "Sacramento R at Rio Vista Bridge",
+      0.007630308217747799
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 29,
+     "worse": 19,
+     "median": -5.785502846929403e-05,
+     "mean": -4.465739702528242e-05,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0025645414572507473
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 114,
+     "better": 119,
+     "worse": 101,
+     "median": -1.867798734260761e-05,
+     "mean": -0.0009712267604875762,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.019952567810073905
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 28,
+     "worse": 16,
+     "median": -0.00012259833822093644,
+     "mean": 4.665164472604842e-05,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.0036113496023647083
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 5,
+   "median": [
+    -0.05968993621423768,
+    -0.06199906342490402
+   ],
+   "second": -0.06463770549360365,
+   "site": true,
+   "qual": true
+  },
+  "passed": false
+ },
+ "northtestslow": {
+  "flow": {
+   "106": {
+    "timing_min": [
+     15.68126147488753,
+     15.666327331463496
+    ],
+    "abs_amp": [
+     22.76619984704149,
+     22.758094986474603
+    ],
+    "rmse": [
+     56.51819646865799,
+     56.55900064478343
+    ],
+    "wins": 0,
+    "worst": 0.0009615180426767456,
+    "safe": true
+   },
+   "144": {
+    "timing_min": [
+     25.943075830737747,
+     25.964498137434322
+    ],
+    "abs_amp": [
+     128.88534917445668,
+     128.89265047862443
+    ],
+    "rmse": [
+     135.10184844219873,
+     135.11967167690457
+    ],
+    "wins": 0,
+    "worst": 0.00018932671009519453,
+    "safe": true
+   },
+   "310": {
+    "timing_min": [
+     5.5210200399160385,
+     5.5840149750312165
+    ],
+    "abs_amp": [
+     249.60109760891714,
+     249.42947431241777
+    ],
+    "rmse": [
+     220.29714722149959,
+     220.19443613017432
+    ],
+    "wins": 6,
+    "worst": -0.00031226522007710145,
+    "safe": true
+   },
+   "430": {
+    "timing_min": [
+     27.576078206300735,
+     27.459769240021707
+    ],
+    "abs_amp": [
+     44.8265190776774,
+     44.49055500113582
+    ],
+    "rmse": [
+     636.0445598425338,
+     633.2754771493576
+    ],
+    "wins": 6,
+    "worst": -0.003211814671884028,
+    "safe": true
+   }
+  },
+  "water": true,
+  "endpoints": true,
+  "valveminimumshut": {
+   "broad": true,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 148,
+     "worse": 85,
+     "median": -2.3687316447676553e-05,
+     "mean": -0.0004095104935314244,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.047178886496897894
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 35,
+     "worse": 13,
+     "median": -0.0002101458223363651,
+     "mean": -0.0004021232695704295,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0013204198442678255
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 129,
+     "worse": 100,
+     "median": -7.315644562391558e-06,
+     "mean": 0.0003429846640935619,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06371317278615712
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.06132073322381811
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06371317278615712
+      ],
+      [
+       "sep03",
+       "Cache Slough at Liberty Island",
+       0.0529241408704449
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 30,
+     "worse": 17,
+     "median": -0.00010377932278052908,
+     "mean": -0.00014122438895269155,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.0019239004542472113
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 140,
+     "worse": 90,
+     "median": -1.467392734632228e-05,
+     "mean": -0.00015370717912438847,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.058044162891849126
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.05354692914932106
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.058044162891849126
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 33,
+     "worse": 15,
+     "median": -0.0002340761404982335,
+     "mean": -0.000282481073697843,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0014678924319215213
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 142,
+     "worse": 91,
+     "median": -1.4827749263638049e-05,
+     "mean": -0.0007096053985769977,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.04294787123787733
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 36,
+     "worse": 12,
+     "median": -0.0002667487448706476,
+     "mean": -0.0003560636192317229,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.002993808247853801
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 156,
+     "worse": 77,
+     "median": -6.795950613832016e-05,
+     "mean": -0.0004581117947210256,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.029555840956141825
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 37,
+     "worse": 11,
+     "median": -0.00036979454273573965,
+     "mean": -0.0005558791186811909,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.00353454319496571
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 152,
+     "worse": 81,
+     "median": -4.378013491605013e-05,
+     "mean": -0.0005092670209727394,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.033679279484353945
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 36,
+     "worse": 12,
+     "median": -0.00033543037554015524,
+     "mean": -0.0005182906597777742,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0025566062789071625
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 113,
+     "better": 142,
+     "worse": 78,
+     "median": -8.202136821175947e-05,
+     "mean": -0.00036563650954213854,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.02547116143431133
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 34,
+     "worse": 10,
+     "median": -0.00040277652452478746,
+     "mean": -0.000556625436142048,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.005110402950226261
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 3,
+   "median": [
+    -0.011924252172900218,
+    -0.012302032400961449
+   ],
+   "second": -0.004250452653948411,
+   "site": false,
+   "qual": false
+  },
+  "prior": {
+   "broad": true,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 149,
+     "worse": 84,
+     "median": -2.307566350490682e-05,
+     "mean": -0.00040485543939767333,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.047178984921679344
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 35,
+     "worse": 13,
+     "median": -0.00020938011056425296,
+     "mean": -0.0004027795253035441,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0013201993874037588
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 131,
+     "worse": 98,
+     "median": -7.2841643559987095e-06,
+     "mean": 0.00034234689855372393,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.06371318266938403
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.06132080048043448
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.06371318266938403
+      ],
+      [
+       "sep03",
+       "Cache Slough at Liberty Island",
+       0.05292419302930752
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 30,
+     "worse": 17,
+     "median": -0.0001035640632850172,
+     "mean": -0.0001418502705445264,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.0019238131368993236
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 141,
+     "worse": 89,
+     "median": -1.5568503011401836e-05,
+     "mean": -0.00015441398304095092,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.05804415012727003
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.05354683143724515
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.05804415012727003
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 33,
+     "worse": 15,
+     "median": -0.00023426822545335725,
+     "mean": -0.00028288043759797007,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.00146796656097347
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 142,
+     "worse": 91,
+     "median": -1.7147573259363302e-05,
+     "mean": -0.0007101854759937752,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.042947949223809755
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 36,
+     "worse": 12,
+     "median": -0.0002651891099967756,
+     "mean": -0.00035606265073010986,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.002994003945066532
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 155,
+     "worse": 78,
+     "median": -8.774847077231791e-05,
+     "mean": -0.00040727240638721335,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.02955614003594819
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 37,
+     "worse": 11,
+     "median": -0.0003687620360589256,
+     "mean": -0.0005580449750235255,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0035332883618983428
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 154,
+     "worse": 79,
+     "median": -4.677052902642246e-05,
+     "mean": -0.0004895471822072251,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.03367946805051279
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 36,
+     "worse": 12,
+     "median": -0.0003361527031606208,
+     "mean": -0.0005196062084860392,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0025560073346568776
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 113,
+     "better": 142,
+     "worse": 78,
+     "median": -7.856359190671312e-05,
+     "mean": -0.00025169619990673416,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.02547154546754251
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 34,
+     "worse": 10,
+     "median": -0.0004037562889350301,
+     "mean": -0.0005589061255658106,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.0051090936302750556
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 3,
+   "median": [
+    -0.011924299737438138,
+    -0.01230162220284553
+   ],
+   "second": -0.004250582661730673,
+   "site": false,
+   "qual": false
+  },
+  "passed": false
+ },
+ "bothtestslow": {
+  "flow": {
+   "106": {
+    "timing_min": [
+     15.68126147488753,
+     15.643357975284257
+    ],
+    "abs_amp": [
+     22.76619984704149,
+     22.715355429632197
+    ],
+    "rmse": [
+     56.51819646865799,
+     56.584931830228356
+    ],
+    "wins": 0,
+    "worst": 0.0016024706889641305,
+    "safe": true
+   },
+   "144": {
+    "timing_min": [
+     25.943075830737747,
+     25.981149385372795
+    ],
+    "abs_amp": [
+     128.88534917445668,
+     128.9204809620446
+    ],
+    "rmse": [
+     135.10184844219873,
+     135.14343526697962
+    ],
+    "wins": 0,
+    "worst": 0.0004259362510772302,
+    "safe": true
+   },
+   "310": {
+    "timing_min": [
+     5.5210200399160385,
+     5.615330931544303
+    ],
+    "abs_amp": [
+     249.60109760891714,
+     248.91149425026668
+    ],
+    "rmse": [
+     220.29714722149959,
+     219.89672758045384
+    ],
+    "wins": 6,
+    "worst": -0.0014720217538862768,
+    "safe": true
+   },
+   "430": {
+    "timing_min": [
+     27.576078206300735,
+     27.357560914754867
+    ],
+    "abs_amp": [
+     44.8265190776774,
+     45.46430056989266
+    ],
+    "rmse": [
+     636.0445598425338,
+     630.7046675052161
+    ],
+    "wins": 6,
+    "worst": -0.00653443027893863,
+    "safe": true
+   }
+  },
+  "water": true,
+  "endpoints": true,
+  "valveminimumshut": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 133,
+     "worse": 100,
+     "median": -1.736229282875409e-05,
+     "mean": -0.0017929434268562265,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.08489580311351892
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.08489580311351892
+      ]
+     ],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 33,
+     "worse": 15,
+     "median": -0.00033722361828105775,
+     "mean": -0.0004722072725296027,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.002674441328247935
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 120,
+     "worse": 109,
+     "median": -6.380052053636991e-06,
+     "mean": -0.0003286477410651597,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.1294542921236745
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.1120310823157265
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.1294542921236745
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 20,
+     "median": -0.00016508394653411251,
+     "mean": -0.00018171448784799014,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.002860674762717403
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 134,
+     "worse": 96,
+     "median": -1.2630928722267594e-05,
+     "mean": -0.0014767636906387203,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.11415795812051552
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.09651143981897814
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.11415795812051552
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 32,
+     "worse": 16,
+     "median": -0.00041929428703597947,
+     "mean": -0.0003362142917929673,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0019171831925910334
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 131,
+     "worse": 102,
+     "median": -1.4518987136421585e-05,
+     "mean": -0.0030503563768120405,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.07644219252656856
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.07644219252656856
+      ]
+     ],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 33,
+     "worse": 15,
+     "median": -0.00036395393919761245,
+     "mean": -0.0004153162629652158,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0036546395370864295
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 147,
+     "worse": 86,
+     "median": -8.50934364436707e-05,
+     "mean": -0.001825569623974097,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.031428048175759234
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 36,
+     "worse": 12,
+     "median": -0.00047768877117279537,
+     "mean": -0.0005380026756808663,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.006585055583650362
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 148,
+     "worse": 85,
+     "median": -7.327261226475201e-05,
+     "mean": -0.0019336363940545605,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.04737076380172264
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 37,
+     "worse": 11,
+     "median": -0.0004240877106188469,
+     "mean": -0.000553390005258409,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.004933643447606849
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 114,
+     "better": 140,
+     "worse": 80,
+     "median": -0.00012227882844226265,
+     "mean": -0.0013334928394408978,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.052287580168006484
+     ],
+     "losses": [
+      [
+       "nov02",
+       "Cache Slough at Liberty Island",
+       0.052287580168006484
+      ]
+     ],
+     "safe": false
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 35,
+     "worse": 9,
+     "median": -0.0005933688020594219,
+     "mean": -0.0004923004190209335,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.008739936029313722
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 4,
+   "median": [
+    -0.05528168875484679,
+    -0.05867187168353111
+   ],
+   "second": -0.05971473842600766,
+   "site": true,
+   "qual": false
+  },
+  "prior": {
+   "broad": false,
+   "bands": {
+    "whole-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 96,
+     "new": 96,
+     "better": 136,
+     "worse": 97,
+     "median": -1.96140041769697e-05,
+     "mean": -0.0017882869510795066,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.08489590508332913
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.08489590508332913
+      ]
+     ],
+     "safe": false
+    },
+    "whole-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 34,
+     "worse": 14,
+     "median": -0.00033892014845770754,
+     "mean": -0.00047286389921114247,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.002674220573274168
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d1-2-all": {
+     "pairs": 229,
+     "hold": 229,
+     "control": 65,
+     "new": 65,
+     "better": 120,
+     "worse": 109,
+     "median": -5.826948626145248e-06,
+     "mean": -0.00032928612237681726,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.1294543026177187
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.11203115278589217
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.1294543026177187
+      ]
+     ],
+     "safe": false
+    },
+    "d1-2-held": {
+     "pairs": 47,
+     "hold": 47,
+     "control": 20,
+     "new": 20,
+     "better": 27,
+     "worse": 20,
+     "median": -0.00016486870023637266,
+     "mean": -0.00018234094763939758,
+     "worst": [
+      "sep03",
+      "Old R at Bacon Island",
+      0.0028605873637299333
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d3-5-all": {
+     "pairs": 230,
+     "hold": 230,
+     "control": 88,
+     "new": 89,
+     "better": 134,
+     "worse": 96,
+     "median": -1.2644307852915787e-05,
+     "mean": -0.001477470927962752,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.11415794467896187
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Sacramento R at Rio Vista Bridge",
+       0.09651133812212337
+      ],
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.11415794467896187
+      ]
+     ],
+     "safe": false
+    },
+    "d3-5-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 20,
+     "new": 20,
+     "better": 32,
+     "worse": 16,
+     "median": -0.0004194301576941968,
+     "mean": -0.0003366139477113056,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0019172573548996632
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d6-10-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 131,
+     "worse": 102,
+     "median": -1.5559757969087775e-05,
+     "mean": -0.0030509374279246017,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.07644227301702297
+     ],
+     "losses": [
+      [
+       "aug19",
+       "Cache Slough at Liberty Island",
+       0.07644227301702297
+      ]
+     ],
+     "safe": false
+    },
+    "d6-10-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 26,
+     "new": 26,
+     "better": 34,
+     "worse": 14,
+     "median": -0.00035982159747774097,
+     "mean": -0.0004153161667828408,
+     "worst": [
+      "sep03",
+      "San Joaquin R at Prisoners Point",
+      0.0036548353632359894
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 105,
+     "new": 105,
+     "better": 146,
+     "worse": 87,
+     "median": -9.297631770962925e-05,
+     "mean": -0.0017751882367513143,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.03142834779943059
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d11-14-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 22,
+     "new": 22,
+     "better": 36,
+     "worse": 12,
+     "median": -0.0004747292753136184,
+     "mean": -0.0005401691617509391,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.0065837969361813445
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-all": {
+     "pairs": 233,
+     "hold": 231,
+     "control": 104,
+     "new": 104,
+     "better": 147,
+     "worse": 86,
+     "median": -6.622068946205125e-05,
+     "mean": -0.001913984143714158,
+     "worst": [
+      "aug19",
+      "Cache Slough at Liberty Island",
+      0.04737095486551365
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "week2-held": {
+     "pairs": 48,
+     "hold": 48,
+     "control": 23,
+     "new": 23,
+     "better": 37,
+     "worse": 11,
+     "median": -0.00042334871360111357,
+     "mean": -0.0005547061050289603,
+     "worst": [
+      "aug19",
+      "San Joaquin R at Prisoners Point",
+      0.004933043083274411
+     ],
+     "losses": [],
+     "safe": true
+    },
+    "d14-all": {
+     "pairs": 220,
+     "hold": 218,
+     "control": 113,
+     "new": 114,
+     "better": 140,
+     "worse": 80,
+     "median": -0.00011790479014187694,
+     "mean": -0.0012201471689978665,
+     "worst": [
+      "nov02",
+      "Cache Slough at Liberty Island",
+      0.05229289512196133
+     ],
+     "losses": [
+      [
+       "nov02",
+       "Cache Slough at Liberty Island",
+       0.05229289512196133
+      ]
+     ],
+     "safe": false
+    },
+    "d14-held": {
+     "pairs": 44,
+     "hold": 44,
+     "control": 22,
+     "new": 22,
+     "better": 35,
+     "worse": 9,
+     "median": -0.000593302968156486,
+     "mean": -0.000494581853812378,
+     "worst": [
+      "aug19",
+      "Old R at Bacon Island",
+      0.008738621981304723
+     ],
+     "losses": [],
+     "safe": true
+    }
+   },
+   "safe": false,
+   "wins": 4,
+   "median": [
+    -0.05528169087610629,
+    -0.0586719226509303
+   ],
+   "second": -0.059714716715591754,
+   "site": true,
+   "qual": false
+  },
+  "passed": false
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "freeport-independent-sensors-20261228",
+  "title": "Did both banks at Freeport cool by fifteen degrees?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Two other Freeport series did not show the sharp cooling.",
+  "question": "A constant low value extends from before the July 15 issue into verification. Is it present in another public measurement channel?",
+  "method": [
+    "Retrieve only public USGS water temperature at station 11447650 for July 13–17, 2026 UTC. Keep each individual monitoring series, provisional status, flags and times separate. Compare common timestamps with CDEC FPT and the two inputs LIS and VER and downstream RVB. Include differences on the 17 low hours and all other common hours. Do not assume independence of CDEC and the USGS pump stand. No model input from this retrieval."
+  ],
+  "measured": [
+    "Distinguish full support from daily summaries and partial records. Require simultaneous coverage and measurement metadata to attribute the event. Leave any unresolved source in the existing score and keep all new observations diagnostic."
+  ],
+  "results": [
+    "At the 17 common hours the USGS East Fender record stayed between 21.3 and 21.6°C. The Right Bank Pump stayed between 21.3 and 21.5°C.",
+    "The former record was approved and the latter provisional. Outside that interval the short comparison showed mean absolute differences of only 0.012°C and 0.042°C."
+  ],
+  "limitations": [
+    "Use Sturgeon 2.1.3 plus bay_thermal_year_20261227/annualheat.json and annualheat.npz and the fixed bay_seasonal_heat_20261228/summer.json control. Historical measurement cutoffs at 08 UTC daily July 1 through November 19, 2026. Only six interior and six inflow series. Require identical eligible dates, at least 18 matched hours per verification day and successful poison and control tests. Weather after issue and protected reserve data are unavailable to the methods. No matching DSM2 temperature series. Operational receipt support is inadequate. No deployment.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the temperature section in reproduce.md and the input hashes in receipts.json. The calibrated method is optional. Keep measurement-time evaluation separate from live operations."
+  ],
+  "physics": "The two USGS records contradict widespread cooling. Possible common telemetry or data paths mean we cannot assume independence.",
+  "prediction": "The comparison tests the observation stream without evaluating forecast skill.",
+  "decision": "Use the event to challenge forecast initialization. Do not erase observations or attribute a device failure.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Use the event to challenge forecast initialization. Do not erase observations or attribute a device failure."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/freeport-independent-sensors-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "freeport_source.py",
+      "path": "tools/validation/bay_hybrid_20261228/freeport_source.py"
+    },
+    {
+      "label": "freeport-check.json",
+      "path": "tools/validation/bay_hybrid_20261228/freeport-check.json"
+    },
+    {
+      "label": "freeport-series.json",
+      "path": "tools/validation/bay_hybrid_20261228/freeport-series.json"
+    },
+    {
+      "label": "freeport-continuous.json",
+      "path": "tools/validation/bay_hybrid_20261228/freeport-continuous.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    }
+  ]
+}

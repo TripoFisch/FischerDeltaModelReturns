@@ -1,0 +1,248 @@
+{
+  "id": "liberty-residence-20261228",
+  "title": "Does water that stays in the north change what flows out of Liberty Island?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta river hydraulics",
+  "status": "completed",
+  "summary": "A slowly mixing northern pocket improved five of six Cache Slough replays.",
+  "question": "Can a slowly mixing northern pocket change the salt signal at Cache Slough without changing the volume of water that moves on each tide?",
+  "method": [
+    "Use the north half of the mapped pool extent and its submerged terrain below the local mean lower low water reference as a fixed inventory. Leave the rest mobile. Split with equal salinity at issue and retain the original opening and hydraulic forcing. Sweep no parameters. Test symmetric exchange of the northern volume once per 25 days, once per five days, or exchange driven by the actual volume displaced on each five-minute step. Use exact two-box mixing, budget both masses and compare an unsplit control. The times are scenarios motivated by the CDFW management plan, not calibrations or observed rates. Gate as for liberty-release on the same data and require a majority of Cache Slough wins with lower median whole RMSE, MAE and second-week RMSE."
+  ],
+  "measured": [
+    "Reject any drawdown into the northern store, change in water, negative tracer, positive mass creation or zero response. A candidate with insufficient real opening data stays experimental. Use the 1e-6 whole-network mass tolerance and a 1e-12 local mixing tolerance. Rerun every geometry surviving the screening checks across six dates. Keep forcing and observation masks fixed. Check finite nonnegative tracer and relative transport residual below 1e-6. Reject any supported conductivity RMSE loss above 5 percent on any of seven intervals, fewer wins against holding for all or excluded gauges, or higher mean or median paired percentage RMSE on whole or week two. Use 24 or more readings and compare all 43 stations. Require no discharge RMSE loss above 5 percent at the four sites or more than 15 minutes worse median reversal timing. No tuning to failed windows."
+  ],
+  "results": [
+    "Separating 1.679 million m³ lowered median full-run conductivity error by 0.52% and second-week error by 0.67% in the 25-day case. October 3 lost 0.45%. The five-day case gained 0.25% overall at the site. A displacement-driven exchange won once.",
+    "Mean relative error across 233 pairs fell 0.0093% in the slow case. Among 48 pairs at sites excluded from initialization it rose 0.00016%. Holding wins stayed at 96 of 231."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the earlier guarded Delta restart (research_start.initialize, notebook manifest 84ed5c45). Use all six previous development starts in 2026, August 19, September 3, October 3 and 18 and November 2 at 08 UTC for 336 hours, November 19 at 12 UTC for 332. Use the same issue cutoff, physical clocks and eight stations excluded from the restart. Historical boundaries can be reconstructed after issue. No new real-time skill claims. Do not open the protected reserve. No production change.",
+    "These six development dates have been examined before. Apparent gains are descriptive. Sensor locations and provisional readings have uncertainty. No change was deployed."
+  ],
+  "reproduction": [
+    "Use reproduce.md and receipts.json for the six starts and matching hashes. Recheck the saved comparisons in matched.md. Full numerical runs require the original private packages. The production runner is unnecessary."
+  ],
+  "physics": "Two volumes exchanged tracer conservatively. Neither a northern boundary nor a mixing rate has been measured at this resolution.",
+  "prediction": "The tiny adverse change at excluded gauges fails the registered screen. Its physical significance is unproven.",
+  "decision": "Keep the method available for research. Request independent opening and residence evidence before any adoption.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed the registered checks on the research guest. Keep the method available for research. Request independent opening and residence evidence before any adoption."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_slough_physics_20261228/liberty-residence-plan.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "Control scores",
+      "path": "tools/validation/bay_tidal_reach_20261228/safestart-scores.json"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_slough_physics_20261228/README.md"
+    },
+    {
+      "label": "aug19-near.json",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-near.json"
+    },
+    {
+      "label": "aug19-near.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-near.npz"
+    },
+    {
+      "label": "aug19-pulse.json",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-pulse.json"
+    },
+    {
+      "label": "aug19-pulse.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-pulse.npz"
+    },
+    {
+      "label": "aug19-remote.json",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-remote.json"
+    },
+    {
+      "label": "aug19-remote.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/aug19-remote.npz"
+    },
+    {
+      "label": "cache_hypothesis.py",
+      "path": "tools/validation/bay_slough_physics_20261228/cache_hypothesis.py"
+    },
+    {
+      "label": "coverage.json",
+      "path": "tools/validation/bay_slough_physics_20261228/coverage.json"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_slough_physics_20261228/matched.md"
+    },
+    {
+      "label": "nov02-near.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-near.json"
+    },
+    {
+      "label": "nov02-near.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-near.npz"
+    },
+    {
+      "label": "nov02-pulse.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-pulse.json"
+    },
+    {
+      "label": "nov02-pulse.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-pulse.npz"
+    },
+    {
+      "label": "nov02-remote.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-remote.json"
+    },
+    {
+      "label": "nov02-remote.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/nov02-remote.npz"
+    },
+    {
+      "label": "nov19-near.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-near.json"
+    },
+    {
+      "label": "nov19-near.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-near.npz"
+    },
+    {
+      "label": "nov19-pulse.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-pulse.json"
+    },
+    {
+      "label": "nov19-pulse.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-pulse.npz"
+    },
+    {
+      "label": "nov19-remote.json",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-remote.json"
+    },
+    {
+      "label": "nov19-remote.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/nov19-remote.npz"
+    },
+    {
+      "label": "oct03-near.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-near.json"
+    },
+    {
+      "label": "oct03-near.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-near.npz"
+    },
+    {
+      "label": "oct03-pulse.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-pulse.json"
+    },
+    {
+      "label": "oct03-pulse.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-pulse.npz"
+    },
+    {
+      "label": "oct03-remote.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-remote.json"
+    },
+    {
+      "label": "oct03-remote.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/oct03-remote.npz"
+    },
+    {
+      "label": "oct18-near.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-near.json"
+    },
+    {
+      "label": "oct18-near.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-near.npz"
+    },
+    {
+      "label": "oct18-pulse.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-pulse.json"
+    },
+    {
+      "label": "oct18-pulse.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-pulse.npz"
+    },
+    {
+      "label": "oct18-remote.json",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-remote.json"
+    },
+    {
+      "label": "oct18-remote.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/oct18-remote.npz"
+    },
+    {
+      "label": "pocket.py",
+      "path": "tools/validation/bay_slough_physics_20261228/pocket.py"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_slough_physics_20261228/receipts.json"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_slough_physics_20261228/reproduce.md"
+    },
+    {
+      "label": "residence-effects.json",
+      "path": "tools/validation/bay_slough_physics_20261228/residence-effects.json"
+    },
+    {
+      "label": "residence-scores.json",
+      "path": "tools/validation/bay_slough_physics_20261228/residence-scores.json"
+    },
+    {
+      "label": "score_slough.py",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "sep03-near.json",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-near.json"
+    },
+    {
+      "label": "sep03-near.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-near.npz"
+    },
+    {
+      "label": "sep03-pulse.json",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-pulse.json"
+    },
+    {
+      "label": "sep03-pulse.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-pulse.npz"
+    },
+    {
+      "label": "sep03-remote.json",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-remote.json"
+    },
+    {
+      "label": "sep03-remote.npz",
+      "path": "tools/validation/bay_slough_physics_20261228/sep03-remote.npz"
+    },
+    {
+      "label": "tables.py",
+      "path": "tools/validation/bay_slough_physics_20261228/tables.py"
+    },
+    {
+      "label": "test_slough.py",
+      "path": "tools/validation/bay_slough_physics_20261228/test_slough.py"
+    }
+  ]
+}

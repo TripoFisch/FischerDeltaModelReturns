@@ -1,0 +1,202 @@
+"""Optional water-temperature forecast for a station with several prior seasons.
+
+This local research method blends a caller's solar forecast with a seasonal
+normal and a decaying temperature anomaly. Supply the same short-period
+forecast, without that solar increment, as 'cycles'. All series are in
+degrees Celsius and clocks are UTC seconds. Neither the live forecast nor
+fish alerts enable this automatically.
+
+A reading's measurement time and that version's arrival must both be at or
+before the cutoff. Historical evaluation without delivery records requires
+an explicit replay=True at calibration and use on two-column inputs.
+A timestamp for an earlier revision cannot certify its replacement. Keep source quality flags
+and pass only accepted measurements. Never replace verification readings.
+"""
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+
+import numpy as np
+
+_HOUR = 3600
+_DAY = 24 * _HOUR
+_EPOCH = datetime(2000, 1, 1, 8, tzinfo=UTC).timestamp()
+
+
+def _hour(t: int) -> int:
+    if not np.isfinite(t) or t % _HOUR:
+        raise ValueError("UTC cutoff must be a whole hour")
+    return int(t)
+
+
+def _basis(seconds):
+    phase = (np.asarray(seconds) - _EPOCH) * (2 * np.pi / (365.2425 * _DAY))
+    return np.column_stack(
+        [
+            np.ones_like(phase),
+            np.cos(phase),
+            np.sin(phase),
+            np.cos(2 * phase),
+            np.sin(2 * phase),
+        ]
+    )
+
+
+def _before(samples, cutoff, replay):
+    """Rows are measured time, temperature and optionally first arrival."""
+    a = np.asarray(samples, dtype=float)
+    if not isinstance(replay, bool):
+        raise TypeError("replay must be a boolean")
+    if a.ndim != 2 or a.shape[1] != (2 if replay else 3):
+        raise ValueError(
+            "expected two columns for historical data, three with receipt times otherwise"
+        )
+    ok = (a[:, 0] <= cutoff) & np.isfinite(a[:, 0])
+    if not replay:
+        ok &= np.isfinite(a[:, 2]) & (a[:, 2] >= a[:, 0]) & (a[:, 2] <= cutoff)
+    t, v = a[ok, :2].T
+    if np.any(t % _HOUR) or np.any(np.diff(t) <= 0):
+        raise ValueError("require increasing distinct hourly measurements")
+    good = np.isfinite(v)
+    return t[good], v[good]
+
+
+def _season(begin, end, t, water):
+    # Day i covers (begin + i days, begin + (i+1) days].
+    n = (end - begin) // _DAY
+    keep = (begin < t) & (t <= end)
+    pos = ((t[keep] - begin - 1) // _DAY).astype(int)
+    count = np.bincount(pos, minlength=n)
+    values = np.bincount(pos, weights=water[keep], minlength=n)
+    sufficient = count >= 18
+    if any(np.mean(q) < 0.60 for q in np.array_split(sufficient, 4)):
+        return None
+    daily = np.full(n, np.nan)
+    daily[sufficient] = values[sufficient] / count[sufficient]
+    return _basis(begin + _DAY * (np.arange(n) + 0.5)), daily
+
+
+@dataclass(frozen=True)
+class SeasonalMemory:
+    """Calibration for one thermometer. The same function fits every site."""
+
+    cutoff: int
+    day_end: int
+    retrospective: bool
+    curve: tuple[float, ...]
+    daily_retention: float
+    confidence: float
+
+    def __post_init__(self):
+        _hour(self.cutoff)
+        if not isinstance(self.retrospective, bool):
+            raise TypeError("retrospective must be a boolean")
+        if not 0 <= self.day_end < _DAY or self.day_end % _HOUR:
+            raise ValueError("invalid daily averaging clock")
+        if len(self.curve) != 5 or not np.isfinite(self.curve).all():
+            raise ValueError("expected a finite annual and semiannual curve")
+        if not 0 <= self.daily_retention <= 1 or not 0 <= self.confidence <= 1:
+            raise ValueError("retention and confidence must be between zero and one")
+
+
+def calibrate(
+    samples, windows: Sequence[tuple[int, int]], cutoff: int, *, replay: bool = False
+) -> SeasonalMemory | None:
+    """Fit complete calendar spans in earlier years, each at least 300 days.
+
+    Window timestamps are (start, end], with a common day boundary. Use
+    the same seasonal coverage each year. Three supported years are needed.
+    Measurements from gaps are never joined across training windows.
+    """
+    threshold = _hour(cutoff)
+    t, water = _before(samples, threshold, replay)
+    runs = []
+    earlier = None
+    for low, high in windows:
+        lo, hi = _hour(low), _hour(high)
+        if (
+            not 300 * _DAY <= hi - lo <= 366 * _DAY
+            or (hi - lo) % _DAY
+            or hi > threshold
+        ):
+            raise ValueError("calibration needs earlier whole-day seasonal windows")
+        if earlier is not None and (earlier > lo or lo % _DAY != earlier % _DAY):
+            raise ValueError("overlapping windows or differing day boundaries")
+        earlier = hi
+        season = _season(lo, hi, t, water)
+        if season is not None:
+            runs.append(season)
+    if len(runs) < 3 or earlier is None:
+        return None
+
+    def supported(x, y):
+        ok = np.isfinite(y)
+        return x[ok], y[ok]
+
+    X = np.vstack([x for x, _ in runs])
+    Y = np.concatenate([y for _, y in runs])
+    design, temps = supported(X, Y)
+    beta = np.linalg.lstsq(design, temps, rcond=None)[0]
+    energy = np.mean((temps - design @ beta) ** 2)
+    annual = [np.linalg.lstsq(*supported(x, y), rcond=None)[0] for x, y in runs]
+    spread = np.mean(np.var(design @ np.stack(annual).T, axis=1, ddof=1))
+
+    # Use only adjacent, observed day pairs in the same year.
+    residuals = [y - x @ beta for x, y in runs]
+    cross = sum(np.nansum(a[1:] * a[:-1]) for a in residuals)
+    power = sum(np.nansum(a[:-1][np.isfinite(a[1:])] ** 2) for a in residuals)
+    if power <= 1.0e-12 or energy + spread <= 1.0e-12:
+        return None
+    return SeasonalMemory(
+        threshold,
+        earlier % _DAY,
+        replay,
+        tuple(map(float, beta)),
+        float(np.clip(cross / power, 0.0, 1.0)),
+        float(energy / (energy + spread)),
+    )
+
+
+def predict(
+    model: SeasonalMemory | None,
+    samples,
+    issue: int,
+    *,
+    solar,
+    cycles,
+    suspect: bool,
+    replay: bool = False,
+) -> np.ndarray:
+    """Blend two *already issued as of this clock* components for hours 1–336.
+
+    The caller must supply a guarded solar reference if an issue reading is
+    suspect. The caller also owns the as-of status of both input forecasts.
+    Missing calibration, coverage gaps and flagged readings keep that
+    reference unchanged. A retrospective calibration cannot enter live use.
+    """
+    if not isinstance(replay, bool) or not isinstance(suspect, bool):
+        raise TypeError("replay and suspect must be boolean flags")
+    t = _hour(issue)
+    ref = np.array(solar, dtype=float, copy=True)
+    if ref.shape != (336,) or not np.isfinite(ref).all():
+        raise ValueError("need 336 finite hours of solar reference")
+    if model is None or suspect:
+        return ref
+    if model.cutoff > t or t % _DAY != model.day_end:
+        raise ValueError("calibration in the future or different day boundary")
+    if model.retrospective and not replay:
+        raise ValueError("historical calibration requires retrospective mode")
+    clock, temp = _before(samples, t, replay)
+    recent = clock > t - _DAY
+    if recent.sum() < 18 or t - clock[-1] > 2 * _HOUR:
+        return ref
+    phase = np.asarray(cycles, dtype=float)
+    if phase.shape != ref.shape or not np.isfinite(phase).all():
+        raise ValueError("need 336 finite hours of short-period forecast")
+    target = t + np.arange(1, 337) * _HOUR
+    background = _basis(np.r_[t - _DAY / 2, clock[-1], target]) @ model.curve
+    deviation = temp[recent].mean() - background[0]
+    retained = model.daily_retention ** ((target - clock[-1]) / _DAY)
+    restored = phase + (background[2:] - background[1]) - (1 - retained) * deviation
+    return ref + model.confidence * (restored - ref)

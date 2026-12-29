@@ -1,0 +1,130 @@
+{
+ "minimum": 0.0,
+ "residual": 4.4592261977027776e-08,
+ "budget": {
+  "mass_start": 10414668824475.604,
+  "mass_end": 11127029328430.84,
+  "in": 136488544114631.6,
+  "out": 135776184075090.0,
+  "unaccounted": 464413.640625,
+  "substeps_most": 16
+ },
+ "initial": {
+  "river": {
+   "issue": 1792310400,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 0,
+     "skipped": "insufficient or stale readings"
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 312.1,
+     "model": 393.16460506020985,
+     "skipped": "incomplete set of split gauges"
+    }
+   ],
+   "added": 0.0,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1792310400,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 25,
+     "observed": 1057.78,
+     "model": 1447.6910038239198,
+     "difference": -389.9110038239198,
+     "added": -10226779069.448305,
+     "limited": 0
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 1075.9174000000003,
+     "model": 1135.7327486379666,
+     "difference": -59.81534863796628,
+     "added": -1717015427.4010813,
+     "limited": 0
+    }
+   ],
+   "added": -11943794496.84961,
+   "unit": "uS/cm m3"
+  },
+  "retained": -825159318.0815089,
+  "bound": 0.0,
+  "meters": [
+   [
+    1057.78,
+    1447.6910038239193
+   ],
+   [
+    1075.9174,
+    1135.7327486379663
+   ],
+   [
+    669.27,
+    720.6938314901923
+   ]
+  ],
+  "pool_before": 768.2017543242893,
+  "pool_after": 768.2017543242893,
+  "mismatch": -0.000522613525390625,
+  "fallback": {
+   "active": true,
+   "reports": [
+    {
+     "hours": 25,
+     "observed": 669.27,
+     "model": 720.6938314901926,
+     "difference": -31.345731490192584,
+     "raw": -51.42383149019258
+    },
+    {
+     "hours": 25,
+     "observed": 312.1,
+     "model": 393.16460506020985,
+     "difference": -71.70160506020983,
+     "raw": -81.06460506020983
+    }
+   ],
+   "added": -1022197581.0703125,
+   "n": 413,
+   "delta": -31.345731490192584
+  },
+  "parcels": {
+   "279": {
+    "labels": 2,
+    "supported": 0,
+    "cells": 13
+   },
+   "274": {
+    "labels": 4,
+    "supported": 0,
+    "cells": 18
+   },
+   "117": {
+    "labels": 7,
+    "supported": 0,
+    "cells": 14
+   },
+   "229": {
+    "labels": 10,
+    "supported": 3,
+    "cells": 5,
+    "residual": 0.0,
+    "maximum": 0.0,
+    "supported_m3": 329340.07499999995
+   }
+  },
+  "ledger": 5.011416130471798e-17
+ },
+ "max_change": 26.071202810366685
+}

@@ -1,0 +1,144 @@
+{
+  "id": "delta-may-coherence-20261229",
+  "title": "Can the channel retain a sustained weather signal while ignoring a change of sign?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Delaying the weather signal using local heat retention gave the smallest mean misses, with remaining day 14 losses.",
+  "question": "A run of cold days may change water temperature more than a single cold forecast between warm days. A warm and cold sequence can also cancel in the heat balance.",
+  "method": [
+    "After five days compare two hypotheses with smoothing and the frozen discount. First multiply the current air anomaly by the absolute sum divided by the sum of absolute values over the trailing three days, zero if all are zero. Second apply the station water retention to a causal running air average initialized at day five and update it daily with the new air anomaly weighted by one minus retention. Keep the existing water response after this filter."
+  ],
+  "measured": [
+    "Use the same full, week two, day 14, tail and 5% site gates against short and seasonal for each region each year. No region-specific selection or retraining. These are separate exploratory mechanisms tested on common outcomes."
+  ],
+  "results": [
+    "In the two river panels the extra memory gave 0.7794 and 1.5575°C RMSE. Interior errors were 0.6197 and 1.1380°C. Checking three-day agreement in sign gave larger errors of 0.7889 and 1.5731°C in rivers and 0.6289 and 1.1499°C inside.",
+    "Both passed against the shorter weather input in all four panels. Both failed against seasonal in 2023. Extra memory missed only the last day requirement there, at 0.8970 and 0.6396°C. The result covers repeated targets within two short weather sequences."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3, development study. Use the existing 12 stations in two groups, 22 daily 08 UTC starts May 26 to June 16 in each of 2023 and 2024. Score the next 336 hours through June 30. Water history stops at issue by measurement time. Original receipt time is unknown. Require at least 18 paired hours for a daily mean. Keep unsupported sites on the reference. Overlapping dates, prior use as input history, and small geographic coverage limit independence. No protected windows or new fitting. Preserve the controls, dates, source records and all adverse changes.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "A second lag delays the effect of a change in temperature. It can also prolong the effect of one day of air forcing.",
+  "prediction": "The apparent gain in mean accuracy does not remove the adverse last-day comparisons.",
+  "decision": "Check the same equation and alternatives to the day-five anchor on the summer series. Keep both outside operational use.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Check the same equation and alternatives to the day-five anchor on the summer series. Keep both outside operational use."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-may-coherence-plan.md"
+    },
+    {
+      "label": "Weather inputs and heat response",
+      "path": "tools/validation/notebook_source_snapshots/7b54fa07731ad2cc/weather_memory.py.txt"
+    },
+    {
+      "label": "Weather input tests",
+      "path": "tools/validation/notebook_source_snapshots/74afdca24f0d325d/test_river_weather_memory.py.txt"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "may_data.py",
+      "path": "tools/validation/bay_hybrid_20261228/may_data.py"
+    },
+    {
+      "label": "may_trial.py",
+      "path": "tools/validation/bay_hybrid_20261228/may_trial.py"
+    },
+    {
+      "label": "may_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/may_report.py"
+    },
+    {
+      "label": "may.md",
+      "path": "tools/validation/bay_hybrid_20261228/may.md"
+    },
+    {
+      "label": "may-choice.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-choice.json"
+    },
+    {
+      "label": "may-checked.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-checked.json"
+    },
+    {
+      "label": "may-results.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-results.json"
+    },
+    {
+      "label": "may-air-2023.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-air-2023.json"
+    },
+    {
+      "label": "may-air-2024.json",
+      "path": "tools/validation/bay_hybrid_20261228/may-air-2024.json"
+    },
+    {
+      "label": "december-2022.json",
+      "path": "tools/validation/bay_hybrid_20261228/december-2022.json"
+    },
+    {
+      "label": "december-2023.json",
+      "path": "tools/validation/bay_hybrid_20261228/december-2023.json"
+    },
+    {
+      "label": "may-predictions-2023.npz",
+      "path": "tools/validation/bay_hybrid_20261228/may-predictions-2023.npz"
+    },
+    {
+      "label": "may-predictions-2024.npz",
+      "path": "tools/validation/bay_hybrid_20261228/may-predictions-2024.npz"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    },
+    {
+      "label": "long-weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "extended_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/extended_report.py"
+    }
+  ]
+}

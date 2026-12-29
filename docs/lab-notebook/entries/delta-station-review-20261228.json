@@ -1,0 +1,500 @@
+{
+  "id": "delta-station-review-20261228",
+  "title": "How much can the instruments tell us about a one percent gain?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Both promising unguarded updates lost at Tracy when the starting gauges read low.",
+  "question": "Does the two-gauge restart survive plausible errors in the readings used to initialize it?",
+  "method": [
+    "Repeat the complete paired test with the two backup input series alone rescaled to 97, 103, 90 and 110 percent, including the original plausibility checks. Keep verifying records unchanged. Separately compare agency station coordinates and check for overlapping independent USGS conductance. Measure how much nominal gains rely on one date. Review all three outside trials, the two-gauge fallback, field diagnostics and the full-network vetoes together."
+  ],
+  "measured": [
+    "Retain only a research option with its original gates intact, no loss of mean full-run gain when omitting one date or applying either 3 percent input shift, and disclosed adverse cases. Require independent dates and better information on intake positions before production. If an alternative also passes, keep the simpler option unless gains repeat under the same checks. No shared water or transport gains may be credited to a single-station estimate."
+  ],
+  "results": [
+    "Every leave-one-start-out mean favored the shared discrepancy. With a 3% low initial bias, its days 6\u201310 Tracy loss rose to 6.13%.",
+    "The alternate trend estimation also broke a local safeguard under the same bias. USGS 00095 did not supply paired independent observations in these windows."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 d4fb95ab plus the verified west_start.py baseline (bay_west_delta_20261228, bounded arm, notebook 8ff59f8e). Lock receipts and historical measurements for 2026 Aug 19, Sep 3, Oct 3 and 18, Nov 2 at 08 UTC for 336 hours and Nov 19 at 12 UTC for 332. Eight stations excluded from corrections. Development windows already seen. Leave the protected reserve untouched. Historical forcing can include later reconstructions. Starting observations stop at issue. No matched DSM2 conductivity forecasts. Local research only.",
+    "Simple common shifts do not cover time-varying fouling, data delivery or correlated site errors."
+  ],
+  "reproduction": [
+    "Follow reproduce.md in tools/validation/bay_tidal_reach_20261228. The receipts link the previous inputs, archived outputs and exact solver version."
+  ],
+  "physics": "Two meters can agree and still share a bias. A temperature improvement can inspire a useful trial without settling a salt decision.",
+  "prediction": "Aggregate gains remained but were too fragile to justify adopting either unguarded version.",
+  "decision": "Require a separate reliability test before promotion.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed locally on the research server after 2.1.3. Require a separate reliability test before promotion."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_reach_20261228/delta-station-review-plan.md"
+    },
+    {
+      "label": "Earlier receipts.json",
+      "path": "tools/validation/bay_west_delta_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier joint-scores.json",
+      "path": "tools/validation/bay_west_delta_20261228/joint-scores.json"
+    },
+    {
+      "label": "agency_check.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/agency_check.py"
+    },
+    {
+      "label": "agency-comparison.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/agency-comparison.json"
+    },
+    {
+      "label": "branch.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/branch.py"
+    },
+    {
+      "label": "stress_front.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/stress_front.py"
+    },
+    {
+      "label": "stress-effects.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/stress-effects.json"
+    },
+    {
+      "label": "stress-scores.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/stress-scores.json"
+    },
+    {
+      "label": "trendstress-effects.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/trendstress-effects.json"
+    },
+    {
+      "label": "trendstress-scores.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/trendstress-scores.json"
+    },
+    {
+      "label": "robustness.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/robustness.json"
+    },
+    {
+      "label": "review_tide.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/review_tide.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_reach.py",
+      "path": "tools/validation/bay_tidal_reach_20261228/test_tidal_reach.py"
+    },
+    {
+      "label": "matched.md",
+      "path": "tools/validation/bay_tidal_reach_20261228/matched.md"
+    },
+    {
+      "label": "aug19-low10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-low10.json"
+    },
+    {
+      "label": "aug19-low3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-low3.json"
+    },
+    {
+      "label": "nov02-low10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-low10.json"
+    },
+    {
+      "label": "nov02-low3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-low3.json"
+    },
+    {
+      "label": "nov19-low10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-low10.json"
+    },
+    {
+      "label": "nov19-low3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-low3.json"
+    },
+    {
+      "label": "oct03-low10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-low10.json"
+    },
+    {
+      "label": "oct03-low3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-low3.json"
+    },
+    {
+      "label": "oct18-low10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-low10.json"
+    },
+    {
+      "label": "oct18-low3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-low3.json"
+    },
+    {
+      "label": "sep03-low10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-low10.json"
+    },
+    {
+      "label": "sep03-low3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-low3.json"
+    },
+    {
+      "label": "aug19-low10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-low10.npz"
+    },
+    {
+      "label": "aug19-low3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-low3.npz"
+    },
+    {
+      "label": "nov02-low10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-low10.npz"
+    },
+    {
+      "label": "nov02-low3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-low3.npz"
+    },
+    {
+      "label": "nov19-low10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-low10.npz"
+    },
+    {
+      "label": "nov19-low3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-low3.npz"
+    },
+    {
+      "label": "oct03-low10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-low10.npz"
+    },
+    {
+      "label": "oct03-low3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-low3.npz"
+    },
+    {
+      "label": "oct18-low10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-low10.npz"
+    },
+    {
+      "label": "oct18-low3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-low3.npz"
+    },
+    {
+      "label": "sep03-low10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-low10.npz"
+    },
+    {
+      "label": "sep03-low3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-low3.npz"
+    },
+    {
+      "label": "aug19-high10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-high10.json"
+    },
+    {
+      "label": "aug19-high3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-high3.json"
+    },
+    {
+      "label": "nov02-high10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-high10.json"
+    },
+    {
+      "label": "nov02-high3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-high3.json"
+    },
+    {
+      "label": "nov19-high10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-high10.json"
+    },
+    {
+      "label": "nov19-high3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-high3.json"
+    },
+    {
+      "label": "oct03-high10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-high10.json"
+    },
+    {
+      "label": "oct03-high3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-high3.json"
+    },
+    {
+      "label": "oct18-high10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-high10.json"
+    },
+    {
+      "label": "oct18-high3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-high3.json"
+    },
+    {
+      "label": "sep03-high10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-high10.json"
+    },
+    {
+      "label": "sep03-high3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-high3.json"
+    },
+    {
+      "label": "aug19-high10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-high10.npz"
+    },
+    {
+      "label": "aug19-high3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-high3.npz"
+    },
+    {
+      "label": "nov02-high10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-high10.npz"
+    },
+    {
+      "label": "nov02-high3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-high3.npz"
+    },
+    {
+      "label": "nov19-high10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-high10.npz"
+    },
+    {
+      "label": "nov19-high3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-high3.npz"
+    },
+    {
+      "label": "oct03-high10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-high10.npz"
+    },
+    {
+      "label": "oct03-high3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-high3.npz"
+    },
+    {
+      "label": "oct18-high10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-high10.npz"
+    },
+    {
+      "label": "oct18-high3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-high3.npz"
+    },
+    {
+      "label": "sep03-high10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-high10.npz"
+    },
+    {
+      "label": "sep03-high3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-high3.npz"
+    },
+    {
+      "label": "aug19-trendhigh10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-trendhigh10.json"
+    },
+    {
+      "label": "aug19-trendhigh3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-trendhigh3.json"
+    },
+    {
+      "label": "aug19-trendlow10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-trendlow10.json"
+    },
+    {
+      "label": "aug19-trendlow3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-trendlow3.json"
+    },
+    {
+      "label": "nov02-trendhigh10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-trendhigh10.json"
+    },
+    {
+      "label": "nov02-trendhigh3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-trendhigh3.json"
+    },
+    {
+      "label": "nov02-trendlow10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-trendlow10.json"
+    },
+    {
+      "label": "nov02-trendlow3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-trendlow3.json"
+    },
+    {
+      "label": "nov19-trendhigh10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-trendhigh10.json"
+    },
+    {
+      "label": "nov19-trendhigh3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-trendhigh3.json"
+    },
+    {
+      "label": "nov19-trendlow10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-trendlow10.json"
+    },
+    {
+      "label": "nov19-trendlow3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-trendlow3.json"
+    },
+    {
+      "label": "oct03-trendhigh10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-trendhigh10.json"
+    },
+    {
+      "label": "oct03-trendhigh3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-trendhigh3.json"
+    },
+    {
+      "label": "oct03-trendlow10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-trendlow10.json"
+    },
+    {
+      "label": "oct03-trendlow3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-trendlow3.json"
+    },
+    {
+      "label": "oct18-trendhigh10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-trendhigh10.json"
+    },
+    {
+      "label": "oct18-trendhigh3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-trendhigh3.json"
+    },
+    {
+      "label": "oct18-trendlow10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-trendlow10.json"
+    },
+    {
+      "label": "oct18-trendlow3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-trendlow3.json"
+    },
+    {
+      "label": "sep03-trendhigh10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-trendhigh10.json"
+    },
+    {
+      "label": "sep03-trendhigh3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-trendhigh3.json"
+    },
+    {
+      "label": "sep03-trendlow10.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-trendlow10.json"
+    },
+    {
+      "label": "sep03-trendlow3.json",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-trendlow3.json"
+    },
+    {
+      "label": "aug19-trendhigh10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-trendhigh10.npz"
+    },
+    {
+      "label": "aug19-trendhigh3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-trendhigh3.npz"
+    },
+    {
+      "label": "aug19-trendlow10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-trendlow10.npz"
+    },
+    {
+      "label": "aug19-trendlow3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/aug19-trendlow3.npz"
+    },
+    {
+      "label": "nov02-trendhigh10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-trendhigh10.npz"
+    },
+    {
+      "label": "nov02-trendhigh3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-trendhigh3.npz"
+    },
+    {
+      "label": "nov02-trendlow10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-trendlow10.npz"
+    },
+    {
+      "label": "nov02-trendlow3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov02-trendlow3.npz"
+    },
+    {
+      "label": "nov19-trendhigh10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-trendhigh10.npz"
+    },
+    {
+      "label": "nov19-trendhigh3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-trendhigh3.npz"
+    },
+    {
+      "label": "nov19-trendlow10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-trendlow10.npz"
+    },
+    {
+      "label": "nov19-trendlow3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/nov19-trendlow3.npz"
+    },
+    {
+      "label": "oct03-trendhigh10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-trendhigh10.npz"
+    },
+    {
+      "label": "oct03-trendhigh3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-trendhigh3.npz"
+    },
+    {
+      "label": "oct03-trendlow10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-trendlow10.npz"
+    },
+    {
+      "label": "oct03-trendlow3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct03-trendlow3.npz"
+    },
+    {
+      "label": "oct18-trendhigh10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-trendhigh10.npz"
+    },
+    {
+      "label": "oct18-trendhigh3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-trendhigh3.npz"
+    },
+    {
+      "label": "oct18-trendlow10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-trendlow10.npz"
+    },
+    {
+      "label": "oct18-trendlow3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/oct18-trendlow3.npz"
+    },
+    {
+      "label": "sep03-trendhigh10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-trendhigh10.npz"
+    },
+    {
+      "label": "sep03-trendhigh3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-trendhigh3.npz"
+    },
+    {
+      "label": "sep03-trendlow10.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-trendlow10.npz"
+    },
+    {
+      "label": "sep03-trendlow3.npz",
+      "path": "tools/validation/bay_tidal_reach_20261228/sep03-trendlow3.npz"
+    }
+  ]
+}

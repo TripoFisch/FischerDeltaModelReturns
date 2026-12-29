@@ -1,0 +1,93 @@
+{
+ "minimum": 0.0,
+ "residual": 4.931405050830434e-09,
+ "budget": {
+  "mass_start": 5999912741910.639,
+  "mass_end": 7404703093224.387,
+  "in": 112629971534702.81,
+  "out": 111225181212977.06,
+  "unaccounted": 29588.0,
+  "substeps_most": 15
+ },
+ "initial": {
+  "river": {
+   "issue": 1788422400,
+   "gauges": [
+    {
+     "site": "OH4",
+     "channel": 90,
+     "hours": 25,
+     "observed": 231.61,
+     "model": 205.44213447465452,
+     "difference": 26.16786552534549,
+     "added": 437423539.1360546,
+     "limited": 0
+    },
+    {
+     "site": "VCU",
+     "channel": 229,
+     "hours": 25,
+     "observed": 187.28,
+     "model": 169.01924896549713,
+     "difference": 18.260751034502874,
+     "added": 167893801.91682625,
+     "limited": 0
+    }
+   ],
+   "added": 605317341.0537109,
+   "unit": "uS/cm m3"
+  },
+  "western": {
+   "issue": 1788422400,
+   "gauges": [
+    {
+     "site": "DSJ",
+     "channel": 274,
+     "hours": 25,
+     "observed": 407.0354000000001,
+     "model": 513.1273836648688,
+     "difference": -106.09198366486874,
+     "added": -2684640131.1902366,
+     "limited": 0
+    },
+    {
+     "site": "FAL",
+     "channel": 279,
+     "hours": 25,
+     "observed": 383.98,
+     "model": 481.72112021918406,
+     "difference": -97.74112021918404,
+     "added": -2760278571.7763906,
+     "limited": 0
+    }
+   ],
+   "added": -5444918702.966797,
+   "unit": "uS/cm m3"
+  },
+  "retained": -909633979.4602964,
+  "bound": 0.0,
+  "meters": [
+   [
+    407.0354000000001,
+    513.1273836648688
+   ],
+   [
+    383.98,
+    481.72112021918406
+   ],
+   [
+    280.75,
+    230.28129231913957
+   ]
+  ],
+  "pool_before": 256.4602114440891,
+  "pool_after": 256.4602114440891,
+  "mismatch": 0.000335693359375,
+  "fallback": {
+   "active": false,
+   "reason": "existing pair"
+  },
+  "ledger": 5.58961461112072e-17
+ },
+ "max_change": 10.231380267364273
+}

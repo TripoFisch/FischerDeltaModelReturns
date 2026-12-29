@@ -1,0 +1,254 @@
+"""Optional air forcing for a seasonal two-week station forecast.
+
+A day of air is the mean of three forecast temperatures at fixed phases.
+The proxy is deliberately the same for fitting and prediction. Supply
+quality-screened inputs in degrees Celsius and UTC seconds. No file access,
+fetching, implicit live activation, or station-specific constants.
+
+Calibration and use require version-specific arrival times. Replay mode
+is explicitly for historical research with no delivery records. The
+caller must supply genuinely as-of cycles and solar forecasts.
+"""
+
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import seasonal_memory as water
+
+_DAY = 86400
+_HOUR = 3600
+_LEADS = tuple(24 * i + h for i in range(6) for h in (6, 12, 18))
+
+
+@dataclass(frozen=True)
+class HeatBalance:
+    """Coefficients for one station, with its original seasonal reference."""
+
+    seasonal: water.SeasonalMemory
+    cutoff: int
+    air_curve: tuple[float, ...]
+    retention: float
+    gain: float
+    retrospective: bool
+
+    def __post_init__(self):
+        water._hour(self.cutoff)
+        if not isinstance(self.retrospective, bool):
+            raise TypeError("retrospective must be a boolean")
+        if self.cutoff < self.seasonal.cutoff or (
+            self.seasonal.retrospective and not self.retrospective
+        ):
+            raise ValueError("incompatible seasonal calibration")
+        if len(self.air_curve) != 5 or not np.isfinite(self.air_curve).all():
+            raise ValueError("expected five finite air coefficients")
+        if not (
+            self.retention >= 0 and self.gain >= 0 and self.retention + self.gain <= 1.0
+        ):
+            raise ValueError("unstable heat response")
+
+
+@dataclass(frozen=True)
+class AirCycle:
+    """One forecast vintage. Arrival is for the last required field, including revisions.
+
+    Supply (valid UTC second, air °C) at leads 6, 12 and 18 hours and
+    the same phases on days 1 to 5. Do not splice forecasts. Missing
+    vintages can be represented by passing None to predict.
+    """
+
+    _leads = _LEADS
+    initialized: int
+    arrived: int | None
+    fields: tuple[tuple[int, float], ...]
+
+    def __post_init__(self):
+        t = water._hour(self.initialized)
+        if self.arrived is not None and (
+            not np.isfinite(self.arrived) or self.arrived < t
+        ):
+            raise ValueError("invalid weather arrival")
+        data = np.asarray(self.fields, dtype=float)
+        if data.shape != (len(self._leads), 2) or not np.array_equal(
+            data[:, 0], t + _HOUR * np.array(self._leads)
+        ):
+            raise ValueError("need all ordered valid times from one vintage")
+        if not np.isfinite(data[:, 1]).all() or (abs(data[:, 1]) > 80).any():
+            raise ValueError("invalid air temperature in Celsius")
+
+
+@dataclass(frozen=True)
+class FortnightAir(AirCycle):
+    """One extended forecast with all three phases through day fourteen.
+
+    Lead days one through five retain the original direct air input.
+    Subsequent days use a running mean of the latest three departures.
+    Supply an explicit AirCycle instead when only the short period is available.
+    """
+
+    _leads = tuple(24 * i + h for i in range(15) for h in (6, 12, 18))
+
+
+def _weights(x, y):
+    # Nonnegative least squares with total weight at most one. An
+    # infeasible unconstrained minimum lies beyond one of three edges.
+    w = np.linalg.lstsq(x, y, rcond=None)[0]
+    if min(w) >= 0 and sum(w) <= 1:
+        return w
+
+    def slope(a, b):
+        power = a @ a
+        return float(np.clip(a @ b / power, 0.0, 1.0)) if power else 0.0
+
+    a, b = x.T
+    f = slope(a - b, y - b)
+    return min(
+        [(f, 1.0 - f), (0.0, slope(b, y)), (slope(a, y), 0.0)],
+        key=lambda v: np.linalg.norm(x @ v - y),
+    )
+
+
+def calibrate(
+    seasonal: water.SeasonalMemory,
+    samples,
+    daily_air,
+    windows,
+    cutoff: int,
+    *,
+    replay: bool = False,
+) -> HeatBalance | None:
+    """Train on earlier (begin, end] seasons with a common UTC boundary.
+
+    Water inputs are hourly. Air inputs are complete three-phase means
+    stamped at day end, available by that day end. Exclude a missing
+    phase instead of averaging the others. Both inputs take the same
+    columns as seasonal_memory.calibrate. Missing days break a pair.
+    """
+    cutoff = water._hour(cutoff)
+    if seasonal.cutoff > cutoff or (seasonal.retrospective and not replay):
+        raise ValueError("unavailable seasonal fit")
+    t, v = water._before(samples, cutoff, replay)
+    air = np.asarray(daily_air, dtype=float)
+    if air.ndim != 2 or air.shape[1] != (2 if replay else 3):
+        raise ValueError("supply day end, air proxy and, outside replay, arrival")
+    use = np.isfinite(air[:, :2]).all(axis=1) & (air[:, 0] <= cutoff)
+    if not replay:
+        use &= (air[:, 2] >= air[:, 0] - 20 * _HOUR) & (air[:, 2] <= air[:, 0])
+    a, z = air[use, :2].T
+    if (
+        (np.diff(a) <= 0).any()
+        or (a % _DAY != seasonal.day_end).any()
+        or (abs(z) > 80).any()
+    ):
+        raise ValueError("incorrect air day boundary or units")
+    values = dict(zip(a, z, strict=True))
+    blocks = []
+    prev = None
+    for start, end in windows:
+        lo, hi = water._hour(start), water._hour(end)
+        if (
+            lo % _DAY != seasonal.day_end
+            or (hi - lo) % _DAY
+            or hi - lo < 300 * _DAY
+            or hi > cutoff
+            or (prev is not None and prev > lo)
+        ):
+            raise ValueError("incompatible or overlapping training seasons")
+        prev = hi
+        days = np.arange(lo + _DAY, hi + _DAY, _DAY)
+        proxy = np.array([values.get(d, np.nan) for d in days])
+        if np.isfinite(proxy).mean() < 0.8:
+            return None
+        basis = water._basis(days - _DAY / 2)
+        ok = (t > lo) & (t <= hi)
+        j = ((t[ok] - lo - 1) // _DAY).astype(int)
+        n = np.bincount(j, minlength=len(days))
+        mean = np.bincount(j, weights=v[ok], minlength=len(days)) / np.maximum(1, n)
+        mean[n < 18] = np.nan
+        blocks.append((basis, proxy, mean - basis @ seasonal.curve))
+    if len(blocks) < 2:
+        return None
+
+    design = np.vstack([b for b, _, _ in blocks])
+    values = np.concatenate([a for _, a, _ in blocks])
+    good = np.isfinite(values)
+    curve = np.linalg.lstsq(design[good], values[good], rcond=None)[0]
+    rows = np.vstack(
+        [np.column_stack([r[:-1], (a - b @ curve)[1:], r[1:]]) for b, a, r in blocks]
+    )
+    valid = rows[np.isfinite(rows).all(axis=1)]
+    if len(valid) < 150:
+        return None
+    rate, gain = _weights(valid[:, :2], valid[:, 2])
+    return HeatBalance(
+        seasonal, cutoff, tuple(map(float, curve)), float(rate), float(gain), replay
+    )
+
+
+def predict(
+    seasonal: water.SeasonalMemory | None,
+    heat: HeatBalance | None,
+    weather: AirCycle | None,
+    samples,
+    issue: int,
+    *,
+    solar,
+    cycles,
+    suspect: bool,
+    replay: bool = False,
+) -> np.ndarray:
+    """Return hours 1 through 336. Fall back when weather is unavailable.
+
+    'solar' must already be guarded. The seasonal calculation determines
+    eligibility. Late, missing, or mismatched weather keeps that forecast.
+    """
+    base = water.predict(
+        seasonal,
+        samples,
+        issue,
+        solar=solar,
+        cycles=cycles,
+        suspect=suspect,
+        replay=replay,
+    )
+    if seasonal is None or heat is None or weather is None or suspect:
+        return base
+    if (
+        heat.seasonal != seasonal
+        or heat.cutoff > issue
+        or (heat.retrospective and not replay)
+    ):
+        raise ValueError("incompatible weather calibration")
+    if (
+        weather.initialized != issue - 20 * _HOUR
+        or (weather.arrived is None and not replay)
+        or (weather.arrived is not None and weather.arrived > issue)
+    ):
+        return base
+    t, v = water._before(samples, issue, replay)
+    recent = t > issue - _DAY
+    if recent.sum() < 18 or issue - t[-1] > 2 * _HOUR:
+        return base
+    phases = np.asarray(weather.fields)[:, 1].reshape(-1, 3)
+    air = phases[1:].mean(axis=1)
+    normal = water._basis(issue + (np.arange(len(air)) + 0.5) * _DAY) @ heat.air_curve
+    # Never backfill from a later cycle. The short form supplies no
+    # further air forcing after day five. Previously stored heat persists.
+    anomaly_air = air - normal
+    if isinstance(weather, FortnightAir):
+        anomaly_air[5:] = np.convolve(anomaly_air[3:], np.ones(3) / 3.0, mode="valid")
+    heat_series = np.zeros(15)
+    for i, value in enumerate(anomaly_air, 1):
+        heat_series[i] = heat.gain * value
+    for i in range(1, 15):
+        heat_series[i] += heat.retention * heat_series[i - 1]
+    lead = np.arange(1, 337) / 24.0
+    dates = issue + lead * _DAY
+    curve = water._basis(np.r_[issue - _DAY / 2, t[-1], dates]) @ seasonal.curve
+    anomaly = v[recent].mean() - curve[0]
+    level = anomaly * (heat.retention ** ((dates - t[-1]) / _DAY) - 1.0)
+    response = np.interp(lead, np.arange(15), heat_series)
+    forced = np.asarray(cycles) + (curve[2:] - curve[1]) + level + response
+    # Both methods start at the same endpoint. Taper the contribution
+    # of the forced method according to this station's thermal memory.
+    return base + 0.5 * heat.retention**lead * (forced - base)

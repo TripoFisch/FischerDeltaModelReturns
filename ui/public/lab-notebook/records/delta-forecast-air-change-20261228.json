@@ -1,0 +1,88 @@
+{
+  "id": "delta-forecast-air-change-20261228",
+  "title": "Does forecast air temperature change carry into Delta water?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The change from one air day could help briefly and then overshoot.",
+  "question": "The regional water estimate missed a shared warming. Can changes from a prior air forecast improve the seasonal temperature calculation?",
+  "method": [
+    "For eligible fixed origins use change in the average of the same three air phases over the control run from its day-zero value. Remove the expected change of the fixed seasonal water curve. Feed this difference through the historical one-day water memory as a first-order response. Compare five days of forcing then free decay with continuous forcing through fourteen days. Interpolate hourly from zero. Use the prior locked temperature prediction, guard and unchanged fallbacks. No parameter fit. Score the September event separately."
+  ],
+  "measured": [
+    "Compare daily RMSE and MAE for days 1-2, 3-5, all days, week two and day 14. Require lower all-day and week-two RMSE and MAE and no day-14 RMSE increase in each group and eligible season, no site RMSE loss over 5%, no increase in 90th percentile absolute error. No use of the chosen warm spell to select a method. No change to fish indicators."
+  ],
+  "results": [
+    "Five days of forcing cut average relative RMSE across the six scheduled groups by 6.15%. It met all safeguards in four groups. Continuing through fourteen days increased the average 0.65% and met them in only one.",
+    "One continuously forced interior replay of the September 2024 event reduced error from 1.993 to about 1.065°C. This warm spell had already been identified as a miss."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Follow the weather section of reproduce.md. Use the calibration dates and frozen weather archive records. Keep each control cycle intact. The separate two-vintage experiment also uses the preceding issue."
+  ],
+  "physics": "A single anomalous day can make the subsequent temperature change look unusually strong.",
+  "prediction": "One large event gain did not carry to the annual comparisons.",
+  "decision": "Reject both initial recipes and examine the temperature baseline used to calculate change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Reject both initial recipes and examine the temperature baseline used to calculate change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-forecast-air-change-plan.md"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "air_response.py",
+      "path": "tools/validation/bay_hybrid_20261228/air_response.py"
+    },
+    {
+      "label": "air-vintages.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-vintages.json"
+    },
+    {
+      "label": "air-response.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-response.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    },
+    {
+      "label": "weather.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather.md"
+    },
+    {
+      "label": "weather_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/weather_report.py"
+    }
+  ]
+}

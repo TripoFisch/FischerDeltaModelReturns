@@ -1,0 +1,96 @@
+{
+  "id": "delta-thermal-error-bars-20261228",
+  "title": "How large can the temperature miss still be?",
+  "date": "2026-12-28",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "A two-week forecast still missed by about two degrees on difficult days.",
+  "question": "What are typical and exceptional errors for each day of the selected temperature forecast?",
+  "method": [
+    "Build an empirical distribution of absolute daily-mean errors by group and forecast day. Tabulate RMSE, bias, median and 90th percentile. Split out locations left unchanged. Repeat on every fourteenth start and report per-location gains against guard and holding, and uncertainty by dropping the single largest-contributing start in each group."
+  ],
+  "measured": [
+    "Use historical spread only. Do not label these as calibrated forecast intervals or independent samples. No retuning. Mark unavailable support."
+  ],
+  "results": [
+    "The 90th percentile of absolute day-14 daily-mean error in 2023 was 1.92°C at inflows and 1.70°C inside. In 2024 the corresponding values were 2.13°C and 2.18°C, and in 2026 they were 1.93°C and 1.62°C.",
+    "Dropping the largest contributing start in each group left a positive total reduction in squared error in all three seasons. The day-by-day tables also show spaced starts."
+  ],
+  "limitations": [
+    "The selection and 2023 test are finished and cannot be reused as fresh validation. Reference only the locked primary and the unaltered guarded control. The 2023, 2024 and 2026 starts represent 12 sites daily at 08 UTC July 1 through November 19. Temperature in degrees C, at least 18 hourly pairs per day. Measurement cutoffs are known, original receipt clocks are missing. Work stays local, with no change to live forecasting or fish warnings.",
+    "Historical availability is determined by measurement time. Operational lead time and fish behavior are unverified. No matching competitor forecast is available for these temperature tests."
+  ],
+  "reproduction": [
+    "Use the temperature section in reproduce.md and the input hashes in receipts.json. The calibrated method is optional. Keep measurement-time evaluation separate from live operations."
+  ],
+  "physics": "These empirical error distributions apply to the evaluated seasons and stations.",
+  "prediction": "They are descriptive historical spread. They do not establish future interval coverage.",
+  "decision": "Report magnitude and tails with the promoted research forecast.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before evaluating the new candidate."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the record after the research guest checks. Report magnitude and tails with the promoted research forecast."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_hybrid_20261228/delta-thermal-error-bars-plan.md"
+    },
+    {
+      "label": "Optional local estimator",
+      "path": "tools/validation/notebook_source_snapshots/4229d902b894800c/seasonal_memory.py.txt"
+    },
+    {
+      "label": "Estimator tests",
+      "path": "tools/validation/notebook_source_snapshots/43c579d0256fa06b/test_river_seasonal_memory.py.txt"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/bay_hybrid_20261228/README.md"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "memory_verify.py",
+      "path": "tools/validation/bay_hybrid_20261228/memory_verify.py"
+    },
+    {
+      "label": "thermal_report.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_report.py"
+    },
+    {
+      "label": "memory-models.json",
+      "path": "tools/validation/bay_hybrid_20261228/memory-models.json"
+    },
+    {
+      "label": "memory-verification.json",
+      "path": "tools/validation/bay_hybrid_20261228/memory-verification.json"
+    },
+    {
+      "label": "climate-lock.json",
+      "path": "tools/validation/bay_hybrid_20261228/climate-lock.json"
+    },
+    {
+      "label": "thermal.md",
+      "path": "tools/validation/bay_hybrid_20261228/thermal.md"
+    },
+    {
+      "label": "thermal_scores.py",
+      "path": "tools/validation/bay_hybrid_20261228/thermal_scores.py"
+    }
+  ]
+}
