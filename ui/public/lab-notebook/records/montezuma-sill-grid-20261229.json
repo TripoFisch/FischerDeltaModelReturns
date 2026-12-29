@@ -1,0 +1,85 @@
+{
+  "id": "montezuma-sill-grid-20261229",
+  "title": "Run the Dutch side inlet as a two-dimensional Sturgeon test",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The native water grid barely distinguished the lowest and highest inlet sills. At lower water the laboratory diverted 24.03% and 2.40%, while the main simulation sent 22.88% and 21.50%.",
+  "results": [
+    "The main grid recovered only 6.4% of the measured difference between the low and high flat sills. Its mean absolute error across eight conditions was 6.76 percentage points. Earlier directional entry calculations missed by 4.93 points.",
+    "Sampling the bed at cell centers appeared closer at 6.31 points, but let water cross the divider at low stage. Using design heights gave 6.68 points. No setup passed the screening rules.",
+    "Both still-water controls and transverse reflections passed. Refinement changed three branch shares by −0.51, +0.002 and +2.01 points. The last change exceeded the one-point limit.",
+    "The explicit update gave 3.26% and 3.08% in the two low-water controls. Its high-water B2 run did not settle. This large difference needs numerical tests before further transfer."
+  ],
+  "physics": "Mass balance closed, but the simulated division of that water is sensitive to both the boundary treatment and the step formulation. The provisional tail level and a fixed ideal bed also differ from the evolving flume.",
+  "prediction": "This was a laboratory flow test, with no Bay forecast change. Choosing the arithmetic update by its closeness to one sill would be misleading.",
+  "decision": "Reject these grid setups as predictors of the physical intake split. Skip the conditional fine ensemble. Investigate why the paired numerical schemes disagree.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded all failed variants, retained the unsettled B2 and refined only the eligible controls."
+    }
+  ],
+  "question": "Can the flooded block separate a low entrance from a high dam and recover the effect of overtopping?",
+  "method": [
+    "Compare a crest-preserving mesh, ordinary center elevations and ideal sill heights. Check stillness, mirror symmetry and a finer grid. Track water crossing the sill and dam."
+  ],
+  "measured": [
+    "Side-channel fraction at x = 12 m, balance, hydraulic regime, approach level and hydraulic sensitivity."
+  ],
+  "limitations": [
+    "Measured outcomes are known. Representative approach depths substitute for missing tail stages. The mobile bed is held fixed and the elevations are approximate."
+  ],
+  "reproduction": [
+    "Use the unmodified 2.1.3 native binding. Run sill_grid.py B1,B2 sample mirror and sill_grid.py A1,A2,B1,B2,C1,C2,D1,D2 reference center design. Run sill_grid.py A1,D1,B2 explicit, then sill_grid_score.py coarse. Only the base control required further testing. Run sill_grid.py A1,D1,B2 fine and sill_grid_score.py refine."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/sill-grid-plan.md"
+    },
+    {
+      "label": "Laboratory conditions",
+      "path": "tools/validation/bay_montezuma_20261229/sill-evidence.md"
+    },
+    {
+      "label": "Outlet measurements and uncertainty",
+      "path": "tools/validation/bay_montezuma_20261229/sill-observations.json"
+    },
+    {
+      "label": "Previous reduced test",
+      "path": "tools/validation/bay_montezuma_20261229/sill-pressure-plan.md"
+    },
+    {
+      "label": "Pressure assumptions",
+      "path": "tools/validation/bay_montezuma_20261229/sill_pressure.py"
+    },
+    {
+      "label": "Native bed and boundary builder",
+      "path": "tools/validation/bay_montezuma_20261229/sill_grid.py"
+    },
+    {
+      "label": "All response checks",
+      "path": "tools/validation/bay_montezuma_20261229/sill_grid_score.py"
+    },
+    {
+      "label": "Coarse controls and method comparison",
+      "path": "tools/validation/bay_montezuma_20261229/sill-coarse.json"
+    },
+    {
+      "label": "Grid sensitivity",
+      "path": "tools/validation/bay_montezuma_20261229/sill-refine.json"
+    },
+    {
+      "label": "Numerical investigation",
+      "path": "tools/validation/bay_montezuma_20261229/sill-step-plan.md"
+    }
+  ]
+}

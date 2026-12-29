@@ -1,0 +1,160 @@
+{
+  "id": "survey-aerial-align-20261229",
+  "title": "Do the model channel axes actually intersect visible water near the gauges?",
+  "date": "2026-12-29",
+  "phase": "Field survey mapping",
+  "status": "completed",
+  "summary": "Most of the available modeled river lines are near visible water, with a pronounced exception at Wheatland.",
+  "question": "A fixed gauge may lie on a bank even when a model axis passes down the middle. Can mapped surface water distinguish a station reference from the modeled channel path?",
+  "method": [
+    "Use near-infrared and green bands in the 2020 and 2022 scenes. Compare normalized green minus infrared to thresholds −0.10, 0 and +0.10 and exclude no-data pixels. Check marker distance to coherent water, the model axis at registered chainage and evenly spaced points along each available model axis within 400 metres of the station. Keep off-axis tributaries separate. Record distances and support within 5, 15 and 30 metres. Look at the source imagery separately for tree cover, bridge decks, shadows, gravel bars and other classification limitations."
+  ],
+  "measured": [
+    "Keep every location in the results. Require consistency in two dated images and sensitivity to independent thresholds before treating a visible feature as persistent. Retain every unresolved date, crossing and field offset. No geometry adjustment on aerial evidence alone. Require a separately confirmed flow path and independent hydrometric test before a model decision."
+  ],
+  "results": [
+    "At the primary threshold 344 of 405 samples in 2020 and 319 of 405 in 2022 lie within 15 m of retained water pixels. At 5 m the counts are 306 and 254, and at 30 m they are 371 and 353.",
+    "Changing the contrast threshold changes 15 m support to a range of 319–400 and 297–399. Seven gauge axes are represented. Forty-one points use upstream extrapolation and the two creek gauges have no local axis."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 internal work at locations implicated in the earlier survey-identity study. Use only public, bounded 2020 and 2022 aerial subsets and the 2017–24 field measures already studied. No reserved dates or 2025 data. No forecast gains or changes to production. An aerial photograph cannot reveal the bed, velocity, flow sign, a crossing beneath a bridge, or a flood pathway's connectivity at another stage. Treat visible water and survey offsets as independent diagnostic evidence. No source imagery in the public repository.",
+    "The numerical tests are isolated research only. No production change. These are historical measurements of spatial agreement. Public imagery statistics are derived from USDA NAIP via the California Department of Fish and Wildlife under Creative Commons Attribution."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses and the 2020 and 2022 USDA NAIP subsets. Follow the offline instructions, then run python -B verify_flights.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A summer water contrast responds to vegetation, shadows, shallow bars and structures as well as surface water. Neighboring samples are correlated.",
+  "prediction": "Moving the origin changes sample counts. The alternative totals do not constitute a paired gain.",
+  "decision": "Retain the alignment diagnostics and require matched coverage before assessing any geometric correction.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_aerial_20261229/align-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Field survey identity",
+      "path": "tools/validation/bay_survey_identity_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_render.py",
+      "label": "im_render.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/handoffs.json",
+      "label": "handoffs.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_sources.py",
+      "label": "im_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_lock.py",
+      "label": "im_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/registry.json",
+      "label": "registry.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_geometry.py",
+      "label": "im_geometry.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_masks.py",
+      "label": "im_masks.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/checks.json",
+      "label": "checks.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/support-2020.json",
+      "label": "support-2020.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/support-2022.json",
+      "label": "support-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/imagery.json",
+      "label": "imagery.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/anchors.json",
+      "label": "anchors.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/offsets.json",
+      "label": "offsets.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/observations.md",
+      "label": "observations.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/verify_aerial.py",
+      "label": "verify_aerial.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/verify_flights.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

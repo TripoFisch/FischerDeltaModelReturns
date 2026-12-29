@@ -1,0 +1,162 @@
+{
+  "id": "delta-dutch-aperture-20261229",
+  "title": "Can a hydraulic control at a side entrance limit false exchange?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A critical-flow limit removes most of the spurious exchange. The salinity peak still arrives early, and refinement changes the timing.",
+  "question": "With the same vertical shear machinery that helps in a uniform tank, the tidal dock exchanges far too much water, especially at finer spatial resolution.",
+  "method": [
+    "Apply an equal-layer composite Froude critical control at the mouth to the shear velocity alone while preserving prescribed total discharge. Use the vertically integrated available density contrast and a more conservative velocity bound based on the net transport. Compare each with the previous unconstrained run, the published mixed-basin calculation and the pure-prism result. Test both signs and zero density contrast and refine x, depth and duration. Report flux and timing in addition to the back-of-dock salt error."
+  ],
+  "measured": [
+    "Require water and salt closure, nonnegative concentrations and timestep stability. Any change must improve multiple independent measures and hold up at finer resolution before recommendation. No coefficient fit on these tests. Preserve failed cases."
+  ],
+  "results": [
+    "For two open-dock boundary curves the anomaly limit reduces the mean lower inflow from 2,367 to 950 L. Including the existing tidal velocity gives 924 L. Compare the approximate 912 L from the laboratory balance. Surface RMS error falls from 2.68 to 1.03 and 1.00 L/s. The report’s reference gives 0.89.",
+    "The stricter control improves rear salt error from 0.87 to 0.72 ppt. Peak lag changes from 380 to 441 seconds against 481. The same approximation under the two wall boundary records gives 923 L against 1,204 inferred and 433 seconds against 566. It does not represent the wall.",
+    "Across all four series, using the stricter limit gives 923, 889 and 857 L at half-, quarter- and eighth-metre cells. The unbounded calculation rises from 2,448 to 4,503. With no density contrast both limits return exactly half the positive storage volume to the lower layer."
+  ],
+  "limitations": [
+    "A distorted physical model with an idealized footprint. The water balance infers lower-layer transport from level and particle imaging. River sensor placement changed. The two boundary curves per configuration share one surface discharge reference. This exercise cannot grade an operational Bay forecast.",
+    "Development experiment motivated by known laboratory failures. Table 7.4 bottom volume is inferred, point measurements cannot determine cross-section transport. Do not apply the dock scale or the distortion factors to Bay forecasts."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "An energy limit regularizes an increasingly steep pressure gradient at the boundary. Partition into two equal layers is an approximation.",
+  "prediction": "Volume is much closer, yet current and timing remain sensitive to resolution and wall geometry. A depth-mean inlet cannot stand in for a rotating lateral jet.",
+  "decision": "Keep the limited solution as an alternative control and restrict it to laboratory research.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-dutch-aperture-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Scaled dock guide",
+      "path": "tools/validation/bay_reaches_20261229/dock-guide.md"
+    },
+    {
+      "label": "Observation code",
+      "path": "tools/validation/bay_reaches_20261229/dock_read.py"
+    },
+    {
+      "label": "Tides and tracers",
+      "path": "tools/validation/bay_reaches_20261229/dock_forcing.py"
+    },
+    {
+      "label": "Transport integrals and sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/dock-integrals.csv"
+    },
+    {
+      "label": "Salt record availability",
+      "path": "tools/validation/bay_reaches_20261229/dock-plots.csv"
+    },
+    {
+      "label": "Compartment and column trials",
+      "path": "tools/validation/bay_reaches_20261229/dock_run.py"
+    },
+    {
+      "label": "Layer budget",
+      "path": "tools/validation/bay_reaches_20261229/dock.cpp.txt"
+    },
+    {
+      "label": "Dock comparison · main",
+      "path": "tools/validation/bay_reaches_20261229/dock-main.csv"
+    },
+    {
+      "label": "Dock comparison · fast",
+      "path": "tools/validation/bay_reaches_20261229/dock-fast.csv"
+    },
+    {
+      "label": "Dock comparison · small",
+      "path": "tools/validation/bay_reaches_20261229/dock-small.csv"
+    },
+    {
+      "label": "Dock comparison · four",
+      "path": "tools/validation/bay_reaches_20261229/dock-four.csv"
+    },
+    {
+      "label": "Dock comparison · sixteen",
+      "path": "tools/validation/bay_reaches_20261229/dock-sixteen.csv"
+    },
+    {
+      "label": "Dock comparison · deep",
+      "path": "tools/validation/bay_reaches_20261229/dock-deep.csv"
+    },
+    {
+      "label": "Dock comparison · rough",
+      "path": "tools/validation/bay_reaches_20261229/dock-rough.csv"
+    },
+    {
+      "label": "Dock comparison · smooth",
+      "path": "tools/validation/bay_reaches_20261229/dock-smooth.csv"
+    },
+    {
+      "label": "Momentum and boundary conditions",
+      "path": "tools/validation/bay_reaches_20261229/control_dock.cpp.txt"
+    },
+    {
+      "label": "Branch tests",
+      "path": "tools/validation/bay_reaches_20261229/aperture.py"
+    },
+    {
+      "label": "Perturbation · main",
+      "path": "tools/validation/bay_reaches_20261229/aperture-main.csv"
+    },
+    {
+      "label": "Perturbation · coarse",
+      "path": "tools/validation/bay_reaches_20261229/aperture-coarse.csv"
+    },
+    {
+      "label": "Perturbation · small",
+      "path": "tools/validation/bay_reaches_20261229/aperture-small.csv"
+    },
+    {
+      "label": "Perturbation · tenth",
+      "path": "tools/validation/bay_reaches_20261229/aperture-tenth.csv"
+    },
+    {
+      "label": "Perturbation · fast",
+      "path": "tools/validation/bay_reaches_20261229/aperture-fast.csv"
+    },
+    {
+      "label": "Perturbation · long",
+      "path": "tools/validation/bay_reaches_20261229/aperture-long.csv"
+    },
+    {
+      "label": "Perturbation · depth",
+      "path": "tools/validation/bay_reaches_20261229/aperture-depth.csv"
+    },
+    {
+      "label": "Perturbation · still",
+      "path": "tools/validation/bay_reaches_20261229/aperture-still.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

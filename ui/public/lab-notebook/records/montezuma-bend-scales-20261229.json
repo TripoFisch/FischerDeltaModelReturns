@@ -1,0 +1,77 @@
+{
+  "id": "montezuma-bend-scales-20261229",
+  "title": "Check whether a bend cost depends on where the survey starts and stops",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The bends are visible. None of the 14 reaches gave a single stable cost when survey distance, starting point and wet support changed.",
+  "results": [
+    "All seven prior calculations reproduced at their original spacing before screening. On 513 the four-start mean of the normalized curvature cost fell from 7.14 at half a width to 1.14 at two widths. Even keeping the smoothing length fixed, the spread exceeded the five-scale mean by 18%.",
+    "Water alone does not settle it. On 474 every turn retained both wet segments at all five spacings, but the normalized cost ranged from 0.88 to 0.27. On 470 the least complete offset still had at least 85% support. On 522 that minimum was 92%.",
+    "The narrow crossings are harder to trace. The model width on 477 was 32 m against 20 m at the median mapped transect. Worst-offset support fell from 77% to 11%. Only 65 m was common to every spacing and offset. On 476 the model width was 17 m and the minimum support fell from 68% to 56%. The 10 m bed grid barely resolves the width there.",
+    "On 462 one two-width offset lost every supported turn and no length was shared across all five spacings. These lost segments cannot be treated as straight, zero-cost water."
+  ],
+  "physics": "The screen detects map shortcuts and sparse resolution. Even turns with continuous support show strong spacing dependence. A curve drawn on the map does not independently measure resistance.",
+  "prediction": "No forecasts or pressure measurements entered this geometry check. The previous bend simulations remain sensitivity tests.",
+  "decision": "Withhold all fourteen coefficients from routine use. Test a continuous, wet-path treatment of turn history and an independent pressure response before attributing loss to bends.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked 14 reaches at five spacings, four offsets, three water levels and two smoothing conventions. No cost cleared the geometry screen."
+    }
+  ],
+  "question": "Do the same wet turns remain visible when the distance used to measure curvature changes from half a channel width to twice the width?",
+  "method": [
+    "Check each mapped center and connecting segment against the water surface and nearby routes. Vary averaging distance and offset, preserving dry or unsupported gaps."
+  ],
+  "measured": [
+    "Supported length and turns, direction change, angle loss and a resolution-adjusted curvature estimate."
+  ],
+  "limitations": [
+    "A 10 m bed survey and representative water levels cannot confirm active currents in a flooded margin. No pressure measurement or flow target was used."
+  ],
+  "reproduction": [
+    "Run python -Bu bend_scales.py with the prior RESEARCH input and source paths. The original replay import exceeded the restricted helper memory. The final script reads the same input axes directly and permits omitted width labels on unrelated features. All seven prior losses must agree before reporting the screened alternatives."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/bend-scales-plan.md"
+    },
+    {
+      "label": "Prior bend costs",
+      "path": "tools/validation/bay_montezuma_20261229/pressure-coefficients.json"
+    },
+    {
+      "label": "Earlier offset test",
+      "path": "tools/validation/bay_montezuma_20261229/turning-costs.json"
+    },
+    {
+      "label": "Table and section methods",
+      "path": "tools/validation/bay_montezuma_20261229/marsh_axis.py"
+    },
+    {
+      "label": "Earlier section results",
+      "path": "tools/validation/bay_montezuma_20261229/marsh-sections.json"
+    },
+    {
+      "label": "Coverage and curvature summary",
+      "path": "tools/validation/bay_montezuma_20261229/bend-scale-summary.json"
+    },
+    {
+      "label": "All spacings, offsets and exclusion counts",
+      "path": "tools/validation/bay_montezuma_20261229/bend-scale-segments.json"
+    },
+    {
+      "label": "Survey and controls",
+      "path": "tools/validation/bay_montezuma_20261229/bend_scales.py"
+    }
+  ]
+}

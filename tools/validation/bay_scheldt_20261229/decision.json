@@ -1,0 +1,3251 @@
+{
+  "candidate": "braid0full_geometry",
+  "lock": "344b865bb262d862474cf382e765c82760fd02553d01db185adb5dc9b8bbe138",
+  "matrix": [
+    "site",
+    "panel",
+    "day",
+    "term"
+  ],
+  "periods": {
+    "autumn": {
+      "calendar": [
+        "2022-10-01",
+        "2022-10-03T00:00:00",
+        "2022-10-17"
+      ],
+      "coverage": {
+        "marollegat": {
+          "from": "2022-10-01T00:00:00+00:00",
+          "largest_internal_gap_s": 600,
+          "missing_including_endpoints": 0,
+          "native_count": 2305,
+          "offset_from_development_degrees": {
+            "Lat": 0.0,
+            "Lon": 0.0
+          },
+          "qualifiers": {
+            "Gecontroleerd:00": 2300,
+            "Gecontroleerd:25": 5
+          },
+          "raw_unit": "cm NAP",
+          "repeated_identical": 0,
+          "strict_00": 2300,
+          "to": "2022-10-17T00:00:00+00:00",
+          "usable": 2305,
+          "zone": "+01:00"
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "from": "2022-10-01T00:00:00+00:00",
+          "largest_internal_gap_s": 600,
+          "missing_including_endpoints": 0,
+          "native_count": 2305,
+          "offset_from_development_degrees": {
+            "Lat": 0.0,
+            "Lon": 0.0
+          },
+          "qualifiers": {
+            "Ongecontroleerd:00": 2305
+          },
+          "raw_unit": "cm NAP",
+          "repeated_identical": 0,
+          "strict_00": 2305,
+          "to": "2022-10-17T00:00:00+00:00",
+          "usable": 2305,
+          "zone": "+01:00"
+        },
+        "oosterschelde.roompotsluis.buiten": {
+          "from": "2022-10-01T00:00:00+00:00",
+          "largest_internal_gap_s": 600,
+          "missing_including_endpoints": 0,
+          "native_count": 2305,
+          "offset_from_development_degrees": {
+            "Lat": 0.0,
+            "Lon": 0.0
+          },
+          "qualifiers": {
+            "Gecontroleerd:00": 2305
+          },
+          "raw_unit": "cm NAP",
+          "repeated_identical": 0,
+          "strict_00": 2305,
+          "to": "2022-10-17T00:00:00+00:00",
+          "usable": 2305,
+          "zone": "+01:00"
+        },
+        "stavenisse": {
+          "from": "2022-10-01T00:00:00+00:00",
+          "largest_internal_gap_s": 600,
+          "missing_including_endpoints": 0,
+          "native_count": 2305,
+          "offset_from_development_degrees": {
+            "Lat": 0.0,
+            "Lon": 0.0
+          },
+          "qualifiers": {
+            "Ongecontroleerd:00": 2298,
+            "Ongecontroleerd:25": 7
+          },
+          "raw_unit": "cm NAP",
+          "repeated_identical": 0,
+          "strict_00": 2298,
+          "to": "2022-10-17T00:00:00+00:00",
+          "usable": 2305,
+          "zone": "+01:00"
+        }
+      },
+      "moments": "moments-autumn.npz",
+      "robust_when_blocked": true,
+      "sha256": "24baed6c457c4b1f8565bfb74eccd5b3d5c6f857a8445cb50a7f7ab058029f91",
+      "steps": {
+        "150": {
+          "bisected": {
+            "accepted": true,
+            "blocked_checks": {
+              "10_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4011593077519786,
+                    "mean_gain": 0.7210953197409523
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4011593077519786,
+                    "mean_gain": 0.7211411438278259
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.43876170362556877,
+                    "mean_gain": 0.7050237226753582
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.43876170362556877,
+                    "mean_gain": 0.7050647412482706
+                  }
+                }
+              },
+              "10_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40051124142497985,
+                    "mean_gain": 0.723053652597694
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40051124142497985,
+                    "mean_gain": 0.7230699979058111
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.43016411393726683,
+                    "mean_gain": 0.7065052638491138
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.43016411393726683,
+                    "mean_gain": 0.7065208265714032
+                  }
+                }
+              },
+              "11_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40645893600241356,
+                    "mean_gain": 0.7218878781006599
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40645893600241356,
+                    "mean_gain": 0.7220364311871688
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44566165944892,
+                    "mean_gain": 0.7060230139463856
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44566165944892,
+                    "mean_gain": 0.7061625651509209
+                  }
+                }
+              },
+              "11_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41096207802797713,
+                    "mean_gain": 0.7241525735315646
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41096207802797713,
+                    "mean_gain": 0.7243170529915522
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44726525091483427,
+                    "mean_gain": 0.7082163497528707
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44726525091483427,
+                    "mean_gain": 0.7083702432812296
+                  }
+                }
+              },
+              "12_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4069446424495059,
+                    "mean_gain": 0.721771427062961
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4069446424495059,
+                    "mean_gain": 0.7219489079486728
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.446634052483291,
+                    "mean_gain": 0.7059537535731514
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.446634052483291,
+                    "mean_gain": 0.7061179572493036
+                  }
+                }
+              },
+              "12_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41367698623321014,
+                    "mean_gain": 0.7230683083926104
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41367698623321014,
+                    "mean_gain": 0.7232680310570965
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45532511169331336,
+                    "mean_gain": 0.707497946339228
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45532511169331336,
+                    "mean_gain": 0.7076818323070868
+                  }
+                }
+              },
+              "13_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40978145617573514,
+                    "mean_gain": 0.7220285639171882
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40978145617573514,
+                    "mean_gain": 0.7222045399447311
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4523521569107659,
+                    "mean_gain": 0.7064488673285001
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4523521569107659,
+                    "mean_gain": 0.7066112641297579
+                  }
+                }
+              },
+              "14_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40889209604730903,
+                    "mean_gain": 0.7210270800415065
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40889209604730903,
+                    "mean_gain": 0.7212061043390015
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4525199168059617,
+                    "mean_gain": 0.705472397464592
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4525199168059617,
+                    "mean_gain": 0.7056380099611754
+                  }
+                }
+              },
+              "1_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40651392675397713,
+                    "mean_gain": 0.7202135841084113
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40651392675397713,
+                    "mean_gain": 0.7203968178575835
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4515461759642343,
+                    "mean_gain": 0.7047396524189338
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4515461759642343,
+                    "mean_gain": 0.7049091262941936
+                  }
+                }
+              },
+              "1_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41097878971075386,
+                    "mean_gain": 0.7193359168766248
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41097878971075386,
+                    "mean_gain": 0.7195301106135237
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4667249787679413,
+                    "mean_gain": 0.7047145937605823
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4667249787679413,
+                    "mean_gain": 0.7048916813421495
+                  }
+                }
+              },
+              "2_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4065995884928152,
+                    "mean_gain": 0.7208992396523454
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4065995884928152,
+                    "mean_gain": 0.7210626679251192
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45417344232997214,
+                    "mean_gain": 0.705632375311402
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45417344232997214,
+                    "mean_gain": 0.7057820203561369
+                  }
+                }
+              },
+              "2_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4159687975049068,
+                    "mean_gain": 0.7195012648659049
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4159687975049068,
+                    "mean_gain": 0.7196947379638706
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.47137233632935305,
+                    "mean_gain": 0.704859335062933
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.47137233632935305,
+                    "mean_gain": 0.7050362529729806
+                  }
+                }
+              },
+              "3_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41028172347432057,
+                    "mean_gain": 0.7204810413102608
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41028172347432057,
+                    "mean_gain": 0.7206615351298915
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.456505607574896,
+                    "mean_gain": 0.7051157635929759
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.456505607574896,
+                    "mean_gain": 0.7052826714224143
+                  }
+                }
+              },
+              "3_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4170896028888018,
+                    "mean_gain": 0.7194713544650562
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4170896028888018,
+                    "mean_gain": 0.7196861877908297
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4664057317519993,
+                    "mean_gain": 0.7043483797237946
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4664057317519993,
+                    "mean_gain": 0.7045477780294518
+                  }
+                }
+              },
+              "4_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4109680585108916,
+                    "mean_gain": 0.7203534770591695
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4109680585108916,
+                    "mean_gain": 0.7205364168573655
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45591085021983724,
+                    "mean_gain": 0.7048697434297921
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45591085021983724,
+                    "mean_gain": 0.7050393973022973
+                  }
+                }
+              },
+              "4_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4151006604430745,
+                    "mean_gain": 0.7204620908489432
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4151006604430745,
+                    "mean_gain": 0.720678327832821
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.46012387778286423,
+                    "mean_gain": 0.7050296503488463
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.46012387778286423,
+                    "mean_gain": 0.7052303233453106
+                  }
+                }
+              },
+              "5_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40766152552251833,
+                    "mean_gain": 0.7208907587304816
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40766152552251833,
+                    "mean_gain": 0.721071089094943
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44943136728040334,
+                    "mean_gain": 0.7051895393825287
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44943136728040334,
+                    "mean_gain": 0.7053567205999274
+                  }
+                }
+              },
+              "5_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4010514583227395,
+                    "mean_gain": 0.7198648454717596
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4010514583227395,
+                    "mean_gain": 0.720089955068014
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4420298176555165,
+                    "mean_gain": 0.7039925788722357
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4420298176555165,
+                    "mean_gain": 0.7042019913912674
+                  }
+                }
+              },
+              "6_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40825791225236796,
+                    "mean_gain": 0.7213631408468948
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40825791225236796,
+                    "mean_gain": 0.7215443801087944
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45041616057750566,
+                    "mean_gain": 0.7057172631679965
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45041616057750566,
+                    "mean_gain": 0.7058848517184901
+                  }
+                }
+              },
+              "6_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.39876737457281297,
+                    "mean_gain": 0.7209087021214475
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.39876737457281297,
+                    "mean_gain": 0.7211320289871036
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4346695009982232,
+                    "mean_gain": 0.7047088020096762
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4346695009982232,
+                    "mean_gain": 0.7049165017953269
+                  }
+                }
+              },
+              "7_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.3989055276573309,
+                    "mean_gain": 0.7198460081914502
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.3989055276573309,
+                    "mean_gain": 0.7200352812190979
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.440386075078786,
+                    "mean_gain": 0.7039878267379078
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.440386075078786,
+                    "mean_gain": 0.704163717811781
+                  }
+                }
+              },
+              "7_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.3908328275249644,
+                    "mean_gain": 0.720208398191782
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.3908328275249644,
+                    "mean_gain": 0.7204369627285856
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.42213326492143477,
+                    "mean_gain": 0.7036225650650882
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.42213326492143477,
+                    "mean_gain": 0.7038360726844035
+                  }
+                }
+              },
+              "8_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40595885498082884,
+                    "mean_gain": 0.721770246456644
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40595885498082884,
+                    "mean_gain": 0.7219491663579456
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44373796236771323,
+                    "mean_gain": 0.7058074646150412
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44373796236771323,
+                    "mean_gain": 0.70597324128286
+                  }
+                }
+              },
+              "8_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.39365425690918776,
+                    "mean_gain": 0.7217410147043068
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.39365425690918776,
+                    "mean_gain": 0.7217941734602484
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41991045668015703,
+                    "mean_gain": 0.7048929709754641
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41991045668015703,
+                    "mean_gain": 0.7049399161705111
+                  }
+                }
+              },
+              "9_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4019684497560063,
+                    "mean_gain": 0.7207946308147206
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4019684497560063,
+                    "mean_gain": 0.7209793268456308
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4408684656197045,
+                    "mean_gain": 0.7048508429535019
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4408684656197045,
+                    "mean_gain": 0.7050221922071935
+                  }
+                }
+              },
+              "9_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.39421275345935336,
+                    "mean_gain": 0.7218818121167503
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.39421275345935336,
+                    "mean_gain": 0.7218990685672786
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4223758386963513,
+                    "mean_gain": 0.7051568265577202
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4223758386963513,
+                    "mean_gain": 0.7051732634038178
+                  }
+                }
+              }
+            },
+            "blocked_robust": true,
+            "hydraulics": {
+              "coverage": true,
+              "leak": true,
+              "positive": true,
+              "pressure": true,
+              "starts": true,
+              "volume": true
+            },
+            "scores": {
+              "current": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.4064979332067935,
+                  "mean_gain": 0.7210272757054699
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.4064979332067935,
+                  "mean_gain": 0.7211952725447239
+                }
+              },
+              "exterior": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.6792231128786599,
+                  "mean_gain": 0.7223598453950418
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.6790357434716867,
+                  "mean_gain": 0.7220334486349307
+                }
+              },
+              "span": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.44862077609331097,
+                  "mean_gain": 0.7053459044717459
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.44862077609331097,
+                  "mean_gain": 0.7055014269835758
+                }
+              }
+            }
+          },
+          "candidate": {
+            "accepted": true,
+            "blocked_checks": {
+              "10_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40282771763286296,
+                    "mean_gain": 0.7211701723331478
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40282771763286296,
+                    "mean_gain": 0.7212145322783975
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4403253507379362,
+                    "mean_gain": 0.7051028885716546
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4403253507379362,
+                    "mean_gain": 0.7051423605928946
+                  }
+                }
+              },
+              "10_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4021691621473382,
+                    "mean_gain": 0.7231232474618722
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4021691621473382,
+                    "mean_gain": 0.7231393957910917
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4317400279312048,
+                    "mean_gain": 0.7065790172186419
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4317400279312048,
+                    "mean_gain": 0.7065943716328116
+                  }
+                }
+              },
+              "11_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4081220180020618,
+                    "mean_gain": 0.7219617386881947
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4081220180020618,
+                    "mean_gain": 0.7221110119523089
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44721489674252235,
+                    "mean_gain": 0.7061010879000247
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44721489674252235,
+                    "mean_gain": 0.7062414050536154
+                  }
+                }
+              },
+              "11_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4126065436632157,
+                    "mean_gain": 0.724219138603386
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4126065436632157,
+                    "mean_gain": 0.7243845136318483
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4488083659951497,
+                    "mean_gain": 0.7082867604138787
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4488083659951497,
+                    "mean_gain": 0.7084416061650463
+                  }
+                }
+              },
+              "12_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4086029517673109,
+                    "mean_gain": 0.7218415865548903
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4086029517673109,
+                    "mean_gain": 0.7220185110198456
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4481813817422545,
+                    "mean_gain": 0.7060279017277972
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4481813817422545,
+                    "mean_gain": 0.7061915231993132
+                  }
+                }
+              },
+              "12_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4153181049904481,
+                    "mean_gain": 0.723131175180346
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4153181049904481,
+                    "mean_gain": 0.7233302919653961
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4568496573018065,
+                    "mean_gain": 0.7075643477843387
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4568496573018065,
+                    "mean_gain": 0.7077475998969411
+                  }
+                }
+              },
+              "13_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41143860923510056,
+                    "mean_gain": 0.722100871984954
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41143860923510056,
+                    "mean_gain": 0.722276282072918
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4538897844694493,
+                    "mean_gain": 0.7065252281067622
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4538897844694493,
+                    "mean_gain": 0.706687033302851
+                  }
+                }
+              },
+              "14_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4105517828030666,
+                    "mean_gain": 0.7210976389286542
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4105517828030666,
+                    "mean_gain": 0.721276118379791
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45405710728682347,
+                    "mean_gain": 0.7055468905009493
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45405710728682347,
+                    "mean_gain": 0.705711933647089
+                  }
+                }
+              },
+              "1_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40818327170035595,
+                    "mean_gain": 0.7202877343437328
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40818327170035595,
+                    "mean_gain": 0.7204704071450065
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45308885516219544,
+                    "mean_gain": 0.7048179036241773
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45308885516219544,
+                    "mean_gain": 0.7049867918162906
+                  }
+                }
+              },
+              "1_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.412703973889208,
+                    "mean_gain": 0.7194161167261499
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.412703973889208,
+                    "mean_gain": 0.7196098561532278
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4682868879374644,
+                    "mean_gain": 0.7047989716577605
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4682868879374644,
+                    "mean_gain": 0.704975589002234
+                  }
+                }
+              },
+              "2_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40830458583853246,
+                    "mean_gain": 0.7209805314345287
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40830458583853246,
+                    "mean_gain": 0.7211435330495278
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45574174732943384,
+                    "mean_gain": 0.7057181137694348
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45574174732943384,
+                    "mean_gain": 0.7058673154055667
+                  }
+                }
+              },
+              "2_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41767945869637557,
+                    "mean_gain": 0.7195821784056321
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41767945869637557,
+                    "mean_gain": 0.7197751930433214
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.47292071734926233,
+                    "mean_gain": 0.7049444722593843
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.47292071734926233,
+                    "mean_gain": 0.7051209154282259
+                  }
+                }
+              },
+              "3_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41195618198239914,
+                    "mean_gain": 0.720553497386418
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41195618198239914,
+                    "mean_gain": 0.7207334545869051
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45804881701186784,
+                    "mean_gain": 0.7051922026108901
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45804881701186784,
+                    "mean_gain": 0.705358550375403
+                  }
+                }
+              },
+              "3_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4187590160290745,
+                    "mean_gain": 0.719542239503391
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4187590160290745,
+                    "mean_gain": 0.7197564867958
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.46793390707260096,
+                    "mean_gain": 0.7044230860925402
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.46793390707260096,
+                    "mean_gain": 0.7046218735478178
+                  }
+                }
+              },
+              "4_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4126246789591299,
+                    "mean_gain": 0.7204282512307234
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4126246789591299,
+                    "mean_gain": 0.7206106267767947
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45744107149936875,
+                    "mean_gain": 0.7049486577685202
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45744107149936875,
+                    "mean_gain": 0.7051177223645999
+                  }
+                }
+              },
+              "4_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4167326525023366,
+                    "mean_gain": 0.7205365845117007
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4167326525023366,
+                    "mean_gain": 0.7207521503832671
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.46163024560525057,
+                    "mean_gain": 0.705108256580885
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.46163024560525057,
+                    "mean_gain": 0.7053082286834678
+                  }
+                }
+              },
+              "5_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4093296848712604,
+                    "mean_gain": 0.7209632330237772
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4093296848712604,
+                    "mean_gain": 0.7211430145648305
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45098189329106897,
+                    "mean_gain": 0.7052660906987523
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45098189329106897,
+                    "mean_gain": 0.705432698225378
+                  }
+                }
+              },
+              "5_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4026928923971116,
+                    "mean_gain": 0.7199456343931419
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4026928923971116,
+                    "mean_gain": 0.7201699927944487
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44355894946910956,
+                    "mean_gain": 0.7040779452387467
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44355894946910956,
+                    "mean_gain": 0.7042865721361233
+                  }
+                }
+              },
+              "6_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4098999662293855,
+                    "mean_gain": 0.7214388372117557
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4098999662293855,
+                    "mean_gain": 0.7216194742802138
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4519412275752974,
+                    "mean_gain": 0.7057972099973113
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4519412275752974,
+                    "mean_gain": 0.7059641689661387
+                  }
+                }
+              },
+              "6_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4003894463728561,
+                    "mean_gain": 0.720985516229245
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4003894463728561,
+                    "mean_gain": 0.7212080772251084
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4361947120751897,
+                    "mean_gain": 0.704790074804946
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4361947120751897,
+                    "mean_gain": 0.7049969720623901
+                  }
+                }
+              },
+              "7_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4005711050106774,
+                    "mean_gain": 0.7199260934863037
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4005711050106774,
+                    "mean_gain": 0.7201147452837164
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44193671366032794,
+                    "mean_gain": 0.7040724452793852
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44193671366032794,
+                    "mean_gain": 0.704247686797397
+                  }
+                }
+              },
+              "7_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.3924926736776514,
+                    "mean_gain": 0.7202875939553124
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.3924926736776514,
+                    "mean_gain": 0.7205153866219138
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4237078242876082,
+                    "mean_gain": 0.7037064554931824
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4237078242876082,
+                    "mean_gain": 0.7039191535110756
+                  }
+                }
+              },
+              "8_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4076116943657113,
+                    "mean_gain": 0.7218392169394482
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4076116943657113,
+                    "mean_gain": 0.7220175810489867
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4452856864804662,
+                    "mean_gain": 0.7058803921181009
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4452856864804662,
+                    "mean_gain": 0.7060455868665505
+                  }
+                }
+              },
+              "8_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.3953174949824756,
+                    "mean_gain": 0.7218137391811863
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.3953174949824756,
+                    "mean_gain": 0.7218651022693019
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4215016726247889,
+                    "mean_gain": 0.7049700987788536
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4215016726247889,
+                    "mean_gain": 0.7050151419866112
+                  }
+                }
+              },
+              "9_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4036412195494665,
+                    "mean_gain": 0.7208722252533015
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4036412195494665,
+                    "mean_gain": 0.7210563158054001
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44243242715467834,
+                    "mean_gain": 0.7049328683572593
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44243242715467834,
+                    "mean_gain": 0.7051035841496623
+                  }
+                }
+              },
+              "9_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.3958886449479009,
+                    "mean_gain": 0.7219605178774131
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.3958886449479009,
+                    "mean_gain": 0.7219775693861854
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4239738178896013,
+                    "mean_gain": 0.7052402653878758
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4239738178896013,
+                    "mean_gain": 0.7052564854920689
+                  }
+                }
+              }
+            },
+            "blocked_robust": true,
+            "hydraulics": {
+              "coverage": true,
+              "leak": true,
+              "positive": true,
+              "pressure": true,
+              "starts": true,
+              "volume": true
+            },
+            "scores": {
+              "current": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.40816319806740675,
+                  "mean_gain": 0.7211015021467244
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.40816319806740675,
+                  "mean_gain": 0.7212689670647482
+                }
+              },
+              "exterior": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.6791167808566185,
+                  "mean_gain": 0.7224337172786742
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.6789299989302806,
+                  "mean_gain": 0.7221069216056821
+                }
+              },
+              "span": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.45016785149172567,
+                  "mean_gain": 0.7054243032649163
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.45016785149172567,
+                  "mean_gain": 0.7055792697489562
+                }
+              }
+            }
+          },
+          "mean_rms_m": {
+            "bisected": [
+              0.15257370532528092,
+              0.15245147812390536
+            ],
+            "braid_current": [
+              0.3129442076263667,
+              0.3127184299179436
+            ],
+            "braid_effective": [
+              0.0692236143098894,
+              0.06921032358100648
+            ],
+            "candidate": [
+              0.15253337657589097,
+              0.15241091526703915
+            ],
+            "current": [
+              0.5472421745422366,
+              0.5464744931943674
+            ],
+            "exterior": [
+              0.5488923202306353,
+              0.549097367925118
+            ],
+            "serial_effective": [
+              0.5085825500043725,
+              0.5079579656053855
+            ],
+            "span": [
+              0.5180796082050009,
+              0.5173913427220188
+            ]
+          },
+          "network_comparison": {
+            "current": {
+              "interaction_relative_to_current_m": [
+                0.0,
+                0.0
+              ],
+              "network_gain_m": [
+                0.2342979669158699,
+                0.23375606327642373
+              ],
+              "opening_gain_new_m": [
+                0.0,
+                0.0
+              ],
+              "opening_gain_old_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "serial_effective": {
+              "interaction_relative_to_current_m": [
+                0.20506096877861307,
+                0.20499157874795532
+              ],
+              "network_gain_m": [
+                0.439358935694483,
+                0.43874764202437905
+              ],
+              "opening_gain_new_m": [
+                0.24372059331647733,
+                0.2435081063369371
+              ],
+              "opening_gain_old_m": [
+                0.0386596245378642,
+                0.038516527588981726
+              ]
+            },
+            "span": {
+              "interaction_relative_to_current_m": [
+                0.13124826471324008,
+                0.13122436417855593
+              ],
+              "network_gain_m": [
+                0.36554623162911,
+                0.36498042745497966
+              ],
+              "opening_gain_new_m": [
+                0.16041083105047574,
+                0.1603075146509044
+              ],
+              "opening_gain_old_m": [
+                0.029162566337235712,
+                0.029083150472348523
+              ]
+            }
+          },
+          "spacing": {
+            "accepted": true,
+            "max_mean_difference_m": 4.056285686621086e-05,
+            "max_site_difference_m": 0.00030185585416450667
+          }
+        },
+        "300": {
+          "bisected": {
+            "accepted": true,
+            "blocked_checks": {
+              "10_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4043136007815219,
+                    "mean_gain": 0.7209420875137398
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4043136007815219,
+                    "mean_gain": 0.7209867227127261
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4415995502990272,
+                    "mean_gain": 0.7048790352189322
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4415995502990272,
+                    "mean_gain": 0.7049187217287309
+                  }
+                }
+              },
+              "10_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4035549375053258,
+                    "mean_gain": 0.7228830176075443
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4035549375053258,
+                    "mean_gain": 0.7228986183388522
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.43298121115390475,
+                    "mean_gain": 0.7063425889430048
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.43298121115390475,
+                    "mean_gain": 0.7063572942927324
+                  }
+                }
+              },
+              "11_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4095921952531416,
+                    "mean_gain": 0.7217447468198737
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4095921952531416,
+                    "mean_gain": 0.7218869290502552
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44845956834037626,
+                    "mean_gain": 0.7058883630020995
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44845956834037626,
+                    "mean_gain": 0.7060211835323293
+                  }
+                }
+              },
+              "11_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41401091157294856,
+                    "mean_gain": 0.724001827617536
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41401091157294856,
+                    "mean_gain": 0.7241587120303008
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4500175123375608,
+                    "mean_gain": 0.7080737975275135
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4500175123375608,
+                    "mean_gain": 0.708219662811898
+                  }
+                }
+              },
+              "12_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4100654641680731,
+                    "mean_gain": 0.7216279897630704
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4100654641680731,
+                    "mean_gain": 0.7217985930277236
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4494182983154579,
+                    "mean_gain": 0.7058189224853968
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4494182983154579,
+                    "mean_gain": 0.7059758447543049
+                  }
+                }
+              },
+              "12_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.416755470296698,
+                    "mean_gain": 0.722926913880767
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.416755470296698,
+                    "mean_gain": 0.723118586146974
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4580532213249502,
+                    "mean_gain": 0.7073652546685104
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4580532213249502,
+                    "mean_gain": 0.7075406233134698
+                  }
+                }
+              },
+              "13_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4129369181834539,
+                    "mean_gain": 0.7218915819448338
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4129369181834539,
+                    "mean_gain": 0.7220606967638583
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45513689872747076,
+                    "mean_gain": 0.7063205448605556
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45513689872747076,
+                    "mean_gain": 0.7064756833411174
+                  }
+                }
+              },
+              "14_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41204789975192946,
+                    "mean_gain": 0.7208916694624982
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41204789975192946,
+                    "mean_gain": 0.7210639085184796
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4552954127292761,
+                    "mean_gain": 0.7053458693024934
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4552954127292761,
+                    "mean_gain": 0.7055043047680388
+                  }
+                }
+              },
+              "1_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4097036486244524,
+                    "mean_gain": 0.7200822877059763
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4097036486244524,
+                    "mean_gain": 0.7202587322027832
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45434083592771557,
+                    "mean_gain": 0.7046174034122177
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45434083592771557,
+                    "mean_gain": 0.7047796990363857
+                  }
+                }
+              },
+              "1_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4144013710119232,
+                    "mean_gain": 0.7192255797394292
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4144013710119232,
+                    "mean_gain": 0.719412832374165
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.46961192684332165,
+                    "mean_gain": 0.7046127847062293
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.46961192684332165,
+                    "mean_gain": 0.7047826234375043
+                  }
+                }
+              },
+              "2_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4099024479643164,
+                    "mean_gain": 0.7207587326894058
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4099024479643164,
+                    "mean_gain": 0.7209161238118118
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4570419083632874,
+                    "mean_gain": 0.705499787790423
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4570419083632874,
+                    "mean_gain": 0.7056431091705677
+                  }
+                }
+              },
+              "2_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4193544508590561,
+                    "mean_gain": 0.7193892589790181
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4193544508590561,
+                    "mean_gain": 0.7195758414517631
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4742189057197733,
+                    "mean_gain": 0.7047555820746513
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4742189057197733,
+                    "mean_gain": 0.7049253024556514
+                  }
+                }
+              },
+              "3_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4135237025089402,
+                    "mean_gain": 0.7203640711852362
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4135237025089402,
+                    "mean_gain": 0.7205377724423638
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45932599367294336,
+                    "mean_gain": 0.705007933829416
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45932599367294336,
+                    "mean_gain": 0.7051676651245185
+                  }
+                }
+              },
+              "3_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.42030162704386287,
+                    "mean_gain": 0.7193634493710659
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.42030162704386287,
+                    "mean_gain": 0.7195704686092468
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4691568808339176,
+                    "mean_gain": 0.7042496088749481
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4691568808339176,
+                    "mean_gain": 0.7044407587404792
+                  }
+                }
+              },
+              "4_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4141272023272111,
+                    "mean_gain": 0.7202206810003218
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4141272023272111,
+                    "mean_gain": 0.7203968714091653
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4586690397791586,
+                    "mean_gain": 0.7047457280621402
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4586690397791586,
+                    "mean_gain": 0.7049082445415494
+                  }
+                }
+              },
+              "4_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41821427293232005,
+                    "mean_gain": 0.7203333685528527
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41821427293232005,
+                    "mean_gain": 0.7205416316283619
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.46283537911552286,
+                    "mean_gain": 0.7049098965594954
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.46283537911552286,
+                    "mean_gain": 0.7051021376518856
+                  }
+                }
+              },
+              "5_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4108085520492326,
+                    "mean_gain": 0.720753868326687
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4108085520492326,
+                    "mean_gain": 0.720927391374776
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45221347703180814,
+                    "mean_gain": 0.7050612758040607
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45221347703180814,
+                    "mean_gain": 0.7052212538922144
+                  }
+                }
+              },
+              "5_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4042076534327055,
+                    "mean_gain": 0.7197299853397642
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4042076534327055,
+                    "mean_gain": 0.7199468343646434
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4448365280020229,
+                    "mean_gain": 0.7038668592600621
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4448365280020229,
+                    "mean_gain": 0.7040675257198123
+                  }
+                }
+              },
+              "6_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41141444660779203,
+                    "mean_gain": 0.7212279185171369
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41141444660779203,
+                    "mean_gain": 0.721402244483256
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45320561526738645,
+                    "mean_gain": 0.7055910194057368
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45320561526738645,
+                    "mean_gain": 0.7057512922896763
+                  }
+                }
+              },
+              "6_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40184828440746245,
+                    "mean_gain": 0.7207610919781107
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40184828440746245,
+                    "mean_gain": 0.7209759585452251
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4374572637793438,
+                    "mean_gain": 0.7045704535990593
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4374572637793438,
+                    "mean_gain": 0.7047691804435834
+                  }
+                }
+              },
+              "7_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40210205865964277,
+                    "mean_gain": 0.7197078072824966
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40210205865964277,
+                    "mean_gain": 0.719890127078156
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.443226916250417,
+                    "mean_gain": 0.7038585403490467
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.443226916250417,
+                    "mean_gain": 0.7040270705520331
+                  }
+                }
+              },
+              "7_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.39394451243269124,
+                    "mean_gain": 0.7200620634503436
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.39394451243269124,
+                    "mean_gain": 0.720282042553638
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4249894410353544,
+                    "mean_gain": 0.703485198891612
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4249894410353544,
+                    "mean_gain": 0.7036895946538952
+                  }
+                }
+              },
+              "8_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4090446185503718,
+                    "mean_gain": 0.7216227548507987
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4090446185503718,
+                    "mean_gain": 0.7217947328034102
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4465034527941003,
+                    "mean_gain": 0.7056686931019042
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4465034527941003,
+                    "mean_gain": 0.7058271138955254
+                  }
+                }
+              },
+              "8_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.3967136954328381,
+                    "mean_gain": 0.7215761383491905
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.3967136954328381,
+                    "mean_gain": 0.7216278675714363
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4227632247941654,
+                    "mean_gain": 0.7047365329225634
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4227632247941654,
+                    "mean_gain": 0.7047818721183005
+                  }
+                }
+              },
+              "9_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40515116074942203,
+                    "mean_gain": 0.7206605261869056
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40515116074942203,
+                    "mean_gain": 0.7208382256757815
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44371090149525705,
+                    "mean_gain": 0.7047254826098948
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44371090149525705,
+                    "mean_gain": 0.7048894243534342
+                  }
+                }
+              },
+              "9_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.39733114469777586,
+                    "mean_gain": 0.7217222522842137
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.39733114469777586,
+                    "mean_gain": 0.7217387558252161
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4252694792861563,
+                    "mean_gain": 0.7050054426167905
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4252694792861563,
+                    "mean_gain": 0.7050210110716771
+                  }
+                }
+              }
+            },
+            "blocked_robust": true,
+            "hydraulics": {
+              "coverage": true,
+              "leak": true,
+              "positive": true,
+              "pressure": true,
+              "starts": true,
+              "volume": true
+            },
+            "scores": {
+              "current": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.40966839997997795,
+                  "mean_gain": 0.7208897822712882
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.40966839997997795,
+                  "mean_gain": 0.721051415977883
+                }
+              },
+              "exterior": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.67865960815397,
+                  "mean_gain": 0.7224331517844491
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.678456886662983,
+                  "mean_gain": 0.7221001669054495
+                }
+              },
+              "span": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.45142353236151944,
+                  "mean_gain": 0.7052171347910712
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.45142353236151944,
+                  "mean_gain": 0.7053659241518837
+                }
+              }
+            }
+          },
+          "candidate": {
+            "accepted": true,
+            "blocked_checks": {
+              "10_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4059341216013126,
+                    "mean_gain": 0.7210100610669461
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4059341216013126,
+                    "mean_gain": 0.721053212041445
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4431186374490915,
+                    "mean_gain": 0.7049509214465011
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4431186374490915,
+                    "mean_gain": 0.7049890400888481
+                  }
+                }
+              },
+              "10_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4051665272970044,
+                    "mean_gain": 0.7229455021267561
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4051665272970044,
+                    "mean_gain": 0.7229608379278853
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4345132913893791,
+                    "mean_gain": 0.7064088030089365
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4345132913893791,
+                    "mean_gain": 0.7064232280255857
+                  }
+                }
+              },
+              "11_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4112090552786162,
+                    "mean_gain": 0.7218118529527024
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4112090552786162,
+                    "mean_gain": 0.7219543258803911
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4499699882047712,
+                    "mean_gain": 0.7059592931798886
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4499699882047712,
+                    "mean_gain": 0.7060924252049676
+                  }
+                }
+              },
+              "11_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41560916523207414,
+                    "mean_gain": 0.7240617892882459
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41560916523207414,
+                    "mean_gain": 0.7242190564713265
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45151755993353404,
+                    "mean_gain": 0.7081372196243818
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45151755993353404,
+                    "mean_gain": 0.7082834941602776
+                  }
+                }
+              },
+              "12_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4116764184768792,
+                    "mean_gain": 0.7216919705009168
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4116764184768792,
+                    "mean_gain": 0.7218616241447751
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.450921790501125,
+                    "mean_gain": 0.7058865367630814
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.450921790501125,
+                    "mean_gain": 0.7060424607759379
+                  }
+                }
+              },
+              "12_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41834838717512546,
+                    "mean_gain": 0.7229835748442444
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41834838717512546,
+                    "mean_gain": 0.7231741819439623
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45953334865919204,
+                    "mean_gain": 0.7074250979641897
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45953334865919204,
+                    "mean_gain": 0.7075993470533819
+                  }
+                }
+              },
+              "13_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41454630544387383,
+                    "mean_gain": 0.7219574265109343
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41454630544387383,
+                    "mean_gain": 0.7221255863687828
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4566305980606796,
+                    "mean_gain": 0.7063900760039546
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4566305980606796,
+                    "mean_gain": 0.7065442115295456
+                  }
+                }
+              },
+              "14_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41365968894592653,
+                    "mean_gain": 0.7209558124734867
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41365968894592653,
+                    "mean_gain": 0.7211271204831963
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45678864486045334,
+                    "mean_gain": 0.7054135849565077
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45678864486045334,
+                    "mean_gain": 0.7055710428204628
+                  }
+                }
+              },
+              "1_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41132389095684396,
+                    "mean_gain": 0.7201498291963968
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41132389095684396,
+                    "mean_gain": 0.720325327845657
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45583855834227416,
+                    "mean_gain": 0.7046886764326148
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45583855834227416,
+                    "mean_gain": 0.7048499796420571
+                  }
+                }
+              },
+              "1_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41607583217004873,
+                    "mean_gain": 0.7192989264562254
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41607583217004873,
+                    "mean_gain": 0.7194853488812684
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.47112851889677065,
+                    "mean_gain": 0.7046899487242523
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.47112851889677065,
+                    "mean_gain": 0.7048589210571199
+                  }
+                }
+              },
+              "2_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.411559693388145,
+                    "mean_gain": 0.7208335734523479
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.411559693388145,
+                    "mean_gain": 0.7209902079078714
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4585667660916266,
+                    "mean_gain": 0.7055787181748201
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4585667660916266,
+                    "mean_gain": 0.7057212475584742
+                  }
+                }
+              },
+              "2_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4210169155175453,
+                    "mean_gain": 0.7194641812294191
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4210169155175453,
+                    "mean_gain": 0.7196499291527412
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4757242862202109,
+                    "mean_gain": 0.7048344114741562
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4757242862202109,
+                    "mean_gain": 0.705003260810135
+                  }
+                }
+              },
+              "3_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41514974812771643,
+                    "mean_gain": 0.7204299599108908
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41514974812771643,
+                    "mean_gain": 0.7206027412276093
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.46082504930901147,
+                    "mean_gain": 0.7050774408180227
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.46082504930901147,
+                    "mean_gain": 0.7052362071196759
+                  }
+                }
+              },
+              "3_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.42192284543106995,
+                    "mean_gain": 0.7194289758063096
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.42192284543106995,
+                    "mean_gain": 0.7196349651045072
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.470641467759918,
+                    "mean_gain": 0.7043186642735018
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.470641467759918,
+                    "mean_gain": 0.704508734945084
+                  }
+                }
+              },
+              "4_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.415736944966563,
+                    "mean_gain": 0.7202896136448834
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.415736944966563,
+                    "mean_gain": 0.7204648553190569
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4601563993768908,
+                    "mean_gain": 0.7048184734596756
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4601563993768908,
+                    "mean_gain": 0.70497999442294
+                  }
+                }
+              },
+              "4_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41979655960504725,
+                    "mean_gain": 0.7204024110636968
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41979655960504725,
+                    "mean_gain": 0.7206095475827148
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4642963094566125,
+                    "mean_gain": 0.7049827467295761
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4642963094566125,
+                    "mean_gain": 0.7051738058215479
+                  }
+                }
+              },
+              "5_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.412428966900085,
+                    "mean_gain": 0.720820447431392
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.412428966900085,
+                    "mean_gain": 0.7209930323225261
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4537200186151962,
+                    "mean_gain": 0.7051315964064703
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4537200186151962,
+                    "mean_gain": 0.7052905890962906
+                  }
+                }
+              },
+              "5_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40579943602152935,
+                    "mean_gain": 0.7198055842743754
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40579943602152935,
+                    "mean_gain": 0.7200212076969021
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44631976214185176,
+                    "mean_gain": 0.7039467370520911
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44631976214185176,
+                    "mean_gain": 0.7041461160981284
+                  }
+                }
+              },
+              "6_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4130067590296276,
+                    "mean_gain": 0.7212969346552227
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4130067590296276,
+                    "mean_gain": 0.7214702665717022
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.45468486919399353,
+                    "mean_gain": 0.7056639068008816
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.45468486919399353,
+                    "mean_gain": 0.7058231356955356
+                  }
+                }
+              },
+              "6_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4034219319030167,
+                    "mean_gain": 0.7208325330317497
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4034219319030167,
+                    "mean_gain": 0.7210461480635646
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.43893722938826785,
+                    "mean_gain": 0.7046460368987524
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.43893722938826785,
+                    "mean_gain": 0.7048434468362411
+                  }
+                }
+              },
+              "7_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40372089136373157,
+                    "mean_gain": 0.7197822537346505
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40372089136373157,
+                    "mean_gain": 0.7199635543716763
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44473440174988144,
+                    "mean_gain": 0.7039371964143226
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44473440174988144,
+                    "mean_gain": 0.7041046561470636
+                  }
+                }
+              },
+              "7_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.3955627094107007,
+                    "mean_gain": 0.720135072385252
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.3955627094107007,
+                    "mean_gain": 0.7203537972773844
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.42652474657738493,
+                    "mean_gain": 0.703562531139182
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.42652474657738493,
+                    "mean_gain": 0.7037656057597708
+                  }
+                }
+              },
+              "8_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.41065075841940646,
+                    "mean_gain": 0.7216856599773351
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.41065075841940646,
+                    "mean_gain": 0.7218566853022081
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44800778442343525,
+                    "mean_gain": 0.7057352033804082
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44800778442343525,
+                    "mean_gain": 0.7058926221641373
+                  }
+                }
+              },
+              "8_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.39833387026199407,
+                    "mean_gain": 0.7216411509720554
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.39833387026199407,
+                    "mean_gain": 0.7216910613935381
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.4243134414766453,
+                    "mean_gain": 0.7048054776326793
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.4243134414766453,
+                    "mean_gain": 0.7048488901839806
+                  }
+                }
+              },
+              "9_1": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.40677971738067864,
+                    "mean_gain": 0.7207307756786472
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.40677971738067864,
+                    "mean_gain": 0.7209074801437084
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.44523389059851737,
+                    "mean_gain": 0.704799739514899
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.44523389059851737,
+                    "mean_gain": 0.7049626354008474
+                  }
+                }
+              },
+              "9_3": {
+                "current": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.39896458032457605,
+                    "mean_gain": 0.7217924007838108
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.39896458032457605,
+                    "mean_gain": 0.7218086310013165
+                  }
+                },
+                "span": {
+                  "both_00": {
+                    "accepted": true,
+                    "max_loss": -0.42682719261427005,
+                    "mean_gain": 0.7050798051044836
+                  },
+                  "paired": {
+                    "accepted": true,
+                    "max_loss": -0.42682719261427005,
+                    "mean_gain": 0.705095084300446
+                  }
+                }
+              }
+            },
+            "blocked_robust": true,
+            "hydraulics": {
+              "coverage": true,
+              "leak": true,
+              "positive": true,
+              "pressure": true,
+              "starts": true,
+              "volume": true
+            },
+            "scores": {
+              "current": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.4112861980183805,
+                  "mean_gain": 0.7209575970902338
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.4112861980183805,
+                  "mean_gain": 0.7211183369369532
+                }
+              },
+              "exterior": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.678551355618221,
+                  "mean_gain": 0.7225005916141702
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.6783491612981442,
+                  "mean_gain": 0.722166836264684
+                }
+              },
+              "span": {
+                "both_00": {
+                  "accepted": true,
+                  "max_loss": -0.45292690086361087,
+                  "mean_gain": 0.7052887575600084
+                },
+                "paired": {
+                  "accepted": true,
+                  "max_loss": -0.45292690086361087,
+                  "mean_gain": 0.7054366081275691
+                }
+              }
+            }
+          },
+          "mean_rms_m": {
+            "bisected": [
+              0.15253708417897408,
+              0.15241122577842972
+            ],
+            "braid_current": [
+              0.3123711727477377,
+              0.31214086209319764
+            ],
+            "braid_effective": [
+              0.06951787828680826,
+              0.06950350606304727
+            ],
+            "candidate": [
+              0.15250048987969558,
+              0.15237419474543654
+            ],
+            "current": [
+              0.5468286735123914,
+              0.54606107586706
+            ],
+            "exterior": [
+              0.5488923202306353,
+              0.549097367925118
+            ],
+            "serial_effective": [
+              0.5082313154355111,
+              0.5076067365962237
+            ],
+            "span": [
+              0.5177170486471729,
+              0.5170287820847643
+            ]
+          },
+          "network_comparison": {
+            "current": {
+              "interaction_relative_to_current_m": [
+                0.0,
+                0.0
+              ],
+              "network_gain_m": [
+                0.23445750076465366,
+                0.23392021377386232
+              ],
+              "opening_gain_new_m": [
+                0.0,
+                0.0
+              ],
+              "opening_gain_old_m": [
+                0.0,
+                0.0
+              ]
+            },
+            "serial_effective": {
+              "interaction_relative_to_current_m": [
+                0.20425593638404926,
+                0.20418301675931413
+              ],
+              "network_gain_m": [
+                0.4387134371487029,
+                0.43810323053317646
+              ],
+              "opening_gain_new_m": [
+                0.2428532944609295,
+                0.24263735603015038
+              ],
+              "opening_gain_old_m": [
+                0.03859735807688022,
+                0.03845433927083628
+              ]
+            },
+            "span": {
+              "interaction_relative_to_current_m": [
+                0.13075905800282367,
+                0.1307343735654655
+              ],
+              "network_gain_m": [
+                0.36521655876747733,
+                0.3646545873393278
+              ],
+              "opening_gain_new_m": [
+                0.15987068286804212,
+                0.15976666734776113
+              ],
+              "opening_gain_old_m": [
+                0.029111624865218445,
+                0.02903229378229567
+              ]
+            }
+          },
+          "spacing": {
+            "accepted": true,
+            "max_mean_difference_m": 3.703103299318444e-05,
+            "max_site_difference_m": 0.00029375950067490886
+          }
+        },
+        "timestep": {
+          "bisected": {
+            "accepted": true,
+            "max_mean_difference_m": 4.025234547563872e-05,
+            "max_site_difference_m": 0.0004050303251597609
+          },
+          "candidate": {
+            "accepted": true,
+            "max_mean_difference_m": 3.67205216026123e-05,
+            "max_site_difference_m": 0.0004064163217429584
+          }
+        }
+      },
+      "valid": true
+    },
+    "spring": {
+      "calendar": [
+        "2021-04-01",
+        "2021-04-03T00:00:00",
+        "2021-04-17"
+      ],
+      "failure": "AssertionError",
+      "message": "",
+      "robust_when_blocked": false,
+      "valid": false
+    }
+  },
+  "prespecified_masks": [
+    "paired",
+    "both_00"
+  ],
+  "robust": false,
+  "station_order": [
+    "oosterschelde.roompotsluis.binnen",
+    "stavenisse",
+    "marollegat"
+  ],
+  "terms": [
+    "n",
+    "signed error m",
+    "absolute error m",
+    "squared error m\u00b2"
+  ],
+  "transferred": false
+}

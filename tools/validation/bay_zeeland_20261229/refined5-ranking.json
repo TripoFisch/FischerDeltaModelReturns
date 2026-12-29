@@ -1,0 +1,57 @@
+{
+  "refined5-continuous-150": {
+    "braid6finite_geometry": {
+      "error_type": "ValueError",
+      "failure": "step 404: no convergence in 40 iterations (last change 2.225e-2, largest at channel 7 point 3)"
+    }
+  },
+  "refined5-continuous-300": {
+    "braid6finite_geometry": {
+      "error_type": "ValueError",
+      "failure": "step 217: channel 2 ran dry at point 5"
+    }
+  },
+  "refined5-ordinary-150": {
+    "braid6finite_geometry": {
+      "error_type": "ValueError",
+      "failure": "step 2300: no convergence in 40 iterations (last change 1.023e-2, largest at channel 7 point 3)"
+    }
+  },
+  "refined5-ordinary-300": {
+    "braid6finite_geometry": {
+      "error_type": "ValueError",
+      "failure": "step 1138: no convergence in 40 iterations (last change 1.873e0, largest at channel 7 point 3)"
+    }
+  },
+  "refined5-pia-150": {
+    "braid6finite_geometry": {
+      "both_00": {
+        "reduction": -3.3749434966974468,
+        "reduction_over_exterior": -1.9874874305114334,
+        "reduction_over_same_gate": -3.4934953257427352,
+        "worst_increase": 16.611126980779698
+      },
+      "health": {
+        "closure_count": true,
+        "closure_leak": true,
+        "coincident_first_close": true,
+        "coverage": true,
+        "power": true,
+        "storage": true
+      },
+      "paired": {
+        "reduction": -3.384617883169091,
+        "reduction_over_exterior": -2.000625502994773,
+        "reduction_over_same_gate": -3.505262365019492,
+        "worst_increase": 16.628444829709736
+      },
+      "passes": false
+    }
+  },
+  "refined5-pia-300": {
+    "braid6finite_geometry": {
+      "error_type": "ValueError",
+      "failure": "step 149: channel 4 ran dry at point 6"
+    }
+  }
+}

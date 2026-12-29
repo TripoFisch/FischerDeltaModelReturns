@@ -1,0 +1,230 @@
+{
+  "id": "delta-mud-bends-20261229",
+  "title": "Does channel turning still matter if the salt inventory starts in the right place?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The seven-channel turn calculation helps many sites and hurts Hunter Cut. The last-day holding comparison also slips.",
+  "question": "The distributed bends around the western channels improved average error while losing one last-day comparison to holding. Can they transport a prelaunch salt correction more faithfully?",
+  "method": [
+    "Use the independently frozen lengths, bends and resistance table in the Montezuma study on seven explicitly supported channels. Rebuild the whole water solution with no other changes. Compare each corrected and uncorrected run, including original hydraulic identity, saved paired controls and updated pond inventory. Reproduce both bending control and ordinary water. Screen all dates and stations."
+  ],
+  "measured": [
+    "First check each against a physically identical no-change rerun. Require stable convergence, verified operations, nonnegative concentrations, a bounded water ledger and full-trace salt residual below 1e-6. Require channel water balance across the changed area, common timestamps and the same forcings. Require lower mean and non-worse median relative conductivity error overall and in week two, no 5% site loss in any of the seven bands, no loss in held-reading wins overall or at excluded sites, no loss of matched DSM2 full-period win counts, and no flow station more than 5% worse. Compare against both the guarded restart and any revised numerical control. A rough geometry estimate can justify a survey, never promotion on its own. Treat changed adaptive time steps and forcing operations as possible confounds. Treat a simplified opening or gap-filled elevation as diagnostic only. Require positive map support for a port and check for duplicate water. Advance a pilot to the other five dates if either local conductivity or the flow timing improves without a 5% regional loss. Require no reduction in the day-14 held count and paired Western station checks separately. Preserve numerical controls. No automatic release."
+  ],
+  "results": [
+    "Six unmodified replays reproduce their control. All six full bend replays match the earlier independently computed stage and salt series. Mean station conductivity error moves from 433.93 to 427.61 µS/cm. Errors improve at 155 of 233 comparisons. The mean of the relative changes is −0.59%, the median just −0.01%.",
+    "The five better aligned sites win 12 of 15 against DSM2 QUAL, averaging 605.20 against 616.17. The wider set wins 16 of 21 averaging 851.43 against 859.41. Wins over the held reading stay at 96 of 231, but day 14 falls from 113 to 112 of 220.",
+    "The larger November observation panel records a loss of 8.81% at Hunter Cut on days 3 to 5. At Chadbourne Slough near Sunrise Duck Club the last day on November 2 also fails the 5% limit. A lower verification reading increases the Hunter Cut loss to 11.11%."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. The original turn representation includes synthetic junction connectors and vertex reduction. It cannot establish the physical dissipation at an individual bend.",
+    "This is a development transfer following the Montezuma experiment. Use the same six archived starts, frozen calibration information and earlier prelaunch observation corrections. Preserve protected dates and experimental provenance."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A change in hydraulic resistance affects salt inventories and currents across several reaches. Not every inferred turn is present in the mapped channel.",
+  "prediction": "Lower average error hides local regressions and loss of one late win. The salt veto remains binding.",
+  "decision": "Reject the full resistance change. Preserve the hydraulic and station-level controls.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-mud-bends-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Rebuild the controls",
+      "path": "tools/validation/bay_reaches_20261229/bends.md"
+    },
+    {
+      "label": "Coupled replay",
+      "path": "tools/validation/bay_reaches_20261229/curves.py"
+    },
+    {
+      "label": "Weekly signals",
+      "path": "tools/validation/bay_reaches_20261229/carry.py"
+    },
+    {
+      "label": "Verification sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/curve-verification.csv"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Full water replay",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "Discharge by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/curvetogether-q.csv"
+    },
+    {
+      "label": "Matched · Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/curvelocal-review.json"
+    },
+    {
+      "label": "Matched · Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/curvelocal-ec.csv"
+    },
+    {
+      "label": "Matched · Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/curvelocal-qual.json"
+    },
+    {
+      "label": "Matched · Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/curvelocal-receipts.json"
+    },
+    {
+      "label": "Matched · Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/curvelocal-extended.json"
+    },
+    {
+      "label": "Matched · Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/curvelocal-extended.csv"
+    },
+    {
+      "label": "Matched · Discharge by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/curvelocal-q.csv"
+    },
+    {
+      "label": "Identity · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-curvecheck-identity.json"
+    },
+    {
+      "label": "Identity · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-curvecheck-identity.json"
+    },
+    {
+      "label": "Identity · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-curvecheck-identity.json"
+    },
+    {
+      "label": "Identity · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-curvecheck-identity.json"
+    },
+    {
+      "label": "Identity · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-curvecheck-identity.json"
+    },
+    {
+      "label": "Identity · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-curvecheck-identity.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

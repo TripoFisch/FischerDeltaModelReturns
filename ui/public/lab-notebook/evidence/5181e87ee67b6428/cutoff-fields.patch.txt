@@ -1,0 +1,17 @@
+--- a/python/fdmr_runner/publish.py
++++ b/python/fdmr_runner/publish.py
+@@ -225 +225 @@
+-def fit_shapes(gauges, chainage, store: Store, method: str = POWER_LAW) -> dict:
++def fit_shapes(gauges, chainage, store: Store, method: str = POWER_LAW, *, as_of: int | None = None) -> dict:
+@@ -228 +228 @@
+-    return _fields.fit_shapes(gauges, chainage, lambda site: store.channel_measurements(SOURCE, site), method)
++    return _fields.fit_shapes(gauges, chainage, lambda site: store.channel_measurements(SOURCE, site), method, now=as_of)
+@@ -563 +563,2 @@
+-    shapes = fit_shapes(gauges, chainage, store, channel_method(region, reach))
++    shapes = fit_shapes(gauges, chainage, store, channel_method(region, reach),
++                        as_of=now if hindcast else None)
+--- a/python/fdmr_plugins/river_routing/fields.py
++++ b/python/fdmr_plugins/river_routing/fields.py
+@@ -211,0 +212,2 @@
++        if now is not None:
++            ms = [m for m in ms if m.t <= now]

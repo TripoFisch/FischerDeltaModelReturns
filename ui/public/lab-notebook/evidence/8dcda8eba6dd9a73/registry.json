@@ -1,0 +1,176 @@
+{
+ "archive": "fadb9630a428add53da349e69c3f45e12514cc1cc41145c3b1aaffa02f280445",
+ "credits": "USDA NAIP via California Department of Fish and Wildlife, CC BY. USDA acquisition index.",
+ "licenses": {
+  "2020": "https://catalog.data.gov/dataset/naip-2020-4-band-60cm-california",
+  "2022": "https://catalog.data.gov/dataset/naip-2022-4-band-60cm-california-c05ed"
+ },
+ "grids": {
+  "newman": {
+   "site": "11274000",
+   "marker": [
+    -120.97711214988078,
+    37.350465851300285
+   ],
+   "width_m": 2880,
+   "pixels": 1200,
+   "bounds": [
+    677729,
+    4134231,
+    680609,
+    4137111
+   ],
+   "epsg": 32610
+  },
+  "wheatland": {
+   "site": "11424000",
+   "marker": [
+    -121.40659083022231,
+    39.00015372366025
+   ],
+   "width_m": 2048,
+   "pixels": 1024,
+   "bounds": [
+    636956,
+    4316977,
+    639004,
+    4319025
+   ],
+   "epsg": 32610
+  },
+  "stanislaus": {
+   "site": "11302000",
+   "marker": [
+    -120.637981580311,
+    37.8515938504319
+   ],
+   "width_m": 1600,
+   "pixels": 1000,
+   "bounds": [
+    707011,
+    4191179,
+    708611,
+    4192779
+   ],
+   "epsg": 32610
+  },
+  "yolo": {
+   "site": "11453000",
+   "marker": [
+    -121.64409242511478,
+    38.67765721007921
+   ],
+   "width_m": 3600,
+   "pixels": 1200,
+   "bounds": [
+    616144,
+    4280079,
+    619744,
+    4283679
+   ],
+   "epsg": 32610
+  },
+  "tuolumne": {
+   "site": "11290000",
+   "marker": [
+    -120.984377722679,
+    37.6271530182254
+   ],
+   "width_m": 3600,
+   "pixels": 1200,
+   "bounds": [
+    676068,
+    4164559,
+    679668,
+    4168159
+   ],
+   "epsg": 32610
+  },
+  "yuba": {
+   "site": "11421000",
+   "marker": [
+    -121.524964705613,
+    39.1757251109785
+   ],
+   "width_m": 1600,
+   "pixels": 1000,
+   "bounds": [
+    626612,
+    4336513,
+    628212,
+    4338113
+   ],
+   "epsg": 32610
+  },
+  "clear": {
+   "site": "11372000",
+   "marker": [
+    -122.524179536414,
+    40.5132058689347
+   ],
+   "width_m": 960,
+   "pixels": 960,
+   "bounds": [
+    539830,
+    4484349,
+    540790,
+    4485309
+   ],
+   "epsg": 32610
+  },
+  "cottonwood": {
+   "site": "11376000",
+   "marker": [
+    -122.238611865746,
+    40.3870979681475
+   ],
+   "width_m": 1600,
+   "pixels": 1000,
+   "bounds": [
+    563824,
+    4470201,
+    565424,
+    4471801
+   ],
+   "epsg": 32610
+  }
+ },
+ "requests": {
+  "index-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15?f=json",
+  "image-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer?f=json",
+  "tile-newman-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=677729%2C4134231%2C680609%2C4137111&bboxSR=32610&size=1200%2C1200&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-newman-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometry=677729%2C4134231%2C680609%2C4137111&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-wheatland-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=636956%2C4316977%2C639004%2C4319025&bboxSR=32610&size=1024%2C1024&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-wheatland-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometry=636956%2C4316977%2C639004%2C4319025&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-stanislaus-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=707011%2C4191179%2C708611%2C4192779&bboxSR=32610&size=1000%2C1000&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-stanislaus-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometry=707011%2C4191179%2C708611%2C4192779&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-yolo-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=616144%2C4280079%2C619744%2C4283679&bboxSR=32610&size=1200%2C1200&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-yolo-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometry=616144%2C4280079%2C619744%2C4283679&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-tuolumne-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=676068%2C4164559%2C679668%2C4168159&bboxSR=32610&size=1200%2C1200&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-tuolumne-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometry=676068%2C4164559%2C679668%2C4168159&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-yuba-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=626612%2C4336513%2C628212%2C4338113&bboxSR=32610&size=1000%2C1000&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-yuba-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometry=626612%2C4336513%2C628212%2C4338113&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-clear-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=539830%2C4484349%2C540790%2C4485309&bboxSR=32610&size=960%2C960&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-clear-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometry=539830%2C4484349%2C540790%2C4485309&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-cottonwood-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=563824%2C4470201%2C565424%2C4471801&bboxSR=32610&size=1000%2C1000&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-cottonwood-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometry=563824%2C4470201%2C565424%2C4471801&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "index-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0?f=json",
+  "image-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer?f=json",
+  "tile-newman-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=677729%2C4134231%2C680609%2C4137111&bboxSR=32610&size=1200%2C1200&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-newman-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0/query?where=1%3D1&geometry=677729%2C4134231%2C680609%2C4137111&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-wheatland-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=636956%2C4316977%2C639004%2C4319025&bboxSR=32610&size=1024%2C1024&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-wheatland-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0/query?where=1%3D1&geometry=636956%2C4316977%2C639004%2C4319025&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-stanislaus-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=707011%2C4191179%2C708611%2C4192779&bboxSR=32610&size=1000%2C1000&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-stanislaus-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0/query?where=1%3D1&geometry=707011%2C4191179%2C708611%2C4192779&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-yolo-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=616144%2C4280079%2C619744%2C4283679&bboxSR=32610&size=1200%2C1200&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-yolo-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0/query?where=1%3D1&geometry=616144%2C4280079%2C619744%2C4283679&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-tuolumne-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=676068%2C4164559%2C679668%2C4168159&bboxSR=32610&size=1200%2C1200&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-tuolumne-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0/query?where=1%3D1&geometry=676068%2C4164559%2C679668%2C4168159&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-yuba-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=626612%2C4336513%2C628212%2C4338113&bboxSR=32610&size=1000%2C1000&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-yuba-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0/query?where=1%3D1&geometry=626612%2C4336513%2C628212%2C4338113&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-clear-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=539830%2C4484349%2C540790%2C4485309&bboxSR=32610&size=960%2C960&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-clear-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0/query?where=1%3D1&geometry=539830%2C4484349%2C540790%2C4485309&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json",
+  "tile-cottonwood-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=563824%2C4470201%2C565424%2C4471801&bboxSR=32610&size=1000%2C1000&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "dates-cottonwood-2022": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2022_CONUS_AcquisitionDates/MapServer/0/query?where=1%3D1&geometry=563824%2C4470201%2C565424%2C4471801&geometryType=esriGeometryEnvelope&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json"
+ }
+}

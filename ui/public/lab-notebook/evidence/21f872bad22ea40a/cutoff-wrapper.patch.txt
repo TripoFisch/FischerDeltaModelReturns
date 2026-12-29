@@ -1,0 +1,17 @@
+--- a/python/fdmr_runner/publish.py
++++ b/python/fdmr_runner/publish.py
+@@ -225 +225 @@
+-def fit_shapes(gauges, chainage, store: Store, method: str = POWER_LAW) -> dict:
++def fit_shapes(gauges, chainage, store: Store, method: str = POWER_LAW, *, as_of: int | None = None) -> dict:
+@@ -228 +228,6 @@
+-    return _fields.fit_shapes(gauges, chainage, lambda site: store.channel_measurements(SOURCE, site), method)
++    def measurements(site):
++        rows = store.channel_measurements(SOURCE, site)
++        # A hindcast may use a later revision of a prior survey, never a later visit.
++        return rows if as_of is None else [m for m in rows if m.t <= as_of]
++
++    return _fields.fit_shapes(gauges, chainage, measurements, method, now=as_of)
+@@ -563 +568,2 @@
+-    shapes = fit_shapes(gauges, chainage, store, channel_method(region, reach))
++    shapes = fit_shapes(gauges, chainage, store, channel_method(region, reach),
++                        as_of=now if hindcast else None)

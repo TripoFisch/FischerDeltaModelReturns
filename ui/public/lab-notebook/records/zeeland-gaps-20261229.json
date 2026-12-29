@@ -1,0 +1,90 @@
+{
+  "id": "zeeland-gaps-20261229",
+  "title": "Where does the eastern estuary lose its tide?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The last reach repeated a single profile twelve times. The interior tide arrived over two hours later at Marollegat than at Stavenisse, versus eleven minutes in the observations.",
+  "question": "Which reaches, pools or sensor positions account for a missed tide farther inland when the same exterior measurement drives every case?",
+  "method": [
+    "Before any geometry changes, measure hydraulic width, depth, mean wet area, stored water below NAP and tide-exposed area from the actual built sections and connected pools. Check explicitly which sections were copied from an adjacent station and which used a donor estuary. Compare with published total basin context only where definitions match. Screen for an imbalance caused by storing the same water twice or by forcing it through one small cross section.",
+    "Compare the first Roompot sill, Stavenisse and Marollegat using the exact development time series. Decompose observed and modeled stages at the 12.4206 h lunar frequency and, as a sensitivity, jointly estimate lunar and 12 h solar constituents with trend and diurnal components. Compare amplitude, timing and propagation relative to the exterior and each upstream station. Compute the same comparison on the previous unbiased geometry-only gate change. Keep storm peaks separate. Do not fit a datum or timing correction from the residuals."
+  ],
+  "measured": [
+    "Report all modeled cross-section metrics and their original survey support. Test whether the hydraulic lag concentrates in unsurveyed reaches and persists with the physically supported barrier opening. Treat harmonic decomposition over fewer than 15 days as a diagnostic. Do not judge an issued forecast from a measured boundary."
+  ],
+  "results": [
+    "Eleven of the twelve installed sections copied the profile at 11,981 m. All have 8,743 m² at mean level. No Western Scheldt fallback was used by the instantiated sections.",
+    "A side reservoir of 115 km² is attached to the far end. The nominal final-reach wave travel time of 24.8 minutes neglects the reservoir loading, reflections and friction. The simulated principal lunar lag between these gauges was 134 minutes.",
+    "Mean-level water area in this component was 326.61 km², against 313.79 km² from the 2019 survey. The much larger mismatch was storage below reference level, 2.033 versus 2.770 billion m³."
+  ],
+  "limitations": [
+    "Survey date, wetted area, floodable area, and full historical basin area have different meanings. A section flag is a clue and does not establish a treatment.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The repeated sections and misplaced storage are documented. Their individual contributions to timing are unresolved.",
+  "prediction": "This was an inventory and a historical harmonic diagnostic.",
+  "decision": "Separate path reconstruction from cross-section replacement in follow-up tests.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Separate path reconstruction from cross-section replacement in follow-up tests."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_zeeland_20261229/zeeland-gaps-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_dutch_20261229/zeeland.md",
+      "label": "Previous component and gate checks"
+    },
+    {
+      "path": "tools/validation/bay_dutch_20261229/replay-inputs.json",
+      "label": "Component geometry and development observations"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_zeeland_20261229/README.md"
+    },
+    {
+      "label": "Survey comparison and station placement",
+      "path": "tools/validation/bay_zeeland_20261229/mapping.md"
+    },
+    {
+      "label": "Provenance of every installed cross section",
+      "path": "tools/validation/bay_zeeland_20261229/geometry-audit.json"
+    },
+    {
+      "label": "Survey support by elevation",
+      "path": "tools/validation/bay_zeeland_20261229/terrain.json"
+    },
+    {
+      "label": "Fitted tidal lags and amplitudes",
+      "path": "tools/validation/bay_zeeland_20261229/propagation.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_zeeland_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_zeeland_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_zeeland_20261229/checks.txt"
+    }
+  ]
+}

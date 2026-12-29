@@ -1,0 +1,124 @@
+{
+  "id": "lateral-rivers-flumes-20261229",
+  "title": "Does a distributed shear law solve the asymmetric floodplain problem?",
+  "date": "2026-12-29",
+  "phase": "Cross-section flow",
+  "status": "completed",
+  "summary": "Shear resolved across the section helped the asymmetric flume but lost across the other comparison geometries.",
+  "question": "The previous lumped friction calculation was often helpful, but A6 and steep rough beds remained difficult. Can explicitly lateral momentum recover the same observations?",
+  "method": [
+    "Return to the original development flumes at Wallingford, Myers and Newcastle with known geometry. Use the original two-zone exchange and divided Manning control and transfer their respective training coefficients from Wallingford A2, A4 and A7. For new strip methods fit only one global main n and one floodplain-to-main roughness ratio on those same training sections, constrained to the previous positive plausible range. Keep 0.16 as the primary transfer and report the fixed sensitivities. Compare high-resistance, asymmetric and steep experiments independently on supplied measured stage. Report Froude regimes. Retain previous omitted flumes separately."
+  ],
+  "measured": [
+    "Require lower equal-site root mean square log error and median absolute percentage error on matched supplied stages than both the divided and two-zone controls. For bridge to Sturgeon require lower area and stage errors at measured flows than the current fitted section wherever supported, no series with more than 5 percent relative increase in primary error and no unresolved energy, convergence or continuum issue. Keep controls, negative outcomes and unsupported cases visible. No production change."
+  ],
+  "results": [
+    "At Wallingford A6 the velocity-gradient log error was 0.0386 against 0.0496 for two zones with exchange. Across all seven comparison sections and 138 measurements it was 0.050 against 0.041. Dividing the section with no exchange gave 0.079.",
+    "At the two Myers flumes the same comparison was 0.081 against 0.077. At the six Newcastle flumes the error rose to 0.530 against 0.439. The steep gravel N6 case alone gave 0.258 against 0.239."
+  ],
+  "limitations": [
+    "Retrospective field and laboratory hydraulics from Wark's 1993 public Glasgow thesis. Only source metadata and a few example measurement fragments were inspected before registration. The earlier Wallingford, Myers and Newcastle laboratory trials are development evidence. Their published measurements are reused openly as such. British field rating curves are a separate cross-site transfer test without chronological claims. The author's roughness choices and stage-discharge values can be dependent. No 2025 or protected Bay periods, production edits or new observations of live rivers.",
+    "Isolated hydraulic research with measured boundary data. No forecast skill or production change follows."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived published thesis and source receipt. Follow the offline instructions, then run python -B verify_lateral.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Asymmetric interaction is a plausible use for a distributed calculation. Roughness and wall treatment still limit transfer from the three training flumes.",
+  "prediction": "The specific asymmetric benefit did not establish a robust gain in a second laboratory.",
+  "decision": "Keep A6 as a mechanism check. Do not replace the original two-zone closure or a field section fit with this universal strip law.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_lateral_rivers_20261229/flumes-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_calibrate.py",
+      "label": "lt_calibrate.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_score.py",
+      "label": "lt_score.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/calibrations.json",
+      "label": "calibrations.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/flow-development-standard.json",
+      "label": "flow-development-standard.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/checks-development.json",
+      "label": "checks-development.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_sources.py",
+      "label": "lt_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_lock.py",
+      "label": "lt_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/verify_lateral.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

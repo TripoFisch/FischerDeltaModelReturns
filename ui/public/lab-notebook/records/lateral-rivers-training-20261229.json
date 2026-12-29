@@ -1,0 +1,120 @@
+{
+  "id": "lateral-rivers-training-20261229",
+  "title": "Can a section estimate improve at higher stages after only local calibration?",
+  "date": "2026-12-29",
+  "phase": "Cross-section flow",
+  "status": "completed",
+  "summary": "One correction learned on lower measured levels helped far more in British rivers than on the laboratory transfer.",
+  "question": "Differences between real river beds and smooth laboratories could overwhelm shear effects. Can a common low-flow calibration isolate lateral physics?",
+  "method": [
+    "For each site, hold out the upper third of stages as complete levels. Fit one positive scalar conveyance correction by center of log ratios on the remaining levels for each candidate. Keep the predeclared transfer and roughness factors unchanged and report raw and adjusted results. Apply from Wallingford through both independent flumes into British field sites without choosing by the held panel. Preserve all unsupported series and assess severe extrapolation."
+  ],
+  "measured": [
+    "Require lower equal-site root mean square log error and median absolute percentage error on matched supplied stages than both the divided and two-zone controls. For bridge to Sturgeon require lower area and stage errors at measured flows than the current fitted section wherever supported, no series with more than 5 percent relative increase in primary error and no unresolved energy, convergence or continuum issue. Keep controls, negative outcomes and unsupported cases visible. No production change."
+  ],
+  "results": [
+    "At the upper 45 British field stages, the velocity-gradient model's log error fell from 0.282 to 0.078. The simpler divided model fell from 0.282 to 0.078 and two-zone exchange fell from 0.270 to 0.077.",
+    "The same correction changed the velocity model from 0.058 to 0.058 at the other Wallingford sections, from 0.096 to 0.068 at Myers and from 0.657 to 0.385 at Newcastle. Newcastle exchange still scored better after adjustment at 0.271."
+  ],
+  "limitations": [
+    "Retrospective field and laboratory hydraulics from Wark's 1993 public Glasgow thesis. Only source metadata and a few example measurement fragments were inspected before registration. The earlier Wallingford, Myers and Newcastle laboratory trials are development evidence. Their published measurements are reused openly as such. British field rating curves are a separate cross-site transfer test without chronological claims. The author's roughness choices and stage-discharge values can be dependent. No 2025 or protected Bay periods, production edits or new observations of live rivers.",
+    "Isolated hydraulic research with measured boundary data. No forecast skill or production change follows."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived published thesis and source receipt. Follow the offline instructions, then run python -B verify_lateral.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A single flow scale can absorb errors in slope, roughness or local control. Its success does not identify which cause dominates.",
+  "prediction": "The size of local adjustment mattered more than the choice among the three main methods. This is extrapolation to higher water levels without chronological forecasting.",
+  "decision": "Retain the local scale as a research benchmark. Do not promote a more expensive hydraulic method from its benefit alone.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_lateral_rivers_20261229/training-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_score.py",
+      "label": "lt_score.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/flow-development-standard.json",
+      "label": "flow-development-standard.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/flow-field-standard.json",
+      "label": "flow-field-standard.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/checks-field.json",
+      "label": "checks-field.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_sources.py",
+      "label": "lt_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_lock.py",
+      "label": "lt_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/verify_lateral.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

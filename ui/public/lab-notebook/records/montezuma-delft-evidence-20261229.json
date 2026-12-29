@@ -1,0 +1,76 @@
+{
+  "id": "montezuma-delft-evidence-20261229",
+  "title": "Locate measurements of pressure across a Delft laboratory bend",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The high side stood about 13 mm above the low side inside a 180° laboratory bend. That difference halved near either end and fell below 0.2 mm within 2 m of leaving the turn.",
+  "results": [
+    "Recovered 21 measured markers at seven cross sections. The bank difference reached 13.80 mm near the middle. Graphical uncertainty is about ±0.55 mm on the difference, separate from unknown instrument uncertainty.",
+    "Five approximate matches to another reproduction agreed within its coarser reading interval. It is the same experiment and adds no independent sample.",
+    "The dimensioned layout and two other descriptions support 4.25 m as center radius. Another label would put it at 5.10 m. Preserve that disagreement in model comparisons."
+  ],
+  "physics": "The transverse pressure difference persists to each end of the bend, then quickly decays in the straight reach. This motivates a finite-distance pressure response.",
+  "prediction": "Measured physical evidence only. No prediction was made from the measured levels.",
+  "decision": "Use the primary pressure differences, retain the overlapping first marker as a sensitivity and test both radius interpretations. No field change.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked individual symbols and transverse positions, retained the geometry discrepancy and marked the overlapping observation."
+    }
+  ],
+  "question": "Can the observed rise toward the outside wall be measured independently of previously published solver curves?",
+  "method": [
+    "Check the geometry, calibration axes, symbols, datum and hydraulic condition against separate reports. Keep only identifiable measured points."
+  ],
+  "measured": [
+    "Laboratory water level or its difference across the bend with graphical uncertainty."
+  ],
+  "limitations": [
+    "Secondary published plots can hide points and label geometry differently. They may reproduce the same experiment and cannot be counted as independent trials."
+  ],
+  "reproduction": [
+    "Use the source note and run delft_files.py, delft_images.py and delft_readings.py. The marker positions are explicit and both source hashes are recorded."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/delft-evidence-plan.md"
+    },
+    {
+      "label": "Prior candidate inventory",
+      "path": "tools/validation/bay_montezuma_20261229/dutch-water.md"
+    },
+    {
+      "label": "Sources, readings and limits",
+      "path": "tools/validation/bay_montezuma_20261229/delft-evidence.md"
+    },
+    {
+      "label": "Publication receipt",
+      "path": "tools/validation/bay_montezuma_20261229/delft-files.json"
+    },
+    {
+      "label": "Publication retrieval",
+      "path": "tools/validation/bay_montezuma_20261229/delft_files.py"
+    },
+    {
+      "label": "Original chart inspection",
+      "path": "tools/validation/bay_montezuma_20261229/delft_images.py"
+    },
+    {
+      "label": "Axes and mark checks",
+      "path": "tools/validation/bay_montezuma_20261229/delft_readings.py"
+    },
+    {
+      "label": "All measured elevations",
+      "path": "tools/validation/bay_montezuma_20261229/delft-observations.json"
+    }
+  ]
+}

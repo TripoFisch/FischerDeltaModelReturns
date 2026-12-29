@@ -1,0 +1,5 @@
+# Verify a faster volume iteration before using it
+
+The first 200 m, 300 s development timing probe for Pia took up to 57 plain iterations in a step, close to the 60-step limit. Preserve the original method and compare with Anderson acceleration of only the local storage correction. Retain at most five preceding correction increments. Solve the small Gram least-squares problem with a relative cutoff of 10⁻¹¹ and skip accelerations exceeding 20 times the current residual norm. Keep the equations, 60-iteration stop and all convergence and science gates. Diagnose timings on the assigned guest with one CPU.
+
+Before accepting the faster implementation for the shoreline runs, repeat the entire same Pia case on the revised geometry and require identical timestamps and closure states. Bound every interior stage difference by 0.01 mm and the largest discharge difference relative to peak exchange by 10⁻⁴. Keep both maximum and mean iteration counts. No new stage information feeds the model. The fixed linear plane needs no such iteration.

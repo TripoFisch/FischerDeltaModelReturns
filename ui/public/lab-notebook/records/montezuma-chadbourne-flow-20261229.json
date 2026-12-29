@@ -1,0 +1,101 @@
+{
+  "id": "montezuma-chadbourne-flow-20261229",
+  "title": "Will separating the two paths improve salt and tide at Sunrise Club?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The identical-path test failed before testing a shorter island bypass. A large distant salt shift accompanies much smaller local changes.",
+  "results": [
+    "The October 3 check reproduced the initial combined volume exactly. The salt transfer and both branch budgets passed. Aggregate tracer and water residuals were 1.19 × 10⁻⁸ and 4.50 × 10⁻⁷.",
+    "With neither arm shortened, peak combined discharge moved by 0.201% of the reference maximum. Western stage changed by up to 0.000592 ft and conductivity by 0.411 µS/cm. All three exceeded the limits.",
+    "Tom Paine Slough near Pescadero diverged within 15 minutes and reached a 318.66 µS/cm difference at hour 153.5. The second-largest discrepancy among the original sites was 0.93 µS/cm at Hunter Cut."
+  ],
+  "physics": "Partitioning the cross section conserved inventory. The apparently equivalent hydraulic and salt paths do not yet yield equivalent predictions.",
+  "prediction": "These differences are between numerical controls. No candidate was scored against observations because the first control failed.",
+  "decision": "Block all physical bypass trials. Isolate the numerical discrepancy before using the split or attributing any change to island friction.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Stopped at the first unsupported equivalence control. Preserved the near and distant numerical differences."
+    }
+  ],
+  "question": "At fixed total volume, how much do separate parallel currents and the measured length difference matter to the nearby instruments?",
+  "method": [
+    "Require an equivalent twin channel first. Change only the southern frictional distance, then challenge a successful pilot with both hydraulic width brackets."
+  ],
+  "measured": [
+    "Volume and mass closure, trajectory reproducibility, net and reversing flow, measured stage and conductivity, and conditional regional checks."
+  ],
+  "limitations": [
+    "The station records are already known from prior investigations. These historical development replays cannot establish an independent forecast win."
+  ],
+  "reproduction": [
+    "In the previous replay environment with the archived packages and Western reference replays present, run python -Bu chadbourne_flow.py oct03 chtwin and python -Bu chadbourne_differences.py oct03 chtwin. Keep the output directory free of prior trace files for this reproduction.",
+    "The scripts require the earlier marsh, gate, Western and static section helpers from this folder. The other hydraulic trials remain locked."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-flow-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Branch parameters and control flags",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-section.json"
+    },
+    {
+      "label": "Physical width hypotheses",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-section-plan.md"
+    },
+    {
+      "label": "Prior branch prototype",
+      "path": "tools/validation/bay_reaches_20261229/circuit.py"
+    },
+    {
+      "label": "Prior area and mass methods",
+      "path": "tools/validation/bay_reaches_20261229/axial.py"
+    },
+    {
+      "label": "Station masks and clocks",
+      "path": "tools/validation/bay_montezuma_20261229/western-blind-plan.md"
+    },
+    {
+      "label": "Original scoring and control protocol",
+      "path": "tools/validation/bay_montezuma_20261229/gate-replay-plan.md"
+    },
+    {
+      "label": "Native replay with the split",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne_flow.py"
+    },
+    {
+      "label": "Numerical comparison",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne_differences.py"
+    },
+    {
+      "label": "Inventory checks and output digests",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-chtwin-trace.json"
+    },
+    {
+      "label": "Every station and daily peak divergence",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-chtwin-differences.json"
+    }
+  ]
+}

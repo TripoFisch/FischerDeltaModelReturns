@@ -1,0 +1,108 @@
+{
+  "id": "lateral-rivers-field-20261229",
+  "title": "Which actual British rivers can test a compound-section model?",
+  "date": "2026-12-29",
+  "phase": "Cross-section flow",
+  "status": "completed",
+  "summary": "Eight sections on seven British rivers provided 127 stage and flow pairs.",
+  "question": "The Newcastle gravel and Wallingford asymmetric trials exposed different failure modes. Do the measured natural-channel sections support an independent comparison?",
+  "method": [
+    "Verify the thesis file and site tables against the preceding laboratory archive. Examine PDF pages 480–491 for stage-discharge files, profile points, roughness-zone limits and stage rows. Document direct versus averaged readings, available widths, limits of the surveyed section and sites affected by weirs. Check ambiguous OCR against scanned pages. Do not invent missing channels or levels. Preserve original file hash and site table fingerprints. Respect the author's documented exclusion of River Penk from stage-discharge tests."
+  ],
+  "measured": [
+    "Only identified measurements with defensible units and profile geometry enter score tables. Report skipped sites, malformed data and sensitivity to questionable geometry explicitly. Do not redistribute the underlying document."
+  ],
+  "results": [
+    "The comparison retained measured pairs and the author's declared averages separately. The Severn's second file repeats all 36 pairs with different roughness. The second Torridge set repeats six of the original 15 pairs. These duplicates were not counted twice.",
+    "The source identifies nearby controls on the Blackwater and Tees. The parser retained two distinct Trent observations at the same level. Scan checks resolved one unreadable Severn exponent and one stray punctuation mark in a Trent discharge."
+  ],
+  "limitations": [
+    "Retrospective field and laboratory hydraulics from Wark's 1993 public Glasgow thesis. Only source metadata and a few example measurement fragments were inspected before registration. The earlier Wallingford, Myers and Newcastle laboratory trials are development evidence. Their published measurements are reused openly as such. British field rating curves are a separate cross-site transfer test without chronological claims. The author's roughness choices and stage-discharge values can be dependent. No 2025 or protected Bay periods, production edits or new observations of live rivers.",
+    "Isolated hydraulic research with measured boundary data. No forecast skill or production change follows."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived published thesis and source receipt. Follow the offline instructions, then run python -B verify_lateral.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Profile shape, roughness and stage are available. A supplied discharge does not measure how velocity varies across the river, and averaged records are dependent.",
+  "prediction": "This is a source validation. It makes no accuracy claim for the current model.",
+  "decision": "Keep the eight measured sections, identify the weir sites and retain both alternative source interpretations only as sensitivity cases.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_lateral_rivers_20261229/field-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_sources.py",
+      "label": "lt_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/boundaries.json",
+      "label": "boundaries.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_lock.py",
+      "label": "lt_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/verify_lateral.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

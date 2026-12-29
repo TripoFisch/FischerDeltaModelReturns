@@ -1,0 +1,136 @@
+{
+  "id": "survey-identity-pressure-20261229",
+  "title": "Can a tide-aware nonzero storage response generalize beyond Freeport?",
+  "date": "2026-12-29",
+  "phase": "Field survey identity",
+  "status": "completed",
+  "summary": "Only Freeport qualifies for the reverse-flow gate and the unconditional alternative harms inland stations.",
+  "question": "A tidal river can maintain nonzero area at slack flow. Applying a zero-flow extension everywhere could harm upland rivers. Can a mechanism gate detect its appropriate domain using prior records only?",
+  "method": [
+    "Apply the signed asinh and tidal closures only to stations with at least three distinct training visits containing reverse discharge and single-channel surveys. Require 16 distinct visits and eight positive training measurements before fit. Preserve the original law elsewhere. Compare area and depth over all later single-channel positive records, per station and per visit. Compare against forced application at all supported stations as a negative control. Test both pure signed response and signed response with four harmonic constituents. Every reversal and count threshold uses only the applicable training period."
+  ],
+  "measured": [
+    "Require broad non-regression outside the gate, repeated reverse-flow support inside it and clear gains in positive and reverse data at every qualifying station. A gate activating at a single site has no proven geographic portability. No operational correction."
+  ],
+  "results": [
+    "Outside the training-based gate the signed and tidal predictions match the existing estimate exactly. Only Freeport reaches three distinct earlier reverse visits, and no later reverse visits can test it.",
+    "Forcing tidal terms wherever supported gives area log errors of 0.3353 and 0.4193 versus 0.2969 and 0.3617 for the existing law. The forced signed alternative gives 0.3563 and 0.3964."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research using the existing 2017–24 field-channel archive only. All of these dates were already used in prior channel-shape experiments. They are development and diagnostic evidence, even with a chronological fit. No new requests, 2025 rows, protected evaluations, production edits or forecast claims. The field visit time is separate from archive revision or publication time. Later location or channel metadata may describe an outcome but must not enter a predictive estimate.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses. Follow the offline instructions, then run python -B verify_identity.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Residual water at zero flow is reasonable in tidal channels. Sparse reverse-flow sampling prevents an independent test of the activation rule.",
+  "prediction": "The gate lacks geographic replication and the forced alternatives regress on both years.",
+  "decision": "Reject broad deployment and require repeated independent reverse and stage observations.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_identity_20261229/pressure-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sections.py",
+      "label": "id_sections.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_compare.py",
+      "label": "id_compare.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/support-later.json",
+      "label": "support-later.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/freeport.json",
+      "label": "freeport.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sensitivity-2023.json",
+      "label": "sensitivity-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sensitivity-2024.json",
+      "label": "sensitivity-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sources.py",
+      "label": "id_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_lock.py",
+      "label": "id_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/verify_identity.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

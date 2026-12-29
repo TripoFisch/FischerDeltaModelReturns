@@ -1,0 +1,11 @@
+# Can one explicit flooded bench account for an overbank width jump?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+A rapid width increase can coincide with reduced mean depth. A positive local depth exponent cannot capture that effect. Can shallow floodplain flow be represented separately?
+
+Fit the same integrated trapezoid with an additional horizontal shelf activated at level z. Add shelf width F, area F times positive excess depth and extra discharge proportional to F times excess depth to the 5/3 power. Test full floodplain conveyance, half conveyance and a storage-only shelf. Constrain the branch to activate between observed training-flow quantiles 0.35 and 0.85 with at least five observations on each side. Test three fixed split ranks 0.50, 0.65 and 0.80 and choose among supported ranks on training loss alone. At unsupported sites retain the simple trapezoid. Use a training BIC threshold of 10 with a three-parameter penalty over the trapezoid before adding a shelf. No selection by later site outcomes.
+
+Compare the identical measured sites and visits. Preserve unavailable fits, reverse and zero flows, conflicting visits, season, extremes outside calibration and method sensitivity separately. Require lower site-balanced RMS logarithmic and median absolute relative errors for area, depth and bulk velocity in both later years, no width regression, no site or extreme-flow regression over 5%, physically admissible response and grouped uncertainty excluding zero. A score requiring later field information is diagnostic only. No production change.
+
+Sturgeon 2.1.3 field geometry research using only 2017 through 2024 USGS channel measurements from registered Bay watershed shape sites. No 2025, other pre-existing sealed forecasts, in-flight experiment scores or live systems. Earlier 2017–20 measurements support development fits with 2021–22 comparisons. Refit once through 2022 and freeze for the 2023 and 2024 survey checks. Hold years separate. Development source schemas and isolated earlier operating contexts may have been seen in other experiments. All inputs are retrospectively revised observations indexed by field time. A hydraulic reconstruction at measured flow cannot claim issued forecast skill, independent discharge prediction or a production change.

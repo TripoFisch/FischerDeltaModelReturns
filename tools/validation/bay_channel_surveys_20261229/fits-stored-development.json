@@ -1,0 +1,6725 @@
+{
+ "11272500": {
+  "input": 0,
+  "valid": 0,
+  "reason": "insufficient calibration"
+ },
+ "11273400": {
+  "input": 31,
+  "valid": 31,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 80
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 80
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 54
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 54
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 52
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 52
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 80
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 80
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 80
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 80
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 80
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 2.9374152728756435,
+    "area_b": 1.0930850332544784,
+    "width_a": 12.10609754498776,
+    "width_b": 0.5118929018372799,
+    "area_r2": 0.7274704333955202,
+    "width_r2": 0.5034636299958446,
+    "n": 31,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 20.633291107389294,
+    "days_730": 27.642592978532672
+   },
+   "full_weight": 0.4467048917192118,
+   "anchor_weight": 0.5475386619739041,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.667627491365109,
+    "weighted": 0.5748800203794141,
+    "quartile": 0.8,
+    "unit_robust": 0.6535497098685119
+   },
+   "slopes": {
+    "single": [
+     [
+      1.0930850332544784,
+      0.5118929018372799
+     ]
+    ],
+    "robust": [
+     [
+      1.0844206474584217,
+      0.5028704741488018
+     ]
+    ],
+    "robust_break": [
+     [
+      1.0844206474584217,
+      0.5028704741488018
+     ]
+    ],
+    "days_365": [
+     [
+      0.9980226334959765,
+      0.4406856549063845
+     ]
+    ],
+    "days_730": [
+     [
+      1.051501027214619,
+      0.480588532524689
+     ]
+    ],
+    "physical": [
+     [
+      1.0,
+      0.5118929018372796
+     ]
+    ],
+    "curve": [
+     [
+      0.9423750811756846,
+      0.22961661508562475
+     ],
+     [
+      1.0,
+      0.48772172056467733
+     ],
+     [
+      1.0,
+      0.7800320416882198
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.9829873925663086,
+      0.44213857398025874
+     ],
+     [
+      0.9975986812158864,
+      0.5056109739881745
+     ],
+     [
+      0.9999999999999943,
+      0.5784378714325158
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 9,
+   "2022": 6
+  },
+  "clock": "all predictions identical"
+ },
+ "11274000": {
+  "input": 24,
+  "valid": 23,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 80
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 6.050694651898664,
+    "area_b": 0.81462195473413,
+    "width_a": 11.869110033436606,
+    "width_b": 0.4546100278789671,
+    "area_r2": 0.6365963247359558,
+    "width_r2": 0.5392138089581269,
+    "n": 23,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 13.542383155681812,
+    "days_730": 19.59538963346226
+   },
+   "full_weight": 0.49069722398620186,
+   "anchor_weight": 0.7246208261430501,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.38260267531086123,
+    "weighted": 0.4423934586716328,
+    "quartile": 0.8,
+    "unit_robust": 0.3816701001186837
+   },
+   "slopes": {
+    "single": [
+     [
+      0.81462195473413,
+      0.4546100278789671
+     ]
+    ],
+    "robust": [
+     [
+      0.9406701698378253,
+      0.5266549133408763
+     ]
+    ],
+    "robust_break": [
+     [
+      0.9406701698378253,
+      0.5266549133408763
+     ]
+    ],
+    "days_365": [
+     [
+      1.035054788493986,
+      0.476966755499432
+     ]
+    ],
+    "days_730": [
+     [
+      0.9283675470160843,
+      0.46575053291199936
+     ]
+    ],
+    "physical": [
+     [
+      0.8146219547341299,
+      0.454610027878967
+     ]
+    ],
+    "curve": [
+     [
+      0.757509096974023,
+      0.6042133719150161
+     ],
+     [
+      0.9281274118663196,
+      0.5167832981699717
+     ],
+     [
+      0.7726570706080348,
+      0.35900935155937785
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.8069357295798789,
+      0.49874805762802793
+     ],
+     [
+      0.828160431452406,
+      0.46856459460920385
+     ],
+     [
+      0.8099674400369846,
+      0.42891363387442843
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 9,
+   "2022": 7
+  },
+  "clock": "all predictions identical"
+ },
+ "11274550": {
+  "input": 23,
+  "valid": 23,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 36.26169926687546,
+    "area_b": 0.35957542608729653,
+    "width_a": 26.21927826789923,
+    "width_b": 0.14871703995340613,
+    "area_r2": 0.9194409267132317,
+    "width_r2": 0.7974494171358653,
+    "n": 23,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 15.196818941497478,
+    "days_730": 20.166300117636904
+   },
+   "full_weight": 0.961949290707882,
+   "anchor_weight": 0.8496408577573072,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.2527172628571324,
+    "weighted": 0.2621265464011149,
+    "quartile": 0.3310338147595979,
+    "unit_robust": 0.2562607054778939
+   },
+   "slopes": {
+    "single": [
+     [
+      0.35957542608729653,
+      0.14871703995340613
+     ]
+    ],
+    "robust": [
+     [
+      0.3579552124737919,
+      0.13076203112409407
+     ]
+    ],
+    "robust_break": [
+     [
+      0.3579552124737919,
+      0.13076203112409407
+     ]
+    ],
+    "days_365": [
+     [
+      0.3556741363098288,
+      0.14857324871024155
+     ]
+    ],
+    "days_730": [
+     [
+      0.3581877510167676,
+      0.15120643240625528
+     ]
+    ],
+    "physical": [
+     [
+      0.35957542608729653,
+      0.14871703995340615
+     ]
+    ],
+    "curve": [
+     [
+      0.348423593315843,
+      0.11174365985114693
+     ],
+     [
+      0.34581940588693777,
+      0.11773702609438562
+     ],
+     [
+      0.370257150616974,
+      0.1764010787051023
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.35663796507674095,
+      0.1397520280969313
+     ],
+     [
+      0.35745807354578857,
+      0.1436162763828425
+     ],
+     [
+      0.36159298753337277,
+      0.15415538686296623
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 7,
+   "2022": 9
+  },
+  "clock": "all predictions identical"
+ },
+ "11289650": {
+  "input": 33,
+  "valid": 33,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 24
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 24
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 16
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 15
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 15
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 15
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 24
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 1.1230020967847623,
+    "area_b": 1.6971029257223855,
+    "width_a": 9.442309474219696,
+    "width_b": 0.6201880730657109,
+    "area_r2": 0.9801741565790157,
+    "width_r2": 0.9218352244444421,
+    "n": 33,
+    "q_break": 9.34455937536,
+    "area_b2": 0.4444643775568149,
+    "width_b2": 0.2505442424889299
+   },
+   "effective_n": {
+    "days_365": 18.2970754736284,
+    "days_730": 27.679626334013594
+   },
+   "full_weight": 0.8947207885808137,
+   "anchor_weight": 0.9634391499863707,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.4946055470566474,
+    "weighted": 0.49517347080856144,
+    "quartile": 0.7097112996050852,
+    "unit_robust": 0.49859990016651384
+   },
+   "slopes": {
+    "single": [
+     [
+      0.6728775152859621,
+      0.3179471715365067
+     ]
+    ],
+    "robust": [
+     [
+      0.6386346590577376,
+      0.28954864634729294
+     ]
+    ],
+    "robust_break": [
+     [
+      1.7806683141130406,
+      0.7380314549150395
+     ],
+     [
+      0.4307179541635804,
+      0.2420349420090238
+     ]
+    ],
+    "days_365": [
+     [
+      0.7253981117822476,
+      0.29172063029829937
+     ]
+    ],
+    "days_730": [
+     [
+      0.695402393176997,
+      0.30616391480989974
+     ]
+    ],
+    "physical": [
+     [
+      0.672877601395348,
+      0.3179473572200748
+     ]
+    ],
+    "curve": [
+     [
+      1.0,
+      0.5366633977141734
+     ],
+     [
+      0.5760414235443038,
+      0.26936010949996775
+     ],
+     [
+      0.5304423020796469,
+      0.25403273342408556
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.9116426505106144,
+      0.38882364261385827
+     ],
+     [
+      0.6297789080551297,
+      0.3061976429599921
+     ],
+     [
+      0.5674449488401899,
+      0.2829052658666774
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 6,
+   "2022": 7
+  },
+  "clock": "all predictions identical"
+ },
+ "11290000": {
+  "input": 32,
+  "valid": 31,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 7.031080713529879,
+    "area_b": 0.6409918484007064,
+    "width_a": 21.403942252893106,
+    "width_b": 0.21630567263679795,
+    "area_r2": 0.7829228633173803,
+    "width_r2": 0.7044361259473089,
+    "n": 31,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 18.80934894300616,
+    "days_730": 27.000741559008606
+   },
+   "full_weight": 0.8304166059475865,
+   "anchor_weight": 0.9537332528945147,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.5001579873789368,
+    "weighted": 0.5001311953429992,
+    "quartile": 0.8,
+    "unit_robust": 0.6459086471450578
+   },
+   "slopes": {
+    "single": [
+     [
+      0.6409918484007064,
+      0.21630567263679795
+     ]
+    ],
+    "robust": [
+     [
+      0.7555862645189936,
+      0.24923176108602166
+     ]
+    ],
+    "robust_break": [
+     [
+      0.7555862645189936,
+      0.24923176108602166
+     ]
+    ],
+    "days_365": [
+     [
+      0.6948244636506289,
+      0.2480461646552324
+     ]
+    ],
+    "days_730": [
+     [
+      0.6670281203221718,
+      0.22952102252401851
+     ]
+    ],
+    "physical": [
+     [
+      0.6409918484007068,
+      0.216305672636798
+     ]
+    ],
+    "curve": [
+     [
+      0.11505816837214261,
+      0.11505816837214261
+     ],
+     [
+      0.7171362715142247,
+      0.1677580442781639
+     ],
+     [
+      0.8219068113518829,
+      0.353163606147134
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.4829192719846307,
+      0.17370396587798673
+     ],
+     [
+      0.643312077446182,
+      0.20379545068164143
+     ],
+     [
+      0.7285747362150307,
+      0.26114576448812277
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 7,
+   "2022": 8
+  },
+  "clock": "all predictions identical"
+ },
+ "11302000": {
+  "input": 6,
+  "valid": 6,
+  "reason": "insufficient calibration"
+ },
+ "11303000": {
+  "input": 23,
+  "valid": 23,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 3.1224822581901317,
+    "area_b": 0.7775932776081483,
+    "width_a": 14.605673653418759,
+    "width_b": 0.15352634971995602,
+    "area_r2": 0.9838797332341586,
+    "width_r2": 0.7298748690440373,
+    "n": 23,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 15.421772226095088,
+    "days_730": 20.238379564918088
+   },
+   "full_weight": 0.9764810465391022,
+   "anchor_weight": 0.9275098782140013,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.7345112418818729,
+    "weighted": 0.7289957828979958,
+    "quartile": 0.6802423609236588,
+    "unit_robust": 0.7305506171044475
+   },
+   "slopes": {
+    "single": [
+     [
+      0.7775932776081483,
+      0.15352634971995602
+     ]
+    ],
+    "robust": [
+     [
+      0.7753076127555721,
+      0.1526962043639009
+     ]
+    ],
+    "robust_break": [
+     [
+      0.7753076127555721,
+      0.1526962043639009
+     ]
+    ],
+    "days_365": [
+     [
+      0.7567298297012391,
+      0.1288588924632625
+     ]
+    ],
+    "days_730": [
+     [
+      0.7669102614874918,
+      0.14177331195175918
+     ]
+    ],
+    "physical": [
+     [
+      0.7775932776081487,
+      0.15352634971995605
+     ]
+    ],
+    "curve": [
+     [
+      0.7583739119940466,
+      0.11127679604597235
+     ],
+     [
+      0.7657173085580159,
+      0.14122587466154657
+     ],
+     [
+      0.8506263652490486,
+      0.25289485538715656
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.7734621422463404,
+      0.1459879756912407
+     ],
+     [
+      0.775900506265471,
+      0.1516434407349493
+     ],
+     [
+      0.7894808057254757,
+      0.169874712819758
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 7,
+   "2022": 8
+  },
+  "clock": "all predictions identical"
+ },
+ "11303500": {
+  "input": 27,
+  "valid": 27,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 6.6632955157837745,
+    "area_b": 0.7269413394375458,
+    "width_a": 26.995938296035572,
+    "width_b": 0.24104359082522445,
+    "area_r2": 0.8372604967740438,
+    "width_r2": 0.8740651101156416,
+    "n": 27,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 16.55450556253391,
+    "days_730": 23.05807853519637
+   },
+   "full_weight": 0.7465941112822451,
+   "anchor_weight": 0.9061752167548021,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.6646915875703439,
+    "weighted": 0.622957769457743,
+    "quartile": 0.2,
+    "unit_robust": 0.6950356149986084
+   },
+   "slopes": {
+    "single": [
+     [
+      0.7269413394375458,
+      0.24104359082522445
+     ]
+    ],
+    "robust": [
+     [
+      0.7595878981956655,
+      0.24742742052001085
+     ]
+    ],
+    "robust_break": [
+     [
+      0.7595878981956655,
+      0.24742742052001085
+     ]
+    ],
+    "days_365": [
+     [
+      0.7623455435727334,
+      0.19585137989329363
+     ]
+    ],
+    "days_730": [
+     [
+      0.7528741141466372,
+      0.21651984208930453
+     ]
+    ],
+    "physical": [
+     [
+      0.726941339437546,
+      0.24104359082522459
+     ]
+    ],
+    "curve": [
+     [
+      0.9959271381905059,
+      0.1434186589676753
+     ],
+     [
+      0.657030121852498,
+      0.20830265531703454
+     ],
+     [
+      0.6172776198001461,
+      0.34332208106989676
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.8200259180766258,
+      0.20120343111419103
+     ],
+     [
+      0.719405888971776,
+      0.2350495741144325
+     ],
+     [
+      0.6710826671105692,
+      0.274860212498287
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 9,
+   "2022": 8
+  },
+  "clock": "all predictions identical"
+ },
+ "11308900": {
+  "input": 0,
+  "valid": 0,
+  "reason": "insufficient calibration"
+ },
+ "11323500": {
+  "input": 0,
+  "valid": 0,
+  "reason": "insufficient calibration"
+ },
+ "11335000": {
+  "input": 30,
+  "valid": 30,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 10.552610860404284,
+    "area_b": 0.5146933914127433,
+    "width_a": 26.663382094836194,
+    "width_b": 0.2073357048763008,
+    "area_r2": 0.9096336770967809,
+    "width_r2": 0.892422727759728,
+    "n": 30,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 19.526825779902858,
+    "days_730": 26.05643439415806
+   },
+   "full_weight": 0.9578954720763769,
+   "anchor_weight": 0.9719060009544509,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.37900792135829453,
+    "weighted": 0.3841022357120014,
+    "quartile": 0.2,
+    "unit_robust": 0.38963446928032563
+   },
+   "slopes": {
+    "single": [
+     [
+      0.5146933914127433,
+      0.2073357048763008
+     ]
+    ],
+    "robust": [
+     [
+      0.5174889464609091,
+      0.20722955234526091
+     ]
+    ],
+    "robust_break": [
+     [
+      0.5174889464609091,
+      0.20722955234526091
+     ]
+    ],
+    "days_365": [
+     [
+      0.5123231408419819,
+      0.19923859828243826
+     ]
+    ],
+    "days_730": [
+     [
+      0.5182119811766557,
+      0.20520845566851764
+     ]
+    ],
+    "physical": [
+     [
+      0.5146933914127432,
+      0.20733570487630076
+     ]
+    ],
+    "curve": [
+     [
+      0.4310271278985712,
+      0.043365828221903206
+     ],
+     [
+      0.43008335091962135,
+      0.21459448739132253
+     ],
+     [
+      0.56355821609158,
+      0.23083657568281854
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.4561731159151879,
+      0.13490674239290096
+     ],
+     [
+      0.4786062533648536,
+      0.18982344412375374
+     ],
+     [
+      0.5392297903100095,
+      0.22636713799616306
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 7,
+   "2022": 10
+  },
+  "clock": "all predictions identical"
+ },
+ "11336000": {
+  "input": 0,
+  "valid": 0,
+  "reason": "insufficient calibration"
+ },
+ "11370500": {
+  "input": 53,
+  "valid": 53,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 37.279465251806414,
+    "area_b": 0.38325878380411466,
+    "width_a": 18.106294508966922,
+    "width_b": 0.29937125207746673,
+    "area_r2": 0.7144081717024438,
+    "width_r2": 0.3172622256141595,
+    "n": 53,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 32.024787390696844,
+    "days_730": 45.402723683159635
+   },
+   "full_weight": 0.8989409621251687,
+   "anchor_weight": 0.7607199374477177,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.28363464237518016,
+    "weighted": 0.3055003172461882,
+    "quartile": 0.22405318297858917,
+    "unit_robust": 0.27475220694287383
+   },
+   "slopes": {
+    "single": [
+     [
+      0.38325878380411466,
+      0.29937125207746673
+     ]
+    ],
+    "robust": [
+     [
+      0.39911073486211773,
+      0.34447409664927503
+     ]
+    ],
+    "robust_break": [
+     [
+      0.39911073486211773,
+      0.34447409664927503
+     ]
+    ],
+    "days_365": [
+     [
+      0.35783500178400574,
+      0.267590272937369
+     ]
+    ],
+    "days_730": [
+     [
+      0.37654172562342386,
+      0.29442756470374554
+     ]
+    ],
+    "physical": [
+     [
+      0.3832587838041149,
+      0.29937125207746673
+     ]
+    ],
+    "curve": [
+     [
+      0.39217042967598065,
+      0.2657235539802271
+     ],
+     [
+      0.3953509526525263,
+      0.2018133734216038
+     ],
+     [
+      0.37288869210340964,
+      0.37194163938271996
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.3878212393110844,
+      0.27232895711629806
+     ],
+     [
+      0.3864985471424002,
+      0.2755205784739614
+     ],
+     [
+      0.3798492089818658,
+      0.3225700626674967
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 8,
+   "2022": 8
+  },
+  "clock": "all predictions identical"
+ },
+ "11372000": {
+  "input": 48,
+  "valid": 48,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 7.760199441018356,
+    "area_b": 0.359412128748078,
+    "width_a": 19.863880356615667,
+    "width_b": 0.014774835226251863,
+    "area_r2": 0.6791794061292171,
+    "width_r2": 0.014189830161151495,
+    "n": 48,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 31.442423530740225,
+    "days_730": 41.64503642789003
+   },
+   "full_weight": 0.949927606428465,
+   "anchor_weight": 0.6559679262177043,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.3491635356941203,
+    "weighted": 0.3567162784997831,
+    "quartile": 0.4589799905735156,
+    "unit_robust": 0.3525835360289856
+   },
+   "slopes": {
+    "single": [
+     [
+      0.359412128748078,
+      0.014774835226251863
+     ]
+    ],
+    "robust": [
+     [
+      0.35276610796905405,
+      0.013413405082698738
+     ]
+    ],
+    "robust_break": [
+     [
+      0.35276610796905405,
+      0.013413405082698738
+     ]
+    ],
+    "days_365": [
+     [
+      0.3803371828765132,
+      0.006638692290011554
+     ]
+    ],
+    "days_730": [
+     [
+      0.3744393865133265,
+      0.011254627281236107
+     ]
+    ],
+    "physical": [
+     [
+      0.3594129296692851,
+      0.014775447078886467
+     ]
+    ],
+    "curve": [
+     [
+      0.3924616258632749,
+      0.04266255206528949
+     ],
+     [
+      0.2772931828616798,
+      0.0
+     ],
+     [
+      0.3870816760263224,
+      0.016980921556715548
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.3587969660960245,
+      0.018132045260283485
+     ],
+     [
+      0.34775144683498976,
+      0.012807660409522189
+     ],
+     [
+      0.36429686379103704,
+      0.014975691932434693
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 15,
+   "2022": 10
+  },
+  "clock": "all predictions identical"
+ },
+ "11374000": {
+  "input": 42,
+  "valid": 42,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 8.542647321116094,
+    "area_b": 0.4943397689263768,
+    "width_a": 23.42865557801309,
+    "width_b": 0.1643206234104474,
+    "area_r2": 0.9073549700560027,
+    "width_r2": 0.8588003778544888,
+    "n": 42,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 25.890916210526534,
+    "days_730": 35.791379937123786
+   },
+   "full_weight": 0.9696909268156398,
+   "anchor_weight": 0.9533832690693035,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.3907448269067439,
+    "weighted": 0.39405624994379734,
+    "quartile": 0.31375485500167744,
+    "unit_robust": 0.3979227647679863
+   },
+   "slopes": {
+    "single": [
+     [
+      0.4943397689263768,
+      0.1643206234104474
+     ]
+    ],
+    "robust": [
+     [
+      0.498386167869215,
+      0.16353999468378763
+     ]
+    ],
+    "robust_break": [
+     [
+      0.498386167869215,
+      0.16353999468378763
+     ]
+    ],
+    "days_365": [
+     [
+      0.4460173195500345,
+      0.16960832818806157
+     ]
+    ],
+    "days_730": [
+     [
+      0.4717871743556823,
+      0.1683727203187375
+     ]
+    ],
+    "physical": [
+     [
+      0.49433976892637815,
+      0.1643206234104476
+     ]
+    ],
+    "curve": [
+     [
+      0.46392767137003477,
+      0.2026243691842727
+     ],
+     [
+      0.351408977761148,
+      0.18877989845083315
+     ],
+     [
+      0.5659836430175108,
+      0.14289491288506864
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.44035374491287976,
+      0.19138434252426884
+     ],
+     [
+      0.44693119599031456,
+      0.17700182577276638
+     ],
+     [
+      0.5302593712900746,
+      0.1512170138213061
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 13,
+   "2022": 10
+  },
+  "clock": "all predictions identical"
+ },
+ "11376000": {
+  "input": 46,
+  "valid": 46,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 8.235578165516829,
+    "area_b": 0.3367779292362977,
+    "width_a": 15.49087563998151,
+    "width_b": 0.14698215101586898,
+    "area_r2": 0.961372833568652,
+    "width_r2": 0.8965226156342256,
+    "n": 46,
+    "q_break": 6.512874716160002,
+    "area_b2": 0.8120031450185002,
+    "width_b2": 0.5033279606858663
+   },
+   "effective_n": {
+    "days_365": 29.050597045578655,
+    "days_730": 39.513748012981836
+   },
+   "full_weight": 0.9525222151308534,
+   "anchor_weight": 0.9440197148348302,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.4382007550043938,
+    "weighted": 0.4411348462633709,
+    "quartile": 0.3968946255195568,
+    "unit_robust": 0.43586081809200794
+   },
+   "slopes": {
+    "single": [
+     [
+      0.6602620622506561,
+      0.3895454903888972
+     ]
+    ],
+    "robust": [
+     [
+      0.6612594982429824,
+      0.3942131057195103
+     ]
+    ],
+    "robust_break": [
+     [
+      0.33463064808921983,
+      0.17075356034106315
+     ],
+     [
+      0.8033188810844175,
+      0.4923222990197978
+     ]
+    ],
+    "days_365": [
+     [
+      0.6003769172571329,
+      0.3511123433983544
+     ]
+    ],
+    "days_730": [
+     [
+      0.6332295783381862,
+      0.37095121083372123
+     ]
+    ],
+    "physical": [
+     [
+      0.6602620622506542,
+      0.3895454903888915
+     ]
+    ],
+    "curve": [
+     [
+      0.3709446040923924,
+      0.2173332701933029
+     ],
+     [
+      0.4387912892834925,
+      0.20059722974251787
+     ],
+     [
+      0.8159162159713638,
+      0.515116352946935
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.4900961068948421,
+      0.2663737253256134
+     ],
+     [
+      0.5418295067299125,
+      0.294261504720815
+     ],
+     [
+      0.7449948644224021,
+      0.45638683227563775
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 10,
+   "2022": 12
+  },
+  "clock": "all predictions identical"
+ },
+ "11376550": {
+  "input": 44,
+  "valid": 44,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 6.583313380256982,
+    "area_b": 0.473089786960974,
+    "width_a": 24.4591002697544,
+    "width_b": 0.09907513613878778,
+    "area_r2": 0.9536107647402972,
+    "width_r2": 0.35474355475586183,
+    "n": 44,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 28.5406192013562,
+    "days_730": 38.16375487520859
+   },
+   "full_weight": 0.9869873327466134,
+   "anchor_weight": 0.7822590455446135,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.4208982128672998,
+    "weighted": 0.4219275381024058,
+    "quartile": 0.45106360710804944,
+    "unit_robust": 0.4152275991757667
+   },
+   "slopes": {
+    "single": [
+     [
+      0.473089786960974,
+      0.09907513613878778
+     ]
+    ],
+    "robust": [
+     [
+      0.4337757987721053,
+      0.05592323588342666
+     ]
+    ],
+    "robust_break": [
+     [
+      0.4337757987721053,
+      0.05592323588342666
+     ]
+    ],
+    "days_365": [
+     [
+      0.47394318339433666,
+      0.09352070610981641
+     ]
+    ],
+    "days_730": [
+     [
+      0.4735637978505713,
+      0.09403758521732908
+     ]
+    ],
+    "physical": [
+     [
+      0.47308978696097415,
+      0.0990751361387878
+     ]
+    ],
+    "curve": [
+     [
+      0.34592888168602876,
+      0.050949901944417654
+     ],
+     [
+      0.35971127044978907,
+      0.09025891294309497
+     ],
+     [
+      0.5229309501324164,
+      0.10566195297222682
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.4385621323340578,
+      0.09042318023425645
+     ],
+     [
+      0.4460321183081879,
+      0.09581488867858237
+     ],
+     [
+      0.4852807528058747,
+      0.1008625417672767
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 9,
+   "2022": 11
+  },
+  "clock": "all predictions identical"
+ },
+ "11377100": {
+  "input": 42,
+  "valid": 42,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 1.0010622974946282,
+    "area_b": 0.9391113455982629,
+    "width_a": 67.94299844986327,
+    "width_b": 0.0872000568646446,
+    "area_r2": 0.9946056111225231,
+    "width_r2": 0.7444318563394539,
+    "n": 42,
+    "q_break": 464.3962841088003,
+    "area_b2": 0.709662134968704,
+    "width_b2": 0.1848455855874992
+   },
+   "effective_n": {
+    "days_365": 25.6129200825885,
+    "days_730": 35.75580023379841
+   },
+   "full_weight": 0.9872916672891813,
+   "anchor_weight": 0.6353889171356055,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.8,
+    "weighted": 0.8,
+    "quartile": 0.7462158167877891,
+    "unit_robust": 0.8274781848698083
+   },
+   "slopes": {
+    "single": [
+     [
+      0.8356586682650575,
+      0.13122588440303135
+     ]
+    ],
+    "robust": [
+     [
+      0.8637888393972013,
+      0.10437462132216772
+     ]
+    ],
+    "robust_break": [
+     [
+      0.9421679438881861,
+      0.10269280212994239
+     ],
+     [
+      0.6955256433892429,
+      0.09355926899839355
+     ]
+    ],
+    "days_365": [
+     [
+      0.8688292822344293,
+      0.11055468227375452
+     ]
+    ],
+    "days_730": [
+     [
+      0.8520121093193493,
+      0.118281226242445
+     ]
+    ],
+    "physical": [
+     [
+      0.8356586462047901,
+      0.13122588560844572
+     ]
+    ],
+    "curve": [
+     [
+      0.9472009422815709,
+      0.1263383637243504
+     ],
+     [
+      0.8985015387646406,
+      0.10139936139599835
+     ],
+     [
+      0.7822122550864256,
+      0.14359188856155455
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.8676963052203828,
+      0.12701623940328782
+     ],
+     [
+      0.8517716901860579,
+      0.12614128318964557
+     ],
+     [
+      0.8210247217970352,
+      0.13424785482674034
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 9,
+   "2022": 7
+  },
+  "clock": "all predictions identical"
+ },
+ "11383500": {
+  "input": 44,
+  "valid": 44,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 5.3528513319403945,
+    "area_b": 0.4683213773740452,
+    "width_a": 15.959629239729988,
+    "width_b": 0.16581046576203162,
+    "area_r2": 0.9345291757234966,
+    "width_r2": 0.5777729334422586,
+    "n": 44,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 26.342828297434906,
+    "days_730": 37.061309476212735
+   },
+   "full_weight": 0.9829111974163857,
+   "anchor_weight": 0.9119836413609234,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.36765601453585256,
+    "weighted": 0.36991761477657814,
+    "quartile": 0.2719487614284256,
+    "unit_robust": 0.3664164912599851
+   },
+   "slopes": {
+    "single": [
+     [
+      0.4683213773740452,
+      0.16581046576203162
+     ]
+    ],
+    "robust": [
+     [
+      0.48488461959404683,
+      0.18496000879549374
+     ]
+    ],
+    "robust_break": [
+     [
+      0.48488461959404683,
+      0.18496000879549374
+     ]
+    ],
+    "days_365": [
+     [
+      0.4578384115300061,
+      0.16725707194348272
+     ]
+    ],
+    "days_730": [
+     [
+      0.4626459950712079,
+      0.16692621671870034
+     ]
+    ],
+    "physical": [
+     [
+      0.46832137737404766,
+      0.16581046576203115
+     ]
+    ],
+    "curve": [
+     [
+      0.3149229391470411,
+      0.154044770320476
+     ],
+     [
+      0.39336947705807435,
+      0.20336742524254312
+     ],
+     [
+      0.5406098820420667,
+      0.13938262697403317
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.42367015209511955,
+      0.1713735373834067
+     ],
+     [
+      0.442857484841473,
+      0.17524501892347774
+     ],
+     [
+      0.49205558622594964,
+      0.15823023579727047
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 11,
+   "2022": 10
+  },
+  "clock": "all predictions identical"
+ },
+ "11389500": {
+  "input": 27,
+  "valid": 27,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 5.865824517057848,
+    "area_b": 0.7223957476798779,
+    "width_a": 34.469230147463016,
+    "width_b": 0.16279837364667193,
+    "area_r2": 0.9832152373185402,
+    "width_r2": 0.9467873536884287,
+    "n": 27,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 16.894616188724942,
+    "days_730": 23.35415202196851
+   },
+   "full_weight": 0.9792294961868758,
+   "anchor_weight": 0.4615587998083359,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.6676324522650099,
+    "weighted": 0.6641506417760361,
+    "quartile": 0.6836093373168084,
+    "unit_robust": 0.6641132464169675
+   },
+   "slopes": {
+    "single": [
+     [
+      0.7223957476798779,
+      0.16279837364667193
+     ]
+    ],
+    "robust": [
+     [
+      0.7194512942923145,
+      0.16247410275432356
+     ]
+    ],
+    "robust_break": [
+     [
+      0.7194512942923145,
+      0.16247410275432356
+     ]
+    ],
+    "days_365": [
+     [
+      0.7046150419360839,
+      0.14463107977146675
+     ]
+    ],
+    "days_730": [
+     [
+      0.7144843210147652,
+      0.15381988206278877
+     ]
+    ],
+    "physical": [
+     [
+      0.7223957476798778,
+      0.1627983736466719
+     ]
+    ],
+    "curve": [
+     [
+      0.6827822212517827,
+      0.12473080288116818
+     ],
+     [
+      0.7199515093464784,
+      0.14366421270285498
+     ],
+     [
+      0.7281213685961605,
+      0.17197133992987707
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.7156065025235854,
+      0.15567273754442304
+     ],
+     [
+      0.7209208495585968,
+      0.1592788138230168
+     ],
+     [
+      0.7236082992332351,
+      0.1645014940400377
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 8,
+   "2022": 7
+  },
+  "clock": "all predictions identical"
+ },
+ "11390500": {
+  "input": 24,
+  "valid": 24,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 6.642833561195565,
+    "area_b": 0.6885698228085526,
+    "width_a": 23.05451552475449,
+    "width_b": 0.21531962869298044,
+    "area_r2": 0.9794630438010195,
+    "width_r2": 0.7247093044600196,
+    "n": 24,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 15.132828998872244,
+    "days_730": 20.713130469198923
+   },
+   "full_weight": 0.9642885300071272,
+   "anchor_weight": 0.2719758939411046,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.6120505798906214,
+    "weighted": 0.6080490889691734,
+    "quartile": 0.5522698468570946,
+    "unit_robust": 0.6079219722403387
+   },
+   "slopes": {
+    "single": [
+     [
+      0.6885698228085526,
+      0.21531962869298044
+     ]
+    ],
+    "robust": [
+     [
+      0.688266551649291,
+      0.21774430927081123
+     ]
+    ],
+    "robust_break": [
+     [
+      0.688266551649291,
+      0.21774430927081123
+     ]
+    ],
+    "days_365": [
+     [
+      0.6698014714232378,
+      0.22342512122916644
+     ]
+    ],
+    "days_730": [
+     [
+      0.680436448465558,
+      0.21968297772004705
+     ]
+    ],
+    "physical": [
+     [
+      0.6885698228085525,
+      0.2153196286929804
+     ]
+    ],
+    "curve": [
+     [
+      0.6356321454832731,
+      0.2398891835473266
+     ],
+     [
+      0.662665073415915,
+      0.22908622319253508
+     ],
+     [
+      0.7032041179577133,
+      0.2083281214095235
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.6795764618230596,
+      0.2195141817395628
+     ],
+     [
+      0.6844926362536484,
+      0.2173975630892803
+     ],
+     [
+      0.6910189339403358,
+      0.21415691153526323
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 7,
+   "2022": 7
+  },
+  "clock": "all predictions identical"
+ },
+ "11407000": {
+  "input": 8,
+  "valid": 8,
+  "response": {
+   "production": {
+    "area_down": 80,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 80,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 42,
+    "width_down": 44,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 42,
+    "width_down": 44,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 42,
+    "width_down": 44,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 42,
+    "width_down": 44,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 80,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 80,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 80,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 80,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 80,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 80,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 80,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 75.44728583644958,
+    "area_b": -0.004729097537326038,
+    "width_a": 29.45143200229363,
+    "width_b": -0.02048397315173456,
+    "area_r2": 0.004435428397049135,
+    "width_r2": 0.023877232930595627,
+    "n": 8,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 5.1794748155438635,
+    "days_730": 6.956091392119042
+   },
+   "full_weight": 0.9496994901935298,
+   "anchor_weight": 0.22433829267771427,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.2,
+    "weighted": 0.2,
+    "quartile": 0.3127806187460318,
+    "unit_robust": 0.022980657410002294
+   },
+   "slopes": {
+    "single": [
+     [
+      -0.004729097537326038,
+      -0.02048397315173456
+     ]
+    ],
+    "robust": [
+     [
+      -0.005869055286502031,
+      -0.023321031810950077
+     ]
+    ],
+    "robust_break": [
+     [
+      -0.005869055286502031,
+      -0.023321031810950077
+     ]
+    ],
+    "days_365": [
+     [
+      -0.013909776418675674,
+      -0.04396202963265279
+     ]
+    ],
+    "days_730": [
+     [
+      -0.011255169708383379,
+      -0.036615238499393604
+     ]
+    ],
+    "physical": [
+     [
+      1.0000000000842668e-05,
+      8.326672684688674e-17
+     ]
+    ],
+    "curve": [
+     [
+      0.032742337228157635,
+      0.03274233722815764
+     ],
+     [
+      0.018706810321149497,
+      0.018706810321149497
+     ],
+     [
+      1.0000000000003062e-05,
+      6.938893903907228e-18
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.0038174148463992505,
+      0.0038174148463992496
+     ],
+     [
+      0.0022437473061681494,
+      0.002243747306168149
+     ],
+     [
+      1.0000000000000026e-05,
+      0.0
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 2,
+   "2022": 3
+  },
+  "clock": "all predictions identical"
+ },
+ "11407150": {
+  "input": 0,
+  "valid": 0,
+  "reason": "insufficient calibration"
+ },
+ "11418000": {
+  "input": 7,
+  "valid": 7,
+  "reason": "insufficient calibration"
+ },
+ "11421000": {
+  "input": 41,
+  "valid": 41,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 3.07058583738661,
+    "area_b": 0.7067053543312213,
+    "width_a": 11.759768999777476,
+    "width_b": 0.3344143964099721,
+    "area_r2": 0.9634517597527557,
+    "width_r2": 0.8626464590960168,
+    "n": 41,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 26.65682200286907,
+    "days_730": 36.597927176391956
+   },
+   "full_weight": 0.9628750177688452,
+   "anchor_weight": 0.8374559091144413,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.5595959745511246,
+    "weighted": 0.5573834750548657,
+    "quartile": 0.32738194183376196,
+    "unit_robust": 0.5493841910154483
+   },
+   "slopes": {
+    "single": [
+     [
+      0.7067053543312213,
+      0.3344143964099721
+     ]
+    ],
+    "robust": [
+     [
+      0.7127503913741683,
+      0.3481988000521728
+     ]
+    ],
+    "robust_break": [
+     [
+      0.7127503913741683,
+      0.3481988000521728
+     ]
+    ],
+    "days_365": [
+     [
+      0.6584677025112908,
+      0.30491861138760257
+     ]
+    ],
+    "days_730": [
+     [
+      0.681556866277707,
+      0.32201339970812093
+     ]
+    ],
+    "physical": [
+     [
+      0.7067053543312212,
+      0.33441439640997195
+     ]
+    ],
+    "curve": [
+     [
+      0.839066292363505,
+      0.20942919619293085
+     ],
+     [
+      0.5297971718261713,
+      0.18446598839211975
+     ],
+     [
+      0.7330420466661912,
+      0.391584807540126
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.7354010648568786,
+      0.26802725737004973
+     ],
+     [
+      0.6854718684240233,
+      0.29113445918182557
+     ],
+     [
+      0.7079843006082527,
+      0.35536930256628474
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 9,
+   "2022": 11
+  },
+  "clock": "all predictions identical"
+ },
+ "11424000": {
+  "input": 34,
+  "valid": 34,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 2.4077280018474343,
+    "area_b": 0.7958344742759302,
+    "width_a": 7.2407666777058814,
+    "width_b": 0.3951297441712453,
+    "area_r2": 0.9306480160127,
+    "width_r2": 0.9267811901901426,
+    "n": 34,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 21.578238723568933,
+    "days_730": 29.58971570173235
+   },
+   "full_weight": 0.880717744038344,
+   "anchor_weight": 0.9508962137517395,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.6291980928278487,
+    "weighted": 0.6137870528493994,
+    "quartile": 0.8,
+    "unit_robust": 0.628882112157052
+   },
+   "slopes": {
+    "single": [
+     [
+      0.7958344742759302,
+      0.3951297441712453
+     ]
+    ],
+    "robust": [
+     [
+      0.7986825332681372,
+      0.3969970004121957
+     ]
+    ],
+    "robust_break": [
+     [
+      0.7986825332681372,
+      0.3969970004121957
+     ]
+    ],
+    "days_365": [
+     [
+      0.7204891217481716,
+      0.3874127963984382
+     ]
+    ],
+    "days_730": [
+     [
+      0.7601591253999744,
+      0.3924611795250113
+     ]
+    ],
+    "physical": [
+     [
+      0.7958344742759298,
+      0.39512974417124486
+     ]
+    ],
+    "curve": [
+     [
+      0.17739017885657565,
+      0.17739017885657568
+     ],
+     [
+      0.82857534787162,
+      0.47730571090914575
+     ],
+     [
+      0.8333612642445569,
+      0.36239190353225936
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.5918595996291338,
+      0.39425999281395824
+     ],
+     [
+      0.7620461847844989,
+      0.41844150369213096
+     ],
+     [
+      0.8325098967954596,
+      0.38181404556200155
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 10,
+   "2022": 10
+  },
+  "clock": "all predictions identical"
+ },
+ "11425500": {
+  "input": 25,
+  "valid": 25,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 9.381998793097534,
+    "area_b": 0.6871744713337756,
+    "width_a": 64.16417404592418,
+    "width_b": 0.15030755105739943,
+    "area_r2": 0.9918283129918947,
+    "width_r2": 0.838126965344949,
+    "n": 25,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 15.85595401164221,
+    "days_730": 21.67171229558073
+   },
+   "full_weight": 0.9855520908003111,
+   "anchor_weight": 0.6446551091846273,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.6333661804714096,
+    "weighted": 0.6314393180056493,
+    "quartile": 0.5348449588711138,
+    "unit_robust": 0.6334663889901254
+   },
+   "slopes": {
+    "single": [
+     [
+      0.6871744713337756,
+      0.15030755105739943
+     ]
+    ],
+    "robust": [
+     [
+      0.6856783599715962,
+      0.14121320795585143
+     ]
+    ],
+    "robust_break": [
+     [
+      0.6856783599715962,
+      0.14121320795585143
+     ]
+    ],
+    "days_365": [
+     [
+      0.672393698584315,
+      0.11091836792052945
+     ]
+    ],
+    "days_730": [
+     [
+      0.6809395944297953,
+      0.12949014304336587
+     ]
+    ],
+    "physical": [
+     [
+      0.6871744713337758,
+      0.15030755105738053
+     ]
+    ],
+    "curve": [
+     [
+      0.6599940408476886,
+      0.08831468040616017
+     ],
+     [
+      0.6634206650039655,
+      0.11753154145696448
+     ],
+     [
+      0.7023345931882548,
+      0.1777678151688989
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.6810796021502139,
+      0.1374952899045124
+     ],
+     [
+      0.6832468929314552,
+      0.14411948854413936
+     ],
+     [
+      0.6901103333462547,
+      0.15578847763579548
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 7,
+   "2022": 7
+  },
+  "clock": "all predictions identical"
+ },
+ "11446500": {
+  "input": 27,
+  "valid": 27,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 47.62213093087046,
+    "area_b": 0.33033571698888947,
+    "width_a": 65.84781437874027,
+    "width_b": 0.09762344412951379,
+    "area_r2": 0.47688886960274535,
+    "width_r2": 0.18660068247138162,
+    "n": 27,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 18.369272467811676,
+    "days_730": 23.79608737392644
+   },
+   "full_weight": 0.8797795758957321,
+   "anchor_weight": 0.6182999318446843,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.23384418868541867,
+    "weighted": 0.2658415531994731,
+    "quartile": 0.2,
+    "unit_robust": 0.22393988536905485
+   },
+   "slopes": {
+    "single": [
+     [
+      0.33033571698888947,
+      0.09762344412951379
+     ]
+    ],
+    "robust": [
+     [
+      0.29102295453364485,
+      0.05334981716386249
+     ]
+    ],
+    "robust_break": [
+     [
+      0.29102295453364485,
+      0.05334981716386249
+     ]
+    ],
+    "days_365": [
+     [
+      0.16252519966020418,
+      0.05458366892618596
+     ]
+    ],
+    "days_730": [
+     [
+      0.24695803150174422,
+      0.07566612110378801
+     ]
+    ],
+    "physical": [
+     [
+      0.33033637452225567,
+      0.09762354176156467
+     ]
+    ],
+    "curve": [
+     [
+      0.053017593514947094,
+      0.053017593514947135
+     ],
+     [
+      0.2008580798600251,
+      0.14468803724057885
+     ],
+     [
+      0.40414007122831025,
+      0.0828237881412255
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.26151814501753456,
+      0.10352659187341542
+     ],
+     [
+      0.29441983544577166,
+      0.1072781346553315
+     ],
+     [
+      0.34896063102271563,
+      0.0938659902743685
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 10,
+   "2022": 8
+  },
+  "clock": "all predictions identical"
+ },
+ "11447650": {
+  "input": 145,
+  "valid": 139,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 60,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 54,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 53,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 53,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 53,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 53,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 60,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 1107.0674544598608,
+    "area_b": 0.0017793779855813778,
+    "width_a": 175.03531984499867,
+    "width_b": 0.005394368822004832,
+    "area_r2": 0.9612792496217449,
+    "width_r2": 0.7608482437259051,
+    "n": 139,
+    "q_break": 546.5151392256001,
+    "area_b2": 0.3641243422523353,
+    "width_b2": 0.053347094075699
+   },
+   "effective_n": {
+    "days_365": 85.10260669153492,
+    "days_730": 118.36769039218852
+   },
+   "full_weight": 0.996431988632302,
+   "anchor_weight": 0.9087418889650963,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.2,
+    "weighted": 0.2,
+    "quartile": 0.20352462044298275,
+    "unit_robust": 0.16153221767128131
+   },
+   "slopes": {
+    "single": [
+     [
+      0.14553155187001293,
+      0.024418528610870183
+     ]
+    ],
+    "robust": [
+     [
+      0.18911257947848584,
+      0.03041657795140171
+     ]
+    ],
+    "robust_break": [
+     [
+      0.00044703899228023435,
+      0.004920626122796418
+     ],
+     [
+      0.3665131282677412,
+      0.05421855319624051
+     ]
+    ],
+    "days_365": [
+     [
+      0.08541023295430329,
+      0.015584357823968846
+     ]
+    ],
+    "days_730": [
+     [
+      0.11372626680015459,
+      0.019782776894983853
+     ]
+    ],
+    "physical": [
+     [
+      0.1455315518700129,
+      0.02441852861086947
+     ]
+    ],
+    "curve": [
+     [
+      1e-05,
+      1.0000000000074955e-05
+     ],
+     [
+      0.23249654140936782,
+      0.041998739349962594
+     ],
+     [
+      0.4299844743745671,
+      0.055753463577884514
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.03807541882342132,
+      0.009877385261650195
+     ],
+     [
+      0.2231005579923565,
+      0.035534287312263664
+     ],
+     [
+      0.3175902089977141,
+      0.04621788138036785
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 36,
+   "2022": 30
+  },
+  "clock": "all predictions identical"
+ },
+ "11451000": {
+  "input": 16,
+  "valid": 16,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 6.552348943458359,
+    "area_b": 0.6423821859779284,
+    "width_a": 11.341888971132734,
+    "width_b": 0.21255961052056,
+    "area_r2": 0.9841860868355946,
+    "width_r2": 0.9526020425390627,
+    "n": 16,
+    "q_break": 3.8794079831040005,
+    "area_b2": 0.33587332942852516,
+    "width_b2": 0.19600461045780893
+   },
+   "effective_n": {
+    "days_365": 14.644418171676524,
+    "days_730": 15.645621023099213
+   },
+   "full_weight": 0.9469182606526961,
+   "anchor_weight": 0.9669308612407967,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.4047298819460455,
+    "weighted": 0.40978698552017234,
+    "quartile": 0.5818549083929384,
+    "unit_robust": 0.4064661007598996
+   },
+   "slopes": {
+    "single": [
+     [
+      0.5265210569209381,
+      0.20630177829867183
+     ]
+    ],
+    "robust": [
+     [
+      0.5297878762296172,
+      0.20214955410594335
+     ]
+    ],
+    "robust_break": [
+     [
+      0.6528418084760612,
+      0.2146819205198797
+     ],
+     [
+      0.3085723629097289,
+      0.1881397701291614
+     ]
+    ],
+    "days_365": [
+     [
+      0.5418785821818383,
+      0.20719829390666777
+     ]
+    ],
+    "days_730": [
+     [
+      0.5338440918180701,
+      0.2065299136171206
+     ]
+    ],
+    "physical": [
+     [
+      0.5265210569209385,
+      0.20630177829867188
+     ]
+    ],
+    "curve": [
+     [
+      0.6314818871197383,
+      0.22156168605950496
+     ],
+     [
+      0.37898720098988736,
+      0.12694468643880355
+     ],
+     [
+      0.3553029616491013,
+      0.2718367665850534
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.57981019435739,
+      0.20840890388898678
+     ],
+     [
+      0.4668539333951137,
+      0.19291852633108852
+     ],
+     [
+      0.4157978780024618,
+      0.2191387599149243
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 0,
+   "2022": 0
+  },
+  "clock": "all predictions identical"
+ },
+ "11451300": {
+  "input": 14,
+  "valid": 14,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 2.6232603214912467,
+    "area_b": 0.6669964866034277,
+    "width_a": 7.206650486283285,
+    "width_b": 0.4462475324453045,
+    "area_r2": 0.9563578273744715,
+    "width_r2": 0.854945325453278,
+    "n": 14,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 10.336084539095204,
+    "days_730": 12.688699976776368
+   },
+   "full_weight": 0.9456694212746055,
+   "anchor_weight": 0.8373130691649695,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.39183528749378277,
+    "weighted": 0.3977119389219115,
+    "quartile": 0.30370086214591807,
+    "unit_robust": 0.39985875935825776
+   },
+   "slopes": {
+    "single": [
+     [
+      0.6669964866034277,
+      0.4462475324453045
+     ]
+    ],
+    "robust": [
+     [
+      0.6724159241466117,
+      0.45409880203013886
+     ]
+    ],
+    "robust_break": [
+     [
+      0.6724159241466117,
+      0.45409880203013886
+     ]
+    ],
+    "days_365": [
+     [
+      0.6640661628389783,
+      0.4491289311377492
+     ]
+    ],
+    "days_730": [
+     [
+      0.664949514108172,
+      0.44632410233018494
+     ]
+    ],
+    "physical": [
+     [
+      0.6669964866034277,
+      0.4462475324453045
+     ]
+    ],
+    "curve": [
+     [
+      0.5475313227691117,
+      0.39001711578521325
+     ],
+     [
+      0.7172003081674746,
+      0.5032408354190324
+     ],
+     [
+      0.5484012162247563,
+      0.2880286549305655
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.6583569896153156,
+      0.4468380659492251
+     ],
+     [
+      0.6759589452750746,
+      0.4571751260865494
+     ],
+     [
+      0.6420555289301925,
+      0.4125333041041767
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 0,
+   "2022": 0
+  },
+  "clock": "all predictions identical"
+ },
+ "11451800": {
+  "input": 29,
+  "valid": 29,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 8.186151043580674,
+    "area_b": 0.5324211516637652,
+    "width_a": 19.902965157456574,
+    "width_b": 0.17432522136845272,
+    "area_r2": 0.8620321811398473,
+    "width_r2": 0.5336166794447086,
+    "n": 29,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 17.05803871345083,
+    "days_730": 24.15644691939282
+   },
+   "full_weight": 0.950797423388849,
+   "anchor_weight": 0.9332756400979767,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.4158032207236463,
+    "weighted": 0.41994591920640323,
+    "quartile": 0.2,
+    "unit_robust": 0.4213014921431322
+   },
+   "slopes": {
+    "single": [
+     [
+      0.5324211516637652,
+      0.17432522136845272
+     ]
+    ],
+    "robust": [
+     [
+      0.47445110826160286,
+      0.10718131141892635
+     ]
+    ],
+    "robust_break": [
+     [
+      0.47445110826160286,
+      0.10718131141892635
+     ]
+    ],
+    "days_365": [
+     [
+      0.6518142101139285,
+      0.2809651486334042
+     ]
+    ],
+    "days_730": [
+     [
+      0.5881058871337473,
+      0.22616711110186
+     ]
+    ],
+    "physical": [
+     [
+      0.5324211516637601,
+      0.17432522136844997
+     ]
+    ],
+    "curve": [
+     [
+      0.801870871254731,
+      0.35088306180704637
+     ],
+     [
+      0.37935589475848414,
+      0.09758333527799429
+     ],
+     [
+      0.47337806413586614,
+      0.11408470332476622
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.6378134614371737,
+      0.25047606842766823
+     ],
+     [
+      0.5094310457346543,
+      0.16590098952679067
+     ],
+     [
+      0.47558241876984897,
+      0.1257654226430849
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 0,
+   "2022": 6
+  },
+  "clock": "all predictions identical"
+ },
+ "11452500": {
+  "input": 39,
+  "valid": 32,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 2.251110806720516,
+    "area_b": 0.45474503330981303,
+    "width_a": 9.917763579162207,
+    "width_b": 0.09907801149292628,
+    "area_r2": 0.995495595983569,
+    "width_r2": 0.9603167849512995,
+    "n": 32,
+    "q_break": 3.0582194319360005,
+    "area_b2": 0.9247391833406289,
+    "width_b2": 0.32476858858165747
+   },
+   "effective_n": {
+    "days_365": 22.84533749281869,
+    "days_730": 28.95371417266277
+   },
+   "full_weight": 0.9747180412338586,
+   "anchor_weight": 0.9762836413836018,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.6819410342694888,
+    "weighted": 0.6773412085432184,
+    "quartile": 0.6919963501062327,
+    "unit_robust": 0.690411228976616
+   },
+   "slopes": {
+    "single": [
+     [
+      0.7678342730113744,
+      0.24942305554056887
+     ]
+    ],
+    "robust": [
+     [
+      0.7806963637027055,
+      0.255963453815442
+     ]
+    ],
+    "robust_break": [
+     [
+      0.4536056269095415,
+      0.09103263542249736
+     ],
+     [
+      0.9205364297051188,
+      0.3225624083093527
+     ]
+    ],
+    "days_365": [
+     [
+      0.7344275368603873,
+      0.23384927720945317
+     ]
+    ],
+    "days_730": [
+     [
+      0.7521477930645742,
+      0.2418372077448893
+     ]
+    ],
+    "physical": [
+     [
+      0.7678342730113747,
+      0.24942305554056873
+     ]
+    ],
+    "curve": [
+     [
+      0.3878801970605277,
+      0.1049368911546669
+     ],
+     [
+      0.6496183976021526,
+      0.16006321003723262
+     ],
+     [
+      0.9264196228328971,
+      0.3399494150703017
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.5466740425438916,
+      0.14957320497016227
+     ],
+     [
+      0.6780460585535428,
+      0.19658871871769168
+     ],
+     [
+      0.8744192210624044,
+      0.30591269929613796
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 2,
+   "2022": 0
+  },
+  "clock": "all predictions identical"
+ },
+ "11453000": {
+  "input": 32,
+  "valid": 32,
+  "response": {
+   "production": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shoulder": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "capped": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "outside_shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "single": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "robust_break": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_365": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "days_730": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "physical": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "smooth_curve": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "seasonal": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "shallow": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "manning": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "neutral": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "bounded": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "weighted": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "quartile": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   },
+   "unit_robust": {
+    "area_down": 0,
+    "width_down": 0,
+    "depth_down": 0,
+    "velocity_down": 0
+   }
+  },
+  "fitted": {
+   "production": {
+    "area_a": 51.2055868043425,
+    "area_b": 0.3317959273528558,
+    "width_a": 40.77479420176244,
+    "width_b": 0.21438866968111664,
+    "area_r2": 0.8577186609752312,
+    "width_r2": 0.3280959591082908,
+    "n": 32,
+    "q_break": 0.0,
+    "area_b2": 0.0,
+    "width_b2": 0.0
+   },
+   "effective_n": {
+    "days_365": 20.525591432880177,
+    "days_730": 28.251918042279048
+   },
+   "full_weight": 0.9642770536784193,
+   "anchor_weight": 0.9708979242918382,
+   "unit_slopes": {
+    "shallow": 0.4,
+    "manning": 0.6,
+    "neutral": 0.5,
+    "bounded": 0.20729795752047742,
+    "weighted": 0.21775413687219042,
+    "quartile": 0.2,
+    "unit_robust": 0.21901691626570532
+   },
+   "slopes": {
+    "single": [
+     [
+      0.3317959273528558,
+      0.21438866968111664
+     ]
+    ],
+    "robust": [
+     [
+      0.27889733208832007,
+      0.07719483582289526
+     ]
+    ],
+    "robust_break": [
+     [
+      0.27889733208832007,
+      0.07719483582289526
+     ]
+    ],
+    "days_365": [
+     [
+      0.35082361171592974,
+      0.24518342367812807
+     ]
+    ],
+    "days_730": [
+     [
+      0.3445558055401066,
+      0.23549905595241022
+     ]
+    ],
+    "physical": [
+     [
+      0.3317959273528557,
+      0.2143886696811165
+     ]
+    ],
+    "curve": [
+     [
+      0.14199371101572167,
+      0.019913303946558183
+     ],
+     [
+      0.24890885450219102,
+      0.03171139361354394
+     ],
+     [
+      0.43227489866024216,
+      0.4023993471971321
+     ]
+    ],
+    "smooth_curve": [
+     [
+      0.22821224744022178,
+      0.07555551749408262
+     ],
+     [
+      0.282686196025987,
+      0.12211417978987463
+     ],
+     [
+      0.3900034741423893,
+      0.3154222211715773
+     ]
+    ]
+   }
+  },
+  "targets": {
+   "2021": 6,
+   "2022": 8
+  },
+  "clock": "all predictions identical"
+ }
+}

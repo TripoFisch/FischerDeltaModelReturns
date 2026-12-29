@@ -1,0 +1,116 @@
+{
+  "id": "lateral-rivers-control-20261229",
+  "title": "What does the measured cross section add beyond Sturgeon's fitted area law?",
+  "date": "2026-12-29",
+  "phase": "Cross-section flow",
+  "status": "completed",
+  "summary": "The simpler measured profile with a local flow correction gave the smallest matched field water-level error.",
+  "question": "Sturgeon currently infers area and width from repeated surveys. Can a measured profile improve prediction of the amount of water stored at larger observed flows?",
+  "method": [
+    "Convert the lower two-thirds by unique stage into historical training sections using each measured flow and surveyed area and width. Require at least eight eligible prior readings. Use channel.fit directly, with the earlier research guard only as a separate diagnostic. Predict area and width at the test discharges. Invert the same surveyed area relation to estimate stage. Compare the prescribed divided, exchange and 0.16 velocity models using independent forward rating curves sampled without held water levels. Flag extrapolations, ambiguous roots, outside-survey levels and bench discontinuities. Compare only common rows."
+  ],
+  "measured": [
+    "Require lower equal-site root mean square log error and median absolute percentage error on matched supplied stages than both the divided and two-zone controls. For bridge to Sturgeon require lower area and stage errors at measured flows than the current fitted section wherever supported, no series with more than 5 percent relative increase in primary error and no unresolved energy, convergence or continuum issue. Keep controls, negative outcomes and unsupported cases visible. No production change."
+  ],
+  "results": [
+    "At 32 high-stage observations across five supported field sections, Sturgeon's current fit gave 19.39 centimetres RMSE. Locally adjusted divided flow gave 16.65, exchange gave 17.56 and the 0.16 strip model gave 18.19. Area log errors were 0.0852, 0.0705, 0.0714 and 0.0740 respectively.",
+    "Without local adjustment, the velocity model missed by 71.33 centimetres. With adjustment the Trent still worsened from 22.19 to 24.21 centimetres. Three sites lacked eight training readings. Four additional high-flow cases were outside common inversion support."
+  ],
+  "limitations": [
+    "Retrospective field and laboratory hydraulics from Wark's 1993 public Glasgow thesis. Only source metadata and a few example measurement fragments were inspected before registration. The earlier Wallingford, Myers and Newcastle laboratory trials are development evidence. Their published measurements are reused openly as such. British field rating curves are a separate cross-site transfer test without chronological claims. The author's roughness choices and stage-discharge values can be dependent. No 2025 or protected Bay periods, production edits or new observations of live rivers.",
+    "Isolated hydraulic research with measured boundary data. No forecast skill or production change follows."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived published thesis and source receipt. Follow the offline instructions, then run python -B verify_lateral.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Observed profiles and local calibration contain information missing from the ordinary fitted area law. They do not justify drawing an unsurveyed bank from sparse measurements.",
+  "prediction": "The field averages improved, yet individual errors and missing inverse support violate the promotion gate. The uncorrected Newcastle velocity model also performed poorly on matched high-flow observations.",
+  "decision": "Prioritize independently surveyed profiles and measured resistance checks. Keep the current production section unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_lateral_rivers_20261229/control-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_control.py",
+      "label": "lt_control.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/area-development.json",
+      "label": "area-development.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/area-field.json",
+      "label": "area-field.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_sources.py",
+      "label": "lt_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_lock.py",
+      "label": "lt_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/verify_lateral.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

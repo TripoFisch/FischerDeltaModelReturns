@@ -1,0 +1,5 @@
+# Correction before rerunning the wave calculation
+
+The first frozen run **failed** the independent flow audit for all six pressure cases. It passed for all prescribed-head runs. The sparse operator was assembled with a diagonal array created with the integer type of the counted wet area. This truncated every gate conductance at the point it was assigned to the matrix. The independently recomputed flow retained floating-point precision and therefore failed conservation. A SciPy casting warning on the pressure diagonal helped identify the cause.
+
+Keep the first source identities in [wave-first.sha256](wave-first.sha256) and all rejected outputs in [wave-first.json](wave-first.json). In harmonic.py replace only `np.zeros_like(g.storage)` with `np.zeros_like(g.storage, dtype=float)`. Reversing this text change in an isolated copy recovers the first source digest. Rerun all boundary conditions and mesh tests under the same criteria. Never admit the first pressure solves for mechanism or transfer evidence. The plan, meshes, nonlinear tolerance, reference physics and observations remain unchanged. The two reserved periods are still unread.

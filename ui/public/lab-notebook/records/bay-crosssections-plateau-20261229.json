@@ -1,0 +1,128 @@
+{
+  "id": "bay-crosssections-plateau-20261229",
+  "title": "Does the constant-width diagnostic failure occur on real recent Bay surveys?",
+  "date": "2026-12-29",
+  "phase": "Field hydraulics",
+  "status": "completed",
+  "summary": "The constant-width laboratory crash did not recur in the bounded recent field measurements.",
+  "question": "The Newcastle flume exposed a divide-by-zero error for a fitted hinge and constant target. Is any registered survey set affected?",
+  "method": [
+    "Compare the exact production fit with the earlier archived guarded variant over all direct registered sites, the two chronological fit windows and every available chronological prefix of at least eight positive usable measurements. Test the primary archive order and the unique-time and visit sensitivity. Record missing fits, exceptions, constant width or area, hinge selection and changes in coefficients or predictions. No production source changes."
+  ],
+  "measured": [
+    "Require marked preservation of unavailable cases, exact predictions for already finite working cases, explicit identification of every revived fit and no other change. Absence in a bounded 2017–24 audit cannot disprove the laboratory edge case."
+  ],
+  "results": [
+    "The primary survey ordering supported 1,773 chronological prefix checks. The fit returned 1,105 single power laws and 668 hinges. The alternate unique-visit series contributed 1,197 overlapping checks.",
+    "None of the tested prefixes had a constant valid area or width. The guarded fit changed no predictions or coefficients and revived no real prefixes. The two samples are dependent."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 field geometry research using only 2017 through 2024 USGS channel measurements from registered Bay watershed shape sites. No 2025, other pre-existing sealed forecasts, in-flight experiment scores or live systems. Earlier 2017–20 measurements support development fits with 2021–22 comparisons. Refit once through 2022 and freeze for the 2023 and 2024 survey checks. Hold years separate. Development source schemas and isolated earlier operating contexts may have been seen in other experiments. All inputs are retrospectively revised observations indexed by field time. A hydraulic reconstruction at measured flow cannot claim issued forecast skill, independent discharge prediction or a production change.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived survey responses. Follow the offline instructions, then run python -B verify_surveys.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The rectangular flume identified a genuine diagnostic edge case. These real channel histories did not exercise it.",
+  "prediction": "There was no measured prediction change here. Absence in this bounded sample cannot establish that all other channels are safe.",
+  "decision": "Keep the earlier laboratory fix isolated for review. Do not claim that it explains any current Bay field error.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_channel_surveys_20261229/plateau-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_guard.py",
+      "label": "sv_guard.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/guard.json",
+      "label": "guard.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/registry.json",
+      "label": "registry.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_sources.py",
+      "label": "sv_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_lock.py",
+      "label": "sv_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/verify_surveys.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

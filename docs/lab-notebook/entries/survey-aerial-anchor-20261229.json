@@ -1,0 +1,156 @@
+{
+  "id": "survey-aerial-anchor-20261229",
+  "title": "Are the registered river distances anchored to the observed station?",
+  "date": "2026-12-29",
+  "phase": "Field survey mapping",
+  "status": "completed",
+  "summary": "Eight of 23 field markers lie over 300 m from their registered model coordinates.",
+  "question": "A release defaults to zero while the stored geometry may start hundreds of metres from the USGS pin. The San Joaquin file also lists a station distance larger than its model length. Is the placement problem local or systematic?",
+  "method": [
+    "Use all active registered release and main stations with a 2017–24 USGS marker. Compare registered distance, drawn river extent, routed extent and nearest continuous station projection using the project implementation. Report along-stream bias, transverse miss and actual distance between marker and model position separately. Distinguish routed from drawable extents. Include sites without field markers or multiple registry mappings. Compare the original and nearest hypothetical projection on the fixed aerial sample without modifying production data."
+  ],
+  "measured": [
+    "Keep every station. Flag displacement over 100 m and over the current geometry builder's 300 m coordinate tolerance. A station may be on a bank. Treat alternate chainages only as diagnostic projections. No unreviewed repair or inferred gauge move."
+  ],
+  "results": [
+    "Twelve exceed 100 m and eight exceed 300 m. Nine release or main references lack comparison markers. The nearest Wheatland axis is 10 m from the marker but 896 m farther along the river than its registered position.",
+    "Vernalis lies 1,495.1 m beyond the routed extent by registered distance. Ripon and Freeport project 2,336.1 m and 850.4 m upstream of their respective registered positions."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 internal work at locations implicated in the earlier survey-identity study. Use only public, bounded 2020 and 2022 aerial subsets and the 2017–24 field measures already studied. No reserved dates or 2025 data. No forecast gains or changes to production. An aerial photograph cannot reveal the bed, velocity, flow sign, a crossing beneath a bridge, or a flood pathway's connectivity at another stage. Treat visible water and survey offsets as independent diagnostic evidence. No source imagery in the public repository.",
+    "The numerical tests are isolated research only. No production change. These are historical measurements of spatial agreement. Public imagery statistics are derived from USDA NAIP via the California Department of Fish and Wildlife under Creative Commons Attribution."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses and the 2020 and 2022 USDA NAIP subsets. Follow the offline instructions, then run python -B verify_flights.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Large longitudinal differences can coexist with small cross-channel distances. Release proxies, station siting and differing network distances must be separated.",
+  "prediction": "Map distances cannot demonstrate a change in flow propagation or skill.",
+  "decision": "Audit coordinate references, boundary extents and arrival times before trying a revised chain.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_aerial_20261229/anchor-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Field survey identity",
+      "path": "tools/validation/bay_survey_identity_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_render.py",
+      "label": "im_render.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_sources.py",
+      "label": "im_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_lock.py",
+      "label": "im_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/registry.json",
+      "label": "registry.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_geometry.py",
+      "label": "im_geometry.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/im_masks.py",
+      "label": "im_masks.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/checks.json",
+      "label": "checks.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/support-2020.json",
+      "label": "support-2020.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/support-2022.json",
+      "label": "support-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/imagery.json",
+      "label": "imagery.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/anchors.json",
+      "label": "anchors.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/offsets.json",
+      "label": "offsets.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/observations.md",
+      "label": "observations.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/verify_aerial.py",
+      "label": "verify_aerial.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_survey_aerial_20261229/verify_flights.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

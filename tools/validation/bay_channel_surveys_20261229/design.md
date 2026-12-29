@@ -1,0 +1,26 @@
+# Bounded Bay river survey study
+
+Registered December 29, 2026 UTC before the first survey request. Each experiment has a question and decision rule in its own plan. The protocol below applies across the plans.
+
+## What is being tested
+
+A section estimate answers a conditional question. If the measured discharge was Q at a station, how well could its shape at that discharge have been reconstructed from older field work? The target quantities are area, width, mean hydraulic depth, bulk speed and the separately reported velocity when present. Advance knowledge of target discharge makes this a hydraulic test. None of the comparisons measures an issued forecast of discharge, salinity, depth or velocity. A related synthetic audit tests whether copied publication code excludes later survey visits at an earlier hindcast time.
+
+The registered Bay–Delta region has 15 river reaches. Resolve the registered channel method for each. Include every unique USGS shape site on a power-law reach in the field experiment. Count repeated site identifiers once. Distinguish the main and release subset actually used by the publisher from transfer sites and the separate registered wide-channel method. Keep non-fitted stations visible. Historical deployment history is outside this study.
+
+## Time separation
+
+* Request only 2017–24 UTC from the USGS channel measurements collection, capped at 42 anonymous attempts for 35 distinct station identifiers. Accept only matching and complete responses. No fallback to the production store. Retain separate checksums for exact retrievals. Time ranges are based on field visit timestamps. Later revisions to an earlier measurement can still be present.
+* Fit 2017–20 and score 2021 and 2022 as development. Select one challenger from the primary group and one independently from the higher-risk group. Both compete against the same production control. Use the two development years together, assigning equal weight to each station and then equal weight to each visit at that station. Keep the original candidate list and a separate score for each method. Rank on the arithmetic mean of root mean squared natural log errors for area, width and depth. Break exact ties by method name. Keep the leading non-control candidate even if the production control wins.
+* Record preflight hashes before collecting data. Hash sources and both selections before scoring the 2023 and 2024 visits. Refit the fixed methods once using 2017–22 and do not update features or estimates with 2023 information for the 2024 comparison. Keep both years separate. No 2025 survey is requested, read or scored. A January boundary used in code denotes an exclusive upper bound.
+* For the cutoff diagnostic only, first hash the completed score files. Then supply the 2017–24 archive to the original fit at the historical cutoff. Compare section estimates with the correctly filtered fit at quartiles of earlier measured flows. Keep these deliberately contaminated numbers out of all rankings.
+
+## Comparison rules
+
+Use the production adapter's unit handling and keyed data view. Repeated timestamps follow source response order in the primary analysis. Preserve conflict counts and compare a separate sensitivity restricted to unique field visits and times. Include geometry only when area, width and positive discharge are usable. Report reverse, zero, invalid and unsupported cases separately. Require at least eight eligible earlier records at two or more distinct discharges for each station fit. Exclude held records whose visit identifier overlaps training. Use later geometry, measured distances and instruments only for targets, explicitly unavailable oracles and diagnostic groupings.
+
+The primary 22 methods include the production control, single and smoothed hinges, robust estimators, site slopes, three fixed unit-discharge exponents, two decay half-lives, seasonal adjustment, bounded continuation and constrained curves. The second group has 13 challengers including explicit trapezoids, rectangular and perimeter controls, five bench closures, a median residual and four estimates of the probability of a measuring method or site class. The upper bound using known location, instrument class or target width cannot enter either ranking.
+
+Compare root mean squared log error and median absolute percentage error separately. Take a median across station medians. Root mean squared log error averages station **squared** errors before taking the square root. Retain pooled-visit and per-station results. Use 4,000 paired station resamples, seed 292026, for each frozen contender. Do not attribute an outlier to a faulty gauge solely on its error. Stress inputs at plus and minus 5 percent as stated in each plan. No rated sensor precision follows from these tests.
+
+For a promotion require gains in both later years on area, mean depth and bulk speed, no width loss, no site or extreme-flow regression over 5 percent, stable uncertainty and a physically plausible response. The common-discharge bulk-speed log error equals the negative of area log error. These are dependent diagnostics. Any proposed field or publication remedy remains isolated research evidence until independent review.

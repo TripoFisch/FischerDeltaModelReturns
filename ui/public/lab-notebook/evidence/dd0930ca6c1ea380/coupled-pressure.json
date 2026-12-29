@@ -1,0 +1,5927 @@
+{
+ "aug19": {
+  "base": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.45200671981719576,
+    "demeaned_rmse_ft": 0.3768836155476864,
+    "mae_ft": 0.3426319604042835,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -5.880534804524559,
+    "phase_error_min": -21.700486073969238,
+    "head_demeaned_rmse_ft": 0.35036304907685184,
+    "head_rmse_ft": 0.5635294099028305
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4166968797409943,
+    "demeaned_rmse_ft": 0.3888236380212055,
+    "mae_ft": 0.3146597049272114,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -6.807894403791197,
+    "phase_error_min": -22.627845673235875,
+    "head_demeaned_rmse_ft": 0.3571040699554038,
+    "head_rmse_ft": 0.49423421016721
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4246068834603055,
+    "demeaned_rmse_ft": 0.4082850821860748,
+    "mae_ft": 0.3333798046929414,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -9.996050848603337,
+    "phase_error_min": -22.910366910326996,
+    "head_demeaned_rmse_ft": 0.36669614383625687,
+    "head_rmse_ft": 0.47916183577640037
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21320449886124762,
+    "demeaned_rmse_ft": 0.0930308995097689,
+    "mae_ft": 0.1932655951277457
+   },
+   "delay_metric": 22.769106291781434,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 42.34013308018031,
+    "observed": 46.583045653998866,
+    "rmse": 57.259949514856345,
+    "mae": 40.16224226950972,
+    "bias": -4.242912573818554,
+    "minus_peak_rmse": 55.97576147189288
+   },
+   "core_ec": 1233.6342659193517,
+   "all_ec": 347.16348183004334,
+   "remainder": 3.2108420694757136e-08,
+   "minimum": 0.0,
+   "continuity": 4.778001991560452e-07,
+   "record": {
+    "changed": 0,
+    "first_changed": null,
+    "monitor_sha256": "4b9c760f11404ed9403a6ae5696afcf945437907b3b7fe5378121e7f9c1b9c5f",
+    "gross_to_marsh_m3": 82498080.37554044,
+    "gross_to_river_m3": 31031818.110709637,
+    "radial_open_steps": 2585,
+    "max_control_difference": 0.0,
+    "elapsed_s": 88.94646769698011
+   }
+  },
+  "bend": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.448769757911924,
+    "demeaned_rmse_ft": 0.374112666558635,
+    "mae_ft": 0.3387330688771003,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -5.410189421915503,
+    "phase_error_min": -21.230140691360184,
+    "head_demeaned_rmse_ft": 0.34788318469203244,
+    "head_rmse_ft": 0.5611114515820537
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.40281999935731455,
+    "demeaned_rmse_ft": 0.3757414243681866,
+    "mae_ft": 0.30045672293088954,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -5.8227876473101725,
+    "phase_error_min": -21.64273891675485,
+    "head_demeaned_rmse_ft": 0.3442859980555311,
+    "head_rmse_ft": 0.4821841085271314
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4097179085773693,
+    "demeaned_rmse_ft": 0.39324444641959666,
+    "mae_ft": 0.3195602119417299,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -8.721055040046165,
+    "phase_error_min": -21.635371101769824,
+    "head_demeaned_rmse_ft": 0.3517615027132615,
+    "head_rmse_ft": 0.4671559062134143
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21357452288109663,
+    "demeaned_rmse_ft": 0.09272693378645143,
+    "mae_ft": 0.19375258925109526
+   },
+   "delay_metric": 21.639055009262336,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 37.449195478636796,
+    "observed": 46.583045653998866,
+    "rmse": 51.70273343419299,
+    "mae": 36.07106106877815,
+    "bias": -9.133850175362067,
+    "minus_peak_rmse": 50.37345575427121
+   },
+   "core_ec": 1148.991274944189,
+   "all_ec": 337.95612993559405,
+   "remainder": 1.0052347587955036e-08,
+   "minimum": 0.0,
+   "continuity": 4.779384027860784e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 0.0,
+     "mass_start": 8514231306022.392,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "7bcc814e374b70f6c88e52ba8a140b58f315f69be181b619d6dace4fa01a7271",
+    "gross_to_marsh_m3": 75003690.05046487,
+    "gross_to_river_m3": 29431339.168395102,
+    "elapsed_s": 214.02975735301152
+   },
+   "transfer_remainder": 1.1469767086422068e-16
+  },
+  "rim": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.44198440394861566,
+    "demeaned_rmse_ft": 0.36642244572015265,
+    "mae_ft": 0.3338506427142576,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -5.038778074454819,
+    "phase_error_min": -20.858729343899498,
+    "head_demeaned_rmse_ft": 0.34173114405235294,
+    "head_rmse_ft": 0.5569592018265562
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3651569304518139,
+    "demeaned_rmse_ft": 0.3350406699826514,
+    "mae_ft": 0.27423453785314417,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -1.5734984348720313,
+    "phase_error_min": -17.393449704316712,
+    "head_demeaned_rmse_ft": 0.3021587678128368,
+    "head_rmse_ft": 0.45326562249278524
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.36908899277763363,
+    "demeaned_rmse_ft": 0.35235737578732956,
+    "mae_ft": 0.2894670558979297,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -4.303159022208646,
+    "phase_error_min": -17.217475083932307,
+    "head_demeaned_rmse_ft": 0.30895764594523784,
+    "head_rmse_ft": 0.43239960307356096
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21348480802914443,
+    "demeaned_rmse_ft": 0.09199642402103449,
+    "mae_ft": 0.19401207614123256
+   },
+   "delay_metric": 17.30546239412451,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 40.5901805425374,
+    "observed": 46.583045653998866,
+    "rmse": 53.496439659020574,
+    "mae": 35.30675650646907,
+    "bias": -5.992865111461464,
+    "minus_peak_rmse": 52.236129680125686
+   },
+   "core_ec": 1089.3080729193452,
+   "all_ec": 336.24501594316996,
+   "remainder": 1.2687699631571761e-08,
+   "minimum": 0.0,
+   "continuity": 4.77901513988044e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "rim",
+    "storage": true,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 2380248.888710022,
+     "max_m3": 2507268.749858856,
+     "min_m3": 369685.6519177407,
+     "cumulative_abs_m3": 10.344240136444569,
+     "net_remainder_m3": 0.0650253165513277,
+     "gross_m3": 127692937.34915428,
+     "gross_fraction": 8.100871004447201e-08,
+     "fill_m3": [
+      3722585.122426152,
+      12024699.279991288,
+      17590019.30569823,
+      14046031.689393044,
+      15488292.66774112
+     ],
+     "drain_m3": [
+      2735680.326706767,
+      12652361.46291237,
+      20420393.60370648,
+      18162048.733260512,
+      10850825.157318324
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 1148107114.573449,
+     "mass_start": 8515379413136.965,
+     "unaccounted": 0.0007698535919189453,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 304.5408000977435,
+    "monitor_sha256": "48291b03adfc1e80b2052ce04892721d183f7dd18894bfc1a392ef488bdb408a",
+    "gross_to_marsh_m3": 79961942.20490903,
+    "gross_to_river_m3": 30585245.876951516,
+    "elapsed_s": 264.62555293698097
+   },
+   "transfer_remainder": 9.040743278347246e-17
+  },
+  "turnledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4537437894362804,
+    "demeaned_rmse_ft": 0.3754544587878193,
+    "mae_ft": 0.34559930956655627,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -4.437822641686618,
+    "phase_error_min": -20.2577739111313,
+    "head_demeaned_rmse_ft": 0.34976001096244075,
+    "head_rmse_ft": 0.5669371179831848
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4082160413599006,
+    "demeaned_rmse_ft": 0.3916994830070472,
+    "mae_ft": 0.31022137371173325,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -9.084741822628377,
+    "phase_error_min": -24.904693092073057,
+    "head_demeaned_rmse_ft": 0.35774967452266315,
+    "head_rmse_ft": 0.47098992942006906
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4161862425401694,
+    "demeaned_rmse_ft": 0.40603586908709055,
+    "mae_ft": 0.3300654548532334,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -10.970114879596844,
+    "phase_error_min": -23.884430941320502,
+    "head_demeaned_rmse_ft": 0.36334957043857063,
+    "head_rmse_ft": 0.4604067678001091
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21247365745209326,
+    "demeaned_rmse_ft": 0.09225301704855574,
+    "mae_ft": 0.19275894552281117
+   },
+   "delay_metric": 24.39456201669678,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 48.62761192388147,
+    "observed": 46.583045653998866,
+    "rmse": 37.52348587184766,
+    "mae": 27.856703390868397,
+    "bias": 2.0445662698826004,
+    "minus_peak_rmse": 35.6564489446249
+   },
+   "core_ec": 1133.9110125097739,
+   "all_ec": 337.61772565440486,
+   "remainder": 1.3791612311126209e-08,
+   "minimum": 0.0,
+   "continuity": 4.761804727446518e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 865,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 0.0,
+     "mass_start": 8514231306022.392,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "77d337ea66f11ace3b507c1196feff6ea419260907b4c6adff6a1b79ab1c23c2",
+    "gross_to_marsh_m3": 74871145.91650665,
+    "gross_to_river_m3": 15676792.22394973,
+    "elapsed_s": 323.3847299020272
+   },
+   "transfer_remainder": 1.1469767086422068e-16
+  },
+  "turnsummer": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4537437894362804,
+    "demeaned_rmse_ft": 0.3754544587878193,
+    "mae_ft": 0.34559930956655627,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -4.437822641686618,
+    "phase_error_min": -20.2577739111313,
+    "head_demeaned_rmse_ft": 0.34976001096244075,
+    "head_rmse_ft": 0.5669371179831848
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4082160413599006,
+    "demeaned_rmse_ft": 0.3916994830070472,
+    "mae_ft": 0.31022137371173325,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -9.084741822628377,
+    "phase_error_min": -24.904693092073057,
+    "head_demeaned_rmse_ft": 0.35774967452266315,
+    "head_rmse_ft": 0.47098992942006906
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4161862425401694,
+    "demeaned_rmse_ft": 0.40603586908709055,
+    "mae_ft": 0.3300654548532334,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -10.970114879596844,
+    "phase_error_min": -23.884430941320502,
+    "head_demeaned_rmse_ft": 0.36334957043857063,
+    "head_rmse_ft": 0.4604067678001091
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21247365745209326,
+    "demeaned_rmse_ft": 0.09225301704855574,
+    "mae_ft": 0.19275894552281117
+   },
+   "delay_metric": 24.39456201669678,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 48.62761192388147,
+    "observed": 46.583045653998866,
+    "rmse": 37.52348587184766,
+    "mae": 27.856703390868397,
+    "bias": 2.0445662698826004,
+    "minus_peak_rmse": 35.6564489446249
+   },
+   "core_ec": 1133.9110125097739,
+   "all_ec": 337.61772565440486,
+   "remainder": 1.3791612311126209e-08,
+   "minimum": 0.0,
+   "continuity": 4.761804727446518e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 865,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 0.0,
+     "mass_start": 8514231306022.392,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "77d337ea66f11ace3b507c1196feff6ea419260907b4c6adff6a1b79ab1c23c2",
+    "gross_to_marsh_m3": 74871145.91650665,
+    "gross_to_river_m3": 15676792.22394973,
+    "elapsed_s": 323.3847299020272
+   },
+   "transfer_remainder": 1.1469767086422068e-16
+  },
+  "turnreport": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4537437894362804,
+    "demeaned_rmse_ft": 0.3754544587878193,
+    "mae_ft": 0.34559930956655627,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -4.437822641686618,
+    "phase_error_min": -20.2577739111313,
+    "head_demeaned_rmse_ft": 0.34976001096244075,
+    "head_rmse_ft": 0.5669371179831848
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4082160413599006,
+    "demeaned_rmse_ft": 0.3916994830070472,
+    "mae_ft": 0.31022137371173325,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -9.084741822628377,
+    "phase_error_min": -24.904693092073057,
+    "head_demeaned_rmse_ft": 0.35774967452266315,
+    "head_rmse_ft": 0.47098992942006906
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4161862425401694,
+    "demeaned_rmse_ft": 0.40603586908709055,
+    "mae_ft": 0.3300654548532334,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -10.970114879596844,
+    "phase_error_min": -23.884430941320502,
+    "head_demeaned_rmse_ft": 0.36334957043857063,
+    "head_rmse_ft": 0.4604067678001091
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21247365745209326,
+    "demeaned_rmse_ft": 0.09225301704855574,
+    "mae_ft": 0.19275894552281117
+   },
+   "delay_metric": 24.39456201669678,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 48.62761192388147,
+    "observed": 46.583045653998866,
+    "rmse": 37.52348587184766,
+    "mae": 27.856703390868397,
+    "bias": 2.0445662698826004,
+    "minus_peak_rmse": 35.6564489446249
+   },
+   "core_ec": 1133.9110125097739,
+   "all_ec": 337.61772565440486,
+   "remainder": 1.3791612311126209e-08,
+   "minimum": 0.0,
+   "continuity": 4.761804727446518e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 865,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 0.0,
+     "mass_start": 8514231306022.392,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "77d337ea66f11ace3b507c1196feff6ea419260907b4c6adff6a1b79ab1c23c2",
+    "gross_to_marsh_m3": 74871145.91650665,
+    "gross_to_river_m3": 15676792.22394973,
+    "elapsed_s": 323.3847299020272
+   },
+   "transfer_remainder": 1.1469767086422068e-16
+  },
+  "landledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4485321439337735,
+    "demeaned_rmse_ft": 0.3696719972726068,
+    "mae_ft": 0.3406875870535654,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -4.139333342787744,
+    "phase_error_min": -19.959284612232423,
+    "head_demeaned_rmse_ft": 0.34546836937432557,
+    "head_rmse_ft": 0.5639311982016195
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.36291567935129143,
+    "demeaned_rmse_ft": 0.3442831963790559,
+    "mae_ft": 0.2777896173211115,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -3.9815477332176874,
+    "phase_error_min": -19.801499002662368,
+    "head_demeaned_rmse_ft": 0.30821280056124584,
+    "head_rmse_ft": 0.4346689462338246
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3689863970312073,
+    "demeaned_rmse_ft": 0.35906928960842055,
+    "mae_ft": 0.29459963551107615,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -5.834272033748084,
+    "phase_error_min": -18.748588095471742,
+    "head_demeaned_rmse_ft": 0.31364849455105354,
+    "head_rmse_ft": 0.41824350557061485
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21239203944903934,
+    "demeaned_rmse_ft": 0.09142235047300096,
+    "mae_ft": 0.1930752101242213
+   },
+   "delay_metric": 19.275043549067057,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 52.48925010264638,
+    "observed": 46.583045653998866,
+    "rmse": 34.92598004507342,
+    "mae": 25.639522391292864,
+    "bias": 5.906204448647519,
+    "minus_peak_rmse": 32.94458378093386
+   },
+   "core_ec": 1058.1724468337918,
+   "all_ec": 334.7818239693145,
+   "remainder": 3.258038228655137e-08,
+   "minimum": 0.0,
+   "continuity": 4.771498908364053e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "landledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": null,
+    "changes": 865,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 2380248.888710022,
+     "max_m3": 2507268.749858856,
+     "min_m3": 369685.6519177407,
+     "cumulative_abs_m3": 10.31327446270734,
+     "net_remainder_m3": 0.06543283630162477,
+     "gross_m3": 129116860.49725494,
+     "gross_fraction": 7.987550520504333e-08,
+     "fill_m3": [
+      3760799.027360293,
+      12235259.438155401,
+      17810057.15340233,
+      14229188.045158386,
+      15549209.478786767
+     ],
+     "drain_m3": [
+      2783453.149496615,
+      12847942.91423719,
+      20626520.27741921,
+      18325201.400658965,
+      10949229.612579793
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 1148107114.573449,
+     "mass_start": 8515379413136.965,
+     "unaccounted": 0.0007698535919189453,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 304.5408000977435,
+    "monitor_sha256": "a4748c1829be1753fe9f382296620b33346bf3a6b861d477f354fd394fbd4af2",
+    "gross_to_marsh_m3": 79795871.60206586,
+    "gross_to_river_m3": 15925945.316943526,
+    "elapsed_s": 300.2086127829971
+   },
+   "transfer_remainder": 9.040743278347246e-17
+  },
+  "fullledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4452618629861119,
+    "demeaned_rmse_ft": 0.3675700865008624,
+    "mae_ft": 0.33609697391456095,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -3.542212199127203,
+    "phase_error_min": -19.362163468571882,
+    "head_demeaned_rmse_ft": 0.3434735225803553,
+    "head_rmse_ft": 0.5611357018326075
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3357527256804355,
+    "demeaned_rmse_ft": 0.3167220161720296,
+    "mae_ft": 0.2559962644003293,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -2.42727437182511,
+    "phase_error_min": -18.24722564126979,
+    "head_demeaned_rmse_ft": 0.27972162154806957,
+    "head_rmse_ft": 0.413013084015788
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3417487332261247,
+    "demeaned_rmse_ft": 0.33134256863254824,
+    "mae_ft": 0.27268812987022695,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -3.737552700405736,
+    "phase_error_min": -16.651868762129396,
+    "head_demeaned_rmse_ft": 0.2847185864474698,
+    "head_rmse_ft": 0.3966246717876863
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21294055765952044,
+    "demeaned_rmse_ft": 0.09117070635838398,
+    "mae_ft": 0.1937327926274332
+   },
+   "delay_metric": 17.449547201699595,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 45.87673388333434,
+    "observed": 46.583045653998866,
+    "rmse": 31.78964098645597,
+    "mae": 23.005926915663185,
+    "bias": -0.7063117706645319,
+    "minus_peak_rmse": 29.790760895702082
+   },
+   "core_ec": 964.9511353237209,
+   "all_ec": 324.83349056610007,
+   "remainder": 2.6271042236377872e-08,
+   "minimum": 0.0,
+   "continuity": 4.806818919088079e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "fullledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 865,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 2380248.888710022,
+     "max_m3": 2497808.6401672363,
+     "min_m3": 370339.88517454267,
+     "cumulative_abs_m3": 10.509117990732193,
+     "net_remainder_m3": 0.1014522910118103,
+     "gross_m3": 127830976.70285064,
+     "gross_fraction": 8.221104353415957e-08,
+     "fill_m3": [
+      3721590.625382006,
+      12072498.056678623,
+      17625141.712476373,
+      14080831.72296822,
+      15442980.926812619
+     ],
+     "drain_m3": [
+      2727880.4967305064,
+      12699003.1739254,
+      20435930.093538284,
+      18145442.98487091,
+      10879676.909467697
+     ],
+     "ever_wet": 392
+    },
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 1148107114.573449,
+     "mass_start": 8515379413136.965,
+     "unaccounted": 0.0007698535919189453,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "4b8cb042292d38320505753f0ae500fc24fbbaca4e207efe1668efca6fd9f7d4",
+    "gross_to_marsh_m3": 71689286.79193407,
+    "gross_to_river_m3": 15811986.720121186,
+    "elapsed_s": 278.6134426839999
+   },
+   "transfer_remainder": 9.040743278347246e-17
+  },
+  "fullland": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4382197016664601,
+    "demeaned_rmse_ft": 0.3635013316616203,
+    "mae_ft": 0.32950424421957464,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -4.357697249678649,
+    "phase_error_min": -20.17764851912333,
+    "head_demeaned_rmse_ft": 0.3389340940279192,
+    "head_rmse_ft": 0.5538069769724141
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.34688994397917333,
+    "demeaned_rmse_ft": 0.31625726898125656,
+    "mae_ft": 0.2582704326422547,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -0.324106877968522,
+    "phase_error_min": -16.1440581474132,
+    "head_demeaned_rmse_ft": 0.283324034882354,
+    "head_rmse_ft": 0.43932203986813134
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.34813891548901726,
+    "demeaned_rmse_ft": 0.3307126122479791,
+    "mae_ft": 0.27134794123620065,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -2.4816723907053784,
+    "phase_error_min": -15.395988452429037,
+    "head_demeaned_rmse_ft": 0.2867707732769346,
+    "head_rmse_ft": 0.41645798760114233
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2138650373693144,
+    "demeaned_rmse_ft": 0.09165846323786137,
+    "mae_ft": 0.19452466626297088
+   },
+   "delay_metric": 15.77002329992112,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 35.439915189444434,
+    "observed": 46.583045653998866,
+    "rmse": 48.60954629057783,
+    "mae": 31.55899239110768,
+    "bias": -11.143130464554432,
+    "minus_peak_rmse": 47.337121596790524
+   },
+   "core_ec": 1001.6324093558778,
+   "all_ec": 326.6641713541995,
+   "remainder": 2.6319336322447374e-08,
+   "minimum": 0.0,
+   "continuity": 4.777566329463618e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "fullland",
+    "storage": true,
+    "operation": "base",
+    "turn": "bend",
+    "changes": 0,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 2380248.888710022,
+     "max_m3": 2497808.6401672363,
+     "min_m3": 370339.88517454267,
+     "cumulative_abs_m3": 10.50962177477777,
+     "net_remainder_m3": 0.09951319731771946,
+     "gross_m3": 126548833.82630518,
+     "gross_fraction": 8.30479543509881e-08,
+     "fill_m3": [
+      3687943.9815663695,
+      11882196.660244375,
+      17426879.126794457,
+      13916673.187148213,
+      15387011.810609072
+     ],
+     "drain_m3": [
+      2687383.020585239,
+      12521357.30757451,
+      20250278.71836233,
+      18000114.100227952,
+      10788995.913192654
+     ],
+     "ever_wet": 392
+    },
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 1148107114.573449,
+     "mass_start": 8515379413136.965,
+     "unaccounted": 0.0007698535919189453,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "65de13bf1397211d3ce3d6819931a7db2794dbc2f4d2b83deef28b300b07cc4e",
+    "gross_to_marsh_m3": 72138954.90225032,
+    "gross_to_river_m3": 28987257.652030047,
+    "elapsed_s": 198.93008624803042
+   },
+   "transfer_remainder": 9.040743278347246e-17
+  },
+  "closure": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.448769757911924,
+    "demeaned_rmse_ft": 0.374112666558635,
+    "mae_ft": 0.3387330688771003,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -5.410189421915503,
+    "phase_error_min": -21.230140691360184,
+    "head_demeaned_rmse_ft": 0.34788318469203244,
+    "head_rmse_ft": 0.5611114515820537
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.40281999935731455,
+    "demeaned_rmse_ft": 0.3757414243681866,
+    "mae_ft": 0.30045672293088954,
+    "n_joint": 1344,
+    "relative_observed": 15.81995126944468,
+    "relative_model": -5.8227876473101725,
+    "phase_error_min": -21.64273891675485,
+    "head_demeaned_rmse_ft": 0.3442859980555311,
+    "head_rmse_ft": 0.4821841085271314
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4097179085773693,
+    "demeaned_rmse_ft": 0.39324444641959666,
+    "mae_ft": 0.3195602119417299,
+    "n_joint": 1344,
+    "relative_observed": 12.914316061723659,
+    "relative_model": -8.721055040046165,
+    "phase_error_min": -21.635371101769824,
+    "head_demeaned_rmse_ft": 0.3517615027132615,
+    "head_rmse_ft": 0.4671559062134143
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.21357452288109663,
+    "demeaned_rmse_ft": 0.09272693378645143,
+    "mae_ft": 0.19375258925109526
+   },
+   "delay_metric": 21.639055009262336,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 37.449195478636796,
+    "observed": 46.583045653998866,
+    "rmse": 51.70273343419299,
+    "mae": 36.07106106877815,
+    "bias": -9.133850175362067,
+    "minus_peak_rmse": 50.37345575427121
+   },
+   "core_ec": 1148.991274944189,
+   "all_ec": 337.95612993559405,
+   "remainder": 1.0052347587955036e-08,
+   "minimum": 0.0,
+   "continuity": 4.779384027860784e-07,
+   "record": {
+    "case": "aug19",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8514067362491.141,
+     "river_mass": 163943531.25,
+     "ground_mass": 0.0,
+     "mass_start": 8514231306022.392,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1786521600,
+      "end_time": 1786521600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1786521600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "7bcc814e374b70f6c88e52ba8a140b58f315f69be181b619d6dace4fa01a7271",
+    "gross_to_marsh_m3": 75003690.05046487,
+    "gross_to_river_m3": 29431339.168395102,
+    "elapsed_s": 214.02975735301152
+   },
+   "transfer_remainder": 1.1469767086422068e-16
+  }
+ },
+ "sep03": {
+  "base": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3517010302188846,
+    "demeaned_rmse_ft": 0.3172296011161674,
+    "mae_ft": 0.27170017334229496,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -4.722870754256149,
+    "phase_error_min": -17.379752339320504,
+    "head_demeaned_rmse_ft": 0.2802456277545396,
+    "head_rmse_ft": 0.48460968100611435
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.41696841198113627,
+    "demeaned_rmse_ft": 0.4156002818772816,
+    "mae_ft": 0.33561449338411337,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -7.3313438284582615,
+    "phase_error_min": -19.988225413522617,
+    "head_demeaned_rmse_ft": 0.3679406138300014,
+    "head_rmse_ft": 0.46070808160610227
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.44159366102196845,
+    "demeaned_rmse_ft": 0.44103834578829737,
+    "mae_ft": 0.35832875633293443,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -9.729859922670896,
+    "phase_error_min": -20.60550794081705,
+    "head_demeaned_rmse_ft": 0.39066112577925693,
+    "head_rmse_ft": 0.4724236944921892
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2604072475157137,
+    "demeaned_rmse_ft": 0.09228272271038314,
+    "mae_ft": 0.2435347073641265
+   },
+   "delay_metric": 20.29686667716983,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 43.99178416335119,
+    "observed": 20.79937696337486,
+    "rmse": 84.51990326536438,
+    "mae": 66.3247666980804,
+    "bias": 23.19240719997633,
+    "minus_peak_rmse": 84.35726255954569
+   },
+   "core_ec": 1717.8597363535343,
+   "all_ec": 423.55170371634296,
+   "remainder": 4.932191119838571e-09,
+   "minimum": 0.0,
+   "continuity": 4.480811004754287e-07,
+   "record": {
+    "changed": 0,
+    "first_changed": null,
+    "monitor_sha256": "c7bf10bfefe4744470ab2f458218b4f6a6ecec9952b45213b073f4a4f257cfdc",
+    "gross_to_marsh_m3": 86257868.23740229,
+    "gross_to_river_m3": 32854130.75134568,
+    "radial_open_steps": 2646,
+    "max_control_difference": 0.0,
+    "elapsed_s": 162.7389375650091
+   }
+  },
+  "bend": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3475702415566022,
+    "demeaned_rmse_ft": 0.3137100766043469,
+    "mae_ft": 0.2667311683554444,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -4.206299952907213,
+    "phase_error_min": -16.863181537971567,
+    "head_demeaned_rmse_ft": 0.27717627820562657,
+    "head_rmse_ft": 0.4815366368022073
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.39841907978287566,
+    "demeaned_rmse_ft": 0.3973489057909154,
+    "mae_ft": 0.3185563157115516,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -6.230215443597533,
+    "phase_error_min": -18.887097028661888,
+    "head_demeaned_rmse_ft": 0.35069498562078555,
+    "head_rmse_ft": 0.44461873204862146
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4215361550801482,
+    "demeaned_rmse_ft": 0.4210541277356664,
+    "mae_ft": 0.3401268540625065,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -8.191547131637437,
+    "phase_error_min": -19.067195149783593,
+    "head_demeaned_rmse_ft": 0.3717159320201288,
+    "head_rmse_ft": 0.45608943067002045
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2608593675927658,
+    "demeaned_rmse_ft": 0.09191773412546825,
+    "mae_ft": 0.24414796709959052
+   },
+   "delay_metric": 18.977146089222742,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 39.12284146971693,
+    "observed": 20.79937696337486,
+    "rmse": 78.73176259620259,
+    "mae": 60.27569510598559,
+    "bias": 18.323464506342074,
+    "minus_peak_rmse": 78.55668195085636
+   },
+   "core_ec": 1622.7262234815182,
+   "all_ec": 415.0099967101597,
+   "remainder": 2.0159416688305206e-08,
+   "minimum": 0.0,
+   "continuity": 4.5029629527257346e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 0.0,
+     "mass_start": 8412173784987.985,
+     "unaccounted": -0.0009765028953552246,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "fd2434749a2191f17af56d92583936da29989dbb95438713943f00b8c1ee21f8",
+    "gross_to_marsh_m3": 78675017.35239029,
+    "gross_to_river_m3": 31157550.719620474,
+    "elapsed_s": 211.6601379379863
+   },
+   "transfer_remainder": 1.1608211151056472e-16
+  },
+  "rim": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.34050435669317763,
+    "demeaned_rmse_ft": 0.3060837320978954,
+    "mae_ft": 0.26071007557485026,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -3.9135589145836653,
+    "phase_error_min": -16.57044049964802,
+    "head_demeaned_rmse_ft": 0.27112102903795815,
+    "head_rmse_ft": 0.4779720216951802
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3688199657960944,
+    "demeaned_rmse_ft": 0.3677584793872569,
+    "mae_ft": 0.29120953809152816,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -1.4248812254141343,
+    "phase_error_min": -14.081762810478489,
+    "head_demeaned_rmse_ft": 0.3235800723024549,
+    "head_rmse_ft": 0.42298243791686385
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.38650323990987334,
+    "demeaned_rmse_ft": 0.38627072200904744,
+    "mae_ft": 0.30764063963204774,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -3.3752662899611066,
+    "phase_error_min": -14.250914308107262,
+    "head_demeaned_rmse_ft": 0.3391634015239006,
+    "head_rmse_ft": 0.4260546369069194
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26064124016262963,
+    "demeaned_rmse_ft": 0.0904234875642003,
+    "mae_ft": 0.24446728252292194
+   },
+   "delay_metric": 14.166338559292875,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 42.410021179664625,
+    "observed": 20.79937696337486,
+    "rmse": 75.85985470916218,
+    "mae": 57.13767390451918,
+    "bias": 21.61064421628977,
+    "minus_peak_rmse": 75.67818504368088
+   },
+   "core_ec": 1553.739118063754,
+   "all_ec": 413.37765309881354,
+   "remainder": 5.422076040858361e-08,
+   "minimum": 0.0,
+   "continuity": 4.573156611986637e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "rim",
+    "storage": true,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1953623.7394714355,
+     "max_m3": 2359118.7438087463,
+     "min_m3": 369202.3185310364,
+     "cumulative_abs_m3": 10.785457939840853,
+     "net_remainder_m3": 0.11329491343349218,
+     "gross_m3": 133532501.48901162,
+     "gross_fraction": 8.077028303651144e-08,
+     "fill_m3": [
+      3928105.606545179,
+      12826843.343129471,
+      18441931.47158333,
+      14736899.758464813,
+      16096045.263134718
+     ],
+     "drain_m3": [
+      2916775.1446568146,
+      13324018.970618367,
+      21223765.006724015,
+      18791323.458579272,
+      11246793.465575635
+     ],
+     "ever_wet": 390
+    },
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 3986735007.42923,
+     "mass_start": 8416160519995.415,
+     "unaccounted": -0.0005192756652832031,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "8f23fdb208071e85a45c0baac87c490fd393a5a0fbf3ae00d73e449af22b0e01",
+    "gross_to_marsh_m3": 83912984.46923643,
+    "gross_to_river_m3": 32424220.906356305,
+    "elapsed_s": 265.69855101098074
+   },
+   "transfer_remainder": 6.169982904312357e-17
+  },
+  "turnledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3466524386291801,
+    "demeaned_rmse_ft": 0.31824336815360205,
+    "mae_ft": 0.25982058000416924,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -4.9192160446818765,
+    "phase_error_min": -17.57609762974623,
+    "head_demeaned_rmse_ft": 0.2788129711735477,
+    "head_rmse_ft": 0.4739709338391902
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3313892268103477,
+    "demeaned_rmse_ft": 0.3208705465092438,
+    "mae_ft": 0.25372601695916897,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -4.780288424828353,
+    "phase_error_min": -17.437170009892707,
+    "head_demeaned_rmse_ft": 0.27054972312787945,
+    "head_rmse_ft": 0.4257114112130089
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3652016601196877,
+    "demeaned_rmse_ft": 0.3598107473421725,
+    "mae_ft": 0.2924088904678993,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -7.553499561222281,
+    "phase_error_min": -18.429147579368436,
+    "head_demeaned_rmse_ft": 0.3054739321784578,
+    "head_rmse_ft": 0.43405876471525123
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2628570799017159,
+    "demeaned_rmse_ft": 0.0930056459600843,
+    "mae_ft": 0.24586782847408675
+   },
+   "delay_metric": 17.93315879463057,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 20.764316968573365,
+    "observed": 20.79937696337486,
+    "rmse": 57.9749175896654,
+    "mae": 44.02202877500521,
+    "bias": -0.03505999480149237,
+    "minus_peak_rmse": 57.8169425847419
+   },
+   "core_ec": 1308.5947562194513,
+   "all_ec": 391.00258650964594,
+   "remainder": 2.5917024185459337e-08,
+   "minimum": 0.0,
+   "continuity": 4.564523735688064e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 3491,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 0.0,
+     "mass_start": 8412173784987.985,
+     "unaccounted": -0.0009765028953552246,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "b982388eaad184613a890c8622efef23ee6f8184f24d77a5725b99c2b84e9feb",
+    "gross_to_marsh_m3": 79523050.65622106,
+    "gross_to_river_m3": 54264951.002324,
+    "elapsed_s": 242.71239645703463
+   },
+   "transfer_remainder": 1.1608211151056472e-16
+  },
+  "turnsummer": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3440677586437815,
+    "demeaned_rmse_ft": 0.31685970317487894,
+    "mae_ft": 0.2574299836734023,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -4.886746292624163,
+    "phase_error_min": -17.543627877688518,
+    "head_demeaned_rmse_ft": 0.2768468357157061,
+    "head_rmse_ft": 0.47051251818764284
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3250313671296527,
+    "demeaned_rmse_ft": 0.31016146401980904,
+    "mae_ft": 0.24837571819105678,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -5.189487803665412,
+    "phase_error_min": -17.846369388729766,
+    "head_demeaned_rmse_ft": 0.26155482092513826,
+    "head_rmse_ft": 0.4317697701879226
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3609427362517859,
+    "demeaned_rmse_ft": 0.35332893101459023,
+    "mae_ft": 0.2884015602578224,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -7.939014734990277,
+    "phase_error_min": -18.81466275313643,
+    "head_demeaned_rmse_ft": 0.3002614042120668,
+    "head_rmse_ft": 0.4388788959392143
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26343803718138203,
+    "demeaned_rmse_ft": 0.09334673809575104,
+    "mae_ft": 0.246359886290217
+   },
+   "delay_metric": 18.3305160709331,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 15.191677500575427,
+    "observed": 20.79937696337486,
+    "rmse": 62.74033635390322,
+    "mae": 47.63772581303512,
+    "bias": -5.60769946279943,
+    "minus_peak_rmse": 62.59781126826293
+   },
+   "core_ec": 1408.6684275453845,
+   "all_ec": 395.74678317204587,
+   "remainder": 7.895115321435035e-09,
+   "minimum": 0.0,
+   "continuity": 4.5856259374624194e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "turnsummer",
+    "storage": false,
+    "operation": "shutdown",
+    "turn": "bend",
+    "changes": 3960,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 0.0,
+     "mass_start": 8412173784987.985,
+     "unaccounted": -0.0009765028953552246,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "d76a09a53f606eb0d702117f8657cac93d3375d9e0dcc089df47467820ee5803",
+    "gross_to_marsh_m3": 79482304.18106988,
+    "gross_to_river_m3": 60992715.03247954,
+    "elapsed_s": 110.83114391600247
+   },
+   "transfer_remainder": 1.1608211151056472e-16
+  },
+  "turnreport": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3440677586437815,
+    "demeaned_rmse_ft": 0.31685970317487894,
+    "mae_ft": 0.2574299836734023,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -4.886746292624163,
+    "phase_error_min": -17.543627877688518,
+    "head_demeaned_rmse_ft": 0.2768468357157061,
+    "head_rmse_ft": 0.47051251818764284
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3250313671296527,
+    "demeaned_rmse_ft": 0.31016146401980904,
+    "mae_ft": 0.24837571819105678,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -5.189487803665412,
+    "phase_error_min": -17.846369388729766,
+    "head_demeaned_rmse_ft": 0.26155482092513826,
+    "head_rmse_ft": 0.4317697701879226
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3609427362517859,
+    "demeaned_rmse_ft": 0.35332893101459023,
+    "mae_ft": 0.2884015602578224,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -7.939014734990277,
+    "phase_error_min": -18.81466275313643,
+    "head_demeaned_rmse_ft": 0.3002614042120668,
+    "head_rmse_ft": 0.4388788959392143
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26343803718138203,
+    "demeaned_rmse_ft": 0.09334673809575104,
+    "mae_ft": 0.246359886290217
+   },
+   "delay_metric": 18.3305160709331,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 15.191677500575427,
+    "observed": 20.79937696337486,
+    "rmse": 62.74033635390322,
+    "mae": 47.63772581303512,
+    "bias": -5.60769946279943,
+    "minus_peak_rmse": 62.59781126826293
+   },
+   "core_ec": 1408.6684275453845,
+   "all_ec": 395.74678317204587,
+   "remainder": 7.895115321435035e-09,
+   "minimum": 0.0,
+   "continuity": 4.5856259374624194e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "turnsummer",
+    "storage": false,
+    "operation": "shutdown",
+    "turn": "bend",
+    "changes": 3960,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 0.0,
+     "mass_start": 8412173784987.985,
+     "unaccounted": -0.0009765028953552246,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "d76a09a53f606eb0d702117f8657cac93d3375d9e0dcc089df47467820ee5803",
+    "gross_to_marsh_m3": 79482304.18106988,
+    "gross_to_river_m3": 60992715.03247954,
+    "elapsed_s": 110.83114391600247
+   },
+   "transfer_remainder": 1.1608211151056472e-16
+  },
+  "landledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3374441752192422,
+    "demeaned_rmse_ft": 0.3085263907059462,
+    "mae_ft": 0.252401548806744,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -4.324651983275253,
+    "phase_error_min": -16.981533568339607,
+    "head_demeaned_rmse_ft": 0.2708076984593955,
+    "head_rmse_ft": 0.4688535101522208
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.30240648102329104,
+    "demeaned_rmse_ft": 0.29070523387079616,
+    "mae_ft": 0.23376026823806928,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -1.609773627933033,
+    "phase_error_min": -14.266655212997387,
+    "head_demeaned_rmse_ft": 0.2387095140496527,
+    "head_rmse_ft": 0.4067749712766202
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3300901589255442,
+    "demeaned_rmse_ft": 0.32482930520796693,
+    "mae_ft": 0.2655140003825541,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -4.063297868193462,
+    "phase_error_min": -14.938945886339617,
+    "head_demeaned_rmse_ft": 0.26951752844978677,
+    "head_rmse_ft": 0.4068386058201081
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2625667894326284,
+    "demeaned_rmse_ft": 0.09162585505975979,
+    "mae_ft": 0.24607146889247786
+   },
+   "delay_metric": 14.602800549668501,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 23.029669285683685,
+    "observed": 20.79937696337486,
+    "rmse": 49.21074208750332,
+    "mae": 36.64198483848702,
+    "bias": 2.2302923223088285,
+    "minus_peak_rmse": 49.03864531656979
+   },
+   "core_ec": 1250.0537084789123,
+   "all_ec": 389.81484457019076,
+   "remainder": 1.0521627895599288e-09,
+   "minimum": 0.0,
+   "continuity": 4.517754424200809e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "landledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": null,
+    "changes": 3491,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1953623.7394714355,
+     "max_m3": 2338745.1309814453,
+     "min_m3": 369230.9093192369,
+     "cumulative_abs_m3": 10.756040463224053,
+     "net_remainder_m3": 0.04889841936528683,
+     "gross_m3": 131253878.239925,
+     "gross_fraction": 8.194836303093912e-08,
+     "fill_m3": [
+      3870323.6380518675,
+      12470573.305288777,
+      18052906.639156125,
+      14421020.080311775,
+      16075746.597896516
+     ],
+     "drain_m3": [
+      2856101.7196443975,
+      12978551.810274094,
+      20898804.774711132,
+      18534437.19716236,
+      11095412.47742796
+     ],
+     "ever_wet": 389
+    },
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 3986735007.42923,
+     "mass_start": 8416160519995.415,
+     "unaccounted": -0.0005192756652832031,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "71e44d867a60b3c893441d32c87f320a0ede5cfe909f36677722946187a46fee",
+    "gross_to_marsh_m3": 85059378.85654494,
+    "gross_to_river_m3": 57066442.6440306,
+    "elapsed_s": 316.7333628470078
+   },
+   "transfer_remainder": 6.169982904312357e-17
+  },
+  "fullledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.33193370852178034,
+    "demeaned_rmse_ft": 0.3031998625053507,
+    "mae_ft": 0.24655575123877593,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -3.592827022443844,
+    "phase_error_min": -16.249708607508197,
+    "head_demeaned_rmse_ft": 0.2662490124393726,
+    "head_rmse_ft": 0.46525337760671875
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.28409399943435004,
+    "demeaned_rmse_ft": 0.27236615340957177,
+    "mae_ft": 0.21666994676465387,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -0.6759195356326347,
+    "phase_error_min": -13.33280112069699,
+    "head_demeaned_rmse_ft": 0.220580028311497,
+    "head_rmse_ft": 0.39463395243775906
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.30895810363657566,
+    "demeaned_rmse_ft": 0.30351112542444314,
+    "mae_ft": 0.2479114132359312,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -2.4282947563474493,
+    "phase_error_min": -13.303942774493605,
+    "head_demeaned_rmse_ft": 0.24877926907583822,
+    "head_rmse_ft": 0.3929791438343798
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2627299605941295,
+    "demeaned_rmse_ft": 0.09105367441233143,
+    "mae_ft": 0.24645040193099116
+   },
+   "delay_metric": 13.318371947595297,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 20.220065534956134,
+    "observed": 20.79937696337486,
+    "rmse": 39.92048418456368,
+    "mae": 29.83734235773873,
+    "bias": -0.5793114284187254,
+    "minus_peak_rmse": 39.76688251053197
+   },
+   "core_ec": 1186.9422869597465,
+   "all_ec": 383.60556679038973,
+   "remainder": 5.727631721963635e-08,
+   "minimum": 0.0,
+   "continuity": 4.541557810857333e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "fullledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 3491,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1953623.7394714355,
+     "max_m3": 2327440.7059936523,
+     "min_m3": 370137.71109229326,
+     "cumulative_abs_m3": 10.518383968621492,
+     "net_remainder_m3": 0.052492011338472366,
+     "gross_m3": 130437844.20801824,
+     "gross_fraction": 8.063905097854193e-08,
+     "fill_m3": [
+      3844207.2248799503,
+      12372601.694810808,
+      17947450.734469175,
+      14337121.375241756,
+      15983224.675187707
+     ],
+     "drain_m3": [
+      2825374.913157128,
+      12890203.05392769,
+      20774906.72161594,
+      18413459.0588305,
+      11049294.755897578
+     ],
+     "ever_wet": 389
+    },
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 3986735007.42923,
+     "mass_start": 8416160519995.415,
+     "unaccounted": -0.0005192756652832031,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "2062687dfb142cf9846b76bfd817a5dd5e00cd7c2e8e41933c517027380aa1d7",
+    "gross_to_marsh_m3": 77630534.56826359,
+    "gross_to_river_m3": 53020370.874372125,
+    "elapsed_s": 263.7918285920168
+   },
+   "transfer_remainder": 6.169982904312357e-17
+  },
+  "fullland": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3363079617824864,
+    "demeaned_rmse_ft": 0.30244216476117336,
+    "mae_ft": 0.2555532327323653,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -3.296265358450372,
+    "phase_error_min": -15.953146943514726,
+    "head_demeaned_rmse_ft": 0.2679362546280874,
+    "head_rmse_ft": 0.4749338684946395
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3437846205180524,
+    "demeaned_rmse_ft": 0.342956583154233,
+    "mae_ft": 0.2694286788768438,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": 0.21449531884040846,
+    "phase_error_min": -12.442386266223947,
+    "head_demeaned_rmse_ft": 0.30016226255762835,
+    "head_rmse_ft": 0.4029992218865171
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3598968350508948,
+    "demeaned_rmse_ft": 0.35971810201755594,
+    "mae_ft": 0.2837582422004974,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -1.169985696956679,
+    "phase_error_min": -12.045633715102834,
+    "head_demeaned_rmse_ft": 0.3142155238548861,
+    "head_rmse_ft": 0.40555300723845467
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26107759847562545,
+    "demeaned_rmse_ft": 0.09003758426280208,
+    "mae_ft": 0.24506749126658833
+   },
+   "delay_metric": 12.24400999066339,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 37.50135040975516,
+    "observed": 20.79937696337486,
+    "rmse": 70.22530942201482,
+    "mae": 50.73469231545245,
+    "bias": 16.7019734463803,
+    "minus_peak_rmse": 70.03285857211014
+   },
+   "core_ec": 1452.2774485474672,
+   "all_ec": 404.10095444046794,
+   "remainder": 3.5972369814087245e-08,
+   "minimum": 0.0,
+   "continuity": 4.4843175891844833e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "fullland",
+    "storage": true,
+    "operation": "base",
+    "turn": "bend",
+    "changes": 0,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1953623.7394714355,
+     "max_m3": 2345124.9893188477,
+     "min_m3": 370182.99080605805,
+     "cumulative_abs_m3": 10.351540768519044,
+     "net_remainder_m3": 0.04639837518334389,
+     "gross_m3": 132383169.53876068,
+     "gross_fraction": 7.819378252224275e-08,
+     "fill_m3": [
+      3892337.4236742556,
+      12668010.750424135,
+      18292709.85462451,
+      14607536.26093471,
+      15996363.041293144
+     ],
+     "drain_m3": [
+      2872501.106432494,
+      13188974.427480042,
+      21052858.531362534,
+      18626003.045660257,
+      11185875.096874591
+     ],
+     "ever_wet": 389
+    },
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 3986735007.42923,
+     "mass_start": 8416160519995.415,
+     "unaccounted": -0.0005192756652832031,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "fa27a403b3509bd84decbffc544f52e04623398a8070779bbe01c45a586ee8f1",
+    "gross_to_marsh_m3": 76219147.45316505,
+    "gross_to_river_m3": 30678233.79366696,
+    "elapsed_s": 347.96263960102806
+   },
+   "transfer_remainder": 6.169982904312357e-17
+  },
+  "closure": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3475702415566022,
+    "demeaned_rmse_ft": 0.3137100766043469,
+    "mae_ft": 0.2667311683554444,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -4.206299952907213,
+    "phase_error_min": -16.863181537971567,
+    "head_demeaned_rmse_ft": 0.27717627820562657,
+    "head_rmse_ft": 0.4815366368022073
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.39841907978287566,
+    "demeaned_rmse_ft": 0.3973489057909154,
+    "mae_ft": 0.3185563157115516,
+    "n_joint": 1344,
+    "relative_observed": 12.656881585064355,
+    "relative_model": -6.230215443597533,
+    "phase_error_min": -18.887097028661888,
+    "head_demeaned_rmse_ft": 0.35069498562078555,
+    "head_rmse_ft": 0.44461873204862146
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4215361550801482,
+    "demeaned_rmse_ft": 0.4210541277356664,
+    "mae_ft": 0.3401268540625065,
+    "n_joint": 1344,
+    "relative_observed": 10.875648018146155,
+    "relative_model": -8.191547131637437,
+    "phase_error_min": -19.067195149783593,
+    "head_demeaned_rmse_ft": 0.3717159320201288,
+    "head_rmse_ft": 0.45608943067002045
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2608593675927658,
+    "demeaned_rmse_ft": 0.09191773412546825,
+    "mae_ft": 0.24414796709959052
+   },
+   "delay_metric": 18.977146089222742,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 39.12284146971693,
+    "observed": 20.79937696337486,
+    "rmse": 78.73176259620259,
+    "mae": 60.27569510598559,
+    "bias": 18.323464506342074,
+    "minus_peak_rmse": 78.55668195085636
+   },
+   "core_ec": 1622.7262234815182,
+   "all_ec": 415.0099967101597,
+   "remainder": 2.0159416688305206e-08,
+   "minimum": 0.0,
+   "continuity": 4.5029629527257346e-07,
+   "record": {
+    "case": "sep03",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8412021675757.518,
+     "river_mass": 152109230.46874994,
+     "ground_mass": 0.0,
+     "mass_start": 8412173784987.985,
+     "unaccounted": -0.0009765028953552246,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1787817600,
+      "end_time": 1787817600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1787817600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "fd2434749a2191f17af56d92583936da29989dbb95438713943f00b8c1ee21f8",
+    "gross_to_marsh_m3": 78675017.35239029,
+    "gross_to_river_m3": 31157550.719620474,
+    "elapsed_s": 211.6601379379863
+   },
+   "transfer_remainder": 1.1608211151056472e-16
+  }
+ },
+ "oct03": {
+  "base": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2806848363344259,
+    "demeaned_rmse_ft": 0.27647812762050217,
+    "mae_ft": 0.21629579056527012,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -6.04802893365924,
+    "phase_error_min": -17.47497403050469,
+    "head_demeaned_rmse_ft": 0.22923022797716644,
+    "head_rmse_ft": 0.4079823425967085
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.27104373629073214,
+    "demeaned_rmse_ft": 0.2651060740956077,
+    "mae_ft": 0.22193449737937912,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -3.6014759860502115,
+    "phase_error_min": -15.02842108289566,
+    "head_demeaned_rmse_ft": 0.19689312189712815,
+    "head_rmse_ft": 0.3976686107926701
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4056287488822523,
+    "demeaned_rmse_ft": 0.35808224811661815,
+    "mae_ft": 0.33690751171210254,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -7.774384417404731,
+    "phase_error_min": -16.711403673147196,
+    "head_demeaned_rmse_ft": 0.2991884550563573,
+    "head_rmse_ft": 0.31499374479265807
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3069194132640084,
+    "demeaned_rmse_ft": 0.10310653623951502,
+    "mae_ft": 0.2890965940334882
+   },
+   "delay_metric": 15.869912378021429,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 0.33906011149015064,
+    "observed": 4.81677145399543,
+    "rmse": 82.74936653177333,
+    "mae": 67.1396727985528,
+    "bias": -4.477711342505279,
+    "minus_peak_rmse": 82.56824467258217
+   },
+   "core_ec": 953.7208642956243,
+   "all_ec": 432.06970104695415,
+   "remainder": 3.814889264273418e-08,
+   "minimum": 0.0,
+   "continuity": 4.422128616926174e-07,
+   "record": {
+    "changed": 0,
+    "first_changed": null,
+    "monitor_sha256": "12dfe764475a21cb9649f3e5dcfdc21d7940a58d465a22a49628d053d989da0c",
+    "gross_to_marsh_m3": 87519366.22713804,
+    "gross_to_river_m3": 81830426.55972987,
+    "radial_open_steps": 4032,
+    "max_control_difference": 0.0,
+    "elapsed_s": 221.09304068400525
+   }
+  },
+  "bend": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2747428232271281,
+    "demeaned_rmse_ft": 0.27056388411234183,
+    "mae_ft": 0.21089893286238567,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -5.40931631248975,
+    "phase_error_min": -16.8362614093352,
+    "head_demeaned_rmse_ft": 0.22403797975422635,
+    "head_rmse_ft": 0.4045696333786194
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26058662537480304,
+    "demeaned_rmse_ft": 0.254794345867707,
+    "mae_ft": 0.20883386391783887,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -3.1757853233106577,
+    "phase_error_min": -14.602730420156107,
+    "head_demeaned_rmse_ft": 0.1899377792186643,
+    "head_rmse_ft": 0.3927552686851759
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3969022147363632,
+    "demeaned_rmse_ft": 0.347578081166626,
+    "mae_ft": 0.3298993261424478,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -6.794420068252267,
+    "phase_error_min": -15.731439323994731,
+    "head_demeaned_rmse_ft": 0.29087302487998906,
+    "head_rmse_ft": 0.3067820619786836
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3067488704647267,
+    "demeaned_rmse_ft": 0.10244512788793608,
+    "mae_ft": 0.2891479163170694
+   },
+   "delay_metric": 15.167084872075419,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 0.5795280907965434,
+    "observed": 4.81677145399543,
+    "rmse": 73.70623035242181,
+    "mae": 58.49007580817437,
+    "bias": -4.237243363198885,
+    "minus_peak_rmse": 73.53627125566054
+   },
+   "core_ec": 870.3255237976726,
+   "all_ec": 424.8802331305041,
+   "remainder": 9.404721859276826e-09,
+   "minimum": 0.0,
+   "continuity": 4.448890222657435e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 0.0,
+     "mass_start": 10272454546288.498,
+     "unaccounted": 2.9802322387695312e-08,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+    "gross_to_marsh_m3": 80850593.02402139,
+    "gross_to_river_m3": 74870540.682064,
+    "elapsed_s": 123.40215150098084
+   },
+   "transfer_remainder": 2.9011880513468007e-21
+  },
+  "rim": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2625417063463446,
+    "demeaned_rmse_ft": 0.25820851637823816,
+    "mae_ft": 0.20295452485968188,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -4.694597885490779,
+    "phase_error_min": -16.12154298233623,
+    "head_demeaned_rmse_ft": 0.2122213392609461,
+    "head_rmse_ft": 0.39786220861369676
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.24064201817583944,
+    "demeaned_rmse_ft": 0.23422992610208399,
+    "mae_ft": 0.19654610396009362,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -0.8206098552651104,
+    "phase_error_min": -12.247554952110558,
+    "head_demeaned_rmse_ft": 0.1657135333498072,
+    "head_rmse_ft": 0.3820265320547645
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.37708411562705146,
+    "demeaned_rmse_ft": 0.32388333822019244,
+    "mae_ft": 0.31341632130903696,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -3.979208278267964,
+    "phase_error_min": -12.916227534010428,
+    "head_demeaned_rmse_ft": 0.2672147072152724,
+    "head_rmse_ft": 0.2839096561379266
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.30627836488724197,
+    "demeaned_rmse_ft": 0.10132246014270001,
+    "mae_ft": 0.28904394775195197
+   },
+   "delay_metric": 12.581891243060493,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 2.0492857313037534,
+    "observed": 4.81677145399543,
+    "rmse": 63.97448569849987,
+    "mae": 49.9033145167891,
+    "bias": -2.7674857226916756,
+    "minus_peak_rmse": 63.76781763894192
+   },
+   "core_ec": 806.2628333979046,
+   "all_ec": 422.3043398475684,
+   "remainder": 2.9112386684923388e-08,
+   "minimum": 0.0,
+   "continuity": 4.4639724598092857e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "rim",
+    "storage": true,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1666751.6588439941,
+     "max_m3": 2453454.1918563843,
+     "min_m3": 378648.30487060547,
+     "cumulative_abs_m3": 11.240584667772055,
+     "net_remainder_m3": -0.04911158233880997,
+     "gross_m3": 135475904.4091018,
+     "gross_fraction": 8.297109893305031e-08,
+     "fill_m3": [
+      4070206.0393609256,
+      13068383.402489178,
+      18774083.96441269,
+      14915323.073766708,
+      16318230.643672347
+     ],
+     "drain_m3": [
+      2993256.8342114687,
+      13934312.31255728,
+      21348033.59486866,
+      18677101.230225563,
+      11376973.313537002
+     ],
+     "ever_wet": 392
+    },
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 7498163727.77645,
+     "mass_start": 10279952710016.275,
+     "unaccounted": 0.0008935928344726562,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "9e8498029ddd304b7a2dfa4e825abb9d9538038d21a3d67965205083ffb1fd0a",
+    "gross_to_marsh_m3": 87273559.2741251,
+    "gross_to_river_m3": 79520440.2381599,
+    "elapsed_s": 185.49561301799258
+   },
+   "transfer_remainder": 8.692577287850593e-17
+  },
+  "turnledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2747428232271281,
+    "demeaned_rmse_ft": 0.27056388411234183,
+    "mae_ft": 0.21089893286238567,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -5.40931631248975,
+    "phase_error_min": -16.8362614093352,
+    "head_demeaned_rmse_ft": 0.22403797975422635,
+    "head_rmse_ft": 0.4045696333786194
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26058662537480304,
+    "demeaned_rmse_ft": 0.254794345867707,
+    "mae_ft": 0.20883386391783887,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -3.1757853233106577,
+    "phase_error_min": -14.602730420156107,
+    "head_demeaned_rmse_ft": 0.1899377792186643,
+    "head_rmse_ft": 0.3927552686851759
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3969022147363632,
+    "demeaned_rmse_ft": 0.347578081166626,
+    "mae_ft": 0.3298993261424478,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -6.794420068252267,
+    "phase_error_min": -15.731439323994731,
+    "head_demeaned_rmse_ft": 0.29087302487998906,
+    "head_rmse_ft": 0.3067820619786836
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3067488704647267,
+    "demeaned_rmse_ft": 0.10244512788793608,
+    "mae_ft": 0.2891479163170694
+   },
+   "delay_metric": 15.167084872075419,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 0.5795280907965434,
+    "observed": 4.81677145399543,
+    "rmse": 73.70623035242181,
+    "mae": 58.49007580817437,
+    "bias": -4.237243363198885,
+    "minus_peak_rmse": 73.53627125566054
+   },
+   "core_ec": 870.3255237976726,
+   "all_ec": 424.8802331305041,
+   "remainder": 9.404721859276826e-09,
+   "minimum": 0.0,
+   "continuity": 4.448890222657435e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 0.0,
+     "mass_start": 10272454546288.498,
+     "unaccounted": 2.9802322387695312e-08,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+    "gross_to_marsh_m3": 80850593.02402139,
+    "gross_to_river_m3": 74870540.682064,
+    "elapsed_s": 123.40215150098084
+   },
+   "transfer_remainder": 2.9011880513468007e-21
+  },
+  "turnsummer": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2747428232271281,
+    "demeaned_rmse_ft": 0.27056388411234183,
+    "mae_ft": 0.21089893286238567,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -5.40931631248975,
+    "phase_error_min": -16.8362614093352,
+    "head_demeaned_rmse_ft": 0.22403797975422635,
+    "head_rmse_ft": 0.4045696333786194
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26058662537480304,
+    "demeaned_rmse_ft": 0.254794345867707,
+    "mae_ft": 0.20883386391783887,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -3.1757853233106577,
+    "phase_error_min": -14.602730420156107,
+    "head_demeaned_rmse_ft": 0.1899377792186643,
+    "head_rmse_ft": 0.3927552686851759
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3969022147363632,
+    "demeaned_rmse_ft": 0.347578081166626,
+    "mae_ft": 0.3298993261424478,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -6.794420068252267,
+    "phase_error_min": -15.731439323994731,
+    "head_demeaned_rmse_ft": 0.29087302487998906,
+    "head_rmse_ft": 0.3067820619786836
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3067488704647267,
+    "demeaned_rmse_ft": 0.10244512788793608,
+    "mae_ft": 0.2891479163170694
+   },
+   "delay_metric": 15.167084872075419,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 0.5795280907965434,
+    "observed": 4.81677145399543,
+    "rmse": 73.70623035242181,
+    "mae": 58.49007580817437,
+    "bias": -4.237243363198885,
+    "minus_peak_rmse": 73.53627125566054
+   },
+   "core_ec": 870.3255237976726,
+   "all_ec": 424.8802331305041,
+   "remainder": 9.404721859276826e-09,
+   "minimum": 0.0,
+   "continuity": 4.448890222657435e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 0.0,
+     "mass_start": 10272454546288.498,
+     "unaccounted": 2.9802322387695312e-08,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+    "gross_to_marsh_m3": 80850593.02402139,
+    "gross_to_river_m3": 74870540.682064,
+    "elapsed_s": 123.40215150098084
+   },
+   "transfer_remainder": 2.9011880513468007e-21
+  },
+  "turnreport": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2747428232271281,
+    "demeaned_rmse_ft": 0.27056388411234183,
+    "mae_ft": 0.21089893286238567,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -5.40931631248975,
+    "phase_error_min": -16.8362614093352,
+    "head_demeaned_rmse_ft": 0.22403797975422635,
+    "head_rmse_ft": 0.4045696333786194
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26058662537480304,
+    "demeaned_rmse_ft": 0.254794345867707,
+    "mae_ft": 0.20883386391783887,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -3.1757853233106577,
+    "phase_error_min": -14.602730420156107,
+    "head_demeaned_rmse_ft": 0.1899377792186643,
+    "head_rmse_ft": 0.3927552686851759
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3969022147363632,
+    "demeaned_rmse_ft": 0.347578081166626,
+    "mae_ft": 0.3298993261424478,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -6.794420068252267,
+    "phase_error_min": -15.731439323994731,
+    "head_demeaned_rmse_ft": 0.29087302487998906,
+    "head_rmse_ft": 0.3067820619786836
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3067488704647267,
+    "demeaned_rmse_ft": 0.10244512788793608,
+    "mae_ft": 0.2891479163170694
+   },
+   "delay_metric": 15.167084872075419,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 0.5795280907965434,
+    "observed": 4.81677145399543,
+    "rmse": 73.70623035242181,
+    "mae": 58.49007580817437,
+    "bias": -4.237243363198885,
+    "minus_peak_rmse": 73.53627125566054
+   },
+   "core_ec": 870.3255237976726,
+   "all_ec": 424.8802331305041,
+   "remainder": 9.404721859276826e-09,
+   "minimum": 0.0,
+   "continuity": 4.448890222657435e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 0.0,
+     "mass_start": 10272454546288.498,
+     "unaccounted": 2.9802322387695312e-08,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+    "gross_to_marsh_m3": 80850593.02402139,
+    "gross_to_river_m3": 74870540.682064,
+    "elapsed_s": 123.40215150098084
+   },
+   "transfer_remainder": 2.9011880513468007e-21
+  },
+  "landledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2625417063463446,
+    "demeaned_rmse_ft": 0.25820851637823816,
+    "mae_ft": 0.20295452485968188,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -4.694597885490779,
+    "phase_error_min": -16.12154298233623,
+    "head_demeaned_rmse_ft": 0.2122213392609461,
+    "head_rmse_ft": 0.39786220861369676
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.24064201817583944,
+    "demeaned_rmse_ft": 0.23422992610208399,
+    "mae_ft": 0.19654610396009362,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -0.8206098552651104,
+    "phase_error_min": -12.247554952110558,
+    "head_demeaned_rmse_ft": 0.1657135333498072,
+    "head_rmse_ft": 0.3820265320547645
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.37708411562705146,
+    "demeaned_rmse_ft": 0.32388333822019244,
+    "mae_ft": 0.31341632130903696,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -3.979208278267964,
+    "phase_error_min": -12.916227534010428,
+    "head_demeaned_rmse_ft": 0.2672147072152724,
+    "head_rmse_ft": 0.2839096561379266
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.30627836488724197,
+    "demeaned_rmse_ft": 0.10132246014270001,
+    "mae_ft": 0.28904394775195197
+   },
+   "delay_metric": 12.581891243060493,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 2.0492857313037534,
+    "observed": 4.81677145399543,
+    "rmse": 63.97448569849987,
+    "mae": 49.9033145167891,
+    "bias": -2.7674857226916756,
+    "minus_peak_rmse": 63.76781763894192
+   },
+   "core_ec": 806.2628333979046,
+   "all_ec": 422.3043398475684,
+   "remainder": 2.9112386684923388e-08,
+   "minimum": 0.0,
+   "continuity": 4.4639724598092857e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "rim",
+    "storage": true,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1666751.6588439941,
+     "max_m3": 2453454.1918563843,
+     "min_m3": 378648.30487060547,
+     "cumulative_abs_m3": 11.240584667772055,
+     "net_remainder_m3": -0.04911158233880997,
+     "gross_m3": 135475904.4091018,
+     "gross_fraction": 8.297109893305031e-08,
+     "fill_m3": [
+      4070206.0393609256,
+      13068383.402489178,
+      18774083.96441269,
+      14915323.073766708,
+      16318230.643672347
+     ],
+     "drain_m3": [
+      2993256.8342114687,
+      13934312.31255728,
+      21348033.59486866,
+      18677101.230225563,
+      11376973.313537002
+     ],
+     "ever_wet": 392
+    },
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 7498163727.77645,
+     "mass_start": 10279952710016.275,
+     "unaccounted": 0.0008935928344726562,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "9e8498029ddd304b7a2dfa4e825abb9d9538038d21a3d67965205083ffb1fd0a",
+    "gross_to_marsh_m3": 87273559.2741251,
+    "gross_to_river_m3": 79520440.2381599,
+    "elapsed_s": 185.49561301799258
+   },
+   "transfer_remainder": 8.692577287850593e-17
+  },
+  "fullledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25533248134641434,
+    "demeaned_rmse_ft": 0.25101287362079494,
+    "mae_ft": 0.19669171791488405,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -3.887178246089108,
+    "phase_error_min": -15.314123342934558,
+    "head_demeaned_rmse_ft": 0.20575721478071357,
+    "head_rmse_ft": 0.3939247312409454
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.22884602800561726,
+    "demeaned_rmse_ft": 0.22250852157074358,
+    "mae_ft": 0.1832186825387436,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -0.2527645018316836,
+    "phase_error_min": -11.679709598677132,
+    "head_demeaned_rmse_ft": 0.15748478115816575,
+    "head_rmse_ft": 0.3770928548798534
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3668114767767162,
+    "demeaned_rmse_ft": 0.31118332977563123,
+    "mae_ft": 0.30545332944873016,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -2.5772100421900834,
+    "phase_error_min": -11.514229297932548,
+    "head_demeaned_rmse_ft": 0.2572151772937971,
+    "head_rmse_ft": 0.27417912453045457
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.30612828659301294,
+    "demeaned_rmse_ft": 0.10053263716049254,
+    "mae_ft": 0.2891575792229347
+   },
+   "delay_metric": 11.59696944830484,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 2.194467811523969,
+    "observed": 4.81677145399543,
+    "rmse": 52.52765563198648,
+    "mae": 39.61696947282818,
+    "bias": -2.62230364247146,
+    "minus_peak_rmse": 52.33187109102007
+   },
+   "core_ec": 718.1722417146015,
+   "all_ec": 414.7944386085984,
+   "remainder": 2.149882512843537e-09,
+   "minimum": 0.0,
+   "continuity": 4.5619702157479435e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "fullledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 0,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1666751.6588439941,
+     "max_m3": 2450114.4284210205,
+     "min_m3": 379434.8686105907,
+     "cumulative_abs_m3": 11.211420483887196,
+     "net_remainder_m3": -0.05317747965455055,
+     "gross_m3": 134770815.8430291,
+     "gross_fraction": 8.318878544851589e-08,
+     "fill_m3": [
+      4049265.5324869975,
+      12996350.069914252,
+      18678272.175459772,
+      14841568.80351618,
+      16230259.256630123
+     ],
+     "drain_m3": [
+      2972388.866613753,
+      13866015.611956697,
+      21233989.563450813,
+      18563225.813606262,
+      11339480.149394274
+     ],
+     "ever_wet": 392
+    },
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 7498163727.77645,
+     "mass_start": 10279952710016.275,
+     "unaccounted": 0.0008935928344726562,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "3294187d82294ec836f5289fe2fa2ca78d5d0c2c4f83be85440122338b4cb651",
+    "gross_to_marsh_m3": 80541067.90368631,
+    "gross_to_river_m3": 72612455.03114909,
+    "elapsed_s": 322.0123694619979
+   },
+   "transfer_remainder": 8.692577287850593e-17
+  },
+  "fullland": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25533248134641434,
+    "demeaned_rmse_ft": 0.25101287362079494,
+    "mae_ft": 0.19669171791488405,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -3.887178246089108,
+    "phase_error_min": -15.314123342934558,
+    "head_demeaned_rmse_ft": 0.20575721478071357,
+    "head_rmse_ft": 0.3939247312409454
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.22884602800561726,
+    "demeaned_rmse_ft": 0.22250852157074358,
+    "mae_ft": 0.1832186825387436,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -0.2527645018316836,
+    "phase_error_min": -11.679709598677132,
+    "head_demeaned_rmse_ft": 0.15748478115816575,
+    "head_rmse_ft": 0.3770928548798534
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3668114767767162,
+    "demeaned_rmse_ft": 0.31118332977563123,
+    "mae_ft": 0.30545332944873016,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -2.5772100421900834,
+    "phase_error_min": -11.514229297932548,
+    "head_demeaned_rmse_ft": 0.2572151772937971,
+    "head_rmse_ft": 0.27417912453045457
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.30612828659301294,
+    "demeaned_rmse_ft": 0.10053263716049254,
+    "mae_ft": 0.2891575792229347
+   },
+   "delay_metric": 11.59696944830484,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 2.194467811523969,
+    "observed": 4.81677145399543,
+    "rmse": 52.52765563198648,
+    "mae": 39.61696947282818,
+    "bias": -2.62230364247146,
+    "minus_peak_rmse": 52.33187109102007
+   },
+   "core_ec": 718.1722417146015,
+   "all_ec": 414.7944386085984,
+   "remainder": 2.149882512843537e-09,
+   "minimum": 0.0,
+   "continuity": 4.5619702157479435e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "fullledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 0,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1666751.6588439941,
+     "max_m3": 2450114.4284210205,
+     "min_m3": 379434.8686105907,
+     "cumulative_abs_m3": 11.211420483887196,
+     "net_remainder_m3": -0.05317747965455055,
+     "gross_m3": 134770815.8430291,
+     "gross_fraction": 8.318878544851589e-08,
+     "fill_m3": [
+      4049265.5324869975,
+      12996350.069914252,
+      18678272.175459772,
+      14841568.80351618,
+      16230259.256630123
+     ],
+     "drain_m3": [
+      2972388.866613753,
+      13866015.611956697,
+      21233989.563450813,
+      18563225.813606262,
+      11339480.149394274
+     ],
+     "ever_wet": 392
+    },
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 7498163727.77645,
+     "mass_start": 10279952710016.275,
+     "unaccounted": 0.0008935928344726562,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "3294187d82294ec836f5289fe2fa2ca78d5d0c2c4f83be85440122338b4cb651",
+    "gross_to_marsh_m3": 80541067.90368631,
+    "gross_to_river_m3": 72612455.03114909,
+    "elapsed_s": 322.0123694619979
+   },
+   "transfer_remainder": 8.692577287850593e-17
+  },
+  "closure": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2747428232271281,
+    "demeaned_rmse_ft": 0.27056388411234183,
+    "mae_ft": 0.21089893286238567,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -5.40931631248975,
+    "phase_error_min": -16.8362614093352,
+    "head_demeaned_rmse_ft": 0.22403797975422635,
+    "head_rmse_ft": 0.4045696333786194
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.26058662537480304,
+    "demeaned_rmse_ft": 0.254794345867707,
+    "mae_ft": 0.20883386391783887,
+    "n_joint": 1344,
+    "relative_observed": 11.426945096845449,
+    "relative_model": -3.1757853233106577,
+    "phase_error_min": -14.602730420156107,
+    "head_demeaned_rmse_ft": 0.1899377792186643,
+    "head_rmse_ft": 0.3927552686851759
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3969022147363632,
+    "demeaned_rmse_ft": 0.347578081166626,
+    "mae_ft": 0.3298993261424478,
+    "n_joint": 1344,
+    "relative_observed": 8.937019255742465,
+    "relative_model": -6.794420068252267,
+    "phase_error_min": -15.731439323994731,
+    "head_demeaned_rmse_ft": 0.29087302487998906,
+    "head_rmse_ft": 0.3067820619786836
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.3067488704647267,
+    "demeaned_rmse_ft": 0.10244512788793608,
+    "mae_ft": 0.2891479163170694
+   },
+   "delay_metric": 15.167084872075419,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 0.5795280907965434,
+    "observed": 4.81677145399543,
+    "rmse": 73.70623035242181,
+    "mae": 58.49007580817437,
+    "bias": -4.237243363198885,
+    "minus_peak_rmse": 73.53627125566054
+   },
+   "core_ec": 870.3255237976726,
+   "all_ec": 424.8802331305041,
+   "remainder": 9.404721859276826e-09,
+   "minimum": 0.0,
+   "continuity": 4.448890222657435e-07,
+   "record": {
+    "case": "oct03",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 10272308103808.03,
+     "river_mass": 146442480.46874997,
+     "ground_mass": 0.0,
+     "mass_start": 10272454546288.498,
+     "unaccounted": 2.9802322387695312e-08,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1790409600,
+      "end_time": 1790409600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1790409600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+    "gross_to_marsh_m3": 80850593.02402139,
+    "gross_to_river_m3": 74870540.682064,
+    "elapsed_s": 123.40215150098084
+   },
+   "transfer_remainder": 2.9011880513468007e-21
+  }
+ },
+ "oct18": {
+  "base": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.36093396754336443,
+    "demeaned_rmse_ft": 0.35348663773752276,
+    "mae_ft": 0.2612190311098872,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -5.6085464633344975,
+    "phase_error_min": -20.302234971173306,
+    "head_demeaned_rmse_ft": 0.3201001386485441,
+    "head_rmse_ft": 0.4433736219385854
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3812932789280873,
+    "demeaned_rmse_ft": 0.3788486142650075,
+    "mae_ft": 0.28348499920163805,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -6.48995275285924,
+    "phase_error_min": -21.183641260698046,
+    "head_demeaned_rmse_ft": 0.3250057044787309,
+    "head_rmse_ft": 0.4270007950158383
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.4508625762857573,
+    "demeaned_rmse_ft": 0.4451618063929727,
+    "mae_ft": 0.36490753073665533,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -9.900475815314735,
+    "phase_error_min": -22.902862693846586,
+    "head_demeaned_rmse_ft": 0.3995504423066038,
+    "head_rmse_ft": 0.43128285664482113
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.25380748630560224,
+    "demeaned_rmse_ft": 0.09867318584340909,
+    "mae_ft": 0.23516608467240763
+   },
+   "delay_metric": 22.043251977272316,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 14.29194170329207,
+    "observed": 21.650769934412253,
+    "rmse": 76.78923925486295,
+    "mae": 61.5477484398122,
+    "bias": -7.358828231120182,
+    "minus_peak_rmse": 76.59565928170278
+   },
+   "core_ec": 1303.0804713531388,
+   "all_ec": 435.92294158599134,
+   "remainder": 4.45970982141338e-08,
+   "minimum": 0.0,
+   "continuity": 4.495005619866202e-07,
+   "record": {
+    "changed": 0,
+    "first_changed": null,
+    "monitor_sha256": "64a50c1f02f11dfed0e840dbc70556d32ba908a5d8fc5da9585f12b765971948",
+    "gross_to_marsh_m3": 87398628.98806483,
+    "gross_to_river_m3": 64402190.93003464,
+    "radial_open_steps": 3546,
+    "max_control_difference": 0.0,
+    "elapsed_s": 181.6337712139939
+   }
+  },
+  "bend": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3562998457435851,
+    "demeaned_rmse_ft": 0.34895868228810517,
+    "mae_ft": 0.2569930422902233,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -5.041344877819493,
+    "phase_error_min": -19.7350333856583,
+    "head_demeaned_rmse_ft": 0.31632230437797126,
+    "head_rmse_ft": 0.44011444467728306
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.36900870931775076,
+    "demeaned_rmse_ft": 0.36677251045717457,
+    "mae_ft": 0.27041170908331796,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -5.911532756134924,
+    "phase_error_min": -20.605221263973732,
+    "head_demeaned_rmse_ft": 0.31517568658703965,
+    "head_rmse_ft": 0.41803116699146414
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.43827510386700597,
+    "demeaned_rmse_ft": 0.43221651300953,
+    "mae_ft": 0.35244564197751055,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -8.790541529420107,
+    "phase_error_min": -21.79292840795196,
+    "head_demeaned_rmse_ft": 0.3884628118684061,
+    "head_rmse_ft": 0.4206703900442479
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.2537429955914166,
+    "demeaned_rmse_ft": 0.09800174267874881,
+    "mae_ft": 0.2352841545161537
+   },
+   "delay_metric": 21.199074835962847,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 12.749711399906344,
+    "observed": 21.650769934412253,
+    "rmse": 68.5194713128123,
+    "mae": 53.96528853014328,
+    "bias": -8.901058534505905,
+    "minus_peak_rmse": 68.34189096917349
+   },
+   "core_ec": 1234.6890383534446,
+   "all_ec": 430.6020876948561,
+   "remainder": 1.8736432201120044e-08,
+   "minimum": 0.0,
+   "continuity": 4.502347737348048e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 0.0,
+     "mass_start": 11837393481527.387,
+     "unaccounted": 0.0,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "2b1bea9769be54e9f7603da5896bb18f3df7f92b8825870d24658a3ce734bfae",
+    "gross_to_marsh_m3": 80395104.23995256,
+    "gross_to_river_m3": 59275254.47069183,
+    "elapsed_s": 118.00831488799304
+   },
+   "transfer_remainder": 0.0
+  },
+  "rim": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3461089928014333,
+    "demeaned_rmse_ft": 0.33856978206052224,
+    "mae_ft": 0.24801652663373638,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -4.347550403092384,
+    "phase_error_min": -19.04123891093119,
+    "head_demeaned_rmse_ft": 0.30774727477548225,
+    "head_rmse_ft": 0.4338461114703196
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3422138533113924,
+    "demeaned_rmse_ft": 0.3397055684773438,
+    "mae_ft": 0.24973038191963615,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -2.871966355940045,
+    "phase_error_min": -17.565654863778853,
+    "head_demeaned_rmse_ft": 0.2864851960115062,
+    "head_rmse_ft": 0.39732890892694084
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.4088637147542219,
+    "demeaned_rmse_ft": 0.4019694022606503,
+    "mae_ft": 0.32687331976362854,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -5.4051372497478125,
+    "phase_error_min": -18.407524128279665,
+    "head_demeaned_rmse_ft": 0.3587581182934936,
+    "head_rmse_ft": 0.39248928681433176
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.2531782639490605,
+    "demeaned_rmse_ft": 0.0967715245924488,
+    "mae_ft": 0.23514760439940047
+   },
+   "delay_metric": 17.98658949602926,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 15.396583576169633,
+    "observed": 21.650769934412253,
+    "rmse": 63.432497430909855,
+    "mae": 48.48551895223273,
+    "bias": -6.254186358242617,
+    "minus_peak_rmse": 63.22179414596514
+   },
+   "core_ec": 1146.4643571736308,
+   "all_ec": 423.4973781936441,
+   "remainder": 3.550585593349819e-08,
+   "minimum": 0.0,
+   "continuity": 4.3788272323815393e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "rim",
+    "storage": true,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1420947.5303649902,
+     "max_m3": 2696604.8944091797,
+     "min_m3": 379040.648347456,
+     "cumulative_abs_m3": 11.61672754585743,
+     "net_remainder_m3": 0.028672173619270325,
+     "gross_m3": 131019201.38635725,
+     "gross_fraction": 8.8664313497083e-08,
+     "fill_m3": [
+      4001924.327301614,
+      12611541.455858462,
+      18343826.72934568,
+      14523553.440947533,
+      15631056.635478735
+     ],
+     "drain_m3": [
+      2851260.6293589473,
+      13735182.839199424,
+      20521416.247251153,
+      17869259.45712185,
+      10930179.624493837
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 9969788358.425564,
+     "mass_start": 11847363269885.812,
+     "unaccounted": 0.000217437744140625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "5f91aa68eb86a233662a639e9c2877d900ee7970f28fd0ba744cf53dfedb08d2",
+    "gross_to_marsh_m3": 86955258.03554356,
+    "gross_to_river_m3": 62624349.4685635,
+    "elapsed_s": 153.14737517002504
+   },
+   "transfer_remainder": 1.8353260483986217e-17
+  },
+  "turnledger": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.35754878503760135,
+    "demeaned_rmse_ft": 0.3492978117905238,
+    "mae_ft": 0.2581520970416511,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -4.714562068341188,
+    "phase_error_min": -19.408250576179995,
+    "head_demeaned_rmse_ft": 0.3170298199340721,
+    "head_rmse_ft": 0.44323389297457716
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3838553599754724,
+    "demeaned_rmse_ft": 0.38330979793643183,
+    "mae_ft": 0.2822925240213515,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -7.003963231282965,
+    "phase_error_min": -21.697651739121774,
+    "head_demeaned_rmse_ft": 0.33091510295308796,
+    "head_rmse_ft": 0.4170635581356777
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.4486568897968703,
+    "demeaned_rmse_ft": 0.4398916450371309,
+    "mae_ft": 0.3622773348952904,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -9.460474421205243,
+    "phase_error_min": -22.462861299737092,
+    "head_demeaned_rmse_ft": 0.3948869586793895,
+    "head_rmse_ft": 0.4207135647664109
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.2530313785108626,
+    "demeaned_rmse_ft": 0.09775239952556299,
+    "mae_ft": 0.23464821119565724
+   },
+   "delay_metric": 22.080256519429433,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 20.439079152250727,
+    "observed": 21.650769934412253,
+    "rmse": 60.9717475594543,
+    "mae": 48.21221201472574,
+    "bias": -1.2116907821615224,
+    "minus_peak_rmse": 60.76612398060736
+   },
+   "core_ec": 1113.0661092119842,
+   "all_ec": 421.23916171415067,
+   "remainder": 2.922087289394592e-08,
+   "minimum": 0.0,
+   "continuity": 4.5129378465991074e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 550,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 0.0,
+     "mass_start": 11837393481527.387,
+     "unaccounted": 0.0,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "662b90bfe2f8724f4c8a56c66721d0694d0fb1d407a4d0ea5ee458c70210e9a5",
+    "gross_to_marsh_m3": 80387973.37622344,
+    "gross_to_river_m3": 49980218.3120057,
+    "elapsed_s": 124.35659535002196
+   },
+   "transfer_remainder": 0.0
+  },
+  "turnsummer": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3562998457435851,
+    "demeaned_rmse_ft": 0.34895868228810517,
+    "mae_ft": 0.2569930422902233,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -5.041344877819493,
+    "phase_error_min": -19.7350333856583,
+    "head_demeaned_rmse_ft": 0.31632230437797126,
+    "head_rmse_ft": 0.44011444467728306
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.36900870931775076,
+    "demeaned_rmse_ft": 0.36677251045717457,
+    "mae_ft": 0.27041170908331796,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -5.911532756134924,
+    "phase_error_min": -20.605221263973732,
+    "head_demeaned_rmse_ft": 0.31517568658703965,
+    "head_rmse_ft": 0.41803116699146414
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.43827510386700597,
+    "demeaned_rmse_ft": 0.43221651300953,
+    "mae_ft": 0.35244564197751055,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -8.790541529420107,
+    "phase_error_min": -21.79292840795196,
+    "head_demeaned_rmse_ft": 0.3884628118684061,
+    "head_rmse_ft": 0.4206703900442479
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.2537429955914166,
+    "demeaned_rmse_ft": 0.09800174267874881,
+    "mae_ft": 0.2352841545161537
+   },
+   "delay_metric": 21.199074835962847,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 12.749711399906344,
+    "observed": 21.650769934412253,
+    "rmse": 68.5194713128123,
+    "mae": 53.96528853014328,
+    "bias": -8.901058534505905,
+    "minus_peak_rmse": 68.34189096917349
+   },
+   "core_ec": 1234.6890383534446,
+   "all_ec": 430.6020876948561,
+   "remainder": 1.8736432201120044e-08,
+   "minimum": 0.0,
+   "continuity": 4.502347737348048e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 0.0,
+     "mass_start": 11837393481527.387,
+     "unaccounted": 0.0,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "2b1bea9769be54e9f7603da5896bb18f3df7f92b8825870d24658a3ce734bfae",
+    "gross_to_marsh_m3": 80395104.23995256,
+    "gross_to_river_m3": 59275254.47069183,
+    "elapsed_s": 118.00831488799304
+   },
+   "transfer_remainder": 0.0
+  },
+  "turnreport": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3562435022059806,
+    "demeaned_rmse_ft": 0.35024337370803593,
+    "mae_ft": 0.2561275201476596,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -5.623839718192723,
+    "phase_error_min": -20.31752822603153,
+    "head_demeaned_rmse_ft": 0.3162387416383718,
+    "head_rmse_ft": 0.43606403212312356
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3369272544793808,
+    "demeaned_rmse_ft": 0.3292841987961208,
+    "mae_ft": 0.24625256160512485,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -3.426420258509592,
+    "phase_error_min": -18.120108766348398,
+    "head_demeaned_rmse_ft": 0.282037539269059,
+    "head_rmse_ft": 0.41651173483285353
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.4122299545407372,
+    "demeaned_rmse_ft": 0.409298922653938,
+    "mae_ft": 0.33046644958634813,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -7.119902887533231,
+    "phase_error_min": -20.12228976606508,
+    "head_demeaned_rmse_ft": 0.36922785274490166,
+    "head_rmse_ft": 0.4134593966080841
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.25504380817566386,
+    "demeaned_rmse_ft": 0.09879010622031215,
+    "mae_ft": 0.23635082588475825
+   },
+   "delay_metric": 19.121199266206737,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": -0.586264480457811,
+    "observed": 21.650769934412253,
+    "rmse": 78.2241515973494,
+    "mae": 62.867159974515324,
+    "bias": -22.237034414870056,
+    "minus_peak_rmse": 78.07544545300915
+   },
+   "core_ec": 1406.4040860332914,
+   "all_ec": 444.35223150178416,
+   "remainder": 1.0431637755790205e-08,
+   "minimum": 0.0,
+   "continuity": 4.46788005654747e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "turnreport",
+    "storage": false,
+    "operation": "reported",
+    "turn": "bend",
+    "changes": 1057,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 0.0,
+     "mass_start": 11837393481527.387,
+     "unaccounted": 0.0,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "c8ebf5b353a7f5528e6fd60ef544979a7b530947a38c7484991527b78b886088",
+    "gross_to_marsh_m3": 80091960.17475128,
+    "gross_to_river_m3": 75151434.80102867,
+    "elapsed_s": 144.45520385896089
+   },
+   "transfer_remainder": 0.0
+  },
+  "landledger": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.34850135742421856,
+    "demeaned_rmse_ft": 0.34003556001238333,
+    "mae_ft": 0.24962696443271862,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -4.076995124229472,
+    "phase_error_min": -18.77068363206828,
+    "head_demeaned_rmse_ft": 0.30968552395341226,
+    "head_rmse_ft": 0.4379405739024452
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.35222014802546936,
+    "demeaned_rmse_ft": 0.35158903736579844,
+    "mae_ft": 0.2583509241876105,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -3.459517660242126,
+    "phase_error_min": -18.153206168080935,
+    "head_demeaned_rmse_ft": 0.2971861415900384,
+    "head_rmse_ft": 0.39119128656247926
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.41558805782005076,
+    "demeaned_rmse_ft": 0.40548486995759275,
+    "mae_ft": 0.33415108238393154,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -5.668535716854056,
+    "phase_error_min": -18.670922595385907,
+    "head_demeaned_rmse_ft": 0.36074871670300956,
+    "head_rmse_ft": 0.38777392185251514
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.25244458802449604,
+    "demeaned_rmse_ft": 0.09641394998086429,
+    "mae_ft": 0.23452020228737025
+   },
+   "delay_metric": 18.412064381733423,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 23.672905237159235,
+    "observed": 21.650769934412253,
+    "rmse": 52.72285880435257,
+    "mae": 41.616354897271606,
+    "bias": 2.022135302746984,
+    "minus_peak_rmse": 52.46214069066129
+   },
+   "core_ec": 1082.8414161504645,
+   "all_ec": 418.62378043262964,
+   "remainder": 3.415959280500063e-08,
+   "minimum": 0.0,
+   "continuity": 4.44880892113914e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "landledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": null,
+    "changes": 550,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1420947.5303649902,
+     "max_m3": 2696629.598754883,
+     "min_m3": 379040.648347456,
+     "cumulative_abs_m3": 11.476592190563679,
+     "net_remainder_m3": 0.030795924365520477,
+     "gross_m3": 131919203.65783423,
+     "gross_fraction": 8.699713060981719e-08,
+     "fill_m3": [
+      4028874.4984875843,
+      12741760.013908789,
+      18493901.691333175,
+      14647047.126418114,
+      15650320.306045294
+     ],
+     "drain_m3": [
+      2878968.4623262286,
+      13864570.703125328,
+      20657166.961217523,
+      17976444.09092045,
+      10980149.804051757
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 9969788358.425564,
+     "mass_start": 11847363269885.812,
+     "unaccounted": 0.000217437744140625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "937f5083d4f66269ea2d39d4e8a247e3c482116369cdc40df9c38e720c71da2a",
+    "gross_to_marsh_m3": 86946139.28401452,
+    "gross_to_river_m3": 52612919.332292676,
+    "elapsed_s": 402.6538270059973
+   },
+   "transfer_remainder": 1.8353260483986217e-17
+  },
+  "fullledger": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.34332673791063284,
+    "demeaned_rmse_ft": 0.3350506351497279,
+    "mae_ft": 0.24422159647634467,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -3.361303242590589,
+    "phase_error_min": -18.054991750429394,
+    "head_demeaned_rmse_ft": 0.30548169658663354,
+    "head_rmse_ft": 0.43422016708014766
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.33002797846380666,
+    "demeaned_rmse_ft": 0.3295024256568036,
+    "mae_ft": 0.240154531188458,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -2.430965540137302,
+    "phase_error_min": -17.124654047976108,
+    "head_demeaned_rmse_ft": 0.27635739451348623,
+    "head_rmse_ft": 0.3741901944506158
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.39469938414975964,
+    "demeaned_rmse_ft": 0.38376317399428916,
+    "mae_ft": 0.31570438146475027,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -3.8834591444745943,
+    "phase_error_min": -16.885846023006444,
+    "head_demeaned_rmse_ft": 0.3410321291600846,
+    "head_rmse_ft": 0.369181559491259
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.2524758646075997,
+    "demeaned_rmse_ft": 0.09563611599745503,
+    "mae_ft": 0.23477415935286752
+   },
+   "delay_metric": 17.005250035491276,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 20.974158766626985,
+    "observed": 21.650769934412253,
+    "rmse": 43.70636677454964,
+    "mae": 33.81495706982436,
+    "bias": -0.6766111677852635,
+    "minus_peak_rmse": 43.46564617832452
+   },
+   "core_ec": 1028.0038273503246,
+   "all_ec": 414.21268946868145,
+   "remainder": 3.510647347766088e-08,
+   "minimum": 0.0,
+   "continuity": 4.482497402418481e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "fullledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 550,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1420947.5303649902,
+     "max_m3": 2688948.2014160156,
+     "min_m3": 379946.9234545231,
+     "cumulative_abs_m3": 11.274421440437436,
+     "net_remainder_m3": 0.013122687116265297,
+     "gross_m3": 131255896.77505626,
+     "gross_fraction": 8.589649469051524e-08,
+     "fill_m3": [
+      4005920.6231290996,
+      12656662.654692853,
+      18416319.55746174,
+      14581533.012763925,
+      15573651.91359806
+     ],
+     "drain_m3": [
+      2850562.9556700587,
+      13799932.899676036,
+      20551462.19275117,
+      17878452.447811007,
+      10941398.517502308
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 9969788358.425564,
+     "mass_start": 11847363269885.812,
+     "unaccounted": 0.000217437744140625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "9a11eab135005757b476245ba64a1cd061be75bb47d83e59188ae8a92c89140e",
+    "gross_to_marsh_m3": 79619500.52005285,
+    "gross_to_river_m3": 48565934.3730323,
+    "elapsed_s": 354.3611490809708
+   },
+   "transfer_remainder": 1.8353260483986217e-17
+  },
+  "fullland": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.34035417291910003,
+    "demeaned_rmse_ft": 0.33293352211286925,
+    "mae_ft": 0.24267159687581938,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -3.596980645252944,
+    "phase_error_min": -18.290669153091752,
+    "head_demeaned_rmse_ft": 0.3029362293036353,
+    "head_rmse_ft": 0.42980616061682225
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3262052775055551,
+    "demeaned_rmse_ft": 0.32383273682964947,
+    "mae_ft": 0.2347374898149727,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -2.0454547678393493,
+    "phase_error_min": -16.739143275678156,
+    "head_demeaned_rmse_ft": 0.2727450675662433,
+    "head_rmse_ft": 0.38624380253931356
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.39186998569076814,
+    "demeaned_rmse_ft": 0.38446313721384995,
+    "mae_ft": 0.31076972048699825,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -3.789492508553412,
+    "phase_error_min": -16.791879387085263,
+    "head_demeaned_rmse_ft": 0.3435054828154574,
+    "head_rmse_ft": 0.3782612965982956
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.25311729250859233,
+    "demeaned_rmse_ft": 0.09597937026511325,
+    "mae_ft": 0.23531941100987452
+   },
+   "delay_metric": 16.76551133138171,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 13.756103571033398,
+    "observed": 21.650769934412253,
+    "rmse": 54.08409652455581,
+    "mae": 39.900278028849804,
+    "bias": -7.894666363378853,
+    "minus_peak_rmse": 53.89065704695823
+   },
+   "core_ec": 1083.6553263025755,
+   "all_ec": 418.5885634321622,
+   "remainder": 1.1996659331594255e-08,
+   "minimum": 0.0,
+   "continuity": 4.501467647600577e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "fullland",
+    "storage": true,
+    "operation": "base",
+    "turn": "bend",
+    "changes": 0,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1420947.5303649902,
+     "max_m3": 2688926.166656494,
+     "min_m3": 379946.9234545231,
+     "cumulative_abs_m3": 11.321200237143785,
+     "net_remainder_m3": -0.0003602425567805767,
+     "gross_m3": 130442866.33722991,
+     "gross_fraction": 8.679048962229515e-08,
+     "fill_m3": [
+      3980663.5286447704,
+      12543738.474286605,
+      18277843.551674843,
+      14471122.596145578,
+      15554204.517180443
+     ],
+     "drain_m3": [
+      2830250.014682293,
+      13680003.458624218,
+      20426803.25538659,
+      17780418.87114799,
+      10897818.069456577
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 9969788358.425564,
+     "mass_start": 11847363269885.812,
+     "unaccounted": 0.000217437744140625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 0.0,
+    "monitor_sha256": "d0206e93086b449dd2ab17903458f9073e94e183f907ea305c519274d25ee074",
+    "gross_to_marsh_m3": 79855948.46929544,
+    "gross_to_river_m3": 57520924.99488294,
+    "elapsed_s": 397.9934149160399
+   },
+   "transfer_remainder": 1.8353260483986217e-17
+  },
+  "closure": {
+   "river_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.3562998457435851,
+    "demeaned_rmse_ft": 0.34895868228810517,
+    "mae_ft": 0.2569930422902233,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -5.041344877819493,
+    "phase_error_min": -19.7350333856583,
+    "head_demeaned_rmse_ft": 0.31632230437797126,
+    "head_rmse_ft": 0.44011444467728306
+   },
+   "marsh_side": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.36900870931775076,
+    "demeaned_rmse_ft": 0.36677251045717457,
+    "mae_ft": 0.27041170908331796,
+    "n_joint": 1343,
+    "relative_observed": 14.693688507838807,
+    "relative_model": -5.911532756134924,
+    "phase_error_min": -20.605221263973732,
+    "head_demeaned_rmse_ft": 0.31517568658703965,
+    "head_rmse_ft": 0.41803116699146414
+   },
+   "NSL": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.43827510386700597,
+    "demeaned_rmse_ft": 0.43221651300953,
+    "mae_ft": 0.35244564197751055,
+    "n_joint": 1343,
+    "relative_observed": 13.002386878531851,
+    "relative_model": -8.790541529420107,
+    "phase_error_min": -21.79292840795196,
+    "head_demeaned_rmse_ft": 0.3884628118684061,
+    "head_rmse_ft": 0.4206703900442479
+   },
+   "CSE": {
+    "n": 1343,
+    "raw_level_rmse_ft": 0.2537429955914166,
+    "demeaned_rmse_ft": 0.09800174267874881,
+    "mae_ft": 0.2352841545161537
+   },
+   "delay_metric": 21.199074835962847,
+   "nsl_flow": {
+    "n": 1343,
+    "modeled": 12.749711399906344,
+    "observed": 21.650769934412253,
+    "rmse": 68.5194713128123,
+    "mae": 53.96528853014328,
+    "bias": -8.901058534505905,
+    "minus_peak_rmse": 68.34189096917349
+   },
+   "core_ec": 1234.6890383534446,
+   "all_ec": 430.6020876948561,
+   "remainder": 1.8736432201120044e-08,
+   "minimum": 0.0,
+   "continuity": 4.502347737348048e-07,
+   "record": {
+    "case": "oct18",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11837237686433.637,
+     "river_mass": 155795093.75,
+     "ground_mass": 0.0,
+     "mass_start": 11837393481527.387,
+     "unaccounted": 0.0,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1791705600,
+      "end_time": 1791705600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1791705600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "2b1bea9769be54e9f7603da5896bb18f3df7f92b8825870d24658a3ce734bfae",
+    "gross_to_marsh_m3": 80395104.23995256,
+    "gross_to_river_m3": 59275254.47069183,
+    "elapsed_s": 118.00831488799304
+   },
+   "transfer_remainder": 0.0
+  }
+ },
+ "nov02": {
+  "base": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.45223390538442565,
+    "demeaned_rmse_ft": 0.44558218603706534,
+    "mae_ft": 0.35771909237594635,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -3.555370177835339,
+    "phase_error_min": -19.629937903231887,
+    "head_demeaned_rmse_ft": 0.4366132941707542,
+    "head_rmse_ft": 0.5392043589849986
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.5985290355537605,
+    "demeaned_rmse_ft": 0.5856964906974912,
+    "mae_ft": 0.5203032469676261,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -11.029205641706975,
+    "phase_error_min": -27.10377336710352,
+    "head_demeaned_rmse_ft": 0.533016177216162,
+    "head_rmse_ft": 0.6445450438801243
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.5526319038697954,
+    "demeaned_rmse_ft": 0.5523074436387563,
+    "mae_ft": 0.47582861136091786,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -12.171781706689515,
+    "phase_error_min": -25.974227921814766,
+    "head_demeaned_rmse_ft": 0.5017879711328743,
+    "head_rmse_ft": 0.5479728523361382
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25842657450126383,
+    "demeaned_rmse_ft": 0.09800231631490382,
+    "mae_ft": 0.2404443961336832
+   },
+   "delay_metric": 26.539000644459144,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 10.155799977615672,
+    "observed": 32.59848442502058,
+    "rmse": 77.33445625063051,
+    "mae": 57.81795051014559,
+    "bias": -22.442684447404904,
+    "minus_peak_rmse": 77.18982483592912
+   },
+   "core_ec": 1238.2968150720674,
+   "all_ec": 398.8598696348833,
+   "remainder": 6.851993572455093e-09,
+   "minimum": 0.0,
+   "continuity": 4.487764230212206e-07,
+   "record": {
+    "changed": 0,
+    "first_changed": null,
+    "monitor_sha256": "f02238785dcb929216854d7d4d848c75edc5e8560ec90b87ed1cebcfed214b2a",
+    "gross_to_marsh_m3": 32717438.428634405,
+    "gross_to_river_m3": 17853915.367113054,
+    "radial_open_steps": 404,
+    "max_control_difference": 0.0,
+    "elapsed_s": 189.29716077103512
+   }
+  },
+  "bend": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.45100419456686036,
+    "demeaned_rmse_ft": 0.44438952386309366,
+    "mae_ft": 0.3567554851262295,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -3.4462226941250247,
+    "phase_error_min": -19.520790419521575,
+    "head_demeaned_rmse_ft": 0.4355866001582224,
+    "head_rmse_ft": 0.5382869974018352
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.567121499836033,
+    "demeaned_rmse_ft": 0.5538642761898306,
+    "mae_ft": 0.4902882661389314,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -8.366266027939055,
+    "phase_error_min": -24.440833753335603,
+    "head_demeaned_rmse_ft": 0.5017177406872712,
+    "head_rmse_ft": 0.6182132230397744
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.522478320310594,
+    "demeaned_rmse_ft": 0.5221145432155125,
+    "mae_ft": 0.4464357113905737,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -9.489370022424623,
+    "phase_error_min": -23.291816237549874,
+    "head_demeaned_rmse_ft": 0.4724336896418653,
+    "head_rmse_ft": 0.5210629090605967
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2585136762409043,
+    "demeaned_rmse_ft": 0.0978105616409182,
+    "mae_ft": 0.24060497162738786
+   },
+   "delay_metric": 23.86632499544274,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 9.01914159465218,
+    "observed": 32.59848442502058,
+    "rmse": 74.73795753324411,
+    "mae": 55.998767323260054,
+    "bias": -23.5793428303684,
+    "minus_peak_rmse": 74.5921120321721
+   },
+   "core_ec": 1233.437417144306,
+   "all_ec": 397.3681552119316,
+   "remainder": 6.241780124129826e-09,
+   "minimum": 0.0,
+   "continuity": 4.4811855843780664e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 0.0,
+     "mass_start": 11030584837476.648,
+     "unaccounted": 0.001953125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "0ef9516c04b77b57f728989603d0991151d5c5ddfa69b47ad3fb36237d3feaf6",
+    "gross_to_marsh_m3": 30934071.81024067,
+    "gross_to_river_m3": 17449296.984910592,
+    "elapsed_s": 131.5649574730196
+   },
+   "transfer_remainder": 1.7706450100127202e-16
+  },
+  "rim": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.44762081791339753,
+    "demeaned_rmse_ft": 0.4410813454576733,
+    "mae_ft": 0.35400353597554685,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -3.324439508898805,
+    "phase_error_min": -19.399007234295354,
+    "head_demeaned_rmse_ft": 0.4337114761513525,
+    "head_rmse_ft": 0.5366312931988326
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.5204855959235326,
+    "demeaned_rmse_ft": 0.5081760930172606,
+    "mae_ft": 0.4432834726468673,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -2.843571793101054,
+    "phase_error_min": -18.918139518497604,
+    "head_demeaned_rmse_ft": 0.45550613874007767,
+    "head_rmse_ft": 0.5758549207593355
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.47463945844164057,
+    "demeaned_rmse_ft": 0.4736630911973839,
+    "mae_ft": 0.3998519296762651,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -3.875868507959072,
+    "phase_error_min": -17.67831472308432,
+    "head_demeaned_rmse_ft": 0.42350705253680726,
+    "head_rmse_ft": 0.4724277603991638
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.2583287885746634,
+    "demeaned_rmse_ft": 0.09611122183552515,
+    "mae_ft": 0.2410161271262454
+   },
+   "delay_metric": 18.298227120790962,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 9.673724376174754,
+    "observed": 32.59848442502058,
+    "rmse": 72.06722850229319,
+    "mae": 53.427153862971366,
+    "bias": -22.924760048845823,
+    "minus_peak_rmse": 71.91097530733413
+   },
+   "core_ec": 1256.5512072516894,
+   "all_ec": 400.46393802911615,
+   "remainder": 4.380219255247814e-08,
+   "minimum": 0.0,
+   "continuity": 4.5272274176016393e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "rim",
+    "storage": true,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1364853.6447143555,
+     "max_m3": 2696604.8764038086,
+     "min_m3": 376535.8432190418,
+     "cumulative_abs_m3": 11.782901829108596,
+     "net_remainder_m3": -0.01554766297340393,
+     "gross_m3": 146650678.89522627,
+     "gross_fraction": 8.034672541493532e-08,
+     "fill_m3": [
+      4627734.079976268,
+      14635655.89884197,
+      20672840.780183166,
+      16341561.866587639,
+      16610876.893219173
+     ],
+     "drain_m3": [
+      3367159.4929326773,
+      15940885.471678317,
+      22836040.824278355,
+      19736849.090127945,
+      11881074.49740076
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 14124903150.094406,
+     "mass_start": 11044709740626.742,
+     "unaccounted": 0.0012969970703125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 7110.309578397159,
+    "monitor_sha256": "367803cb1bc5413186a89d005b7e97a38b7154587979131b2d1c8f637da15312",
+    "gross_to_marsh_m3": 31943128.010061756,
+    "gross_to_river_m3": 17676428.148664534,
+    "elapsed_s": 170.71459133102326
+   },
+   "transfer_remainder": 1.1743152158554604e-16
+  },
+  "turnledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.442927506860656,
+    "demeaned_rmse_ft": 0.42938815658323876,
+    "mae_ft": 0.3446794544669856,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -4.084086701422338,
+    "phase_error_min": -20.158654426818885,
+    "head_demeaned_rmse_ft": 0.41871394716184374,
+    "head_rmse_ft": 0.5420001542040793
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4821932181568392,
+    "demeaned_rmse_ft": 0.4811871781355369,
+    "mae_ft": 0.39309656987445507,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -7.19704859276906,
+    "phase_error_min": -23.27161631816561,
+    "head_demeaned_rmse_ft": 0.4429873229613208,
+    "head_rmse_ft": 0.48784766413246433
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.5040715062832549,
+    "demeaned_rmse_ft": 0.4842516906856752,
+    "mae_ft": 0.4181868064231194,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -9.130137129204764,
+    "phase_error_min": -22.932583344330013,
+    "head_demeaned_rmse_ft": 0.44750709940222777,
+    "head_rmse_ft": 0.457587920827087
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25598950079244404,
+    "demeaned_rmse_ft": 0.100401301947495,
+    "mae_ft": 0.2372285919610586
+   },
+   "delay_metric": 23.102099831247813,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 51.46702617352209,
+    "observed": 32.59848442502058,
+    "rmse": 60.57381536296956,
+    "mae": 46.27894054576539,
+    "bias": 18.868541748501517,
+    "minus_peak_rmse": 60.38772426999277
+   },
+   "core_ec": 1101.8416360337953,
+   "all_ec": 405.2367928552355,
+   "remainder": 5.472243999476347e-09,
+   "minimum": 0.0,
+   "continuity": 4.5591021077931e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 3337,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 0.0,
+     "mass_start": 11030584837476.648,
+     "unaccounted": 0.001953125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "1650587f2d47b67d2d2b1a7ccd801470a6ce649b34da40eca491638b3c01edfb",
+    "gross_to_marsh_m3": 81370861.43770516,
+    "gross_to_river_m3": 16537209.32986401,
+    "elapsed_s": 256.4059555089916
+   },
+   "transfer_remainder": 1.7706450100127202e-16
+  },
+  "turnsummer": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.442927506860656,
+    "demeaned_rmse_ft": 0.42938815658323876,
+    "mae_ft": 0.3446794544669856,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -4.084086701422338,
+    "phase_error_min": -20.158654426818885,
+    "head_demeaned_rmse_ft": 0.41871394716184374,
+    "head_rmse_ft": 0.5420001542040793
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4821932181568392,
+    "demeaned_rmse_ft": 0.4811871781355369,
+    "mae_ft": 0.39309656987445507,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -7.19704859276906,
+    "phase_error_min": -23.27161631816561,
+    "head_demeaned_rmse_ft": 0.4429873229613208,
+    "head_rmse_ft": 0.48784766413246433
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.5040715062832549,
+    "demeaned_rmse_ft": 0.4842516906856752,
+    "mae_ft": 0.4181868064231194,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -9.130137129204764,
+    "phase_error_min": -22.932583344330013,
+    "head_demeaned_rmse_ft": 0.44750709940222777,
+    "head_rmse_ft": 0.457587920827087
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25598950079244404,
+    "demeaned_rmse_ft": 0.100401301947495,
+    "mae_ft": 0.2372285919610586
+   },
+   "delay_metric": 23.102099831247813,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 51.46702617352209,
+    "observed": 32.59848442502058,
+    "rmse": 60.57381536296956,
+    "mae": 46.27894054576539,
+    "bias": 18.868541748501517,
+    "minus_peak_rmse": 60.38772426999277
+   },
+   "core_ec": 1101.8416360337953,
+   "all_ec": 405.2367928552355,
+   "remainder": 5.472243999476347e-09,
+   "minimum": 0.0,
+   "continuity": 4.5591021077931e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 3337,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 0.0,
+     "mass_start": 11030584837476.648,
+     "unaccounted": 0.001953125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "1650587f2d47b67d2d2b1a7ccd801470a6ce649b34da40eca491638b3c01edfb",
+    "gross_to_marsh_m3": 81370861.43770516,
+    "gross_to_river_m3": 16537209.32986401,
+    "elapsed_s": 256.4059555089916
+   },
+   "transfer_remainder": 1.7706450100127202e-16
+  },
+  "turnreport": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.442927506860656,
+    "demeaned_rmse_ft": 0.42938815658323876,
+    "mae_ft": 0.3446794544669856,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -4.084086701422338,
+    "phase_error_min": -20.158654426818885,
+    "head_demeaned_rmse_ft": 0.41871394716184374,
+    "head_rmse_ft": 0.5420001542040793
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4821932181568392,
+    "demeaned_rmse_ft": 0.4811871781355369,
+    "mae_ft": 0.39309656987445507,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -7.19704859276906,
+    "phase_error_min": -23.27161631816561,
+    "head_demeaned_rmse_ft": 0.4429873229613208,
+    "head_rmse_ft": 0.48784766413246433
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.5040715062832549,
+    "demeaned_rmse_ft": 0.4842516906856752,
+    "mae_ft": 0.4181868064231194,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -9.130137129204764,
+    "phase_error_min": -22.932583344330013,
+    "head_demeaned_rmse_ft": 0.44750709940222777,
+    "head_rmse_ft": 0.457587920827087
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25598950079244404,
+    "demeaned_rmse_ft": 0.100401301947495,
+    "mae_ft": 0.2372285919610586
+   },
+   "delay_metric": 23.102099831247813,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 51.46702617352209,
+    "observed": 32.59848442502058,
+    "rmse": 60.57381536296956,
+    "mae": 46.27894054576539,
+    "bias": 18.868541748501517,
+    "minus_peak_rmse": 60.38772426999277
+   },
+   "core_ec": 1101.8416360337953,
+   "all_ec": 405.2367928552355,
+   "remainder": 5.472243999476347e-09,
+   "minimum": 0.0,
+   "continuity": 4.5591021077931e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 3337,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 0.0,
+     "mass_start": 11030584837476.648,
+     "unaccounted": 0.001953125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "1650587f2d47b67d2d2b1a7ccd801470a6ce649b34da40eca491638b3c01edfb",
+    "gross_to_marsh_m3": 81370861.43770516,
+    "gross_to_river_m3": 16537209.32986401,
+    "elapsed_s": 256.4059555089916
+   },
+   "transfer_remainder": 1.7706450100127202e-16
+  },
+  "landledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.43549428493060327,
+    "demeaned_rmse_ft": 0.42177811612547217,
+    "mae_ft": 0.33693917982107235,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -3.7006129358653808,
+    "phase_error_min": -19.775180661261928,
+    "head_demeaned_rmse_ft": 0.41323392088564753,
+    "head_rmse_ft": 0.5376574168350486
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.44063168000138775,
+    "demeaned_rmse_ft": 0.43968227167416907,
+    "mae_ft": 0.35447965351952987,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -2.20976487115418,
+    "phase_error_min": -18.28433259655073,
+    "head_demeaned_rmse_ft": 0.4003375340690129,
+    "head_rmse_ft": 0.4505132295309739
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4623396026265768,
+    "demeaned_rmse_ft": 0.43926694330976396,
+    "mae_ft": 0.3787973015737763,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -4.032716419201298,
+    "phase_error_min": -17.835162634326547,
+    "head_demeaned_rmse_ft": 0.4024889263513368,
+    "head_rmse_ft": 0.41271415792036514
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25544088325512243,
+    "demeaned_rmse_ft": 0.09887122000250417,
+    "mae_ft": 0.23724012134091105
+   },
+   "delay_metric": 18.05974761543864,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 56.7476239567118,
+    "observed": 32.59848442502058,
+    "rmse": 59.559944498431435,
+    "mae": 44.10182425935932,
+    "bias": 24.149139531691215,
+    "minus_peak_rmse": 59.3737248795373
+   },
+   "core_ec": 1120.5436510749714,
+   "all_ec": 411.18220709426504,
+   "remainder": 7.890961976599708e-09,
+   "minimum": 0.0,
+   "continuity": 4.547613322665953e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "landledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": null,
+    "changes": 3337,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1364853.6447143555,
+     "max_m3": 2696604.8764038086,
+     "min_m3": 380305.71779181063,
+     "cumulative_abs_m3": 11.930789029225707,
+     "net_remainder_m3": -0.04942473769187927,
+     "gross_m3": 145112970.03205034,
+     "gross_fraction": 8.221724789032032e-08,
+     "fill_m3": [
+      4552043.9682343975,
+      14503323.628235988,
+      20452909.08460188,
+      16186286.30407095,
+      16434308.709060073
+     ],
+     "drain_m3": [
+      3280656.751479864,
+      15787941.311511278,
+      22611496.72434455,
+      19513765.458334923,
+      11790238.092176437
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 14124903150.094406,
+     "mass_start": 11044709740626.742,
+     "unaccounted": 0.0012969970703125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 6424.036752392279,
+    "monitor_sha256": "24ec972395be0dd4e01ac14ce15b730788b170daeeabc50a403e39dfc035dea9",
+    "gross_to_marsh_m3": 87882696.02827728,
+    "gross_to_river_m3": 16681829.113185033,
+    "elapsed_s": 171.5018443390145
+   },
+   "transfer_remainder": 1.1743152158554604e-16
+  },
+  "fullledger": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.43212572905910646,
+    "demeaned_rmse_ft": 0.418958673808249,
+    "mae_ft": 0.3333727350759877,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -3.0894824089944843,
+    "phase_error_min": -19.164050134391033,
+    "head_demeaned_rmse_ft": 0.4109203716095654,
+    "head_rmse_ft": 0.5347059199865455
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.41401341258967733,
+    "demeaned_rmse_ft": 0.4127111078810415,
+    "mae_ft": 0.3346496006246865,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -0.5479268657628082,
+    "phase_error_min": -16.622494591159356,
+    "head_demeaned_rmse_ft": 0.37494778128211526,
+    "head_rmse_ft": 0.4265936539709881
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4360379558301313,
+    "demeaned_rmse_ft": 0.41090174648078864,
+    "mae_ft": 0.35828968769137626,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -1.8237576136340905,
+    "phase_error_min": -15.626203828759339,
+    "head_demeaned_rmse_ft": 0.37611580173178005,
+    "head_rmse_ft": 0.3868192505828741
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25585802434522886,
+    "demeaned_rmse_ft": 0.0981750375853388,
+    "mae_ft": 0.2378991679888606
+   },
+   "delay_metric": 16.124349209959348,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 49.85128741264068,
+    "observed": 32.59848442502058,
+    "rmse": 53.35399562097811,
+    "mae": 38.90113030404433,
+    "bias": 17.252802987620107,
+    "minus_peak_rmse": 53.16327911521495
+   },
+   "core_ec": 963.7161450899163,
+   "all_ec": 396.1030210189186,
+   "remainder": 2.5984605593586502e-08,
+   "minimum": 0.0,
+   "continuity": 4.499947618001521e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "fullledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 3337,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1364853.6447143555,
+     "max_m3": 2688926.141204834,
+     "min_m3": 381526.3163434118,
+     "cumulative_abs_m3": 12.171865690033883,
+     "net_remainder_m3": -0.03106034966185689,
+     "gross_m3": 144022781.89607862,
+     "gross_fraction": 8.45134743947429e-08,
+     "fill_m3": [
+      4517835.198282361,
+      14354251.25623318,
+      20307572.115699768,
+      16055460.86918068,
+      16350814.567924619
+     ],
+     "drain_m3": [
+      3231737.971117139,
+      15666376.316898895,
+      22447204.33837223,
+      19357885.190989494,
+      11733644.071380258
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 14124903150.094406,
+     "mass_start": 11044709740626.742,
+     "unaccounted": 0.0012969970703125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 6365.617578599187,
+    "monitor_sha256": "19f708973b854c66d34ade1e1250925991cff0837e9435ccf4a46ddb913c420c",
+    "gross_to_marsh_m3": 79399649.71314836,
+    "gross_to_river_m3": 16556217.275138944,
+    "elapsed_s": 244.85275259497575
+   },
+   "transfer_remainder": 1.1743152158554604e-16
+  },
+  "fullland": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4458819503580376,
+    "demeaned_rmse_ft": 0.43939579248468386,
+    "mae_ft": 0.3523591506085447,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -3.130997939686939,
+    "phase_error_min": -19.205565665083487,
+    "head_demeaned_rmse_ft": 0.4321117067250478,
+    "head_rmse_ft": 0.5351801426794608
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.47785139097374585,
+    "demeaned_rmse_ft": 0.46494858213684903,
+    "mae_ft": 0.4029578630234155,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": 0.7329457393369863,
+    "phase_error_min": -15.341621986059561,
+    "head_demeaned_rmse_ft": 0.41347668537500415,
+    "head_rmse_ft": 0.5418943868965682
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4338276916714303,
+    "demeaned_rmse_ft": 0.43263400276880515,
+    "mae_ft": 0.3596128412532434,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -0.21430880976290337,
+    "phase_error_min": -14.016755024888152,
+    "head_demeaned_rmse_ft": 0.384248131624428,
+    "head_rmse_ft": 0.4368437837381325
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25840458055561716,
+    "demeaned_rmse_ft": 0.09584452640333185,
+    "mae_ft": 0.24118881690562544
+   },
+   "delay_metric": 14.679188505473856,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 8.523862019557384,
+    "observed": 32.59848442502058,
+    "rmse": 69.48923443986375,
+    "mae": 51.56148349022345,
+    "bias": -24.07462240546319,
+    "minus_peak_rmse": 69.33109956273611
+   },
+   "core_ec": 1273.0396115913675,
+   "all_ec": 400.4864974313064,
+   "remainder": 3.7990838469459376e-09,
+   "minimum": 0.0,
+   "continuity": 4.53249997773106e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "fullland",
+    "storage": true,
+    "operation": "base",
+    "turn": "bend",
+    "changes": 0,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 1364853.6447143555,
+     "max_m3": 2688926.141204834,
+     "min_m3": 377737.9128931761,
+     "cumulative_abs_m3": 12.278926046099514,
+     "net_remainder_m3": -0.008156327996402979,
+     "gross_m3": 145457854.3073268,
+     "gross_fraction": 8.441569624804383e-08,
+     "fill_m3": [
+      4586609.166951239,
+      14504558.747214148,
+      20500447.120432496,
+      16213721.74763298,
+      16489758.56156683
+     ],
+     "drain_m3": [
+      3319282.9248557687,
+      15806740.039105233,
+      22652656.049984574,
+      19570223.651682377,
+      11813856.297901139
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 14124903150.094406,
+     "mass_start": 11044709740626.742,
+     "unaccounted": 0.0012969970703125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 7162.185696889792,
+    "monitor_sha256": "c9b3875f9e810755a8c34762ddd5d5b92ca393cac59ba6dd0c46469d52aa7906",
+    "gross_to_marsh_m3": 30137765.526401997,
+    "gross_to_river_m3": 17277026.310749352,
+    "elapsed_s": 313.6116830910323
+   },
+   "transfer_remainder": 1.1743152158554604e-16
+  },
+  "closure": {
+   "river_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.442927506860656,
+    "demeaned_rmse_ft": 0.42938815658323876,
+    "mae_ft": 0.3446794544669856,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -4.084086701422338,
+    "phase_error_min": -20.158654426818885,
+    "head_demeaned_rmse_ft": 0.41871394716184374,
+    "head_rmse_ft": 0.5420001542040793
+   },
+   "marsh_side": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.4821932181568392,
+    "demeaned_rmse_ft": 0.4811871781355369,
+    "mae_ft": 0.39309656987445507,
+    "n_joint": 1344,
+    "relative_observed": 16.074567725396548,
+    "relative_model": -7.19704859276906,
+    "phase_error_min": -23.27161631816561,
+    "head_demeaned_rmse_ft": 0.4429873229613208,
+    "head_rmse_ft": 0.48784766413246433
+   },
+   "NSL": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.5040715062832549,
+    "demeaned_rmse_ft": 0.4842516906856752,
+    "mae_ft": 0.4181868064231194,
+    "n_joint": 1344,
+    "relative_observed": 13.802446215125249,
+    "relative_model": -9.130137129204764,
+    "phase_error_min": -22.932583344330013,
+    "head_demeaned_rmse_ft": 0.44750709940222777,
+    "head_rmse_ft": 0.457587920827087
+   },
+   "CSE": {
+    "n": 1344,
+    "raw_level_rmse_ft": 0.25598950079244404,
+    "demeaned_rmse_ft": 0.100401301947495,
+    "mae_ft": 0.2372285919610586
+   },
+   "delay_metric": 23.102099831247813,
+   "nsl_flow": {
+    "n": 1344,
+    "modeled": 51.46702617352209,
+    "observed": 32.59848442502058,
+    "rmse": 60.57381536296956,
+    "mae": 46.27894054576539,
+    "bias": 18.868541748501517,
+    "minus_peak_rmse": 60.38772426999277
+   },
+   "core_ec": 1101.8416360337953,
+   "all_ec": 405.2367928552355,
+   "remainder": 5.472243999476347e-09,
+   "minimum": 0.0,
+   "continuity": 4.5591021077931e-07,
+   "record": {
+    "case": "nov02",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 3337,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 11030415842296.959,
+     "river_mass": 168995179.6875,
+     "ground_mass": 0.0,
+     "mass_start": 11030584837476.648,
+     "unaccounted": 0.001953125,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1793001600,
+      "end_time": 1793001600,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1793001600,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "1650587f2d47b67d2d2b1a7ccd801470a6ce649b34da40eca491638b3c01edfb",
+    "gross_to_marsh_m3": 81370861.43770516,
+    "gross_to_river_m3": 16537209.32986401,
+    "elapsed_s": 256.4059555089916
+   },
+   "transfer_remainder": 1.7706450100127202e-16
+  }
+ },
+ "nov19": {
+  "base": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6277130831037953,
+    "demeaned_rmse_ft": 0.5384688588647064,
+    "mae_ft": 0.5061146639411387,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -4.559271178361272,
+    "phase_error_min": -20.985339237095104,
+    "head_demeaned_rmse_ft": 0.38730278423032677,
+    "head_rmse_ft": 0.5023070730031558
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.8091467649117771,
+    "demeaned_rmse_ft": 0.6499432519624244,
+    "mae_ft": 0.6621100814142807,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -9.886218820700403,
+    "phase_error_min": -26.312286879434236,
+    "head_demeaned_rmse_ft": 0.4739258868951668,
+    "head_rmse_ft": 0.5003524610854211
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 1.07783846186289,
+    "demeaned_rmse_ft": 0.6629539650214625,
+    "mae_ft": 0.9326142865141498,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -12.10224992104833,
+    "phase_error_min": -26.670437136416144,
+    "head_demeaned_rmse_ft": 0.5399917711144377,
+    "head_rmse_ft": 0.578283212284788
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7210796039566121,
+    "demeaned_rmse_ft": 0.3268057396541948,
+    "mae_ft": 0.6479030800054298
+   },
+   "delay_metric": 26.49136200792519,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 65.11906116607763,
+    "observed": 17.97906919548989,
+    "rmse": 92.47324242197656,
+    "mae": 74.08083234844064,
+    "bias": 47.139991970587744,
+    "minus_peak_rmse": 92.27583373293552
+   },
+   "core_ec": 2247.5025570315142,
+   "all_ec": 655.7886570859764,
+   "remainder": 3.448014957086434e-08,
+   "minimum": 0.0,
+   "continuity": 4.3023763666691353e-07,
+   "record": {
+    "changed": 0,
+    "first_changed": null,
+    "monitor_sha256": "753f25e7e579c6fb2a87f9271b88e1c43332ddc25dc6f60e4cd5514b1ed649a9",
+    "gross_to_marsh_m3": 94888384.7493343,
+    "gross_to_river_m3": 17260348.86980164,
+    "radial_open_steps": 2212,
+    "max_control_difference": 0.0,
+    "elapsed_s": 273.2495424919762
+   }
+  },
+  "bend": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6265168599350646,
+    "demeaned_rmse_ft": 0.5349736778926317,
+    "mae_ft": 0.5064215986672194,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -4.106683421954285,
+    "phase_error_min": -20.53275148068812,
+    "head_demeaned_rmse_ft": 0.3846576144914274,
+    "head_rmse_ft": 0.49864146843761603
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.7978161542432236,
+    "demeaned_rmse_ft": 0.6330249583851865,
+    "mae_ft": 0.6562919626089954,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -8.889128958627575,
+    "phase_error_min": -25.315197017361406,
+    "head_demeaned_rmse_ft": 0.4573033144757667,
+    "head_rmse_ft": 0.483739856668082
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 1.0671271732788412,
+    "demeaned_rmse_ft": 0.6440189963997519,
+    "mae_ft": 0.9277517810910235,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -10.68180872983821,
+    "phase_error_min": -25.249995945206024,
+    "head_demeaned_rmse_ft": 0.5230010586889656,
+    "head_rmse_ft": 0.5624933884731244
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7216825778170765,
+    "demeaned_rmse_ft": 0.32636510677812236,
+    "mae_ft": 0.64872195960027
+   },
+   "delay_metric": 25.282596481283715,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 56.90479294584112,
+    "observed": 17.97906919548989,
+    "rmse": 85.49946283771818,
+    "mae": 67.36331936826817,
+    "bias": 38.92572375035123,
+    "minus_peak_rmse": 85.29065070555828
+   },
+   "core_ec": 2150.820397593658,
+   "all_ec": 649.7547960204088,
+   "remainder": 2.519649704108096e-08,
+   "minimum": 0.0,
+   "continuity": 4.3158029139698057e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 0.0,
+     "mass_start": 8630695561360.015,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "a021390530ba6f8642ca166a218e6c4a2bfaac368569b227b55a1d0388997148",
+    "gross_to_marsh_m3": 85004842.17393771,
+    "gross_to_river_m3": 17125609.041079134,
+    "elapsed_s": 101.96038185799262
+   },
+   "transfer_remainder": 1.1314991857343586e-16
+  },
+  "rim": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6186311352346147,
+    "demeaned_rmse_ft": 0.5262734571073547,
+    "mae_ft": 0.5002152843632769,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -3.604932858633018,
+    "phase_error_min": -20.03100091736685,
+    "head_demeaned_rmse_ft": 0.3775502051253732,
+    "head_rmse_ft": 0.49377657893511007
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.7710051408902484,
+    "demeaned_rmse_ft": 0.6011409885584331,
+    "mae_ft": 0.6260776607784379,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -4.214041933332388,
+    "phase_error_min": -20.640109992066222,
+    "head_demeaned_rmse_ft": 0.42362416214139964,
+    "head_rmse_ft": 0.4529466384480879
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 1.047177996422362,
+    "demeaned_rmse_ft": 0.6053045112729313,
+    "mae_ft": 0.9142995696211355,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -5.822670337121974,
+    "phase_error_min": -20.390857552489788,
+    "head_demeaned_rmse_ft": 0.4873051545371022,
+    "head_rmse_ft": 0.5308866413903304
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7210915681314339,
+    "demeaned_rmse_ft": 0.3249612530325363,
+    "mae_ft": 0.6486644360855046
+   },
+   "delay_metric": 20.515483772278003,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 63.496770114566125,
+    "observed": 17.97906919548989,
+    "rmse": 80.83186327312247,
+    "mae": 63.152783630729864,
+    "bias": 45.51770091907624,
+    "minus_peak_rmse": 80.62120099038576
+   },
+   "core_ec": 2193.9982029584216,
+   "all_ec": 652.2478483216372,
+   "remainder": 6.245191197624603e-08,
+   "minimum": 0.0,
+   "continuity": 4.3252903503806674e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "rim",
+    "storage": true,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 9852.252106666565,
+     "max_m3": 3135891.146484375,
+     "min_m3": 9852.252106666565,
+     "cumulative_abs_m3": 12.691288029775023,
+     "net_remainder_m3": 0.04683629982173443,
+     "gross_m3": 148200651.80505764,
+     "gross_fraction": 8.563584488460332e-08,
+     "fill_m3": [
+      4926771.400078893,
+      15111414.485836487,
+      21460758.206319213,
+      16914362.71228707,
+      16286822.261035671
+     ],
+     "drain_m3": [
+      3430096.5225908905,
+      16799720.414780617,
+      22540889.588640213,
+      19300203.495256424,
+      11429612.718232155
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 81038893.96910682,
+     "mass_start": 8630776600253.983,
+     "unaccounted": 0.000619739294052124,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 3370.772714072742,
+    "monitor_sha256": "479e787ddd3f183dacbb87bd9304b77a1c91aa31a540d7734bf16bd541199db6",
+    "gross_to_marsh_m3": 92788519.07236667,
+    "gross_to_river_m3": 17194226.693826914,
+    "elapsed_s": 275.42652720503975
+   },
+   "transfer_remainder": 7.180573924644123e-17
+  },
+  "turnledger": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.641965536865063,
+    "demeaned_rmse_ft": 0.5422977054161284,
+    "mae_ft": 0.5238018564921908,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -5.025209686199477,
+    "phase_error_min": -21.45127774493331,
+    "head_demeaned_rmse_ft": 0.3889616853844975,
+    "head_rmse_ft": 0.49255806956566717
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.707651882267323,
+    "demeaned_rmse_ft": 0.5771193914892921,
+    "mae_ft": 0.5759605846746187,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -6.473626175101297,
+    "phase_error_min": -22.89969423383513,
+    "head_demeaned_rmse_ft": 0.39736546120045946,
+    "head_rmse_ft": 0.46214067857080066
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.9877106066061107,
+    "demeaned_rmse_ft": 0.5901448553893187,
+    "mae_ft": 0.8684108771883206,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -9.183293211441608,
+    "phase_error_min": -23.751480426809422,
+    "head_demeaned_rmse_ft": 0.4672332128818043,
+    "head_rmse_ft": 0.489457916869566
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7240479654714461,
+    "demeaned_rmse_ft": 0.3269665326827554,
+    "mae_ft": 0.6510401185536591
+   },
+   "delay_metric": 23.32558733032228,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 23.385635966676976,
+    "observed": 17.97906919548989,
+    "rmse": 77.66577245229806,
+    "mae": 63.238664264631794,
+    "bias": 5.406566771187093,
+    "minus_peak_rmse": 77.51272371228292
+   },
+   "core_ec": 1493.9014193540006,
+   "all_ec": 609.1783113963525,
+   "remainder": 5.701444070160986e-09,
+   "minimum": 0.0,
+   "continuity": 4.3650581879199143e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "turnledger",
+    "storage": false,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 2425,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 0.0,
+     "mass_start": 8630695561360.015,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "d0c5af52cbfcef636f1581108bbeed843e34a4c3068c13869a25db26573995f7",
+    "gross_to_marsh_m3": 81547421.05084285,
+    "gross_to_river_m3": 50624800.1830861,
+    "elapsed_s": 191.85519347601803
+   },
+   "transfer_remainder": 1.1314991857343586e-16
+  },
+  "turnsummer": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6265168599350646,
+    "demeaned_rmse_ft": 0.5349736778926317,
+    "mae_ft": 0.5064215986672194,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -4.106683421954285,
+    "phase_error_min": -20.53275148068812,
+    "head_demeaned_rmse_ft": 0.3846576144914274,
+    "head_rmse_ft": 0.49864146843761603
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.7978161542432236,
+    "demeaned_rmse_ft": 0.6330249583851865,
+    "mae_ft": 0.6562919626089954,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -8.889128958627575,
+    "phase_error_min": -25.315197017361406,
+    "head_demeaned_rmse_ft": 0.4573033144757667,
+    "head_rmse_ft": 0.483739856668082
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 1.0671271732788412,
+    "demeaned_rmse_ft": 0.6440189963997519,
+    "mae_ft": 0.9277517810910235,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -10.68180872983821,
+    "phase_error_min": -25.249995945206024,
+    "head_demeaned_rmse_ft": 0.5230010586889656,
+    "head_rmse_ft": 0.5624933884731244
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7216825778170765,
+    "demeaned_rmse_ft": 0.32636510677812236,
+    "mae_ft": 0.64872195960027
+   },
+   "delay_metric": 25.282596481283715,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 56.90479294584112,
+    "observed": 17.97906919548989,
+    "rmse": 85.49946283771818,
+    "mae": 67.36331936826817,
+    "bias": 38.92572375035123,
+    "minus_peak_rmse": 85.29065070555828
+   },
+   "core_ec": 2150.820397593658,
+   "all_ec": 649.7547960204088,
+   "remainder": 2.519649704108096e-08,
+   "minimum": 0.0,
+   "continuity": 4.3158029139698057e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 0.0,
+     "mass_start": 8630695561360.015,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "a021390530ba6f8642ca166a218e6c4a2bfaac368569b227b55a1d0388997148",
+    "gross_to_marsh_m3": 85004842.17393771,
+    "gross_to_river_m3": 17125609.041079134,
+    "elapsed_s": 101.96038185799262
+   },
+   "transfer_remainder": 1.1314991857343586e-16
+  },
+  "turnreport": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6286178603394519,
+    "demeaned_rmse_ft": 0.535835656839386,
+    "mae_ft": 0.5085524866791967,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -4.190698774706167,
+    "phase_error_min": -20.61676683344,
+    "head_demeaned_rmse_ft": 0.38600948954176606,
+    "head_rmse_ft": 0.4981590179156822
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.7935579792003895,
+    "demeaned_rmse_ft": 0.6351599929568544,
+    "mae_ft": 0.6495579442899792,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -8.630632697080042,
+    "phase_error_min": -25.056700755813875,
+    "head_demeaned_rmse_ft": 0.45855768642672695,
+    "head_rmse_ft": 0.4882797745430844
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 1.0610314095776285,
+    "demeaned_rmse_ft": 0.6435548468999642,
+    "mae_ft": 0.9205093881065927,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -10.491265323380693,
+    "phase_error_min": -25.05945253874851,
+    "head_demeaned_rmse_ft": 0.5211708158799156,
+    "head_rmse_ft": 0.5580779460984291
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7218368299569478,
+    "demeaned_rmse_ft": 0.32630914168129355,
+    "mae_ft": 0.6489041353181795
+   },
+   "delay_metric": 25.05807664728119,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 54.378758676352234,
+    "observed": 17.97906919548989,
+    "rmse": 85.09468038190897,
+    "mae": 67.15192117483414,
+    "bias": 36.39968948086234,
+    "minus_peak_rmse": 84.8843496573569
+   },
+   "core_ec": 2091.66820638266,
+   "all_ec": 645.8625938606227,
+   "remainder": 1.0699093156404035e-09,
+   "minimum": 0.0,
+   "continuity": 4.324627716915783e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "turnreport",
+    "storage": false,
+    "operation": "reported",
+    "turn": "bend",
+    "changes": 2425,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 0.0,
+     "mass_start": 8630695561360.015,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "9e5e6927532001e390981f2ba8c7e02004b033430bb6c2d673fd73860765012b",
+    "gross_to_marsh_m3": 82292621.40317783,
+    "gross_to_river_m3": 17196425.149203837,
+    "elapsed_s": 179.8917231929954
+   },
+   "transfer_remainder": 1.1314991857343586e-16
+  },
+  "landledger": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6341513880115727,
+    "demeaned_rmse_ft": 0.533244591397532,
+    "mae_ft": 0.5173372059894014,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -4.424103244895558,
+    "phase_error_min": -20.85017130362939,
+    "head_demeaned_rmse_ft": 0.38118322635197627,
+    "head_rmse_ft": 0.4866473870010288
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6827318879361897,
+    "demeaned_rmse_ft": 0.5484007844897948,
+    "mae_ft": 0.5516693888452066,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -2.8112128481610568,
+    "phase_error_min": -19.23728090689489,
+    "head_demeaned_rmse_ft": 0.36404673262708626,
+    "head_rmse_ft": 0.43535243068612084
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.9678157589065635,
+    "demeaned_rmse_ft": 0.5542136013456573,
+    "mae_ft": 0.8531297819028087,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -5.213820962119123,
+    "phase_error_min": -19.782008177486937,
+    "head_demeaned_rmse_ft": 0.4326134495517261,
+    "head_rmse_ft": 0.45698174221724625
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7234394899986073,
+    "demeaned_rmse_ft": 0.3256575350023443,
+    "mae_ft": 0.6509288824777894
+   },
+   "delay_metric": 19.509644542190912,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 27.23346484839725,
+    "observed": 17.97906919548989,
+    "rmse": 70.25056393547383,
+    "mae": 55.613815641339045,
+    "bias": 9.254395652907364,
+    "minus_peak_rmse": 70.06757127055461
+   },
+   "core_ec": 1565.124865644266,
+   "all_ec": 614.5520732710526,
+   "remainder": 1.4218283357693407e-08,
+   "minimum": 0.0,
+   "continuity": 4.317388911585398e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "landledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": null,
+    "changes": 2425,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 9852.252106666565,
+     "max_m3": 3095767.4217529297,
+     "min_m3": 9852.252106666565,
+     "cumulative_abs_m3": 12.578131567686796,
+     "net_remainder_m3": 0.038089606910943985,
+     "gross_m3": 144666783.97516793,
+     "gross_fraction": 8.694553941176873e-08,
+     "fill_m3": [
+      4810252.739208162,
+      14602106.139240127,
+      20890438.179181933,
+      16435486.784120321,
+      16178945.336833
+     ],
+     "drain_m3": [
+      3326240.0118243247,
+      16281802.805215359,
+      22017255.10119587,
+      18841918.942127228,
+      11282337.9362216
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 81038893.96910682,
+     "mass_start": 8630776600253.983,
+     "unaccounted": 0.000619739294052124,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 4641.867965489947,
+    "monitor_sha256": "aa42a848a038335620dde8595c53a45e95ea8c34dfbbf694997f8b6816166c13",
+    "gross_to_marsh_m3": 88634892.58467795,
+    "gross_to_river_m3": 53012444.19928193,
+    "elapsed_s": 186.59856427903287
+   },
+   "transfer_remainder": 7.180573924644123e-17
+  },
+  "fullledger": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6312466054241274,
+    "demeaned_rmse_ft": 0.5285415623917592,
+    "mae_ft": 0.5155302892485429,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -3.7533381982835263,
+    "phase_error_min": -20.17940625701736,
+    "head_demeaned_rmse_ft": 0.3771692993212673,
+    "head_rmse_ft": 0.4826177478206895
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6695125274514633,
+    "demeaned_rmse_ft": 0.5294681781447858,
+    "mae_ft": 0.5429347848330603,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -1.6560287261190738,
+    "phase_error_min": -18.082096784852908,
+    "head_demeaned_rmse_ft": 0.3450879619006105,
+    "head_rmse_ft": 0.4181623683247374
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.9568816801382174,
+    "demeaned_rmse_ft": 0.5323243535531951,
+    "mae_ft": 0.8459272024733362,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -3.4001403219629553,
+    "phase_error_min": -17.96832753733077,
+    "head_demeaned_rmse_ft": 0.41399634963249654,
+    "head_rmse_ft": 0.4398044781327156
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7236367490486174,
+    "demeaned_rmse_ft": 0.32513350170704136,
+    "mae_ft": 0.6513432438429784
+   },
+   "delay_metric": 18.025212161091837,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 24.0110626925988,
+    "observed": 17.97906919548989,
+    "rmse": 60.38937299180101,
+    "mae": 47.66928561511521,
+    "bias": 6.031993497108911,
+    "minus_peak_rmse": 60.23017874906867
+   },
+   "core_ec": 1589.5236524167594,
+   "all_ec": 616.717932010239,
+   "remainder": 9.508487504779492e-09,
+   "minimum": 0.0,
+   "continuity": 4.3758157651184944e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "fullledger",
+    "storage": true,
+    "operation": "mode",
+    "turn": "bend",
+    "changes": 2425,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 9852.252106666565,
+     "max_m3": 3079678.4810791016,
+     "min_m3": 9852.252106666565,
+     "cumulative_abs_m3": 12.727982506155968,
+     "net_remainder_m3": 0.003506004810333252,
+     "gross_m3": 143746984.8765257,
+     "gross_fraction": 8.854434419677685e-08,
+     "fill_m3": [
+      4779930.184638858,
+      14491236.02249837,
+      20772931.449608803,
+      16328533.838997364,
+      16089155.804175973
+     ],
+     "drain_m3": [
+      3281056.7066912055,
+      16170220.737338543,
+      21885134.648211956,
+      18722589.885376096,
+      11226195.598988533
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 81038893.96910682,
+     "mass_start": 8630776600253.983,
+     "unaccounted": 0.000619739294052124,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 4671.834281550266,
+    "monitor_sha256": "7bf6642b9c6a48911d1a4c398dcf1ff40ea4d681f884bd6607d9ec5585432d9f",
+    "gross_to_marsh_m3": 80516246.8863532,
+    "gross_to_river_m3": 49132679.06141281,
+    "elapsed_s": 236.12175787403248
+   },
+   "transfer_remainder": 7.180573924644123e-17
+  },
+  "fullland": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.617283184752362,
+    "demeaned_rmse_ft": 0.5226506813360796,
+    "mae_ft": 0.5002599545206206,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -3.0499995584761175,
+    "phase_error_min": -19.47606761720995,
+    "head_demeaned_rmse_ft": 0.3747266810414679,
+    "head_rmse_ft": 0.4901246603248926
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.7533171821927127,
+    "demeaned_rmse_ft": 0.5760730619744227,
+    "mae_ft": 0.6140359590395288,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -2.6328341151614367,
+    "phase_error_min": -19.05890217389527,
+    "head_demeaned_rmse_ft": 0.396644210103603,
+    "head_rmse_ft": 0.4271677869723275
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 1.0318482475355735,
+    "demeaned_rmse_ft": 0.5779242210926252,
+    "mae_ft": 0.9046022419058973,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -3.7043120282896322,
+    "phase_error_min": -18.272499243657446,
+    "head_demeaned_rmse_ft": 0.46209467365861145,
+    "head_rmse_ft": 0.5075912654443342
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7216814395129119,
+    "demeaned_rmse_ft": 0.32445470451004377,
+    "mae_ft": 0.6494898054821786
+   },
+   "delay_metric": 18.665700708776356,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 55.05881887211854,
+    "observed": 17.97906919548989,
+    "rmse": 73.56632138329331,
+    "mae": 55.48468496431722,
+    "bias": 37.07974967662865,
+    "minus_peak_rmse": 73.33845527725161
+   },
+   "core_ec": 2122.376990153502,
+   "all_ec": 648.1780461334614,
+   "remainder": 5.4663583247521095e-08,
+   "minimum": 0.0,
+   "continuity": 4.3636759061215667e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "fullland",
+    "storage": true,
+    "operation": "base",
+    "turn": "bend",
+    "changes": 0,
+    "prescribed_equal": true,
+    "island": {
+     "initial_m3": 9852.252106666565,
+     "max_m3": 3119630.565551758,
+     "min_m3": 9852.252106666565,
+     "cumulative_abs_m3": 12.95726029574871,
+     "net_remainder_m3": -0.014705359935760498,
+     "gross_m3": 147063956.25922424,
+     "gross_fraction": 8.810629487560788e-08,
+     "fill_m3": [
+      4886442.037011504,
+      14981373.340844989,
+      21297103.50827408,
+      16786309.03608513,
+      16189585.067140818
+     ],
+     "drain_m3": [
+      3373674.826571524,
+      16639922.406594634,
+      22391597.23639965,
+      19158076.28121662,
+      11359872.519085288
+     ],
+     "ever_wet": 393
+    },
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 81038893.96910682,
+     "mass_start": 8630776600253.983,
+     "unaccounted": 0.000619739294052124,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "minimum_island_ec": 3430.1692113639365,
+    "monitor_sha256": "a0722a8884757224b20dee4592d40704ebd323d729f57de16db3919a59e51fb5",
+    "gross_to_marsh_m3": 82684316.62872434,
+    "gross_to_river_m3": 17062055.110551417,
+    "elapsed_s": 206.8395767249749
+   },
+   "transfer_remainder": 7.180573924644123e-17
+  },
+  "closure": {
+   "river_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.6265168599350646,
+    "demeaned_rmse_ft": 0.5349736778926317,
+    "mae_ft": 0.5064215986672194,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -4.106683421954285,
+    "phase_error_min": -20.53275148068812,
+    "head_demeaned_rmse_ft": 0.3846576144914274,
+    "head_rmse_ft": 0.49864146843761603
+   },
+   "marsh_side": {
+    "n": 1325,
+    "raw_level_rmse_ft": 0.7978161542432236,
+    "demeaned_rmse_ft": 0.6330249583851865,
+    "mae_ft": 0.6562919626089954,
+    "n_joint": 1322,
+    "relative_observed": 16.426068058733833,
+    "relative_model": -8.889128958627575,
+    "phase_error_min": -25.315197017361406,
+    "head_demeaned_rmse_ft": 0.4573033144757667,
+    "head_rmse_ft": 0.483739856668082
+   },
+   "NSL": {
+    "n": 1325,
+    "raw_level_rmse_ft": 1.0671271732788412,
+    "demeaned_rmse_ft": 0.6440189963997519,
+    "mae_ft": 0.9277517810910235,
+    "n_joint": 1323,
+    "relative_observed": 14.568187215367814,
+    "relative_model": -10.68180872983821,
+    "phase_error_min": -25.249995945206024,
+    "head_demeaned_rmse_ft": 0.5230010586889656,
+    "head_rmse_ft": 0.5624933884731244
+   },
+   "CSE": {
+    "n": 1323,
+    "raw_level_rmse_ft": 0.7216825778170765,
+    "demeaned_rmse_ft": 0.32636510677812236,
+    "mae_ft": 0.64872195960027
+   },
+   "delay_metric": 25.282596481283715,
+   "nsl_flow": {
+    "n": 1224,
+    "modeled": 56.90479294584112,
+    "observed": 17.97906919548989,
+    "rmse": 85.49946283771818,
+    "mae": 67.36331936826817,
+    "bias": 38.92572375035123,
+    "minus_peak_rmse": 85.29065070555828
+   },
+   "core_ec": 2150.820397593658,
+   "all_ec": 649.7547960204088,
+   "remainder": 2.519649704108096e-08,
+   "minimum": 0.0,
+   "continuity": 4.3158029139698057e-07,
+   "record": {
+    "case": "nov19",
+    "arm": "bend",
+    "storage": false,
+    "prescribed_equal": true,
+    "transfer": {
+     "common_mass": 8630535214328.764,
+     "river_mass": 160347031.25,
+     "ground_mass": 0.0,
+     "mass_start": 8630695561360.015,
+     "unaccounted": 0.0009765625,
+     "quantity": "EC * water volume",
+     "units": "uS/cm*m3",
+     "interval": {
+      "begin_record": 0,
+      "end_record": 0,
+      "begin_time": 1794470400,
+      "end_time": 1794470400,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300.0,
+      "flux_interval": "(begin,end]"
+     }
+    },
+    "monitor_sha256": "a021390530ba6f8642ca166a218e6c4a2bfaac368569b227b55a1d0388997148",
+    "gross_to_marsh_m3": 85004842.17393771,
+    "gross_to_river_m3": 17125609.041079134,
+    "elapsed_s": 101.96038185799262
+   },
+   "transfer_remainder": 1.1314991857343586e-16
+  }
+ }
+}

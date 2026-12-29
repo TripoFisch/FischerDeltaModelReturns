@@ -1,0 +1,95 @@
+{
+  "id": "zeeland-wave-20261229",
+  "title": "Can a two-dimensional tide reveal an omitted hydraulic shortcut?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A two-dimensional pressure calculation recovered the relative timing inside the basin, even when the barrier delayed the whole tide too much.",
+  "question": "Does the measured 2019 basin itself support near-synchronous water levels at Stavenisse and Marollegat when a serial river model predicts a delay over two hours?",
+  "method": [
+    "Solve linear free-surface mass and momentum in frequency space over the actual connected water. The lunar semidiurnal component has a period of 12.4206 h. Use a finite-volume mesh with wet fractions and cross-face depth from the 20 m RWS survey. Route each internal current once, with equal and opposite contributions at adjacent cells. The exterior has unit harmonic amplitude scaled only for physical friction to a representative 1.4 m amplitude from Delft Z88. Do not fit against phase or amplitude observations. Keep the original Manning coefficient. Limit to the identified inside survey, with no flux through other limits.",
+    "Use two distinct idealizations of the three entrance branches. First prescribe a common interior surface to isolate propagation from entrance losses. Then use the passive hydraulic pressure loss of the 62 spans with the original 0.82 multiplier. For the harmonic gate test linearize the square-root relation via the fundamental of quadratic resistance, preserving the direction of work. Include a constant linearization and a separately converged amplitude-dependent calculation. Report fixed sea head and interior-relative transfer separately. Alternate drag assumptions are declared as sensitivity, never a fit.",
+    "Compare Stavenisse and Marollegat independently to the measured current and prior entrance opening at the same development clocks through the previously declared harmonic estimates. Resolve branch timing, phase and complex RMS discrepancies. Check at two spatial resolutions. Register the complete mesh and constants before running. Include no-Coriolis base, rotation only if a conservative discretization can be carried through. State which numerical effects and wetting are omitted."
+  ],
+  "measured": [
+    "Require closure of complex volume, passive dissipation and mesh stability before using the mechanism for a new representation. Report any failure without estimating actual flood extremes or individual weather effects. A single harmonic can never authorize the reserved field run or an operational selection."
+  ],
+  "results": [
+    "With the physical spans and the existing multiplier, the 100 m solution gave 72.2 and 83.9 minutes from outside to Stavenisse and Marollegat. The measured lags were 57.8 and 68.4 minutes.",
+    "The three-site principal lunar contribution fell from 55.33 cm RMS in the existing graph to 14.99 cm. Prescribing equal levels directly at the passages reduced the inland relative error from 80.62 to 3.10 cm.",
+    "The first six pressure solves failed an independent flux check after gate conductances were cast to integers. All six rejected runs remain archived. A floating-point diagonal restored mass and pressure-work checks on the rerun."
+  ],
+  "limitations": [
+    "This frequency-domain calculation resolves a single constituent at fixed mean wetted area. It cannot reproduce storm closure, complete high water, wind response or wetting and drying.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The linked survey is sufficient to explain much of the interior timing. The short fit and single-frequency equations cannot resolve the full tide.",
+  "prediction": "Single-frequency agreement does not measure storm or issued forecast accuracy.",
+  "decision": "Retain the corrected harmonic diagnostic. Withhold the failed first pressure calculation and test all stages and drying separately.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retain the corrected harmonic diagnostic. Withhold the failed first pressure calculation and test all stages and drying separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_zeeland_20261229/zeeland-wave-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_dutch_20261229/zeeland.md",
+      "label": "Previous component and gate checks"
+    },
+    {
+      "path": "tools/validation/bay_dutch_20261229/replay-inputs.json",
+      "label": "Component geometry and development observations"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_zeeland_20261229/README.md"
+    },
+    {
+      "label": "Principal lunar tide and pressure response",
+      "path": "tools/validation/bay_zeeland_20261229/tides.md"
+    },
+    {
+      "label": "Initial momentum and volume equations",
+      "path": "tools/validation/bay_zeeland_20261229/wave-design.md"
+    },
+    {
+      "label": "Audit failure and correction",
+      "path": "tools/validation/bay_zeeland_20261229/wave-correction.md"
+    },
+    {
+      "label": "wave-first.json",
+      "path": "tools/validation/bay_zeeland_20261229/wave-first.json"
+    },
+    {
+      "label": "Two grid sizes, two tide fits and complete conservation checks",
+      "path": "tools/validation/bay_zeeland_20261229/harmonic-comparison.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_zeeland_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_zeeland_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_zeeland_20261229/checks.txt"
+    }
+  ]
+}

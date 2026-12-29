@@ -1,0 +1,120 @@
+{
+  "id": "survey-identity-location-20261229",
+  "title": "Does the map point identify the measured section?",
+  "date": "2026-12-29",
+  "phase": "Field survey identity",
+  "status": "completed",
+  "summary": "All 30 reporting stations have fixed map pins but changing survey offsets.",
+  "question": "A station reference may be geographically precise but crews can survey different sections at different flows. Can field metadata establish how frequently the measured cross section changes?",
+  "method": [
+    "Compare point-coordinate uniqueness and distance against signed along-stream offsets, using a geodesic approximation only for separation, never to invent a bearing. Preserve nonunique and unresolved directions. Count methods, locations and changes within a station. For the active river chain compare the largest known offsets with the nearest registered gauge gap. Distinguish a measurement path from a fixed station marker and avoid publishing coordinates for unsupported locations."
+  ],
+  "measured": [
+    "Require directional, stable metadata and mapped profile evidence before claiming a single observation describes the same hydraulic section. Sensitivity by distance alone cannot identify a bad gauge."
+  ],
+  "results": [
+    "Of 1,627 consecutive observations at distinct times with signed offsets, 253 shift over 100 m and 212 cross the station marker.",
+    "Newman includes an upstream offset of 1,219 m against a registered gauge interval of 382 m. Wheatland spans 457 m. A Stanislaus record reports a downstream offset of 79,248 m."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research using the existing 2017–24 field-channel archive only. All of these dates were already used in prior channel-shape experiments. They are development and diagnostic evidence, even with a chronological fit. No new requests, 2025 rows, protected evaluations, production edits or forecast claims. The field visit time is separate from archive revision or publication time. Later location or channel metadata may describe an outcome but must not enter a predictive estimate.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses. Follow the offline instructions, then run python -B verify_identity.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The station marker is not a measured section bearing. A crew's offset can be larger than the modeled gap to another gauge. Large values need independent checks.",
+  "prediction": "The metadata are retrospective evidence about representativeness. No location has been reassigned.",
+  "decision": "Inspect dated imagery for the separate suspect locations and preserve all ambiguous offsets. Require additional sources before moving profiles.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_identity_20261229/location-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_location.py",
+      "label": "id_location.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/locations.json",
+      "label": "locations.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sources.py",
+      "label": "id_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_lock.py",
+      "label": "id_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/verify_identity.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "survey-identity-clock-20261229",
+  "title": "Can a historical reconstruction accidentally combine channels from different times?",
+  "date": "2026-12-29",
+  "phase": "Field survey identity",
+  "status": "completed",
+  "summary": "A visit can span five hours. Even a one-minute window can merge several measurements.",
+  "question": "A field crew can collect several readings in one visit. Is an averaging window or a field visit a defensible unit for a time-dependent flow?",
+  "method": [
+    "Measure time span and sign changes at one visit and one measurement number. Count observations sharing a timestamp across visits, and visits crossing UTC day, month or annual cutoffs. Stress 1, 5, 15, 60 and 120 minute partitions. Separate Freeport, Yolo Bypass and Wheatland. Contrast a proposed identity that keeps every feature ID with an order-agnostic multiset of measurement metadata, in original and reversed response order."
+  ],
+  "measured": [
+    "Require identical full input recovery under reversal. Never use a later row before its observation time. Report excluded spanning visits at cutoffs and avoid assuming time coincidence alone means either repetition or parallel flow."
+  ],
+  "results": [
+    "Of 195 visits with multiple rows, 176 span different times, with a median of 42.27 minutes and maximum of 302.15 minutes among those 176. Two visits include both flow signs. Four cross a UTC day and none cross an annual fit cutoff.",
+    "One-minute groups merge distinct measurements nine times and distinct visits eight times. Sixty-minute groups merge measurements 142 times. Both identity fingerprints survive reverse ingestion."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research using the existing 2017–24 field-channel archive only. All of these dates were already used in prior channel-shape experiments. They are development and diagnostic evidence, even with a chronological fit. No new requests, 2025 rows, protected evaluations, production edits or forecast claims. The field visit time is separate from archive revision or publication time. Later location or channel metadata may describe an outcome but must not enter a predictive estimate.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses. Follow the offline instructions, then run python -B verify_identity.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Several readings in one visit can resolve a varying tide or river. Treating the full visit as one moment loses temporal structure.",
+  "prediction": "The event and visit times constrain later scoring but give no direct forecast measure.",
+  "decision": "Retain the exact time and measurement number alongside the visit. Reject arbitrary coalescing windows for time-dependent flow.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_identity_20261229/clock-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_keys.py",
+      "label": "id_keys.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/clocks.json",
+      "label": "clocks.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/identity.json",
+      "label": "identity.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sources.py",
+      "label": "id_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_lock.py",
+      "label": "id_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/verify_identity.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

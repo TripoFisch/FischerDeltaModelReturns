@@ -1,0 +1,89 @@
+{
+  "id": "montezuma-chadbourne-section-20261229",
+  "title": "Can the existing channel volume supply both Chadbourne paths?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The archived section already contains enough width for both visible arms. At the middle test level, allocating about 37% to the southern path preserves total water and gives a small frictional difference.",
+  "results": [
+    "Both geometries have the same 114 section rows and a single 1,303.02 m interval between nodes 390 and 388. The identified division and rejoin are approximately 267 and 959 m into that interval. No new junction stage or internal gauge is available. Existing withdrawal and return terms are attached to the nodes.",
+    "At +1 m the existing midpoint is 33.56 m wide against 29.57 m for the combined photo-based arms. Across +0.5 to +1.5 m the midpoint exceeds the paired estimates by 8.5%, 13.5% and 21.4%. The southern share ranges from 33.5% to 38.3%.",
+    "With the central width split the combined static widths, areas and volumes agree with the original within 3 × 10⁻¹⁶ relative to the maxima. The symmetric split reproduces the original conveyance. Accounting for the 58.24 m shorter branch increases total steady midpoint conveyance by 0.85%.",
+    "The additional-bank alternative reduces conveyance by 5.71% at +1 m, but its banks may already be counted. The curvature alternative reduces it by 6.74%, but the southern proxy varies by 32.6% across response lengths. Neither clears the geometry conditions."
+  ],
+  "physics": "Two end points and one midpoint support an equivalent parallel path, with both arms sharing the original hydraulic length and the shorter path reducing frictional distance only. This cannot reproduce actual junction pressure or transit times.",
+  "prediction": "No dynamic forecast, stage fit or salinity score was used. The closure check concerns stationary cross sections.",
+  "decision": "Advance only the symmetric control and the shorter frictional route, including the prior width brackets. Keep the bank and curve costs out of the replay. Require a dynamic control for mass, geometry and numerical equivalence before judging station results.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "All static width, area and volume checks passed. Retain the symmetric control and shorter friction length only."
+    }
+  ],
+  "question": "Do the hydraulic sections and surveyed widths support a mass-conserving parallel route with different resistance?",
+  "method": [
+    "Check both archived static section sets. Partition the existing section at every elevation. Compare an exact split control, shorter frictional length, additional banks and curved routes."
+  ],
+  "measured": [
+    "Top width, area and volume closure, frictional length, equivalent conveyance, geometry sensitivity and unresolved junction details."
+  ],
+  "limitations": [
+    "The photographs do not establish the submerged depths. Equal hydraulic lengths conserve volume and do not shorten wave travel time."
+  ],
+  "reproduction": [
+    "Run python -Bu chadbourne_section.py with the two frozen static geometry files and signed survey evidence in the research environment. Compare the three section positions before considering any modeled response."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-section-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Source geometry",
+      "path": "tools/validation/bay_montezuma_20261229/axis-evidence.json"
+    },
+    {
+      "label": "Aerial and terrain evidence",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne.md"
+    },
+    {
+      "label": "Section locations",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-paths.json"
+    },
+    {
+      "label": "Paired widths",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-support.json"
+    },
+    {
+      "label": "History calculation",
+      "path": "tools/validation/bay_montezuma_20261229/bend_memory.py"
+    },
+    {
+      "label": "Static closure and source checks",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne_section.py"
+    },
+    {
+      "label": "Sections, control flags and all partitions",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-section.json"
+    }
+  ]
+}

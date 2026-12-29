@@ -1,0 +1,136 @@
+{
+  "id": "survey-identity-weights-20261229",
+  "title": "Would giving each field visit equal influence improve the fitted law?",
+  "date": "2026-12-29",
+  "phase": "Field survey identity",
+  "status": "completed",
+  "summary": "Balancing visits improves the second year's area error while worsening the first year's and typical errors.",
+  "question": "Rows at a shared visit are correlated. Can each visit supply the same amount of training evidence while preserving signs, exact times and changing flow?",
+  "method": [
+    "Use the original power-law geometry on unique complete measurements only, then fit a two-column log-area and log-width least-squares response weighted by the inverse of visit count. Compare with unweighted single laws and a shared breakpoint inherited from the original unique-measurement control. Analytically show repeated row copies do not change the visit-weighted fit for a single-observation visit. Add an alternative centered log-flow and log-section estimate within each visit as a diagnostic. Do not sum discharges recorded at different times."
+  ],
+  "measured": [
+    "For a prospective candidate require lower station-balanced RMS log errors and median absolute percentage errors for area, width and mean depth in both 2023 and 2024 at matched observations, no station over 5 percent worse, and a paired site interval excluding zero. Discharge and station metadata must be available at the historical origin. Preserve unsupported cases, reverse flow, duplicate and ambiguous visits and any adverse changes. These data are development only. No production change."
+  ],
+  "results": [
+    "On the common single-channel sample, area log error changed from 0.2969 to 0.3046 in 2023 and from 0.3617 to 0.3482 in 2024. The median station error rose from 12.90% to 15.81% and 12.33% to 14.59%.",
+    "A shared breakpoint gave 0.3054 and 0.3686. Visit centering gave 0.3046 and 0.3482. Replicating an isolated visit changed its weighted synthetic fit by less than 1e−15."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research using the existing 2017–24 field-channel archive only. All of these dates were already used in prior channel-shape experiments. They are development and diagnostic evidence, even with a chronological fit. No new requests, 2025 rows, protected evaluations, production edits or forecast claims. The field visit time is separate from archive revision or publication time. Later location or channel metadata may describe an outcome but must not enter a predictive estimate.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses. Follow the offline instructions, then run python -B verify_identity.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Removing the disproportionate influence of repeated readings is a useful control, but distinct times can carry real information within a tide.",
+  "prediction": "The alternatives fail to improve area and depth consistently across both years.",
+  "decision": "Keep visit-weighted scoring as a sensitivity. Reject these replacement fits.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_identity_20261229/weights-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sections.py",
+      "label": "id_sections.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_compare.py",
+      "label": "id_compare.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_smoke.py",
+      "label": "id_smoke.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/comparison-2023.json",
+      "label": "comparison-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/comparison-2024.json",
+      "label": "comparison-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sources.py",
+      "label": "id_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_lock.py",
+      "label": "id_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/verify_identity.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

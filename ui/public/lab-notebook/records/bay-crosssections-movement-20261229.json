@@ -1,0 +1,136 @@
+{
+  "id": "bay-crosssections-movement-20261229",
+  "title": "Would more recent surveys represent migrated banks better than a long-term fit?",
+  "date": "2026-12-29",
+  "phase": "Field hydraulics",
+  "status": "completed",
+  "summary": "One-year age weighting won development but failed on the 2023 sections.",
+  "question": "Sediment, relocation or vegetation can change geometry over years. Does modest age weighting or season conditioning improve the estimate when measurements are scarce?",
+  "method": [
+    "Compare the single-power model to age-weighted estimates at the fixed training cutoff with half lives 365 and 730 days, using every training measurement. Separately add a smooth sine and cosine seasonal residual to area and width with ridge penalty 10, applying only the known target date. Report effective training size, raw and year-specific losses. No use of the subsequent observation date to update through an unverified survey."
+  ],
+  "measured": [
+    "Compare the identical measured sites and visits. Preserve unavailable fits, reverse and zero flows, conflicting visits, season, extremes outside calibration and method sensitivity separately. Require lower site-balanced RMS logarithmic and median absolute relative errors for area, depth and bulk velocity in both later years, no width regression, no site or extreme-flow regression over 5%, physically admissible response and grouped uncertainty excluding zero. A score requiring later field information is diagnostic only. No production change."
+  ],
+  "results": [
+    "The development objective was 0.310 for 365-day weighting, 0.321 for 730 days and 0.342 for production. Once refitted through 2022, the one-year version raised 2023 area log error to 0.347 from 0.300.",
+    "The same model improved 2024 to 0.349 from 0.362. Two-year weighting gave 0.312 and 0.338. A seasonal adjustment gave 0.304 and 0.353. The fitted date response cannot establish bank movement."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 field geometry research using only 2017 through 2024 USGS channel measurements from registered Bay watershed shape sites. No 2025, other pre-existing sealed forecasts, in-flight experiment scores or live systems. Earlier 2017–20 measurements support development fits with 2021–22 comparisons. Refit once through 2022 and freeze for the 2023 and 2024 survey checks. Hold years separate. Development source schemas and isolated earlier operating contexts may have been seen in other experiments. All inputs are retrospectively revised observations indexed by field time. A hydraulic reconstruction at measured flow cannot claim issued forecast skill, independent discharge prediction or a production change.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived survey responses. Follow the offline instructions, then run python -B verify_surveys.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Recent observations could capture a moved channel. They can also overweight a period with unusual flow or one survey method.",
+  "prediction": "None passed both years. The 2023 losses remained after restricting the sample to unique visits.",
+  "decision": "Reject the common age or seasonal correction. Test physical change and sampling separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_channel_surveys_20261229/movement-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_models.py",
+      "label": "sv_models.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/choice.json",
+      "label": "choice.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/fits-stored-test.json",
+      "label": "fits-stored-test.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/registry.json",
+      "label": "registry.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_sources.py",
+      "label": "sv_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_lock.py",
+      "label": "sv_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/verify_surveys.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

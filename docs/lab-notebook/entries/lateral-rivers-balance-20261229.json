@@ -1,0 +1,128 @@
+{
+  "id": "lateral-rivers-balance-20261229",
+  "title": "Can a lateral velocity calculation conserve momentum and dissipate energy?",
+  "date": "2026-12-29",
+  "phase": "Cross-section flow",
+  "status": "completed",
+  "summary": "Velocity shear conserved the sectional force balance and dissipated energy in all tested cases.",
+  "question": "Could resolved shear across the section replace the preceding fitted interaction constant, especially where a rough shelf touches a faster deep core?",
+  "method": [
+    "Use a finite volume balance of gravitational driving, wall drag and lateral stress at common stage. Test the velocity-gradient formulation inspired by Wark equation 4.3 with fixed nondimensional lateral eddy viscosity 0.16 and stress depth based on the shared wet face. Compare zero lateral transfer, 0.04 and 0.64. Enforce equal and opposite interior stress. Check mirrored and uniform sections, isolated pools, positive flow, residual and nonnegative dissipation. Include stress at a submerged vertical step separately from the bed beneath the deeper cell."
+  ],
+  "measured": [
+    "Require a maximum integrated normalized momentum imbalance below one in a million, no speed reversal with positive slope, no cross-dry flux and no net creation of energy by velocity-gradient shear. Retain solver failures."
+  ],
+  "results": [
+    "At the registered 0.16 coefficient, the largest normalized residual across tested grids was below one part per billion in both the 304 development cases and 127 measured field pairs. No laboratory or field solution produced negative net shear dissipation.",
+    "The hydraulic controls reproduced all 18 earlier laboratory-section flow calculations. Synthetic tests checked an isolated valley, uniform water depth, positive flow, reflection and a shifted elevation datum."
+  ],
+  "limitations": [
+    "Retrospective field and laboratory hydraulics from Wark's 1993 public Glasgow thesis. Only source metadata and a few example measurement fragments were inspected before registration. The earlier Wallingford, Myers and Newcastle laboratory trials are development evidence. Their published measurements are reused openly as such. British field rating curves are a separate cross-site transfer test without chronological claims. The author's roughness choices and stage-discharge values can be dependent. No 2025 or protected Bay periods, production edits or new observations of live rivers.",
+    "Isolated hydraulic research with measured boundary data. No forecast skill or production change follows."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived published thesis and source receipt. Follow the offline instructions, then run python -B verify_lateral.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Equal and opposite shear forces preserve momentum. With a velocity gradient they also oppose relative motion across each wet interface.",
+  "prediction": "Passing this test did not solve the laboratory mesh sensitivity or establish a gain in the British field comparisons.",
+  "decision": "Retain the velocity formulation as a research reference. Keep its promotion blocked by the resolution and transfer tests.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_lateral_rivers_20261229/balance-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_momentum.py",
+      "label": "lt_momentum.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_invariants.py",
+      "label": "lt_invariants.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/invariants.json",
+      "label": "invariants.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/calibrations.json",
+      "label": "calibrations.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/checks-development.json",
+      "label": "checks-development.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/checks-field.json",
+      "label": "checks-field.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_sources.py",
+      "label": "lt_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_lock.py",
+      "label": "lt_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/verify_lateral.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

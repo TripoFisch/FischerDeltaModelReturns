@@ -1,0 +1,116 @@
+{
+  "id": "lateral-rivers-cells-20261229",
+  "title": "Can a strip solver exactly represent a surveyed channel?",
+  "date": "2026-12-29",
+  "phase": "Cross-section flow",
+  "status": "completed",
+  "summary": "The new lateral grid reproduced measured-section geometry without creating a path through dry ground.",
+  "question": "Wetted area, width and wall length control depth, drag and exchange. Does a clipped cross-section grid capture them together?",
+  "method": [
+    "Form contiguous submerged strips from each ordered survey polyline. Clip sloping beds at the water line. Preserve vertical walls and steps, disconnected wet strips and ridges. Split at registered zone edges. Compare exact volume, surface width and wetted perimeter against independent analytic simple sections and the previous development geometries. Test zero and barely flooded benches, dry ridges, vertical walls and mirror images."
+  ],
+  "measured": [
+    "Require positive dimensions on each wet cell, no interior dry connection, no double-counted vertical face and better than one part per million agreement in area, width and wetted perimeter on the analytic checks. Track every unsupported or open section."
+  ],
+  "results": [
+    "Across 18 laboratory sections the clipped strip geometry matched the independent area, water width and wetted perimeter calculations to within one billionth in their dimensional units.",
+    "An isolated test valley contributed no core flow until the level passed its dividing ridge. At water depth 0.25 metre, connected area was 0.25 square metre against 1.00 if both independent pools were counted. Equality checks included a barely flooded shelf and a vertical step."
+  ],
+  "limitations": [
+    "Retrospective field and laboratory hydraulics from Wark's 1993 public Glasgow thesis. Only source metadata and a few example measurement fragments were inspected before registration. The earlier Wallingford, Myers and Newcastle laboratory trials are development evidence. Their published measurements are reused openly as such. British field rating curves are a separate cross-site transfer test without chronological claims. The author's roughness choices and stage-discharge values can be dependent. No 2025 or protected Bay periods, production edits or new observations of live rivers.",
+    "Isolated hydraulic research with measured boundary data. No forecast skill or production change follows."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived published thesis and source receipt. Follow the offline instructions, then run python -B verify_lateral.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A boundary that carries no flow still matters for wetted perimeter. Water touching at one dry point cannot exchange momentum across it.",
+  "prediction": "Geometry invariants establish numerical consistency. They do not measure river forecast skill.",
+  "decision": "Retain the ordered profile and shoreline tests for subsequent research.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_lateral_rivers_20261229/cells-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_profiles.py",
+      "label": "lt_profiles.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_invariants.py",
+      "label": "lt_invariants.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/invariants.json",
+      "label": "invariants.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_sources.py",
+      "label": "lt_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/lt_lock.py",
+      "label": "lt_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_lateral_rivers_20261229/verify_lateral.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

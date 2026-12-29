@@ -1,0 +1,5438 @@
+{
+  "aug19": {
+    "curvezero": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4861454582863.415,
+          "mass_end": 5385953869037.638,
+          "in": 90350312421237.1,
+          "out": 89825813183931.9,
+          "unaccounted": 48869.03125,
+          "substeps_most": 16
+        },
+        "residual": 1.0052347587955036e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "6db3feacf3bd5d8809b526bd8f1dfa98adbffed944a622e95bf9db0cbec416a1"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "f71d95c751bd307f5cef5cde4c95456eec2949e703bf31c9621783bab7a437ad"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curveinverse": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "d9ed124255959199f12bec000fedbdc3636ca03120661968b34561f4b566aa66",
+        "balance": 2.000939813699592e-16,
+        "increment": -1483711288.2646446,
+        "analysis_mass": 4859970871575.151,
+        "updated": 6185,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4859970871575.151,
+          "mass_end": 5385064273524.548,
+          "in": 90350312421237.1,
+          "out": 89825219068129.53,
+          "unaccounted": 48841.828125,
+          "substeps_most": 16
+        },
+        "residual": 1.0049819107078313e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "d5755b0a6ff01d7d95cac77059ad7f27478e53da4168cd145b64d91180f71ab0"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "89d7f13e6559e66619e9c7a82109fbf47c206bb7493ae550f4dfe88fe3884f81"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvelevelmean": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "f3b3ce84043e8d35c085ad29f022944e65e828a2efed8be3d2af46d82a59a5a2",
+        "balance": 8.248972467261554e-17,
+        "increment": -1242594771.6644635,
+        "analysis_mass": 4860211988091.751,
+        "updated": 6185,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4860211988091.751,
+          "mass_end": 5385069330937.229,
+          "in": 90350312421237.1,
+          "out": 89825455127239.5,
+          "unaccounted": 48847.890625,
+          "substeps_most": 16
+        },
+        "residual": 1.005056790623221e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "2fce0a118e626184cc28e089bdc3991d1d0ae3dd8be26648fbef52777622a359"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "08bbba5b4be7320023a370d7b0cc0f3090966dc689aff9f106663a786afa9693"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepenhalf": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "59c0f9ad0e98b554f4e2876f8a7091010478c25d72555a756dc097981a3a6f4e",
+        "balance": 8.651122135701178e-17,
+        "increment": -2937547204.2299128,
+        "analysis_mass": 4858517035659.186,
+        "updated": 6185,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4858517035659.186,
+          "mass_end": 5384199718582.009,
+          "in": 90350312421237.1,
+          "out": 89824629787134.84,
+          "unaccounted": 48820.578125,
+          "substeps_most": 16
+        },
+        "residual": 1.0048452597095031e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "88301a73120101fc4b05a2faa1e066ded7ca5329ad1413dd369f37b8a98d40ac"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "da55e634878e8eff9ba37a7ef0f8de5f94d682012d6ce6e157ef84ece9fbec0c"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinweek": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "93fded49a613ded6bff7dcbbf7ac2c5c3b9d3db59724461c0aae28e9859217e2",
+        "balance": 1.004393318249207e-16,
+        "increment": 18306141686.084473,
+        "analysis_mass": 4879760724549.5,
+        "updated": 6185,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4879760724549.5,
+          "mass_end": 5395925870750.8125,
+          "in": 90350312421237.1,
+          "out": 89834147324108.94,
+          "unaccounted": 49073.15625,
+          "substeps_most": 16
+        },
+        "residual": 1.0056467728657012e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "7fe2251a369aaa94de1499fa92b12f199bc2542bb079c4ef2d4b9e518ea9e284"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "a03dbc0342516a4031bc4e43fe26706ab56dcf51a68c2fadacf2cdf763122303"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinhalf": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "8eb0d7b86d16c490ee351c7cdc7ac90fb99529b1305268f98537bd0bf6969074",
+        "balance": 2.5070598842236064e-16,
+        "increment": 8411215198.909914,
+        "analysis_mass": 4869865798062.326,
+        "updated": 6185,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4869865798062.326,
+          "mass_end": 5390495290698.394,
+          "in": 90350312421237.1,
+          "out": 89829682977560.9,
+          "unaccounted": 48959.875,
+          "substeps_most": 16
+        },
+        "residual": 1.0053639469794153e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "1ff4bc84287112cf6e9627adad2c88d646d53edd9758822f690b724baca613dc"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "b5550d4b64abdfdc85820859f3a57c914878fc97ec5f977bdc705494a216dbc0"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinpart": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "7a7669c0dc91fa058f1a7113f6e549aded34f6452f0797baa892abbee963d948",
+        "balance": 1.7498414841372904e-16,
+        "increment": 13358678442.497196,
+        "analysis_mass": 4874813261305.913,
+        "updated": 6185,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4874813261305.913,
+          "mass_end": 5393210245376.198,
+          "in": 90350312421237.1,
+          "out": 89831915486182.22,
+          "unaccounted": 49015.40625,
+          "substeps_most": 16
+        },
+        "residual": 1.0054827461610143e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "edf60266775a1d824b33fdf2b5219b6a8b438a561ad8821b4e7f7e8027a69e39"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "24f6832e5ad6856750c492e8d01941fcf0498eec511addc3ffd4dd5c63f6357a"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinmed": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "f03e681396e58ddfe71649134659e36619034d0bf85e1e85c453babfc07bf9a9",
+        "balance": 2.020556870696647e-16,
+        "increment": 16447060279.946283,
+        "analysis_mass": 4877901643143.362,
+        "updated": 6185,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4877901643143.362,
+          "mass_end": 5394911684516.795,
+          "in": 90350312421237.1,
+          "out": 89833302428915.0,
+          "unaccounted": 49051.34375,
+          "substeps_most": 16
+        },
+        "residual": 1.0055828784278414e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "aff8590769999783edef29f6127c4c5c46f17a35ad0c650ed6f1609a7b321bae"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "f18071c1ee6c944cedd1bd6a574945498fb6ebf874e62084058ac2ab68ff812c"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepathmix": {
+      "trial": {
+        "shared": "aug19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "01865907e645076b079d86f65b479478bd1143d95d454df8e2039696851fe8e0",
+        "balance": 2.1068719214836882e-16,
+        "increment": 10170467523.12007,
+        "analysis_mass": 4871625050386.536,
+        "updated": 6185,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 4871625050386.536,
+          "mass_end": 5391345941410.916,
+          "in": 90350312421237.1,
+          "out": 89830591579203.4,
+          "unaccounted": 48990.6875,
+          "substeps_most": 16
+        },
+        "residual": 1.0056333768156658e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "22aca75d77f65fd7f9e05452ea46dddce65ae8c3f4651fe3b67d50cedb279b71"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "a56a353e0029f438967abc6ed73d12b5c8d624852d2bab6ffd7f7a94619335b8"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "95f6aef108035d3baaa125188dee95c60a682319daa6d1bb2d5961779693213c"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "a0143f76d558af94ebea3007c8a04d1f29469d89fea2ae62406d482ea2111ee2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "92ec5822b4919cfa03b571783c4dd969d5b166c12d770b5fcc3fd65d09191ce9"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "a7c2fb3b13bff1bc3ec910340d09f6593735fe9acd4ab373df5204fed62a4746"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "31a7e41a799db295690ba12a4c088183e66637b7feb556e9a7dd2b93c3fad06d"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "9a3d0181877932655086f8bd2d49c64c880f107c01098c1a8ff6d51373a915df"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "e351e92cb76215fb2ed4da977c6a640bf2b167d88d224c11e92e915c75287fbd"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "sep03": {
+    "curvezero": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 5998932719375.57,
+          "mass_end": 7398282560075.936,
+          "in": 112591413324392.88,
+          "out": 111192063604627.5,
+          "unaccounted": 120934.984375,
+          "substeps_most": 15
+        },
+        "residual": 2.0159416688305206e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "e080c4e0c13f7d48b586b2604b99bdc0099ed3a310a8aebe0d335282e0ffd143"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "35ee1954da0eb5989529ff1a3980a610d47e4423b90cb0a5191125289b97f43b"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curveinverse": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "02e130706b89682d3d659a00da627d20ca957dc6249a64490d47df03a23d9946",
+        "balance": 1.365586640348652e-16,
+        "increment": -4384145908.973475,
+        "analysis_mass": 5994548573466.598,
+        "updated": 6223,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 5994548573466.598,
+          "mass_end": 7396438833218.822,
+          "in": 112591413324392.88,
+          "out": 111189523185583.97,
+          "unaccounted": 120943.3125,
+          "substeps_most": 15
+        },
+        "residual": 2.0175549671133867e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "e84f6690cb81ef185113c30309f193530deca97bc1cb6610f5775f3ae93f083b"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "32537df2a8217a3e41723de3d5c6061894416fb8b3f18e74a2433597e8cf810c"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvelevelmean": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "4fb07d1650130191cfd3e9f2f9b29dd6f812982b2e26e2a1e4e31b15c87a4af0",
+        "balance": 1.112817983986096e-18,
+        "increment": -4360876927.492194,
+        "analysis_mass": 5994571842448.078,
+        "updated": 6224,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 5994571842448.078,
+          "mass_end": 7396397768825.956,
+          "in": 112591413324392.88,
+          "out": 111189587518959.53,
+          "unaccounted": 120944.53125,
+          "substeps_most": 15
+        },
+        "residual": 2.017567466513311e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "938cddb09ba4f7d843481a55ab0d29a2e624bb2fe127caf907de4fec0bcd2b41"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "6b4265bbba0a50cd385b664e81455ef615fc6aa632484c5d06b7774a28811286"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepenhalf": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "42aa48d042fb8d161eaf2358e8699783e9d677a22b341483635d1d03cc61d374",
+        "balance": 1.2717919816983952e-16,
+        "increment": -8635900005.19162,
+        "analysis_mass": 5990296819370.378,
+        "updated": 6223,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 5990296819370.378,
+          "mass_end": 7394648210445.786,
+          "in": 112591413324392.88,
+          "out": 111187062054268.66,
+          "unaccounted": 120951.1875,
+          "substeps_most": 15
+        },
+        "residual": 2.0191184368175068e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "2fe1fb37985c52f80b8df21d34794843e1915a3da4b118450f9bf89042e50b8b"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "d593460983c1804269a2ef9ee32ff9bf4327f026175a242adeeae5cec84ba2a1"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinweek": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "b33ed3ebb7a8f1682932cb7227a06a7b1d20a02e275b81d0aaecb098bfafbcd3",
+        "balance": 1.4498428591361707e-16,
+        "increment": 10160826630.053818,
+        "analysis_mass": 6009093546005.625,
+        "updated": 6223,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 6009093546005.625,
+          "mass_end": 7404892613119.539,
+          "in": 112591413324392.88,
+          "out": 111195614378244.28,
+          "unaccounted": 120965.3125,
+          "substeps_most": 15
+        },
+        "residual": 2.0130375999955646e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "56d70f63dc2f3c16ca583e11afbae12700dd16f031513b93134cf2e2382319e3"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "79fb02c34a798b0a1a9fe3c721e9157f6ee2e251d79559de041d6cb7eafa9ff6"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinhalf": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "e859c9a2bfac96601399700a98634ce9b711caf7868b5824cd49d6132ee28f2a",
+        "balance": 2.2176872680865766e-17,
+        "increment": 2888340360.540172,
+        "analysis_mass": 6001821059736.11,
+        "updated": 6223,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 6001821059736.11,
+          "mass_end": 7400666513022.877,
+          "in": 112591413324392.88,
+          "out": 111192567992057.19,
+          "unaccounted": 120951.078125,
+          "substeps_most": 15
+        },
+        "residual": 2.0152396567837363e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "3be53e3326f909d5e93fba24bebdf2e90d481d052408918ea32208fa788e06b0"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "79684d17c60b314bddec90525385ebbedf4cf95c9bf34e5311d702364c262612"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinpart": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "9114d742a103cd3d460a648b68a0a8f4068b97a8b633bf893ee82283768d8911",
+        "balance": 3.0554802360303947e-16,
+        "increment": 6524583495.296995,
+        "analysis_mass": 6005457302870.869,
+        "updated": 6223,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 6005457302870.869,
+          "mass_end": 7402779890248.416,
+          "in": 112591413324392.88,
+          "out": 111194090857972.12,
+          "unaccounted": 120956.796875,
+          "substeps_most": 15
+        },
+        "residual": 2.0141146756164164e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "74dafa5daba8a4e9f80bc7a084e99ae2a3fe6c4a7d618e01d6e7ad056cd46566"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "68c3d9981943f81db9f62115f72a4f25d787ac8575131a72d7e746a820d62a6b"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinmed": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "14b12f2c1efbac7f9b25f65e18ea301304183d8fdfc85a3a9d649fbbc2a0a907",
+        "balance": 2.956916357448769e-17,
+        "increment": 9637715923.82342,
+        "analysis_mass": 6008570435299.394,
+        "updated": 6223,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 6008570435299.394,
+          "mass_end": 7404503267489.176,
+          "in": 112591413324392.88,
+          "out": 111195480613170.88,
+          "unaccounted": 120967.78125,
+          "substeps_most": 15
+        },
+        "residual": 2.0132539437223466e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "cdbceff132de71d6339f2ece0487910484d2690e29551f99f8e14a18f23d21e1"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "8a509662146ff231a6539246d91176b60d4a5765630a8ee7dcb31bfb5af716c0"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepathmix": {
+      "trial": {
+        "shared": "sep03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "4bb6443e5688133230f0db3a0e8ff38232c26a0bfa0e9d315aea1e744ef6ba9a",
+        "balance": 8.10767388332727e-18,
+        "increment": 4773067456.2206545,
+        "analysis_mass": 6003705786831.791,
+        "updated": 6223,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 6003705786831.791,
+          "mass_end": 7401627184463.608,
+          "in": 112591413324392.88,
+          "out": 111193492047723.94,
+          "unaccounted": 120962.875,
+          "substeps_most": 15
+        },
+        "residual": 2.0148035112798753e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "7fb0281743da39597a50e8a9b0e5411ac78fdc6105c82a94e6802abbac8d461c"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "ee6c41534c41544f1fd66426a5a002204230c78684f3b18c34c6d40befb70a7b"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "30414027c02ede89d36fda6b743fd9240fc8207763599892693957994afa3fb5"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "8affd4dca0dfda1d4cd431ab31ee4ff1e668c2434143e3a738f5827d8176d3ab"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "d4b2b7f76e11a1f6ccc9c37711518949a9cb920d51532e82bf22c20ab262a5df"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "4e8e729a8d31379809ca37435c48de401a314b074b5a17c140b9f45364f0e7d4"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5045947c1a7e0c44bf1c72e57a6efb0dd9b22f1d7b77bd6687382825559b41e1"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f5cae8a70921a86e21eb092735a44639e04d3fd4fcd166b1abb274411cd00538"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "cda1eb7268ef7086d28718e4ae7f4213d85684a939205ed08e63cfb8a80f595c"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "oct03": {
+    "curvezero": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9727565391501.617,
+          "mass_end": 9350605760257.37,
+          "in": 132496843046477.1,
+          "out": 132873802586236.3,
+          "unaccounted": -91485.046875,
+          "substeps_most": 15
+        },
+        "residual": 9.404721859276826e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "8a083ff91845d0aff0ea3fb78f587f388044305cb21692961bd0169e5dd9c506"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "3ebd91ac156924612c8b443724b246bbd7c080319143b6c6f11e97cd6f960a1f"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curveinverse": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "3720a45849e5f4624a6fbe29fc1ec492f1568a28732abc4c8027149a8432d270",
+        "balance": 8.509727494238324e-17,
+        "increment": -3403789647.2293434,
+        "analysis_mass": 9724161601854.389,
+        "updated": 6186,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9724161601854.389,
+          "mass_end": 9348368525385.607,
+          "in": 132496843046477.1,
+          "out": 132872636031480.55,
+          "unaccounted": -91465.328125,
+          "substeps_most": 15
+        },
+        "residual": 9.405986024292073e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "ed8800742942d66ad5e39b0fff6b7f02e7a96e0385bcbb8b0395e8769cb43020"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "cff6adfaa8b435b4b5f1e44276b263716ce365058da2547cb97457a3fb8a7b78"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvelevelmean": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "c557a25607112f88538c23aa13e24e72e01c82162b55bc60bbdbd185c95b3b1a",
+        "balance": 1.4990061450104145e-16,
+        "increment": -2910458578.3198175,
+        "analysis_mass": 9724654932923.299,
+        "updated": 6186,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9724654932923.299,
+          "mass_end": 9348344376625.504,
+          "in": 132496843046477.1,
+          "out": 132873153511321.55,
+          "unaccounted": -91453.34375,
+          "substeps_most": 15
+        },
+        "residual": 9.404276489069056e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "ae8393584343a680945b4a6bf0d00655f8598954833a50868d2a97704b0d33f1"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "16057f3c8370dc492bc3721de1849d8208d77f02bdc5a07021c2be94a262c65d"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepenhalf": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "1418ad93541c8ba28c6ec8cc6d4c4b5cc2860ad5a3f314f489fdf4b469aa8cee",
+        "balance": 3.2548727282109717e-17,
+        "increment": -6709112387.008129,
+        "analysis_mass": 9720856279114.61,
+        "updated": 6186,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9720856279114.61,
+          "mass_end": 9346196117388.879,
+          "in": 132496843046477.1,
+          "out": 132871503116753.27,
+          "unaccounted": -91449.5625,
+          "substeps_most": 15
+        },
+        "residual": 9.407562448637433e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "295d00596de88519165af0d1303d24e88d8d942092e5a18393977e0034f15c7c"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "931341dadcafd6c6b3b239931f705be17a204cc295b8378bdaa855113954ef21"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinweek": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "d5efd777db84c29533db46057fb5734fc0acdbd4dd2e76e0ac4bfba1598f754e",
+        "balance": 3.117619058949063e-17,
+        "increment": 14065593518.114931,
+        "analysis_mass": 9741630985019.732,
+        "updated": 6186,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9741630985019.732,
+          "mass_end": 9354012507184.27,
+          "in": 132496843046477.1,
+          "out": 132884461432692.42,
+          "unaccounted": -91620.140625,
+          "substeps_most": 15
+        },
+        "residual": 9.405010389521998e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "ce1dd24ce2f00db9d5c7c0058b0672e7c47e2ddd36259a3ca78b6c3e087341f8"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "153b946b12ee14ee1e12dba78dc6bd9e418966d58c3963c7675818331b386e3a"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinhalf": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "cdedeb1c985a52029a8c7e5e9f3bb9e467945a8bedca58a1d3003a80e7a33f6f",
+        "balance": 2.5891924322907157e-16,
+        "increment": 5330901935.442794,
+        "analysis_mass": 9732896293437.062,
+        "updated": 6186,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9732896293437.062,
+          "mass_end": 9351189691041.395,
+          "in": 132496843046477.1,
+          "out": 132878549557329.39,
+          "unaccounted": -91543.375,
+          "substeps_most": 15
+        },
+        "residual": 9.405563589712563e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "2ca814331ef74ca5c012f1289b9f774a2e59448d71311f4f34a40a64a9f3e52d"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "29fb0d811c5314491cde867140d963c90056a0da7b82786d9273a915e8eea808"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinpart": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "d23e1f72c262e96c82b62a84a862941e65d50f73bd34b9105bd5f7e38a01218a",
+        "balance": 2.4548799130844196e-16,
+        "increment": 9698247726.778862,
+        "analysis_mass": 9737263639228.398,
+        "updated": 6186,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9737263639228.398,
+          "mass_end": 9352601268357.645,
+          "in": 132496843046477.1,
+          "out": 132881505325766.55,
+          "unaccounted": -91581.296875,
+          "substeps_most": 15
+        },
+        "residual": 9.405239528079277e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "337721cde4fe461dc5d8c5ea368666b07ad6a404be2d9081c4873305200b0e39"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "87027f5310db987fd129f5f21809084efcc7891757c5c6c6c8cf87bd209802ed"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinmed": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "b2b0b50c048f5fedbe96fec321af4e1dae1e32cb10f55a6d0c74c1b0fc0b9ada",
+        "balance": 5.568577438626e-17,
+        "increment": 13255124667.833443,
+        "analysis_mass": 9740820516169.451,
+        "updated": 6186,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9740820516169.451,
+          "mass_end": 9353643212350.484,
+          "in": 132496843046477.1,
+          "out": 132884020258674.39,
+          "unaccounted": -91621.671875,
+          "substeps_most": 15
+        },
+        "residual": 9.405950117129348e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "4d68f9c219893d35fb55eb5c4cf6d528be1b7ee14e4fda82bdb1cb973fa9c1c5"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "1cedbcea6699b57070ea9563f1a0b592f1cd2fe0c39a7f418b6596dbb101d834"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepathmix": {
+      "trial": {
+        "shared": "oct03-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "ef1e555d72c9a97a746a542f536108ba4b1be9e76eb81a2b4c720fd5ab3ebef8",
+        "balance": 2.4872325636961555e-16,
+        "increment": 8419655588.192893,
+        "analysis_mass": 9735985047089.812,
+        "updated": 6186,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 9735985047089.812,
+          "mass_end": 9352172194797.66,
+          "in": 132496843046477.1,
+          "out": 132880655807166.45,
+          "unaccounted": -91602.796875,
+          "substeps_most": 15
+        },
+        "residual": 9.40868298707803e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "00031e7112d7dce3c1ddc461d1d25b4d9e30a4da2cfafc69721a1c66d00be8b0"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "a341794ad60e670e4704faef466b5cde6af68dab405c9f8b63bcd82b68e0163b"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "04da5746c902ab2b113175134fd7a49a8437400e7b55f6063a1a4f2bbeaf9054"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "e23f63bf4e6cdee45b61d019047f86a720373a9b59246365e899fd166721dbb0"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "5798fffdb515beeb394f88f3fc29a26f6a26abdb7ee1a7a38db23733ffeed9c7"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "40f76a60f63797bdcee20412383c4974214a169d07f918ee12f314a94c8db6a3"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "8bd72ff5d2af0d05e83de8b464ed390da2d6141ef565b434c03e04b47f5dd0a0"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "556c26d65e1b929dc72a31a8dc389cb1049b0672cd47f52819b567dfbea90971"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "8688d7beda94289bcf3ab9bc4b569bcd46a53e47f1361f48fe87b63fa985b465"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "oct18": {
+    "curvezero": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10414311795355.336,
+          "mass_end": 11126339665345.084,
+          "in": 136427492138625.9,
+          "out": 135715464073509.11,
+          "unaccounted": -195127.046875,
+          "substeps_most": 16
+        },
+        "residual": 1.8736432201120044e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "0a2da8929c6001056f67bb59ac7500cc386829db607c6415eb7b3f222c77e485"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "1726281a6de9a02275e9838c4befd7d6b51c0a34ea1754116eb1359f7d5b77b1"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curveinverse": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "cae0b6b8143b6f5620a9832ef67818796e3a99521260b9ebbdbcb18f2874e489",
+        "balance": 6.771855604486048e-17,
+        "increment": -3148537180.9953885,
+        "analysis_mass": 10411163258174.34,
+        "updated": 6152,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10411163258174.34,
+          "mass_end": 11124817556243.291,
+          "in": 136427492138625.9,
+          "out": 135713837645489.27,
+          "unaccounted": -195067.6875,
+          "substeps_most": 16
+        },
+        "residual": 1.873639694842383e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "a393505130fbc4ed5b56e13566c5d678dd7e920e5878f7eb1b8bb737551a5c8d"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "65ea7a4f96d96225adfae69815cfca865907e0ac58d69f650a4121b4f4d29078"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvelevelmean": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "fcef65aa91bc36829f15b73d6ed4e88d2b2f10d52811169b86fc9f2466652176",
+        "balance": 1.167561311118284e-16,
+        "increment": -3215310048.4797316,
+        "analysis_mass": 10411096485306.857,
+        "updated": 6152,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10411096485306.857,
+          "mass_end": 11124587857204.422,
+          "in": 136427492138625.9,
+          "out": 135714000571685.52,
+          "unaccounted": -195042.828125,
+          "substeps_most": 16
+        },
+        "residual": 1.8734129339811926e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "bd2520f9b8ca8608212260b1f98c569deec45036e0957f40d65f381551733585"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "2bd8e80253570f44011ba1d072b62409ed3ebcf25edea79ee2880cf0e5cdb25d"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepenhalf": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "0051842a4001a4e58137777a4d817b582b15eec5c5d6f12c94d97dfd44a3dfec",
+        "balance": 2.3442799658531823e-17,
+        "increment": -6200630124.642822,
+        "analysis_mass": 10408111165230.693,
+        "updated": 6152,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10408111165230.693,
+          "mass_end": 11123344378148.688,
+          "in": 136427492138625.9,
+          "out": 135712258730675.45,
+          "unaccounted": -195032.453125,
+          "substeps_most": 16
+        },
+        "residual": 1.8738505962208094e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "818278dff58cd6a1a4099f1316c2a3df5b520c6676f581dae6ca51894d36dbc9"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "fcfc5666a9687b68b7a616c10207b4e74b0f4ba07b2222d5dbbe9a4c8fe3d60b"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinweek": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "5f41441479f2fe70fdf275c1a73793ac01b0d7ae21e2d87cb8fcaa392e9b96e7",
+        "balance": 1.0888081560154038e-16,
+        "increment": 4510831536.807775,
+        "analysis_mass": 10418822626892.143,
+        "updated": 6152,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10418822626892.143,
+          "mass_end": 11126973200739.223,
+          "in": 136427492138625.9,
+          "out": 135719341369745.08,
+          "unaccounted": -195033.75,
+          "substeps_most": 16
+        },
+        "residual": 1.8719365612060248e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "ef8c60d0ef22984f3117f2c6f33a947ffeb58bcb306f4a328afa69b7adaae93a"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "34c000f4f87b51d927932c4e2cf749b403841aacdc95e3a271e4a760d13a5843"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinhalf": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "c60efc42f8e5287f0eef1decea592a07745c1a4360f633df7ed6305c90bab44b",
+        "balance": 5.482959490447628e-18,
+        "increment": 681147177.9061929,
+        "analysis_mass": 10414992942533.242,
+        "updated": 6152,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10414992942533.242,
+          "mass_end": 11125895025532.389,
+          "in": 136427492138625.9,
+          "out": 135716589860574.67,
+          "unaccounted": -195052.09375,
+          "substeps_most": 16
+        },
+        "residual": 1.8728010170168913e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "6b9fd8729ef76def699b00069c9ae16d867db9d7ebdfdbb0bb4e8b974bc33236"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "b1ad6b2f8cf3c289677c30663290f630ac065a4d9299c650cb67fd03044dde70"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinpart": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "b3217b6bbfd92f2eeef52806528854b2d253691eb19083a478bf6df930e444a4",
+        "balance": 1.454644033499133e-16,
+        "increment": 2595989357.3569837,
+        "analysis_mass": 10416907784712.691,
+        "updated": 6152,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10416907784712.691,
+          "mass_end": 11126434157307.285,
+          "in": 136427492138625.9,
+          "out": 135717965570987.73,
+          "unaccounted": -195043.578125,
+          "substeps_most": 16
+        },
+        "residual": 1.872375009513243e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "6f1d066a9c039ba4e1b288c8f246e25cf2ddc11f15d5fbaf0652ae3596bf08f7"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "40b4b5d06afd06eb1b723aacbc0dc4bbae8b94a542dd1ec1b5aed2b3c8f7b13a"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinmed": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "b5bd786723a050787ee39713cb6dae4a859bf57ff156ac4edd8d04c5fe52e14c",
+        "balance": 2.8387765211503376e-17,
+        "increment": 2147156554.8434544,
+        "analysis_mass": 10416458951910.18,
+        "updated": 6152,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10416458951910.18,
+          "mass_end": 11126308400760.39,
+          "in": 136427492138625.9,
+          "out": 135717642494730.64,
+          "unaccounted": -195045.046875,
+          "substeps_most": 16
+        },
+        "residual": 1.8724697882021843e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "d9d651992728fe79e6d20d7bf26ba000c09458a54a6573e11397ac986cb69225"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "8699bb7068d9c5564c823fb81c697eacbdfb5b54594ed51a87a356a872e10f83"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepathmix": {
+      "trial": {
+        "shared": "oct18-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "7a6fe60ad83331632d32c97f0823af40a393e7f3df9dfc5338ea217e7448baec",
+        "balance": 2.3694626607988707e-17,
+        "increment": -178708503.1369655,
+        "analysis_mass": 10414133086852.2,
+        "updated": 6152,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 10414133086852.2,
+          "mass_end": 11125626989136.658,
+          "in": 136427492138625.9,
+          "out": 135715998041289.17,
+          "unaccounted": -195052.28125,
+          "substeps_most": 16
+        },
+        "residual": 1.8729574475695218e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "41278897e4083cbb4abc3ab0ebf98aaa59991fd02708c4bd5a879f8d8a0718b1"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "d48bf094047a414cb48eaabd6ad8afac055e9600ea3d9bc8622a80adbd22f881"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "b8a90d14e964bf63f7cdaec72a6cf8f69bca9cc2147fadc574287496e4a32297"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "23ee5c79fd07b87b17d5f5a54c21cfb763f8df4cbebb4860e9cbd630e8f0cac2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "74a2b6e60ed198515e7efac1f2b00d3f2aff1f5d5cab9f156d355994b5c45e8b"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "f7adac7151d494572a823ecb0ae24846eded278cbbbce67970b27c98cdee8534"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "28f6d847eea678fd243543f62c122eacb35b50484cf8185bedfe61154883e7fb"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "218753fa3406a7d2bbdf844045439188eb0b6b577906c280df12dfefb055a662"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "b4e56b59a41b7f96bca7378fad2477b5a8db83746a5fd1f062bb3743d140bbff"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "nov02": {
+    "curvezero": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11720514588007.678,
+          "mass_end": 9403295557784.195,
+          "in": 128978256375891.08,
+          "out": 131295475332957.69,
+          "unaccounted": -73156.875,
+          "substeps_most": 16
+        },
+        "residual": 6.241780124129826e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "6d52d147252eff403aa41d44f56df0c21ce3ea399b7d9a9257b10e1aa3c79bde"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "0c270c96b2e3bf930cb3821347d58289c87d50c3830af2b0c5305bd4c90dd657"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curveinverse": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "8ccbfc0a34bac906d79ebfbc5c45384579f8a2fade09c450eb9effddabe86442",
+        "balance": 5.533021014450916e-18,
+        "increment": 2751742430.0410805,
+        "analysis_mass": 11723266330437.719,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11723266330437.719,
+          "mass_end": 9404004100395.89,
+          "in": 128978256375891.08,
+          "out": 131297518532796.12,
+          "unaccounted": -73136.78125,
+          "substeps_most": 16
+        },
+        "residual": 6.238601016860908e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "878ad589caf040cc8b27e9b1383f6168ca930d56895955fd92e93208b44d42a9"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "b8a084e889e1bc13e8e71bf94bba064ee6a195bf32b80daaa59b49eb3a943c73"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvelevelmean": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "14f0d963cb9d9789ee92a02a87d37267d25286e88048535a23ecf1f5672e15aa",
+        "balance": 6.265332619304714e-18,
+        "increment": 2373785038.490308,
+        "analysis_mass": 11722888373046.168,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11722888373046.168,
+          "mass_end": 9403683160448.795,
+          "in": 128978256375891.08,
+          "out": 131297461515336.81,
+          "unaccounted": -73151.640625,
+          "substeps_most": 16
+        },
+        "residual": 6.240069707837003e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "ee7b1caca0e0954a0cd638e37c6ad110ff90723330dff3d83005eebacc5f0641"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "cedf14e4a6c73081fa7f6822ca632adc346ce03ae3fac78f40d71f1bfcf82d38"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepenhalf": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "974fad722952c582fd8d33628e8324ea91c696beab5323360f01d0a0a61b9ff6",
+        "balance": 2.384081113579586e-17,
+        "increment": 5432244106.075892,
+        "analysis_mass": 11725946832113.754,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11725946832113.754,
+          "mass_end": 9404694331525.639,
+          "in": 128978256375891.08,
+          "out": 131299508803357.19,
+          "unaccounted": -73122.0,
+          "substeps_most": 16
+        },
+        "residual": 6.235914339961135e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "bfa5a4b8c5ffbfc1d06b134c17c6b404d03f18127bc52fb4b49918246150d915"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "fa06e79fd364268addb5571547c3938947c3d9bfe5f51a4620b222ce9a95f979"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinweek": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "1dc7e763d53df727c5c26516c1b605d429122afa217bc1622872239a7ee1ba13",
+        "balance": 1.7331374648206544e-17,
+        "increment": 7610411837.663859,
+        "analysis_mass": 11728124999845.342,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11728124999845.342,
+          "mass_end": 9405524444938.328,
+          "in": 128978256375891.08,
+          "out": 131300856857699.4,
+          "unaccounted": -73098.6875,
+          "substeps_most": 16
+        },
+        "residual": 6.232768451987334e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "2f818ea675aa6adc440ce2f2d9f29db59fb10f1d06f647201da540b7f1926a3f"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "86ccab1e2463c4c791f0dae1966c7ec73518b90cc83b8e367941f84ebdbf8953"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinhalf": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "93e2aac0db03774b716dd10ec046113fa2250fdb98a4919e26ece2441c890f0f",
+        "balance": 7.738092624621796e-17,
+        "increment": 5181077133.852469,
+        "analysis_mass": 11725695665141.53,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11725695665141.53,
+          "mass_end": 9404764065679.486,
+          "in": 128978256375891.08,
+          "out": 131299187902235.25,
+          "unaccounted": -73117.875,
+          "substeps_most": 16
+        },
+        "residual": 6.2356961231193154e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "19cb0b51c21c106ec4bf89d0b0c8c8ceab8c54c61d7d5342229daeaf97543766"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "f6e8834e7a0cda837742989abfa61813e9c4b2e35b700c80b4ad2cc9a9bb3b88"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinpart": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "55e9c86179094f78759a276e978adb4d19851e001718f833513a1f6e7a8073c0",
+        "balance": 3.002477579900571e-17,
+        "increment": 6395744485.758164,
+        "analysis_mass": 11726910332493.436,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11726910332493.436,
+          "mass_end": 9405144177493.176,
+          "in": 128978256375891.08,
+          "out": 131300022457782.44,
+          "unaccounted": -73108.90625,
+          "substeps_most": 16
+        },
+        "residual": 6.234285432150585e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "3fb963f5328e18c6809970910b2183d86b51a07782fa09f8c032a2023227840c"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "36fe272b04d36db95dfdb84672f8585ec31d04389236058af952a65359a22d17"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinmed": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "b6aa1f9c4b0209ba76f975ecec270cb6788f0351a0f4b77bb7a973fea372ba78",
+        "balance": 9.861796278697809e-17,
+        "increment": 8019972132.5203285,
+        "analysis_mass": 11728534560140.2,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11728534560140.2,
+          "mass_end": 9405905291793.61,
+          "in": 128978256375891.08,
+          "out": 131300885571134.97,
+          "unaccounted": -73102.703125,
+          "substeps_most": 16
+        },
+        "residual": 6.232893184579247e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "aabebf65df4ef57e24b677febc169b54fadd93cd4a92e4dc59c3ea6cf3c93bec"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "a902410fd2cd4af8e73abdfd71342078d6fe45d191597c561d05aefca4487b3f"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepathmix": {
+      "trial": {
+        "shared": "nov02-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "1d67e776023e48964d0d316f9ae611094be0bd7a95f7c3f3130c76fd3d056cfe",
+        "balance": 1.3262976843463224e-17,
+        "increment": 7131619421.326016,
+        "analysis_mass": 11727646207429.004,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 11727646207429.004,
+          "mass_end": 9405700965392.35,
+          "in": 128978256375891.08,
+          "out": 131300201544814.69,
+          "unaccounted": -73113.046875,
+          "substeps_most": 16
+        },
+        "residual": 6.234247314579268e-09
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1344
+          ],
+          "dtype": "int64",
+          "sha256": "f39fc924efc3e416784f22646abeb5c8929d949e28914ba32bd5a059e31e3e8d"
+        },
+        "y": {
+          "shape": [
+            1344,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "71109d24cb525cc8a3a8c4fec0bab0fe45ffa15671359646797a990a7beee5d5"
+        },
+        "western": {
+          "shape": [
+            1344,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "4093c5da00a3d6e3834d1638fe9bec16758945159c897bd169c5849cbe6761a6"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "faed4ed44d5293c798a83370fe3ae04a24996ebe8514649304b0e3499afae3c2"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "c7a4b90d3815429f2011c1c2ffa673768e25da429a53730217bb71d21c635408"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "738630c8c121c4e92c102cbad176752b8659e8483b866e10fe5d753f7a481059"
+        },
+        "flux": {
+          "shape": [
+            4032,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "3287f9a5c92c2f89e9cfb7aaac01cd18cd1b5b1c25a93da9b510343b811ef575"
+        },
+        "volume": {
+          "shape": [
+            4033,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "6335a08930a65bc5fe91c9d34ad87ad535f01e56a49230c66fc00aa246f0a0e9"
+        },
+        "time": {
+          "shape": [
+            4032
+          ],
+          "dtype": "int64",
+          "sha256": "126a23b804e2e2665f5bed772477f89f8d4e34f3134f6b6bcd2b8ad05ee26f79"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  },
+  "nov19": {
+    "curvezero": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8904492989013.309,
+          "mass_end": 9611632920559.76,
+          "in": 131642688530991.73,
+          "out": 130935548375083.25,
+          "unaccounted": -224362.03125,
+          "substeps_most": 18
+        },
+        "residual": 2.519649704108096e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "dea51541412c59605279bab3eadcccdd7833d304ff3cc5df8064988da23ec00b"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "e6764f9b2ae570b5c73966c8a05f5297eb6f043aa95f95db8fa5dcf427ea103f"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curveinverse": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "fa2c8ffcdd1ed6a36933f39981fcc03b44ebc9f307bd080b50752742deea8bc5",
+        "balance": 2.1205869315795952e-16,
+        "increment": -4634674376.181576,
+        "analysis_mass": 8899858314637.129,
+        "updated": 6274,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8899858314637.129,
+          "mass_end": 9610683423609.63,
+          "in": 131642688530991.73,
+          "out": 130931863197657.1,
+          "unaccounted": -224362.140625,
+          "substeps_most": 18
+        },
+        "residual": 2.5209630613557454e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "7a5177b58a070400dbd7d17f54610f8c3fec37ca7af8671121049196cfdfb850"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "3ced4b35cb2a62d3686adb6f83b175dd948cf05607c63e47ddf4990a26675679"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvelevelmean": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "f87d370e6048cc1923f82cd2dce8f2dfcf6f85a3e3301da1048a5a675b4d5610",
+        "balance": 2.557556359905088e-16,
+        "increment": -4124799453.670246,
+        "analysis_mass": 8900368189559.64,
+        "updated": 6274,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8900368189559.64,
+          "mass_end": 9610834183474.709,
+          "in": 131642688530991.73,
+          "out": 130932222312715.81,
+          "unaccounted": -224360.859375,
+          "substeps_most": 18
+        },
+        "residual": 2.5208042476060826e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "81869e940602e852600f41b40ba84cc6ee78cb76a7cef9f4e8c7cca6972e8011"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "8fd2efcdee19fe10ade63d49bd1388c7bea160f6422b67c5d755a1b2e650aa2c"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepenhalf": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "5e26bb7bb949d1ccc77f342ccbce90d202960016aeb2698b63d3c3aee29d46ad",
+        "balance": 2.244823337672137e-16,
+        "increment": -9078358663.294968,
+        "analysis_mass": 8895414630350.016,
+        "updated": 6274,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8895414630350.016,
+          "mass_end": 9609769799045.941,
+          "in": 131642688530991.73,
+          "out": 130928333137930.06,
+          "unaccounted": -224365.75,
+          "substeps_most": 18
+        },
+        "residual": 2.522262978439395e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "e70b0f81d2396af3fb04b6d1c83d07e17c865dfda4b7abc3b5dc2dedbef9c784"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "a7465fd959e8f53d429302a85d32441fa5e31e007201b07daed72b09725404d3"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinweek": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "686ddb311c50b36fe986ca4671b62b6b6146161178e7f32247fdf856d78f3628",
+        "balance": 1.038873395773842e-17,
+        "increment": -2580010376.494233,
+        "analysis_mass": 8901912978636.814,
+        "updated": 6274,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8901912978636.814,
+          "mass_end": 9610862850229.03,
+          "in": 131642688530991.73,
+          "out": 130933738435001.31,
+          "unaccounted": -224398.203125,
+          "substeps_most": 18
+        },
+        "residual": 2.520786303612721e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "611b5a411373841ff49e67483acfce93e7d2b89ecc0c762767b761eaa592edaf"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "8603fb1b211923d5eddfabea10744590839b30fd91ff8138e755eda115481730"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinhalf": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "314e477e2b194795f14eba83c4ce34753fe2a5ae220ff65a0ab9fe42249b76b1",
+        "balance": 1.4571002628353734e-16,
+        "increment": -3608159173.4830775,
+        "analysis_mass": 8900884829839.824,
+        "updated": 6274,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8900884829839.824,
+          "mass_end": 9610772710151.193,
+          "in": 131642688530991.73,
+          "out": 130932800426298.44,
+          "unaccounted": -224381.921875,
+          "substeps_most": 18
+        },
+        "residual": 2.520894564580473e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "2e7a0f57ae53751af54b693510e4e258fcbfff9e1711aa4bfadc82bd53a4579d"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "7e078fcad7314c9f4c6cb21699464ae2c52ed735ee73dfe3c4a8bc5e5b778ecb"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinpart": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "828fefd37197b046d3af97d14cb24a5c7f7c45e83d84aaa6bc5b0e0bf944ee55",
+        "balance": 1.1411542301000297e-16,
+        "increment": -3094901572.1338286,
+        "analysis_mass": 8901398087441.176,
+        "updated": 6274,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8901398087441.176,
+          "mass_end": 9610817349525.283,
+          "in": 131642688530991.73,
+          "out": 130933269044516.84,
+          "unaccounted": -224390.78125,
+          "substeps_most": 18
+        },
+        "residual": 2.520848736858415e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "a0d9b89b9910bc7cc4266b95a2f809a015d2b4136567f1e1f0f403551f273e9e"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "e1a147a43c631c108ebc74904e71f48c812d42b7239c87aee5ed019487b25f2f"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvejoinmed": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "17b7a4205837d05b41ba0a3c55fcc80c16899e4eea32d99904126104f82c03d9",
+        "balance": 3.81277246284008e-17,
+        "increment": -2911010508.898777,
+        "analysis_mass": 8901581978504.41,
+        "updated": 6274,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8901581978504.41,
+          "mass_end": 9610778151461.512,
+          "in": 131642688530991.73,
+          "out": 130933492133643.06,
+          "unaccounted": -224391.5625,
+          "substeps_most": 18
+        },
+        "residual": 2.5208054370769377e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "e4dee0744ccc765b852dc0ed93ccaa28c0fc3a06e802177af6961624be391e94"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "c20301bfaf9815d9265869dc220ee1568e524f927022a04795bc6c559ff65808"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    },
+    "curvepathmix": {
+      "trial": {
+        "shared": "nov19-curvecheck",
+        "baseline": "original",
+        "design": "frozen input grid",
+        "input": "e84c90b9fb0eaa542a4c2119320351da8f2b66ba8fd9f322163386a5097fbeef",
+        "balance": 5.933359394419675e-17,
+        "increment": -4561302314.412638,
+        "analysis_mass": 8899931686698.896,
+        "updated": 6278,
+        "minimum": 0.0,
+        "budget": {
+          "mass_start": 8899931686698.896,
+          "mass_end": 9610426503464.447,
+          "in": 131642688530991.73,
+          "out": 130932193489853.66,
+          "unaccounted": -224372.53125,
+          "substeps_most": 18
+        },
+        "residual": 2.52105902773758e-08
+      },
+      "arrays": {
+        "t": {
+          "shape": [
+            1328
+          ],
+          "dtype": "int64",
+          "sha256": "9d556750f524f13ecd2dd22cd265ef37fb10219d27ca87c9ff6e6c5016a3bfab"
+        },
+        "y": {
+          "shape": [
+            1328,
+            43
+          ],
+          "dtype": "float64",
+          "sha256": "e0143bd1e22ca97683b5a47b86992a417911752b307ceba45d1f41d2e2674297"
+        },
+        "western": {
+          "shape": [
+            1328,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "602c177cfd42e634de82ce1325c1f6c817c8e2c8cdf2ab2a664ed271099b6a07"
+        }
+      },
+      "water": {
+        "settings": {
+          "shape": [
+            6048
+          ],
+          "dtype": "<U64",
+          "sha256": "797c82dcb170d8f96688f4bb444bca703e0bc5ea8f03538f9a9d33895d21f164"
+        },
+        "count": {
+          "shape": [
+            6048
+          ],
+          "dtype": "int64",
+          "sha256": "355e6f97509b701ff5e3b49dfaf0135d3b7275617ad1604b57445c3fcf58bf76"
+        },
+        "initial": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "321645e17bc3253adbb53967cd86d1207c2a6754e4b008332858cea733e345ec"
+        },
+        "flux": {
+          "shape": [
+            3984,
+            23,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "1a0204737031a4e822a80a131a96449475ed881d192030f21504935dbe52ed63"
+        },
+        "volume": {
+          "shape": [
+            3985,
+            23
+          ],
+          "dtype": "float64",
+          "sha256": "635d341dc6f66da513645981448a9d69b85329259219d95f5a0ac78050450c64"
+        },
+        "time": {
+          "shape": [
+            3984
+          ],
+          "dtype": "int64",
+          "sha256": "6ba835785ca1b292e89ff3903c359f3167af73a4c21c9857a141c7072ca4e965"
+        },
+        "keys": {
+          "shape": [
+            23
+          ],
+          "dtype": "int64",
+          "sha256": "0da060ad01154277b7589b24431a7d624009c7d6a5744c70a83fff9e089680f7"
+        }
+      }
+    }
+  }
+}

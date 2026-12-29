@@ -8,6 +8,18 @@ Research results can describe a rejected trial. Check the decision before using 
 
 ## Experiments
 
+- [Can shallow flats hold only the water they actually contain?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-wet-20261229.html) · 2026-12-29 · completed
+- [Can a two-dimensional tide reveal an omitted hydraulic shortcut?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-wave-20261229.html) · 2026-12-29 · completed
+- [Can a public survey recover the missing tidal channels at Marollegat?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-terrain-20261229.html) · 2026-12-29 · completed
+- [Can we replay the whole tide on an actual two-dimensional survey?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-surface-20261229.html) · 2026-12-29 · completed
+- [Was the finer network changing the channel as well as the solver?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-resolution-20261229.html) · 2026-12-29 · completed
+- [What if the surge barrier used the warning hours before the peak?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-notice-20261229.html) · 2026-12-29 · completed
+- [Where does the eastern estuary lose its tide?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-gaps-20261229.html) · 2026-12-29 · completed
+- [Does a fixed response transfer to two unseen periods?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-fresh-20261229.html) · 2026-12-29 · completed
+- [What changes when both arms of the estuary receive tide directly?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-fork-20261229.html) · 2026-12-29 · completed
+- [Should intertidal flats store the tide or carry its momentum?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-flats-20261229.html) · 2026-12-29 · completed
+- [Should the completed barrier pay its head loss twice?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-effective-20261229.html) · 2026-12-29 · completed
+- [Is replacing the borrowed cross section enough?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-axis-20261229.html) · 2026-12-29 · completed
 - [Can a travel-and-storage rule carry over to new river episodes?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-transfer-20261229.html) · 2026-12-29 · completed
 - [Can a real hydrology component improve forecast coverage without an excessive range?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-spread-20261229.html) · 2026-12-29 · completed
 - [Does the Cottonwood gauge disagree with its other record?](https://tripofisch.com/sturgeon/lab-notebook/tributary-route-revisions-20261229.html) · 2026-12-29 · completed
@@ -71,6 +83,35 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Do interval estimates from older errors protect a new river forecast on day 14?](https://tripofisch.com/sturgeon/lab-notebook/thermal-source-bands-20261229.html) · 2026-12-29 · completed
 - [Do current stored water and release rate identify a relevant historical season?](https://tripofisch.com/sturgeon/lab-notebook/thermal-source-analogue-20261229.html) · 2026-12-29 · completed
 - [Can a changing regime be identified before launch using older issue errors?](https://tripofisch.com/sturgeon/lab-notebook/thermal-source-adapt-20261229.html) · 2026-12-29 · completed
+- [Is Wheatland's large miss a flow-shape error or a shift of surveying site?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-wheatland-20261229.html) · 2026-12-29 · completed
+- [Would giving each field visit equal influence improve the fitted law?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-weights-20261229.html) · 2026-12-29 · completed
+- [Can the new geography and visit estimators beat earlier alternatives on identical field observations?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-transfer-20261229.html) · 2026-12-29 · completed
+- [Are apparently poor sections associated with unusual bed or flow conditions?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-surface-20261229.html) · 2026-12-29 · completed
+- [Can the original channel store preserve every source identity without inventing a composite river?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-storage-20261229.html) · 2026-12-29 · completed
+- [Is displayed precision enough to explain the network's channel-area misses?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-rounding-20261229.html) · 2026-12-29 · completed
+- [Can a known tide and signed discharge explain Freeport's geometry better than one power law?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-reverse-20261229.html) · 2026-12-29 · completed
+- [Can a tide-aware nonzero storage response generalize beyond Freeport?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-pressure-20261229.html) · 2026-12-29 · completed
+- [Would a different surveyed section be mistaken for a bad channel law?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-path-20261229.html) · 2026-12-29 · completed
+- [Does the map point identify the measured section?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-location-20261229.html) · 2026-12-29 · completed
+- [What do repeated field measurements represent?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-identity-20261229.html) · 2026-12-29 · completed
+- [Does Freeport dominate because one visit contains many observations?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-dominance-20261229.html) · 2026-12-29 · completed
+- [Why do measured area, speed and discharge sometimes disagree?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-continuity-20261229.html) · 2026-12-29 · completed
+- [Can a historical reconstruction accidentally combine channels from different times?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-clock-20261229.html) · 2026-12-29 · completed
+- [How much does the unresolved component choice change current section fits?](https://tripofisch.com/sturgeon/lab-notebook/survey-identity-ambiguity-20261229.html) · 2026-12-29 · completed
+- [Can the single disputed Yuba measurement identify a secondary channel?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-yuba-20261229.html) · 2026-12-29 · completed
+- [Can the Yolo Bypass survey channels be interpreted as one visible river?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-yolo-20261229.html) · 2026-12-29 · completed
+- [What kind of channel surrounds the large Bear River errors at Wheatland?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-wheatland-20261229.html) · 2026-12-29 · completed
+- [What does the Tuolumne River look like around its duplicate survey records?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-tuolumne-20261229.html) · 2026-12-29 · completed
+- [Is the long Stanislaus survey offset mappable within the model?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-stanislaus-20261229.html) · 2026-12-29 · completed
+- [Why is the 2022 acquisition calendar blank at all eight sites?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-recheck-20261229.html) · 2026-12-29 · completed
+- [How often would using reported survey offsets move a section to a different path?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-offsets-20261229.html) · 2026-12-29 · completed
+- [Are the two Newman reference sections separated by a real channel junction?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-newman-20261229.html) · 2026-12-29 · completed
+- [Are the channel entry and handoff distances geometrically consistent?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-junction-20261229.html) · 2026-12-29 · completed
+- [Can dated aerial imagery be matched to the suspect river sections?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-inputs-20261229.html) · 2026-12-29 · completed
+- [Does Cottonwood Creek support the same survey interpretation in both image years?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-cottonwood-20261229.html) · 2026-12-29 · completed
+- [Is the Clear Creek survey point representative of a single river section?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-clear-20261229.html) · 2026-12-29 · completed
+- [Are the registered river distances anchored to the observed station?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-anchor-20261229.html) · 2026-12-29 · completed
+- [Do the model channel axes actually intersect visible water near the gauges?](https://tripofisch.com/sturgeon/lab-notebook/survey-aerial-align-20261229.html) · 2026-12-29 · completed
 - [Can a broad reach carry several flow speeds at the same water level?](https://tripofisch.com/sturgeon/lab-notebook/strait-wet-profile-20261229.html) · 2026-12-29 · completed
 - [Can the weather test survive two simultaneous gauge outages?](https://tripofisch.com/sturgeon/lab-notebook/strait-weather-support-20261229.html) · 2026-12-29 · completed
 - [Does the offshore weather correction travel through the inlet?](https://tripofisch.com/sturgeon/lab-notebook/strait-weather-route-20261229.html) · 2026-12-29 · completed
@@ -187,6 +228,8 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Do the proposed atmospheric and coastal paths actually follow water?](https://tripofisch.com/sturgeon/lab-notebook/shelf-footprint-20261229.html) · 2026-12-29 · completed
 - [What was already available when the Bay forecast began?](https://tripofisch.com/sturgeon/lab-notebook/shelf-cycle-clocks-20261229.html) · 2026-12-29 · completed
 - [Does forecast pressure still improve San Francisco Bay in an independent season?](https://tripofisch.com/sturgeon/lab-notebook/shelf-barometer-20261229.html) · 2026-12-29 · completed
+- [Is any transfer caused by the openings or by the waterways behind them?](https://tripofisch.com/sturgeon/lab-notebook/scheldt-mechanism-20261229.html) · 2026-12-29 · completed
+- [Does one fixed three-inlet estuary transfer across two new spring and autumn tides?](https://tripofisch.com/sturgeon/lab-notebook/scheldt-fork-20261229.html) · 2026-12-29 · completed
 - [Can two measured flows determine a portable local exponent?](https://tripofisch.com/sturgeon/lab-notebook/rapid-bed-two-level-20261229.html) · 2026-12-29 · completed
 - [Can the transition between shallow obstacle flow and ordinary Manning flow be diagnosed at one point?](https://tripofisch.com/sturgeon/lab-notebook/rapid-bed-transition-20261229.html) · 2026-12-29 · completed
 - [Does one family of roughness formulas work when all of the steep observations come from outside training?](https://tripofisch.com/sturgeon/lab-notebook/rapid-bed-transfer-split-20261229.html) · 2026-12-29 · completed
@@ -230,19 +273,26 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Why is the simulated water at Cygnus so similar to Sunrise Club?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-contrast-20261229.html) · 2026-12-29 · completed
 - [Will the bend and flooded-island trials hold up at two previously unscored sloughs?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-western-blind-20261229.html) · 2026-12-29 · completed
 - [Recover the Dutch flume records for flow through vegetation](https://tripofisch.com/sturgeon/lab-notebook/montezuma-vegetation-source-20261229.html) · 2026-12-29 · completed
+- [Can a fast upper current coexist with drag among submerged stems?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-vegetation-current-20261229.html) · 2026-12-29 · completed
+- [Find independent controls on resistance in a wet floodplain](https://tripofisch.com/sturgeon/lab-notebook/montezuma-vegetation-controls-20261229.html) · 2026-12-29 · completed
 - [Do the summer water levels arrive an hour early or late?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-tide-clock-20261229.html) · 2026-12-29 · completed
 - [Where between Martinez and the marsh does the model lose tidal travel time?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-tidal-path-20261229.html) · 2026-12-29 · completed
 - [Can a temperature-triggered summer gate schedule improve marsh salt levels?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-temperature-gates-20261229.html) · 2026-12-29 · completed
 - [Do the six marsh replays already store water in either restoration?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-storage-inventory-20261229.html) · 2026-12-29 · completed
 - [Do the gate comparisons change on the verified gauge clock?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-station-recheck-20261229.html) · 2026-12-29 · completed
+- [Can the stem law predict flow between rows of large square obstacles?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-square-current-20261229.html) · 2026-12-29 · completed
+- [Isolate why two Sturgeon updates gave different side flows](https://tripofisch.com/sturgeon/lab-notebook/montezuma-sill-step-20261229.html) · 2026-12-29 · completed
 - [Can a moving stream and a partly submerged sill explain the Dutch splits?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-sill-pressure-20261229.html) · 2026-12-29 · completed
+- [Run the Dutch side inlet as a two-dimensional Sturgeon test](https://tripofisch.com/sturgeon/lab-notebook/montezuma-sill-grid-20261229.html) · 2026-12-29 · completed
 - [Check the Dutch laboratory training dam for measured side-channel flow](https://tripofisch.com/sturgeon/lab-notebook/montezuma-sill-evidence-20261229.html) · 2026-12-29 · completed
+- [Does returning one delayed flow to each outlet destabilize the side channel?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-sill-block-20261229.html) · 2026-12-29 · completed
 - [What freshwater actually entered the tide model?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-river-inflow-20261229.html) · 2026-12-29 · completed
 - [Did Rio Vista water temperature anticipate the September gate opening?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-rio-temperature-20261229.html) · 2026-12-29 · completed
 - [Do the restored November readings change the picture at National Steel and Roaring River?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-november-support-20261229.html) · 2026-12-29 · completed
 - [Which way is positive flow through National Steel?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-national-steel-20261229.html) · 2026-12-29 · completed
 - [Move turning and overbank flow calculations between two physical facilities](https://tripofisch.com/sturgeon/lab-notebook/montezuma-meander-flow-20261229.html) · 2026-12-29 · completed
 - [Can two independent meandering flumes test channel resistance?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-meander-evidence-20261229.html) · 2026-12-29 · completed
+- [Do overbank currents change how much energy a meander loses?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-meander-crossing-20261229.html) · 2026-12-29 · completed
 - [Can channel bends or a restored tidal island explain early water at the gates?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-marsh-delay-20261229.html) · 2026-12-29 · completed
 - [How much of the Montezuma entrance is really a narrow channel?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-marsh-axis-20261229.html) · 2026-12-29 · completed
 - [Can the narrow boat-lock current explain the reading just beyond the gates?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-lock-passage-20261229.html) · 2026-12-29 · completed
@@ -261,16 +311,38 @@ Research results can describe a rejected trial. Check the decision before using 
 - [What controlled experiment could distinguish bend or bifurcation physics?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-flume-evidence-20261229.html) · 2026-12-29 · completed
 - [Does National Steel record a known freshwater diversion as positive or negative?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-flow-direction-20261229.html) · 2026-12-29 · completed
 - [Which Dutch flumes can challenge the Bay’s junction, meander and marsh hydraulics?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-dutch-water-20261229.html) · 2026-12-29 · completed
+- [Test whether bend pressure travels ahead through a straight channel](https://tripofisch.com/sturgeon/lab-notebook/montezuma-delft-pressure-20261229.html) · 2026-12-29 · completed
+- [Locate measurements of pressure across a Delft laboratory bend](https://tripofisch.com/sturgeon/lab-notebook/montezuma-delft-evidence-20261229.html) · 2026-12-29 · completed
 - [Why did an internal bookkeeping junction disturb tides far away?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-cut-numerics-20261229.html) · 2026-12-29 · completed
+- [Can the gates, island and bending sloughs explain the same November salt errors?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-coupled-20261229.html) · 2026-12-29 · completed
 - [Can we put a junction inside Montezuma Slough without changing its tides?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-channel-cut-20261229.html) · 2026-12-29 · completed
+- [Can the existing channel volume supply both Chadbourne paths?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-chadbourne-section-20261229.html) · 2026-12-29 · completed
+- [Will separating the two paths improve salt and tide at Sunrise Club?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-chadbourne-flow-20261229.html) · 2026-12-29 · completed
+- [Are there two tidal paths beside the western crossing?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-chadbourne-20261229.html) · 2026-12-29 · completed
 - [Do the source records explain the summer shift at Collinsville?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-cdec-clock-20261229.html) · 2026-12-29 · completed
+- [How does the marsh tide respond to the five newly located openings?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-water-20261229.html) · 2026-12-29 · completed
 - [Can a later aerial survey identify the five openings at Bradmoor Island?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-map-20261229.html) · 2026-12-29 · completed
 - [Did all five levee openings leave a visible low path in the terrain?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-lidar-20261229.html) · 2026-12-29 · completed
 - [Can five restored openings at Bradmoor store enough tide to matter?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-ground-20261229.html) · 2026-12-29 · completed
 - [Can a revised marsh grid reach all five surveyed crossings?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-grid-20261229.html) · 2026-12-29 · completed
 - [Where did the project plan put the five Bradmoor openings?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bradmoor-design-20261229.html) · 2026-12-29 · completed
 - [Where does turning water lose momentum along a winding tidal channel?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bend-shape-20261229.html) · 2026-12-29 · completed
+- [Check whether a bend cost depends on where the survey starts and stops](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bend-scales-20261229.html) · 2026-12-29 · completed
+- [Does the effect of a turn persist into the next bend?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bend-memory-20261229.html) · 2026-12-29 · completed
 - [Can a second CDEC code recover salinity evidence at Beldon Landing?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-beldon-ec-20261229.html) · 2026-12-29 · completed
+- [Separate real marsh turns from lines drawn to network junctions](https://tripofisch.com/sturgeon/lab-notebook/montezuma-axis-source-20261229.html) · 2026-12-29 · completed
+- [Can a section estimate improve at higher stages after only local calibration?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-training-20261229.html) · 2026-12-29 · completed
+- [How much does the assumed resistance change the answer?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-roughness-20261229.html) · 2026-12-29 · completed
+- [Do the physical closures transfer to the measured British river ratings?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-river-20261229.html) · 2026-12-29 · completed
+- [How much of the result comes from lateral grid width?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-resolution-20261229.html) · 2026-12-29 · completed
+- [Does a distributed shear law solve the asymmetric floodplain problem?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-flumes-20261229.html) · 2026-12-29 · completed
+- [Should flood banks and isolated wet hollows carry flow?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-floodbank-20261229.html) · 2026-12-29 · completed
+- [Which actual British rivers can test a compound-section model?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-field-20261229.html) · 2026-12-29 · completed
+- [Does lateral diffusion of unit discharge help where velocity diffusion fails?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-discharge-20261229.html) · 2026-12-29 · completed
+- [What does the measured cross section add beyond Sturgeon's fitted area law?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-control-20261229.html) · 2026-12-29 · completed
+- [How much support does a cross-section improvement really have?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-confidence-20261229.html) · 2026-12-29 · completed
+- [Can a strip solver exactly represent a surveyed channel?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-cells-20261229.html) · 2026-12-29 · completed
+- [Can a lateral velocity calculation conserve momentum and dissipate energy?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-balance-20261229.html) · 2026-12-29 · completed
 - [Can the changing top of conservation storage be anticipated?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-wetness-20261229.html) · 2026-12-29 · completed
 - [Does tributary travel reduce the false release signal?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-travel-20261229.html) · 2026-12-29 · completed
 - [Does the release forecast survive new dates and gauge checks?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-transfer-20261229.html) · 2026-12-29 · completed
@@ -420,6 +492,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can the physical Bay Model test transport in the numerical model?](https://tripofisch.com/sturgeon/lab-notebook/delta-sausalito-record-20261229.html) · 2026-12-29 · completed
 - [Where should a Chipps Island flow restriction appear in a useful model?](https://tripofisch.com/sturgeon/lab-notebook/delta-sausalito-pulse-20261229.html) · 2026-12-29 · completed
 - [Can the missing November gauges judge an unchanged earlier prediction?](https://tripofisch.com/sturgeon/lab-notebook/delta-restored-verification-20261229.html) · 2026-12-29 · completed
+- [Does the larger hydraulic uncertainty in bends overturn the benefit?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-turnlimit-20261229.html) · 2026-12-29 · completed
 - [Can the previous tides indicate which source channels need a salt correction?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-travel-20261229.html) · 2026-12-29 · completed
 - [Can one instrument correct both sides of the marsh?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-start-20261229.html) · 2026-12-29 · completed
 - [Does weekly memory help when the tide changes?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-season-20261229.html) · 2026-12-29 · completed
@@ -429,7 +502,12 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Should we trust the whole change in a marsh instrument?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-gain-20261229.html) · 2026-12-29 · completed
 - [What kind of channels feed Cygnus and Sunrise?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-feeders-20261229.html) · 2026-12-29 · completed
 - [Could tide-conditioned inverse transport recover an isolated salt pool?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-contrast-20261229.html) · 2026-12-29 · completed
+- [How much of the western restart gain survives an observation audit?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-complete-20261229.html) · 2026-12-29 · completed
 - [Can outlet and pump assumptions explain the unobserved dilution?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-boundaries-20261229.html) · 2026-12-29 · completed
+- [Does a western marsh signal add information to the bent-channel restart?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-bendtravel-20261229.html) · 2026-12-29 · completed
+- [Does channel turning still matter if the salt inventory starts in the right place?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-bends-20261229.html) · 2026-12-29 · completed
+- [Does the broader inverse work on bent channels?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-bendinput-20261229.html) · 2026-12-29 · completed
+- [Does water-side feedback affect separate tidal measurements?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-bendcontrol-20261229.html) · 2026-12-29 · completed
 - [Can marsh and network backgrounds be updated independently?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-background-20261229.html) · 2026-12-29 · completed
 - [How sensitive are the reported results to stale and missing gauges?](https://tripofisch.com/sturgeon/lab-notebook/delta-minimum-availability-20261229.html) · 2026-12-29 · completed
 - [Is there a single decay time for gauge information?](https://tripofisch.com/sturgeon/lab-notebook/delta-meter-timing-20261229.html) · 2026-12-29 · completed
@@ -452,6 +530,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can we recover two earlier springs with enough prior water and weather?](https://tripofisch.com/sturgeon/lab-notebook/delta-may-archives-20261229.html) · 2026-12-29 · completed
 - [How much of the November salt error is still invisible to the archive?](https://tripofisch.com/sturgeon/lab-notebook/delta-late-archive-20261229.html) · 2026-12-29 · completed
 - [Can the same moving front handle a stratified source?](https://tripofisch.com/sturgeon/lab-notebook/delta-laboratories-taiwan-20261229.html) · 2026-12-29 · completed
+- [Is a full basin exchange time recoverable from Japan’s inland sea model?](https://tripofisch.com/sturgeon/lab-notebook/delta-laboratories-sources-20261229.html) · 2026-12-29 · completed
+- [Can a closed numerical boundary reproduce the contrast in the Kyoto basin?](https://tripofisch.com/sturgeon/lab-notebook/delta-laboratories-seto-20261229.html) · 2026-12-29 · completed
+- [What can other large physical models tell us about the Bay?](https://tripofisch.com/sturgeon/lab-notebook/delta-laboratories-scale-20261229.html) · 2026-12-29 · completed
 - [Can Sturgeon reproduce a gravity current released from a lock?](https://tripofisch.com/sturgeon/lab-notebook/delta-laboratories-salt-20261229.html) · 2026-12-29 · completed
 - [Can the wave model reproduce measured attenuation over a 40 m salt marsh?](https://tripofisch.com/sturgeon/lab-notebook/delta-laboratories-marsh-20261229.html) · 2026-12-29 · completed
 - [Does a controlled saline intrusion improve with vertical resolution?](https://tripofisch.com/sturgeon/lab-notebook/delta-laboratories-layers-20261229.html) · 2026-12-29 · completed
@@ -466,6 +547,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [At what resolution does the physical connection survive?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-throat-20261229.html) · 2026-12-29 · completed
 - [How large an impact could the connected water in and behind the two marshes have?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-storage-test-20261229.html) · 2026-12-29 · completed
 - [What actually surrounds the Dutch Slough station and its two western routes?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-shore-20261229.html) · 2026-12-29 · completed
+- [Does the physical dock need a vertically stratified storage model rather than a long reach?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-shelter-20261229.html) · 2026-12-29 · completed
 - [Where can a high tide really enter the restored land?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-port-20261229.html) · 2026-12-29 · completed
 - [Can a connected west marsh be represented without borrowing the whole pond?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-grid-20261229.html) · 2026-12-29 · completed
 - [Does moving the assumed observation within the cross section change the diagnosis?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-gauge-cross-20261229.html) · 2026-12-29 · completed
@@ -473,10 +555,14 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does represented tidal land still help when the opening and bed are changed?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-fringe-20261229.html) · 2026-12-29 · completed
 - [Is the post-restoration tidal storage at Dutch Slough missing from the simulation?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-extent-20261229.html) · 2026-12-29 · completed
 - [Is the restored tidal area low enough to flood during these replays?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-elevation-20261229.html) · 2026-12-29 · completed
+- [How much of a tidal dock exchange is driven by density?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-dock-20261229.html) · 2026-12-29 · completed
 - [Can a second elevation product resolve the missing Dutch Slough terrain?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-detail-20261229.html) · 2026-12-29 · completed
 - [Do the digital banks actually include the five 2021 breaches?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-cut-20261229.html) · 2026-12-29 · completed
+- [Do entrance losses and horizontal momentum transport resolve a false two-way current?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-countermomentum-20261229.html) · 2026-12-29 · completed
 - [Why did the narrow new opening increase late Dutch Slough error?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-condition-20261229.html) · 2026-12-29 · completed
 - [How much does the unknown creek bed matter to the storage estimate?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-bed-sensitivity-20261229.html) · 2026-12-29 · completed
+- [Does a side basin need a separate moving salt layer?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-basin-20261229.html) · 2026-12-29 · completed
+- [Can a hydraulic control at a side entrance limit false exchange?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-aperture-20261229.html) · 2026-12-29 · completed
 - [Do recent field listings change the Dutch Slough sample point?](https://tripofisch.com/sturgeon/lab-notebook/delta-dutch-agency-20261229.html) · 2026-12-29 · completed
 - [How much could a one-hour reporting ambiguity affect Bay salinity errors?](https://tripofisch.com/sturgeon/lab-notebook/delta-dst-reconstruction-20261229.html) · 2026-12-29 · completed
 - [Does the inverse model mistake phase mismatch for a missing body of salt?](https://tripofisch.com/sturgeon/lab-notebook/delta-cloud-tide-20261229.html) · 2026-12-29 · completed
@@ -497,8 +583,16 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does the extra thermal delay hold up over the longer summer series?](https://tripofisch.com/sturgeon/lab-notebook/delta-buffer-recheck-20261229.html) · 2026-12-29 · completed
 - [Does extra thermal delay make the temperature warnings more reliable?](https://tripofisch.com/sturgeon/lab-notebook/delta-buffer-excursions-20261229.html) · 2026-12-29 · completed
 - [Is the day-five anchor alone carrying the apparent gain?](https://tripofisch.com/sturgeon/lab-notebook/delta-buffer-anchor-20261229.html) · 2026-12-29 · completed
+- [Can tidal flume physics anticipate salt intrusion in other estuaries?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-world-20261229.html) · 2026-12-29 · completed
+- [How well can we predict tidal current at an unseen flume mouth?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-water-20261229.html) · 2026-12-29 · completed
+- [Can vertical shear memory produce weak and strong intrusion without separate tuning?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-shear-20261229.html) · 2026-12-29 · completed
+- [Does the existing channel transport physics reproduce the Dutch flume?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-salt-20261229.html) · 2026-12-29 · completed
+- [Do we lose salt because the sea boundary omits a reservoir of returning bottom water?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-reservoir-20261229.html) · 2026-12-29 · completed
+- [How much of a salt pulse survives a complete sequence of tides?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-repeat-20261229.html) · 2026-12-29 · completed
 - [How much does a simple prism and reversible excursion already explain?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-null-20261229.html) · 2026-12-29 · completed
 - [Can we reconstruct the 1973 Delft tidal flume?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-inputs-20261229.html) · 2026-12-29 · completed
+- [Does a correction learned on the Scheldt dock transfer back to the straight tank?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-cross-20261229.html) · 2026-12-29 · completed
+- [What can we learn from the Netherlands comparison model?](https://tripofisch.com/sturgeon/lab-notebook/delft-prismatic-control-20261229.html) · 2026-12-29 · completed
 - [Would treating CDEC times as daylight-saving labels change the conclusion?](https://tripofisch.com/sturgeon/lab-notebook/decker-timestamp-20261229.html) · 2026-12-29 · completed
 - [Can a density front push salt across Horseshoe Bend?](https://tripofisch.com/sturgeon/lab-notebook/decker-pressure-20261229.html) · 2026-12-29 · completed
 - [Can we resolve a one-and-a-half metre correction at a river pier?](https://tripofisch.com/sturgeon/lab-notebook/decker-position-20261229.html) · 2026-12-29 · completed
@@ -528,6 +622,34 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a real compound-channel flume provide a direct comparison?](https://tripofisch.com/sturgeon/lab-notebook/compound-flume-catalogue-20261229.html) · 2026-12-29 · completed
 - [Is the apparent drag improvement stable under repeated measurement choices?](https://tripofisch.com/sturgeon/lab-notebook/compound-flume-boundary-stability-20261229.html) · 2026-12-29 · completed
 - [Can the rectangular-section fit failure happen in the Bay river network?](https://tripofisch.com/sturgeon/lab-notebook/compound-flume-bay-audit-20261229.html) · 2026-12-29 · completed
+- [Can an integrated channel shape transfer better than independent area and width curves?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-trapezoid-20261229.html) · 2026-12-29 · completed
+- [How much do section errors matter for Fischer mixing and residence?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-transport-20261229.html) · 2026-12-29 · completed
+- [Does a fitted high-flow branch become implausible beyond the measured range?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-tail-20261229.html) · 2026-12-29 · completed
+- [Is the flow over an obstacle-covered bank better represented by a shallow strip?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-strips-20261229.html) · 2026-12-29 · completed
+- [How much real cross-section evidence exists at Bay watershed gauge locations?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-sources-20261229.html) · 2026-12-29 · completed
+- [Can a model chosen without looking at later years clear both field tests?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-selection-20261229.html) · 2026-12-29 · completed
+- [Does flow through the gauge look like the section the crew measured?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-section-20261229.html) · 2026-12-29 · completed
+- [Which Bay surveys actually supply the river model's channel geometry?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-routing-20261229.html) · 2026-12-29 · completed
+- [Does a field outlier dominate the hydraulic fit?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-robust-20261229.html) · 2026-12-29 · completed
+- [Does the synthetic compound section conserve water and yield a unique flow?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-quadrature-20261229.html) · 2026-12-29 · completed
+- [Does the constant-width diagnostic failure occur on real recent Bay surveys?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-plateau-20261229.html) · 2026-12-29 · completed
+- [Does a fitted break represent a real flow transition or a fragile sampling effect?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-one-vs-two-20261229.html) · 2026-12-29 · completed
+- [Does the shallow obstacle-flow result from a physical flume transfer to the Bay?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-obstacle-20261229.html) · 2026-12-29 · completed
+- [What error might nearest-station borrowing create?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-neighbors-20261229.html) · 2026-12-29 · completed
+- [Would more recent surveys represent migrated banks better than a long-term fit?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-movement-20261229.html) · 2026-12-29 · completed
+- [Does a more flexible physical model win outside its development visits?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-moonshot-20261229.html) · 2026-12-29 · completed
+- [Is a supposed hydraulic transition really a change in how crews measure the river?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-method-20261229.html) · 2026-12-29 · completed
+- [Can a field-estimated depth exponent be stabilized?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-local-20261229.html) · 2026-12-29 · completed
+- [Does a repeated timestamp collapse distinct physical measurements?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-keys-20261229.html) · 2026-12-29 · completed
+- [How large could the historical survey leak be for the actual Bay field archive?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-historical-risk-20261229.html) · 2026-12-29 · completed
+- [Could field observations after the cutoff change what was fitted?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-field-time-20261229.html) · 2026-12-29 · completed
+- [Does the shape fit enforce a historical upper cutoff on its own?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-cutoff-20261229.html) · 2026-12-29 · completed
+- [Can a continuously changing section adapt where one fitted hinge cannot?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-curve-20261229.html) · 2026-12-29 · completed
+- [Are apparent gains larger than site and instrument uncertainty?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-coverage-20261229.html) · 2026-12-29 · completed
+- [How sensitive is the geometry to discharge error at a bench edge?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-conditioning-20261229.html) · 2026-12-29 · completed
+- [Can one explicit flooded bench account for an overbank width jump?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-compound-20261229.html) · 2026-12-29 · completed
+- [Can a historical publication use the correct survey clock without changing live behavior?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-censor-20261229.html) · 2026-12-29 · completed
+- [How accurate is the original hydraulic geometry at later measured flows?](https://tripofisch.com/sturgeon/lab-notebook/bay-crosssections-baseline-20261229.html) · 2026-12-29 · completed
 - [What brings salt into Dutch Slough and past Emmaton?](https://tripofisch.com/sturgeon/lab-notebook/western-salt-paths-20261228.html) · 2026-12-28 · completed
 - [Do Sturgeon and QUAL miss the same part of the tide?](https://tripofisch.com/sturgeon/lab-notebook/west-shared-error-20261228.html) · 2026-12-28 · completed
 - [What if we carry the surface and bed flow separately through reversing bends?](https://tripofisch.com/sturgeon/lab-notebook/west-reversing-columns-20261228.html) · 2026-12-28 · completed

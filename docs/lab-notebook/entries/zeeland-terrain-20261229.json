@@ -1,0 +1,102 @@
+{
+  "id": "zeeland-terrain-20261229",
+  "title": "Can a public survey recover the missing tidal channels at Marollegat?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A common-year survey recovered submerged arms around the banks. They provide separate water paths toward Stavenisse and Marollegat.",
+  "question": "What do real bathymetric surveys show below the single centreline, and do they support a better path around the shoals?",
+  "method": [
+    "Seek bounded public Dutch subtidal and intertidal terrain archives for the Eastern Scheldt only. Prefer a Rijkswaterstaat or Deltares source explicitly referenced to NAP and a documented year. Inspect coverage, units, orientation, coordinate system, resolution, voids, banks, disconnections and repeated dates. Use a coarser open source as an independent map check if available. Keep modern terrain separate from the 1980s aperture tests.",
+    "Overlay known gauge positions and model paths. Compare elevations along the three existing channels to gridded water and extract independently checkable cross sections. Look for multiple pathways, blocked or dry links, an actual channel on a bend near the centerline and storage isolated by embankments. Use no errors to select the path or alter the terrain."
+  ],
+  "measured": [
+    "Document attempted sources and hashes. If a source lacks known elevation reference or coverage, preserve its limitations and avoid claiming a measured bed. Distinguish any approximate terrain from independent observations. Register actual hydrodynamic changes separately."
+  ],
+  "results": [
+    "The connected 20 m bed samples total 313.7944 km² at zero elevation. Floodable area below +3 m is 349.6872 km². Each hydraulic assignment preserves 2,769,778,168 m³ at the mean level.",
+    "Nine of 29 original-axis profiles crossed multiple wet intervals. Two axis samples were outside the surveyed support and two touched a nonnegative bed.",
+    "The alternative routes pass within a metre of Stavenisse and Marollegat. The nearest modeled cross section to Roompot Binnen still lies 1.11 km from the station."
+  ],
+  "limitations": [
+    "A bathymetric grid can omit narrow connecting channels, dike crest details, intertidal flats and survey dates. Even nearby surveyed pixels can belong to different channels.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The survey resolves separate channels and finite storage. Its elevation reference and a station’s distance from a cross section limit interpretation.",
+  "prediction": "The geometric inventory did not test a new forecast.",
+  "decision": "Keep the 2019 source, coordinate tests and disjoint volume assignments for comparative research.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the 2019 source, coordinate tests and disjoint volume assignments for comparative research."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_zeeland_20261229/zeeland-terrain-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_dutch_20261229/zeeland.md",
+      "label": "Previous component and gate checks"
+    },
+    {
+      "path": "tools/validation/bay_dutch_20261229/replay-inputs.json",
+      "label": "Component geometry and development observations"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_zeeland_20261229/README.md"
+    },
+    {
+      "label": "Survey comparison and station placement",
+      "path": "tools/validation/bay_zeeland_20261229/mapping.md"
+    },
+    {
+      "label": "2019 measured bed and the existing model route",
+      "path": "tools/validation/bay_zeeland_20261229/terrain.png"
+    },
+    {
+      "label": "Three proposed pathways on the same bed",
+      "path": "tools/validation/bay_zeeland_20261229/routes.png"
+    },
+    {
+      "label": "Survey support by elevation",
+      "path": "tools/validation/bay_zeeland_20261229/terrain.json"
+    },
+    {
+      "label": "partitions.json",
+      "path": "tools/validation/bay_zeeland_20261229/partitions.json"
+    },
+    {
+      "label": "elevations.json",
+      "path": "tools/validation/bay_zeeland_20261229/elevations.json"
+    },
+    {
+      "label": "orthophoto.json",
+      "path": "tools/validation/bay_zeeland_20261229/orthophoto.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_zeeland_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_zeeland_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_zeeland_20261229/checks.txt"
+    }
+  ]
+}

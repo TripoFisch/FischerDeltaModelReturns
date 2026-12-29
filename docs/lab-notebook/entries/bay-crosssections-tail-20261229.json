@@ -1,0 +1,136 @@
+{
+  "id": "bay-crosssections-tail-20261229",
+  "title": "Does a fitted high-flow branch become implausible beyond the measured range?",
+  "date": "2026-12-29",
+  "phase": "Field hydraulics",
+  "status": "completed",
+  "summary": "The alternatives for flows beyond the measured range traded one error for another.",
+  "question": "A log hinge can imply velocities that slow extremely at high flow, or shrink a river abruptly beyond the last calibration survey. Can a physical continuation help?",
+  "method": [
+    "Keep each original fit unchanged inside its training discharge range. At either endpoint continue with a continuous envelope. Compare a bound on outside area and width slopes, a fixed-width Manning extension, a shallow-flow extension and a region-independent single-power continuation bounded to nonnegative velocity and depth exponents. Use an observed-width spread sensitivity only at prior surveys. Score all outside-range observations and report in-range equality."
+  ],
+  "measured": [
+    "Compare the identical measured sites and visits. Preserve unavailable fits, reverse and zero flows, conflicting visits, season, extremes outside calibration and method sensitivity separately. Require lower site-balanced RMS logarithmic and median absolute relative errors for area, depth and bulk velocity in both later years, no width regression, no site or extreme-flow regression over 5%, physically admissible response and grouped uncertainty excluding zero. A score requiring later field information is diagnostic only. No production change."
+  ],
+  "results": [
+    "Only 15 held sections in 2023 and five in 2024 fell outside each site's calibration span. Continuing with fixed width and Manning scaling changed area log error from 0.244 to 0.204 in 2023 but from 0.247 to 0.271 in 2024.",
+    "In 2023 that alternative increased mean-depth log error from 0.509 to 0.767. A shallow-law extension gave 0.515. A bounded continuation left the result effectively unchanged. Synthetic checks preserved exact in-range predictions."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 field geometry research using only 2017 through 2024 USGS channel measurements from registered Bay watershed shape sites. No 2025, other pre-existing sealed forecasts, in-flight experiment scores or live systems. Earlier 2017–20 measurements support development fits with 2021–22 comparisons. Refit once through 2022 and freeze for the 2023 and 2024 survey checks. Hold years separate. Development source schemas and isolated earlier operating contexts may have been seen in other experiments. All inputs are retrospectively revised observations indexed by field time. A hydraulic reconstruction at measured flow cannot claim issued forecast skill, independent discharge prediction or a production change.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived survey responses. Follow the offline instructions, then run python -B verify_surveys.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Poor width extrapolation can hide a depth error even when area looks better.",
+  "prediction": "The small outside sample and opposing results do not support a global tail change.",
+  "decision": "Reject the fixed extension. Retain the in-range invariance test for any future measured-profile closure.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_channel_surveys_20261229/tail-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Laboratory resistance tests",
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_models.py",
+      "label": "sv_models.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_smoke.py",
+      "label": "sv_smoke.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/stress-2023.json",
+      "label": "stress-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/stress-2024.json",
+      "label": "stress-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/registry.json",
+      "label": "registry.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_sources.py",
+      "label": "sv_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sv_lock.py",
+      "label": "sv_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_channel_surveys_20261229/verify_surveys.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

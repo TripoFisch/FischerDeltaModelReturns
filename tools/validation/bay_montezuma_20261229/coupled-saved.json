@@ -1,0 +1,638 @@
+{
+ "aug19": {
+  "base": {
+   "run": "aug19-base",
+   "sha256": "25b6296e323dfce21519f337b8e2f4cdcbd9f0f5ebe700aff339438890fe9a96",
+   "monitor": "4b9c760f11404ed9403a6ae5696afcf945437907b3b7fe5378121e7f9c1b9c5f",
+   "residual": 3.2108420694757136e-08,
+   "continuity": 4.778001991560452e-07,
+   "minimum": 0.0
+  },
+  "bend": {
+   "run": "aug19-bend",
+   "sha256": "160a8b9d6033d6237c9800a7599c83fcabfd46e71e288b9035941e9ca4857419",
+   "monitor": "7bcc814e374b70f6c88e52ba8a140b58f315f69be181b619d6dace4fa01a7271",
+   "residual": 1.0052347587955036e-08,
+   "continuity": 4.779384027860784e-07,
+   "minimum": 0.0
+  },
+  "rim": {
+   "run": "aug19-rim",
+   "sha256": "97e6524c13f218286a69f326a5f2c0e9c76e7c76a1b34295cee12b2110b4cfa4",
+   "monitor": "48291b03adfc1e80b2052ce04892721d183f7dd18894bfc1a392ef488bdb408a",
+   "residual": 1.2687699631571761e-08,
+   "continuity": 4.77901513988044e-07,
+   "minimum": 0.0
+  },
+  "mode": {
+   "run": "aug19-mode",
+   "sha256": "24a6ccabdb0d2ab0f305abce91fe44b8f4f12acf5255772a6b87fa963581aaf7",
+   "monitor": "adcf601615a7a4ea5e048fed62cd475cc6a02ccbb6e64aa8fc667580376d58cb",
+   "residual": 6.546928771785005e-09,
+   "continuity": 4.770006273804643e-07,
+   "minimum": 0.0
+  },
+  "shutdown": {
+   "run": "aug19-mode",
+   "sha256": "24a6ccabdb0d2ab0f305abce91fe44b8f4f12acf5255772a6b87fa963581aaf7",
+   "monitor": "adcf601615a7a4ea5e048fed62cd475cc6a02ccbb6e64aa8fc667580376d58cb",
+   "residual": 6.546928771785005e-09,
+   "continuity": 4.770006273804643e-07,
+   "minimum": 0.0
+  },
+  "reported": {
+   "run": "aug19-mode",
+   "sha256": "24a6ccabdb0d2ab0f305abce91fe44b8f4f12acf5255772a6b87fa963581aaf7",
+   "monitor": "adcf601615a7a4ea5e048fed62cd475cc6a02ccbb6e64aa8fc667580376d58cb",
+   "residual": 6.546928771785005e-09,
+   "continuity": 4.770006273804643e-07,
+   "minimum": 0.0
+  },
+  "turnledger": {
+   "run": "aug19-turnledger",
+   "sha256": "d49a051be74ae826485670e1be6fb826a36ca1e8c3899cebe79e2d7262c4e5e4",
+   "monitor": "77d337ea66f11ace3b507c1196feff6ea419260907b4c6adff6a1b79ab1c23c2",
+   "residual": 1.3791612311126209e-08,
+   "continuity": 4.761804727446518e-07,
+   "minimum": 0.0
+  },
+  "turnsummer": {
+   "run": "aug19-turnledger",
+   "sha256": "d49a051be74ae826485670e1be6fb826a36ca1e8c3899cebe79e2d7262c4e5e4",
+   "monitor": "77d337ea66f11ace3b507c1196feff6ea419260907b4c6adff6a1b79ab1c23c2",
+   "residual": 1.3791612311126209e-08,
+   "continuity": 4.761804727446518e-07,
+   "minimum": 0.0
+  },
+  "turnreport": {
+   "run": "aug19-turnledger",
+   "sha256": "d49a051be74ae826485670e1be6fb826a36ca1e8c3899cebe79e2d7262c4e5e4",
+   "monitor": "77d337ea66f11ace3b507c1196feff6ea419260907b4c6adff6a1b79ab1c23c2",
+   "residual": 1.3791612311126209e-08,
+   "continuity": 4.761804727446518e-07,
+   "minimum": 0.0
+  },
+  "landledger": {
+   "run": "aug19-landledger",
+   "sha256": "b2dcf0dc1530daf8ad2fee92f071a11a951d41dfa6378fc2a2b3aeb989da05f4",
+   "monitor": "a4748c1829be1753fe9f382296620b33346bf3a6b861d477f354fd394fbd4af2",
+   "residual": 3.258038228655137e-08,
+   "continuity": 4.771498908364053e-07,
+   "minimum": 0.0
+  },
+  "fullledger": {
+   "run": "aug19-fullledger",
+   "sha256": "b50ea8f568c75d1e737f0236d478bbafa4587f59668e525d191d25c8af7a7c03",
+   "monitor": "4b8cb042292d38320505753f0ae500fc24fbbaca4e207efe1668efca6fd9f7d4",
+   "residual": 2.6271042236377872e-08,
+   "continuity": 4.806818919088079e-07,
+   "minimum": 0.0
+  },
+  "fullland": {
+   "run": "aug19-fullland",
+   "sha256": "df525ad524c86145d7f92cd0ffe70d7464f3b2e782b0e742d620ca1cec293448",
+   "monitor": "65de13bf1397211d3ce3d6819931a7db2794dbc2f4d2b83deef28b300b07cc4e",
+   "residual": 2.6319336322447374e-08,
+   "continuity": 4.777566329463618e-07,
+   "minimum": 0.0
+  },
+  "closure": {
+   "run": "aug19-bend",
+   "sha256": "160a8b9d6033d6237c9800a7599c83fcabfd46e71e288b9035941e9ca4857419",
+   "monitor": "7bcc814e374b70f6c88e52ba8a140b58f315f69be181b619d6dace4fa01a7271",
+   "residual": 1.0052347587955036e-08,
+   "continuity": 4.779384027860784e-07,
+   "minimum": 0.0
+  }
+ },
+ "sep03": {
+  "base": {
+   "run": "sep03-base",
+   "sha256": "fad219bacd94bfcbf89ccf56174841214acc0d86c28d5045972ecc980c8ca77d",
+   "monitor": "c7bf10bfefe4744470ab2f458218b4f6a6ecec9952b45213b073f4a4f257cfdc",
+   "residual": 4.932191119838571e-09,
+   "continuity": 4.480811004754287e-07,
+   "minimum": 0.0
+  },
+  "bend": {
+   "run": "sep03-bend",
+   "sha256": "db69eb4b120fc69379339e3636a69df221f42865f24c01b8ab3dee26b5099515",
+   "monitor": "fd2434749a2191f17af56d92583936da29989dbb95438713943f00b8c1ee21f8",
+   "residual": 2.0159416688305206e-08,
+   "continuity": 4.5029629527257346e-07,
+   "minimum": 0.0
+  },
+  "rim": {
+   "run": "sep03-rim",
+   "sha256": "e4e5cbd8528e8f974e492ee60b4143e9c54a084f81bed25952058db948b3f66b",
+   "monitor": "8f23fdb208071e85a45c0baac87c490fd393a5a0fbf3ae00d73e449af22b0e01",
+   "residual": 5.422076040858361e-08,
+   "continuity": 4.573156611986637e-07,
+   "minimum": 0.0
+  },
+  "mode": {
+   "run": "sep03-mode",
+   "sha256": "705e69968ff75ebf13e81225e24d4cf41080f54fa8a0b548de8f608f1cc21e3f",
+   "monitor": "49fd8d34be32393e71a7c7072a6fa0c64811720aa0870ea016a061e6a47f9525",
+   "residual": 5.479983665346464e-08,
+   "continuity": 4.4957460997722976e-07,
+   "minimum": 0.0
+  },
+  "shutdown": {
+   "run": "sep03-summer",
+   "sha256": "55311bafb33392e3babb4ca30763d8d80f3db20adb157128e5a80bcdd7bc9b5d",
+   "monitor": "08381e06a27104d99e6cd0152724a2d74184874e3ac9ff3f477db9885b7f98e8",
+   "residual": 2.5432116436188116e-08,
+   "continuity": 4.4688583410803453e-07,
+   "minimum": 0.0
+  },
+  "reported": {
+   "run": "sep03-summer",
+   "sha256": "55311bafb33392e3babb4ca30763d8d80f3db20adb157128e5a80bcdd7bc9b5d",
+   "monitor": "08381e06a27104d99e6cd0152724a2d74184874e3ac9ff3f477db9885b7f98e8",
+   "residual": 2.5432116436188116e-08,
+   "continuity": 4.4688583410803453e-07,
+   "minimum": 0.0
+  },
+  "turnledger": {
+   "run": "sep03-turnledger",
+   "sha256": "8babb5369c1844c3b631f91afe8a825d7701220b773142e18e2cb63eff9ba845",
+   "monitor": "b982388eaad184613a890c8622efef23ee6f8184f24d77a5725b99c2b84e9feb",
+   "residual": 2.5917024185459337e-08,
+   "continuity": 4.564523735688064e-07,
+   "minimum": 0.0
+  },
+  "turnsummer": {
+   "run": "sep03-turnsummer",
+   "sha256": "5ae243a90593cc358c804845212beec2904922422950f20e659180f45f78b5d3",
+   "monitor": "d76a09a53f606eb0d702117f8657cac93d3375d9e0dcc089df47467820ee5803",
+   "residual": 7.895115321435035e-09,
+   "continuity": 4.5856259374624194e-07,
+   "minimum": 0.0
+  },
+  "turnreport": {
+   "run": "sep03-turnsummer",
+   "sha256": "5ae243a90593cc358c804845212beec2904922422950f20e659180f45f78b5d3",
+   "monitor": "d76a09a53f606eb0d702117f8657cac93d3375d9e0dcc089df47467820ee5803",
+   "residual": 7.895115321435035e-09,
+   "continuity": 4.5856259374624194e-07,
+   "minimum": 0.0
+  },
+  "landledger": {
+   "run": "sep03-landledger",
+   "sha256": "a27236fd33b8081e9a7a9df0ce591067e6cf3d38d903728c518a75ca1a8cb54d",
+   "monitor": "71e44d867a60b3c893441d32c87f320a0ede5cfe909f36677722946187a46fee",
+   "residual": 1.0521627895599288e-09,
+   "continuity": 4.517754424200809e-07,
+   "minimum": 0.0
+  },
+  "fullledger": {
+   "run": "sep03-fullledger",
+   "sha256": "d5c920d2b83e9244d9ac15603af9cf1a1fb53de3bda9d830166a52de5120e703",
+   "monitor": "2062687dfb142cf9846b76bfd817a5dd5e00cd7c2e8e41933c517027380aa1d7",
+   "residual": 5.727631721963635e-08,
+   "continuity": 4.541557810857333e-07,
+   "minimum": 0.0
+  },
+  "fullland": {
+   "run": "sep03-fullland",
+   "sha256": "35917b010f955009e7a6d1ad5a497378868c80abaa1a3b536f2781b5fcd2764b",
+   "monitor": "fa27a403b3509bd84decbffc544f52e04623398a8070779bbe01c45a586ee8f1",
+   "residual": 3.5972369814087245e-08,
+   "continuity": 4.4843175891844833e-07,
+   "minimum": 0.0
+  },
+  "closure": {
+   "run": "sep03-bend",
+   "sha256": "db69eb4b120fc69379339e3636a69df221f42865f24c01b8ab3dee26b5099515",
+   "monitor": "fd2434749a2191f17af56d92583936da29989dbb95438713943f00b8c1ee21f8",
+   "residual": 2.0159416688305206e-08,
+   "continuity": 4.5029629527257346e-07,
+   "minimum": 0.0
+  }
+ },
+ "oct03": {
+  "base": {
+   "run": "oct03-base",
+   "sha256": "1db8a1f48e168adfd9b120a92733fb41440dfd30ab19b9d5fb4fe3f9821415f6",
+   "monitor": "12dfe764475a21cb9649f3e5dcfdc21d7940a58d465a22a49628d053d989da0c",
+   "residual": 3.814889264273418e-08,
+   "continuity": 4.422128616926174e-07,
+   "minimum": 0.0
+  },
+  "bend": {
+   "run": "oct03-bend",
+   "sha256": "a2e643f1d4b1049bcc9461da8f82161da692da8e517c6795ef51af01a50f451a",
+   "monitor": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+   "residual": 9.404721859276826e-09,
+   "continuity": 4.448890222657435e-07,
+   "minimum": 0.0
+  },
+  "rim": {
+   "run": "oct03-rim",
+   "sha256": "375fad97c9be6bd87406ba1d0d44ec69a50985c830dd8fd9de728f60467f5da8",
+   "monitor": "9e8498029ddd304b7a2dfa4e825abb9d9538038d21a3d67965205083ffb1fd0a",
+   "residual": 2.9112386684923388e-08,
+   "continuity": 4.4639724598092857e-07,
+   "minimum": 0.0
+  },
+  "mode": {
+   "run": "oct03-base",
+   "sha256": "1db8a1f48e168adfd9b120a92733fb41440dfd30ab19b9d5fb4fe3f9821415f6",
+   "monitor": "12dfe764475a21cb9649f3e5dcfdc21d7940a58d465a22a49628d053d989da0c",
+   "residual": 3.814889264273418e-08,
+   "continuity": 4.422128616926174e-07,
+   "minimum": 0.0
+  },
+  "shutdown": {
+   "run": "oct03-base",
+   "sha256": "1db8a1f48e168adfd9b120a92733fb41440dfd30ab19b9d5fb4fe3f9821415f6",
+   "monitor": "12dfe764475a21cb9649f3e5dcfdc21d7940a58d465a22a49628d053d989da0c",
+   "residual": 3.814889264273418e-08,
+   "continuity": 4.422128616926174e-07,
+   "minimum": 0.0
+  },
+  "reported": {
+   "run": "oct03-base",
+   "sha256": "1db8a1f48e168adfd9b120a92733fb41440dfd30ab19b9d5fb4fe3f9821415f6",
+   "monitor": "12dfe764475a21cb9649f3e5dcfdc21d7940a58d465a22a49628d053d989da0c",
+   "residual": 3.814889264273418e-08,
+   "continuity": 4.422128616926174e-07,
+   "minimum": 0.0
+  },
+  "turnledger": {
+   "run": "oct03-bend",
+   "sha256": "a2e643f1d4b1049bcc9461da8f82161da692da8e517c6795ef51af01a50f451a",
+   "monitor": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+   "residual": 9.404721859276826e-09,
+   "continuity": 4.448890222657435e-07,
+   "minimum": 0.0
+  },
+  "turnsummer": {
+   "run": "oct03-bend",
+   "sha256": "a2e643f1d4b1049bcc9461da8f82161da692da8e517c6795ef51af01a50f451a",
+   "monitor": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+   "residual": 9.404721859276826e-09,
+   "continuity": 4.448890222657435e-07,
+   "minimum": 0.0
+  },
+  "turnreport": {
+   "run": "oct03-bend",
+   "sha256": "a2e643f1d4b1049bcc9461da8f82161da692da8e517c6795ef51af01a50f451a",
+   "monitor": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+   "residual": 9.404721859276826e-09,
+   "continuity": 4.448890222657435e-07,
+   "minimum": 0.0
+  },
+  "landledger": {
+   "run": "oct03-rim",
+   "sha256": "375fad97c9be6bd87406ba1d0d44ec69a50985c830dd8fd9de728f60467f5da8",
+   "monitor": "9e8498029ddd304b7a2dfa4e825abb9d9538038d21a3d67965205083ffb1fd0a",
+   "residual": 2.9112386684923388e-08,
+   "continuity": 4.4639724598092857e-07,
+   "minimum": 0.0
+  },
+  "fullledger": {
+   "run": "oct03-fullledger",
+   "sha256": "8407e80565327c08c5249c0c5221400d2a7d06e52bfee157d4bdb07efbb80394",
+   "monitor": "3294187d82294ec836f5289fe2fa2ca78d5d0c2c4f83be85440122338b4cb651",
+   "residual": 2.149882512843537e-09,
+   "continuity": 4.5619702157479435e-07,
+   "minimum": 0.0
+  },
+  "fullland": {
+   "run": "oct03-fullledger",
+   "sha256": "8407e80565327c08c5249c0c5221400d2a7d06e52bfee157d4bdb07efbb80394",
+   "monitor": "3294187d82294ec836f5289fe2fa2ca78d5d0c2c4f83be85440122338b4cb651",
+   "residual": 2.149882512843537e-09,
+   "continuity": 4.5619702157479435e-07,
+   "minimum": 0.0
+  },
+  "closure": {
+   "run": "oct03-bend",
+   "sha256": "a2e643f1d4b1049bcc9461da8f82161da692da8e517c6795ef51af01a50f451a",
+   "monitor": "795476767eaad77d89e9abb6b426d87394033f17dadaaf71e09e279b7d6125ee",
+   "residual": 9.404721859276826e-09,
+   "continuity": 4.448890222657435e-07,
+   "minimum": 0.0
+  }
+ },
+ "oct18": {
+  "base": {
+   "run": "oct18-base",
+   "sha256": "34d48db8c519ab542a0a00c20af235a02b1b46ca076e8f22d7e645e470300dd4",
+   "monitor": "64a50c1f02f11dfed0e840dbc70556d32ba908a5d8fc5da9585f12b765971948",
+   "residual": 4.45970982141338e-08,
+   "continuity": 4.495005619866202e-07,
+   "minimum": 0.0
+  },
+  "bend": {
+   "run": "oct18-bend",
+   "sha256": "0840b56bae093ffd407f4bebd216465308f53264e530630bc845a3d92df54adc",
+   "monitor": "2b1bea9769be54e9f7603da5896bb18f3df7f92b8825870d24658a3ce734bfae",
+   "residual": 1.8736432201120044e-08,
+   "continuity": 4.502347737348048e-07,
+   "minimum": 0.0
+  },
+  "rim": {
+   "run": "oct18-rim",
+   "sha256": "65964096a64f00b721c75fa066ee91eb2cc21b347a107af5d5eacd1fb855ee73",
+   "monitor": "5f91aa68eb86a233662a639e9c2877d900ee7970f28fd0ba744cf53dfedb08d2",
+   "residual": 3.550585593349819e-08,
+   "continuity": 4.3788272323815393e-07,
+   "minimum": 0.0
+  },
+  "mode": {
+   "run": "oct18-mode",
+   "sha256": "35b1428c6befd8310d3af3a19c964ad5b5bec44f7277e1561af80c286c63abd6",
+   "monitor": "6e05f7cebc78c1c43b475e4dd64621750eef085022f3ed374bc51061ba358dd6",
+   "residual": 5.255314551308054e-08,
+   "continuity": 4.5046049659918367e-07,
+   "minimum": 0.0
+  },
+  "shutdown": {
+   "run": "oct18-base",
+   "sha256": "34d48db8c519ab542a0a00c20af235a02b1b46ca076e8f22d7e645e470300dd4",
+   "monitor": "64a50c1f02f11dfed0e840dbc70556d32ba908a5d8fc5da9585f12b765971948",
+   "residual": 4.45970982141338e-08,
+   "continuity": 4.495005619866202e-07,
+   "minimum": 0.0
+  },
+  "reported": {
+   "run": "oct18-reported",
+   "sha256": "bd624729000f62300ad3c87d25dacbf3ac87e9c0af1d236f503d62b662e77e50",
+   "monitor": "d42b60a6f11414cb822dc2bf783d74051ca6386823cd4e1e4311cfd83b9ff7f9",
+   "residual": 2.1430363753298962e-08,
+   "continuity": 4.51086425360215e-07,
+   "minimum": 0.0
+  },
+  "turnledger": {
+   "run": "oct18-turnledger",
+   "sha256": "51d822a85f41dae80b024d1833762f727edce23252ac242b8093c94ea5f27266",
+   "monitor": "662b90bfe2f8724f4c8a56c66721d0694d0fb1d407a4d0ea5ee458c70210e9a5",
+   "residual": 2.922087289394592e-08,
+   "continuity": 4.5129378465991074e-07,
+   "minimum": 0.0
+  },
+  "turnsummer": {
+   "run": "oct18-bend",
+   "sha256": "0840b56bae093ffd407f4bebd216465308f53264e530630bc845a3d92df54adc",
+   "monitor": "2b1bea9769be54e9f7603da5896bb18f3df7f92b8825870d24658a3ce734bfae",
+   "residual": 1.8736432201120044e-08,
+   "continuity": 4.502347737348048e-07,
+   "minimum": 0.0
+  },
+  "turnreport": {
+   "run": "oct18-turnreport",
+   "sha256": "ab1bbeb03f25982a28ac452f5c9ca3dbe37307886e912fb2135c76092750ae1c",
+   "monitor": "c8ebf5b353a7f5528e6fd60ef544979a7b530947a38c7484991527b78b886088",
+   "residual": 1.0431637755790205e-08,
+   "continuity": 4.46788005654747e-07,
+   "minimum": 0.0
+  },
+  "landledger": {
+   "run": "oct18-landledger",
+   "sha256": "e0618c2736921d2e673caeec94f33e6824ba8beb957b42660087f84b16158aa2",
+   "monitor": "937f5083d4f66269ea2d39d4e8a247e3c482116369cdc40df9c38e720c71da2a",
+   "residual": 3.415959280500063e-08,
+   "continuity": 4.44880892113914e-07,
+   "minimum": 0.0
+  },
+  "fullledger": {
+   "run": "oct18-fullledger",
+   "sha256": "9ab83998fe7ac98ae6f0d34110d8ead89584292a44229313fc9c0bd972e66377",
+   "monitor": "9a11eab135005757b476245ba64a1cd061be75bb47d83e59188ae8a92c89140e",
+   "residual": 3.510647347766088e-08,
+   "continuity": 4.482497402418481e-07,
+   "minimum": 0.0
+  },
+  "fullland": {
+   "run": "oct18-fullland",
+   "sha256": "03448b26df69391cc8be4106a46139465b8a943e9b83d22afe80ab9d390a4f5c",
+   "monitor": "d0206e93086b449dd2ab17903458f9073e94e183f907ea305c519274d25ee074",
+   "residual": 1.1996659331594255e-08,
+   "continuity": 4.501467647600577e-07,
+   "minimum": 0.0
+  },
+  "closure": {
+   "run": "oct18-bend",
+   "sha256": "0840b56bae093ffd407f4bebd216465308f53264e530630bc845a3d92df54adc",
+   "monitor": "2b1bea9769be54e9f7603da5896bb18f3df7f92b8825870d24658a3ce734bfae",
+   "residual": 1.8736432201120044e-08,
+   "continuity": 4.502347737348048e-07,
+   "minimum": 0.0
+  }
+ },
+ "nov02": {
+  "base": {
+   "run": "nov02-base",
+   "sha256": "35a5376532ecaceece334f08839aee6f9ba1ed9524f2406b5f20bd931f0fabd0",
+   "monitor": "f02238785dcb929216854d7d4d848c75edc5e8560ec90b87ed1cebcfed214b2a",
+   "residual": 6.851993572455093e-09,
+   "continuity": 4.487764230212206e-07,
+   "minimum": 0.0
+  },
+  "bend": {
+   "run": "nov02-bend",
+   "sha256": "a137271390d6b387cf739c81f2be3277ca4e3ec28235d94ee226333d0dd62d8b",
+   "monitor": "0ef9516c04b77b57f728989603d0991151d5c5ddfa69b47ad3fb36237d3feaf6",
+   "residual": 6.241780124129826e-09,
+   "continuity": 4.4811855843780664e-07,
+   "minimum": 0.0
+  },
+  "rim": {
+   "run": "nov02-rim",
+   "sha256": "af519c302a391fcd6684dc3b9df4e786961edf65cbdd0c79180449d5682148ef",
+   "monitor": "367803cb1bc5413186a89d005b7e97a38b7154587979131b2d1c8f637da15312",
+   "residual": 4.380219255247814e-08,
+   "continuity": 4.5272274176016393e-07,
+   "minimum": 0.0
+  },
+  "mode": {
+   "run": "nov02-mode",
+   "sha256": "b7602144a7820d1284d8ef5dff507d7da1999b64c7c993245b0e4476a273191b",
+   "monitor": "7cfafe7e99ffb994729ad1d13da6a6530543adfbf26e53fffaeabf0174646055",
+   "residual": 1.2291093458616406e-08,
+   "continuity": 4.4624290196328784e-07,
+   "minimum": 0.0
+  },
+  "shutdown": {
+   "run": "nov02-mode",
+   "sha256": "b7602144a7820d1284d8ef5dff507d7da1999b64c7c993245b0e4476a273191b",
+   "monitor": "7cfafe7e99ffb994729ad1d13da6a6530543adfbf26e53fffaeabf0174646055",
+   "residual": 1.2291093458616406e-08,
+   "continuity": 4.4624290196328784e-07,
+   "minimum": 0.0
+  },
+  "reported": {
+   "run": "nov02-mode",
+   "sha256": "b7602144a7820d1284d8ef5dff507d7da1999b64c7c993245b0e4476a273191b",
+   "monitor": "7cfafe7e99ffb994729ad1d13da6a6530543adfbf26e53fffaeabf0174646055",
+   "residual": 1.2291093458616406e-08,
+   "continuity": 4.4624290196328784e-07,
+   "minimum": 0.0
+  },
+  "turnledger": {
+   "run": "nov02-turnledger",
+   "sha256": "c7c811d029c4e6858d0c08a0285d3475b162b506c1532c82021723811f985d88",
+   "monitor": "1650587f2d47b67d2d2b1a7ccd801470a6ce649b34da40eca491638b3c01edfb",
+   "residual": 5.472243999476347e-09,
+   "continuity": 4.5591021077931e-07,
+   "minimum": 0.0
+  },
+  "turnsummer": {
+   "run": "nov02-turnledger",
+   "sha256": "c7c811d029c4e6858d0c08a0285d3475b162b506c1532c82021723811f985d88",
+   "monitor": "1650587f2d47b67d2d2b1a7ccd801470a6ce649b34da40eca491638b3c01edfb",
+   "residual": 5.472243999476347e-09,
+   "continuity": 4.5591021077931e-07,
+   "minimum": 0.0
+  },
+  "turnreport": {
+   "run": "nov02-turnledger",
+   "sha256": "c7c811d029c4e6858d0c08a0285d3475b162b506c1532c82021723811f985d88",
+   "monitor": "1650587f2d47b67d2d2b1a7ccd801470a6ce649b34da40eca491638b3c01edfb",
+   "residual": 5.472243999476347e-09,
+   "continuity": 4.5591021077931e-07,
+   "minimum": 0.0
+  },
+  "landledger": {
+   "run": "nov02-landledger",
+   "sha256": "e53a3dccdaff929d3d9d5918563ba44774cd4aaaa1d8277ffb125a5d7e7a276f",
+   "monitor": "24ec972395be0dd4e01ac14ce15b730788b170daeeabc50a403e39dfc035dea9",
+   "residual": 7.890961976599708e-09,
+   "continuity": 4.547613322665953e-07,
+   "minimum": 0.0
+  },
+  "fullledger": {
+   "run": "nov02-fullledger",
+   "sha256": "49d57f17af2ba615afef8050b5115a480ccb8069e8fbaa2ad930956fc4dacccb",
+   "monitor": "19f708973b854c66d34ade1e1250925991cff0837e9435ccf4a46ddb913c420c",
+   "residual": 2.5984605593586502e-08,
+   "continuity": 4.499947618001521e-07,
+   "minimum": 0.0
+  },
+  "fullland": {
+   "run": "nov02-fullland",
+   "sha256": "5c92aac1dd43175150c6354bec932fd76af978cbc1597170f8b794bcb288befe",
+   "monitor": "c9b3875f9e810755a8c34762ddd5d5b92ca393cac59ba6dd0c46469d52aa7906",
+   "residual": 3.7990838469459376e-09,
+   "continuity": 4.53249997773106e-07,
+   "minimum": 0.0
+  },
+  "closure": {
+   "run": "nov02-turnledger",
+   "sha256": "c7c811d029c4e6858d0c08a0285d3475b162b506c1532c82021723811f985d88",
+   "monitor": "1650587f2d47b67d2d2b1a7ccd801470a6ce649b34da40eca491638b3c01edfb",
+   "residual": 5.472243999476347e-09,
+   "continuity": 4.5591021077931e-07,
+   "minimum": 0.0
+  }
+ },
+ "nov19": {
+  "base": {
+   "run": "nov19-base",
+   "sha256": "03be37673ad9bf962cf47d1fafa8714a2070f5103e3450f9a83f1f16edf062df",
+   "monitor": "753f25e7e579c6fb2a87f9271b88e1c43332ddc25dc6f60e4cd5514b1ed649a9",
+   "residual": 3.448014957086434e-08,
+   "continuity": 4.3023763666691353e-07,
+   "minimum": 0.0
+  },
+  "bend": {
+   "run": "nov19-bend",
+   "sha256": "dc3e328853d5c79c7e57bbc4d63fc408b99940f555a95ede4f624f4933b4bf21",
+   "monitor": "a021390530ba6f8642ca166a218e6c4a2bfaac368569b227b55a1d0388997148",
+   "residual": 2.519649704108096e-08,
+   "continuity": 4.3158029139698057e-07,
+   "minimum": 0.0
+  },
+  "rim": {
+   "run": "nov19-rim",
+   "sha256": "bb829552b361a7a32014de98718ddf2285986b168c6f56cca73b2d981bcb6d7e",
+   "monitor": "479e787ddd3f183dacbb87bd9304b77a1c91aa31a540d7734bf16bd541199db6",
+   "residual": 6.245191197624603e-08,
+   "continuity": 4.3252903503806674e-07,
+   "minimum": 0.0
+  },
+  "mode": {
+   "run": "nov19-mode",
+   "sha256": "9368f61baf40945f9485744885b5292b432a40ce23bf69189c5aac2dbf4547f2",
+   "monitor": "45be9eb4a6128594d8473be44cca17f6607250b26c9e5042b34ae64d3de9b54b",
+   "residual": 2.1568496262738405e-08,
+   "continuity": 4.2853205891855645e-07,
+   "minimum": 0.0
+  },
+  "shutdown": {
+   "run": "nov19-base",
+   "sha256": "03be37673ad9bf962cf47d1fafa8714a2070f5103e3450f9a83f1f16edf062df",
+   "monitor": "753f25e7e579c6fb2a87f9271b88e1c43332ddc25dc6f60e4cd5514b1ed649a9",
+   "residual": 3.448014957086434e-08,
+   "continuity": 4.3023763666691353e-07,
+   "minimum": 0.0
+  },
+  "reported": {
+   "run": "nov19-reported",
+   "sha256": "83479e866d659dd780880e0e2b09c400b818938002b9bacaf42d75e6ef42eb36",
+   "monitor": "8221c0c9e871081e49b6f186bd2d39412d56d768468b947e40beb02f3ffe7d66",
+   "residual": 1.5498791928809457e-08,
+   "continuity": 4.3500978491151877e-07,
+   "minimum": 0.0
+  },
+  "turnledger": {
+   "run": "nov19-turnledger",
+   "sha256": "17a182ba5fdc19f4e526679ccb740921db5bde2b203949ea44dcd40deac8f1a1",
+   "monitor": "d0c5af52cbfcef636f1581108bbeed843e34a4c3068c13869a25db26573995f7",
+   "residual": 5.701444070160986e-09,
+   "continuity": 4.3650581879199143e-07,
+   "minimum": 0.0
+  },
+  "turnsummer": {
+   "run": "nov19-bend",
+   "sha256": "dc3e328853d5c79c7e57bbc4d63fc408b99940f555a95ede4f624f4933b4bf21",
+   "monitor": "a021390530ba6f8642ca166a218e6c4a2bfaac368569b227b55a1d0388997148",
+   "residual": 2.519649704108096e-08,
+   "continuity": 4.3158029139698057e-07,
+   "minimum": 0.0
+  },
+  "turnreport": {
+   "run": "nov19-turnreport",
+   "sha256": "c208aa460ccd5ae22dd885b0c74cb975682d35846d33ab403f7a73052c62fba8",
+   "monitor": "9e5e6927532001e390981f2ba8c7e02004b033430bb6c2d673fd73860765012b",
+   "residual": 1.0699093156404035e-09,
+   "continuity": 4.324627716915783e-07,
+   "minimum": 0.0
+  },
+  "landledger": {
+   "run": "nov19-landledger",
+   "sha256": "a5bc7b61a3404a97a1f126f4a087c7280d0c2d733a3e7fa07f3357bae2928e09",
+   "monitor": "aa42a848a038335620dde8595c53a45e95ea8c34dfbbf694997f8b6816166c13",
+   "residual": 1.4218283357693407e-08,
+   "continuity": 4.317388911585398e-07,
+   "minimum": 0.0
+  },
+  "fullledger": {
+   "run": "nov19-fullledger",
+   "sha256": "27be236fde9b6d0dfe0b230e539ab519ceafb1090815acb611537d43ef2fcc3c",
+   "monitor": "7bf6642b9c6a48911d1a4c398dcf1ff40ea4d681f884bd6607d9ec5585432d9f",
+   "residual": 9.508487504779492e-09,
+   "continuity": 4.3758157651184944e-07,
+   "minimum": 0.0
+  },
+  "fullland": {
+   "run": "nov19-fullland",
+   "sha256": "7ef55f81df0107f5388dcedf6846bc71dc63abf7dd05ffc60841921f4e00b479",
+   "monitor": "a0722a8884757224b20dee4592d40704ebd323d729f57de16db3919a59e51fb5",
+   "residual": 5.4663583247521095e-08,
+   "continuity": 4.3636759061215667e-07,
+   "minimum": 0.0
+  },
+  "closure": {
+   "run": "nov19-bend",
+   "sha256": "dc3e328853d5c79c7e57bbc4d63fc408b99940f555a95ede4f624f4933b4bf21",
+   "monitor": "a021390530ba6f8642ca166a218e6c4a2bfaac368569b227b55a1d0388997148",
+   "residual": 2.519649704108096e-08,
+   "continuity": 4.3158029139698057e-07,
+   "minimum": 0.0
+  }
+ }
+}

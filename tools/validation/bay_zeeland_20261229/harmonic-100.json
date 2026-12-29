@@ -1,0 +1,541 @@
+{
+  "mesh": {
+    "connected": 1,
+    "dx": 100,
+    "edges": 63875,
+    "min_effective_depth_m": 0.01,
+    "n": 32820,
+    "portals": {
+      "Hammen": {
+        "cells": 7,
+        "clear_span_m": 592.5,
+        "net_aperture_m2": 3682.557113442494,
+        "transect_width_m": 600
+      },
+      "Roompot": {
+        "cells": 13,
+        "clear_span_m": 1224.5,
+        "net_aperture_m2": 10346.190803019903,
+        "transect_width_m": 1220
+      },
+      "Schaar": {
+        "cells": 7,
+        "clear_span_m": 632.0,
+        "net_aperture_m2": 3571.2520835376017,
+        "transect_width_m": 640
+      }
+    },
+    "station_blocks": {
+      "marollegat": 3747,
+      "oosterschelde.roompotsluis.binnen": 23248,
+      "stavenisse": 16480
+    },
+    "storage_area_m2": 313794400
+  },
+  "response": {
+    "open_fixed": {
+      "arms": {
+        "Hammen": {
+          "amplitude_m3s": 12289.951896618979,
+          "lag_relative_to_net_min": -11.928520746555815,
+          "net_aperture_speed_amplitude_ms": 3.3373418301529614,
+          "share_of_net_abs": 0.1733226927471028
+        },
+        "Roompot": {
+          "amplitude_m3s": 40139.65191782118,
+          "lag_relative_to_net_min": 7.862603539029258,
+          "net_aperture_speed_amplitude_ms": 3.87965510032011,
+          "share_of_net_abs": 0.5660813496139159
+        },
+        "Schaar": {
+          "amplitude_m3s": 18683.00635988331,
+          "lag_relative_to_net_min": -9.055364907276605,
+          "net_aperture_speed_amplitude_ms": 5.231500303774789,
+          "share_of_net_abs": 0.26348263997657007
+        }
+      },
+      "condition": "open",
+      "conservation": {
+        "admissible": true,
+        "bed_MW": 88.00255521495909,
+        "gates_MW": 0.0,
+        "global_m3_s_defect": 5.836281293828658e-07,
+        "largest_local_m3_s_defect": 1.2368292662473685e-08,
+        "most_negative_face_w": 0.0,
+        "most_negative_gate_w": 0.0,
+        "power_input_MW": 88.00255521518272,
+        "power_relative_defect": 2.5412515199181682e-12,
+        "relative_L1_mass_defect": 1.6582634583768174e-10
+      },
+      "converged": true,
+      "formula": "fixed",
+      "iterations": 1,
+      "last_channel_relative_update": 0.0,
+      "last_gate_relative_update": 0.0,
+      "max_current_ms": 1.719607365734581,
+      "max_harmonic_amplitude_m": 1.8326496526013496,
+      "net_amplitude_m3s": 70907.9215296487,
+      "relative_to_entrance": {
+        "marollegat": {
+          "gain": 1.3047391653392237,
+          "imag": -0.39065664476407647,
+          "lag_min": 36.06608069515452,
+          "real": 1.2448821934109944
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 1.004095118101953,
+          "imag": -0.003983611473583423,
+          "lag_min": 0.4705623933769534,
+          "real": 1.0040872158511942
+        },
+        "stavenisse": {
+          "gain": 1.1466055571252354,
+          "imag": -0.1564868146454714,
+          "lag_min": 16.238099137807737,
+          "real": 1.1358768333197862
+        }
+      },
+      "relative_to_roompot": {
+        "marollegat": {
+          "gain": 1.299417895592979,
+          "imag": -0.38414156361321666,
+          "lag_min": 35.59551830177757,
+          "real": 1.2413388443499538
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 0.9999999999999999,
+          "imag": 0.0,
+          "lag_min": -0.0,
+          "real": 0.9999999999999999
+        },
+        "stavenisse": {
+          "gain": 1.141929222096678,
+          "imag": -0.15135931124377647,
+          "lag_min": 15.767536744430783,
+          "real": 1.131853659789168
+        }
+      },
+      "sinusoidal_prism_m3": 1009229552.6987661
+    },
+    "open_scalar": {
+      "arms": {
+        "Hammen": {
+          "amplitude_m3s": 14237.968224712524,
+          "lag_relative_to_net_min": -8.11291547285566,
+          "net_aperture_speed_amplitude_ms": 3.866326518803864,
+          "share_of_net_abs": 0.1993487988735037
+        },
+        "Roompot": {
+          "amplitude_m3s": 39655.130509105125,
+          "lag_relative_to_net_min": 10.554987176610373,
+          "net_aperture_speed_amplitude_ms": 3.8328242020754506,
+          "share_of_net_abs": 0.5552198538019809
+        },
+        "Schaar": {
+          "amplitude_m3s": 17902.212474941967,
+          "lag_relative_to_net_min": -16.959880321950642,
+          "net_aperture_speed_amplitude_ms": 5.012867211885093,
+          "share_of_net_abs": 0.2506526561748941
+        }
+      },
+      "condition": "open",
+      "conservation": {
+        "admissible": true,
+        "bed_MW": 57.29937451705847,
+        "gates_MW": 0.0,
+        "global_m3_s_defect": 9.990568752637413e-07,
+        "largest_local_m3_s_defect": 1.6015366412271098e-08,
+        "most_negative_face_w": 0.0,
+        "most_negative_gate_w": 0.0,
+        "power_input_MW": 57.29937451646157,
+        "power_relative_defect": 1.0417143624673825e-11,
+        "relative_L1_mass_defect": 2.0660262869474184e-10
+      },
+      "converged": true,
+      "formula": "scalar",
+      "iterations": 16,
+      "last_channel_relative_update": 7.90140295570711e-06,
+      "last_gate_relative_update": 0.0,
+      "max_current_ms": 1.5557001930253358,
+      "max_harmonic_amplitude_m": 1.8279620341944043,
+      "net_amplitude_m3s": 71422.39283692495,
+      "relative_to_entrance": {
+        "marollegat": {
+          "gain": 1.2965024823683804,
+          "imag": -0.25644165860341045,
+          "lag_min": 23.61579171657774,
+          "real": 1.2708880212355864
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 1.0042626601813458,
+          "imag": -0.002251164329471614,
+          "lag_min": 0.2658729808555077,
+          "real": 1.00426013706294
+        },
+        "stavenisse": {
+          "gain": 1.1484952022020436,
+          "imag": -0.10757126405246678,
+          "lag_min": 11.125462839188849,
+          "real": 1.1434463925481018
+        }
+      },
+      "relative_to_roompot": {
+        "marollegat": {
+          "gain": 1.2909993906716224,
+          "imag": -0.2525157911408716,
+          "lag_min": 23.349918735722238,
+          "real": 1.2660628744019786
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 1.0,
+          "imag": 0.0,
+          "lag_min": -0.0,
+          "real": 1.0
+        },
+        "stavenisse": {
+          "gain": 1.1436203373275402,
+          "imag": -0.10456212114705203,
+          "lag_min": 10.859589858333342,
+          "real": 1.138830206295208
+        }
+      },
+      "sinusoidal_prism_m3": 1016552001.814718
+    },
+    "open_vector": {
+      "arms": {
+        "Hammen": {
+          "amplitude_m3s": 13851.545595715023,
+          "lag_relative_to_net_min": -9.008815337489064,
+          "net_aperture_speed_amplitude_ms": 3.7613932843437827,
+          "share_of_net_abs": 0.19428373957181172
+        },
+        "Roompot": {
+          "amplitude_m3s": 39879.9532027589,
+          "lag_relative_to_net_min": 9.4954702629872,
+          "net_aperture_speed_amplitude_ms": 3.8545541989345993,
+          "share_of_net_abs": 0.5593618696658443
+        },
+        "Schaar": {
+          "amplitude_m3s": 17860.068466983244,
+          "lag_relative_to_net_min": -14.233888896895944,
+          "net_aperture_speed_amplitude_ms": 5.001066306495917,
+          "share_of_net_abs": 0.250507848874823
+        }
+      },
+      "condition": "open",
+      "conservation": {
+        "admissible": true,
+        "bed_MW": 63.17125126111633,
+        "gates_MW": 0.0,
+        "global_m3_s_defect": 1.0694950704245886e-06,
+        "largest_local_m3_s_defect": 1.1874361890821148e-08,
+        "most_negative_face_w": 0.0,
+        "most_negative_gate_w": 0.0,
+        "power_input_MW": 63.17125126222963,
+        "power_relative_defect": 1.7623570587100144e-11,
+        "relative_L1_mass_defect": 1.925524447661233e-10
+      },
+      "converged": true,
+      "formula": "vector",
+      "iterations": 15,
+      "last_channel_relative_update": 8.788233280549635e-06,
+      "last_gate_relative_update": 0.0,
+      "max_current_ms": 1.5501292065222716,
+      "max_harmonic_amplitude_m": 1.8274797914747154,
+      "net_amplitude_m3s": 71295.44462260659,
+      "relative_to_entrance": {
+        "marollegat": {
+          "gain": 1.2963372600699585,
+          "imag": -0.28329220198566923,
+          "lag_min": 26.13060623558776,
+          "real": 1.2650042767278686
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 1.0043546963578143,
+          "imag": -0.002458535165524388,
+          "lag_min": 0.2903378800305695,
+          "real": 1.0043516872594167
+        },
+        "stavenisse": {
+          "gain": 1.1475773959080093,
+          "imag": -0.11878029244204562,
+          "lag_min": 12.298577558155042,
+          "real": 1.14141365057826
+        }
+      },
+      "relative_to_roompot": {
+        "marollegat": {
+          "gain": 1.290716581274512,
+          "imag": -0.2789799075759172,
+          "lag_min": 25.84026835555719,
+          "real": 1.2602061356563445
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 1.0,
+          "imag": 0.0,
+          "lag_min": -0.0,
+          "real": 1.0
+        },
+        "stavenisse": {
+          "gain": 1.1426017123926209,
+          "imag": -0.11548300474056783,
+          "lag_min": 12.008239678124474,
+          "real": 1.1367507856951935
+        }
+      },
+      "sinusoidal_prism_m3": 1014745153.0622996
+    },
+    "pressure_fixed": {
+      "arms": {
+        "Hammen": {
+          "amplitude_m3s": 11235.48980154669,
+          "lag_relative_to_net_min": -1.1060015469757578,
+          "net_aperture_speed_amplitude_ms": 3.0510021855556864,
+          "share_of_net_abs": 0.20391175326878247
+        },
+        "Roompot": {
+          "amplitude_m3s": 32541.82164070432,
+          "lag_relative_to_net_min": 1.3094888614546285,
+          "net_aperture_speed_amplitude_ms": 3.145294945769397,
+          "share_of_net_abs": 0.5905981868634291
+        },
+        "Schaar": {
+          "amplitude_m3s": 11327.785197689387,
+          "lag_relative_to_net_min": -2.6649991859157915,
+          "net_aperture_speed_amplitude_ms": 3.1719366017053434,
+          "share_of_net_abs": 0.20558681295719083
+        }
+      },
+      "condition": "pressure",
+      "conservation": {
+        "admissible": true,
+        "bed_MW": 53.23637267531447,
+        "gates_MW": 191.01950355725873,
+        "global_m3_s_defect": 4.241743099511897e-07,
+        "largest_local_m3_s_defect": 9.304662714421975e-09,
+        "most_negative_face_w": 1.4074185911505931e-05,
+        "most_negative_gate_w": 1266116.8948674712,
+        "power_input_MW": 244.25587623262336,
+        "power_relative_defect": 2.0540840414378512e-13,
+        "relative_L1_mass_defect": 1.6838377732011434e-10
+      },
+      "converged": true,
+      "formula": "fixed",
+      "iterations": 1,
+      "last_channel_relative_update": 0.0,
+      "last_gate_relative_update": 0.0,
+      "max_current_ms": 1.1461642754620274,
+      "max_harmonic_amplitude_m": 1.423648677986212,
+      "net_amplitude_m3s": 55099.76556739638,
+      "relative_to_entrance": {
+        "marollegat": {
+          "gain": 1.0135544375996342,
+          "imag": -0.7440900445451095,
+          "lag_min": 97.78019980967147,
+          "real": 0.6882024437523944
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 0.7739405782401961,
+          "imag": -0.38777558528217143,
+          "lag_min": 62.24555490028987,
+          "real": 0.6697866183388845
+        },
+        "stavenisse": {
+          "gain": 0.8909202425418764,
+          "imag": -0.5444201841296128,
+          "lag_min": 77.97520656227188,
+          "real": 0.7052272978856918
+        }
+      },
+      "relative_to_roompot": {
+        "marollegat": {
+          "gain": 1.3096023985514205,
+          "imag": -0.3865102274011101,
+          "lag_min": 35.53464490938161,
+          "real": 1.2512666727784192
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 1.0,
+          "imag": 0.0,
+          "lag_min": -0.0,
+          "real": 1.0
+        },
+        "stavenisse": {
+          "gain": 1.1511481211744592,
+          "imag": -0.15221679218587877,
+          "lag_min": 15.72965166198201,
+          "real": 1.1410398963489963
+        }
+      },
+      "sinusoidal_prism_m3": 784232714.1705718
+    },
+    "pressure_scalar": {
+      "arms": {
+        "Hammen": {
+          "amplitude_m3s": 12159.401004203826,
+          "lag_relative_to_net_min": -1.553412585085124,
+          "net_aperture_speed_amplitude_ms": 3.3018906780340704,
+          "share_of_net_abs": 0.20835291470953993
+        },
+        "Roompot": {
+          "amplitude_m3s": 34309.857348726946,
+          "lag_relative_to_net_min": 1.5426036480316037,
+          "net_aperture_speed_amplitude_ms": 3.316182545049565,
+          "share_of_net_abs": 0.5879038596888401
+        },
+        "Schaar": {
+          "amplitude_m3s": 11897.787150455888,
+          "lag_relative_to_net_min": -2.861060893113805,
+          "net_aperture_speed_amplitude_ms": 3.331545035787619,
+          "share_of_net_abs": 0.203870127363524
+        }
+      },
+      "condition": "pressure",
+      "conservation": {
+        "admissible": true,
+        "bed_MW": 31.929221430397085,
+        "gates_MW": 202.5910354556499,
+        "global_m3_s_defect": 5.946412668161597e-07,
+        "largest_local_m3_s_defect": 8.29875631162439e-09,
+        "most_negative_face_w": 2.77777944908108e-08,
+        "most_negative_gate_w": 1395290.4070215428,
+        "power_input_MW": 234.5202568861737,
+        "power_relative_defect": 5.404937269746701e-13,
+        "relative_L1_mass_defect": 2.2861863920084825e-10
+      },
+      "converged": true,
+      "formula": "scalar",
+      "iterations": 17,
+      "last_channel_relative_update": 4.676548744281489e-06,
+      "last_gate_relative_update": 2.79243359483747e-07,
+      "max_current_ms": 1.1550313149999063,
+      "max_harmonic_amplitude_m": 1.4927369103727308,
+      "net_amplitude_m3s": 58359.63956230212,
+      "relative_to_entrance": {
+        "marollegat": {
+          "gain": 1.0585903215788093,
+          "imag": -0.6777072293234273,
+          "lag_min": 82.40358666078811,
+          "real": 0.8132197613579557
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 0.8120089277344015,
+          "imag": -0.40919153339439224,
+          "lag_min": 62.64125102055112,
+          "real": 0.7013706493136981
+        },
+        "stavenisse": {
+          "gain": 0.9377030705334879,
+          "imag": -0.533691694129843,
+          "lag_min": 71.81347613283687,
+          "real": 0.7710124668932076
+        }
+      },
+      "relative_to_roompot": {
+        "marollegat": {
+          "gain": 1.3036683285396853,
+          "imag": -0.21621214955922596,
+          "lag_min": 19.76233564023701,
+          "real": 1.2856140234224407
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 1.0,
+          "imag": 0.0,
+          "lag_min": -0.0,
+          "real": 1.0
+        },
+        "stavenisse": {
+          "gain": 1.1547940404421262,
+          "imag": -0.08921385947873774,
+          "lag_min": 9.17222511228574,
+          "real": 1.151342765260441
+        }
+      },
+      "sinusoidal_prism_m3": 830630367.6733252
+    },
+    "pressure_vector": {
+      "arms": {
+        "Hammen": {
+          "amplitude_m3s": 12096.413619143688,
+          "lag_relative_to_net_min": -1.4378293903912687,
+          "net_aperture_speed_amplitude_ms": 3.2847864259831754,
+          "share_of_net_abs": 0.2080666535624647
+        },
+        "Roompot": {
+          "amplitude_m3s": 34180.92952696944,
+          "lag_relative_to_net_min": 1.455071382611622,
+          "net_aperture_speed_amplitude_ms": 3.303721164410821,
+          "share_of_net_abs": 0.5879355523256674
+        },
+        "Schaar": {
+          "amplitude_m3s": 11866.455850280343,
+          "lag_relative_to_net_min": -2.725762373078465,
+          "net_aperture_speed_amplitude_ms": 3.322771838196787,
+          "share_of_net_abs": 0.20411122140426155
+        }
+      },
+      "condition": "pressure",
+      "conservation": {
+        "admissible": true,
+        "bed_MW": 35.113803198017266,
+        "gates_MW": 200.278449383658,
+        "global_m3_s_defect": 6.581697097192272e-07,
+        "largest_local_m3_s_defect": 8.378889635637634e-09,
+        "most_negative_face_w": 5.7147873604237834e-08,
+        "most_negative_gate_w": 1373943.8306270353,
+        "power_input_MW": 235.3922525816124,
+        "power_relative_defect": 2.6714090862542344e-13,
+        "relative_L1_mass_defect": 2.1230679978960245e-10
+      },
+      "converged": true,
+      "formula": "vector",
+      "iterations": 16,
+      "last_channel_relative_update": 5.423045286140034e-06,
+      "last_gate_relative_update": 5.334928303187337e-07,
+      "max_current_ms": 1.139891168078276,
+      "max_harmonic_amplitude_m": 1.4896298057880633,
+      "net_amplitude_m3s": 58137.20465068261,
+      "relative_to_entrance": {
+        "marollegat": {
+          "gain": 1.0564892878482735,
+          "imag": -0.6867524510464256,
+          "lag_min": 83.93025415243575,
+          "real": 0.8028329130771101
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 0.8101455378058326,
+          "imag": -0.4048624958692084,
+          "lag_min": 62.06745600001884,
+          "real": 0.7017279756894811
+        },
+        "stavenisse": {
+          "gain": 0.9347459234739831,
+          "imag": -0.5346917061555325,
+          "lag_min": 72.22803119068104,
+          "real": 0.7667168452693048
+        }
+      },
+      "relative_to_roompot": {
+        "marollegat": {
+          "gain": 1.30407345167836,
+          "imag": -0.2390186123146274,
+          "lag_min": 21.86279815241691,
+          "real": 1.2819819305822926
+        },
+        "oosterschelde.roompotsluis.binnen": {
+          "gain": 1.0,
+          "imag": 0.0,
+          "lag_min": -0.0,
+          "real": 1.0
+        },
+        "stavenisse": {
+          "gain": 1.1538000024114352,
+          "imag": -0.09871963974144561,
+          "lag_min": 10.160575190662195,
+          "real": 1.149568996752238
+        }
+      },
+      "sinusoidal_prism_m3": 827464460.6559478
+    }
+  }
+}

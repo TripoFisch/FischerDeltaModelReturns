@@ -1,0 +1,302 @@
+{
+ "scale": {
+  "dt_s": "step",
+  "rates_m3s": [
+   "inlet",
+   "main",
+   "side",
+   "before_inlet",
+   "along_sill",
+   "along_dam",
+   "outflow_below_y09"
+  ],
+  "incoming": "positive inlet, all other signs toward side or out of the model",
+  "rate_window": "previous 20 one-second transfers, averaged over the window",
+  "panels_m": [
+   "mean_head",
+   "range",
+   "side_minus_main"
+  ],
+  "section_x_m": [
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   12.0
+  ],
+  "speed_ms": [
+   "mean",
+   "range",
+   "minimum",
+   "maximum"
+  ],
+  "share": "fraction of signed downstream outflow on the side below y = 1 m",
+  "side09": "same cut below y = 0.9 m",
+  "precision": "unrounded SI except seconds"
+ },
+ "checks": {
+  "A1": {
+   "semi-implicit": {
+    "share_points": 22.741615404536194,
+    "change_since_480": -0.13449721612500132,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": 0.22741609559969359,
+    "last_share_span": 0.0012443351331131725,
+    "outflow_mismatch": 8.193196939787484e-07,
+    "max_velocity_range": 0.16689140385521314,
+    "peak_closure": 4.125440849594044e-16,
+    "side_threshold_effect": 0.0,
+    "first_run_seconds": 480,
+    "repeat_difference": -7.216449660063518e-14,
+    "difference_at_480": -7.216449660063518e-14
+   },
+   "explicit": {
+    "share_points": 3.172318307215358,
+    "change_since_480": -0.0919082150338417,
+    "valid": true,
+    "steady": false,
+    "usable": false,
+    "crossing_over_inflow": 0.03064649179830916,
+    "last_share_span": 0.22020117907843376,
+    "outflow_mismatch": 0.0004348113341903215,
+    "max_velocity_range": 0.14322144540115136,
+    "peak_closure": 9.041594017550603e-16,
+    "side_threshold_effect": 0.0,
+    "first_run_seconds": 480,
+    "repeat_difference": 4.163336342344337e-15,
+    "difference_at_480": 4.163336342344337e-15
+   },
+   "difference_points": 19.569297097320835,
+   "exceeds_one": true,
+   "both_settled": false
+  },
+  "short": {
+   "semi-implicit": {
+    "share_points": 22.740928231369153,
+    "change_since_480": -0.13853702501145648,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": 0.2274121747970938,
+    "last_share_span": 0.013110206324518092,
+    "outflow_mismatch": 1.0234790347452005e-06,
+    "max_velocity_range": 0.16687604409513423,
+    "peak_closure": 2.0375518274207197e-15,
+    "side_threshold_effect": 0.0
+   },
+   "explicit": {
+    "share_points": 21.31294062435571,
+    "change_since_480": -1.4029034640470173,
+    "valid": true,
+    "steady": false,
+    "usable": false,
+    "crossing_over_inflow": 0.21340892348160653,
+    "last_share_span": 1.7822123182415521,
+    "outflow_mismatch": 0.00031662121357456385,
+    "max_velocity_range": 0.1717934298671788,
+    "peak_closure": 6.458244259965096e-16,
+    "side_threshold_effect": 0.0
+   },
+   "difference_points": 1.427987607013442,
+   "exceeds_one": true,
+   "both_settled": false
+  },
+  "expansion": {
+   "semi-implicit": {
+    "share_points": 33.543999528734126,
+    "change_since_480": -0.4218500271926384,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": 0.3018678000793293,
+    "last_share_span": 0.0047990426519595175,
+    "outflow_mismatch": 4.5896791800448256e-06,
+    "max_velocity_range": 0.1671621064158956,
+    "peak_closure": 1.1114640941699304e-15,
+    "side_threshold_effect": -3.3571288779087602
+   },
+   "explicit": {
+    "share_points": -30.24473054802585,
+    "change_since_480": -26.726663201928897,
+    "valid": false,
+    "steady": false,
+    "usable": false,
+    "crossing_over_inflow": -0.21135104816349504,
+    "last_share_span": 22.069563957660097,
+    "outflow_mismatch": 0.13147344460675225,
+    "max_velocity_range": 0.21870656046052406,
+    "peak_closure": 5.397733809490572e-16,
+    "side_threshold_effect": 2.9944196952074065
+   },
+   "difference_points": 63.788730076759975,
+   "exceeds_one": true,
+   "both_settled": false
+  },
+  "full": {
+   "semi-implicit": {
+    "share_points": 38.46153764743292,
+    "change_since_480": -1.2992197873096245e-06,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": -4.749027525500991e-09,
+    "last_share_span": 3.610041665602637e-06,
+    "outflow_mismatch": 1.830954025727749e-06,
+    "max_velocity_range": 1.0418690210012294e-06,
+    "peak_closure": 3.225473927402454e-16,
+    "side_threshold_effect": -3.846153737319946,
+    "uniform": true
+   },
+   "explicit": {
+    "share_points": 38.461538461538396,
+    "change_since_480": -8.881784197001252e-14,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": -8.592945749536774e-16,
+    "last_share_span": 3.141931159689193e-12,
+    "outflow_mismatch": 1.2598316215584049e-05,
+    "max_velocity_range": 2.325917236589703e-14,
+    "peak_closure": 5.758334594189975e-14,
+    "side_threshold_effect": -3.8461538461538156,
+    "uniform": true
+   },
+   "difference_points": -8.14105476365512e-07,
+   "exceeds_one": false,
+   "both_settled": true
+  },
+  "partial": {
+   "semi-implicit": {
+    "share_points": 35.586026062986114,
+    "change_since_480": -0.25949409916664057,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": 0.3202574501950848,
+    "last_share_span": 0.0013415883654499527,
+    "outflow_mismatch": 4.963899478127587e-07,
+    "max_velocity_range": 0.16422960877387252,
+    "peak_closure": 2.807632197812482e-16,
+    "side_threshold_effect": -3.5602958155414255
+   },
+   "explicit": {
+    "share_points": 12.21725889130856,
+    "change_since_480": -3.7216298057383246,
+    "valid": true,
+    "steady": false,
+    "usable": false,
+    "crossing_over_inflow": 0.1051206121821677,
+    "last_share_span": 15.396860484670958,
+    "outflow_mismatch": 0.0188871582914667,
+    "max_velocity_range": 0.24860703891244298,
+    "peak_closure": 7.691445834127394e-16,
+    "side_threshold_effect": -1.220841835220135
+   },
+   "difference_points": 23.368767171677554,
+   "exceeds_one": true,
+   "both_settled": false
+  },
+  "divider": {
+   "semi-implicit": {
+    "share_points": 22.215116680785165,
+    "change_since_480": -0.2210608226412003,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": 0.22215112809506518,
+    "last_share_span": 0.002298711234616224,
+    "outflow_mismatch": 1.991921827260157e-06,
+    "max_velocity_range": 0.17094215081937494,
+    "peak_closure": 3.3262931555266867e-16,
+    "side_threshold_effect": 0.0
+   },
+   "explicit": {
+    "share_points": 4.682501305009981,
+    "change_since_480": -0.18392945703868124,
+    "valid": true,
+    "steady": false,
+    "usable": false,
+    "crossing_over_inflow": 0.04568752196004555,
+    "last_share_span": 0.47907773914277685,
+    "outflow_mismatch": 0.0012126103574774394,
+    "max_velocity_range": 0.23820155263972348,
+    "peak_closure": 4.3805866521740337e-16,
+    "side_threshold_effect": 0.0
+   },
+   "difference_points": 17.532615375775183,
+   "exceeds_one": true,
+   "both_settled": false
+  },
+  "reverse": {
+   "semi-implicit": {
+    "share_points": 38.46153866773436,
+    "change_since_480": -2.894297579381089e-07,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": 8.708572555809146e-10,
+    "last_share_span": 9.709301140858884e-07,
+    "outflow_mismatch": 1.8666848462522978e-06,
+    "max_velocity_range": 6.900265457493449e-07,
+    "peak_closure": 5.18379738275003e-16,
+    "side_threshold_effect": -3.8461539053112337,
+    "uniform": true,
+    "mirror_difference": 1.020301439780269e-06
+   },
+   "explicit": {
+    "share_points": 38.46153846153842,
+    "change_since_480": -1.6653345369377348e-14,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": 1.7817737734129052e-15,
+    "last_share_span": 2.5146551507759796e-12,
+    "outflow_mismatch": 1.2598316214473826e-05,
+    "max_velocity_range": 2.348121697082206e-14,
+    "peak_closure": 5.757758616736195e-14,
+    "side_threshold_effect": -3.8461538461538494,
+    "uniform": true,
+    "mirror_difference": 2.1316282072803006e-14
+   },
+   "difference_points": 2.0619594209847492e-07,
+   "exceeds_one": false,
+   "both_settled": true
+  },
+  "mirror": {
+   "semi-implicit": {
+    "share_points": 22.74161443506092,
+    "change_since_480": -0.13450304976246052,
+    "valid": true,
+    "steady": true,
+    "usable": true,
+    "crossing_over_inflow": 0.2274160902776675,
+    "last_share_span": 0.0012415917590463676,
+    "outflow_mismatch": 8.552002073169973e-07,
+    "max_velocity_range": 0.16689151171710057,
+    "peak_closure": 6.134163357561237e-16,
+    "side_threshold_effect": 0.0,
+    "mirror_difference": -9.694752733935275e-07
+   },
+   "explicit": {
+    "share_points": 3.1723182682295064,
+    "change_since_480": -0.09190823791833946,
+    "valid": true,
+    "steady": false,
+    "usable": false,
+    "crossing_over_inflow": 0.030646477164624947,
+    "last_share_span": 0.22020126143194146,
+    "outflow_mismatch": 0.00043481876644313466,
+    "max_velocity_range": 0.14322144157757816,
+    "peak_closure": 6.395010344008751e-16,
+    "side_threshold_effect": 0.0,
+    "mirror_difference": -3.898585143602418e-08
+   },
+   "difference_points": 19.569296166831414,
+   "exceeds_one": true,
+   "both_settled": false
+  }
+ }
+}

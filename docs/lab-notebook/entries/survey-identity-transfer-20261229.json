@@ -1,0 +1,148 @@
+{
+  "id": "survey-identity-transfer-20261229",
+  "title": "Can the new geography and visit estimators beat earlier alternatives on identical field observations?",
+  "date": "2026-12-29",
+  "phase": "Field survey identity",
+  "status": "completed",
+  "summary": "The earlier two years again favor recency weighting. It fails the later broad check.",
+  "question": "The earlier weighted model and method-aware model won early selection but failed to transfer in both years. Does preserving the physical survey identity change that picture?",
+  "method": [
+    "Treat all 2017–24 inputs as development. Rank only legal candidates on 2017–20 fits scored on 2021 and 2022 combined. Use equal station mean of squared log residuals before taking the root, then mean over area, depth and width. Include the unchanged predeclared production time order control and earlier finalists. Hold the same candidate across all final refits through 2022 on previously seen 2023 and 2024 surveys. Require positive, single-channel matched measurements and report every lost station. Include 4,000 paired draws by station with seed 261229 and control changes at the individual site. Hash all scoring scripts before these comparisons. Do not treat any result as a fresh holdout."
+  ],
+  "measured": [
+    "For a prospective candidate require lower station-balanced RMS log errors and median absolute percentage errors for area, width and mean depth in both 2023 and 2024 at matched observations, no station over 5 percent worse, and a paired site interval excluding zero. Discharge and station metadata must be available at the historical origin. Preserve unsupported cases, reverse flow, duplicate and ambiguous visits and any adverse changes. These data are development only. No production change."
+  ],
+  "results": [
+    "On the common 2021–22 sample the 365-day half-life law scored 0.3100 versus 0.3420 for the original mean log error across area, width and depth. The chosen law was fixed before the 2023–24 refit.",
+    "Later area log error changed from 0.2969 to 0.3538 and 0.3617 to 0.3485. It improved 12 of 26 and 15 of 30 stations, with losses above 5% at 11 and eight. The 2023 station-resampled area improvement interval is wholly negative."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research using the existing 2017–24 field-channel archive only. All of these dates were already used in prior channel-shape experiments. They are development and diagnostic evidence, even with a chronological fit. No new requests, 2025 rows, protected evaluations, production edits or forecast claims. The field visit time is separate from archive revision or publication time. Later location or channel metadata may describe an outcome but must not enter a predictive estimate.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses. Follow the offline instructions, then run python -B verify_identity.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "An evolving bed can favor recent surveys, but removing older evidence can also discard the only comparable flow regimes.",
+  "prediction": "The 2023 area and depth regressions and mixed 2024 results rule out the selected challenger. Several alternatives improve subsets only.",
+  "decision": "Keep the current model and preserve the unfavorable comparisons without a second choice on these same observations.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_identity_20261229/transfer-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sections.py",
+      "label": "id_sections.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_compare.py",
+      "label": "id_compare.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/support-development.json",
+      "label": "support-development.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/support-later.json",
+      "label": "support-later.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/comparison-2021.json",
+      "label": "comparison-2021.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/comparison-2022.json",
+      "label": "comparison-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/comparison-2023.json",
+      "label": "comparison-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/comparison-2024.json",
+      "label": "comparison-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/selection.json",
+      "label": "selection.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sources.py",
+      "label": "id_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_lock.py",
+      "label": "id_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/verify_identity.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

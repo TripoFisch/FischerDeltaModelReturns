@@ -1,0 +1,18 @@
+{
+ "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "kernel": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+ "harness": "4b2d1d78c3502d0e238c76083434abdf8ae962c78cc758ce9cbd47773188ff2c",
+ "command": [
+  "rustc",
+  "--edition=2024",
+  "-C",
+  "opt-level=3",
+  "-C",
+  "codegen-units=1",
+  "sill_block.rs",
+  "-o",
+  "model"
+ ],
+ "binary": "0ee5a1c881ec28651b8343312aa0ecc0bb381e6f88125b3097e12d66747acb48",
+ "generator": "e15dd1b560724d6ef3273dd82aaac464c5f27a3c728869ac62b9e4b60c43a724"
+}

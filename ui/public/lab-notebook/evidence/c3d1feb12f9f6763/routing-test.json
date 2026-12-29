@@ -1,0 +1,718 @@
+{
+ "active": {
+  "11370500": [
+   "river"
+  ],
+  "11377100": [
+   "river"
+  ],
+  "11389500": [
+   "river"
+  ],
+  "11390500": [
+   "river"
+  ],
+  "11425500": [
+   "river"
+  ],
+  "11447650": [
+   "river"
+  ],
+  "11446500": [
+   "american"
+  ],
+  "11407150": [
+   "feather"
+  ],
+  "11418000": [
+   "yuba"
+  ],
+  "11421000": [
+   "yuba"
+  ],
+  "11424000": [
+   "bear"
+  ],
+  "11323500": [
+   "mokelumne"
+  ],
+  "11335000": [
+   "cosumnes"
+  ],
+  "11336000": [
+   "cosumnes"
+  ],
+  "11308900": [
+   "calaveras"
+  ],
+  "11273400": [
+   "san_joaquin"
+  ],
+  "11274000": [
+   "san_joaquin"
+  ],
+  "11274550": [
+   "san_joaquin"
+  ],
+  "11303500": [
+   "san_joaquin"
+  ],
+  "11289650": [
+   "tuolumne"
+  ],
+  "11290000": [
+   "tuolumne"
+  ],
+  "11302000": [
+   "stanislaus"
+  ],
+  "11303000": [
+   "stanislaus"
+  ],
+  "11272500": [
+   "merced"
+  ],
+  "11451000": [
+   "cache"
+  ],
+  "11451800": [
+   "cache"
+  ],
+  "11452500": [
+   "cache"
+  ],
+  "11453000": [
+   "yolo"
+  ]
+ },
+ "routes": {
+  "river": {
+   "11370500": {
+    "role": "release",
+    "shape_site": "11370500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11370500",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   },
+   "11377100": {
+    "role": "main",
+    "shape_site": "11377100",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11377100",
+    "distance_m": 0.0,
+    "chainage_m": 65190.3,
+    "unsupported": null
+   },
+   "11389500": {
+    "role": "main",
+    "shape_site": "11389500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11389500",
+    "distance_m": 0.0,
+    "chainage_m": 252447.9,
+    "unsupported": null
+   },
+   "11390500": {
+    "role": "main",
+    "shape_site": "11390500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11390500",
+    "distance_m": 0.0,
+    "chainage_m": 292943.6,
+    "unsupported": null
+   },
+   "11425500": {
+    "role": "main",
+    "shape_site": "11425500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11425500",
+    "distance_m": 0.0,
+    "chainage_m": 356388.1,
+    "unsupported": null
+   },
+   "11447650": {
+    "role": "main",
+    "shape_site": "11447650",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11447650",
+    "distance_m": 0.0,
+    "chainage_m": 409243.1,
+    "unsupported": null
+   }
+  },
+  "american": {
+   "11446500": {
+    "role": "release",
+    "shape_site": "11446500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11446500",
+    "distance_m": 0.0,
+    "chainage_m": 127.3,
+    "unsupported": null
+   }
+  },
+  "feather": {
+   "THA": {
+    "role": "release",
+    "shape_site": null,
+    "method": "power-law-hydraulic-geometry",
+    "direct": false,
+    "donor": null,
+    "distance_m": null,
+    "chainage_m": 0.0,
+    "unsupported": "ValueError"
+   },
+   "GRL": {
+    "role": "main",
+    "shape_site": "11407150",
+    "method": "power-law-hydraulic-geometry",
+    "direct": false,
+    "donor": null,
+    "distance_m": null,
+    "chainage_m": 11335.6,
+    "unsupported": "ValueError"
+   },
+   "FSB": {
+    "role": "main",
+    "shape_site": null,
+    "method": "power-law-hydraulic-geometry",
+    "direct": false,
+    "donor": null,
+    "distance_m": null,
+    "chainage_m": 61008.6,
+    "unsupported": "ValueError"
+   }
+  },
+  "yuba": {
+   "YRE": {
+    "role": "release",
+    "shape_site": "11418000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "YRE",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   },
+   "11421000": {
+    "role": "main",
+    "shape_site": "11421000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11421000",
+    "distance_m": 0.0,
+    "chainage_m": 27804.7,
+    "unsupported": null
+   }
+  },
+  "bear": {
+   "11424000": {
+    "role": "release",
+    "shape_site": "11424000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11424000",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   }
+  },
+  "mokelumne": {
+   "CMN": {
+    "role": "release",
+    "shape_site": "11323500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": false,
+    "donor": null,
+    "distance_m": null,
+    "chainage_m": 0.0,
+    "unsupported": "ValueError"
+   }
+  },
+  "cosumnes": {
+   "11335000": {
+    "role": "release",
+    "shape_site": "11335000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11335000",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   },
+   "MCC": {
+    "role": "main",
+    "shape_site": "11336000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": false,
+    "donor": "11335000",
+    "distance_m": 39566.4,
+    "chainage_m": 39566.4,
+    "unsupported": null
+   }
+  },
+  "calaveras": {
+   "NHG": {
+    "role": "release",
+    "shape_site": "11308900",
+    "method": "power-law-hydraulic-geometry",
+    "direct": false,
+    "donor": null,
+    "distance_m": null,
+    "chainage_m": 0.0,
+    "unsupported": "ValueError"
+   }
+  },
+  "san_joaquin": {
+   "11273400": {
+    "role": "release",
+    "shape_site": "11273400",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11273400",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   },
+   "11274000": {
+    "role": "main",
+    "shape_site": "11274000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11274000",
+    "distance_m": 0.0,
+    "chainage_m": 381.7,
+    "unsupported": null
+   },
+   "11274550": {
+    "role": "main",
+    "shape_site": "11274550",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11274550",
+    "distance_m": 0.0,
+    "chainage_m": 17783.4,
+    "unsupported": null
+   },
+   "11303500": {
+    "role": "main",
+    "shape_site": "11303500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11303500",
+    "distance_m": 0.0,
+    "chainage_m": 77698.9,
+    "unsupported": null
+   }
+  },
+  "tuolumne": {
+   "11289650": {
+    "role": "release",
+    "shape_site": "11289650",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11289650",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   },
+   "11290000": {
+    "role": "main",
+    "shape_site": "11290000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11290000",
+    "distance_m": 0.0,
+    "chainage_m": 58088.5,
+    "unsupported": null
+   }
+  },
+  "stanislaus": {
+   "OBB": {
+    "role": "release",
+    "shape_site": "11302000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "OBB",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   },
+   "11303000": {
+    "role": "main",
+    "shape_site": "11303000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11303000",
+    "distance_m": 0.0,
+    "chainage_m": 66705.5,
+    "unsupported": null
+   }
+  },
+  "merced": {
+   "MSN": {
+    "role": "release",
+    "shape_site": null,
+    "method": "power-law-hydraulic-geometry",
+    "direct": false,
+    "donor": null,
+    "distance_m": null,
+    "chainage_m": 8249.9,
+    "unsupported": "ValueError"
+   },
+   "MST": {
+    "role": "main",
+    "shape_site": "11272500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": false,
+    "donor": null,
+    "distance_m": null,
+    "chainage_m": 73931.0,
+    "unsupported": "ValueError"
+   }
+  },
+  "cache": {
+   "11451000": {
+    "role": "release",
+    "shape_site": "11451000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11451000",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   },
+   "11451800": {
+    "role": "main",
+    "shape_site": "11451800",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11451800",
+    "distance_m": 0.0,
+    "chainage_m": 53380.4,
+    "unsupported": null
+   },
+   "11452500": {
+    "role": "main",
+    "shape_site": "11452500",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11452500",
+    "distance_m": 0.0,
+    "chainage_m": 115066.4,
+    "unsupported": null
+   }
+  },
+  "yolo": {
+   "11453000": {
+    "role": "release",
+    "shape_site": "11453000",
+    "method": "power-law-hydraulic-geometry",
+    "direct": true,
+    "donor": "11453000",
+    "distance_m": 0.0,
+    "chainage_m": 0.0,
+    "unsupported": null
+   }
+  },
+  "putah": {
+   "PTF": {
+    "role": "release",
+    "shape_site": null,
+    "method": "wide-channel-uniform-flow",
+    "direct": false,
+    "donor": "registered uniform",
+    "distance_m": null,
+    "chainage_m": 0.0,
+    "unsupported": null
+   }
+  }
+ },
+ "years": {
+  "2023": {
+   "registered": {
+    "production": {
+     "area": [
+      0.30844978822514524,
+      13.453576081111141
+     ],
+     "width": [
+      0.25637442922090964,
+      10.782331886249837
+     ],
+     "depth": [
+      0.3153100107597922,
+      9.497717341792706
+     ],
+     "bulk": [
+      0.30844978822514524,
+      12.602419873060041
+     ],
+     "recorded": [
+      0.3082541455590567,
+      12.57625761252706
+     ]
+    },
+    "days_365": {
+     "area": [
+      0.3693202589051731,
+      13.728741117132088
+     ],
+     "width": [
+      0.22988999483562023,
+      12.065858547540476
+     ],
+     "depth": [
+      0.3836957691476131,
+      12.699079554662271
+     ],
+     "bulk": [
+      0.3693202589051731,
+      12.539863184536571
+     ],
+     "recorded": [
+      0.3710117501068483,
+      12.97556026908325
+     ]
+    },
+    "method_flow": {
+     "area": [
+      0.3324574914420002,
+      14.306632673785948
+     ],
+     "width": [
+      0.2411614023823887,
+      9.226056521918114
+     ],
+     "depth": [
+      0.3534121884649855,
+      13.470184790269684
+     ],
+     "bulk": [
+      0.33245749144200026,
+      12.380688158113351
+     ],
+     "recorded": [
+      0.3327982260702316,
+      12.30191377811843
+     ]
+    }
+   },
+   "other": {
+    "production": {
+     "area": [
+      0.2686953586576143,
+      12.097311284329159
+     ],
+     "width": [
+      0.19663409515851474,
+      7.093799318180117
+     ],
+     "depth": [
+      0.17865944500634723,
+      6.158309502169265
+     ],
+     "bulk": [
+      0.2686953586576143,
+      11.718366902570196
+     ],
+     "recorded": [
+      0.2687093856272267,
+      11.787690694658194
+     ]
+    },
+    "days_365": {
+     "area": [
+      0.2565446034005114,
+      11.790190192836924
+     ],
+     "width": [
+      0.20243830978801175,
+      6.1971636701648105
+     ],
+     "depth": [
+      0.1847557251549883,
+      7.971946769125371
+     ],
+     "bulk": [
+      0.25654460340051144,
+      11.092945133928204
+     ],
+     "recorded": [
+      0.2567052748267486,
+      11.142801462905023
+     ]
+    },
+    "method_flow": {
+     "area": [
+      0.23610645223019736,
+      12.082774139935548
+     ],
+     "width": [
+      0.18552961337447926,
+      6.2748444077095185
+     ],
+     "depth": [
+      0.15994126115395152,
+      7.248966918681237
+     ],
+     "bulk": [
+      0.23610645223019736,
+      11.636980206668772
+     ],
+     "recorded": [
+      0.23607577204175936,
+      11.681850473584722
+     ]
+    }
+   }
+  },
+  "2024": {
+   "registered": {
+    "production": {
+     "area": [
+      0.38595625220097673,
+      13.957163408416392
+     ],
+     "width": [
+      0.26933493513847984,
+      10.652795848236993
+     ],
+     "depth": [
+      0.3079991907913739,
+      13.676687084430798
+     ],
+     "bulk": [
+      0.38595625220097673,
+      13.423257491867357
+     ],
+     "recorded": [
+      0.3872505136501052,
+      13.046436038406004
+     ]
+    },
+    "days_365": {
+     "area": [
+      0.3634066796552119,
+      12.095157744701982
+     ],
+     "width": [
+      0.2545210437330724,
+      10.477009736680312
+     ],
+     "depth": [
+      0.3050303273163011,
+      14.480557540617935
+     ],
+     "bulk": [
+      0.3634066796552119,
+      13.7593759733674
+     ],
+     "recorded": [
+      0.3644338319804942,
+      13.543319461946293
+     ]
+    },
+    "method_flow": {
+     "area": [
+      0.3669161617392886,
+      16.207361769080993
+     ],
+     "width": [
+      0.26911175420807404,
+      10.13784158826159
+     ],
+     "depth": [
+      0.30185127147637464,
+      12.655475483651296
+     ],
+     "bulk": [
+      0.36691616173928854,
+      16.445337382185677
+     ],
+     "recorded": [
+      0.3683558670695318,
+      16.790604583085727
+     ]
+    }
+   },
+   "other": {
+    "production": {
+     "area": [
+      0.27078239787176966,
+      11.471077404081093
+     ],
+     "width": [
+      0.186982337597724,
+      7.263684690395269
+     ],
+     "depth": [
+      0.2151016556783955,
+      12.218572841131731
+     ],
+     "bulk": [
+      0.27078239787176966,
+      10.29063114057707
+     ],
+     "recorded": [
+      0.2707679375626299,
+      10.329052797895844
+     ]
+    },
+    "days_365": {
+     "area": [
+      0.2955897969325554,
+      11.70706537165667
+     ],
+     "width": [
+      0.219307209272476,
+      9.605853074793986
+     ],
+     "depth": [
+      0.2309019531850157,
+      16.583234254547385
+     ],
+     "bulk": [
+      0.29558979693255544,
+      10.480147636773468
+     ],
+     "recorded": [
+      0.2953813008966136,
+      10.343476106447936
+     ]
+    },
+    "method_flow": {
+     "area": [
+      0.2982043302796641,
+      12.677669788805366
+     ],
+     "width": [
+      0.21236046929264044,
+      7.103692061710707
+     ],
+     "depth": [
+      0.21312249329195046,
+      11.24657595838901
+     ],
+     "bulk": [
+      0.29820433027966403,
+      11.251270826391325
+     ],
+     "recorded": [
+      0.2982213715073554,
+      11.17725186961601
+     ]
+    }
+   }
+  }
+ }
+}

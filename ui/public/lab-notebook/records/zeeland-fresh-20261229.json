@@ -1,0 +1,112 @@
+{
+  "id": "zeeland-fresh-20261229",
+  "title": "Does a fixed response transfer to two unseen periods?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Neither reserved season had a complete set of direct gauge measurements. The water-level transfer remains unproven.",
+  "question": "Can a survey-led Eastern Scheldt model improve on the same four Rijkswaterstaat measurements in a winter and a late-summer window kept outside development?",
+  "method": [
+    "Use one bounded public water-level request per gauge and interval for 1 February 00 UTC through 17 February 00 UTC 2022, and 1 September 00 UTC through 17 September 00 UTC 2021. Retain the raw files only in the isolated research directory. Preserve the exact retrieval hashes and do not inspect measured values until the candidate, controls and scripts are frozen. Score only after 48 hours of boundary forcing. Do not replace dates if support is absent.",
+    "Keep the three interior stations on the exact ten-minute clock when the exterior and target report. The outside Roompot stage is the sole driving observation. Require no external gap over 30 minutes in support and full support during initialization. Do not interpolate any target. Retain raw and a strict quality-code 00 panel. Distinguish observed exterior persistence from a readout. Compare the unchanged native graph, carrying the exterior inland and the fixed candidate. Measure site and equal-site total errors, bias, closure state, lens of high and low stages, area and discharge constraints. Keep the original tests visible separately.",
+    "Use one preselected treatment on both windows. No forecast claim. Require at least 90 percent native target support at all three stations, both windows with at least 1 percent lower mean RMS, no more than a 5 percent station regression and no closure, budget, quality or numerical defect. Record adverse behavior against the exterior measurement control and demand its mean error is beaten. Hold any option that only works by replacing the support, recalibrating timestamps or adjusting a parameter after the reveal."
+  ],
+  "measured": [
+    "Input retrieval failure is an unavailable test, not evidence of skill. Publish pre-reveal artifact hashes and scope. If the two periods are not fresh because of an earlier experiment, report their use as repeated development only."
+  ],
+  "results": [
+    "The 200 m moving-shoreline treatment with 3 m mobile core and surveyed opening ranked first. The pre-reveal manifest fixed 317 source, development and receipt files. All identities checked before reading the gauges.",
+    "During 1–17 February 2022 every Marollegat row carried code 25. All 2,305 rows were interpolated according to the RWS coding convention, leaving no direct pairs under the 00 screen.",
+    "During 1–17 September 2021 every Marollegat row carried code 99. The adapter admitted no target at this station. The original assertion failure remains in the field report.",
+    "The two other interior gauges had substantial support. They cannot alone satisfy the original three-station decision."
+  ],
+  "limitations": [
+    "In a hindcast the observed sea level is available throughout. Modern surveys can postdate the dates tested. No operator-action inference or issued forecast comparison follows.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "A complete-looking archived series can contain estimates. Distinguish reported numbers, agency gap flags and direct measurements before evaluating the physical model.",
+  "prediction": "There is no admissible three-site score for either independent period.",
+  "decision": "Withhold promotion. Preserve both failures without replacing dates or weakening the original station rule. Any separate diagnostic needs a distinct plan.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Withhold promotion. Preserve both failures without replacing dates or weakening the original station rule. Any separate diagnostic needs a distinct plan."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_zeeland_20261229/zeeland-fresh-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_dutch_20261229/zeeland.md",
+      "label": "Previous component and gate checks"
+    },
+    {
+      "path": "tools/validation/bay_dutch_20261229/replay-inputs.json",
+      "label": "Component geometry and development observations"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_zeeland_20261229/README.md"
+    },
+    {
+      "label": "Prior selection and field protocol",
+      "path": "tools/validation/bay_zeeland_20261229/fresh.md"
+    },
+    {
+      "label": "Single selection made before field access",
+      "path": "tools/validation/bay_zeeland_20261229/selected.json"
+    },
+    {
+      "label": "Frozen treatment, methods and development evidence",
+      "path": "tools/validation/bay_zeeland_20261229/validation.sha256"
+    },
+    {
+      "label": "Complete independent dates and data quality",
+      "path": "tools/validation/bay_zeeland_20261229/validation-summary.json"
+    },
+    {
+      "label": "Bounded water-level requests and hashes",
+      "path": "tools/validation/bay_zeeland_20261229/reserved.json"
+    },
+    {
+      "label": "qualifiers.json",
+      "path": "tools/validation/bay_zeeland_20261229/qualifiers.json"
+    },
+    {
+      "label": "Daily matched error sums",
+      "path": "tools/validation/bay_zeeland_20261229/paired-sums.npz"
+    },
+    {
+      "label": "Matched error index and all failed attempts",
+      "path": "tools/validation/bay_zeeland_20261229/pairing.json"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_zeeland_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_zeeland_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_zeeland_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_zeeland_20261229/checks.txt"
+    }
+  ]
+}

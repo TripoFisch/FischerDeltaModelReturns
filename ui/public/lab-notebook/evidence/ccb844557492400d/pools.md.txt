@@ -1,0 +1,5 @@
+# Represent the first storage bin without a zero
+
+The [route matrix](routes.md) produced 54 active-channel runs. Its 216 side-storage runs stopped at input validation before any hydraulic result. The [native basin contract](../../../crates/fdmr-math/src/saint_venant/section.rs) requires strictly positive surface area at every tabulated elevation. The initial survey conversion represents each width increment as a symmetric ramp from zero at the deepest bed. This is accepted for a section and rejected for a pool.
+
+Keep every stopped case with the error. For the new side-storage pass replace only the first ramp of each pool with a step of the same area at its exact midpoint. This gives an equal area integral at all levels above the upper end of that first ramp, including every comparison level. Preserve all other ramps, physical openings, assigned beds, measured stages and candidate rules. Confirm the equality numerically before simulation and keep the first run and this corrected representation separate. No negative water or adverse link work below −1 W is eligible. Neither reserved interval has been inspected.

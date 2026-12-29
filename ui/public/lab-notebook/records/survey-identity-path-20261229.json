@@ -1,0 +1,136 @@
+{
+  "id": "survey-identity-path-20261229",
+  "title": "Would a different surveyed section be mistaken for a bad channel law?",
+  "date": "2026-12-29",
+  "phase": "Field survey identity",
+  "status": "completed",
+  "summary": "A shared slope across likely survey locations reduces large errors but worsens typical area error.",
+  "question": "The archive georeferences only the gauge. Survey crews often move hundreds of metres relative to that marker. Can a lawful estimate account for these different locations?",
+  "method": [
+    "Use only prior single-channel training rows. Test a primary log-area and log-width response with fixed signed surface-distance effects in 50-metre bands from the station. Shrink band corrections toward zero with prior weight four. Use known discharge with a Gaussian weight width of 0.5 natural-log unit to predict which band is likely. Compare discharge plus calendar overlap and a ridge fit with one shared physical log-flow slope and band intercepts. Diagnose an unavailable later location separately from the legal estimates. Score the actual recorded sections, including unseen and unknown locations. Do not treat a learned location mixture as a mapped bank."
+  ],
+  "measured": [
+    "For a prospective candidate require lower station-balanced RMS log errors and median absolute percentage errors for area, width and mean depth in both 2023 and 2024 at matched observations, no station over 5 percent worse, and a paired site interval excluding zero. Discharge and station metadata must be available at the historical origin. Preserve unsupported cases, reverse flow, duplicate and ambiguous visits and any adverse changes. These data are development only. No production change."
+  ],
+  "results": [
+    "Against the existing 2023 and 2024 area log errors of 0.2969 and 0.3617, the shared slope gave 0.2961 and 0.3374. Width improved from 0.2327 and 0.2480 to 0.2117 and 0.2359. Depth improved from 0.2816 and 0.2884 to 0.2702 and 0.2615.",
+    "Typical area errors increased from 12.90% to 14.41% and 12.33% to 14.57%. Even the unavailable true future band gave mixed area errors of 0.3041 and 0.3196 with the shared slope."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research using the existing 2017–24 field-channel archive only. All of these dates were already used in prior channel-shape experiments. They are development and diagnostic evidence, even with a chronological fit. No new requests, 2025 rows, protected evaluations, production edits or forecast claims. The field visit time is separate from archive revision or publication time. Later location or channel metadata may describe an outcome but must not enter a predictive estimate.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses. Follow the offline instructions, then run python -B verify_identity.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Signed distance bands may absorb a sampling preference, a changed river bed or multi-channel structure. They are not surveyed cross sections.",
+  "prediction": "The improvement in extreme errors does not transfer to typical area and depth. The method was not selected on the earlier years.",
+  "decision": "Carry the shared slope forward only as an experimental comparator against actual mapped channel paths.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_identity_20261229/path-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier constant-width experiment",
+      "path": "tools/validation/bay_compound_flume_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sections.py",
+      "label": "id_sections.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_compare.py",
+      "label": "id_compare.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/comparison-2023.json",
+      "label": "comparison-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/comparison-2024.json",
+      "label": "comparison-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sensitivity-2023.json",
+      "label": "sensitivity-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sensitivity-2024.json",
+      "label": "sensitivity-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_sources.py",
+      "label": "id_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/id_lock.py",
+      "label": "id_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_survey_identity_20261229/verify_identity.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

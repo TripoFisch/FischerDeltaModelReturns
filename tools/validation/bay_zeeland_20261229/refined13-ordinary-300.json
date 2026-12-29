@@ -1,0 +1,488 @@
+{
+  "line4free_geometry": {
+    "decision": {
+      "both_00": {
+        "reduction": 0.25920561096503936,
+        "reduction_over_exterior": 0.2421705195788859,
+        "reduction_over_same_gate": 0.2149723393479851,
+        "worst_increase": -0.17879487879499656
+      },
+      "health": {
+        "closure_count": true,
+        "closure_leak": true,
+        "coincident_first_close": true,
+        "coverage": true,
+        "power": true,
+        "storage": true
+      },
+      "paired": {
+        "reduction": 0.2603781528376763,
+        "reduction_over_exterior": 0.24410023757167243,
+        "reduction_over_same_gate": 0.21620404630548817,
+        "worst_increase": -0.1813214813492715
+      },
+      "passes": true
+    },
+    "hydraulics": {
+      "active_work_count_below_minus_1w": 0,
+      "closed_s": 0,
+      "closed_steps": 0,
+      "device_rms_residual_m3s": 0.041499271187585306,
+      "exterior_left_held_hours": 79.0,
+      "first_closed": null,
+      "first_score": "2026-11-24T00:00:00+00:00",
+      "gross_storage_residual_m3": 0.2716272362690668,
+      "initial": [
+        -1.5999999999999999,
+        -1.5999999999999999,
+        -1.5999999999999999,
+        -1.5999999999999999,
+        -1.5999999999999999,
+        -0.3,
+        -0.3,
+        -1.5999999999999999,
+        -1.5999999999999999,
+        -1.5999999999999999,
+        -1.5999999999999999,
+        -1.5999999999999999
+      ],
+      "inlet_sections": {
+        "os-zs-roompot": {
+          "max_in_m3s": 67542.87988254626,
+          "max_out_m3s": 50874.935823974985,
+          "mean_prism_m3": 569558031.1926359
+        }
+      },
+      "integral_absolute_exchange_m3": 30822820419.302074,
+      "last_closed": null,
+      "last_score": "2026-12-08T00:00:00+00:00",
+      "links": {
+        "os-marollegat-shore": {
+          "gross_m3": 3146178448.2887383,
+          "max_absolute_q_m3_s": 6679.016036010009,
+          "max_head_m": 1.5350109412448631e-06,
+          "minimum_power_w": 0.0,
+          "rms_head_m": 4.2194168701151765e-07
+        },
+        "os-stavenisse-shore": {
+          "gross_m3": 3434562304.6359434,
+          "max_absolute_q_m3_s": 10521.784851984254,
+          "max_head_m": 6.768027490666739e-07,
+          "minimum_power_w": -0.0,
+          "rms_head_m": 1.462590724842643e-07
+        },
+        "os-zierikzee-shore": {
+          "gross_m3": 573470804.3388851,
+          "max_absolute_q_m3_s": 1706.792167892537,
+          "max_head_m": 1.5917168216805777e-07,
+          "minimum_power_w": -0.0,
+          "rms_head_m": 2.694294178038173e-08
+        },
+        "os-zs-keeten-shore": {
+          "gross_m3": 269442313.1173456,
+          "max_absolute_q_m3_s": 758.1798153442697,
+          "max_head_m": 3.7597373570008585e-07,
+          "minimum_power_w": -0.0,
+          "rms_head_m": 7.203858055125911e-08
+        },
+        "os-zs-kom-shore": {
+          "gross_m3": 2956967666.0665197,
+          "max_absolute_q_m3_s": 5280.879482362932,
+          "max_head_m": 5.049886779850965e-07,
+          "minimum_power_w": 0.0,
+          "rms_head_m": 1.741783365635135e-07
+        },
+        "os-zs-room_e-shore": {
+          "gross_m3": 1023963189.3142753,
+          "max_absolute_q_m3_s": 3326.2557861487176,
+          "max_head_m": 6.542270463705258e-07,
+          "minimum_power_w": -0.0,
+          "rms_head_m": 1.102327488754887e-07
+        },
+        "os-zs-room_mid-shore": {
+          "gross_m3": 1965581995.9766266,
+          "max_absolute_q_m3_s": 6638.783020109006,
+          "max_head_m": 5.277179223051043e-07,
+          "minimum_power_w": -0.0,
+          "rms_head_m": 8.155428271642409e-08
+        },
+        "os-zs-weme-shore": {
+          "gross_m3": 3323460839.203929,
+          "max_absolute_q_m3_s": 6213.453366508233,
+          "max_head_m": 4.761973306788292e-07,
+          "minimum_power_w": 0.0,
+          "rms_head_m": 1.5918480112275077e-07
+        }
+      },
+      "max_abs_flow_shut_m3s": 0.0,
+      "max_device_residual_m3s": 2.595315673824672,
+      "max_landward_m3s": 67542.87988254626,
+      "max_roompot_kirchhoff_error_m3s": 0.0,
+      "max_seaward_m3s": 50874.935823974985,
+      "max_stage_m": 2.135835878216391,
+      "max_storage_residual_m3": 0.16833976283669472,
+      "mean_prism_m3": 498595081.35443896,
+      "mean_scored_prism_m3": 569558031.192636,
+      "min_channel_average_section_m2": 788.9062961538461,
+      "min_pool_volume_m3": 1254144.49965975,
+      "min_stage_m": -1.9100000000000001,
+      "min_system_water_m3": 2399938499.7098536,
+      "net_storage_fraction_prism": 5.426060539201964e-10,
+      "net_storage_residual_m3": 0.27054070959775145,
+      "pool_worst_signed_power_w": -0.0,
+      "start": "2026-11-22T00:00:00+00:00",
+      "starts": 0,
+      "veerse_gross_m3": 0.0,
+      "veerse_mean_prism_m3": 0.0,
+      "veerse_net_m3": 0.0,
+      "veerse_peak_absolute_exchange_m3s": 0.0,
+      "volume_state_excludes_initial_sample": true,
+      "worst_signed_power_w": 0.0
+    },
+    "mean_rmse": {
+      "after_48h_exterior": 0.4008049122170645,
+      "both_00": 0.40721813087017256,
+      "falling_exterior": 0.4066924197869432,
+      "first_half": 0.43177142122713924,
+      "interpolated_prior": 0.5514827678200255,
+      "level_exterior": 0.5061141735920383,
+      "paired": 0.4051873159863712,
+      "rising_exterior": 0.3909010149743907,
+      "second_half": 0.38200710781028907,
+      "target_exact": 0.5517096547159244
+    },
+    "minimum_coverage": 0.9077838373822509,
+    "stations": {
+      "marollegat": {
+        "after_48h_exterior": {
+          "bias": 0.3187808543075522,
+          "centered": 0.846574405237736,
+          "mae": 0.7987357969927271,
+          "n": 1543,
+          "rmse": 0.904604585814531
+        },
+        "both_00": {
+          "bias": 0.32068261343558224,
+          "centered": 0.8585011130174733,
+          "high": {
+            "delta_minutes": 100.0,
+            "error_at_measured_peak_m": -0.9272867079798355,
+            "error_m": -0.19571784842376116,
+            "measured_m": 2.33,
+            "model_m": 2.134282151576239,
+            "modeled_at": "2026-11-29T19:50:00+00:00",
+            "observed_at": "2026-11-29T18:10:00+00:00"
+          },
+          "low": {
+            "delta_minutes": -5320.0,
+            "error_at_measured_peak_m": 1.5887475341717001,
+            "error_m": 0.6499999999999999,
+            "measured_m": -2.25,
+            "model_m": -1.6,
+            "modeled_at": "2026-11-25T07:00:00+00:00",
+            "observed_at": "2026-11-28T23:40:00+00:00"
+          },
+          "mae": 0.8051535959389756,
+          "n": 1797,
+          "rmse": 0.9164395777202746
+        },
+        "coverage": 0.9077838373822509,
+        "expected_10min": 2017,
+        "falling_exterior": {
+          "bias": 0.2522312123820929,
+          "centered": 0.8588273379175148,
+          "mae": 0.8194764573591299,
+          "n": 915,
+          "rmse": 0.895100542315904
+        },
+        "first_half": {
+          "bias": 0.3192032125304279,
+          "centered": 0.9129890654277534,
+          "mae": 0.8435277014920047,
+          "n": 822,
+          "rmse": 0.9671813296793874
+        },
+        "interpolated_prior": {
+          "bias": 0.18059546786346453,
+          "centered": 0.9950782011625171,
+          "mae": 0.8500594667118396,
+          "n": 3951,
+          "rmse": 1.0113334511631928
+        },
+        "level_exterior": {
+          "bias": 0.6916418148092175,
+          "centered": 1.0698353453263818,
+          "mae": 1.2278436823020789,
+          "n": 74,
+          "rmse": 1.2739372300479355
+        },
+        "paired": {
+          "bias": 0.30780305146209946,
+          "centered": 0.8570065799535523,
+          "high": {
+            "delta_minutes": 100.0,
+            "error_at_measured_peak_m": -0.9272867079798355,
+            "error_m": -0.19571784842376116,
+            "measured_m": 2.33,
+            "model_m": 2.134282151576239,
+            "modeled_at": "2026-11-29T19:50:00+00:00",
+            "observed_at": "2026-11-29T18:10:00+00:00"
+          },
+          "low": {
+            "delta_minutes": -5320.0,
+            "error_at_measured_peak_m": 1.5887475341717001,
+            "error_m": 0.6499999999999999,
+            "measured_m": -2.25,
+            "model_m": -1.6,
+            "modeled_at": "2026-11-25T07:00:00+00:00",
+            "observed_at": "2026-11-28T23:40:00+00:00"
+          },
+          "mae": 0.7989880609890638,
+          "n": 1831,
+          "rmse": 0.9106058404013584
+        },
+        "rising_exterior": {
+          "bias": 0.3353915976237896,
+          "centered": 0.8234579743499564,
+          "mae": 0.7393766334090587,
+          "n": 841,
+          "rmse": 0.8891403484698979
+        },
+        "second_half": {
+          "bias": 0.29851570518046827,
+          "centered": 0.8084205025519442,
+          "mae": 0.7627030416695225,
+          "n": 1009,
+          "rmse": 0.8617745268837611
+        },
+        "target_exact": {
+          "bias": 0.18042377896108508,
+          "centered": 0.9953905334069494,
+          "mae": 0.8501908601573765,
+          "n": 1976,
+          "rmse": 1.0116101294524338
+        }
+      },
+      "oosterschelde.roompotsluis.binnen": {
+        "after_48h_exterior": {
+          "bias": 0.011847468477229619,
+          "centered": 0.12229369607005627,
+          "mae": 0.10150264606227223,
+          "n": 1543,
+          "rmse": 0.12286623054279093
+        },
+        "both_00": {
+          "bias": 0.006092241968554432,
+          "centered": 0.12780103703364526,
+          "high": {
+            "delta_minutes": -20.0,
+            "error_at_measured_peak_m": -0.15598217985409524,
+            "error_m": -0.14806578463621545,
+            "measured_m": 1.81,
+            "model_m": 1.6619342153637846,
+            "modeled_at": "2026-11-29T17:40:00+00:00",
+            "observed_at": "2026-11-29T18:00:00+00:00"
+          },
+          "low": {
+            "delta_minutes": 20.0,
+            "error_at_measured_peak_m": 0.10351826701505806,
+            "error_m": 0.09474758689950225,
+            "measured_m": -1.85,
+            "model_m": -1.7552524131004978,
+            "modeled_at": "2026-11-28T23:40:00+00:00",
+            "observed_at": "2026-11-28T23:20:00+00:00"
+          },
+          "mae": 0.10519830760409946,
+          "n": 1797,
+          "rmse": 0.12794616242419538
+        },
+        "coverage": 0.9077838373822509,
+        "expected_10min": 2017,
+        "falling_exterior": {
+          "bias": -0.08659470039560578,
+          "centered": 0.09922026810894649,
+          "mae": 0.10372012259006884,
+          "n": 915,
+          "rmse": 0.13169397761559165
+        },
+        "first_half": {
+          "bias": -0.0005133330553998664,
+          "centered": 0.14313235413627534,
+          "mae": 0.11852780543954998,
+          "n": 822,
+          "rmse": 0.14313327464785366
+        },
+        "interpolated_prior": {
+          "bias": 0.007249443312962637,
+          "centered": 0.12708376447447303,
+          "mae": 0.10475327360311856,
+          "n": 3661,
+          "rmse": 0.1272903673549228
+        },
+        "level_exterior": {
+          "bias": 0.03411611344477032,
+          "centered": 0.04478734500984831,
+          "mae": 0.046918862458216755,
+          "n": 74,
+          "rmse": 0.05630111428388982
+        },
+        "paired": {
+          "bias": 0.007194869037043645,
+          "centered": 0.12731481752529547,
+          "high": {
+            "delta_minutes": -20.0,
+            "error_at_measured_peak_m": -0.15598217985409524,
+            "error_m": -0.14806578463621545,
+            "measured_m": 1.81,
+            "model_m": 1.6619342153637846,
+            "modeled_at": "2026-11-29T17:40:00+00:00",
+            "observed_at": "2026-11-29T18:00:00+00:00"
+          },
+          "low": {
+            "delta_minutes": 20.0,
+            "error_at_measured_peak_m": 0.10351826701505806,
+            "error_m": 0.09474758689950225,
+            "measured_m": -1.85,
+            "model_m": -1.7552524131004978,
+            "modeled_at": "2026-11-28T23:40:00+00:00",
+            "observed_at": "2026-11-28T23:20:00+00:00"
+          },
+          "mae": 0.10490990005528164,
+          "n": 1831,
+          "rmse": 0.12751795521399914
+        },
+        "rising_exterior": {
+          "bias": 0.10737617559321427,
+          "centered": 0.06719325083893253,
+          "mae": 0.1109323650527939,
+          "n": 841,
+          "rmse": 0.12666718613488062
+        },
+        "second_half": {
+          "bias": 0.013474494527617049,
+          "centered": 0.11241099223000985,
+          "mae": 0.09381582847364778,
+          "n": 1009,
+          "rmse": 0.11321569315651481
+        },
+        "target_exact": {
+          "bias": 0.007194869037043645,
+          "centered": 0.12731481752529547,
+          "mae": 0.10490990005528164,
+          "n": 1831,
+          "rmse": 0.12751795521399914
+        }
+      },
+      "stavenisse": {
+        "after_48h_exterior": {
+          "bias": -0.04314053875274039,
+          "centered": 0.16954134942223334,
+          "mae": 0.14199400363273024,
+          "n": 1543,
+          "rmse": 0.17494392029387162
+        },
+        "both_00": {
+          "bias": -0.04467310166282363,
+          "centered": 0.17154733788360396,
+          "high": {
+            "delta_minutes": 30.0,
+            "error_at_measured_peak_m": -0.4824206920014886,
+            "error_m": -0.47084722712292515,
+            "measured_m": 2.09,
+            "model_m": 1.6191527728770747,
+            "modeled_at": "2026-11-29T18:40:00+00:00",
+            "observed_at": "2026-11-29T18:10:00+00:00"
+          },
+          "low": {
+            "delta_minutes": 0.0,
+            "error_at_measured_peak_m": 0.26941975608730506,
+            "error_m": 0.26941975608730506,
+            "measured_m": -2.05,
+            "model_m": -1.7805802439126948,
+            "modeled_at": "2026-11-28T23:40:00+00:00",
+            "observed_at": "2026-11-28T23:40:00+00:00"
+          },
+          "mae": 0.14469442024688262,
+          "n": 1797,
+          "rmse": 0.17726865246604762
+        },
+        "coverage": 0.9077838373822509,
+        "expected_10min": 2017,
+        "falling_exterior": {
+          "bias": -0.12915622010470787,
+          "centered": 0.14379460410450745,
+          "mae": 0.1459682729451731,
+          "n": 915,
+          "rmse": 0.19328273942933388
+        },
+        "first_half": {
+          "bias": -0.052355916766484344,
+          "centered": 0.17743655750916254,
+          "mae": 0.15280598860146233,
+          "n": 822,
+          "rmse": 0.18499965935417662
+        },
+        "interpolated_prior": {
+          "bias": -0.1479062746599582,
+          "centered": 0.4941645810677372,
+          "mae": 0.24166556369690503,
+          "n": 3951,
+          "rmse": 0.5158244849419609
+        },
+        "level_exterior": {
+          "bias": -0.017099323318933313,
+          "centered": 0.18732537024604795,
+          "mae": 0.1634781871861244,
+          "n": 74,
+          "rmse": 0.18810417644428945
+        },
+        "paired": {
+          "bias": -0.04590844277363924,
+          "centered": 0.17139636165702418,
+          "high": {
+            "delta_minutes": 30.0,
+            "error_at_measured_peak_m": -0.4824206920014886,
+            "error_m": -0.47084722712292515,
+            "measured_m": 2.09,
+            "model_m": 1.6191527728770747,
+            "modeled_at": "2026-11-29T18:40:00+00:00",
+            "observed_at": "2026-11-29T18:10:00+00:00"
+          },
+          "low": {
+            "delta_minutes": 0.0,
+            "error_at_measured_peak_m": 0.26941975608730506,
+            "error_m": 0.26941975608730506,
+            "measured_m": -2.05,
+            "model_m": -1.7805802439126948,
+            "modeled_at": "2026-11-28T23:40:00+00:00",
+            "observed_at": "2026-11-28T23:40:00+00:00"
+          },
+          "mae": 0.14501363329200395,
+          "n": 1831,
+          "rmse": 0.17743815234375593
+        },
+        "rising_exterior": {
+          "bias": 0.04252667372517876,
+          "centered": 0.15102212811353627,
+          "mae": 0.14207087629138246,
+          "n": 841,
+          "rmse": 0.15689551031839366
+        },
+        "second_half": {
+          "bias": -0.04065589210751567,
+          "centered": 0.16612867532110523,
+          "mae": 0.13866545086943233,
+          "n": 1009,
+          "rmse": 0.17103110339059138
+        },
+        "target_exact": {
+          "bias": -0.14794957425026994,
+          "centered": 0.49433574734655844,
+          "mae": 0.24200909036318788,
+          "n": 1976,
+          "rmse": 0.5160008794813403
+        }
+      }
+    }
+  }
+}

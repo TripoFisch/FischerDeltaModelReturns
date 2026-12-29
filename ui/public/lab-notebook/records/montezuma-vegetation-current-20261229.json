@@ -1,0 +1,81 @@
+{
+  "id": "montezuma-vegetation-current-20261229",
+  "title": "Can a fast upper current coexist with drag among submerged stems?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "A logarithmic current above slower stems reproduced the 48 laboratory speeds to 0.046 m/s. Resolving the full vertical profile reduced error against a single speed but failed the checks for dense stems.",
+  "results": [
+    "Root-mean-square error was 0.278 m/s for the closest fixed roughness, 0.360 for a single velocity with cylinder drag, 0.135 for a volume-weighted upper increment and 0.046 for the unweighted logarithmic increment. Huthoff's relation, developed on this experiment, reached 0.035 m/s.",
+    "Omitting the two disputed archive records gave 0.044 m/s for the logarithmic method and 0.034 m/s for Huthoff. The logarithmic error across individual density and height groups ranged from 2.38% to 13.41%.",
+    "Four vertically resolved alternatives gave 0.084–0.154 m/s. Even the best one missed by 43.87% among the tallest dense stems. In some cases its cap on eddy size let increasing density increase speed.",
+    "The four profiles closed net momentum and changed by less than 0.7% on the finer mesh. These numerical checks did not resolve the physical failure."
+  ],
+  "physics": "A fast upper current is physically plausible. The results favor a simple upper increment for further tests. Constraining eddy size solely by available space between stems can suppress the stress transfer too strongly.",
+  "prediction": "Measured flume speed under prescribed forcing. The driving slope may partly reflect the observed current. The Huthoff result is in-sample and the fixed Bay coefficients are comparisons, not measured flume bed properties.",
+  "decision": "Reject the four resolved profiles for transfer. Retain the simpler analytical laws as controls for other physical experiments. Leave the field model unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed the eight settings and finer-grid checks. Separated the published in-sample comparison from the new mechanics and preserved the dense-stem failures."
+    }
+  ],
+  "question": "Does a vertical balance of shear and stem drag match flume speeds more closely than a fixed roughness or a single velocity?",
+  "method": [
+    "Compare six measured rigid stem geometries with fixed friction, three layer approximations, a published fit and four resolved vertical momentum profiles. Check bottom stress, first overtopping, resolution and independent discrepancies."
+  ],
+  "measured": [
+    "Mean speed in metres per second under different depths and slopes. Mean absolute and root-mean-square error, bias, and percentages for each group."
+  ],
+  "limitations": [
+    "The driving slope may depend on observed velocity. The published Huthoff relation was calibrated using these records. Two speed values disagree across compilations."
+  ],
+  "reproduction": [
+    "Run python -Bu vegetation_current.py with SciPy and NumPy. It verifies the geometry assignments, then reruns the vertical iterations and the source and roughness sensitivities."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-current-plan.md"
+    },
+    {
+      "label": "Source and uncertainty",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-source.md"
+    },
+    {
+      "label": "Known conditions",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-source.json"
+    },
+    {
+      "label": "Plan coverage assignment",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-coverage.json"
+    },
+    {
+      "label": "Marsh coefficients",
+      "path": "tools/validation/bay_montezuma_20261229/water45.py"
+    },
+    {
+      "label": "Layer laws and momentum balance",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation_balance.py"
+    },
+    {
+      "label": "Verification and group scoring",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation_current.py"
+    },
+    {
+      "label": "Overall and per-geometry results",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-current.json"
+    },
+    {
+      "label": "All numerical profiles",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-profiles.json"
+    }
+  ]
+}

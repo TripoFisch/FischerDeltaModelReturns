@@ -1,0 +1,162 @@
+{
+  "id": "delta-dutch-countermomentum-20261229",
+  "title": "Do entrance losses and horizontal momentum transport resolve a false two-way current?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Advecting horizontal momentum and charging an entrance loss gives a better surface flux than the published box calculation. It undershoots the inferred near-bed volume.",
+  "question": "A vertical column can accelerate forever on a maintained salt step without exporting its own momentum. A real jet carries momentum into a dock.",
+  "method": [
+    "Test two alternatives on fixed water. Resolve a kinetic head loss on the mouth face separately in each layer, retaining the bulk-discharge constraint. Independently carry horizontal shear momentum with water between faces, using a zero exterior shear inflow and no upstream flux. Keep unmodeled transverse drag distinct. Test their combination and compare with limited and unlimited runs at multiple mesh spacings and fixed salt forcing."
+  ],
+  "measured": [
+    "Require water and salt closure, nonnegative concentrations and timestep stability. Any change must improve multiple independent measures and hold up at finer resolution before recommendation. No coefficient fit on these tests. Preserve failed cases."
+  ],
+  "results": [
+    "Open dock, 0.50 m cells. The head loss alone gives 900 L lower inflow with surface error 0.96 L/s. Carrying horizontal shear alone yields 936 L with 0.92 L/s. Combined they give 715 L and 0.73 L/s against 912 L inferred and 0.89 L/s from the published reference.",
+    "With both changes, mean rear salt error drops from 0.87 to 0.61 ppt and lag increases from 380 to 445 seconds against 481. With the two later wall records surface error is 0.68 L/s, rear error 0.45 ppt and lag 446 seconds against 566. Wall-induced changes in transport are still missed.",
+    "At the three finer meshes across four curves the combined treatment gives about 729, 704 and 687 L. Surface error stays near 0.70 to 0.72 L/s. Stratification still exceeds 4 ppt in the central span on average. No calculation here predicts lateral shear. The salt and water ledgers close to better than 1e-10 in solver units."
+  ],
+  "limitations": [
+    "A distorted physical model with an idealized footprint. The water balance infers lower-layer transport from level and particle imaging. River sensor placement changed. The two boundary curves per configuration share one surface discharge reference. This exercise cannot grade an operational Bay forecast.",
+    "Development experiment motivated by known laboratory failures. Table 7.4 bottom volume is inferred, point measurements cannot determine cross-section transport. Do not apply the dock scale or the distortion factors to Bay forecasts."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Resisting a local pressure step and moving the resulting shear downstream each reduce the excess. Together they may remove the same kinetic head twice. The horizontal term is a simplified velocity equation.",
+  "prediction": "Measured discharge and point salinity both improve, but no version matches all three transport metrics across treatments and sizes.",
+  "decision": "Retain the head and inertia alternatives as separate development cases. Require a straight-channel transfer and independent lower-layer measurements before field use.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-dutch-countermomentum-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Scaled dock guide",
+      "path": "tools/validation/bay_reaches_20261229/dock-guide.md"
+    },
+    {
+      "label": "Observation code",
+      "path": "tools/validation/bay_reaches_20261229/dock_read.py"
+    },
+    {
+      "label": "Tides and tracers",
+      "path": "tools/validation/bay_reaches_20261229/dock_forcing.py"
+    },
+    {
+      "label": "Transport integrals and sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/dock-integrals.csv"
+    },
+    {
+      "label": "Salt record availability",
+      "path": "tools/validation/bay_reaches_20261229/dock-plots.csv"
+    },
+    {
+      "label": "Compartment and column trials",
+      "path": "tools/validation/bay_reaches_20261229/dock_run.py"
+    },
+    {
+      "label": "Layer budget",
+      "path": "tools/validation/bay_reaches_20261229/dock.cpp.txt"
+    },
+    {
+      "label": "Dock comparison · main",
+      "path": "tools/validation/bay_reaches_20261229/dock-main.csv"
+    },
+    {
+      "label": "Dock comparison · fast",
+      "path": "tools/validation/bay_reaches_20261229/dock-fast.csv"
+    },
+    {
+      "label": "Dock comparison · small",
+      "path": "tools/validation/bay_reaches_20261229/dock-small.csv"
+    },
+    {
+      "label": "Dock comparison · four",
+      "path": "tools/validation/bay_reaches_20261229/dock-four.csv"
+    },
+    {
+      "label": "Dock comparison · sixteen",
+      "path": "tools/validation/bay_reaches_20261229/dock-sixteen.csv"
+    },
+    {
+      "label": "Dock comparison · deep",
+      "path": "tools/validation/bay_reaches_20261229/dock-deep.csv"
+    },
+    {
+      "label": "Dock comparison · rough",
+      "path": "tools/validation/bay_reaches_20261229/dock-rough.csv"
+    },
+    {
+      "label": "Dock comparison · smooth",
+      "path": "tools/validation/bay_reaches_20261229/dock-smooth.csv"
+    },
+    {
+      "label": "Momentum and boundary conditions",
+      "path": "tools/validation/bay_reaches_20261229/control_dock.cpp.txt"
+    },
+    {
+      "label": "Branch tests",
+      "path": "tools/validation/bay_reaches_20261229/aperture.py"
+    },
+    {
+      "label": "Perturbation · main",
+      "path": "tools/validation/bay_reaches_20261229/aperture-main.csv"
+    },
+    {
+      "label": "Perturbation · coarse",
+      "path": "tools/validation/bay_reaches_20261229/aperture-coarse.csv"
+    },
+    {
+      "label": "Perturbation · small",
+      "path": "tools/validation/bay_reaches_20261229/aperture-small.csv"
+    },
+    {
+      "label": "Perturbation · tenth",
+      "path": "tools/validation/bay_reaches_20261229/aperture-tenth.csv"
+    },
+    {
+      "label": "Perturbation · fast",
+      "path": "tools/validation/bay_reaches_20261229/aperture-fast.csv"
+    },
+    {
+      "label": "Perturbation · long",
+      "path": "tools/validation/bay_reaches_20261229/aperture-long.csv"
+    },
+    {
+      "label": "Perturbation · depth",
+      "path": "tools/validation/bay_reaches_20261229/aperture-depth.csv"
+    },
+    {
+      "label": "Perturbation · still",
+      "path": "tools/validation/bay_reaches_20261229/aperture-still.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}
