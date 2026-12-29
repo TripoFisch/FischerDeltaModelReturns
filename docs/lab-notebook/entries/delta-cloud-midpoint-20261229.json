@@ -1,0 +1,297 @@
+{
+  "id": "delta-cloud-midpoint-20261229",
+  "title": "Can time centering generalize the diffusion improvement?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Sharing exchange between the start and end of a step passed the first local screen.",
+  "question": "Making diffusion depend on concentration after the flow update alone may create a time bias when current changes sign.",
+  "method": [
+    "Use equal old and new concentration weights in a conservative theta method, including the explicit half of the face flow in the Courant limit. Compare the ordinary, explicit and refined clock choices and a more damping two-thirds implicit alternative. Use one uniform rule for all cells and in both flow directions. Keep the remapped coefficients and geographic weights out of this test. Check the two-cell decay solution and exact conservation."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "Equal weights used 139,397 steps and gave 433.58 µS/cm, 12 of 15 close DSM2 wins and 15 of 21 wider wins. Two-thirds on the later concentration used 106,429 steps at 433.33 and won 13 of 15 and 15 of 21.",
+    "Both won against holding in only 96 of 231 cases. Largest original stresses were 1.44% and 2.51%. Matching the explicit clock removed the benefit of centering."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. September 18 has already been used by earlier experiments. It is disjoint from the main six, with no matched DSM2 comparison supplied here."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A single shared face flux and a positive tridiagonal solve preserve the exchange budget. The clock remains a material part of the result.",
+  "prediction": "The added 17 measurements averaged 0.14 and 0.33 µS/cm worse. These results require another start and altered inputs.",
+  "decision": "Retain both centered alternatives for a combined and perturbed restart test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-midpoint-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "mechanism checks",
+      "path": "tools/validation/bay_reaches_20261229/mechanism-checks.md"
+    },
+    {
+      "label": "branch metrics",
+      "path": "tools/validation/bay_reaches_20261229/branch_metrics.py"
+    },
+    {
+      "label": "replacement",
+      "path": "tools/validation/bay_reaches_20261229/replacement.py"
+    },
+    {
+      "label": "delta cover rms",
+      "path": "tools/validation/bay_reaches_20261229/delta-cover-rms.csv"
+    },
+    {
+      "label": "delta shear",
+      "path": "tools/validation/bay_reaches_20261229/delta-shear.csv"
+    },
+    {
+      "label": "aug19 replacement",
+      "path": "tools/validation/bay_reaches_20261229/aug19-replacement.csv"
+    },
+    {
+      "label": "sep03 replacement",
+      "path": "tools/validation/bay_reaches_20261229/sep03-replacement.csv"
+    },
+    {
+      "label": "oct03 replacement",
+      "path": "tools/validation/bay_reaches_20261229/oct03-replacement.csv"
+    },
+    {
+      "label": "oct18 replacement",
+      "path": "tools/validation/bay_reaches_20261229/oct18-replacement.csv"
+    },
+    {
+      "label": "nov02 replacement",
+      "path": "tools/validation/bay_reaches_20261229/nov02-replacement.csv"
+    },
+    {
+      "label": "nov19 replacement",
+      "path": "tools/validation/bay_reaches_20261229/nov19-replacement.csv"
+    },
+    {
+      "label": "timeclock",
+      "path": "tools/validation/bay_reaches_20261229/timeclock.py"
+    },
+    {
+      "label": "two cell clock",
+      "path": "tools/validation/bay_reaches_20261229/two-cell-clock.csv"
+    },
+    {
+      "label": "oscillator",
+      "path": "tools/validation/bay_reaches_20261229/oscillator.py"
+    },
+    {
+      "label": "oscillator",
+      "path": "tools/validation/bay_reaches_20261229/oscillator.csv"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "mixclock timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/mixclock-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-extended.csv"
+    },
+    {
+      "label": "fixedtime timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/fixedtime-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/twotime-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/twotime-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/twotime-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/twotime-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/twotime-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/twotime-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/twotime-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/twotime-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/twotime-extended.csv"
+    },
+    {
+      "label": "twotime timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/twotime-verification.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "heat-traces-local-20261229",
+  "title": "Do recent short-range temperature misses persist?",
+  "date": "2026-12-29",
+  "phase": "Forecast heat pathways",
+  "status": "completed",
+  "summary": "Correcting for recent local misses does not consistently improve the next fortnight.",
+  "question": "Can a station retain the direction of earlier errors after Sturgeon restarts from a measured temperature?",
+  "method": [
+    "Compare robust local one-day error, robust errors up to a week old, a decaying influence and a slowly charging tendency from repeated prior misses. Avoid weighting a date more heavily when several earlier starts predict it. Use fixed clipping and damped thermal memory in both directions."
+  ],
+  "measured": [
+    "Keep only research candidates that reduce equal-station root mean square daily error for both the full fortnight and day 14 in 2024 and 2026, improve more than half the thermometers, and avoid any station regression larger than 5% on the full fortnight. Require warm misses and false positives not to rise at the lower Feather after accounting for unknown outcomes. Compare every alternative against the same prior forecast and persistence. Do not promote on these already studied dates."
+  ],
+  "results": [
+    "Adding the earlier one-day error improves the 2024 full-horizon score from 0.662 to 0.659°C across nine stations, with six improving. The 2026 score rises from 0.623 to 0.676°C.",
+    "Pooling older misses raises the 2024 and 2026 errors to 0.756 and 0.748°C. Decaying the correction gives 0.677 and 0.657°C. The continuing tendency is also worse."
+  ],
+  "limitations": [
+    "The nine Sacramento and Feather thermometers, 39 launch days in each of 2023, 2024 and 2026 and earlier spring threshold outcomes are known development data. No protected or new dates. Only the correction can be evaluated for reporting delays. The archived Sturgeon mean temperature forecast may use the latest gauge sample. Use original fixed standard time with 08 UTC day boundaries. This is a historical research comparison. No claims about issued performance, independent replication or fish survival.",
+    "The correction sees earlier prediction errors under a stated reporting delay. It uses archived predictions whose publication-time limitations still apply. Adjacent launches and weekly thermal outcomes overlap."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "An observation used to initialize the river may already contain the heat that was previously missed. A local addition risks counting it twice.",
+  "prediction": "No local addition passes the cross-year daily and day-14 requirements.",
+  "decision": "Reject the local temperature changes. Keep the separate threshold result available for follow-up.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heat_traces_20261229/local-plan.md"
+    },
+    {
+      "label": "Missing warm weeks",
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md"
+    },
+    {
+      "label": "Archived temperature forecasts",
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md"
+    },
+    {
+      "label": "Feather channel accounting",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/errors-2023.json",
+      "label": "errors-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/errors-2024.json",
+      "label": "errors-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/errors-2026.json",
+      "label": "errors-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_source.py",
+      "label": "Input and calendar checks"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_methods.py",
+      "label": "Heat corrections and synthetic tests"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_model.py",
+      "label": "Forecast masking and scoring"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_run.py",
+      "label": "Selection and evaluation"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/selection.json",
+      "label": "Frozen 2023 selection"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/transfer.json",
+      "label": "Later years and all alternatives"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

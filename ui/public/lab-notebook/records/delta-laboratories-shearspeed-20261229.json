@@ -1,0 +1,161 @@
+{
+  "id": "delta-laboratories-shearspeed-20261229",
+  "title": "Does the benefit of variable travel time survive an independently specified turbulence rule?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Variable travel time helped the half-strength circulation calculation on all three visits.",
+  "question": "A broad travel distribution and a reduction of turbulent mixing both affected the French October result. They can compensate for one another.",
+  "method": [
+    "Combine only the predeclared half-strength bed and combined approach shear options with the same flow-weighted age ensemble as the preceding transit study, including two-speed, 20%, 40% and zero spread, 12 and 24 depth cells and quadrature through 243. Use all three field days. Check four sampling operators and both end-member conventions. Require benefit against uniform mixing and the corresponding no-spread run across all three campaigns and inspect depth, lateral and mean separately."
+  ],
+  "measured": [
+    "Use the surveyed hydraulic inputs and code checks from the Lyon comparison. The 20 bins are discharge coordinates. Treat plane geometry and travel as a rectangular approximation. Enforce scalar inventory and range, positive time, closed walls, tier averages and grid tests. Use direct observed EC at 25 °C. Report station-by-station RMS and depth and mean separately. Compare to the original complete-mixing and passive controls at the same bins. No field-derived fit. A failure at one survey prevents a universal transfer."
+  ],
+  "results": [
+    "At 24 levels the broad 40% distribution changed March, May and October errors from 26.99, 31.34 and 105.02 to 26.91, 30.89 and 98.34 µS/cm. A 20% distribution gave 26.94, 30.75 and 102.32.",
+    "Adding approach shear retained the autumn effect and increased May error from 35.58 to 36.45. No single distribution won at every setting."
+  ],
+  "limitations": [
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations.",
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Different transit times can spread an otherwise synchronized front. The smallest spring gains are far smaller than plausible probe effects.",
+  "prediction": "These sampling distributions are controlled stress cases. They are not measured speed profiles.",
+  "decision": "Keep the half-strength distribution as a benchmark for a physically measured speed distribution.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-shearspeed-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "residence",
+      "path": "tools/validation/bay_reaches_20261229/residence.md"
+    },
+    {
+      "label": "travel age",
+      "path": "tools/validation/bay_reaches_20261229/travel_age.py"
+    },
+    {
+      "label": "age robust",
+      "path": "tools/validation/bay_reaches_20261229/age-robust.csv"
+    },
+    {
+      "label": "age probes",
+      "path": "tools/validation/bay_reaches_20261229/age-probes.csv"
+    },
+    {
+      "label": "age comparison",
+      "path": "tools/validation/bay_reaches_20261229/age-comparison.csv"
+    },
+    {
+      "label": "age performance",
+      "path": "tools/validation/bay_reaches_20261229/age-performance.csv"
+    },
+    {
+      "label": "age 12 combined",
+      "path": "tools/validation/bay_reaches_20261229/age-12-combined.csv"
+    },
+    {
+      "label": "age 12 half",
+      "path": "tools/validation/bay_reaches_20261229/age-12-half.csv"
+    },
+    {
+      "label": "age 24 combined",
+      "path": "tools/validation/bay_reaches_20261229/age-24-combined.csv"
+    },
+    {
+      "label": "age 24 half",
+      "path": "tools/validation/bay_reaches_20261229/age-24-half.csv"
+    },
+    {
+      "label": "transit",
+      "path": "tools/validation/bay_reaches_20261229/transit.py"
+    },
+    {
+      "label": "sorting",
+      "path": "tools/validation/bay_reaches_20261229/sorting.py"
+    },
+    {
+      "label": "dispersed 12 25",
+      "path": "tools/validation/bay_reaches_20261229/dispersed-12-25.csv"
+    },
+    {
+      "label": "dispersed 12 100",
+      "path": "tools/validation/bay_reaches_20261229/dispersed-12-100.csv"
+    },
+    {
+      "label": "dispersed 24 25",
+      "path": "tools/validation/bay_reaches_20261229/dispersed-24-25.csv"
+    },
+    {
+      "label": "dispersed 24 100",
+      "path": "tools/validation/bay_reaches_20261229/dispersed-24-100.csv"
+    },
+    {
+      "label": "transit comparison",
+      "path": "tools/validation/bay_reaches_20261229/transit-comparison.csv"
+    },
+    {
+      "label": "transit performance",
+      "path": "tools/validation/bay_reaches_20261229/transit-performance.csv"
+    },
+    {
+      "label": "feedback",
+      "path": "tools/validation/bay_reaches_20261229/feedback.py"
+    },
+    {
+      "label": "feedback comparison",
+      "path": "tools/validation/bay_reaches_20261229/feedback-comparison.csv"
+    },
+    {
+      "label": "feedback performance",
+      "path": "tools/validation/bay_reaches_20261229/feedback-performance.csv"
+    },
+    {
+      "label": "quebec check",
+      "path": "tools/validation/bay_reaches_20261229/quebec-check.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

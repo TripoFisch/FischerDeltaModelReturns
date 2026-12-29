@@ -1,0 +1,193 @@
+{
+  "id": "montezuma-adaptive-step-20261229",
+  "title": "Do occasional hydraulic retries choose the distant salt peak?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Raising the iteration limit and scheduling shorter steps reduced some differences between equivalent channel layouts. Neither removed the problem on both dates.",
+  "results": [
+    "The isolated solver reproduced the archived unmodified layouts exactly. The October 3 undivided run rejected steps 4,423 and 4,712 after 40 iterations at source node 197. The paired layouts disagreed at Tom Paine by as much as 318.66 µS/cm. The August 19 pair needed no retry at the standard limit, yet exchanging branch assignment in the separate test produced a large salt change.",
+    "Raising the ceiling to 80 or 160 removed the October retries. Both pairs still differed by 0.1642 µS/cm at Roaring River, above the 0.1 tolerance. On November 2 the difference remained 0.6928 µS/cm at Roaring River even with the 80-iteration limit and no retries.",
+    "Dividing the union of October's failure times on both layouts produced fresh retries at other steps. The difference at Tom Paine was still 318.77 µS/cm. On November 2 a common division at step 3,848 reduced the maximum water-level discrepancy from 0.000227 to 0.0000163 ft while leaving the 0.6928 µS/cm discrepancy unchanged.",
+    "Using two 150-second hydraulic steps with unchanged five-minute controls left eight and three extra subdivisions on October 3. The salt difference still reached 276.83 µS/cm. These two runs took about 207 and 339 seconds on a shared guest. The clock fixture passed at two and four subdivisions. We stopped full network refinement at two to prioritize field tests of the separately diagnosed inlet law."
+  ],
+  "physics": "Solver retries can change time-weighted sources, but neither eliminating nor synchronizing them guarantees the same state. The independent endpoint check at node 197 identified an unstable direction choice.",
+  "prediction": "The undivided and divided controls failed the numerical consistency limit. No field ranking follows from a change of clock or iteration budget.",
+  "decision": "Reject forcing common retry times or raising the iteration limit as a remedy. Retain the rejection trace and the analytical clock check.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Verified the private binding and the two numerical alternatives. The common retry schedule could not recover equivalent pressure and conductivity."
+    }
+  ],
+  "question": "Can the solver recover the same answer on physically equivalent networks by resolving nonconvergence or sharing a time grid?",
+  "method": [
+    "Trace retries against the reference. Test stricter iteration effort and common physical substeps at the unchanged operating cadence."
+  ],
+  "measured": [
+    "Failure mode and location, time-step history, control differences, tide, flow, salt, budgets and runtime."
+  ],
+  "limitations": [
+    "Same-step diagnostics include information unavailable at issue. They cannot be candidate forecasts."
+  ],
+  "reproduction": [
+    "Run adaptive_build.py in the isolated offline tree. Run adaptive_cases.py for the October and November adiag pairs, then a80 and aunion on both dates and a160 for October 3. Repeat the t suffix after each undivided case. Run adaptive_clock.py check, then October a2 and a2t. Run node_recheck.py adaptive for October and node_recheck.paired with name adaptive-rest, date nov02, adiag, a80 and aunion pairs, and law set to false."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive-step-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Primary control plan",
+      "path": "tools/validation/bay_montezuma_20261229/chadbourne-identify-plan.md"
+    },
+    {
+      "label": "Undivided October results",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-icurr-trace.json"
+    },
+    {
+      "label": "Twin October results",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-itwin-trace.json"
+    },
+    {
+      "label": "World outside the split",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-tp-pilot.json"
+    },
+    {
+      "label": "Native two-node control",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-ichan.json"
+    },
+    {
+      "label": "adaptive build.py",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive_build.py"
+    },
+    {
+      "label": "adaptive cases.py",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive_cases.py"
+    },
+    {
+      "label": "adaptive clock.py",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive_clock.py"
+    },
+    {
+      "label": "node recheck.py",
+      "path": "tools/validation/bay_montezuma_20261229/node_recheck.py"
+    },
+    {
+      "label": "adaptive step build.json",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive-step-build.json"
+    },
+    {
+      "label": "adaptive step private.txt",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive-step-private.txt"
+    },
+    {
+      "label": "adaptive step clock.json",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive-step-clock.json"
+    },
+    {
+      "label": "adaptive pairs.json",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive-pairs.json"
+    },
+    {
+      "label": "adaptive rest pairs.json",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive-rest-pairs.json"
+    },
+    {
+      "label": "node rest pairs.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-rest-pairs.json"
+    },
+    {
+      "label": "node newton pairs.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-newton-pairs.json"
+    },
+    {
+      "label": "aug19 swap full.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-swap-full.json"
+    },
+    {
+      "label": "oct03 adiag trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-adiag-trace.json"
+    },
+    {
+      "label": "oct03 adiagt trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-adiagt-trace.json"
+    },
+    {
+      "label": "oct03 a80 trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-a80-trace.json"
+    },
+    {
+      "label": "oct03 a80t trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-a80t-trace.json"
+    },
+    {
+      "label": "oct03 a160 trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-a160-trace.json"
+    },
+    {
+      "label": "oct03 a160t trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-a160t-trace.json"
+    },
+    {
+      "label": "oct03 aunion trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-aunion-trace.json"
+    },
+    {
+      "label": "oct03 auniont trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-auniont-trace.json"
+    },
+    {
+      "label": "oct03 a2 trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-a2-trace.json"
+    },
+    {
+      "label": "oct03 a2t trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-a2t-trace.json"
+    },
+    {
+      "label": "nov02 adiag trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-adiag-trace.json"
+    },
+    {
+      "label": "nov02 adiagt trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-adiagt-trace.json"
+    },
+    {
+      "label": "nov02 a80 trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-a80-trace.json"
+    },
+    {
+      "label": "nov02 a80t trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-a80t-trace.json"
+    },
+    {
+      "label": "nov02 aunion trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-aunion-trace.json"
+    },
+    {
+      "label": "nov02 auniont trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-auniont-trace.json"
+    }
+  ]
+}

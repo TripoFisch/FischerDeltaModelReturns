@@ -1,0 +1,72 @@
+--- a/crates/fdmr-math/src/saint_venant/mod.rs
++++ b/crates/fdmr-math/src/saint_venant/mod.rs
+@@ -1753,7 +1753,8 @@
+                 Ok((1, iters))
+             }
+             Err(e) if halvings == 0 => Err(e),
+-            Err(_) => {
++            Err(retry) => {
++                eprintln!("MZ_CAUSE {dt} {retry:?}");
+                 let saved = ws.old.clone();
+                 state.copy_from(&saved);
+                 let mid = Forcing::between(before, after, 0.5);
+--- a/crates/fdmr-py/src/lib.rs
++++ b/crates/fdmr-py/src/lib.rs
+@@ -710,7 +710,11 @@
+             set: Settings {
+                 theta,
+                 tolerance,
+-                max_iterations: 40,
++                max_iterations: match std::env::var("MZ_ITERS").as_deref() {
++                    Ok("80") => 80,
++                    Ok("160") => 160,
++                    _ => 40,
++                },
+             },
+             dt,
+             steps,
+@@ -767,15 +771,28 @@
+         parts.clear();
+         let dt = self.dt;
+         let net = &self.net;
+-        let (taken, _) = net
++        // Research-only counterfactual. Preserve original forcing at all
++        // decision times, just as when a rejected step needs halving.
++        let forced = std::env::var("MZ_HALVE").unwrap_or_default()
++            .split(',').any(|v| v.parse::<usize>().ok() == Some(i + 1));
++        let mid;
++        let intervals: Vec<(&Forcing, &Forcing, f64, u32)> = if forced {
++            mid = Forcing::between(&before, f, 0.5);
++            vec![(&before, &mid, dt / 2.0, HALVINGS - 1), (&mid, f, dt / 2.0, HALVINGS - 1)]
++        } else {
++            vec![(&before, f, dt, HALVINGS)]
++        };
++        let mut taken = 0;
++        for (a, b, step, remaining) in intervals {
++        let (count, _) = net
+             .step_adaptive_fast_observed(
+                 &mut self.state,
+                 &mut self.ws,
+-                self.dt,
+-                &before,
+-                f,
++                step,
++                a,
++                b,
+                 &self.set,
+-                HALVINGS,
++                remaining,
+                 self.max_dz,
+                 self.threads,
+                 &mut |seconds, end| {
+@@ -786,7 +803,10 @@
+                 },
+             )
+             .map_err(|e| err(format!("step {i}: {e}")))?;
++        taken += count;
++        }
+         if taken > 1 {
++            eprintln!("MZ_HALVED {} {} {}", i + 1, taken, forced);
+             self.in_parts += 1;
+         }
+         self.before = Some(f.clone());

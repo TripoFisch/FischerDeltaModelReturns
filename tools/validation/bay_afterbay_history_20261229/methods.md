@@ -1,0 +1,13 @@
+# What could be known before each historical estimate
+
+The [archive](sources.json) contains the daily parameter codes 00010 for temperature in Celsius and 00060 for discharge in cubic feet per second. The [USGS daily statistics](https://waterdata.usgs.gov/blog/dataretrieval/) identify 00001 as maximum, 00002 as minimum and 00003 as mean. We retain the source calendar dates, convert discharge to cubic metres per second, and compare the published October through September extremes separately. No subdaily time, vertical withdrawal temperature, water transit time or actual reporting latency can be recovered here.
+
+The temperature swing statistic is half the difference of each day's high and low. Neither that statistic nor the midpoint of the extremes estimates the daily mean here. Daily summaries retain their actual support and no missing value is filled.
+
+## Calibration and launch
+
+Use the first differences of daily maxima from April through July 1987. Regress each change on the previous day's change in the natural logarithm of one plus discharge, without an intercept. A second approach transforms each discharge Q into twice (R − Q) / (R + Q) where R is the training median. This is a bounded indicator of slower versus faster turnover. Fit separate no-intercept slopes for rising and falling flow. Each regression requires at least 20 finite pairs. The measured lag correlation between the log discharge change and next maximum change was −0.017 in 1987, −0.182 in 1988 and −0.088 in 1989. Other measured associations are diagnostics only.
+
+For each first target date take exactly 14 earlier daily records. First include yesterday, then repeat withholding yesterday to represent an extra reporting day. The signed flow estimates apply a single correction capped at ±2°C to the last maximum using the last discharge change. The three-day trend takes the difference between two consecutive three-day means, divides by three and caps the rate at ±1°C per day. Its increments decay exponentially over three days. The repeating seven-day sequence advances an extra day in the delayed case. The fixed [choices](chosen.json) include the comparison code and parameter file. Development-year estimates reuse the fitted year.
+
+Root mean squared errors, bias, absolute errors, misses and false alarms use identical complete histories and targets for all candidates. Count a warm weekly target only when its seven daily highs average strictly above 20°C. Daily maxima crossing this line count separately. The spring physical screen ends on June 30. The forecast comparisons extend through July 31. These are estimates made from archived daily records. They do not demonstrate that an observer would actually have possessed the most recent records at issue time.

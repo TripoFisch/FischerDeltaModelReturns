@@ -1,0 +1,329 @@
+{
+  "id": "delta-mud-islandcarry-20261229",
+  "title": "Does more realistic water rescue the smaller salt adjustments or expose their weaknesses?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Earlier observations reduced the mesh result a further 0.8–1.0 µS/cm, far short of removing its largest local losses.",
+  "question": "A global salt displacement may fix part of a local issue and still amplify a concentration error downstream.",
+  "method": [
+    "At each of three Bradmoor geometries apply the previous point inverse, the common seven-day increment and the half-tide chronological observations individually. Apply the frozen marker and coverage arrays to the new guarded restart with the same channel numbers, replacing only their own coverage of the local analysis. Explicitly book added salt and leave the two-dimensional volume unchanged. No observations are supplied after issue. Compare water, salt and station errors separately. Contrast both with the original and with the same changed water unadjusted."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%. Repeat the Montezuma 45 m island audit. Require unchanged controls and a conserved island and no local loss in aggregate marsh flow or phase."
+  ],
+  "results": [
+    "Adding the weekly field to the bend geometry changed 418.63 to 417.82. The fixed initial adjustment gave 417.85 and the moving half-tide estimate gave 417.63. The latter improved 189 of 233 comparisons and beat holding steady in 97.",
+    "With the deeper grid the moving correction gave 417.55 and 15 wider DSM2 wins. Retaining the grid alone without the bends gave 422.90 with this same method."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. The physical experiment was chosen after earlier results. These diagnostics use fixed prior observations and the existing conditional boundary reconstruction. They do not constitute prospective forecasts or a withheld confirmation.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. The physical experiment was chosen after earlier results. These diagnostics use fixed prior observations and the existing conditional boundary reconstruction. They do not constitute prospective forecasts or a withheld confirmation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The estimate changes channel salt mass explicitly at issue. Every geometry retained its own earlier wetland balance.",
+  "prediction": "All six starts were already known. A better regional value does not protect adjacent gauges.",
+  "decision": "Reject the combined change for operation. Keep the earlier field and water controls separable.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-mud-islandcarry-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "mechanism checks",
+      "path": "tools/validation/bay_reaches_20261229/mechanism-checks.md"
+    },
+    {
+      "label": "branch metrics",
+      "path": "tools/validation/bay_reaches_20261229/branch_metrics.py"
+    },
+    {
+      "label": "island carry",
+      "path": "tools/validation/bay_reaches_20261229/island_carry.py"
+    },
+    {
+      "label": "island metrics",
+      "path": "tools/validation/bay_reaches_20261229/island-metrics.csv"
+    },
+    {
+      "label": "delta shared rms",
+      "path": "tools/validation/bay_reaches_20261229/delta-shared-rms.csv"
+    },
+    {
+      "label": "aug19 bankturn join",
+      "path": "tools/validation/bay_reaches_20261229/aug19-bankturn-join.json"
+    },
+    {
+      "label": "aug19 basegrid join",
+      "path": "tools/validation/bay_reaches_20261229/aug19-basegrid-join.json"
+    },
+    {
+      "label": "aug19 lowturn join",
+      "path": "tools/validation/bay_reaches_20261229/aug19-lowturn-join.json"
+    },
+    {
+      "label": "sep03 bankturn join",
+      "path": "tools/validation/bay_reaches_20261229/sep03-bankturn-join.json"
+    },
+    {
+      "label": "sep03 basegrid join",
+      "path": "tools/validation/bay_reaches_20261229/sep03-basegrid-join.json"
+    },
+    {
+      "label": "sep03 lowturn join",
+      "path": "tools/validation/bay_reaches_20261229/sep03-lowturn-join.json"
+    },
+    {
+      "label": "oct03 bankturn join",
+      "path": "tools/validation/bay_reaches_20261229/oct03-bankturn-join.json"
+    },
+    {
+      "label": "oct03 basegrid join",
+      "path": "tools/validation/bay_reaches_20261229/oct03-basegrid-join.json"
+    },
+    {
+      "label": "oct03 lowturn join",
+      "path": "tools/validation/bay_reaches_20261229/oct03-lowturn-join.json"
+    },
+    {
+      "label": "oct18 bankturn join",
+      "path": "tools/validation/bay_reaches_20261229/oct18-bankturn-join.json"
+    },
+    {
+      "label": "oct18 basegrid join",
+      "path": "tools/validation/bay_reaches_20261229/oct18-basegrid-join.json"
+    },
+    {
+      "label": "oct18 lowturn join",
+      "path": "tools/validation/bay_reaches_20261229/oct18-lowturn-join.json"
+    },
+    {
+      "label": "nov02 bankturn join",
+      "path": "tools/validation/bay_reaches_20261229/nov02-bankturn-join.json"
+    },
+    {
+      "label": "nov02 basegrid join",
+      "path": "tools/validation/bay_reaches_20261229/nov02-basegrid-join.json"
+    },
+    {
+      "label": "nov02 lowturn join",
+      "path": "tools/validation/bay_reaches_20261229/nov02-lowturn-join.json"
+    },
+    {
+      "label": "nov19 bankturn join",
+      "path": "tools/validation/bay_reaches_20261229/nov19-bankturn-join.json"
+    },
+    {
+      "label": "nov19 basegrid join",
+      "path": "tools/validation/bay_reaches_20261229/nov19-basegrid-join.json"
+    },
+    {
+      "label": "nov19 lowturn join",
+      "path": "tools/validation/bay_reaches_20261229/nov19-lowturn-join.json"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "bankturn timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-extended.csv"
+    },
+    {
+      "label": "basegrid timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/basegrid-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-extended.csv"
+    },
+    {
+      "label": "lowturn timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/lowturn-verification.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

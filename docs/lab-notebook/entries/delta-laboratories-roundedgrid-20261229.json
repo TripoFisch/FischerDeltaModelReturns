@@ -1,0 +1,145 @@
+{
+  "id": "delta-laboratories-roundedgrid-20261229",
+  "title": "Can a mapped bed reproduce the local confluence jet?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The three successively finer surveyed beds converged toward the measured jet direction.",
+  "question": "An imposed mixed section cannot represent the separation between streams on approach or the acceleration near the scour depression.",
+  "method": [
+    "Run the Sturgeon shallow water grid on the topography mask, extending neither branch at first. Use measured 40 and 20 L/s, tailwater 13 cm, n=0.015 and 100 s including a 20 s inflow ramp. Compare 50, 25 and 12.5 mm spacing with fixed surveyed support, at rest and in motion. Check stage, inlet and outlet volumes, convergence, residual trend and velocity. Include a spatially uniform cross-section control that carries 60 L/s in the surveyed downstream section."
+  ],
+  "measured": [
+    "Use only verified input units and known upstream boundaries. Check conservation and the null before comparing to independent observations. No downstream fit, no Delta claims from the analogue, no tuning a dispersion coefficient to reach a score. Require agreement on both mean and shape, with sensitivity to bed, bank, datum, density and station support. No code promotion without the full regional gates."
+  ],
+  "results": [
+    "Vector RMS at 38 points was 0.05628, 0.05336 and 0.05131 m/s on 50, 25 and 12.5 mm grids. The finest downstream outflow magnitude was 0.059993 m³/s against 0.060 supplied.",
+    "The still-water trials passed. Across all 33 numerical receipts the maximum absolute balance diagnostic was below 8 × 10⁻¹⁴."
+  ],
+  "limitations": [
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git.",
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Submerged bed shape matters even when the depth average is an approximation. A decreasing error is not proof of a converged field.",
+  "prediction": "The reconstructed depth band omits the upper water column and the step choice still affects the local velocity.",
+  "decision": "Use this geometry and the motionless control in follow-up junction tests. No Bay replacement.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-roundedgrid-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume_support.py"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume-support.csv"
+    },
+    {
+      "label": "flume observation",
+      "path": "tools/validation/bay_reaches_20261229/flume-observation.csv"
+    },
+    {
+      "label": "rounded",
+      "path": "tools/validation/bay_reaches_20261229/rounded.py"
+    },
+    {
+      "label": "rounded",
+      "path": "tools/validation/bay_reaches_20261229/rounded.rs.txt"
+    },
+    {
+      "label": "rounded locked",
+      "path": "tools/validation/bay_reaches_20261229/rounded-locked.sha256"
+    },
+    {
+      "label": "flume score",
+      "path": "tools/validation/bay_reaches_20261229/flume_score.py"
+    },
+    {
+      "label": "flume velocity",
+      "path": "tools/validation/bay_reaches_20261229/flume-velocity.csv"
+    },
+    {
+      "label": "flume paired",
+      "path": "tools/validation/bay_reaches_20261229/flume-paired.csv"
+    },
+    {
+      "label": "lig 1 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-survey.json"
+    },
+    {
+      "label": "lig 1 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-dry.json"
+    },
+    {
+      "label": "lig 1 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-repeat.json"
+    },
+    {
+      "label": "lig 2 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-survey.json"
+    },
+    {
+      "label": "lig 2 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-dry.json"
+    },
+    {
+      "label": "lig 2 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-repeat.json"
+    },
+    {
+      "label": "lig 4 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-survey.json"
+    },
+    {
+      "label": "lig 4 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-dry.json"
+    },
+    {
+      "label": "lig 4 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-repeat.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

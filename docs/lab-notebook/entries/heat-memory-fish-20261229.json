@@ -1,0 +1,140 @@
+{
+  "id": "heat-memory-fish-20261229",
+  "title": "Does reducing pulse memory help the warm weeks below Thermalito?",
+  "date": "2026-12-29",
+  "phase": "Pulse and source heat",
+  "status": "completed",
+  "summary": "The earlier selection misses more confirmed warm weeks in both challenge periods.",
+  "question": "Does a better mean temperature preserve the measured weekly peaks while avoiding new false calls?",
+  "method": [
+    "Keep the 68°F screen and earlier seven-day median heating estimate. Apply the same paired lower bounds as before. Use 22 spring starts on each of the three seasons with wholly future weekly outcomes ending on days seven to fourteen. Report definite misses, possible misses, false-call changes, day-14 support, removal of the daily highest reading and ±0.3°C measurement perturbations."
+  ],
+  "measured": [
+    "No additional missed warm episodes or false alarms on the same paired observations and shared unresolved outcomes in both later seasons. Require the broad mean temperature test as well. No biological response or management conclusion follows from the thermal screen."
+  ],
+  "results": [
+    "Misses rise from 70 to 98 in 2024 and from 60 to 80 in 2026 on the 68°F seven-day screen. Removing the highest daily sample leaves those counts unchanged.",
+    "The possible 2024 false-call increase reaches seven. Shifting thermometer readings down 0.3°C preserves the worsening in both years. Forecast starts overlap."
+  ],
+  "limitations": [
+    "The nine Sacramento and Feather thermometers, 39 launch days in each of 2023, 2024 and 2026 and earlier spring threshold outcomes are known development data. No protected or new dates. Only the correction can be evaluated for reporting delays. The archived Sturgeon mean temperature forecast may use the latest gauge sample. Use original fixed standard time with 08 UTC day boundaries. This is a historical research comparison. No claims about issued performance, independent replication or fish survival. This study follows adverse results when earlier errors were added directly. Inverting a correction after failure is a new hypothesis on known examples. Keep both signs visible. Calibrate only on the prior 2021–22 thermometer history and select on 2023.",
+    "The calibration years are 2021 and 2022 with overlapping days. Earlier studies used all three later calendars. The operating model receives no changes."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "Reducing a temporary departure can suppress a real multiday warming signal. The observations measure water at the bank.",
+  "prediction": "Improved daily accuracy in one year is insufficient when verified warm episodes are missed more often.",
+  "decision": "Reject the selected change for this thermal indicator.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heat_memory_20261229/fish-plan.md"
+    },
+    {
+      "label": "Prior heat corrections",
+      "path": "tools/validation/bay_heat_traces_20261229/README.md"
+    },
+    {
+      "label": "Gauge locations and channels",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Thermal boundary observations",
+      "path": "tools/validation/bay_afterbay_history_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/alerts-2023.json",
+      "label": "alerts-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/alerts-2024.json",
+      "label": "alerts-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/alerts-2026.json",
+      "label": "alerts-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/px_source.py",
+      "label": "Calibration and comparison sources"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/px_fit.py",
+      "label": "Historical pulse fit"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/px_methods.py",
+      "label": "Thermal pulse and ensemble tests"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/px_guard.py",
+      "label": "Reporting and masking tests"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/px_run.py",
+      "label": "Selection and transfer"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/calibration.json",
+      "label": "Earlier-summer coefficients"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/selection.json",
+      "label": "2023 choice"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/transfer.json",
+      "label": "Matched results"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heat_memory_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

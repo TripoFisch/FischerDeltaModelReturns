@@ -1,0 +1,145 @@
+{
+  "id": "delta-laboratories-roundbank-20261229",
+  "title": "Can a coarse confluence model reproduce the rounded-bank flume?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A mapped depression reproduced more of the downstream velocity pattern than a fully mixed cross section.",
+  "question": "Many laboratory right-angle junctions omit the rounded corners and widened section of a real junction.",
+  "method": [
+    "Use the physical model reported by Li et al. Preserve independently specified tributary inflows, tailwater level, bed and planform when available. Compare depth-integrated discharge, cross-channel asymmetry and local speed to a uniform, discharge-balanced null. Use depth-averaged predictions only where comparison with the actual measurement operator is defensible."
+  ],
+  "measured": [
+    "Use only verified input units and known upstream boundaries. Check conservation and the null before comparing to independent observations. No downstream fit, no Delta claims from the analogue, no tuning a dispersion coefficient to reach a score. Require agreement on both mean and shape, with sensitivity to bed, bank, datum, density and station support. No code promotion without the full regional gates."
+  ],
+  "results": [
+    "The 38 common downstream band samples gave horizontal vector RMS 0.06591 m/s with uniform flow and 0.05131 m/s on the 12.5 mm surveyed grid. A simpler two-stream friction calculation gave 0.05231 m/s.",
+    "The surveyed grid matched transverse direction at 35 of 38 points. The two parallel streams cannot produce that sideways current."
+  ],
+  "limitations": [
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git.",
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A plan-view circulation test adds information even when simplified and grid-based speed errors are close.",
+  "prediction": "Both controls were judged at partial-depth samples. The full discharge through a measured vertical section remains unverified.",
+  "decision": "Retain the flume as a depth-average approximation test. Seek full profiles before claiming that it validates depth-integrated flow.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-roundbank-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume_support.py"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume-support.csv"
+    },
+    {
+      "label": "flume observation",
+      "path": "tools/validation/bay_reaches_20261229/flume-observation.csv"
+    },
+    {
+      "label": "rounded",
+      "path": "tools/validation/bay_reaches_20261229/rounded.py"
+    },
+    {
+      "label": "rounded",
+      "path": "tools/validation/bay_reaches_20261229/rounded.rs.txt"
+    },
+    {
+      "label": "rounded locked",
+      "path": "tools/validation/bay_reaches_20261229/rounded-locked.sha256"
+    },
+    {
+      "label": "flume score",
+      "path": "tools/validation/bay_reaches_20261229/flume_score.py"
+    },
+    {
+      "label": "flume velocity",
+      "path": "tools/validation/bay_reaches_20261229/flume-velocity.csv"
+    },
+    {
+      "label": "flume paired",
+      "path": "tools/validation/bay_reaches_20261229/flume-paired.csv"
+    },
+    {
+      "label": "lig 1 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-survey.json"
+    },
+    {
+      "label": "lig 1 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-dry.json"
+    },
+    {
+      "label": "lig 1 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-repeat.json"
+    },
+    {
+      "label": "lig 2 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-survey.json"
+    },
+    {
+      "label": "lig 2 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-dry.json"
+    },
+    {
+      "label": "lig 2 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-repeat.json"
+    },
+    {
+      "label": "lig 4 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-survey.json"
+    },
+    {
+      "label": "lig 4 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-dry.json"
+    },
+    {
+      "label": "lig 4 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-repeat.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

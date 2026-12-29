@@ -1,0 +1,140 @@
+{
+  "id": "heat-traces-exchange-20261229",
+  "title": "Can two physical heat sources be estimated from the forecast errors along a river?",
+  "date": "2026-12-29",
+  "phase": "Forecast heat pathways",
+  "status": "completed",
+  "summary": "Separating incoming heat from downstream exchange produces a small 2024 gain and a 2026 loss.",
+  "question": "Can simultaneous upstream and downstream errors identify incoming release heat and heat gained along the channel?",
+  "method": [
+    "Represent a head temperature error attenuating downstream and an atmospheric contribution increasing along the reach. Fit the two amplitudes to earlier errors only with fixed weak regularization and robust clipping. Compare immediate and delayed propagation, short and long decay and a sign-consistent source-only alternative. Keep situations without usable adjacent thermometer evidence unchanged. Test idealized head-only and atmosphere-only inputs."
+  ],
+  "measured": [
+    "Retain physical interpretation only if the distinct source patterns survive changes of lag and removal of the target sensor. Do not claim identified fluxes without independently measured release temperature. Require broad accuracy and warning checks before retaining any rule."
+  ],
+  "results": [
+    "A short-lived two-source adjustment lowers daily error from 0.66169 to 0.65997°C in 2024 but changes day 14 from 0.73303 to 0.73312°C.",
+    "In 2026 the same adjustment raises daily error from 0.62264 to 0.62528°C and day 14 from 0.73993 to 0.74080°C. Omitting the target gauge, changing propagation or holding the error longer does not pass."
+  ],
+  "limitations": [
+    "The nine Sacramento and Feather thermometers, 39 launch days in each of 2023, 2024 and 2026 and earlier spring threshold outcomes are known development data. No protected or new dates. Only the correction can be evaluated for reporting delays. The archived Sturgeon mean temperature forecast may use the latest gauge sample. Use original fixed standard time with 08 UTC day boundaries. This is a historical research comparison. No claims about issued performance, independent replication or fish survival.",
+    "The correction sees earlier prediction errors under a stated reporting delay. It uses archived predictions whose publication-time limitations still apply. Adjacent launches and weekly thermal outcomes overlap."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "A pair of ideal heat signatures was recoverable in a synthetic test. The observed chain lacks measured residence time or separate heat fluxes to identify them in real water.",
+  "prediction": "The two-source estimate fails the annual, final-day and station breadth requirements.",
+  "decision": "Reject the residual-based heat inversion as a forecasting change.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heat_traces_20261229/exchange-plan.md"
+    },
+    {
+      "label": "Missing warm weeks",
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md"
+    },
+    {
+      "label": "Archived temperature forecasts",
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md"
+    },
+    {
+      "label": "Feather channel accounting",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/errors-2023.json",
+      "label": "errors-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/errors-2024.json",
+      "label": "errors-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/errors-2026.json",
+      "label": "errors-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/stress-2024.json",
+      "label": "stress-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/stress-2026.json",
+      "label": "stress-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_source.py",
+      "label": "Input and calendar checks"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_methods.py",
+      "label": "Heat corrections and synthetic tests"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_model.py",
+      "label": "Forecast masking and scoring"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_run.py",
+      "label": "Selection and evaluation"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/selection.json",
+      "label": "Frozen 2023 selection"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/transfer.json",
+      "label": "Later years and all alternatives"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

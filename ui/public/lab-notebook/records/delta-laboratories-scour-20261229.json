@@ -1,0 +1,205 @@
+{
+  "id": "delta-laboratories-scour-20261229",
+  "title": "Is the near-bank velocity shaped by bed scour or approach flow?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Flattening the measured bed destroyed the downstream speed improvement.",
+  "question": "A short approach distance and a rectangular grid can make the tributary appear to enter at the wrong bearing.",
+  "method": [
+    "Use two distinct alternatives at all three spacings if stable. Replace the mobile bed by the same footprint and uniform mean depth. Extend the tributary upstream along its 60 degree straight axis and the main channel west before imposing flux to recover the inflow angle. Repeat each with an alternative gravity step and lower or higher independently plausible resistance. Keep the original observation bands and stable-run criterion."
+  ],
+  "measured": [
+    "Use only verified input units and known upstream boundaries. Check conservation and the null before comparing to independent observations. No downstream fit, no Delta claims from the analogue, no tuning a dispersion coefficient to reach a score. Require agreement on both mean and shape, with sensitivity to bed, bank, datum, density and station support. No code promotion without the full regional gates."
+  ],
+  "results": [
+    "At 12.5 mm the flat bed gave 0.08273 m/s against 0.05131 surveyed and 0.06591 uniform. The direct gravity update on the flat grid gave 0.08276.",
+    "Extending the approaches gave 0.05072 m/s. Greater resistance there gave 0.05014. Changing the observed-depth rule altered which surveyed approach was preferable."
+  ],
+  "limitations": [
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git.",
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Removing the depression matters more here than lengthening the approaches. The two changes answer different questions.",
+  "prediction": "The resistance and approach results reuse the same observations.",
+  "decision": "Protect actual bed relief in future comparisons. Do not transfer a fitted roughness or claim that every inlet needs an extension.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-scour-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume_support.py"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume-support.csv"
+    },
+    {
+      "label": "flume observation",
+      "path": "tools/validation/bay_reaches_20261229/flume-observation.csv"
+    },
+    {
+      "label": "rounded",
+      "path": "tools/validation/bay_reaches_20261229/rounded.py"
+    },
+    {
+      "label": "rounded",
+      "path": "tools/validation/bay_reaches_20261229/rounded.rs.txt"
+    },
+    {
+      "label": "rounded locked",
+      "path": "tools/validation/bay_reaches_20261229/rounded-locked.sha256"
+    },
+    {
+      "label": "flume score",
+      "path": "tools/validation/bay_reaches_20261229/flume_score.py"
+    },
+    {
+      "label": "flume velocity",
+      "path": "tools/validation/bay_reaches_20261229/flume-velocity.csv"
+    },
+    {
+      "label": "flume paired",
+      "path": "tools/validation/bay_reaches_20261229/flume-paired.csv"
+    },
+    {
+      "label": "lig 1 smooth",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-smooth.json"
+    },
+    {
+      "label": "lig 1 far",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-far.json"
+    },
+    {
+      "label": "lig 1 farfast",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-farfast.json"
+    },
+    {
+      "label": "lig 1 plain",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-plain.json"
+    },
+    {
+      "label": "lig 1 easier",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-easier.json"
+    },
+    {
+      "label": "lig 1 harder",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-harder.json"
+    },
+    {
+      "label": "lig 1 smootheasy",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-smootheasy.json"
+    },
+    {
+      "label": "lig 1 farhard",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-farhard.json"
+    },
+    {
+      "label": "lig 2 smooth",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-smooth.json"
+    },
+    {
+      "label": "lig 2 far",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-far.json"
+    },
+    {
+      "label": "lig 2 farfast",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-farfast.json"
+    },
+    {
+      "label": "lig 2 plain",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-plain.json"
+    },
+    {
+      "label": "lig 2 easier",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-easier.json"
+    },
+    {
+      "label": "lig 2 harder",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-harder.json"
+    },
+    {
+      "label": "lig 2 smootheasy",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-smootheasy.json"
+    },
+    {
+      "label": "lig 2 farhard",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-farhard.json"
+    },
+    {
+      "label": "lig 4 smooth",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-smooth.json"
+    },
+    {
+      "label": "lig 4 far",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-far.json"
+    },
+    {
+      "label": "lig 4 farfast",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-farfast.json"
+    },
+    {
+      "label": "lig 4 plain",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-plain.json"
+    },
+    {
+      "label": "lig 4 easier",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-easier.json"
+    },
+    {
+      "label": "lig 4 harder",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-harder.json"
+    },
+    {
+      "label": "lig 4 smootheasy",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-smootheasy.json"
+    },
+    {
+      "label": "lig 4 farhard",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-farhard.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

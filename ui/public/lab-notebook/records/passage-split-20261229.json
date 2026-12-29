@@ -1,0 +1,94 @@
+{
+  "id": "passage-split-20261229",
+  "title": "Can the existing tracer represent an aperture profile by refining only the mouth edge?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Refining the opening worked in development only when the endpoint strips were 1% of the face and both flux constraints were enforced.",
+  "question": "Can two edge points reduce reversed flow in the original piecewise-linear tracer while retaining section flux and the three old triangle vertices?",
+  "method": [
+    "Use the first 25 hourly samples only. Split each newly opened face at 2% and 98% of its width. Retain every original vertex, edge point, water depth and the opposite triangle vertex. Within the two small endpoint sections let the velocity transition linearly to a central profile. Preserve original tangential velocity. Compare uniform central velocity with a two-component slope chosen to match the exact depth-times-velocity integral and the summed product of means over all three sections. If no nonsingular solution exists use the uniform trace only and mark the second option unsupported.",
+    "Repeat with 1% and 5% endpoint fractions. Check the direction over the complete edge and at the launch one metre into the triangle using the actual barycentric location. Track the opposing linear-profile fraction, change to integrated flux, minimum triangle angles and the smallest subedge dimension. Require all three child midpoints to retain the existing contact. A solver that rebuilds its own crossing classifications would still require separate study."
+  ],
+  "measured": [
+    "Use the prior signed current, midpoint and integral tolerance. Require at most 5% opposing length, no wrong launch sign and no increase over 10% in peak speed. Keep child triangle skew and substep risks explicit. A route passing only in an infinitely narrow endpoint layer fails this check."
+  ],
+  "results": [
+    "A uniform centre missed at least one required test at every opening for all three transition widths.",
+    "Solving separately for the two interior velocities recovered all six openings on all three grids for the 1% strips. The 2% and 5% strips each left one failing opening per grid.",
+    "On the original layout the best passing width generated a triangle angle of only 0.204°. The full and shoreline-refined layouts had minima of 0.334°."
+  ],
+  "limitations": [
+    "The proposal redistributes a prescribed velocity over an existing face. It does not change the hydraulic cross section and it cannot recover a measured velocity profile.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The same linear interpolator can represent a narrow transition, but tiny triangles introduce a new crossing and time-step problem. A solved edge profile does not establish stable tracking.",
+  "prediction": "There is no measured velocity profile here to justify a particular strip width.",
+  "decision": "Carry the 1% solution unchanged as a challenge to the polynomial candidate. Do not adopt the sliver geometry.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Carry the 1% solution unchanged as a challenge to the polynomial candidate. Do not adopt the sliver geometry."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_passage_20261229/passage-split-plan.md"
+    },
+    {
+      "label": "Aerial evidence and channel ownership",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "Earlier network transport tests",
+      "path": "tools/validation/bay_berms_20261229/tracker.json"
+    },
+    {
+      "label": "Existing handoff code",
+      "path": "python/fdmr_runner/handoff.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_passage_20261229/README.md"
+    },
+    {
+      "label": "split.py",
+      "path": "tools/validation/bay_passage_20261229/split.py"
+    },
+    {
+      "label": "split.json",
+      "path": "tools/validation/bay_passage_20261229/split.json"
+    },
+    {
+      "label": "split.sha256",
+      "path": "tools/validation/bay_passage_20261229/split.sha256"
+    },
+    {
+      "label": "normal.json",
+      "path": "tools/validation/bay_passage_20261229/normal.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_passage_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_passage_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_passage_20261229/checks.txt"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Temperature at the afterbay's river outlet
+
+The [1988 USGS annual report](https://pubs.usgs.gov/wdr/1988/ca-88/WDR-1988-vol4.pdf#page=169) and [1989 report](https://pubs.usgs.gov/wdr/1989/ca-89/WDR-1989-vol4.pdf#page=174) describe measured temperatures below the Thermalito outlet dam. The [later station history](https://pubs.usgs.gov/wdr/WDR-CA-00-4/pdf/WRD.CA.00.Vol4.pdf#page=215) makes this a historical exercise. These readings apply to released water, distinct from the reservoir gauge and from a thermometer in the receiving river below the junction. The operating rules, infrastructure and instrument can change over decades.
+
+Record temperatures and discharge only when a complete, correctly timed public response is available. Annual water-year publications use October–September. Compare calendar years for the calculations. The 1987 annual sequence is for development. Freeze model settings before evaluating the 1988 and 1989 historical temperature comparisons. Directly supplied discharge and daily temperatures through the previous calendar day can illustrate how much signal existed in earlier operation. They cannot demonstrate real-time availability.
+
+This study shares the 35-request limit and the December 29 slot with the 2017–24 field survey and 2024/26 reservoir checks. It may use at most two requests remaining within that limit. No fresh request if the earlier studies exhaust the quota or report a limit.

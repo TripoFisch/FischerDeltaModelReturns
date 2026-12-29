@@ -1,0 +1,92 @@
+{
+  "id": "afterbay-station-metadata-20261229",
+  "title": "Is a public thermometer available inside Thermalito Afterbay?",
+  "date": "2026-12-29",
+  "phase": "Thermalito Afterbay gauge",
+  "status": "completed",
+  "summary": "The public reservoir catalog has only 1968 daily temperature extrema for the registered site.",
+  "question": "Does the USGS catalog support hourly water temperature through the June 2024 and 2026 warm periods?",
+  "method": [
+    "Request the public time-series catalog for station 11406870 and parameter 00010 in the agreed anonymous slot. Keep all returned series and instantaneous identifiers separately. If present, check June 11–23 in 2024 and 2026 only. Three requests total, no retries. Stop on any rate limit or uncertain source identity. Distinguish missing catalog support from a physically absent thermometer."
+  ],
+  "measured": [
+    "Require a complete response, documented water temperature in degrees Celsius, one identifiable instantaneous series and a minimum of 96 simultaneous hours in each year. Do not silently replace a missing stream with nearby daily means. Keep unresolved linkage and gauge ownership issues explicit."
+  ],
+  "results": [
+    "One USGS request returned two Celsius time series, one daily maximum and one daily minimum. Their dates run from May 24 through September 30, 1968.",
+    "No instantaneous temperature series at 11406870 met the 2024 or 2026 comparison requirements. The conditional point requests were skipped."
+  ],
+  "limitations": [
+    "Bounded public check at USGS-11406870. No 2025 readings. The location page advertises a temperature record between 2024 and 2026, but that alone cannot establish continuous, representative or independent reporting. Preserve date, timezone, sensor identity, units and status. The reservoir and its outlet are separate physical locations.",
+    "The catalog check covers one USGS monitoring location and parameter. An agency may hold other unpublished or separately cataloged observations."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "This identifies what the catalog can supply. It cannot exclude a separate thermometer elsewhere in the reservoir.",
+  "prediction": "The catalog offers no modern hourly history for initializing a forecast.",
+  "decision": "Keep this location out of the modern predictor set and check the separate release channel.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_station_20261229/metadata-plan.md"
+    },
+    {
+      "label": "Closest Feather temperature sensors",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Flow split and measured outlet support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/sources.json",
+      "label": "Reservoir catalog inventory"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/af_request.py",
+      "label": "Catalog and eligibility checks"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

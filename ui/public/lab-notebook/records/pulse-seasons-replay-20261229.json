@@ -1,0 +1,148 @@
+{
+  "id": "pulse-seasons-replay-20261229",
+  "title": "Can the extended forecasts be reconstructed from what was known at issue?",
+  "date": "2026-12-29",
+  "phase": "Thermal pulse season transfer",
+  "status": "completed",
+  "summary": "The earlier Sacramento calculation reproduces all 7,980 available comparison points exactly.",
+  "question": "Do the archived inputs support an independent 14-day reconstruction through autumn?",
+  "method": [
+    "Use the original upper-river fortnight estimate across eight stations. Check the earlier Sacramento branch calculation on overlapping historical starts, without supplying the summer control target to autumn. Require the exact NOAA GEFS source cycle, every weather lead initialized and archived before launch, fixed 08 UTC days and past gauged temperatures only. Repeat omitting the latest hour and testing an alternate summer clock with conservative announcement delay. Verify masked inputs and retain missing counts."
+  ],
+  "measured": [
+    "Resolve discrepancies in clock, cycle or forecast path before comparison. The issuing agency did not publish these reconstructed water estimates. No external model win without a matching forecast."
+  ],
+  "results": [
+    "Thirty-nine earlier starts in each year reproduce 2,590, 2,730 and 2,660 Sacramento predictions. The autumn comparison replaces the early control objective with the original seasonal model.",
+    "The new verification has 35,534 daily comparisons and 2,518 on the final day. The first, middle and final launches reproduce separately under every clock stress, and masking withheld history leaves the pulse adjustment unchanged."
+  ],
+  "limitations": [
+    "Earlier spring and July findings motivated this transfer. Fall and late summer were previously used to test other models in the upper watershed. The pulse forecasts for August 1 through November 19 have not been scored in this study. Fit only on 2021 and 2022 temperature records, then apply unchanged to 2023, 2024 and 2026. Strictly no 2025, later data collection, withheld USGS, forecasts or production changes. The regional weather is archived forecast forcing. Gauge publication times remain unknown.",
+    "Overlapping day and issue counts are larger than the number of distinct events. Gauge delivery times are unknown. The baseline seasonal model has already been assessed on these calendars."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "Earlier conditions can initialize a reconstruction only under the stated gauge timing assumptions. The GEFS field chronology is checked separately.",
+  "prediction": "The reconstructed forecasts preserve the archived issue horizon. There is no paired external water forecast for these locations and dates.",
+  "decision": "Retain chronology and baseline checks with every result.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pulse_seasons_20261229/replay-plan.md"
+    },
+    {
+      "label": "Earlier warm-weather lead",
+      "path": "tools/validation/bay_heat_memory_20261229/README.md"
+    },
+    {
+      "label": "Seasonal baseline and inputs",
+      "path": "tools/validation/bay_thermal_source_20261229/README.md"
+    },
+    {
+      "label": "Exposure score definitions",
+      "path": "tools/validation/bay_thermal_source_20261229/exposure-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/clock-2023.json",
+      "label": "clock-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/clock-2024.json",
+      "label": "clock-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/clock-2026.json",
+      "label": "clock-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_source.py",
+      "label": "Dependencies and input seals"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_fit.py",
+      "label": "Earlier seasonal calibration"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_model.py",
+      "label": "Projection and support checks"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_run.py",
+      "label": "Calendar replay"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_score.py",
+      "label": "Station and block scores"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/response.json",
+      "label": "2021 and 2022 coefficients"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/overlap.json",
+      "label": "Matched earlier forecasts"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2026.json",
+      "label": "scores-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "delta-laboratories-shearbudget-20261229",
+  "title": "Does stratification limit the amount of turbulent mixing available after two rivers meet?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Suppressing turbulence with the computed density difference damaged two field days.",
+  "question": "A constant depth mixing rate can dissipate overturning too fast during a slowly moving, stratified flow. A fixed reduction improved total error but hurt the spring vertical component.",
+  "method": [
+    "Use the cross-section weighted mean excess of bottom over surface density in the computed profile as a bulk restoring force. Compare local stable-column means with the signed section mean clipped at zero. Divide by the shear scale u*² and use a bulk Richardson suppression 1/(1+5Ri)² and 1/(1+5Ri)³ for momentum and scalar. Respect molecular floors. Keep 20 s updates plus 5 s refinement, reference grid and 12/48 checks at the nominal setting. Retain the full no-density test, and a sign-reversed density sensitivity. Compare numerical ledger and velocity stability."
+  ],
+  "measured": [
+    "Use the surveyed hydraulic inputs and code checks from the Lyon comparison. The 20 bins are discharge coordinates. Treat plane geometry and travel as a rectangular approximation. Enforce scalar inventory and range, positive time, closed walls, tier averages and grid tests. Use direct observed EC at 25 °C. Report station-by-station RMS and depth and mean separately. Compare to the original complete-mixing and passive controls at the same bins. No field-derived fit. A failure at one survey prevents a universal transfer."
+  ],
+  "results": [
+    "The bulk feedback gave 36.75, 104.46 and 143.39 µS/cm at 24 levels. The local stable-column approximation gave the same values to two decimals.",
+    "Refining the feedback interval gave 36.82, 103.64 and 143.94. Increasing depth resolution to 48 yielded 37.22, 99.41 and 135.32, still worse than the primary calculation in all three surveys."
+  ],
+  "limitations": [
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations.",
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The velocity scale in the feedback law is not a direct measure of the turbulence maintaining the contact.",
+  "prediction": "Convergence and predictive performance both constrain this change.",
+  "decision": "Do not transfer this suppression law. Preserve the grid sensitivity.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-shearbudget-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "plane replay",
+      "path": "tools/validation/bay_reaches_20261229/plane-replay.md"
+    },
+    {
+      "label": "plane",
+      "path": "tools/validation/bay_reaches_20261229/plane.py"
+    },
+    {
+      "label": "nose",
+      "path": "tools/validation/bay_reaches_20261229/nose.cpp.txt"
+    },
+    {
+      "label": "lyon plane",
+      "path": "tools/validation/bay_reaches_20261229/lyon_plane.py"
+    },
+    {
+      "label": "lyon score",
+      "path": "tools/validation/bay_reaches_20261229/lyon_score.py"
+    },
+    {
+      "label": "lyon control",
+      "path": "tools/validation/bay_reaches_20261229/lyon-control.csv"
+    },
+    {
+      "label": "lyon comparison",
+      "path": "tools/validation/bay_reaches_20261229/lyon-comparison.csv"
+    },
+    {
+      "label": "lyon performance",
+      "path": "tools/validation/bay_reaches_20261229/lyon-performance.csv"
+    },
+    {
+      "label": "feedback",
+      "path": "tools/validation/bay_reaches_20261229/feedback.py"
+    },
+    {
+      "label": "feedback comparison",
+      "path": "tools/validation/bay_reaches_20261229/feedback-comparison.csv"
+    },
+    {
+      "label": "feedback performance",
+      "path": "tools/validation/bay_reaches_20261229/feedback-performance.csv"
+    },
+    {
+      "label": "quebec check",
+      "path": "tools/validation/bay_reaches_20261229/quebec-check.csv"
+    },
+    {
+      "label": "stabilityriver 12 bulk",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-12-bulk.csv"
+    },
+    {
+      "label": "stabilityriver 12 local",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-12-local.csv"
+    },
+    {
+      "label": "stabilityriver 12 half",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-12-half.csv"
+    },
+    {
+      "label": "stabilityriver 12 jump",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-12-jump.csv"
+    },
+    {
+      "label": "stabilityriver 12 combined",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-12-combined.csv"
+    },
+    {
+      "label": "stabilityriver 12 flipped",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-12-flipped.csv"
+    },
+    {
+      "label": "stabilityriver 24 primary",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-primary.csv"
+    },
+    {
+      "label": "stabilityriver 24 zero",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-zero.csv"
+    },
+    {
+      "label": "stabilityriver 24 bulk",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-bulk.csv"
+    },
+    {
+      "label": "stabilityriver 24 local",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-local.csv"
+    },
+    {
+      "label": "stabilityriver 24 half",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-half.csv"
+    },
+    {
+      "label": "stabilityriver 24 jump",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-jump.csv"
+    },
+    {
+      "label": "stabilityriver 24 combined",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-combined.csv"
+    },
+    {
+      "label": "stabilityriver 24 flipped",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-flipped.csv"
+    },
+    {
+      "label": "stabilityriver 24 bulkfine",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-bulkfine.csv"
+    },
+    {
+      "label": "stabilityriver 24 localfine",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-24-localfine.csv"
+    },
+    {
+      "label": "stabilityriver 48 bulk",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-48-bulk.csv"
+    },
+    {
+      "label": "stabilityriver 48 local",
+      "path": "tools/validation/bay_reaches_20261229/stabilityriver-48-local.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

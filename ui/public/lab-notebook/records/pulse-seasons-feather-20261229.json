@@ -1,0 +1,148 @@
+{
+  "id": "pulse-seasons-feather-20261229",
+  "title": "Does the Feather still respond differently under the same autumn rule?",
+  "date": "2026-12-29",
+  "phase": "Thermal pulse season transfer",
+  "status": "completed",
+  "summary": "The weather-conditioned treatment helps all nine Feather station-years in autumn, despite the 2024 early-summer loss.",
+  "question": "How does the Sacramento treatment perform on the competing river geography below a mixing junction?",
+  "method": [
+    "Apply both contraction variants to the three Feather thermometers from the seasonal archive. Use the exact same comparisons as for Sacramento. Do not introduce an unsupported fall forecast at the low-flow riffle. Explore an explicit no-change condition for sites below a mixed release only as a physical contrast. Preserve all effects at FTA, FOW and Gridley."
+  ],
+  "measured": [
+    "The preselected treatment must reduce equal-station daily, week-two and day-14 root mean squared temperature error in each year without a 5% regression at any station. Require lower absolute error and improvement at a majority of stations, stable sign in temperature clock and support checks, no increase in thermal event misses or false alarms and no increase in weekly exposure count error. Keep every method and geography separate. No operational promotion on known years."
+  ],
+  "results": [
+    "Daily error falls from 1.040 to 1.033°C in 2023, 0.803 to 0.791°C in 2024 and 0.962 to 0.945°C in 2026. The 2026 day-14 comparison is 1.043 to 1.017°C, versus 1.437°C for the latest reading.",
+    "Day 14 improves only about 0.001°C in 2024. False calls outside the narrower thermal window rise in both 2023 and 2026. The autumn archive includes three downstream gauges and no upstream low-flow riffle."
+  ],
+  "limitations": [
+    "Earlier spring and July findings motivated this transfer. Fall and late summer were previously used to test other models in the upper watershed. The pulse forecasts for August 1 through November 19 have not been scored in this study. Fit only on 2021 and 2022 temperature records, then apply unchanged to 2023, 2024 and 2026. Strictly no 2025, later data collection, withheld USGS, forecasts or production changes. The regional weather is archived forecast forcing. Gauge publication times remain unknown.",
+    "Overlapping day and issue counts are larger than the number of distinct events. Gauge delivery times are unknown. The baseline seasonal model has already been assessed on these calendars."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "Seasonal changes in forcing and the mix of release paths can alter signal persistence. The comparison does not establish an operating cause.",
+  "prediction": "The mean treatment transfers beyond the earlier spring anomaly. It cannot yet support a warning change.",
+  "decision": "Retain the measured gains with identically scored unchanged Feather controls and keep investigating thermal events.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pulse_seasons_20261229/feather-plan.md"
+    },
+    {
+      "label": "Earlier warm-weather lead",
+      "path": "tools/validation/bay_heat_memory_20261229/README.md"
+    },
+    {
+      "label": "Seasonal baseline and inputs",
+      "path": "tools/validation/bay_thermal_source_20261229/README.md"
+    },
+    {
+      "label": "Exposure score definitions",
+      "path": "tools/validation/bay_thermal_source_20261229/exposure-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/windows-2023.json",
+      "label": "windows-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/windows-2024.json",
+      "label": "windows-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/windows-2026.json",
+      "label": "windows-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_source.py",
+      "label": "Dependencies and input seals"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_fit.py",
+      "label": "Earlier seasonal calibration"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_model.py",
+      "label": "Projection and support checks"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_run.py",
+      "label": "Calendar replay"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_score.py",
+      "label": "Station and block scores"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/response.json",
+      "label": "2021 and 2022 coefficients"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/overlap.json",
+      "label": "Matched earlier forecasts"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2026.json",
+      "label": "scores-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "passage-entry-20261229",
+  "title": "How far should a parcel enter the Bay during slack water?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Limiting placement to the distance the section could carry a parcel in 7.5 seconds resolved the remaining sign error with full-precision locations.",
+  "question": "Can we keep the same physical opening while respecting very small displacements and preventing an artificial leap across a weak flow?",
+  "method": [
+    "The later hours gave one wrong sign at the usual release point on channel 464 but no wrong-direction profile on any face after the depth correction. Retain this failure. Use all previously opened whole-hour cases as exploratory evidence. Use no observations or new periods. Reuse the uniform depth-transport correction. Freeze two separate alternatives before checking any intermediate quarter hours.",
+    "First preserve the axis intersection but enter one hundredth of the original normal offset into the supporting wet triangle. This is a geometric near-edge limit. Project the stored launch point to the face along its normal first. Second move by at most what the imposed section-mean discharge could carry during half of a 15 second step. Cap the distance at the original normal setback and use a numerical floor of one millimetre. Preserve the contact that controls nearest return and the original tagged boundary. Change only the first placement for this offline test.",
+    "Check raw inside tests, loss of containment at the original 0.1 m serialization, interior current direction for both exact and rounded triangles, signed speed and displacement at the one prior failure. Verify old crossing assignment and account for any unsupported point. A representation that only works at full precision would need runtime geometry rather than a rounded static point."
+  ],
+  "measured": [
+    "Require no wrong sign and no outside launch or nearest-contact change at full precision. Prefer the displacement-limited option if it passes and separately retain the near-edge contrast. Keep any original precision or rounding failure explicit. Do not modify the prescribed currents around a launch simply to enforce its sign."
+  ],
+  "results": [
+    "Across 151 hourly states, all 906 corrected directions per grid passed with the adaptive entry. The original geometric axis and fixed 1% distance each retained one failure on the exact grid.",
+    "At hour 37 on 464 the original normal offset was 0.329 m. An offset at the one-millimetre floor changed the corrected outward velocity from −0.000258 to +0.000000374 m/s, the imposed direction.",
+    "Rounding the computed locations to 0.1 m put 60 of 906 outside the original wet support. It put 55 outside on each alternate mesh. At unrounded entry precision the prior recipient remained the nearest crossing everywhere."
+  ],
+  "limitations": [
+    "A weak net current does not guarantee flow is unidirectional near a bank. These tests judge consistency with a prescribed inlet, not what a natural recirculation does.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "A fixed inward nudge can exceed the short-step transport distance around slack water. Positions very close to an edge must be reconstructed against the actual runtime triangle.",
+  "prediction": "All hourly inputs were already inspected. Near-slack speeds are below any practical observational discrimination here.",
+  "decision": "Freeze the distance-limited option for finer temporal checks. Reject writing these positions to a static decimetre table.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Freeze the distance-limited option for finer temporal checks. Reject writing these positions to a static decimetre table."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_passage_20261229/passage-entry-plan.md"
+    },
+    {
+      "label": "Aerial evidence and channel ownership",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "Earlier network transport tests",
+      "path": "tools/validation/bay_berms_20261229/tracker.json"
+    },
+    {
+      "label": "Existing handoff code",
+      "path": "python/fdmr_runner/handoff.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_passage_20261229/README.md"
+    },
+    {
+      "label": "interface_entry.py",
+      "path": "tools/validation/bay_passage_20261229/interface_entry.py"
+    },
+    {
+      "label": "entry.json",
+      "path": "tools/validation/bay_passage_20261229/entry.json"
+    },
+    {
+      "label": "entry.sha256",
+      "path": "tools/validation/bay_passage_20261229/entry.sha256"
+    },
+    {
+      "label": "transfer.json",
+      "path": "tools/validation/bay_passage_20261229/transfer.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_passage_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_passage_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_passage_20261229/checks.txt"
+    }
+  ]
+}

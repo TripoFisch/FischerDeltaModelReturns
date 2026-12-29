@@ -1,0 +1,298 @@
+{
+  "id": "montezuma-demand-switch-20261229",
+  "title": "Test the stage cutoff across multiple irrigation locations",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Letting a fraction of total demand run between the two existing water-level limits cut Tom Paine’s conductivity error by 28%. It also made September’s last day worse, so the original settings stay in place.",
+  "results": [
+    "The original control reproduced every five-minute command for six issues. The lower 1.0 and 1.3 ft limits caused a dry reach at step 11 in August and increased October 3 water-level error. Applying the original on and off levels separately at the two pump nodes raised mean local conductivity error from 472.18 to 535.55 µS/cm over five measured issues.",
+    "With the common linear fraction, local error fell to 338.67 µS/cm. Independent fractions at the two nodes gave 342.50. The common treatment changed the August 19 score from 821.71 to 296.47, September 3 from 331.90 to 196.47 and October 3 from 210.63 to 203.77. August still lost to holding the last reading at 213.94 µS/cm. October 18 and November 2 had no control change. The original November 19 package lacked a Tom Paine conductivity score.",
+    "August delivery changed from about 865,542 to 874,898 m³ while the original 2,202 on and off transitions disappeared. The two pilot water-level errors averaged 1.9323 ft at TPP originally and 1.9264 ft with the common fraction. Removing the mean reduced these to 0.8101 and 0.7888 ft. The raw August error alone rose from 1.3842 to 1.4369 ft.",
+    "Over 233 regional comparisons the original, common and separate fractional errors averaged 433.93, 431.07 and 431.15 µS/cm. The common option improved 70 pairs, tied 83 and worsened 80. It kept 96 wins in 231 comparisons to holding steady and 14 of 21 against DSM2 QUAL. The matched errors were 853.07 against 859.41 µS/cm. Tom Paine itself has no direct DSM2 comparison.",
+    "The common option passed the broad flow check. The sole loss over 5% was the fourteenth day of September 3 at Tom Paine, 222.27 to 246.10 µS/cm. The separate fraction also lost 10.84% there. A branch-order challenge under the original solver showed a 6.16 µS/cm remote difference. The numerical and physical follow-ups retain those failures."
+  ],
+  "physics": "Many small withdrawals need not share a single switch. Reducing rapid switching while preserving nearly the same total volume changed conductivity substantially. Pump operation and cutoff distributions remain unmeasured. Absolute stage errors are still large.",
+  "prediction": "The regional and local averages improved without an additional win against persistence or DSM2. One lead-specific loss and the unresolved pressure and numerical checks block a recommendation.",
+  "decision": "Reject the lower cutoffs and independent abrupt switches. Keep the two continuous responses in research. Check the September exception, actual measurement location, hysteresis and numerical stability before any operational choice.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Before changing any dynamics, the clock assertion found that November 19 uses a 172 h prelaunch period and a 332 h verification period. Read the original extra 48 five-minute inputs and verify the other 6,000 samples exactly. The other five starts have 168 h prelaunch and 336 h verification. No timestamp shift."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed all scheduled controls and regional comparisons. The common continuous activation improved averages but failed the September day-14 veto and the strict numerical challenge."
+    }
+  ],
+  "question": "Do two local levels or a distributed rule better represent the drawdown and avoid a distant numerical switch?",
+  "method": [
+    "Require exact reproduction of original commands before trying a lower published cutoff, separate levels and two continuous alternatives. Evaluate seasonal drawdown, EC and sensitivity to tiny hydraulic changes."
+  ],
+  "measured": [
+    "Stage at the upstream end, discharge, withdrawals, regional conductivity, timing, rival and held-reading benchmarks on their actual supports."
+  ],
+  "limitations": [
+    "The river measurements do not identify true pump activity. These are diagnostic alternatives on known historical windows."
+  ],
+  "reproduction": [
+    "Run tp_demand_clock.py for the extended November clock, then tp_demand.py screen. Use tp_safeguard.py with tp_demand CASE ARM for dref, dlower, dnodes, dfraction and dcommon on the pilots. Run dnodes and both fractional cases for September 3 and November 19. Use tp_response.py on the matching dates and tp_benchmark.py tp-demand dnodes dcommon dfraction for the common regional comparison. The separate demand-motion study supplies the location and ordering controls."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/demand-switch-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Official survey metadata",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-sources.json"
+    },
+    {
+      "label": "Time series support",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-screen.json"
+    },
+    {
+      "label": "Original commands",
+      "path": "tools/validation/bay_montezuma_20261229/tp-switch-inputs.json"
+    },
+    {
+      "label": "Scheduled demand",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-demand.json"
+    },
+    {
+      "label": "Recorded October effect",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-tp-full.json"
+    },
+    {
+      "label": "Original location",
+      "path": "tools/validation/bay_montezuma_20261229/tp-map.md"
+    },
+    {
+      "label": "tp demand.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_demand.py"
+    },
+    {
+      "label": "tp demand clock.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_demand_clock.py"
+    },
+    {
+      "label": "tp safeguard.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_safeguard.py"
+    },
+    {
+      "label": "tp demand fixed.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-demand-fixed.json"
+    },
+    {
+      "label": "tp demand nov19.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-demand-nov19.json"
+    },
+    {
+      "label": "tp response.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_response.py"
+    },
+    {
+      "label": "tp benchmark.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_benchmark.py"
+    },
+    {
+      "label": "tp switch.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_switch.py"
+    },
+    {
+      "label": "tp switch score.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_switch_score.py"
+    },
+    {
+      "label": "tp drawdown response.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-drawdown-response.json"
+    },
+    {
+      "label": "tp drawdown oct response.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-drawdown-oct-response.json"
+    },
+    {
+      "label": "tp drawdown delivery.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-drawdown-delivery.json"
+    },
+    {
+      "label": "tp motion review.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_motion_review.py"
+    },
+    {
+      "label": "aug19 dlower dry.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dlower-dry.json"
+    },
+    {
+      "label": "aug19 dlower interrupted.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dlower-interrupted.json"
+    },
+    {
+      "label": "oct03 dlower trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dlower-trace.json"
+    },
+    {
+      "label": "tp demand benchmark.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-demand-benchmark.json"
+    },
+    {
+      "label": "tp demand checks.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-demand-checks.json"
+    },
+    {
+      "label": "tp demand competitor.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-demand-competitor.json"
+    },
+    {
+      "label": "tp demand regional.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-demand-regional.json"
+    },
+    {
+      "label": "dcommon flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/dcommon-flow.json"
+    },
+    {
+      "label": "dnodes flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/dnodes-flow.json"
+    },
+    {
+      "label": "dfraction flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/dfraction-flow.json"
+    },
+    {
+      "label": "tp motion fixed.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-motion-fixed.json"
+    },
+    {
+      "label": "tp demand full response.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-demand-full-response.json"
+    },
+    {
+      "label": "nov19 dnodes trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dnodes-trace.json"
+    },
+    {
+      "label": "nov19 dfraction trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dfraction-trace.json"
+    },
+    {
+      "label": "nov19 dcommon trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dcommon-trace.json"
+    },
+    {
+      "label": "tp motion dcommon paired.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-motion-dcommon-paired.json"
+    },
+    {
+      "label": "tp motion challenge delivery.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-motion-challenge-delivery.json"
+    },
+    {
+      "label": "tp motion variant delivery.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-motion-variant-delivery.json"
+    },
+    {
+      "label": "aug19 dcommonswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dcommonswap-trace.json"
+    },
+    {
+      "label": "aug19 drefminimum trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-drefminimum-trace.json"
+    },
+    {
+      "label": "aug19 dcommonminimum trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dcommonminimum-trace.json"
+    },
+    {
+      "label": "aug19 dcommonminimumswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dcommonminimumswap-trace.json"
+    },
+    {
+      "label": "aug19 dref trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dref-trace.json"
+    },
+    {
+      "label": "aug19 dnodes trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dnodes-trace.json"
+    },
+    {
+      "label": "aug19 dfraction trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dfraction-trace.json"
+    },
+    {
+      "label": "aug19 dcommon trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dcommon-trace.json"
+    },
+    {
+      "label": "oct03 dref trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dref-trace.json"
+    },
+    {
+      "label": "oct03 dnodes trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dnodes-trace.json"
+    },
+    {
+      "label": "oct03 dfraction trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dfraction-trace.json"
+    },
+    {
+      "label": "oct03 dcommon trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dcommon-trace.json"
+    },
+    {
+      "label": "sep03 dnodes trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dnodes-trace.json"
+    },
+    {
+      "label": "sep03 dfraction trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dfraction-trace.json"
+    },
+    {
+      "label": "sep03 dcommon trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dcommon-trace.json"
+    },
+    {
+      "label": "aug19 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-nbase-trace.json"
+    },
+    {
+      "label": "sep03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-nbase-trace.json"
+    },
+    {
+      "label": "oct03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-nbase-trace.json"
+    },
+    {
+      "label": "oct18 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-nbase-trace.json"
+    },
+    {
+      "label": "nov02 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-nbase-trace.json"
+    },
+    {
+      "label": "nov19 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-nbase-trace.json"
+    }
+  ]
+}

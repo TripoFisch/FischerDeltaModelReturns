@@ -1,0 +1,113 @@
+{
+  "id": "delta-laboratories-confluence-20261229",
+  "title": "Do two large rivers instantly mix when they join?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The field and flume archives both contain usable measurements of incomplete mixing.",
+  "question": "Dye or salt from a broad tributary may cross a junction inside a distinct current and bias a point meter.",
+  "method": [
+    "Obtain the public Saône and Rhône surveys at Lyon and the physical confluence records in Li et al. Check source identifiers, metadata, variables, sample types, discharges, clocks, geometry and measurement supports before extracting. Preserve reproducible source checksums and report any missing observation."
+  ],
+  "measured": [
+    "Use only verified input units and known upstream boundaries. Check conservation and the null before comparing to independent observations. No downstream fit, no Delta claims from the analogue, no tuning a dispersion coefficient to reach a score. Require agreement on both mean and shape, with sensitivity to bed, bank, datum, density and station support. No code promotion without the full regional gates."
+  ],
+  "results": [
+    "The French archive yielded 69 crossings at 17 dated sections with probe readings and discharge coordinates. The rounded confluence archive yielded 196 located velocity profiles.",
+    "Cross-channel differences persisted in the Rhône three kilometres downstream. In the flume, not one vertical profile reached the upper third of the water column."
+  ],
+  "limitations": [
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git.",
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The two sources resolve different parts of the problem. Discharge and source identity matter alongside a point velocity.",
+  "prediction": "Neither study supplies a new San Francisco forecast.",
+  "decision": "Keep both archives as independent checks on how tributaries join. Retain publisher versions and hashes.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-confluence-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "lyon",
+      "path": "tools/validation/bay_reaches_20261229/lyon.py"
+    },
+    {
+      "label": "lyon bands",
+      "path": "tools/validation/bay_reaches_20261229/lyon_bands.py"
+    },
+    {
+      "label": "lyon crossings",
+      "path": "tools/validation/bay_reaches_20261229/lyon-crossings.csv"
+    },
+    {
+      "label": "lyon legs",
+      "path": "tools/validation/bay_reaches_20261229/lyon-legs.csv"
+    },
+    {
+      "label": "lyon measured",
+      "path": "tools/validation/bay_reaches_20261229/lyon-measured.csv"
+    },
+    {
+      "label": "lyon spread",
+      "path": "tools/validation/bay_reaches_20261229/lyon-spread.csv"
+    },
+    {
+      "label": "lyon depth",
+      "path": "tools/validation/bay_reaches_20261229/lyon-depth.csv"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume_support.py"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume-support.csv"
+    },
+    {
+      "label": "flume observation",
+      "path": "tools/validation/bay_reaches_20261229/flume-observation.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

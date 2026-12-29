@@ -1,0 +1,93 @@
+--- a/crates/fdmr-compute/src/region.rs
++++ b/crates/fdmr-compute/src/region.rs
+@@ -363,5 +363,5 @@
+                 };
+                 for h in handed {
+-                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering, h.bound);
++                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering, h.bound, false);
+                 }
+             }
+@@ -419,5 +419,5 @@
+                 };
+                 for h in handed {
+-                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering, h.bound);
++                    self.receive_from_network(i, h.via, h.t, h.mass, &h.weathering, h.bound, true);
+                 }
+                 for a in came {
+@@ -603,4 +603,5 @@
+         hl: &Weathering,
+         bound: bool,
++        back: bool,
+     ) {
+         if let Via::Outlet(k) = via {
+@@ -627,8 +628,10 @@
+             return;
+         }
+-        let taken = self.meshes[c.mesh]
+-            .tracer
+-            .borrow_mut()
+-            .take_parcel(c.x, c.y, mass, t, *hl);
++        let mut receiver = self.meshes[c.mesh].tracer.borrow_mut();
++        let taken = if back {
++            receiver.take_back_from_network(c.x, c.y, mass, t, *hl)
++        } else {
++            receiver.take_parcel(c.x, c.y, mass, t, *hl)
++        };
+         if taken {
+             self.handed_in += mass;
+--- a/crates/fdmr-compute/src/mesh/mod.rs
++++ b/crates/fdmr-compute/src/mesh/mod.rs
+@@ -161,4 +161,5 @@
+     /// Where and when it first stranded (x, y, t), if it has.
+     first_ashore: Option<(f64, f64, f64)>,
++    back_at: Option<f64>,
+     /// In this unit of storage beside the mesh (#134), at its mouth.
+     stored: Option<u16>,
+@@ -606,5 +607,5 @@
+                 ashore: None,
+                 windage,
+-                first_ashore: None,
++                first_ashore: None, back_at: None,
+                 stored: None,
+             });
+@@ -641,7 +642,15 @@
+             ashore: None,
+             windage: f32::midpoint(weathering.windage[0], weathering.windage[1]),
+-            first_ashore: None,
++            first_ashore: None, back_at: None,
+             stored: None,
+         });
++        true
++    }
++
++    pub(crate) fn take_back_from_network(
++        &mut self, x: f64, y: f64, mass: f64, t: f64, hl: Weathering,
++    ) -> bool {
++        if !self.take_parcel(x, y, mass, t, hl) { return false; }
++        self.parcels.last_mut().unwrap().back_at = Some(t);
+         true
+     }
+@@ -1375,4 +1384,9 @@
+         while self.time > t {
+             let dt = (self.time - t).min(MAX_DT);
++            let dt = self.parcels.iter().filter_map(|p| p.back_at)
++                .map(|entry| self.time - entry)
++                .filter(|wait| *wait > 1.0e-9)
++                .fold(dt, f64::min);
++
+             let mid = self.time - dt / 2.0;
+             let reversed = |n: Option<Now>| {
+@@ -1414,4 +1428,7 @@
+                     continue;
+                 }
++                if p.back_at.is_some_and(|entry| self.time > entry + 1.0e-9) {
++                    continue;
++                }
+                 let here = match p.view {
+                     View::Surface => surface.as_ref().unwrap_or(&now),
+@@ -1448,4 +1465,5 @@
+                     born,
+                     left,
++                    back_at: None,
+                     ..p
+                 };

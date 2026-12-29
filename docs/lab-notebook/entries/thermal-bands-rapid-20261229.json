@@ -1,0 +1,136 @@
+{
+  "id": "thermal-bands-rapid-20261229",
+  "title": "Can earlier one- to three-day forecasts narrow the day-14 interval sooner?",
+  "date": "2026-12-29",
+  "phase": "Temperature ranges and exposure",
+  "status": "completed",
+  "summary": "Using recently verified three-day errors gives better calibration on the Sacramento than on the Feather.",
+  "question": "Are the errors already verified on short leads informative about longer lead uncertainty?",
+  "method": [
+    "Pool recent three-day errors by date without counting overlapping launches twice. Scale each site's historical longer-horizon radius with the recent short-error size relative to 2023, limited in both directions. Compare direct three-day updating with a seven-day taper toward the unmodified interval and an alternative conditioning on recent measured thermal variability. Preserve the full day of reporting guard."
+  ],
+  "measured": [
+    "Require 75–85% coverage on both rivers in both years for a nominal 80% day-14 interval. Width and mean interval score must not increase relative to the previous pulse interval at the same dates. Report startup separately, adverse station, month, tail and lead results, and full availability. A known calendar comparison is research evidence only."
+  ],
+  "results": [
+    "Matched day-14 coverage becomes 81.3% and 75.6% on the Sacramento. The same method yields 88.1% and 88.2% on the Feather.",
+    "During startup the Feather ranges miss too often, covering just 65.7% and 58.8%. Gradually fading the three-day adjustment still leaves matched Feather coverage above 93%."
+  ],
+  "limitations": [
+    "Use the earlier August–November temperature forecasts and issued GEFS inputs. No change to their mean. Develop the uncertainty methods on 2023 only. Compare 2024 and 2026 separately as known periods with the new methods frozen. Use no 2025, protected gauges, fresh downloads or operating changes. The thermal windows are observation screens without conclusions about fish presence, habitat quality or survival.",
+    "The later dates were already known from the previous model comparison. Most launches overlap. Each score retains its own common measurement support. No operational changes."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "Short-term supply changes can matter before a full fortnight verifies. Their scale does not uniquely determine later uncertainty.",
+  "prediction": "The short-lead signal alone cannot replace a longer calibration archive.",
+  "decision": "Keep the timing distinction for further research and reject the standalone correction.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_bands_20261229/rapid-plan.md"
+    },
+    {
+      "label": "Autumn pulse comparison",
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md"
+    },
+    {
+      "label": "Earlier range calibration",
+      "path": "tools/validation/bay_thermal_source_20261229/bands-plan.md"
+    },
+    {
+      "label": "Original indicator windows",
+      "path": "tools/validation/bay_thermal_source_20261229/exposure-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/bands-2024.json",
+      "label": "bands-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/bands-2026.json",
+      "label": "bands-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_source.py",
+      "label": "Pulse archive inputs"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_policy.py",
+      "label": "Uncertainty rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_ranges.py",
+      "label": "Calibration and stability"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_event.py",
+      "label": "Weekly verification"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_run.py",
+      "label": "Replay and timing checks"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/training.json",
+      "label": "2023 reference support"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/support-2024.json",
+      "label": "support-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/support-2026.json",
+      "label": "support-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

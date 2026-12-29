@@ -1,0 +1,121 @@
+{
+  "id": "delta-laboratories-surface-20261229",
+  "title": "Is uncertainty in tributary temperature sufficient to overturn a conclusion about residual salt?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Giving the denser tributary the wrong sign damaged the October prediction.",
+  "question": "An unknown heat difference can turn a more conductive current into the lighter one. A salt-only transfer is dangerous even with accurate junction maps.",
+  "method": [
+    "Evaluate the same three rivers with the globally reversed density sign and a zero contrast. Log the effect on horizontal RMS, vertical structure, source range, approach density and the conservation identity. Preserve all original values. Report which orientation can be verified from physical evidence, and the conditions under which the opposite orientation performs just as well."
+  ],
+  "measured": [
+    "Use the surveyed hydraulic inputs and code checks from the Lyon comparison. The 20 bins are discharge coordinates. Treat plane geometry and travel as a rectangular approximation. Enforce scalar inventory and range, positive time, closed walls, tier averages and grid tests. Use direct observed EC at 25 °C. Report station-by-station RMS and depth and mean separately. Compare to the original complete-mixing and passive controls at the same bins. No field-derived fit. A failure at one survey prevents a universal transfer."
+  ],
+  "results": [
+    "Original, reversed and zero density contrast gave October RMS of 123.45, 152.01 and 252.47 µS/cm at 24 levels. May changed from 40.14 to 50.94 to 68.30.",
+    "March was less sensitive, at 28.96, 29.20 and 31.67. Measured density ordering varies across the three visits."
+  ],
+  "limitations": [
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations.",
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Electrical conductivity alone would not supply the seasonal density reversal. The sign must include thermal information.",
+  "prediction": "Reversing the entire sign is a limiting test. It is not a probability distribution for temperature error.",
+  "decision": "Require upstream temperature and salinity support before using buoyancy to project a bank reading.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-surface-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "plane replay",
+      "path": "tools/validation/bay_reaches_20261229/plane-replay.md"
+    },
+    {
+      "label": "plane",
+      "path": "tools/validation/bay_reaches_20261229/plane.py"
+    },
+    {
+      "label": "nose",
+      "path": "tools/validation/bay_reaches_20261229/nose.cpp.txt"
+    },
+    {
+      "label": "lyon plane",
+      "path": "tools/validation/bay_reaches_20261229/lyon_plane.py"
+    },
+    {
+      "label": "lyon score",
+      "path": "tools/validation/bay_reaches_20261229/lyon_score.py"
+    },
+    {
+      "label": "lyon control",
+      "path": "tools/validation/bay_reaches_20261229/lyon-control.csv"
+    },
+    {
+      "label": "lyon comparison",
+      "path": "tools/validation/bay_reaches_20261229/lyon-comparison.csv"
+    },
+    {
+      "label": "lyon performance",
+      "path": "tools/validation/bay_reaches_20261229/lyon-performance.csv"
+    },
+    {
+      "label": "feedback",
+      "path": "tools/validation/bay_reaches_20261229/feedback.py"
+    },
+    {
+      "label": "feedback comparison",
+      "path": "tools/validation/bay_reaches_20261229/feedback-comparison.csv"
+    },
+    {
+      "label": "feedback performance",
+      "path": "tools/validation/bay_reaches_20261229/feedback-performance.csv"
+    },
+    {
+      "label": "quebec check",
+      "path": "tools/validation/bay_reaches_20261229/quebec-check.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

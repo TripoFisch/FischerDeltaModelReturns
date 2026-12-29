@@ -1,0 +1,132 @@
+{
+  "id": "heat-traces-clock-20261229",
+  "title": "Which errors from earlier starts are genuinely available today?",
+  "date": "2026-12-29",
+  "phase": "Forecast heat pathways",
+  "status": "completed",
+  "summary": "A full reporting day still leaves seven earlier measured days for 23 of 39 launches each year.",
+  "question": "Can an earlier forecast error inform a later start without seeing the later outcome?",
+  "method": [
+    "For each launch build a ledger of earlier errors using at most seven preceding verifying days. Admit only forecasts that predate their measured day. Use a full reporting day of delay in the primary correction. Keep the first days of each campaign and launches without prior evidence as unchanged baselines. Mask later temperatures and later forecasts independently to test causality. Repeat retaining the last elapsed day and with two days withheld."
+  ],
+  "measured": [
+    "Require exact agreement between truncation and untruncated calculations, preserve issue and target dates, count each measured day once and label the remaining historical limitations."
+  ],
+  "results": [
+    "The first two starts in each campaign have no eligible earlier verification. Each annual ledger contains 1,127 eligible pairs of prior launch and target date before accounting for individual gauges.",
+    "Truncating later launches and withholding recent measurements gave exactly the same corrections under zero, one and two days of reporting delay for all 117 starts."
+  ],
+  "limitations": [
+    "The nine Sacramento and Feather thermometers, 39 launch days in each of 2023, 2024 and 2026 and earlier spring threshold outcomes are known development data. No protected or new dates. Only the correction can be evaluated for reporting delays. The archived Sturgeon mean temperature forecast may use the latest gauge sample. Use original fixed standard time with 08 UTC day boundaries. This is a historical research comparison. No claims about issued performance, independent replication or fish survival.",
+    "The correction sees earlier prediction errors under a stated reporting delay. It uses archived predictions whose publication-time limitations still apply. Adjacent launches and weekly thermal outcomes overlap."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "The stationary temperature reading and previous prediction error describe different information. A single measured day can verify several earlier forecasts.",
+  "prediction": "The numerical guard excludes future observations from the correction. The underlying archival forecast is held fixed.",
+  "decision": "Keep the clock ledger and unchanged forecasts on launches with insufficient history.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heat_traces_20261229/clock-plan.md"
+    },
+    {
+      "label": "Missing warm weeks",
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md"
+    },
+    {
+      "label": "Archived temperature forecasts",
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md"
+    },
+    {
+      "label": "Feather channel accounting",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/audit-2023.json",
+      "label": "audit-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/audit-2024.json",
+      "label": "audit-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/audit-2026.json",
+      "label": "audit-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_source.py",
+      "label": "Input and calendar checks"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_methods.py",
+      "label": "Heat corrections and synthetic tests"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_model.py",
+      "label": "Forecast masking and scoring"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/ri_run.py",
+      "label": "Selection and evaluation"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/selection.json",
+      "label": "Frozen 2023 selection"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/transfer.json",
+      "label": "Later years and all alternatives"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heat_traces_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

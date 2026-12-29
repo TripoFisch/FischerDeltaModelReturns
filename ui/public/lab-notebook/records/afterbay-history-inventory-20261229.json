@@ -1,0 +1,108 @@
+{
+  "id": "afterbay-history-inventory-20261229",
+  "title": "Can we locate the historical thermometer in the Thermalito outlet channel?",
+  "date": "2026-12-29",
+  "phase": "Historical outlet thermometer",
+  "status": "completed",
+  "summary": "A historical thermometer measured the release channel itself downstream of Thermalito Afterbay Dam.",
+  "question": "Is there a direct observation of water released from the afterbay, distinct from both the reservoir and the receiving river?",
+  "method": [
+    "Use USGS annual station descriptions and, only if remaining within the approved joint 35-call quota, one dated daily-water-temperature query for 11406920 over 1987–89. If the quota permits, query the same station's discharge over the same dates. Preserve units, statistic, identity, quality, gaps and time conventions. Cross-check against reported daily thermal extrema. No retries. Stop on rate limits."
+  ],
+  "measured": [
+    "Require an unambiguous daily temperature quantity, compatible units and enough independent days to justify the comparison. Preserve missing values, applicable flags, and calendar versus water-year boundaries. No extrapolation to current operations or modification of production."
+  ],
+  "results": [
+    "USGS 11406920 lies 955 feet downstream of the dam in the outlet channel. All 1,096 days in 1987–89 have approved highs, lows and discharge. No daily mean temperature was returned.",
+    "The independent file check matches the published water-year maxima of 25.5°C on June 14, 1988 and 24.5°C on June 23–25, 1989. Both water-year minima match as well."
+  ],
+  "limitations": [
+    "Historical upper Feather outlet only. The original USGS water-year report describes station 11406920 on the outlet channel, separate from reservoir station 11406870 and the modern CDEC gauge below the confluence. Use water temperatures and, where available, discharge in calendar years 1987 through 1989 only. No use as a current forecast control. Three years of overlapping summer predictions do not establish modern release behavior or fish distribution.",
+    "The 1988 and 1989 annual high temperatures appeared in station reports viewed before the forecast comparison. The issue dates and actual recording latency are hypothetical. Forecasts and successive weeks overlap."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "This station samples one outgoing source before it joins the low-flow reach. It differs from reservoir and receiving-river locations.",
+  "prediction": "The files describe historical operating conditions and cannot supply a temperature for modern launches.",
+  "decision": "Retain the release observations as historical benchmarks with their source and timing limits.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_history_20261229/inventory-plan.md"
+    },
+    {
+      "label": "Outlet and release paths",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "label": "Modern heating errors",
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/sources.json",
+      "label": "Temperature and flow inventory"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/ah_source.py",
+      "label": "Source checks"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/ah_daily.py",
+      "label": "Daily extrema and thermal indices"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/reports.json",
+      "label": "Water-year comparison"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_history_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

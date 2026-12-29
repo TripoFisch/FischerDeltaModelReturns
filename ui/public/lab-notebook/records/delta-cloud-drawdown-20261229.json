@@ -1,0 +1,293 @@
+{
+  "id": "delta-cloud-drawdown-20261229",
+  "title": "Does contracting the side volume as stage falls remove the exposed-pocket failure?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Letting the pocket drain conserved the local water inventory but made the regional forecast worse.",
+  "question": "Two channel stores exceed all available water partway through November 2. A permanently wet storage assumption is invalid there.",
+  "method": [
+    "Do not repair the failed runs. Preserve the exact invalid case, clock, minimum, altered volume and branch. Score the original fixed pockets only where they are feasible. Keep a separate common mask and unchanged water. Test a new geometric rule whose occupied volume is a prelaunch scale times the wetted share, receding in proportion to present total water volume. Drain at the old pocket concentration and refill from the mobile concentration. Preserve water and salt on every event."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "The moving-volume version completed all six runs at 512.96 versus 433.93 µS/cm. It beat holding 74 times compared with 96 and lost every one of the 15 closer DSM2 comparisons.",
+    "The worst full-interval increase was about 570 µS/cm at Antioch on Nov 2. The no-pocket version recovered original and western arrays exactly."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. September 18 has already been used by earlier experiments. It is disjoint from the main six, with no matched DSM2 comparison supplied here."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Proportional draining fixes the negative-water defect. It does not make the proposed bank volume correct.",
+  "prediction": "Good mass accounting alone cannot independently validate residence time.",
+  "decision": "Reject this storage rule. Retain the dry-state regression check.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-drawdown-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "mechanism checks",
+      "path": "tools/validation/bay_reaches_20261229/mechanism-checks.md"
+    },
+    {
+      "label": "branch metrics",
+      "path": "tools/validation/bay_reaches_20261229/branch_metrics.py"
+    },
+    {
+      "label": "replacement",
+      "path": "tools/validation/bay_reaches_20261229/replacement.py"
+    },
+    {
+      "label": "delta cover rms",
+      "path": "tools/validation/bay_reaches_20261229/delta-cover-rms.csv"
+    },
+    {
+      "label": "delta shear",
+      "path": "tools/validation/bay_reaches_20261229/delta-shear.csv"
+    },
+    {
+      "label": "aug19 replacement",
+      "path": "tools/validation/bay_reaches_20261229/aug19-replacement.csv"
+    },
+    {
+      "label": "sep03 replacement",
+      "path": "tools/validation/bay_reaches_20261229/sep03-replacement.csv"
+    },
+    {
+      "label": "oct03 replacement",
+      "path": "tools/validation/bay_reaches_20261229/oct03-replacement.csv"
+    },
+    {
+      "label": "oct18 replacement",
+      "path": "tools/validation/bay_reaches_20261229/oct18-replacement.csv"
+    },
+    {
+      "label": "nov02 replacement",
+      "path": "tools/validation/bay_reaches_20261229/nov02-replacement.csv"
+    },
+    {
+      "label": "nov19 replacement",
+      "path": "tools/validation/bay_reaches_20261229/nov19-replacement.csv"
+    },
+    {
+      "label": "receding",
+      "path": "tools/validation/bay_reaches_20261229/receding.py"
+    },
+    {
+      "label": "exposed water",
+      "path": "tools/validation/bay_reaches_20261229/exposed-water.csv"
+    },
+    {
+      "label": "feasible pockets",
+      "path": "tools/validation/bay_reaches_20261229/feasible-pockets.csv"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "pocketsalt timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/pocketsalt-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/exposure-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/exposure-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/exposure-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/exposure-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/exposure-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/exposure-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/exposure-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/exposure-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/exposure-extended.csv"
+    },
+    {
+      "label": "exposure timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/exposure-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/reflood-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/reflood-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/reflood-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/reflood-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/reflood-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/reflood-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/reflood-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/reflood-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/reflood-extended.csv"
+    },
+    {
+      "label": "reflood timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/reflood-verification.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

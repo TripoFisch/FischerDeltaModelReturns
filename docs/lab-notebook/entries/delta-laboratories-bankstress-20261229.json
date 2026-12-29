@@ -1,0 +1,161 @@
+{
+  "id": "delta-laboratories-bankstress-20261229",
+  "title": "Can a bad conductivity probe change the ranking of two transport mechanisms?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Two of 46 correlated October checks changed which approach beat complete mixing.",
+  "question": "At a confluence, one battery of four meters feeds dozens of apparent comparisons. Resampling bins independently can greatly overstate agreement.",
+  "method": [
+    "Treat each probe and crossing as a block. Rebuild the 20 discharge bins and three tiers after excluding one logger, either traverse direction and perturbing logger gains by plus or minus 5% over a complete survey. Compare primary, half-strength and combined vertical-plane hypotheses with full and passive mixing and the two selected transit lengths. Use paired nominal bins and report loss of coverage, never treat a missing meter as zero. Compare median, worst rank and reversal count by day. Use no fitted sensor shift."
+  ],
+  "measured": [
+    "Use the surveyed hydraulic inputs and code checks from the Lyon comparison. The 20 bins are discharge coordinates. Treat plane geometry and travel as a rectangular approximation. Enforce scalar inventory and range, positive time, closed walls, tier averages and grid tests. Use direct observed EC at 25 °C. Report station-by-station RMS and depth and mean separately. Compare to the original complete-mixing and passive controls at the same bins. No field-derived fit. A failure at one survey prevents a universal transfer."
+  ],
+  "results": [
+    "Across two source conventions and 23 whole-block tests each, the half-strength 40% age distribution beat complete mixing in 46 of 46 March and May comparisons and 44 of 46 October comparisons. The no-spread half-strength arm won 37 of 46 in October.",
+    "The October matched count changed from as many as 341 bin-depth observations to 226 with restricted support. All six sections still contributed. The broad distribution beat the original vertical calculation in every stress for all three visits."
+  ],
+  "limitations": [
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations.",
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A persistent gain error changes many readings in one direction. The comparison cannot assign independent significance to individual bins.",
+  "prediction": "Where a probe is already omitted, its alternative stress settings duplicate earlier cases. No gain was applied to improve a fit.",
+  "decision": "Preserve section and probe support. Do not claim a universal improvement until an independent river test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-bankstress-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "residence",
+      "path": "tools/validation/bay_reaches_20261229/residence.md"
+    },
+    {
+      "label": "travel age",
+      "path": "tools/validation/bay_reaches_20261229/travel_age.py"
+    },
+    {
+      "label": "age robust",
+      "path": "tools/validation/bay_reaches_20261229/age-robust.csv"
+    },
+    {
+      "label": "age probes",
+      "path": "tools/validation/bay_reaches_20261229/age-probes.csv"
+    },
+    {
+      "label": "age comparison",
+      "path": "tools/validation/bay_reaches_20261229/age-comparison.csv"
+    },
+    {
+      "label": "age performance",
+      "path": "tools/validation/bay_reaches_20261229/age-performance.csv"
+    },
+    {
+      "label": "age 12 combined",
+      "path": "tools/validation/bay_reaches_20261229/age-12-combined.csv"
+    },
+    {
+      "label": "age 12 half",
+      "path": "tools/validation/bay_reaches_20261229/age-12-half.csv"
+    },
+    {
+      "label": "age 24 combined",
+      "path": "tools/validation/bay_reaches_20261229/age-24-combined.csv"
+    },
+    {
+      "label": "age 24 half",
+      "path": "tools/validation/bay_reaches_20261229/age-24-half.csv"
+    },
+    {
+      "label": "transit",
+      "path": "tools/validation/bay_reaches_20261229/transit.py"
+    },
+    {
+      "label": "sorting",
+      "path": "tools/validation/bay_reaches_20261229/sorting.py"
+    },
+    {
+      "label": "dispersed 12 25",
+      "path": "tools/validation/bay_reaches_20261229/dispersed-12-25.csv"
+    },
+    {
+      "label": "dispersed 12 100",
+      "path": "tools/validation/bay_reaches_20261229/dispersed-12-100.csv"
+    },
+    {
+      "label": "dispersed 24 25",
+      "path": "tools/validation/bay_reaches_20261229/dispersed-24-25.csv"
+    },
+    {
+      "label": "dispersed 24 100",
+      "path": "tools/validation/bay_reaches_20261229/dispersed-24-100.csv"
+    },
+    {
+      "label": "transit comparison",
+      "path": "tools/validation/bay_reaches_20261229/transit-comparison.csv"
+    },
+    {
+      "label": "transit performance",
+      "path": "tools/validation/bay_reaches_20261229/transit-performance.csv"
+    },
+    {
+      "label": "feedback",
+      "path": "tools/validation/bay_reaches_20261229/feedback.py"
+    },
+    {
+      "label": "feedback comparison",
+      "path": "tools/validation/bay_reaches_20261229/feedback-comparison.csv"
+    },
+    {
+      "label": "feedback performance",
+      "path": "tools/validation/bay_reaches_20261229/feedback-performance.csv"
+    },
+    {
+      "label": "quebec check",
+      "path": "tools/validation/bay_reaches_20261229/quebec-check.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

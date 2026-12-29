@@ -1,0 +1,209 @@
+{
+  "id": "delta-cloud-familycheck-20261229",
+  "title": "Could physical regime evidence and gauge protection help at different locations?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A correction to the gauge estimate could disguise major losses in the underlying marsh field.",
+  "question": "The marsh geometric change is unrelated to point-readout corrections. The two families may be complementary or cancel each other.",
+  "method": [
+    "Apply the same fixed point methods to baseline and independently chosen 45 m island hydraulic replays with and without a fixed seven-day correction. Include exact no-change identities. Compare all measured pairs against both controls under identical support and the existing DSM2 comparator. Preserve September and eight-gauge labels and exclude unrepresented gauges from independent claims. This is a stress test on known windows, no retuning or extra calibration."
+  ],
+  "measured": [
+    "Freeze all formulae and eligibility rules before computing paired results. Require at least 126 of 168 preceding hourly slots and a recent reading, then at least 24 paired target readings. Show week two, day 14 and seven original veto periods. For candidate transfer require improved mean and median, no loss in held-reading or standard DSM2 wins and no station-period more than 5% worse. Evaluate the eight omitted gauges separately and only use their own earlier history in a clearly identified point-product comparator."
+  ],
+  "results": [
+    "Combining the weekly island run with the previous short-lived correction produced 414.85 µS/cm with 197 of 233 improvements, 98 held-reading wins and 16 of 21 wider DSM2 wins. One full-period loss still exceeded 5%.",
+    "Leaving the local correction active longer produced 395.84 and 121 wins over holding. It also produced 20 full-period losses over 5%. The same predictor with zero correction reproduced the field."
+  ],
+  "limitations": [
+    "This predicts what the sensor may read. The water, temperature, salt mass and station-independent maps are untouched. The conditional model uses later field boundary values. The cadence and availability of earlier observations are reconstructed. Seeing the same six cases repeatedly is development, not blind validation.",
+    "This predicts what the sensor may read. The water, temperature, salt mass and station-independent maps are untouched. The conditional model uses later field boundary values. The cadence and availability of earlier observations are reconstructed. Seeing the same six cases repeatedly is development, not blind validation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A readout does not change the inventory, marsh current or channel salt supply.",
+  "prediction": "These comparisons use each supported meter's own earlier measurements. The extra September control does not have the mesh.",
+  "decision": "Keep these as diagnostic forecasts. Reject compensation for a hydraulic miss at the readout.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-familycheck-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "mechanism checks",
+      "path": "tools/validation/bay_reaches_20261229/mechanism-checks.md"
+    },
+    {
+      "label": "branch metrics",
+      "path": "tools/validation/bay_reaches_20261229/branch_metrics.py"
+    },
+    {
+      "label": "variant",
+      "path": "tools/validation/bay_reaches_20261229/variant.py"
+    },
+    {
+      "label": "variant competition",
+      "path": "tools/validation/bay_reaches_20261229/variant-competition.csv"
+    },
+    {
+      "label": "variant errors",
+      "path": "tools/validation/bay_reaches_20261229/variant-errors.csv"
+    },
+    {
+      "label": "variant extra",
+      "path": "tools/validation/bay_reaches_20261229/variant-extra.csv"
+    },
+    {
+      "label": "variant extra",
+      "path": "tools/validation/bay_reaches_20261229/variant-extra.json"
+    },
+    {
+      "label": "variant freeze",
+      "path": "tools/validation/bay_reaches_20261229/variant-freeze.json"
+    },
+    {
+      "label": "variant skill",
+      "path": "tools/validation/bay_reaches_20261229/variant-skill.json"
+    },
+    {
+      "label": "variant summary",
+      "path": "tools/validation/bay_reaches_20261229/variant-summary.csv"
+    },
+    {
+      "label": "protect",
+      "path": "tools/validation/bay_reaches_20261229/protect.py"
+    },
+    {
+      "label": "september",
+      "path": "tools/validation/bay_reaches_20261229/september.py"
+    },
+    {
+      "label": "guardsep",
+      "path": "tools/validation/bay_reaches_20261229/guardsep.py"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "bankturn timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/bankturn-verification.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

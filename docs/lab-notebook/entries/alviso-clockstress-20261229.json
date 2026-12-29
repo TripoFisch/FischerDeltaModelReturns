@@ -1,0 +1,115 @@
+{
+  "id": "alviso-clockstress-20261229",
+  "title": "Do meter clocks or gaps decide the temperature comparison?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Shifting a thermal forecast by a quarter hour or losing the latest three inputs left the local improvement intact. The conductance conclusion was much more sensitive to the last reading.",
+  "question": "Which temperature and conductance results survive stricter launch clocks, instrument filters and held-out selection?",
+  "method": [
+    "Use every plan for this station set unchanged. The primary bins align ±90 seconds to the 15 minute grid. Fit and score actual UTC seconds separately, then widen to ±450 seconds. Also displace the projected cycle and weather by ±15 minutes, never using observations from the issue as training. Clamp a displaced weather response at the final or initial supported time. For a late-report test, remove the last three nominal readings before fitting, retaining the one-hour maximum age. Test the two quality masks separately.",
+    "To avoid using a future observation in a launch, exclude any training observation with recorded time at or after the issue. Require actual scoring timestamps to lie within the 14-day half-open target. A clock shift is a diagnostic on the forecast only, never a reassignment of a reported time. At each site count support before and after every rule. Reject a full comparison on partial issue sets. Require at least 80% of the preceding 24 hours to support a day-based control.",
+    "Use matched RMSE on all pooled 15-minute observations, site and issue RMSE and days 8–14. Also report upper observed decile errors, 24°C degree-hours, and forecast warming and cooling bias where modeled air anomaly is signed. Compare only on equal masks. Hold out all 2017 field strengths until committing 2016 choices. Freeze the lowest eligible development RMSE, keep the lowest ineligible method only as a labeled exploratory contrast if none pass. No reselection on later data."
+  ],
+  "measured": [
+    "A missing full test leaves that robustness question unanswered. Loss to either primary control or failure of the pooled criterion under a supported stress counts against robustness. Do not transfer any result to operation."
+  ],
+  "results": [
+    "For temperature, actual sample times and the wider bin rule both gave 0.848483°C for the local fit. Shifting its clock a quarter hour earlier or later gave 0.848 and 0.852°C.",
+    "Removing the last three observations changed temperature RMSE to 0.849°C versus 1.491°C for the last available reading. The gain over the preceding day’s mean remained 18.6%. Inclusive flags and spike removal did not change the primary temperature result.",
+    "In the sole feeder conductance case, that delayed cutoff reversed the ordering between the direct mixed fit and holding last. The two flagged target jumps did not explain the large miss."
+  ],
+  "limitations": [
+    "Clocks here describe reading times. No archival timestamp establishes what USGS had published when the model would have run.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The time support is adequate for testing local cycles. The data cannot verify what had reached a live system by a particular minute.",
+  "prediction": "The temperature comparison survives the tested clocks and reporting delays. Conductance has too little late support and depends on the starting value.",
+  "decision": "Carry the thermometer method into a different season with the same clocks. Preserve the reversals for the conductance test.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Carry the thermometer method into a different season with the same clocks. Preserve the reversals for the conductance test."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_alviso_20261229/alviso-clockstress-plan.md"
+    },
+    {
+      "label": "Aerial context",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Model coverage at the pond complex",
+      "path": "tools/validation/bay_berms_20261229/ownership.json"
+    },
+    {
+      "label": "Historical water-control map receipt",
+      "path": "tools/validation/bay_berms_20261229/receipt-diagram.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "trial.py",
+      "path": "tools/validation/bay_alviso_20261229/trial.py"
+    },
+    {
+      "label": "retry.py",
+      "path": "tools/validation/bay_alviso_20261229/retry.py"
+    },
+    {
+      "label": "development.json",
+      "path": "tools/validation/bay_alviso_20261229/development.json"
+    },
+    {
+      "label": "development.sha256",
+      "path": "tools/validation/bay_alviso_20261229/development.sha256"
+    },
+    {
+      "label": "repair.sha256",
+      "path": "tools/validation/bay_alviso_20261229/repair.sha256"
+    },
+    {
+      "label": "transfer.json",
+      "path": "tools/validation/bay_alviso_20261229/transfer.json"
+    },
+    {
+      "label": "transfer.sha256",
+      "path": "tools/validation/bay_alviso_20261229/transfer.sha256"
+    },
+    {
+      "label": "audit.json",
+      "path": "tools/validation/bay_alviso_20261229/audit.json"
+    },
+    {
+      "label": "clock.json",
+      "path": "tools/validation/bay_alviso_20261229/clock.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_alviso_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_alviso_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_alviso_20261229/checks.txt"
+    }
+  ]
+}

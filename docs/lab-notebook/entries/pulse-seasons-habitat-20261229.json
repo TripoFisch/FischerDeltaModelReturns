@@ -1,0 +1,152 @@
+{
+  "id": "pulse-seasons-habitat-20261229",
+  "title": "How do late summer and autumn temperatures affect the existing thermal windows?",
+  "date": "2026-12-29",
+  "phase": "Thermal pulse season transfer",
+  "status": "completed",
+  "summary": "Lower daily errors can still miss additional thermal excursions or create false calls.",
+  "question": "Do improvements in daily error preserve observed exposure and duration?",
+  "method": [
+    "Use the established 9–24°C and 11.9–21.9°C inclusive daily temperature windows with matched predictions. Keep the two excursion directions separate, counts of misses, false calls, distinct dates, first and second weeks of complete readings, event count error and apparent event frequency. Repeat after removing a 0.5°C band around the two boundaries. Preserve empty classes."
+  ],
+  "measured": [
+    "Neither thermal window may add misses or false alarms versus the original estimate or either persistence control. Require lower weekly exposure count error in both weeks with actual observed events. No claim about where fish were or what water conditions are safe."
+  ],
+  "results": [
+    "For temperatures outside 11.9–21.9°C, Feather misses fall from 108 to 91 in 2026 while false alarms increase from 59 to 69. On the Sacramento misses rise from 121 to 123 and false calls decline from 150 to 138.",
+    "The wider 9–24°C range has only four measured excursion dates, all Sacramento in 2023. The primary pulse, baseline and both persistence controls miss all 40 overlapping forecasts for them."
+  ],
+  "limitations": [
+    "Earlier spring and July findings motivated this transfer. Fall and late summer were previously used to test other models in the upper watershed. The pulse forecasts for August 1 through November 19 have not been scored in this study. Fit only on 2021 and 2022 temperature records, then apply unchanged to 2023, 2024 and 2026. Strictly no 2025, later data collection, withheld USGS, forecasts or production changes. The regional weather is archived forecast forcing. Gauge publication times remain unknown.",
+    "Overlapping day and issue counts are larger than the number of distinct events. Gauge delivery times are unknown. The baseline seasonal model has already been assessed on these calendars."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "Thermal excursion counts depend on which side of a boundary a daily average falls. They do not identify whether fish were present.",
+  "prediction": "Errors stay too uneven across rivers and thresholds for a warning change.",
+  "decision": "Retain the daily improvements separately. Require measured event discrimination before adopting alerts.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pulse_seasons_20261229/habitat-plan.md"
+    },
+    {
+      "label": "Earlier warm-weather lead",
+      "path": "tools/validation/bay_heat_memory_20261229/README.md"
+    },
+    {
+      "label": "Seasonal baseline and inputs",
+      "path": "tools/validation/bay_thermal_source_20261229/README.md"
+    },
+    {
+      "label": "Exposure score definitions",
+      "path": "tools/validation/bay_thermal_source_20261229/exposure-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_event.py",
+      "label": "Thermal excursion definitions"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/windows-2023.json",
+      "label": "windows-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/windows-2024.json",
+      "label": "windows-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/windows-2026.json",
+      "label": "windows-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_source.py",
+      "label": "Dependencies and input seals"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_fit.py",
+      "label": "Earlier seasonal calibration"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_model.py",
+      "label": "Projection and support checks"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_run.py",
+      "label": "Calendar replay"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/cp_score.py",
+      "label": "Station and block scores"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/response.json",
+      "label": "2021 and 2022 coefficients"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/overlap.json",
+      "label": "Matched earlier forecasts"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/scores-2026.json",
+      "label": "scores-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pulse_seasons_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

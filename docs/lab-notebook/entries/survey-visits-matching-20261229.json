@@ -1,0 +1,124 @@
+{
+  "id": "survey-visits-matching-20261229",
+  "title": "Can the same field visit include more than one actual discharge?",
+  "date": "2026-12-29",
+  "phase": "USGS visit-level accounting",
+  "status": "completed",
+  "summary": "Every measured channel group links to one field discharge by station, visit and exact time.",
+  "question": "Are the visit code, station, measured time and published measurement number interchangeable?",
+  "method": [
+    "Keep all channel features and group only by station, visit, measurement number and exact time. Compare to physical field readings by station, visit and timestamp without using the measured value. Report exact unique links, multiply eligible ties, lost visit matches, and no time support. Test a one-to-one nearest alternate at 15 minutes and 60 minutes in the same visit only. Preserve ties. Apply the same linkage to stage."
+  ],
+  "measured": [
+    "No missing counterpart, time ambiguity, private field, mixed units, shared visit or postdated revision can be assumed to add independent support. Preserve every conflicting record and separate summaries by station and visit. Require a unique matched station, field visit and exact time for the primary comparison. Allow one-to-one same-visit tolerance checks separately. No change to production without fresh physical evidence."
+  ],
+  "results": [
+    "The 1,623 channel visits contain 2,036 discharge groups. Some visits include as many as 16 discharge measurements. All groups link exactly, including the 21 with several channels.",
+    "Height links exist for 1,965 groups. Sixty-eight lack a corresponding visit height. Three have only a height closer to another measure. Expanding time tolerance to 15 or 60 minutes recovers none."
+  ],
+  "limitations": [
+    "Start from 2,066 previously archived USGS channel components at 30 stations with data for 2017–24. Query companion public field measurements only at these stations and only for the same eight years. Never open 2025, newer visits or reserved continuous gauges. Respect the shared anonymous request schedule and stop on rate limits. Distinguish direct channel readings, rating-derived quantities and dependent agency summaries. Keep raw responses private. No model or store edits.",
+    "The agency's river total may come from the same measured components and the field record can be revised. Supplied discharge and stage test the shape relations only. The operating store, model and forecasts remain unchanged."
+  ],
+  "reproduction": [
+    "Use the offline replay in reproduce.md with both original input sets, then compare every regenerated file with evaluated.json."
+  ],
+  "physics": "Water levels and discharge can change during a visit. Requiring independent identifiers and measured time prevents one reading from representing the entire visit.",
+  "prediction": "This establishes an observation linkage for a geometry diagnosis. It cannot establish tomorrow's discharge.",
+  "decision": "Retain exact clock matching and carry unmatched height readings separately.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_visits_20261229/matching-plan.md"
+    },
+    {
+      "label": "Earlier field identity audit",
+      "path": "tools/validation/bay_survey_identity_20261229/README.md"
+    },
+    {
+      "label": "Original channel survey records",
+      "path": "tools/validation/bay_channel_surveys_20261229/sources.json"
+    },
+    {
+      "label": "Station-based shape law",
+      "path": "python/fdmr_plugins/river_routing/fields.py"
+    },
+    {
+      "label": "Live USGS decoder",
+      "path": "python/fdmr_adapters/usgs.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_records.py",
+      "label": "Component identity tests"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_match.py",
+      "label": "Linkage rules"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/matching.json",
+      "label": "matching.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/analysis-lock.json",
+      "label": "Comparison scripts as registered"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/environment.json",
+      "label": "Research environment"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_lock.py",
+      "label": "Input selection"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_control.py",
+      "label": "Analysis seal and inventory"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_sources.py",
+      "label": "Field source checks"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/sources.json",
+      "label": "Station requests"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    }
+  ]
+}

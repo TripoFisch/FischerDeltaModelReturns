@@ -1,0 +1,132 @@
+{
+  "id": "sensor-pulses-between-20261229",
+  "title": "What does sampling 96 times a day change about the measured high?",
+  "date": "2026-12-29",
+  "phase": "Quarter-hour water temperatures",
+  "status": "completed",
+  "summary": "Measuring four times an hour raised the mean observed daily high by about 0.014°C in both later summers.",
+  "question": "Are afternoon heat pulses missed even when every top-of-hour reading exists?",
+  "method": [
+    "On days with every quarter-hour sample compare the continuous sequence maximum and hourly-subsampled high, mean, pulse duration and maximum time, by month and station. Require complete days for the primary result. Check the effect on the seven-day mean of maxima and the 68°F spring temperature index at Thermalito. Contrast dates when the daily high occurs exactly on the hour with other days."
+  ],
+  "measured": [
+    "Preserve the complete hourly comparison. Require unambiguous station, units, sample time and cross-feed agreement before treating a coincident event reading as direct support. No substitutions at unmeasured times. Report all lost sites, excluded cases, timing alternatives and shared outages. No operational change or scoring claim against an independently issued competitor."
+  ],
+  "results": [
+    "Among 307 complete days in 2024, 240 had exactly the same high at hourly sampling. The largest missed peak was 0.278°C. In 2026, 222 of 283 daily highs agreed, with the largest miss 0.222°C.",
+    "In 2024 below Thermalito, five of 19 complete early target weeks exceeded 20°C in the dense data, against four if sampled hourly. In 2026 six of eleven exceeded it either way."
+  ],
+  "limitations": [
+    "Use only previously studied late-May through July dates and public California Water Data records in 2023, 2024 and 2026. No 2025. The earlier hourly forecasts and gauge records are immutable. New subhourly comparisons are sensitivity checks with 2023 choice and separately sealed 2024 and 2026 checks. Both feeds can be derived from one sensor. Original publication times and fish presence are unknown.",
+    "These are overlapping retrospective forecasts with earlier water observations and weather inputs. The thermometer can miss short pulses or sample only one bank. Repeated publication of a reading cannot validate instrument accuracy."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public and follow reproduce.md to replay the archive. The source clarification is preserved in lineage.json alongside the original acquisition plan."
+  ],
+  "physics": "A brief temperature pulse can sit between hourly samples. A small increase can change a classification near the threshold.",
+  "prediction": "Additional sampling changed some recorded highs but did not resolve the large forecast misses.",
+  "decision": "Keep a separate quarter-hour diagnostic and retain the original weekly benchmark.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_sensor_pulses_20261229/between-plan.md"
+    },
+    {
+      "label": "Earlier forecast archive",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier full-week measurements",
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md"
+    },
+    {
+      "label": "Previous empirical gap choices",
+      "path": "tools/validation/bay_thermal_gaps_20261229/gap-choice.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_measure.py",
+      "label": "Temperature and outage analysis"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2023.json",
+      "label": "measured-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2024.json",
+      "label": "measured-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2026.json",
+      "label": "measured-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/selection.md",
+      "label": "Forecast alternatives"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/lineage.json",
+      "label": "Original feed and station histories"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_source.py",
+      "label": "qs_source.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_lineage.py",
+      "label": "qs_lineage.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_assemble.py",
+      "label": "qs_assemble.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

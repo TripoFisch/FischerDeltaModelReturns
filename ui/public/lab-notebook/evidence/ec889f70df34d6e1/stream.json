@@ -1,0 +1,609 @@
+{
+  "identity": "b8ac696027fb96556dd38871f4416ae853b2fffb3cea6053159afd805c612a15",
+  "synthetic": {
+    "velocity_uniform": {
+      "normal_jump_change": 0.0,
+      "local_only_normal_jump": 0.0,
+      "neighbor_flux_change": 0.0,
+      "max_numerical_flux_change": 0.0,
+      "max_exact_product_change": 0.0,
+      "max_divergence_integral": 0.0,
+      "max_water_imbalance_change_m3s": 0.0,
+      "max_speed": 1.0,
+      "old_speed": 1.0
+    },
+    "velocity_sloping": {
+      "normal_jump_change": 8.881784197001252e-16,
+      "local_only_normal_jump": 8.881784197001252e-16,
+      "neighbor_flux_change": 1.7763568394002505e-15,
+      "max_numerical_flux_change": 1.7763568394002505e-15,
+      "max_exact_product_change": 8.0,
+      "max_divergence_integral": 5.551115123125783e-16,
+      "max_water_imbalance_change_m3s": 7.999999999999998,
+      "max_speed": 4.123105625617661,
+      "old_speed": 4.0
+    },
+    "transport_uniform": {
+      "normal_jump_change": 0.0,
+      "local_only_normal_jump": 0.0,
+      "neighbor_flux_change": 0.0,
+      "max_numerical_flux_change": 0.0,
+      "max_exact_product_change": 0.0,
+      "max_divergence_integral": 0.0,
+      "max_water_imbalance_change_m3s": 0.0,
+      "max_speed": 1.0,
+      "old_speed": 1.0
+    },
+    "transport_sloping": {
+      "normal_jump_change": 8.881784197001252e-16,
+      "local_only_normal_jump": 4.8,
+      "neighbor_flux_change": 3.552713678800501e-15,
+      "max_numerical_flux_change": 3.552713678800501e-15,
+      "max_exact_product_change": 8.0,
+      "max_divergence_integral": 2.220446049250313e-15,
+      "max_water_imbalance_change_m3s": 2.6645352591003757e-15,
+      "max_speed": 10.85254706406647,
+      "old_speed": 4.0
+    }
+  },
+  "meshes": {
+    "original": {
+      "velocity": {
+        "contacts": {
+          "442_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.2564614024768161e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9984549698641045,
+              0.9991841294549177,
+              1.0061606961941365
+            ]
+          },
+          "442_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 3.412448307926752e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9967232937073899,
+              0.998916662207401,
+              0.9990381574442957
+            ]
+          },
+          "464_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 2.8438755848014807e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9747488261460212,
+              0.9983900030134575,
+              1.1394008249457028
+            ]
+          },
+          "464_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 4.113795563642775e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9941257890490501,
+              0.9964449281056739,
+              0.9981955440010839
+            ]
+          },
+          "528_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.156639285682104e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9882062541280112,
+              0.9950970633842796,
+              0.9953971258458287
+            ]
+          },
+          "528_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.8738278185992385e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9869423395379335,
+              0.9965496116441772,
+              1.005289504042885
+            ]
+          }
+        },
+        "peak": {
+          "normal_jump_change": 1.1226575225009583e-12,
+          "local_only_normal_jump": 1.1226575225009583e-12,
+          "neighbor_flux_change": 1.2954615158378147e-10,
+          "max_numerical_flux_change": 1.3145040611561853e-10,
+          "max_exact_product_change": 25.003917804686296,
+          "max_divergence_integral": 1.976749781652644e-11,
+          "max_water_imbalance_change_m3s": 25.003917804745043,
+          "max_speed": 0.7397456817872035,
+          "old_speed": 0.7906294873034297
+        },
+        "peak_speed_ratio": 1.0,
+        "wrong_launch": 0,
+        "wrong_middle": 0,
+        "flux_failures": 0,
+        "passes_algebra": false
+      },
+      "transport": {
+        "contacts": {
+          "442_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.256461408161158e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.0053787191498356,
+              1.0071429489065318,
+              1.0242111873634983
+            ]
+          },
+          "442_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 3.4124483363484615e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9978399056146569,
+              0.9999988353958406,
+              1.0001184227880267
+            ]
+          },
+          "464_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 2.8438755887982836e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.1462662366165202,
+              1.2282942532541623,
+              1.718003585357581
+            ]
+          },
+          "464_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 4.113795565641176e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.0150477500017026,
+              1.0415407070035188,
+              1.1150640873402122
+            ]
+          },
+          "528_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.1566392970507877e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.5504897710381234,
+              1.5637078062173169,
+              1.5642867046466467
+            ]
+          },
+          "528_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.8738278185992385e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.130371423421131,
+              1.1401602181924522,
+              1.1509206023494234
+            ]
+          }
+        },
+        "peak": {
+          "normal_jump_change": 1.2712053631958042e-12,
+          "local_only_normal_jump": 1.4342978659987011,
+          "neighbor_flux_change": 9.555378710501827e-11,
+          "max_numerical_flux_change": 9.555378710501827e-11,
+          "max_exact_product_change": 97.35330269620727,
+          "max_divergence_integral": 5.719631654524027e-11,
+          "max_water_imbalance_change_m3s": 5.716316309190006e-11,
+          "max_speed": 1.226153899838529,
+          "old_speed": 0.7906294873034297
+        },
+        "peak_speed_ratio": 1.0749245427926273,
+        "wrong_launch": 0,
+        "wrong_middle": 0,
+        "flux_failures": 0,
+        "passes_algebra": true
+      }
+    },
+    "full": {
+      "velocity": {
+        "contacts": {
+          "442_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 9.201718000895198e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.995279266229286,
+              0.9995195252941489,
+              1.0410575812145544
+            ]
+          },
+          "442_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 3.2131157468029414e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9946857094311783,
+              0.9964671914308755,
+              0.9965659489488731
+            ]
+          },
+          "464_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 3.6214951339985646e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9747167201102972,
+              0.9983958738659713,
+              1.139602195972635
+            ]
+          },
+          "464_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 2.6742267928980823e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9937242344051579,
+              0.9964555180541081,
+              0.9984533421586804
+            ]
+          },
+          "528_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.3142506247731944e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9882064391246665,
+              0.995097062118277,
+              0.9953971397907384
+            ]
+          },
+          "528_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.795974219476193e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9869423267103311,
+              0.9965496259787326,
+              1.0052892398404016
+            ]
+          }
+        },
+        "peak": {
+          "normal_jump_change": 1.8394175071989594e-12,
+          "local_only_normal_jump": 1.8394175071989594e-12,
+          "neighbor_flux_change": 2.2293988877208903e-10,
+          "max_numerical_flux_change": 2.460183168295771e-10,
+          "max_exact_product_change": 25.003980984303553,
+          "max_divergence_integral": 8.79890692007691e-11,
+          "max_water_imbalance_change_m3s": 25.003980984179435,
+          "max_speed": 0.8246614123099479,
+          "old_speed": 0.7906300850076682
+        },
+        "peak_speed_ratio": 1.0,
+        "wrong_launch": 0,
+        "wrong_middle": 0,
+        "flux_failures": 0,
+        "passes_algebra": false
+      },
+      "transport": {
+        "contacts": {
+          "442_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 9.201718029316908e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9912045940450683,
+              0.9970878008204762,
+              1.0547204769848628
+            ]
+          },
+          "442_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 3.2131156899595226e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.0000022445084802,
+              1.0018288780740237,
+              1.001930137859229
+            ]
+          },
+          "464_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 3.6214951300017617e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.1461930714420583,
+              1.2283078550325714,
+              1.7184750411000276
+            ]
+          },
+          "464_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 2.6742268022239557e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.0152531979068402,
+              1.0415437506768268,
+              1.1146220204959794
+            ]
+          },
+          "528_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.3142506304575363e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.5504901371763928,
+              1.5637078056343678,
+              1.5642867251803685
+            ]
+          },
+          "528_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.795974219476193e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.130371120711828,
+              1.1401602346162614,
+              1.1509205865369803
+            ]
+          }
+        },
+        "peak": {
+          "normal_jump_change": 1.8407497748285095e-12,
+          "local_only_normal_jump": 1.0620335948823012,
+          "neighbor_flux_change": 1.7701040633255616e-10,
+          "max_numerical_flux_change": 1.7701040633255616e-10,
+          "max_exact_product_change": 33.26804190613231,
+          "max_divergence_integral": 3.1489482706240117e-10,
+          "max_water_imbalance_change_m3s": 3.14884118779446e-10,
+          "max_speed": 1.2262874420067538,
+          "old_speed": 0.7906300850076682
+        },
+        "peak_speed_ratio": 1.055410285631007,
+        "wrong_launch": 0,
+        "wrong_middle": 0,
+        "flux_failures": 0,
+        "passes_algebra": true
+      }
+    },
+    "sleeve": {
+      "velocity": {
+        "contacts": {
+          "442_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 9.284229406603117e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9949896695843031,
+              0.9996317768249681,
+              1.0450906249739946
+            ]
+          },
+          "442_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 4.201060306741056e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.993286887298451,
+              0.9962404694565203,
+              0.9964039171220425
+            ]
+          },
+          "464_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 2.397235631335093e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9747172721465532,
+              0.9983957460345777,
+              1.1396046388181036
+            ]
+          },
+          "464_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 4.519386381574009e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9937318770620427,
+              0.9964551584921283,
+              0.9984478401961873
+            ]
+          },
+          "528_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.4225610016183055e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9882064323596398,
+              0.9950971007708806,
+              0.9953971127064493
+            ]
+          },
+          "528_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.795974219476193e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9869423381523342,
+              0.9965496018679331,
+              1.0052894612517862
+            ]
+          }
+        },
+        "peak": {
+          "normal_jump_change": 1.9313439736379223e-12,
+          "local_only_normal_jump": 1.9313439736379223e-12,
+          "neighbor_flux_change": 2.340811988688074e-10,
+          "max_numerical_flux_change": 2.582964953035116e-10,
+          "max_exact_product_change": 25.00398230813505,
+          "max_divergence_integral": 9.237021941257876e-11,
+          "max_water_imbalance_change_m3s": 25.00398230801096,
+          "max_speed": 0.8662441191241795,
+          "old_speed": 0.8023561809538545
+        },
+        "peak_speed_ratio": 1.0,
+        "wrong_launch": 0,
+        "wrong_middle": 0,
+        "flux_failures": 0,
+        "passes_algebra": false
+      },
+      "transport": {
+        "contacts": {
+          "442_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 9.284229392392263e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9908037590714509,
+              0.9972446908626825,
+              1.0603193837557996
+            ]
+          },
+          "442_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 4.20106034937362e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              0.9986309611155076,
+              1.001614225551379,
+              1.0017793157831731
+            ]
+          },
+          "464_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 2.3972356242296655e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.1461942238029796,
+              1.228307531263222,
+              1.7184751569809202
+            ]
+          },
+          "464_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 4.5193863620340835e-06,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.0152477021876307,
+              1.0415435595378861,
+              1.1146304607272262
+            ]
+          },
+          "528_0": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.4225609959339636e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.5504901237828455,
+              1.5637078663950368,
+              1.5642866826837698
+            ]
+          },
+          "528_1": {
+            "supported": 25,
+            "wrong_launch": 0,
+            "wrong_middle": 0,
+            "worst_target_delta": 1.795974225160535e-05,
+            "flux_failures": 0,
+            "launch_ratio": [
+              1.1303713743939199,
+              1.140160206991313,
+              1.1509205996466563
+            ]
+          }
+        },
+        "peak": {
+          "normal_jump_change": 1.9322321520576224e-12,
+          "local_only_normal_jump": 1.1100899344937045,
+          "neighbor_flux_change": 1.858779796748422e-10,
+          "max_numerical_flux_change": 1.858779796748422e-10,
+          "max_exact_product_change": 33.268041589152915,
+          "max_divergence_integral": 3.306767388597338e-10,
+          "max_water_imbalance_change_m3s": 3.3080027606047224e-10,
+          "max_speed": 1.2435972875488608,
+          "old_speed": 0.8023561809538545
+        },
+        "peak_speed_ratio": 1.0,
+        "wrong_launch": 0,
+        "wrong_middle": 0,
+        "flux_failures": 0,
+        "passes_algebra": true
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "delta-laboratories-momentum-20261229",
+  "title": "Can the Li et al. measured bank velocity distinguish a junction momentum balance from uniform downstream mixing?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Two flow lanes with shared pressure nearly matched the fine grid for speed and missed the cross-channel flow.",
+  "question": "A branch with a smaller axial component should carry less axial momentum even if its volumetric proportion is known.",
+  "method": [
+    "Without a grid, use a two-stream control with x momenta from the reported approach velocities, a common pressure adjustment and parallel streamtubes conserving volume through the measured downstream cross-section. Test persistence of the initial squared-speed contrast, a frictional decay from a shared roughness and a rapid pressure equalization limit. Report the performance of the alternative and the native solver versus the mixed section by physical reach, with occupancy masks fixed. Do not claim a depth-mean result where vertical support is partial."
+  ],
+  "measured": [
+    "Use only verified input units and known upstream boundaries. Check conservation and the null before comparing to independent observations. No downstream fit, no Delta claims from the analogue, no tuning a dispersion coefficient to reach a score. Require agreement on both mean and shape, with sensitivity to bed, bank, datum, density and station support. No code promotion without the full regional gates."
+  ],
+  "results": [
+    "Uniform, independent and frictional comparisons gave vector RMS of 0.06591, about 0.056 and 0.05231 m/s in the downstream band. The frictional estimate improved the longitudinal component to about 0.045 m/s.",
+    "Transverse RMS remained 0.02648 m/s across the three simple controls. Their predicted transverse component is zero."
+  ],
+  "limitations": [
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git.",
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Axial momentum memory is helpful but cannot stand in for lateral deflection.",
+  "prediction": "The simple closure lacks the observed bend velocity and has limited vertical support.",
+  "decision": "Retain the frictional pair as a demanding low-cost comparator for resolved forks.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-momentum-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume_support.py"
+    },
+    {
+      "label": "flume support",
+      "path": "tools/validation/bay_reaches_20261229/flume-support.csv"
+    },
+    {
+      "label": "flume observation",
+      "path": "tools/validation/bay_reaches_20261229/flume-observation.csv"
+    },
+    {
+      "label": "rounded",
+      "path": "tools/validation/bay_reaches_20261229/rounded.py"
+    },
+    {
+      "label": "rounded",
+      "path": "tools/validation/bay_reaches_20261229/rounded.rs.txt"
+    },
+    {
+      "label": "rounded locked",
+      "path": "tools/validation/bay_reaches_20261229/rounded-locked.sha256"
+    },
+    {
+      "label": "flume score",
+      "path": "tools/validation/bay_reaches_20261229/flume_score.py"
+    },
+    {
+      "label": "flume velocity",
+      "path": "tools/validation/bay_reaches_20261229/flume-velocity.csv"
+    },
+    {
+      "label": "flume paired",
+      "path": "tools/validation/bay_reaches_20261229/flume-paired.csv"
+    },
+    {
+      "label": "lig 1 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-survey.json"
+    },
+    {
+      "label": "lig 1 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-dry.json"
+    },
+    {
+      "label": "lig 1 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-1-repeat.json"
+    },
+    {
+      "label": "lig 2 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-survey.json"
+    },
+    {
+      "label": "lig 2 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-dry.json"
+    },
+    {
+      "label": "lig 2 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-2-repeat.json"
+    },
+    {
+      "label": "lig 4 survey",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-survey.json"
+    },
+    {
+      "label": "lig 4 dry",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-dry.json"
+    },
+    {
+      "label": "lig 4 repeat",
+      "path": "tools/validation/bay_reaches_20261229/lig-4-repeat.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

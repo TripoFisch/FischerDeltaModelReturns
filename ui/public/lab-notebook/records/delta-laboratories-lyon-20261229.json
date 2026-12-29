@@ -1,0 +1,117 @@
+{
+  "id": "delta-laboratories-lyon-20261229",
+  "title": "How much conductivity contrast survives the first few widths after a real confluence?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "About half of the original difference between the rivers was still visible across the channel after eleven widths in spring.",
+  "question": "The distance over which a point sensor sees a tributary may differ from the distance over which total water and salt are already conserved.",
+  "method": [
+    "Map the three French field campaigns to distance in channel widths when metadata support it. Check unmodified conductivity versus temperature correction, alignment of return transects and vertical ranges. Report per-survey transverse dispersion, bank-to-bank and vertical structure and remaining normalized variation relative to upstream or the first valid transect. Split by depth and crossing, with whole-transect and robust bounds."
+  ],
+  "measured": [
+    "Use only verified input units and known upstream boundaries. Check conservation and the null before comparing to independent observations. No downstream fit, no Delta claims from the analogue, no tuning a dispersion coefficient to reach a score. Require agreement on both mean and shape, with sensitivity to bed, bank, datum, density and station support. No code promotion without the full regional gates."
+  ],
+  "results": [
+    "West minus east at 3 km was 62.72 of 120 µS/cm in March and 135.79 of 265 in May. The same ratio was only 0.11 in October.",
+    "October bottom minus top was 243.07 µS/cm at 200 m and 257.50 at 1,600 m. A reversal in the bank readings did not mean homogeneous water."
+  ],
+  "limitations": [
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git.",
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Mixing needs both a vertical and a horizontal check. Surface agreement alone can miss separate currents.",
+  "prediction": "The far October return crossing differs considerably from the outward one. These are survey snapshots.",
+  "decision": "Carry both directions and three depth intervals in the point observation tests.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-lyon-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "lyon",
+      "path": "tools/validation/bay_reaches_20261229/lyon.py"
+    },
+    {
+      "label": "lyon bands",
+      "path": "tools/validation/bay_reaches_20261229/lyon_bands.py"
+    },
+    {
+      "label": "lyon crossings",
+      "path": "tools/validation/bay_reaches_20261229/lyon-crossings.csv"
+    },
+    {
+      "label": "lyon legs",
+      "path": "tools/validation/bay_reaches_20261229/lyon-legs.csv"
+    },
+    {
+      "label": "lyon measured",
+      "path": "tools/validation/bay_reaches_20261229/lyon-measured.csv"
+    },
+    {
+      "label": "lyon spread",
+      "path": "tools/validation/bay_reaches_20261229/lyon-spread.csv"
+    },
+    {
+      "label": "lyon depth",
+      "path": "tools/validation/bay_reaches_20261229/lyon-depth.csv"
+    },
+    {
+      "label": "lyon audit",
+      "path": "tools/validation/bay_reaches_20261229/lyon_audit.py"
+    },
+    {
+      "label": "lyon outback",
+      "path": "tools/validation/bay_reaches_20261229/lyon-outback.csv"
+    },
+    {
+      "label": "lyon water",
+      "path": "tools/validation/bay_reaches_20261229/lyon-water.csv"
+    },
+    {
+      "label": "lyon check",
+      "path": "tools/validation/bay_reaches_20261229/lyon-check.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

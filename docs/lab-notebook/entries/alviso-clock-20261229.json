@@ -1,0 +1,103 @@
+{
+  "id": "alviso-clock-20261229",
+  "title": "How reliable is the meter support at the A8 mouth?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Both thermometers supported reserved-year tests. The feeder conductance series supported only one of the two July issues.",
+  "question": "Can a public 15-minute agency record support a head, transport or water-quality comparison after accounting for sensor clocks, flags and gaps?",
+  "method": [
+    "Use only the local USGS station archive just registered. For both July–August windows verify series identity, coordinates, unit and timezone on each record. Inventory time offsets without looking at 2017 magnitudes before the model freeze. Treat a missing discharge parameter as unavailable. Do not convert specific conductance to salinity unless independently established. Treat concentration, depth and elevation as distinct variables.",
+    "Use unique, approved, unqualified records within 90 s of their nominal 15 minute UTC bins. Prefer exact timestamps for sensitivity checks, retain the raw offset distribution and report nearby alternative support within half a sample (450 s) separately. Track conflicting or repeated times. Keep flagged estimates and provisional readings in an inclusive sensitivity. No interpolation. Count the longest unsupported interval in each 14 day block.",
+    "To test sensitivity to isolated instrument faults, flag readings at least six robust scales away from the midpoint of their two valid neighbors if those neighbors agree within two scales. Estimate a common scale for each variable and site from first-period second differences and the implied source resolution. Require a minimum scale of one source reporting increment. Repeat after excluding the flags on the same model comparisons. Preserve all unflagged and flagged counts. Large but persistent changes are not suspect by that rule."
+  ],
+  "measured": [
+    "Require at least 80% approved clean coverage in the relevant 14-day interval for primary scoring. A sampled clock outside tolerance, a second unidentifiable time series, a conflicting unit or no supported flow excludes that comparison. Report only the weaker use when primary support is missing."
+  ],
+  "results": [
+    "USGS returned a unique approved time series per available variable and site. Timestamps were on the quarter hour in 2016 and 16 to 53 seconds after it in 2017. The wider time tolerance added no primary readings.",
+    "Temperature had 5,285 valid targets over four held-out combinations. The feeder conductance case had 1,101 targets and no values during its final two days. Later measurements are missing from the July 29 launch and its latest prelaunch sample was over 57 hours old.",
+    "The isolated-spike check removed no temperature samples and two conductance targets. Their removal is a sensitivity test. They remain in the primary evidence."
+  ],
+  "limitations": [
+    "A flagged isolated jump may be real. Neither the filter nor variations in the sampling clock estimate field precision or correct a physical discharge rating. No record is modified.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The clock tests support quarter-hour comparisons. They say little about systematic sensor response or cleaned historical publication delays.",
+  "prediction": "No gate flux or head could be scored. Keep the meter support, bias and uncertainty questions distinct.",
+  "decision": "Use the nominal bins alongside actual seconds and carry the gaps through all scoring.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Use the nominal bins alongside actual seconds and carry the gaps through all scoring."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_alviso_20261229/alviso-clock-plan.md"
+    },
+    {
+      "label": "Aerial context",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Model coverage at the pond complex",
+      "path": "tools/validation/bay_berms_20261229/ownership.json"
+    },
+    {
+      "label": "Historical water-control map receipt",
+      "path": "tools/validation/bay_berms_20261229/receipt-diagram.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "clock.json",
+      "path": "tools/validation/bay_alviso_20261229/clock.json"
+    },
+    {
+      "label": "meter_support.py",
+      "path": "tools/validation/bay_alviso_20261229/meter_support.py"
+    },
+    {
+      "label": "clock.sha256",
+      "path": "tools/validation/bay_alviso_20261229/clock.sha256"
+    },
+    {
+      "label": "archive.json",
+      "path": "tools/validation/bay_alviso_20261229/archive.json"
+    },
+    {
+      "label": "outage.json",
+      "path": "tools/validation/bay_alviso_20261229/outage.json"
+    },
+    {
+      "label": "audit.json",
+      "path": "tools/validation/bay_alviso_20261229/audit.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_alviso_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_alviso_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_alviso_20261229/checks.txt"
+    }
+  ]
+}

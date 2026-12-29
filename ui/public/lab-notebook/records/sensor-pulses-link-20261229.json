@@ -1,0 +1,132 @@
+{
+  "id": "sensor-pulses-link-20261229",
+  "title": "Are hourly and event temperatures retransmissions of the same reading?",
+  "date": "2026-12-29",
+  "phase": "Quarter-hour water temperatures",
+  "status": "completed",
+  "summary": "Only Robinson Riffle had simultaneous measurements separately reported as hourly and event records.",
+  "question": "Do gauge clocks, sensor numbers and reported values align at exact observed times?",
+  "method": [
+    "Link only exact original summer stamps and compare the common 08 UTC day-end interpretation with a one-hour clock alternative. Score offsets from minus to plus two hours in quarter-hour steps. Retain multiple matches and differing values. Check variance and overlap before deciding whether event-only samples can be used as a diagnostic at an hourly timestamp."
+  ],
+  "measured": [
+    "Require 500 paired observed hours at each site and year with 99.9% exact reported agreement, no conflicts after unit conversion, a unique exact-time minimum, and truly measured data at the missing timestamp. Preserve every mismatch. Matching feeds do not establish independent instrument validation."
+  ],
+  "results": [
+    "The two Robinson Riffle files agreed on 1,859 values in 2023, 1,918 in 2024 and 1,882 in 2026. Zero shift minimized error against the 16 nonzero clock offsets.",
+    "The other three sites also matched at the top of the hour by construction. We allowed no altered or interpolated observation at a missing time."
+  ],
+  "limitations": [
+    "Use only previously studied late-May through July dates and public California Water Data records in 2023, 2024 and 2026. No 2025. The earlier hourly forecasts and gauge records are immutable. New subhourly comparisons are sensitivity checks with 2023 choice and separately sealed 2024 and 2026 checks. Both feeds can be derived from one sensor. Original publication times and fish presence are unknown.",
+    "These are overlapping retrospective forecasts with earlier water observations and weather inputs. The thermometer can miss short pulses or sample only one bank. Repeated publication of a reading cannot validate instrument accuracy."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public and follow reproduce.md to replay the archive. The source clarification is preserved in lineage.json alongside the original acquisition plan."
+  ],
+  "physics": "These tests support timestamp compatibility at the sampled gauges. They do not establish a universal California summer-time convention.",
+  "prediction": "The exact overlap allows a separate sensitivity to restored historical support.",
+  "decision": "Use the direct coincident values in a diagnostic copy and keep the earlier archive unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_sensor_pulses_20261229/link-plan.md"
+    },
+    {
+      "label": "Earlier forecast archive",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier full-week measurements",
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md"
+    },
+    {
+      "label": "Previous empirical gap choices",
+      "path": "tools/validation/bay_thermal_gaps_20261229/gap-choice.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_measure.py",
+      "label": "Temperature and outage analysis"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2023.json",
+      "label": "measured-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2024.json",
+      "label": "measured-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2026.json",
+      "label": "measured-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/selection.md",
+      "label": "Forecast alternatives"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/lineage.json",
+      "label": "Original feed and station histories"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_source.py",
+      "label": "qs_source.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_lineage.py",
+      "label": "qs_lineage.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_assemble.py",
+      "label": "qs_assemble.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

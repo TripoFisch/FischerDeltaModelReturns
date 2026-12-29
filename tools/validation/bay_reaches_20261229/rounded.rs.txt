@@ -1,0 +1,153 @@
+//! Physical confluence trial, unmodified Sturgeon water kernel.
+#![allow(dead_code)]
+mod shallow2d;
+use shallow2d::{Breach, Grid, Inflow, Scheme, Side};
+use std::env;
+use std::fs;
+pub const G: f64 = 9.81;
+fn main() {
+    let cmd: Vec<_> = env::args().collect();
+    let text = fs::read_to_string(&cmd[1]).unwrap();
+    let mut raw = text.split_whitespace().map(|w| w.parse::<f64>().unwrap());
+    let nx = raw.next().unwrap() as usize;
+    let ny = raw.next().unwrap() as usize;
+    let dx = raw.next().unwrap();
+    let hz = raw.next().unwrap() as usize;
+    let seconds = raw.next().unwrap() as usize;
+    let level = raw.next().unwrap();
+    let rough = raw.next().unwrap();
+    let rate = raw.next().unwrap();
+    let scheme = if cmd[2] == "semi" {
+        Scheme::SemiImplicit
+    } else {
+        assert_eq!(cmd[2], "direct");
+        Scheme::Explicit
+    };
+    let bed: Vec<_> = raw
+        .by_ref()
+        .take(nx * ny)
+        .map(|b| b.is_finite().then_some(b))
+        .collect();
+    assert_eq!(bed.len(), nx * ny);
+    let mut ports = vec![];
+    for (i, side) in [Side::West, Side::South, Side::East]
+        .into_iter()
+        .enumerate()
+    {
+        let n = raw.next().unwrap() as usize;
+        let faces: Vec<_> = raw
+            .by_ref()
+            .take(n)
+            .map(|k| {
+                let id = k as usize;
+                assert!(bed[id].is_some());
+                (id, side)
+            })
+            .collect();
+        assert!(n > 0 && faces.len() == n);
+        ports.push(Breach::open(i, faces));
+    }
+    assert!(raw.next().is_none());
+    let g = Grid {
+        nx,
+        ny,
+        dx,
+        bed,
+        manning: vec![rough; nx * ny],
+        vegetation: vec![],
+        kind: vec![None; nx * ny],
+        cover: vec![0.; nx * ny],
+        scheme,
+    };
+    let mut w = g.at_rest(level);
+    let mut accum = vec![[0.; 6]; nx * ny];
+    let mut net = 0.;
+    let mut total = 0.;
+    let mut residual: f64 = 0.;
+    let mut q = [0.; 3];
+    let mut meanq = [0.; 3];
+    let mut max: f64 = 0.;
+    let mut floor: f64 = 1.;
+    let mut nsub = 0;
+    let v0 = g.volume(&w);
+    let dt = 1. / hz as f64;
+    for step in 1..=seconds * hz {
+        let t = step as f64 * dt;
+        let alpha = ((t - 0.5 * dt) / 20.).min(1.) * rate;
+        let s = g.advance(
+            &mut w,
+            dt,
+            &ports,
+            &[
+                Inflow::Flux(0.04 * alpha),
+                Inflow::Flux(0.02 * alpha),
+                Inflow::Level(level, level),
+            ],
+            (0., 0.),
+        );
+        let right = step > (seconds - 10) * hz;
+        nsub += s.substeps;
+        for (k, x) in s.mean.iter().enumerate() {
+            q[k] += dt * x;
+            if right {
+                meanq[k] += dt * x / 10.;
+            }
+            total += dt * x.abs();
+            net += dt * x;
+        }
+        let res = (g.volume(&w) - v0 - net).abs();
+        assert!(res.is_finite());
+        residual = residual.max(res);
+        for (i, &b) in g.bed.iter().enumerate() {
+            if let Some(z) = b {
+                let a = i + i / nx;
+                let depth = w.eta[i] - z;
+                let u = 0.5 * (w.u[a] + w.u[a + 1]);
+                let v = 0.5 * (w.v[i] + w.v[i + nx]);
+                assert!(
+                    depth > 0. && depth < 0.5 && u.abs() < 3. && v.abs() < 3.,
+                    "failed {} {} {} {} {}",
+                    step,
+                    i,
+                    depth,
+                    u,
+                    v
+                );
+                max = max.max(u.abs()).max(v.abs());
+                floor = floor.min(depth);
+                if step > (seconds - 20) * hz {
+                    let col = if right { 3 } else { 0 };
+                    for (k, x) in [u, v, w.eta[i]].iter().enumerate() {
+                        accum[i][col + k] += dt * x / 10.;
+                    }
+                }
+            }
+        }
+    }
+    for v in [
+        nsub as f64,
+        total,
+        residual,
+        max,
+        floor,
+        v0,
+        g.volume(&w),
+        q[0],
+        q[1],
+        q[2],
+        meanq[0],
+        meanq[1],
+        meanq[2],
+    ] {
+        print!("{} ", v);
+    }
+    println!();
+    for (i, x) in accum.iter().enumerate() {
+        if g.bed[i].is_some() {
+            println!(
+                "{} {} {} {} {} {} {}",
+                i, x[0], x[1], x[2], x[3], x[4], x[5]
+            );
+        }
+    }
+}

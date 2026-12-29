@@ -1,0 +1,136 @@
+{
+  "id": "thermal-bands-timing-20261229",
+  "title": "Which prior errors can enter today's uncertainty estimate?",
+  "date": "2026-12-29",
+  "phase": "Temperature ranges and exposure",
+  "status": "completed",
+  "summary": "The day-14 comparison reproduces the earlier ranges on the same verified launches.",
+  "question": "Can a trajectory that finished yesterday inform today's temperature range without injecting later measurements?",
+  "method": [
+    "Reconstruct the earlier fixed and same-season empirical day-14 limits. Restrict all completed errors to targets strictly before the current issue. Allow only 2023 and earlier verified forecasts within the current calendar as calibration. Verify each method against earlier paired coverage, width and interval scores. Mask future targets and predictors separately and retain matched launch counts, clock and station support."
+  ],
+  "measured": [
+    "Require numerical agreement with the earlier common day-14 benchmark before assessing any new method. Keep unsupported launches and the first day explicit. Distinguish a later archived observation from what was necessarily known at issue."
+  ],
+  "results": [
+    "Across 2024 and 2026 all 48 aggregate checks match the prior score. All 1,776 launch and station combinations preserve their bands and forecast paths when current and later observations are masked.",
+    "The expanding estimate needs 20 previously verified outcomes at the same lead. Startup comparisons include 170 and 158 Sacramento predictions and 102 in each Feather year before that gate is satisfied."
+  ],
+  "limitations": [
+    "Use the earlier August–November temperature forecasts and issued GEFS inputs. No change to their mean. Develop the uncertainty methods on 2023 only. Compare 2024 and 2026 separately as known periods with the new methods frozen. Use no 2025, protected gauges, fresh downloads or operating changes. The thermal windows are observation screens without conclusions about fish presence, habitat quality or survival.",
+    "The later dates were already known from the previous model comparison. Most launches overlap. Each score retains its own common measurement support. No operational changes."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "A short-lead prediction verifies days before a longer forecast from the same launch. Each contribution must wait for its own observed target.",
+  "prediction": "The timing test preserves the earlier historical chronology. Real publication latency remains unverified.",
+  "decision": "Use the masked predictor checks for all interval trials and preserve the separate startup scores.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_bands_20261229/timing-plan.md"
+    },
+    {
+      "label": "Autumn pulse comparison",
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md"
+    },
+    {
+      "label": "Earlier range calibration",
+      "path": "tools/validation/bay_thermal_source_20261229/bands-plan.md"
+    },
+    {
+      "label": "Original indicator windows",
+      "path": "tools/validation/bay_thermal_source_20261229/exposure-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/bands-2024.json",
+      "label": "bands-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/bands-2026.json",
+      "label": "bands-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_source.py",
+      "label": "Pulse archive inputs"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_policy.py",
+      "label": "Uncertainty rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_ranges.py",
+      "label": "Calibration and stability"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_event.py",
+      "label": "Weekly verification"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_run.py",
+      "label": "Replay and timing checks"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/training.json",
+      "label": "2023 reference support"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/support-2024.json",
+      "label": "support-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/support-2026.json",
+      "label": "support-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

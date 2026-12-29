@@ -1,0 +1,120 @@
+{
+  "id": "survey-visits-record-20261229",
+  "title": "How should a numerical adapter preserve the distinct survey facts?",
+  "date": "2026-12-29",
+  "phase": "USGS visit-level accounting",
+  "status": "completed",
+  "summary": "A source identifier and revision-aware archive preserve every measured channel and field record regardless of arrival order.",
+  "question": "Can an opt-in record representation retain all channel features and field links without choosing one row by response order?",
+  "method": [
+    "Exercise a portable research-only representation using immutable source IDs, station, visit, measurement, time, component identity and units. Replay every row forward, backward, permuted and split over overlapping pages. Test idempotence, archived change conflicts, duplicate IDs, omitted fields and revision ordering in synthetic cases. No edits to production storage or adapters."
+  ],
+  "measured": [
+    "Keep the production path untouched. A representative record must never conflate a new observation with a revised body, discard a channel, or infer a downstream section from a site-wide rating summary alone."
+  ],
+  "results": [
+    "All 2,066 channel records and 4,714 field records survive reversal, permutation, page overlap and full duplication. Distinct channels sharing a timestamp survive.",
+    "A synthetic later revision replaces only its own earlier body. The test blocks conflicting revisions, relocated identities and unknown revision order, and identifies six incomplete cases."
+  ],
+  "limitations": [
+    "Start from 2,066 previously archived USGS channel components at 30 stations with data for 2017–24. Query companion public field measurements only at these stations and only for the same eight years. Never open 2025, newer visits or reserved continuous gauges. Respect the shared anonymous request schedule and stop on rate limits. Distinguish direct channel readings, rating-derived quantities and dependent agency summaries. Keep raw responses private. No model or store edits.",
+    "The agency's river total may come from the same measured components and the field record can be revised. Supplied discharge and stage test the shape relations only. The operating store, model and forecasts remain unchanged."
+  ],
+  "reproduction": [
+    "Use the offline replay in reproduce.md with both original input sets, then compare every regenerated file with evaluated.json."
+  ],
+  "physics": "Retaining separate channels preserves physical distinctions needed to interpret water balance.",
+  "prediction": "The exercise checks preservation and consistency. Forecast effects require a separate model trial.",
+  "decision": "Keep the prototype for a future storage review. The operating adapter and store are unchanged.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_survey_visits_20261229/record-plan.md"
+    },
+    {
+      "label": "Earlier field identity audit",
+      "path": "tools/validation/bay_survey_identity_20261229/README.md"
+    },
+    {
+      "label": "Original channel survey records",
+      "path": "tools/validation/bay_channel_surveys_20261229/sources.json"
+    },
+    {
+      "label": "Station-based shape law",
+      "path": "python/fdmr_plugins/river_routing/fields.py"
+    },
+    {
+      "label": "Live USGS decoder",
+      "path": "python/fdmr_adapters/usgs.py"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/records.json",
+      "label": "records.json"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_records.py",
+      "label": "Component identity tests"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/analysis-lock.json",
+      "label": "Comparison scripts as registered"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/environment.json",
+      "label": "Research environment"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_lock.py",
+      "label": "Input selection"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_control.py",
+      "label": "Analysis seal and inventory"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/vx_sources.py",
+      "label": "Field source checks"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/sources.json",
+      "label": "Station requests"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_survey_visits_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    }
+  ]
+}

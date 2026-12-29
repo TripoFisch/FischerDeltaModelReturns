@@ -1,0 +1,205 @@
+{
+  "id": "delta-laboratories-gravityguard-20261229",
+  "title": "Does matching a deeply stratified confluence cost spring skill?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Reducing turbulent transport to one quarter improved two days and cost about 10 µS/cm in May relative to the main vertical calculation.",
+  "question": "Rapid spring transport sees strong vertical turbulent mixing while autumn’s long passage time can allow the front to overturn.",
+  "method": [
+    "Preregister a no-density control using identical diffusion. Compare a factor of four less and a factor of four more turbulent transport, and a limited central solution with molecular coefficients only. Test original bare walls and a shear boundary. Compare three field days separately. Preserve the calibration caveat and test the sensitivity to the two published source pairs, flow-rate support, all tiers, and ±5 seconds."
+  ],
+  "measured": [
+    "Use the surveyed hydraulic inputs and code checks from the Lyon comparison. The 20 bins are discharge coordinates. Treat plane geometry and travel as a rectangular approximation. Enforce scalar inventory and range, positive time, closed walls, tier averages and grid tests. Use direct observed EC at 25 °C. Report station-by-station RMS and depth and mean separately. Compare to the original complete-mixing and passive controls at the same bins. No field-derived fit. A failure at one survey prevents a universal transfer."
+  ],
+  "results": [
+    "The 24-level result was 25.71, 50.56 and 102.97 µS/cm. The nominal calculation gave 28.96, 40.14 and 123.45. In October the zero-density calculation gave 252.47.",
+    "With the alternative source records, October gave 120.11 against a mixed reference of 120.09. Vertical errors in March and May increased to 11.94 and 33.22 under the published inputs."
+  ],
+  "limitations": [
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations.",
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Reducing mixing can keep a layer intact too long during spring. A single new constant cannot be justified by the fall result.",
+  "prediction": "The sign of the narrow fall gain against complete mixing depends on the source convention.",
+  "decision": "Do not transfer this coefficient. Use the speed and phase experiments to separate mechanisms.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-gravityguard-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "plane replay",
+      "path": "tools/validation/bay_reaches_20261229/plane-replay.md"
+    },
+    {
+      "label": "plane",
+      "path": "tools/validation/bay_reaches_20261229/plane.py"
+    },
+    {
+      "label": "nose",
+      "path": "tools/validation/bay_reaches_20261229/nose.cpp.txt"
+    },
+    {
+      "label": "lyon plane",
+      "path": "tools/validation/bay_reaches_20261229/lyon_plane.py"
+    },
+    {
+      "label": "lyon score",
+      "path": "tools/validation/bay_reaches_20261229/lyon_score.py"
+    },
+    {
+      "label": "lyon control",
+      "path": "tools/validation/bay_reaches_20261229/lyon-control.csv"
+    },
+    {
+      "label": "lyon comparison",
+      "path": "tools/validation/bay_reaches_20261229/lyon-comparison.csv"
+    },
+    {
+      "label": "lyon performance",
+      "path": "tools/validation/bay_reaches_20261229/lyon-performance.csv"
+    },
+    {
+      "label": "lyon roll 12 all",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-all.csv"
+    },
+    {
+      "label": "lyon roll 12 allfine",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-allfine.csv"
+    },
+    {
+      "label": "lyon roll 12 blank",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-blank.csv"
+    },
+    {
+      "label": "lyon roll 12 clear",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-clear.csv"
+    },
+    {
+      "label": "lyon roll 12 less",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-less.csv"
+    },
+    {
+      "label": "lyon roll 12 more",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-more.csv"
+    },
+    {
+      "label": "lyon roll 12 primary",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-primary.csv"
+    },
+    {
+      "label": "lyon roll 12 square",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-square.csv"
+    },
+    {
+      "label": "lyon roll 12 tracer",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-tracer.csv"
+    },
+    {
+      "label": "lyon roll 12 tracerfine",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-tracerfine.csv"
+    },
+    {
+      "label": "lyon roll 12 wall",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-12-wall.csv"
+    },
+    {
+      "label": "lyon roll 24 all",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-all.csv"
+    },
+    {
+      "label": "lyon roll 24 allfine",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-allfine.csv"
+    },
+    {
+      "label": "lyon roll 24 blank",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-blank.csv"
+    },
+    {
+      "label": "lyon roll 24 clear",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-clear.csv"
+    },
+    {
+      "label": "lyon roll 24 less",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-less.csv"
+    },
+    {
+      "label": "lyon roll 24 more",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-more.csv"
+    },
+    {
+      "label": "lyon roll 24 primary",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-primary.csv"
+    },
+    {
+      "label": "lyon roll 24 square",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-square.csv"
+    },
+    {
+      "label": "lyon roll 24 tracer",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-tracer.csv"
+    },
+    {
+      "label": "lyon roll 24 tracerfine",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-tracerfine.csv"
+    },
+    {
+      "label": "lyon roll 24 wall",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-24-wall.csv"
+    },
+    {
+      "label": "lyon roll 48 all",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-48-all.csv"
+    },
+    {
+      "label": "lyon roll 48 primary",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-48-primary.csv"
+    },
+    {
+      "label": "lyon roll 48 square",
+      "path": "tools/validation/bay_reaches_20261229/lyon-roll-48-square.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

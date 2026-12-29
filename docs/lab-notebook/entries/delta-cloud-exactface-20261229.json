@@ -1,0 +1,605 @@
+{
+  "id": "delta-cloud-exactface-20261229",
+  "title": "Can a local diffusion time predict the best clock without choosing a global fraction?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A local exponential exchange rule recovered most of the benefit without choosing a universal time weight.",
+  "question": "In an isolated volume pair the concentration difference decays exponentially. The exact time-average of the exchange is known. A global theta cannot match both very short and very long relaxation times.",
+  "method": [
+    "Use r equal to exchange times duration times the two reciprocal volumes added. Weight the later difference by 1/(1−exp(−r))−1/r. Use the midpoint wet volumes, a Taylor limit at zero and the centered stability clock. Use one common implicit tridiagonal solution, with only the complementary explicit flux. Verify local two-cell decay, including an isolated zero, tiny and stiff exchange. Compare against centered and two-thirds clocks, both original and combined issue state."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "The isolated pair recovered analytic contrast decay to within 10⁻¹³ over zero, very small and stiff exchanges. The full network with the minimal stable step count used 111,594 updates and gave 433.38 against 433.93 µS/cm.",
+    "With the earlier field it gave 432.31 and 192 improvements, 14 of 15 and 17 of 21 DSM2 wins. The additional September comparison gave 490.31 versus 493.88 and 38 improvements."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. September 18 has already been used by earlier experiments. It is disjoint from the main six, with no matched DSM2 comparison supplied here.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. September 18 has already been used by earlier experiments. It is disjoint from the main six, with no matched DSM2 comparison supplied here."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The formula is exact for two isolated volumes. Fluxes through multiple branches and changing water volume remain an approximation.",
+  "prediction": "The matched field screen passed and the supplemental November mean worsened by 0.25 µS/cm.",
+  "decision": "Keep the analytic treatment as an alternative for the input and warm-up tests.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-exactface-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "mechanism checks",
+      "path": "tools/validation/bay_reaches_20261229/mechanism-checks.md"
+    },
+    {
+      "label": "branch metrics",
+      "path": "tools/validation/bay_reaches_20261229/branch_metrics.py"
+    },
+    {
+      "label": "clocks and meters",
+      "path": "tools/validation/bay_reaches_20261229/clocks-and-meters.md"
+    },
+    {
+      "label": "pairclock",
+      "path": "tools/validation/bay_reaches_20261229/pairclock.py"
+    },
+    {
+      "label": "pair clock",
+      "path": "tools/validation/bay_reaches_20261229/pair-clock.csv"
+    },
+    {
+      "label": "timeclock",
+      "path": "tools/validation/bay_reaches_20261229/timeclock.py"
+    },
+    {
+      "label": "replacement",
+      "path": "tools/validation/bay_reaches_20261229/replacement.py"
+    },
+    {
+      "label": "twotides",
+      "path": "tools/validation/bay_reaches_20261229/twotides.py"
+    },
+    {
+      "label": "delta time rms",
+      "path": "tools/validation/bay_reaches_20261229/delta-time-rms.csv"
+    },
+    {
+      "label": "crosssep stress",
+      "path": "tools/validation/bay_reaches_20261229/crosssep-stress.csv"
+    },
+    {
+      "label": "crosssep summary",
+      "path": "tools/validation/bay_reaches_20261229/crosssep-summary.csv"
+    },
+    {
+      "label": "crosssep quality",
+      "path": "tools/validation/bay_reaches_20261229/crosssep-quality.json"
+    },
+    {
+      "label": "september predict",
+      "path": "tools/validation/bay_reaches_20261229/september_predict.py"
+    },
+    {
+      "label": "september scores",
+      "path": "tools/validation/bay_reaches_20261229/september_scores.py"
+    },
+    {
+      "label": "september soloecontrol forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-soloecontrol-forecast.json"
+    },
+    {
+      "label": "september soloicontrol forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-soloicontrol-forecast.json"
+    },
+    {
+      "label": "september solohalfclock forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-solohalfclock-forecast.json"
+    },
+    {
+      "label": "september solotwothirds forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-solotwothirds-forecast.json"
+    },
+    {
+      "label": "september medecontrol forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medecontrol-forecast.json"
+    },
+    {
+      "label": "september medicontrol forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medicontrol-forecast.json"
+    },
+    {
+      "label": "september medhalfclock forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medhalfclock-forecast.json"
+    },
+    {
+      "label": "september medtwothirds forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medtwothirds-forecast.json"
+    },
+    {
+      "label": "september soloface forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-soloface-forecast.json"
+    },
+    {
+      "label": "september soloexact forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-soloexact-forecast.json"
+    },
+    {
+      "label": "september solostiff forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-solostiff-forecast.json"
+    },
+    {
+      "label": "september medface forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medface-forecast.json"
+    },
+    {
+      "label": "september medexact forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medexact-forecast.json"
+    },
+    {
+      "label": "september medstiff forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-medstiff-forecast.json"
+    },
+    {
+      "label": "aug19 medecontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-medecontrol-clock.json"
+    },
+    {
+      "label": "aug19 medicontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-medicontrol-clock.json"
+    },
+    {
+      "label": "aug19 medhalfclock clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-medhalfclock-clock.json"
+    },
+    {
+      "label": "aug19 medtwothirds clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-medtwothirds-clock.json"
+    },
+    {
+      "label": "aug19 soloface clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-soloface-clock.json"
+    },
+    {
+      "label": "aug19 soloexact clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-soloexact-clock.json"
+    },
+    {
+      "label": "aug19 solostiff clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-solostiff-clock.json"
+    },
+    {
+      "label": "aug19 medface clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-medface-clock.json"
+    },
+    {
+      "label": "aug19 medexact clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-medexact-clock.json"
+    },
+    {
+      "label": "aug19 medstiff clock",
+      "path": "tools/validation/bay_reaches_20261229/aug19-medstiff-clock.json"
+    },
+    {
+      "label": "sep03 medecontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-medecontrol-clock.json"
+    },
+    {
+      "label": "sep03 medicontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-medicontrol-clock.json"
+    },
+    {
+      "label": "sep03 medhalfclock clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-medhalfclock-clock.json"
+    },
+    {
+      "label": "sep03 medtwothirds clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-medtwothirds-clock.json"
+    },
+    {
+      "label": "sep03 soloface clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-soloface-clock.json"
+    },
+    {
+      "label": "sep03 soloexact clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-soloexact-clock.json"
+    },
+    {
+      "label": "sep03 solostiff clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-solostiff-clock.json"
+    },
+    {
+      "label": "sep03 medface clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-medface-clock.json"
+    },
+    {
+      "label": "sep03 medexact clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-medexact-clock.json"
+    },
+    {
+      "label": "sep03 medstiff clock",
+      "path": "tools/validation/bay_reaches_20261229/sep03-medstiff-clock.json"
+    },
+    {
+      "label": "oct03 medecontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-medecontrol-clock.json"
+    },
+    {
+      "label": "oct03 medicontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-medicontrol-clock.json"
+    },
+    {
+      "label": "oct03 medhalfclock clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-medhalfclock-clock.json"
+    },
+    {
+      "label": "oct03 medtwothirds clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-medtwothirds-clock.json"
+    },
+    {
+      "label": "oct03 soloface clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-soloface-clock.json"
+    },
+    {
+      "label": "oct03 soloexact clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-soloexact-clock.json"
+    },
+    {
+      "label": "oct03 solostiff clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-solostiff-clock.json"
+    },
+    {
+      "label": "oct03 medface clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-medface-clock.json"
+    },
+    {
+      "label": "oct03 medexact clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-medexact-clock.json"
+    },
+    {
+      "label": "oct03 medstiff clock",
+      "path": "tools/validation/bay_reaches_20261229/oct03-medstiff-clock.json"
+    },
+    {
+      "label": "oct18 medecontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-medecontrol-clock.json"
+    },
+    {
+      "label": "oct18 medicontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-medicontrol-clock.json"
+    },
+    {
+      "label": "oct18 medhalfclock clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-medhalfclock-clock.json"
+    },
+    {
+      "label": "oct18 medtwothirds clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-medtwothirds-clock.json"
+    },
+    {
+      "label": "oct18 soloface clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-soloface-clock.json"
+    },
+    {
+      "label": "oct18 soloexact clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-soloexact-clock.json"
+    },
+    {
+      "label": "oct18 solostiff clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-solostiff-clock.json"
+    },
+    {
+      "label": "oct18 medface clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-medface-clock.json"
+    },
+    {
+      "label": "oct18 medexact clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-medexact-clock.json"
+    },
+    {
+      "label": "oct18 medstiff clock",
+      "path": "tools/validation/bay_reaches_20261229/oct18-medstiff-clock.json"
+    },
+    {
+      "label": "nov02 medecontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-medecontrol-clock.json"
+    },
+    {
+      "label": "nov02 medicontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-medicontrol-clock.json"
+    },
+    {
+      "label": "nov02 medhalfclock clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-medhalfclock-clock.json"
+    },
+    {
+      "label": "nov02 medtwothirds clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-medtwothirds-clock.json"
+    },
+    {
+      "label": "nov02 soloface clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-soloface-clock.json"
+    },
+    {
+      "label": "nov02 soloexact clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-soloexact-clock.json"
+    },
+    {
+      "label": "nov02 solostiff clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-solostiff-clock.json"
+    },
+    {
+      "label": "nov02 medface clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-medface-clock.json"
+    },
+    {
+      "label": "nov02 medexact clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-medexact-clock.json"
+    },
+    {
+      "label": "nov02 medstiff clock",
+      "path": "tools/validation/bay_reaches_20261229/nov02-medstiff-clock.json"
+    },
+    {
+      "label": "nov19 medecontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-medecontrol-clock.json"
+    },
+    {
+      "label": "nov19 medicontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-medicontrol-clock.json"
+    },
+    {
+      "label": "nov19 medhalfclock clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-medhalfclock-clock.json"
+    },
+    {
+      "label": "nov19 medtwothirds clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-medtwothirds-clock.json"
+    },
+    {
+      "label": "nov19 soloface clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-soloface-clock.json"
+    },
+    {
+      "label": "nov19 soloexact clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-soloexact-clock.json"
+    },
+    {
+      "label": "nov19 solostiff clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-solostiff-clock.json"
+    },
+    {
+      "label": "nov19 medface clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-medface-clock.json"
+    },
+    {
+      "label": "nov19 medexact clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-medexact-clock.json"
+    },
+    {
+      "label": "nov19 medstiff clock",
+      "path": "tools/validation/bay_reaches_20261229/nov19-medstiff-clock.json"
+    },
+    {
+      "label": "sep18 soloecontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-soloecontrol-clock.json"
+    },
+    {
+      "label": "sep18 soloicontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-soloicontrol-clock.json"
+    },
+    {
+      "label": "sep18 solohalfclock clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-solohalfclock-clock.json"
+    },
+    {
+      "label": "sep18 solotwothirds clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-solotwothirds-clock.json"
+    },
+    {
+      "label": "sep18 medecontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-medecontrol-clock.json"
+    },
+    {
+      "label": "sep18 medicontrol clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-medicontrol-clock.json"
+    },
+    {
+      "label": "sep18 medhalfclock clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-medhalfclock-clock.json"
+    },
+    {
+      "label": "sep18 medtwothirds clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-medtwothirds-clock.json"
+    },
+    {
+      "label": "sep18 soloface clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-soloface-clock.json"
+    },
+    {
+      "label": "sep18 soloexact clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-soloexact-clock.json"
+    },
+    {
+      "label": "sep18 solostiff clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-solostiff-clock.json"
+    },
+    {
+      "label": "sep18 medface clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-medface-clock.json"
+    },
+    {
+      "label": "sep18 medexact clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-medexact-clock.json"
+    },
+    {
+      "label": "sep18 medstiff clock",
+      "path": "tools/validation/bay_reaches_20261229/sep18-medstiff-clock.json"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "dualclock timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/dualclock-verification.csv"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/localclock-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/localclock-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/localclock-background.csv"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/localclock-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/localclock-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/localclock-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/localclock-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/localclock-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/localclock-extended.csv"
+    },
+    {
+      "label": "localclock timing and level uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/localclock-verification.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "alviso-resolution-20261229",
+  "title": "Could a change in the weather grid mimic a change in the water?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A shift in the weather grid coincided with most of the reserved gain from using the forecast fortnight as the air reference.",
+  "question": "Do the forecast temperature changes around day ten survive a common forecast cadence?",
+  "method": [
+    "At each supported Alviso issue compare the 240 to 246 hour change in bilinear air temperature with all other available six-hour changes at that clock time. Report day means of native and common six-hour products and mean absolute discrepancy from the nearest grid cell. Keep the actual resolution change from 0.25 to 0.5 degrees visible.",
+    "Repeat the heat comparison on the subset of forecast leads divisible by six hours, and compare with the local and nearest-grid controls. Include the forecast period before and after the switch. Do not use the observed temperatures to modify the weather fields, or interpolate actual meteorological observations."
+  ],
+  "measured": [
+    "If no improvement survives both grids and cadence or a late gain appears only at the switch, retain the weather comparison as unresolved. Verify all UTC and lead labels before making this comparison."
+  ],
+  "results": [
+    "At Alviso Slough the modeled 00–06 UTC fall at the switch was 12.6°C and 15.2°C in the two 2017 issues. Similar changes occur on other evenings. The temporal change by itself does not prove a discontinuity.",
+    "The revised weather estimate changed error from 0.770 to 0.768°C before that transition and 1.024 to 0.826°C after it. The nearest-cell calculation preserved a 7.34% pooled gain. Six-hour weather throughout reduced that gain to 4.08%, below the 5% screen.",
+    "A common sampling interval retains the spatial grid change. Neither stress recovers fine-grid weather at the missing late leads."
+  ],
+  "limitations": [
+    "Subsampling tests a change in output interval. It cannot recreate an earlier fine-grid forecast past day ten or remove the effects of model resolution.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The air product changes spacing and interval together. A timing sensitivity cannot partition model dynamics from resolution effects.",
+  "prediction": "Mean error improved under both forcing alternatives, with a smaller gain than required at the common interval.",
+  "decision": "Require independent weather periods and a common cadence before accepting a long-lead weather effect.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Require independent weather periods and a common cadence before accepting a long-lead weather effect."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_alviso_20261229/alviso-resolution-plan.md"
+    },
+    {
+      "label": "Aerial context",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Model coverage at the pond complex",
+      "path": "tools/validation/bay_berms_20261229/ownership.json"
+    },
+    {
+      "label": "Historical water-control map receipt",
+      "path": "tools/validation/bay_berms_20261229/receipt-diagram.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "alternatives.py",
+      "path": "tools/validation/bay_alviso_20261229/alternatives.py"
+    },
+    {
+      "label": "alternate.json",
+      "path": "tools/validation/bay_alviso_20261229/alternate.json"
+    },
+    {
+      "label": "alternate.sha256",
+      "path": "tools/validation/bay_alviso_20261229/alternate.sha256"
+    },
+    {
+      "label": "Bounded water-level requests and hashes",
+      "path": "tools/validation/bay_alviso_20261229/reserved.json"
+    },
+    {
+      "label": "reserved.sha256",
+      "path": "tools/validation/bay_alviso_20261229/reserved.sha256"
+    },
+    {
+      "label": "transfer.json",
+      "path": "tools/validation/bay_alviso_20261229/transfer.json"
+    },
+    {
+      "label": "transfer.sha256",
+      "path": "tools/validation/bay_alviso_20261229/transfer.sha256"
+    },
+    {
+      "label": "audit.json",
+      "path": "tools/validation/bay_alviso_20261229/audit.json"
+    },
+    {
+      "label": "forcing.json",
+      "path": "tools/validation/bay_alviso_20261229/forcing.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_alviso_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_alviso_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_alviso_20261229/checks.txt"
+    }
+  ]
+}

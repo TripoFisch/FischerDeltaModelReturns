@@ -1,0 +1,19 @@
+# How the temperature range and weekly forecasts were scored
+
+[The archive](pre.json) and [frozen methods](chosen.json) retain the original model settings. Use no station transfer. The 2023 error is observed water temperature minus the pulse forecast. The current-season error is usable only when its own target day ended at least a day before launch. Destroy later errors and weather features and repeat every launch and station prediction. Reconstruct the earlier same-season and fixed day-14 checks on identical support, including all five earlier comparison methods. See [2024 support](support-2024.json) and [2026 support](support-2026.json).
+
+## Bands
+
+For each lead the limits are symmetric around the original estimate. Use the absolute error at rank ceil(p × (n + 1)), bounded by the number available, with p equal to 0.5, 0.8 or 0.9. Require at least 20 errors. The earlier adaptive baseline uses the expanding current season. Compare its last 20 errors, a fixed 2023 set, a ±21-calendar-day 2023 window and the alternatives below. The calendar band can use a specific lead even when other leads are unavailable. The path analysis requires the entire 14 days. It omits some early and late dates with too few paths.
+
+For each launch use 13 daily temperatures ending a full reporting day before launch. Measure thermal variation by mean absolute daily change, with at least six pairs and a fallback scale of 0.2°C. Add a 0.15°C floor in quadrature. Weather-based scale uses 0.15°C plus one tenth of the standard deviation of forecast air. The combined scale adds the squared floor, movement, one fifth of the forecast thermal drift and one twentieth of air change in quadrature. For each historical error multiply by the current to historical ratio clipped to 0.5–2. No source of uncertainty here is a measured sensor tolerance.
+
+The rapid update compares the RMS of the latest 14 eligible three-day errors to the complete 2023 three-day sample. A 0.1°C floor is added in quadrature. The ratio is bounded to 0.5–2 and defaults to one before eight observations. Another method fades the departure from unity over seven days. The analogues use up to 24 complete paths at minimum squared distance, adding squared differences in date, movement scale, projected water drift and forecast air change divided by scales of 21 days, 0.3°C, 1°C and 4°C respectively. Air and water changes compare the final seven-day mean with the initial forecast value.
+
+The interval score adds 2 / (1 − p) times the amount outside the interval to its width. For the registered calendar-only band compare this score with the expanding band over 2,000 paired draws of 14 consecutive starts, with replacement, truncating eight blocks to 111 starts. The central 95% describes sensitivity to launch timing. No assumption of independent weeks is justified.
+
+## Exposure
+
+At each launch add each selected earlier error path to the current prediction. The original mean prediction is retained separately. Compare the complete 2023 library, calendar matches, condition matches and the latter scaled with recent short errors. A shuffled control permutes the earlier paths independently by lead and preserves each lead's error distribution exactly.
+
+Use only weeks supported by every method. Over seven actual target days, compare the probability of one or more excursions and the expected number of days outside each range. The Brier score is mean squared error against the observed event, smaller being better. Call an event at probability at least 0.5. First occurrence is the day within the forecast week with eight representing no event. Compare expected onset only on weeks with a measured excursion. Repeat after shifting targets uniformly by ±0.3°C. Keep the forecasts and their histories fixed. Shifted targets are sensitivity tests, without a claim about actual instrument accuracy.

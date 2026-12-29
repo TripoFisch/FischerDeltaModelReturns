@@ -1,0 +1,24 @@
+{
+ "files": {
+  "af_request.py": "e851bf4e798b9c711e0fe995bf726bbde7411c2436f98514e78bb1627dc72ce8",
+  "design.md": "1cf9022390c9b7f8ea981bb96eb9112e30a018996b30f2b3d3489c1cc36b97b7"
+ },
+ "host_plans": {
+  "metadata-plan.md": "2839040112dfce74c505e668fe480de735dddcdadac84e61b0011ee493980017",
+  "pair-plan.md": "5e294e76c0ed3e91843861243cae5c68c6ba9b486f0bc4677f36a48ca4e703e5",
+  "response-plan.md": "9281b52779031677fe08d5311e0149fc3a191e289e6e5e6564b9cf7e3a5a7699"
+ },
+ "dependencies": {
+  "python/fdmr_adapters/usgs.py": "076568e1f13a5c70a5aebe7a7c6880e0c9a71d1d14ba92de51786dbbf5a65776",
+  "tools/validation/bay_spawn_exposure_20261229/identity.json": "d428fafc0175aff3f178df44359e024229fd063c5cc498048813ade3d11a05a4"
+ },
+ "slot": [
+  "2026-12-29T11:30:00+00:00",
+  "2026-12-29T12:15:00+00:00"
+ ],
+ "urls": {
+  "metadata": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?monitoring_location_id=USGS-11406870&parameter_code=00010&limit=5000&f=json",
+  "2024": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11406870&parameter_code=00010&limit=5000&f=json&time=2024-06-11T00%3A00%3A00Z%2F2024-06-23T23%3A59%3A59Z",
+  "2026": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11406870&parameter_code=00010&limit=5000&f=json&time=2026-06-11T00%3A00%3A00Z%2F2026-06-23T23%3A59%3A59Z"
+ }
+}

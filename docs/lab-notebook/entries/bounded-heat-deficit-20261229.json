@@ -1,0 +1,120 @@
+{
+  "id": "bounded-heat-deficit-20261229",
+  "title": "How much warming is definitely missing from the model?",
+  "date": "2026-12-29",
+  "phase": "Temperature evidence with missing readings",
+  "status": "completed",
+  "summary": "Fifty missed predictions were more than 1°C below the observed lower limit, even with no missing value filled.",
+  "question": "Does a confirmed missed warning imply a large temperature error, or simply a near-threshold classification?",
+  "method": [
+    "For every definite warm miss, compare the observed lower limit to predicted weekly high and to the 20°C index. Report the minimum deficit, quantiles and counts exceeding 0.3°C and 1°C. Break the shortfall into mean and peak-excess terms on fully measured days only. Preserve inconclusive cases where disappearance of one missing sample could alter the diagnosis."
+  ],
+  "measured": [
+    "An observed lower limit can prove that a temperature is underpredicted. It cannot justify replacing a missing hourly value or assigning that error to one physical mechanism."
+  ],
+  "results": [
+    "Among the 70 confirmed 2024 misses, minimum temperature shortfalls averaged 1.115°C. Among 60 in 2026, they averaged 0.977°C. The two years contributed 28 and 22 misses larger than 1°C.",
+    "On eight completely observed missed predictions in 2024, the daily mean term accounted for 1.107°C of the 1.209°C average deficit. On twelve in 2026 it accounted for 0.621°C of 0.854°C."
+  ],
+  "limitations": [
+    "Historical research replays on late-May to July 2023, 2024 and 2026 Feather River water observations and already archived initialized meteorology. No 2025, new downloads, threshold tuning or calibration. Forecasts are tested against sampled water at individual thermometers. Missing reports remain unknown. The index does not establish fish exposure or survival. Publication times of the original water observations are unavailable.",
+    "All case counts are overlapping historical forecast comparisons. Missing values remain unknown. The lower limit relies on the recorded temperatures being credible. A gauge measures water, without establishing exposure or survival for fish."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "The fully observed subset suggests too little heat in the predicted daily means. A shift in the clock hour of the high cannot resolve that component.",
+  "prediction": "The decomposition is conditional on complete measurements and the chosen forecast. It cannot identify a particular reservoir process by itself.",
+  "decision": "Prioritize the heat content of incoming water and release timing. Keep the current forecasts unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_bounded_heat_20261229/deficit-plan.md"
+    },
+    {
+      "label": "Original weekly thresholds",
+      "path": "tools/validation/bay_thermal_weeks_20261229/design.md"
+    },
+    {
+      "label": "Gap stress test",
+      "path": "tools/validation/bay_thermal_gaps_20261229/README.md"
+    },
+    {
+      "label": "Quarter-hour comparison",
+      "path": "tools/validation/bay_sensor_pulses_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/lb_data.py",
+      "label": "lb_data.py"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/lb_score.py",
+      "label": "Thermal alternatives"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/lb_limits.py",
+      "label": "Proof checks and outcome ranges"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/lb_run.py",
+      "label": "Exact masking checks"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/scores-2026.json",
+      "label": "scores-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

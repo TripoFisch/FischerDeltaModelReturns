@@ -1,0 +1,225 @@
+{
+ "dcommon": {
+  "pair": [
+   "dcommon",
+   "dcommonswap"
+  ],
+  "records": [
+   "5e07cd075047978ba2a75eab402370f4e18ef7a6fd61983a174751665fc759ae",
+   "6ee19ceed3e3e861b35ab41c85630549b0ebe4a0d8b660fa536a31e793b7deaf"
+  ],
+  "check": {
+   "ec": false,
+   "stage": false,
+   "flow": false,
+   "strict_ec": false,
+   "withdrawals": false
+  },
+  "passes": false,
+  "status": [
+   {
+    "arm": "dcommon",
+    "duration": 129.8508363799774,
+    "steps": 6048,
+    "extra": 3,
+    "retries": 3,
+    "transport": 1.022634121679269e-08,
+    "closure": 3.458299769552448e-07,
+    "continuity": 4.718545956756414e-07,
+    "readonly": true
+   },
+   {
+    "arm": "dcommonswap",
+    "duration": 188.87165247101802,
+    "steps": 6048,
+    "extra": 2,
+    "retries": 2,
+    "transport": 7.407821828529967e-08,
+    "closure": 4.920853664771351e-07,
+    "continuity": 4.7139175176256347e-07,
+    "readonly": true
+   }
+  ],
+  "changes": {
+   "steps": 5709,
+   "identical": false,
+   "first_sec": -586200
+  },
+  "largest_stage": 0.0002603956015363451,
+  "largest_ec": 6.15980288366427,
+  "flow": {
+   "reach_flow": 0.0016526760410253117,
+   "tp_flow": 3.6845439603533775e-05,
+   "185": 3.6845439603533775e-05,
+   "186": 7.221213095924482e-05
+  },
+  "worst_case": {
+   "site": "Hunter Cut at Montezuma Slough",
+   "peak_difference": 6.15980288366427,
+   "peak_hour": 212.5,
+   "first_peak_hour": [
+    0.25,
+    212.5,
+    212.5,
+    null
+   ],
+   "rms": 0.17090892337603036,
+   "daily": [
+    0.04481652305366879,
+    0.02707346001989208,
+    0.020702703808638034,
+    0.016559669097659935,
+    0.013677367191121448,
+    0.011845657494632178,
+    0.010287789854373841,
+    0.009195903532599914,
+    6.15980288366427,
+    0.11202815537490096,
+    0.09867581481012166,
+    0.02811869187553384,
+    0.01852896069522103,
+    0.012592564859915
+   ]
+  },
+  "applied": {
+   "peak_m3s": 1.3485142800084837e-05,
+   "gross_volume_gap_m3": 3.984570652752366,
+   "net_volume_gap_m3": -0.7263992811346414,
+   "changed_steps": 5709,
+   "changed_above_1em10": 5650,
+   "active_switch": 0,
+   "rated_switch": 0
+  },
+  "effective": {
+   "peak_m3s": 7.814168930053711e-05,
+   "gross_volume_gap_m3": 4.054051637649536,
+   "net_volume_gap_m3": -0.7645167410373688,
+   "changed_steps": 5621,
+   "changed_above_1em10": 5621,
+   "active_switch": 0,
+   "rated_switch": 0
+  }
+ },
+ "dcommonminimum": {
+  "pair": [
+   "dcommonminimum",
+   "dcommonminimumswap"
+  ],
+  "records": [
+   "60edffb011d9e396e185adb63b7ddf8b5e95b00e03b9e789fb1c67f04ce51ce1",
+   "93dd30a8468329f74f605690ad2af1c1401decea7a3aee038180d6ed755bc074"
+  ],
+  "check": {
+   "ec": true,
+   "stage": true,
+   "flow": true,
+   "strict_ec": false,
+   "withdrawals": false,
+   "equation": true
+  },
+  "passes": false,
+  "status": [
+   {
+    "arm": "dcommonminimum",
+    "duration": 78.40869351796573,
+    "steps": 6048,
+    "extra": 0,
+    "retries": 0,
+    "transport": 1.4922602658293446e-08,
+    "closure": 3.477155193740989e-07,
+    "continuity": 4.7280947356591235e-07,
+    "readonly": true,
+    "slow": 0,
+    "n": 19849,
+    "median": 3.0,
+    "peak": 6,
+    "cpu": 76.95816426399999,
+    "violations": 0,
+    "max_residual": 1.2766373841934995e-07,
+    "forbidden": 0,
+    "west": 0,
+    "local_pass": true
+   },
+   {
+    "arm": "dcommonminimumswap",
+    "duration": 79.35193257103674,
+    "steps": 6048,
+    "extra": 0,
+    "retries": 0,
+    "transport": 1.490811919877409e-08,
+    "closure": 4.92380904299851e-07,
+    "continuity": 4.7280947356591235e-07,
+    "readonly": true,
+    "slow": 0,
+    "n": 19849,
+    "median": 3.0,
+    "peak": 6,
+    "cpu": 78.532565784,
+    "violations": 0,
+    "max_residual": 1.2766373841653102e-07,
+    "forbidden": 0,
+    "west": 0,
+    "local_pass": true
+   }
+  ],
+  "changes": {
+   "steps": 4461,
+   "identical": false,
+   "first_sec": -584400
+  },
+  "largest_stage": 8.881784197001252e-15,
+  "largest_ec": 0.00011594376746870694,
+  "flow": {
+   "reach_flow": 1.3438848903460484e-07,
+   "tp_flow": 0.0,
+   "185": 0.0,
+   "186": 0.0
+  },
+  "worst_case": {
+   "site": "SNC-agency",
+   "peak_difference": -0.00011594376746870694,
+   "peak_hour": 242.5,
+   "first_peak_hour": [
+    0.25,
+    null,
+    null,
+    null
+   ],
+   "rms": 3.3491245988474736e-05,
+   "daily": [
+    4.245282707415754e-05,
+    5.914236339776835e-05,
+    6.74534737754584e-05,
+    7.961268670442223e-05,
+    6.709646231684019e-05,
+    6.856479467387544e-05,
+    7.293313046830008e-05,
+    9.083621034733369e-05,
+    0.00010028635051639867,
+    0.00010176636124015204,
+    0.00011594376746870694,
+    0.00011275865699644783,
+    0.00010196413904850488,
+    0.00010437724586154218
+   ]
+  },
+  "applied": {
+   "peak_m3s": 1.0458300891968975e-13,
+   "gross_volume_gap_m3": 2.265323238237818e-08,
+   "net_volume_gap_m3": 7.329116805641911e-10,
+   "changed_steps": 4461,
+   "changed_above_1em10": 0,
+   "active_switch": 0,
+   "rated_switch": 0
+  },
+  "effective": {
+   "peak_m3s": 0.0,
+   "gross_volume_gap_m3": 0.0,
+   "net_volume_gap_m3": 0.0,
+   "changed_steps": 0,
+   "changed_above_1em10": 0,
+   "active_switch": 0,
+   "rated_switch": 0
+  }
+ }
+}

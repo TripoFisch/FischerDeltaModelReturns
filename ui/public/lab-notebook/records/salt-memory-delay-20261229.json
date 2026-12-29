@@ -1,0 +1,225 @@
+{
+  "id": "salt-memory-delay-20261229",
+  "title": "Would a bad final sample or missing day overturn those results?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Missing one day reliably disabled the extra station estimate. Shifting earlier observations did not cure its outliers.",
+  "question": "Raw station values can be delayed, recent readings can be bad, and a conditional hydraulic start has already seen some of those measurements.",
+  "method": [
+    "Test no point adjustment when sensors are stale, a prior day holdback, one-quarter-hour timestamp perturbations, coherent ±3% scale stress, and a single 30 percent upward spike or missing last measurement. Keep each stress in the observation layer. Retain original wins and failures and isolate the eight excluded sensors. Do not reinterpret point results as improved mass transport."
+  ],
+  "measured": [
+    "Use each of the original six dated launches plus September 18, with the first observed result used only after sealing every raw prediction for that launch. Do not let a later initialization train an earlier issue. Require at least 24 valid target readings per scored band and the previous support rule of 126 occupied hours in seven days and a recent reading before any adjustment. Preserve the physical model elsewhere. Measure magnitude, excluded stations, paired hold, deletion of each entire station or start and DSM2 QUAL at five and seven sites on the matching three launches. Keep first five days, week two and day 14 separate. Retain the original seven-window 5 percent station stress gate. Show unmodified control results on identical samples. No direct promotion on known data."
+  ],
+  "results": [
+    "A missing day left no eligible adjustment, recovering 433.93 µS/cm exactly. A missing final sample gave 389.55 for the local-weight method and a 30% high final observation gave 389.64 against 389.61 nominal.",
+    "Coherent prior scale changes gave 389.51 to 390.41 and clock shifts gave 388.56 to 391.04. Every partial-data stress still had at least 55 whole-period losses over 5%."
+  ],
+  "limitations": [
+    "Development test for an optional meter estimate, separate from transport. Seven earlier dates and comparisons have been examined already. The purely historical instrument forecasts use only prior readings. A prediction with a hydraulic input has later boundary information and is conditional. Reporting delay, seasonal dependence and shared sensors prevent interpreting the total as independent samples. No unmonitored location acquires skill from a successful meter.",
+    "Development test for an optional meter estimate, separate from transport. Seven earlier dates and comparisons have been examined already. The purely historical instrument forecasts use only prior readings. A prediction with a hydraulic input has later boundary information and is conditional. Reporting delay, seasonal dependence and shared sensors prevent interpreting the total as independent samples. No unmonitored location acquires skill from a successful meter."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Many observations stabilize a day-rate estimate. This does not protect the model from a coherent spatial or seasonal error.",
+  "prediction": "The no-eligible-sites case initially exposed a missing branch in the test driver. A direct hydraulic identity was added before repeating all eight scenarios.",
+  "decision": "Keep the fallback and explicit sensor checks in research. Do not use this alone as a public meter product.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/salt-memory-delay-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "clocks and meters",
+      "path": "tools/validation/bay_reaches_20261229/clocks-and-meters.md"
+    },
+    {
+      "label": "pointwave",
+      "path": "tools/validation/bay_reaches_20261229/pointwave.py"
+    },
+    {
+      "label": "past only",
+      "path": "tools/validation/bay_reaches_20261229/past_only.py"
+    },
+    {
+      "label": "guardsep",
+      "path": "tools/validation/bay_reaches_20261229/guardsep.py"
+    },
+    {
+      "label": "renewal",
+      "path": "tools/validation/bay_reaches_20261229/renewal.py"
+    },
+    {
+      "label": "renewal score",
+      "path": "tools/validation/bay_reaches_20261229/renewal_score.py"
+    },
+    {
+      "label": "protect",
+      "path": "tools/validation/bay_reaches_20261229/protect.py"
+    },
+    {
+      "label": "pointwave daygap",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-daygap.csv"
+    },
+    {
+      "label": "pointwave daygap",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-daygap.json"
+    },
+    {
+      "label": "pointwave early",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-early.csv"
+    },
+    {
+      "label": "pointwave early",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-early.json"
+    },
+    {
+      "label": "pointwave high",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-high.csv"
+    },
+    {
+      "label": "pointwave high",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-high.json"
+    },
+    {
+      "label": "pointwave ideal",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-ideal.csv"
+    },
+    {
+      "label": "pointwave ideal",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-ideal.json"
+    },
+    {
+      "label": "pointwave late",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-late.csv"
+    },
+    {
+      "label": "pointwave late",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-late.json"
+    },
+    {
+      "label": "pointwave low",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-low.csv"
+    },
+    {
+      "label": "pointwave low",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-low.json"
+    },
+    {
+      "label": "pointwave missing",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-missing.csv"
+    },
+    {
+      "label": "pointwave missing",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-missing.json"
+    },
+    {
+      "label": "pointwave spike",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-spike.csv"
+    },
+    {
+      "label": "pointwave spike",
+      "path": "tools/validation/bay_reaches_20261229/pointwave-spike.json"
+    },
+    {
+      "label": "wave daygap summary",
+      "path": "tools/validation/bay_reaches_20261229/wave-daygap-summary.csv"
+    },
+    {
+      "label": "wave early summary",
+      "path": "tools/validation/bay_reaches_20261229/wave-early-summary.csv"
+    },
+    {
+      "label": "wave high summary",
+      "path": "tools/validation/bay_reaches_20261229/wave-high-summary.csv"
+    },
+    {
+      "label": "wave ideal summary",
+      "path": "tools/validation/bay_reaches_20261229/wave-ideal-summary.csv"
+    },
+    {
+      "label": "wave interval clarity",
+      "path": "tools/validation/bay_reaches_20261229/wave-interval-clarity.csv"
+    },
+    {
+      "label": "wave interval field",
+      "path": "tools/validation/bay_reaches_20261229/wave-interval-field.csv"
+    },
+    {
+      "label": "wave interval globalmix",
+      "path": "tools/validation/bay_reaches_20261229/wave-interval-globalmix.csv"
+    },
+    {
+      "label": "wave interval localtide",
+      "path": "tools/validation/bay_reaches_20261229/wave-interval-localtide.csv"
+    },
+    {
+      "label": "wave interval neighbormix",
+      "path": "tools/validation/bay_reaches_20261229/wave-interval-neighbormix.csv"
+    },
+    {
+      "label": "wave interval rate",
+      "path": "tools/validation/bay_reaches_20261229/wave-interval-rate.csv"
+    },
+    {
+      "label": "wave interval selfmix",
+      "path": "tools/validation/bay_reaches_20261229/wave-interval-selfmix.csv"
+    },
+    {
+      "label": "wave intervals",
+      "path": "tools/validation/bay_reaches_20261229/wave-intervals.csv"
+    },
+    {
+      "label": "wave late summary",
+      "path": "tools/validation/bay_reaches_20261229/wave-late-summary.csv"
+    },
+    {
+      "label": "wave low summary",
+      "path": "tools/validation/bay_reaches_20261229/wave-low-summary.csv"
+    },
+    {
+      "label": "wave missing summary",
+      "path": "tools/validation/bay_reaches_20261229/wave-missing-summary.csv"
+    },
+    {
+      "label": "wave qual",
+      "path": "tools/validation/bay_reaches_20261229/wave-qual.json"
+    },
+    {
+      "label": "wave skill",
+      "path": "tools/validation/bay_reaches_20261229/wave-skill.json"
+    },
+    {
+      "label": "wave spike summary",
+      "path": "tools/validation/bay_reaches_20261229/wave-spike-summary.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

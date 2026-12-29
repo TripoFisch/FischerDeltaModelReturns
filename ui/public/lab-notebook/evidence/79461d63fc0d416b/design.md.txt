@@ -1,0 +1,9 @@
+# A different explanation for a repeated temperature error
+
+A river forecast begins with measured temperature. Heating at a parcel's present location and the change of water arriving from upstream can move that temperature independently. A pulse moving past a gauge can make a newly issued forecast retain its extreme for too long. This interpretation was suggested by the [earlier error study](../bay_heat_traces_20261229/README.md). These are additional development trials. Reversing a failed correction on the same observations cannot establish independent skill.
+
+Use the [same nine gauges, comparison windows, scoring rules and eligible cases](../bay_heat_traces_20261229/design.md). The [Feather site review](../bay_spawn_exposure_20261229/shoreline.md) places the low-flow riffle off the lower chain. Fit 2021 and 2022 only. Choose one method on 2023 before computing later candidate outcomes. Retain the unchanged forecast on ties. No protected season, no download and no operating change.
+
+The primary correction uses earlier history ending one day before issue. Check no additional delay and two days of delay. This changes which temperatures inform the correction. Earlier archived model launches and their meteorological products stay fixed. The newest forecast used in an ensemble must have started no later than today's launch. Every launch starts at 08 UTC. Preserve the 14-day horizon and actual overlap.
+
+Report daily and last-day temperature error, gains and adverse changes by gauge, and both persistence controls. Require lower equal-station error in each later year on each of the two scales, at least five stations improved and no daily station error increase over 5%. Require no increase in missed warm predictions or false calls below the Afterbay under any shared assignment of missing warm-week outcomes on the primary comparison. Use the same 68°F seven-day metric as the earlier work. Keep all candidates in research until tested independently.

@@ -1,0 +1,120 @@
+{
+  "id": "bounded-heat-forecasts-20261229",
+  "title": "Can retained heat improve forecasts of repeated warm weeks?",
+  "date": "2026-12-29",
+  "phase": "Temperature evidence with missing readings",
+  "status": "completed",
+  "summary": "Raising afternoon heating reduced definite misses. Extra false alarms could still erase its advantage over repeating last week.",
+  "question": "Can delayed heat and increasing afternoon highs reduce misses without replacing them with false alarms?",
+  "method": [
+    "Compare the earlier release-aware hourly model, last week's sampled highs, the historical median excess, the previous rising-heating rule, a decaying continuation of recent three-day water warming and a weather-conditioned alternative. A higher-risk storage trial lets the excess above a seasonal daily forecast persist while the forecast air remains warm. Compute from prior observations only. Do not rank a winner from a year without confirmed warm cases. Preserve matched comparisons by year, all three seasons and day 14."
+  ],
+  "measured": [
+    "Require favorable paired error bounds against the original forecast and weekly persistence on both later summers, fewer confirmed misses and no added false alarms. Keep exploratory alternatives visible when selection support is absent."
+  ],
+  "results": [
+    "Original model misses on confirmed warm outcomes were 78 and 77 in the two years. The median estimate missed 70 and 60. The rising-heating trial missed 65 and 51.",
+    "Damped continuation missed 65 and 54. Weather conditioning missed 68 and 59. Rising heating could add five and nine false calls against the original model. Development year 2023 had no confirmed warm cases at this cutoff."
+  ],
+  "limitations": [
+    "Historical research replays on late-May to July 2023, 2024 and 2026 Feather River water observations and already archived initialized meteorology. No 2025, new downloads, threshold tuning or calibration. Forecasts are tested against sampled water at individual thermometers. Missing reports remain unknown. The index does not establish fish exposure or survival. Publication times of the original water observations are unavailable.",
+    "All case counts are overlapping historical forecast comparisons. Missing values remain unknown. The lower limit relies on the recorded temperatures being credible. A gauge measures water, without establishing exposure or survival for fish."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "A hot afternoon and a release of warmer water can produce different temperature histories. The trials test how long the prior warming persists.",
+  "prediction": "No new candidate passed both years against persistence with no false-alarm cost. The initial year could not distinguish the alternatives at this threshold.",
+  "decision": "Do not promote. Focus on estimating incoming mean water temperature.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_bounded_heat_20261229/forecasts-plan.md"
+    },
+    {
+      "label": "Original weekly thresholds",
+      "path": "tools/validation/bay_thermal_weeks_20261229/design.md"
+    },
+    {
+      "label": "Gap stress test",
+      "path": "tools/validation/bay_thermal_gaps_20261229/README.md"
+    },
+    {
+      "label": "Quarter-hour comparison",
+      "path": "tools/validation/bay_sensor_pulses_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/lb_data.py",
+      "label": "lb_data.py"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/lb_score.py",
+      "label": "Thermal alternatives"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/lb_limits.py",
+      "label": "Proof checks and outcome ranges"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/lb_run.py",
+      "label": "Exact masking checks"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/scores-2026.json",
+      "label": "scores-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_bounded_heat_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

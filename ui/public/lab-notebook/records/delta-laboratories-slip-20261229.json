@@ -1,0 +1,133 @@
+{
+  "id": "delta-laboratories-slip-20261229",
+  "title": "Will a conservative two-current model explain more of the point observations than a mixed node?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A conservative horizontal split helped on the two faster days and failed in slow water.",
+  "question": "The one-dimensional calculation transfers the right amount of salt while potentially missing which bank it stays on.",
+  "method": [
+    "First test idealized conservative streamtube routing against complete mixing on measured French transects using only earlier or upstream data. Use widths, discharge proportions, depth and velocity when measured. Compare no exchange to a depth and shear-based transverse mixing law with reflecting banks and two physically motivated brackets. Check grid, discharge-weighted salt, bank positions, swapped branches and null. Report failure when vertical structure invalidates two lanes."
+  ],
+  "measured": [
+    "Use only verified input units and known upstream boundaries. Check conservation and the null before comparing to independent observations. No downstream fit, no Delta claims from the analogue, no tuning a dispersion coefficient to reach a score. Require agreement on both mean and shape, with sensitivity to bed, bank, datum, density and station support. No code promotion without the full regional gates."
+  ],
+  "results": [
+    "Mean section RMS for March, May and October was 42.17, 89.37 and 110.71 µS/cm after complete mixing. Two unmixed streams gave 33.07, 71.25 and 258.45.",
+    "The depth-based transverse law gave 30.43, 65.15 and 248.25. The broader passive spread still left 234.05 in October."
+  ],
+  "limitations": [
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git.",
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A passive calculation cannot turn the contact down under the other current. Its source inventory alone is insufficient.",
+  "prediction": "The two spring improvements fail the three-survey requirement.",
+  "decision": "Do not use this as a general junction law. Keep the October contrast as a test of vertical exchange.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-slip-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "lyon",
+      "path": "tools/validation/bay_reaches_20261229/lyon.py"
+    },
+    {
+      "label": "lyon bands",
+      "path": "tools/validation/bay_reaches_20261229/lyon_bands.py"
+    },
+    {
+      "label": "lyon crossings",
+      "path": "tools/validation/bay_reaches_20261229/lyon-crossings.csv"
+    },
+    {
+      "label": "lyon legs",
+      "path": "tools/validation/bay_reaches_20261229/lyon-legs.csv"
+    },
+    {
+      "label": "lyon measured",
+      "path": "tools/validation/bay_reaches_20261229/lyon-measured.csv"
+    },
+    {
+      "label": "lyon spread",
+      "path": "tools/validation/bay_reaches_20261229/lyon-spread.csv"
+    },
+    {
+      "label": "lyon depth",
+      "path": "tools/validation/bay_reaches_20261229/lyon-depth.csv"
+    },
+    {
+      "label": "plane replay",
+      "path": "tools/validation/bay_reaches_20261229/plane-replay.md"
+    },
+    {
+      "label": "plane",
+      "path": "tools/validation/bay_reaches_20261229/plane.py"
+    },
+    {
+      "label": "nose",
+      "path": "tools/validation/bay_reaches_20261229/nose.cpp.txt"
+    },
+    {
+      "label": "lyon plane",
+      "path": "tools/validation/bay_reaches_20261229/lyon_plane.py"
+    },
+    {
+      "label": "lyon score",
+      "path": "tools/validation/bay_reaches_20261229/lyon_score.py"
+    },
+    {
+      "label": "lyon control",
+      "path": "tools/validation/bay_reaches_20261229/lyon-control.csv"
+    },
+    {
+      "label": "lyon comparison",
+      "path": "tools/validation/bay_reaches_20261229/lyon-comparison.csv"
+    },
+    {
+      "label": "lyon performance",
+      "path": "tools/validation/bay_reaches_20261229/lyon-performance.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

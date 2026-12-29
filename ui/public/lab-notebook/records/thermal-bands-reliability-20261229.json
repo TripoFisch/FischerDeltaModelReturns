@@ -1,0 +1,136 @@
+{
+  "id": "thermal-bands-reliability-20261229",
+  "title": "Which errors are still outside the stated range?",
+  "date": "2026-12-29",
+  "phase": "Temperature ranges and exposure",
+  "status": "completed",
+  "summary": "A near-target average hides station coverage from 63.6% to 89.6% in the 2026 Sacramento comparison.",
+  "question": "When and where does coverage break down?",
+  "method": [
+    "Report station and month coverage, colder and warmer misses, full available launches and only matched support. Split into early launches and those with enough own-season history. Compare day 1, 7 and 14. For the primary annual calendar-conditioned method, bootstrap paired changes using 14-day launch blocks. Count distinct target dates and repeat with nominal 50% and 90% limits."
+  ],
+  "measured": [
+    "Avoid calibration claims for sparse cells. Keep paired intervals and launch counts explicit. No uncertainty rule may be promoted from these retrospective comparisons."
+  ],
+  "results": [
+    "The combined historical-path and short-lead method covers 63.6% at Keswick and 89.6% at Balls Ferry on matched dates. Its Sacramento coverage of nominal 50% bands is 61.8% in 2024 and 55.6% in 2026.",
+    "Sacramento water in 2024 was colder than the nominal 80% limit 64 times and warmer five times. In 2026 the Feather was warmer than the upper limit 37 times and colder than the lower limit five times."
+  ],
+  "limitations": [
+    "Use the earlier August–November temperature forecasts and issued GEFS inputs. No change to their mean. Develop the uncertainty methods on 2023 only. Compare 2024 and 2026 separately as known periods with the new methods frozen. Use no 2025, protected gauges, fresh downloads or operating changes. The thermal windows are observation screens without conclusions about fish presence, habitat quality or survival.",
+    "The later dates were already known from the previous model comparison. Most launches overlap. Each score retains its own common measurement support. No operational changes."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "Directional misses can reflect persistent warm or cold bias as well as width. A symmetric band alone cannot separate them.",
+  "prediction": "The nominal 80% result does not transfer uniformly across gauges, leads or probability levels.",
+  "decision": "Retain the station and directional diagnostics before testing asymmetric ranges.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_bands_20261229/reliability-plan.md"
+    },
+    {
+      "label": "Autumn pulse comparison",
+      "path": "tools/validation/bay_pulse_seasons_20261229/README.md"
+    },
+    {
+      "label": "Earlier range calibration",
+      "path": "tools/validation/bay_thermal_source_20261229/bands-plan.md"
+    },
+    {
+      "label": "Original indicator windows",
+      "path": "tools/validation/bay_thermal_source_20261229/exposure-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/bands-2024.json",
+      "label": "bands-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/bands-2026.json",
+      "label": "bands-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_source.py",
+      "label": "Pulse archive inputs"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_policy.py",
+      "label": "Uncertainty rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_ranges.py",
+      "label": "Calibration and stability"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_event.py",
+      "label": "Weekly verification"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/pb_run.py",
+      "label": "Replay and timing checks"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/training.json",
+      "label": "2023 reference support"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/support-2024.json",
+      "label": "support-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/support-2026.json",
+      "label": "support-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_bands_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

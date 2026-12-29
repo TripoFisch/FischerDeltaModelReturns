@@ -1,0 +1,121 @@
+{
+  "id": "delta-laboratories-sorting-20261229",
+  "title": "Can the available density contrast bound vertical sorting without a rebound?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Replacing an overturn with irreversible sorting did not protect the autumn section.",
+  "question": "Dissipation removes oscillations in a closed tank. A river may maintain a steady lateral bias while denser water gradually slips underneath.",
+  "method": [
+    "Mass-preserving rearrangement. Follow the unstably stacked volume for each tributary toward its sorted state as the densimetric front crosses the section at one half internal wave speed. Use passive horizontal spread as the state before rearrangement. Compare the exact two-sided slide then stop to a continuous approach and a competition between vertical mixing and settling. Adjust the speed only as a factor-two uncertainty test. Verify bounds and symmetric mirror control. Require lower vertical and total error, report lateral error."
+  ],
+  "measured": [
+    "Use the surveyed hydraulic inputs and code checks from the Lyon comparison. The 20 bins are discharge coordinates. Treat plane geometry and travel as a rectangular approximation. Enforce scalar inventory and range, positive time, closed walls, tier averages and grid tests. Use direct observed EC at 25 °C. Report station-by-station RMS and depth and mean separately. Compare to the original complete-mixing and passive controls at the same bins. No field-derived fit. A failure at one survey prevents a universal transfer."
+  ],
+  "results": [
+    "A straight slide scored 27.00, 75.08 and 176.34 µS/cm. A gradual approach gave 25.64, 59.49 and 166.43 at the same front speed.",
+    "Even the lowest October error of these sorting tests was far above 110.71 after uniform mixing. Rearrangement passed the inventory and mirror checks."
+  ],
+  "limitations": [
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations.",
+    "Registered after inspecting the three French campaign contrasts. These are exploratory laboratory-to-field tests. The section-average flow and temperature contrast can change during passage. Survey-average density assumes the upstream water persists. The authors report potential calibration uncertainty around five percent. Never pool the three days as independent Delta stations."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A sorted volume is a possible endpoint. A monotonic approach loses the lateral momentum needed at the field sections.",
+  "prediction": "The three dates share upstream assumptions with the earlier plane tests.",
+  "decision": "Reject monotonic sorting as the replacement for a junction calculation.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-sorting-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "confluences",
+      "path": "tools/validation/bay_reaches_20261229/confluences.md"
+    },
+    {
+      "label": "junction archive",
+      "path": "tools/validation/bay_reaches_20261229/junction_archive.py"
+    },
+    {
+      "label": "junction source",
+      "path": "tools/validation/bay_reaches_20261229/junction-source.json"
+    },
+    {
+      "label": "plane replay",
+      "path": "tools/validation/bay_reaches_20261229/plane-replay.md"
+    },
+    {
+      "label": "plane",
+      "path": "tools/validation/bay_reaches_20261229/plane.py"
+    },
+    {
+      "label": "nose",
+      "path": "tools/validation/bay_reaches_20261229/nose.cpp.txt"
+    },
+    {
+      "label": "lyon plane",
+      "path": "tools/validation/bay_reaches_20261229/lyon_plane.py"
+    },
+    {
+      "label": "lyon score",
+      "path": "tools/validation/bay_reaches_20261229/lyon_score.py"
+    },
+    {
+      "label": "lyon control",
+      "path": "tools/validation/bay_reaches_20261229/lyon-control.csv"
+    },
+    {
+      "label": "lyon comparison",
+      "path": "tools/validation/bay_reaches_20261229/lyon-comparison.csv"
+    },
+    {
+      "label": "lyon performance",
+      "path": "tools/validation/bay_reaches_20261229/lyon-performance.csv"
+    },
+    {
+      "label": "sorting",
+      "path": "tools/validation/bay_reaches_20261229/sorting.py"
+    },
+    {
+      "label": "sorted comparison",
+      "path": "tools/validation/bay_reaches_20261229/sorted-comparison.csv"
+    },
+    {
+      "label": "sorted limits",
+      "path": "tools/validation/bay_reaches_20261229/sorted-limits.csv"
+    },
+    {
+      "label": "sorted performance",
+      "path": "tools/validation/bay_reaches_20261229/sorted-performance.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

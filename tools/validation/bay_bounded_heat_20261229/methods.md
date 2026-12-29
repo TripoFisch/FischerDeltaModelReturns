@@ -1,0 +1,21 @@
+# Using a partial record without estimating an unobserved temperature
+
+The [design](design.md) describes the [previously archived thermometer reports](../bay_sensor_pulses_20261229/README.md). For lead seven we average daily highs on days 1–7 after launch. For lead fourteen we average days 8–14. Each day ends at 08 UTC. There are 96 possible measurements per day. Require at least one valid sample per day to establish a lower limit. A fully missing day or an incomplete week without a confirmed exceedance gives an unknown outcome. The bound concerns sampled maxima only and assumes the measured values themselves are valid.
+
+## Pairing forecasts with uncertain outcomes
+
+All forecasts of a particular weekly endpoint must face the same outcome. If two forecasts both predicted the same class they can make no relative gain at that endpoint. For every uncertain thermometer-date, we calculate the total change in errors twice, once if warm and once if cool. Add the smaller and larger total changes separately across dates. We also calculate the difference after giving each date equal weight. Changing the unknown outcome independently at every row is a looser check. We tested paired arithmetic, reversal and ordering with 81 enumerated small cases. Treating adjacent weekly endpoints as free can admit outcomes that no physical water-temperature path could produce. This widens the ranges.
+
+## What was available at issue
+
+Late May and June contribute 22 launches with eight weekly endpoints each year. The other life-stage comparisons add 17 July starts where appropriate. The archived daily mean forecast and its archived hourly reconstruction are held fixed. Historical maximum and heating estimates need 72 readings on each of the previous seven days, plus the original readiness flag. They can underestimate heat when a sample was missed. Retaining only complete histories leaves 64 predictions in 2024 and 32 in 2026. The median estimates then miss at least 43 and six. The fully measured earlier comparison and the older limit based on maximum historical hourly change are separate tests.
+
+The median estimate uses the median of seven daily peak excesses above the available daily averages. The rising-heating variant uses their 75th percentile if the last three excesses average higher than the first three. Another carries half the positive change of the daily means between the same groups, capped before halving at 0.8°C and then damped with a three-day time scale. A weather variant applies this only when three archived GEFS air samples average higher than the initial forecast day. The storage trial adds to the rising-heating forecast the amount by which the last observed daily average exceeds the forecast's first daily mean, limited to 1°C. That excess decays with a seven-day time scale in warmer forecast air and two days otherwise. This is a hypothetical memory of earlier warming. It does not measure reservoir storage.
+
+The 2023 spring sample had no definite warm cases at 68°F, so no new method was selected. All later comparisons are exploratory. The error decomposition uses only completely observed missed weeks. Subtract the original forecast mean from the observed mean, then assign the remainder of the high-temperature shortfall to the heating adjustment. In the storage and trend alternatives the remainder includes their additional mean adjustments. The main comparison reports only the simple median.
+
+## Sensitivity
+
+Dropping each day's highest reading left 70 and 60 definite misses in the two years. A uniform 0.3°C downward shift in measured temperatures reduced those counts to 52 and 22. Requiring 90 measurements on every day reduced the 2026 count to twelve. A missing hour matters more to coverage than to the direction of these errors. No test establishes a manufacturer's error bar or proves a failure of the underlying sensor.
+
+The first numerical masking attempt compared arrays with different memory layouts and found rounding differences of up to 1.8 × 10⁻¹⁴°C. The [replay driver](lb_run.py) holds layout constant for full and truncated histories. All 117 launches then met exact equality without loosening the comparison. The archived daily forecasts retain their own original historical data and publication-time limitations.

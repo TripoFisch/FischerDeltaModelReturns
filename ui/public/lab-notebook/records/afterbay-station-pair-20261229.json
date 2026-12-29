@@ -1,0 +1,92 @@
+{
+  "id": "afterbay-station-pair-20261229",
+  "title": "Would a reservoir thermometer constrain conditions at the outlet?",
+  "date": "2026-12-29",
+  "phase": "Thermalito Afterbay gauge",
+  "status": "completed",
+  "summary": "There are no shared hours to compare a modern reservoir sensor against Feather River thermometers.",
+  "question": "If the thermal series exists, does it measure what enters the high-flow channel or only one position within the afterbay?",
+  "method": [
+    "Conditional on hourly support, compare exact UTC observations against archived CDEC FTA, FRA and Gridley temperatures in the two fixed June windows. Keep the CDEC summertime clock alternative and flag exclusion. Look for exact retransmissions, fixed offsets, missing intervals and low daily range before any physical interpretation."
+  ],
+  "measured": [
+    "Require a complete response, documented water temperature in degrees Celsius, one identifiable instantaneous series and a minimum of 96 simultaneous hours in each year. Do not silently replace a missing stream with nearby daily means. Keep unresolved linkage and gauge ownership issues explicit."
+  ],
+  "results": [
+    "Neither June 11–23 period in 2024 or 2026 has eligible USGS reservoir temperature at 11406870. No comparison under either clock is possible.",
+    "Retransmission, vertical location, daily range and offsets remain untested. The 1968 extrema cannot establish a 2024 or 2026 relationship."
+  ],
+  "limitations": [
+    "Bounded public check at USGS-11406870. No 2025 readings. The location page advertises a temperature record between 2024 and 2026, but that alone cannot establish continuous, representative or independent reporting. Preserve date, timezone, sensor identity, units and status. The reservoir and its outlet are separate physical locations.",
+    "The catalog check covers one USGS monitoring location and parameter. An agency may hold other unpublished or separately cataloged observations."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the public artifacts and the exact numerical instructions in reproduce.md for checks against earlier archives."
+  ],
+  "physics": "Water inside the reservoir can differ from the temperature withdrawn at an outlet gate and later measured downstream.",
+  "prediction": "There is no independent pair for either requested period. Do not treat unavailable coverage as agreement.",
+  "decision": "Keep the pairing check open until simultaneous measurements of withdrawn and downstream water become available.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_afterbay_station_20261229/pair-plan.md"
+    },
+    {
+      "label": "Closest Feather temperature sensors",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Flow split and measured outlet support",
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/sources.json",
+      "label": "Reservoir catalog inventory"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/af_request.py",
+      "label": "Catalog and eligibility checks"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_afterbay_station_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

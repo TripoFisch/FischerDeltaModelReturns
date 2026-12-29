@@ -1,0 +1,30 @@
+{
+ "host_plans": {
+  "flow-plan.md": "2ba92e71443c38822584d1ef9ddb9cbfeada29bf50dbf5d6ddfbf7c18089b95a",
+  "inventory-plan.md": "9c35e300340865a6bcaa74d9f7930f0f40ce420b9163ed411638ec762f90cbeb",
+  "range-plan.md": "cc5d5c308b05676e55a5a74bd55a964d1b7cf04a15b904c125d37425d39c2c77"
+ },
+ "files": {
+  "ah_daily.py": "ac9953d8b25d49094e1fb559691617dc791ed5b8bfb0ebf9dab304c81c35f354",
+  "ah_flow.py": "888864ceb24065365af76e926fb439a114cead718dc8c7e30db6d0102900f734",
+  "ah_source.py": "75914428f5ba97baf1a13b3f2c42d7b86b62d6c9d8fe963733ca39ad9aaddc0b",
+  "design.md": "53625d7f2cf4abea2032dc90109dddb579e0bf8a1922ca178e2ee29e1863450d",
+  "pre.json": "e390f89d7301eea63c2980b16250173eeb62808c2ac4e0f45b0119d640ca4052",
+  "training.json": "4cf4b9b3e31bd50f5f76a7d3ef6267d110c2f640126ec4b21c5e093fbb66e639"
+ },
+ "urls": {
+  "00010": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?monitoring_location_id=USGS-11406920&parameter_code=00010&time=1987-01-01%2F1989-12-31&limit=5000&f=json",
+  "00060": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?monitoring_location_id=USGS-11406920&parameter_code=00060&time=1987-01-01%2F1989-12-31&limit=5000&f=json"
+ },
+ "slot": [
+  "2026-12-29T11:30:00+00:00",
+  "2026-12-29T12:15:00+00:00"
+ ],
+ "dependencies": {},
+ "inputs": {
+  "SCR/00010.bin": "cbc0ee01c75ae6351cd90f8943cd380545a13f523859cfcbb068596a1312cb1a",
+  "SCR/00010.receipt": "a44d61832f4815431cbd483431c2403eb38a2970eaecaf5a1e563d9247c4925e",
+  "SCR/00060.bin": "5d2af4db695d996cf8b26d651dc1ef0d76b040d8ad10c8e42a349ff5b83304f7",
+  "SCR/00060.receipt": "3d1caf4bf82b82ab00bd409db6d8e745e8072af92e5612e41d1dbf4fda9763ab"
+ }
+}

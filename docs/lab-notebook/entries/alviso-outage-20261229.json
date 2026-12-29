@@ -1,0 +1,97 @@
+{
+  "id": "alviso-outage-20261229",
+  "title": "Was the A8 instrument missing for the day or the whole season?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The short 2016 feeder inventory missed data later in the summer. The recovered readings still did not support a full two-week lookback for a July 2016 forecast.",
+  "question": "Does a blank 12-hour inventory at the A8 feeder hide usable 15-minute records elsewhere within the two already chosen windows?",
+  "method": [
+    "The 15 July 2016 feeder inventory returned zero rows, while the corresponding 2017 request lists temperature, conductance and turbidity. Both complete 42 day discharge requests returned zero rows. The paired inventory method selected only discharge at the feeder and temperature in the slough. It used eight of the twelve permitted calls.",
+    "Use the last four calls to check the exact same July 1 to August 12 UTC windows at the feeder for temperature (00010) and specific conductance (00095). Keep all 2017 values sealed. This extends the inventory support rule. Do not change the dates, inspect other stations, seek alternative parameter codes or exceed twelve calls. Confirm units, approved coverage, flags and the duration of the gap. Compare the two sites for temperature only if the support test allows it."
+  ],
+  "measured": [
+    "Keep the original inventory failure visible. A longer matching series needs the same 80% primary support threshold and clocks. A separate temperature record cannot become discharge or gate-operation evidence."
+  ],
+  "results": [
+    "The second request design stayed within the original cap of twelve public calls. Feeder temperature support was 0, 787 and 1,330 of 1,344 bins in the three 2016 blocks. Conductance had 0, 787 and 1,327.",
+    "In 2017 feeder temperature had 1,344, 1,320 and 1,324 bins. Conductance had 1,344, 1,101 and 193. A usable 2017 temperature record did not imply comparable conductance coverage."
+  ],
+  "limitations": [
+    "A failed archive inventory can be caused by an outage, agency publication support or separate field quality controls. A blank response does not establish a physical failure.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "A short inventory can misclassify an intermittently sampled instrument.",
+  "prediction": "No 2016 feeder launch qualified. Use 2017 only for the previously reserved test.",
+  "decision": "Keep the incomplete windows documented and the same support limits for both instruments.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the incomplete windows documented and the same support limits for both instruments."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_alviso_20261229/alviso-outage-plan.md"
+    },
+    {
+      "label": "Aerial context",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Model coverage at the pond complex",
+      "path": "tools/validation/bay_berms_20261229/ownership.json"
+    },
+    {
+      "label": "Historical water-control map receipt",
+      "path": "tools/validation/bay_berms_20261229/receipt-diagram.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_alviso_20261229/README.md"
+    },
+    {
+      "label": "archive.json",
+      "path": "tools/validation/bay_alviso_20261229/archive.json"
+    },
+    {
+      "label": "outage.json",
+      "path": "tools/validation/bay_alviso_20261229/outage.json"
+    },
+    {
+      "label": "outage.sha256",
+      "path": "tools/validation/bay_alviso_20261229/outage.sha256"
+    },
+    {
+      "label": "outage.py",
+      "path": "tools/validation/bay_alviso_20261229/outage.py"
+    },
+    {
+      "label": "clock.json",
+      "path": "tools/validation/bay_alviso_20261229/clock.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_alviso_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_alviso_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_alviso_20261229/checks.txt"
+    }
+  ]
+}

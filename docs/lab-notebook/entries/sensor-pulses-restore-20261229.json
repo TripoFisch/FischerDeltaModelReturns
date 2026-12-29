@@ -1,0 +1,152 @@
+{
+  "id": "sensor-pulses-restore-20261229",
+  "title": "Can exact event times enlarge the fair weekly forecast comparison?",
+  "date": "2026-12-29",
+  "phase": "Quarter-hour water temperatures",
+  "status": "completed",
+  "summary": "Only 25 exact historical temperatures were recoverable, all at Robinson Riffle.",
+  "question": "How many earlier weekly scores can be directly checked when retaining all original hourly readings and restoring only eligible historical gaps?",
+  "method": [
+    "Keep earlier archived daily means and original release-aware hourly blend. Add coincident observed event values only where the earlier feed is missing and identity checks pass. Require fully observed history and target weeks. Compare exact weekly persistence, the older hourly blend and the frozen seven-day median heating adjustment on matching support across all nine sites. Report changes by site, day 14, spring and July. Keep the original readiness filter and do not allow data later than issue to initialize the forecast."
+  ],
+  "measured": [
+    "Preserve the complete hourly comparison. Require unambiguous station, units, sample time and cross-feed agreement before treating a coincident event reading as direct support. No substitutions at unmeasured times. Report all lost sites, excluded cases, timing alternatives and shared outages. No operational change or scoring claim against an independently issued competitor."
+  ],
+  "results": [
+    "One direct reading in 2023, two in 2024 and 22 in 2026 were present at the missing timestamps. Overlapping windows meant the 2024 records added 38 comparisons and the 2026 records five.",
+    "The nine-site median-heating error moved from 0.566°C to 0.564°C in 2024 and was about 0.575°C before and after in 2026. These are different sample sets."
+  ],
+  "limitations": [
+    "Use only previously studied late-May through July dates and public California Water Data records in 2023, 2024 and 2026. No 2025. The earlier hourly forecasts and gauge records are immutable. New subhourly comparisons are sensitivity checks with 2023 choice and separately sealed 2024 and 2026 checks. Both feeds can be derived from one sensor. Original publication times and fish presence are unknown.",
+    "These are overlapping retrospective forecasts with earlier water observations and weather inputs. The thermometer can miss short pulses or sample only one bank. Repeated publication of a reading cannot validate instrument accuracy."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public and follow reproduce.md to replay the archive. The source clarification is preserved in lineage.json alongside the original acquisition plan."
+  ],
+  "physics": "The original thermal forecast below the afterbay was already using the same water sensor. It gained no direct missing values.",
+  "prediction": "Coverage changed without a like-for-like demonstration of numerical improvement.",
+  "decision": "Preserve the additional comparison as evidence about reporting support only.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_sensor_pulses_20261229/restore-plan.md"
+    },
+    {
+      "label": "Earlier forecast archive",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "label": "Earlier full-week measurements",
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md"
+    },
+    {
+      "label": "Previous empirical gap choices",
+      "path": "tools/validation/bay_thermal_gaps_20261229/gap-choice.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_score.py",
+      "label": "Matched field scores"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_predict.py",
+      "label": "Peak temperature predictors"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/forecast-2023.json",
+      "label": "forecast-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/forecast-2024.json",
+      "label": "forecast-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/forecast-2026.json",
+      "label": "forecast-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_measure.py",
+      "label": "Temperature and outage analysis"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2023.json",
+      "label": "measured-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2024.json",
+      "label": "measured-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/measured-2026.json",
+      "label": "measured-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/selection.md",
+      "label": "Forecast alternatives"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/lineage.json",
+      "label": "Original feed and station histories"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_source.py",
+      "label": "qs_source.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_lineage.py",
+      "label": "qs_lineage.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/qs_assemble.py",
+      "label": "qs_assemble.py"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_sensor_pulses_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}
