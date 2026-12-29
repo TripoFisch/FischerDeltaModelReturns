@@ -85,6 +85,18 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a longer tide record recover the missing lunar cycles without hiding reversals?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-window-20261229.html) · 2026-12-29 · completed
 - [Can we reduce spurious countercurrents without losing the turns that matter?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-opposed-20261229.html) · 2026-12-29 · completed
 - [Does the longer lunar estimate work in a different estuary?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-hudson-20261229.html) · 2026-12-29 · completed
+- [Can a change in the salt range warn that the previous tide is obsolete?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-turn-20261229.html) · 2026-12-29 · completed
+- [Does a five-day transition improve salt forecasts on different calendars?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-transfer-20261229.html) · 2026-12-29 · completed
+- [Can a hydraulic estimate supply the slow salt change missing from a local tide?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-supply-20261229.html) · 2026-12-29 · completed
+- [How does the gauge estimate stand beside DSM2 and the local simulation?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-solver-20261229.html) · 2026-12-29 · completed
+- [Can local tidal noise separate unreliable salt forecasts from broad, predictable tides?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-scales-20261229.html) · 2026-12-29 · completed
+- [Does a misplaced tidal phase masquerade as salt moving upstream?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-phase-20261229.html) · 2026-12-29 · completed
+- [How much of the gain comes from the new gauge equation?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-mixture-20261229.html) · 2026-12-29 · completed
+- [Can the weekly tide carry days six to fourteen after the starting bias fades?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-handoff-20261229.html) · 2026-12-29 · completed
+- [What changes when an older archive has readings missing from the newest one?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-gaps-20261229.html) · 2026-12-29 · completed
+- [Can tide agreement protect gauges where the regional average hides a loss?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-coherent-20261229.html) · 2026-12-29 · completed
+- [Can earlier gauge histories support a fair test of forecast memory?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-clocks-20261229.html) · 2026-12-29 · completed
+- [How often does the measured conductivity stay inside a forecast interval?](https://tripofisch.com/sturgeon/lab-notebook/tide-memory-bands-20261229.html) · 2026-12-29 · completed
 - [Does shear-driven mixing limit false reversals behind the island?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-wall-20261229.html) · 2026-12-29 · completed
 - [Does a persistent sideways circulation distinguish the two halves of a tidal reversal?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-spin-20261229.html) · 2026-12-29 · completed
 - [Does slack refer to the whole horizontal speed or to flow along the channel?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-speed-20261229.html) · 2026-12-29 · completed
@@ -795,12 +807,40 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Would Bay floodplain flows change under equal wave steps?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-bay-wave-20261229.html) · 2026-12-29 · completed
 - [Separate real marsh turns from lines drawn to network junctions](https://tripofisch.com/sturgeon/lab-notebook/montezuma-axis-source-20261229.html) · 2026-12-29 · completed
 - [Do occasional hydraulic retries choose the distant salt peak?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-adaptive-step-20261229.html) · 2026-12-29 · completed
+- [Do sharper vertical profiles move energy out of the camera view or dissipate it?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-work-20261229.html) · 2026-12-29 · completed
+- [Does sideways flow help forecast a turn in the Suisun Bay channels?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-vector-20261229.html) · 2026-12-29 · completed
+- [Can a simpler vertical carrier produce a better velocity forecast?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-truncate-20261229.html) · 2026-12-29 · completed
+- [Can a second look at the current within each step recover a fast wake?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-stages-20261229.html) · 2026-12-29 · completed
+- [Does local water storage explain when a persistent velocity adjustment fails?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-stage-20261229.html) · 2026-12-29 · completed
+- [Does the fixed rim do pressure work on the observed wake?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-sealed-20261229.html) · 2026-12-29 · completed
+- [What happened to opposite currents in December 2021?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-recession-20261229.html) · 2026-12-29 · completed
+- [Can we trade fewer false calls for more correctly located reversals?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-rank-20261229.html) · 2026-12-29 · completed
+- [Can we tell a passing pulse from a persistent background change?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-pulse-20261229.html) · 2026-12-29 · completed
+- [Can a three-dimensional pressure adjustment suppress false island reversals?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-pressure-20261229.html) · 2026-12-29 · completed
+- [Do paired forecast errors give useful odds in the inland gauges?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-odds-20261229.html) · 2026-12-29 · completed
+- [Can a residual correction for the Bay survive other tides?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-memory-coasts-20261229.html) · 2026-12-29 · completed
+- [How long does a new flow background last?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-memory-20261229.html) · 2026-12-29 · completed
+- [How much vertical structure is visible to the Bay instruments?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-layers-20261229.html) · 2026-12-29 · completed
+- [Should a pressure step count half a cell on the edge of a camera?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-half-20261229.html) · 2026-12-29 · completed
+- [Does the current estimate depend on the direction or height of the instrument?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-frame-20261229.html) · 2026-12-29 · completed
+- [Does the inland interaction gain extend beyond the three USGS instruments?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-export-20261229.html) · 2026-12-29 · completed
+- [Does the artificial edge of the camera view drive return flow?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-edges-20261229.html) · 2026-12-29 · completed
+- [Is the gain at the inland stations coming from the mean tide or the vertical shear?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-decompose-20261229.html) · 2026-12-29 · completed
+- [Could a few dates or a few campaigns explain the gain from transverse velocity?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-confidence-20261229.html) · 2026-12-29 · completed
+- [Does small-scale vertical structure destabilize the return flow?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-carrier-20261229.html) · 2026-12-29 · completed
+- [Is the water already moving faster toward the ocean when we start the forecast?](https://tripofisch.com/sturgeon/lab-notebook/modal-return-background-20261229.html) · 2026-12-29 · completed
 - [Can the archived summer air reproduce the published slough forecasts exactly?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-weather-20261229.html) · 2026-12-29 · completed
 - [Can the clock certificate survive a JSON round trip?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-typed-20261229.html) · 2026-12-29 · completed
 - [Does the slough method transfer to the same piers in a warm season?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-summerpiers-20261229.html) · 2026-12-29 · completed
 - [Does the exchange advantage survive a summer transfer?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-summer-20261229.html) · 2026-12-29 · completed
 - [Can a tidal excursion from the Golden Gate separate ocean-influenced gauges from inland water?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-gate-20261229.html) · 2026-12-29 · completed
 - [Can the daily temperature swing indicate the effective mixed depth?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-admittance-20261229.html) · 2026-12-29 · completed
+- [Does a mixed throat isolate the blind fingers at Discovery Bay?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-tongue-20261229.html) · 2026-12-29 · completed
+- [Can turbulent exchange reach the quiet water at Doughty Cut?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-shear-20261229.html) · 2026-12-29 · completed
+- [Does a depth-derived margin transfer from Grant Line to Sherman Lake?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-reach-20261229.html) · 2026-12-29 · completed
+- [How much water moves slowly at Doughty Cut?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-depth-20261229.html) · 2026-12-29 · completed
+- [Does the shared Grant Line error persist across a tide?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-cycle-20261229.html) · 2026-12-29 · completed
+- [Are Doughty Cut and Grant Line East missing the same water?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-crossing-20261229.html) · 2026-12-29 · completed
 - [Does timing of bed stirring matter when we keep the full tide’s speed scale?](https://tripofisch.com/sturgeon/lab-notebook/layer-motion-stirring-20261229.html) · 2026-12-29 · completed
 - [Will limiting mixing by buoyancy improve the water reaching both Port Chicago and inland gauges?](https://tripofisch.com/sturgeon/lab-notebook/layer-motion-portability-20261229.html) · 2026-12-29 · completed
 - [Does the salt contrast across an estuary explain the different flood and ebb reversals?](https://tripofisch.com/sturgeon/lab-notebook/layer-motion-head-20261229.html) · 2026-12-29 · completed

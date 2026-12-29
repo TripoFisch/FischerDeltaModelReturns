@@ -1,0 +1,11 @@
+# Does the artificial edge of the camera view drive return flow?
+
+Registered December 29, 2026 UTC before evaluation.
+
+If pressure changes can adjust flux at the camera edge as well, do the conclusions about the island wake survive?
+
+As a separate physical boundary condition allow each nonconstant cosine mode to adjust flux through the open faces. Use zero exterior pressure correction at those faces in the graph solve. Keep the water-column mean velocity, vertical closure and inner island constraint. Compare to fixed-edge modal projection for both one and two modes. Report open transport, Reynolds-scale sensitivity and turn penalties.
+
+At the primary 5% cutoff require fewer or equal false calls and at least as many signed hits as the common and full controls for both speed regimes in both zones. Also require lower lower-layer anomaly RMS, including the high image-weight subset, and no increase in penalized turn errors in either direction. Retain 2% and 10% for sensitivity. Require a stable change between four and eight substeps, no larger than the full carrier's RMS change. Reject any recorded normalized mass, momentum, vertical-boundary, top or net transport energy defect exceeding 1e−10, mean defect above 1e−12 m/s or accepted stage crossing fraction above 0.8 plus roundoff. Confirm stationary input, axis swap within 1e−12 m/s and the original donor controls. These are measured-mean reconstructions. No operational change. Require true modal pressure residual below 1e−9 per second, projection energy orthogonality error below 1e−10 and no gain in the grid sum of squared face speed including the implied vertical component. Test at both run speeds. Keep the same eight and four substep comparison and also compare to the matching unprojected cosine carrier.
+
+Use only the two earlier laboratory development records from Paul M. Branson at UWA, DOI 10.26182/wzfp-n564. Keep 24 layers, sampled elevations, matched streamwise layer contrast, complete wet columns and image sensitivity unchanged. Start Run24 at zero and evaluate from 342 seconds, Run21 at second 42 after both gaps, evaluate from second 344. The camera measures a finite part of the tank. No new views of Run09, no real-world forecast or salinity claim.

@@ -1,0 +1,105 @@
+{
+  "id": "modal-return-export-20261229",
+  "title": "Does the inland interaction gain extend beyond the three USGS instruments?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The current interaction helped speed forecasts on 35 of 39 NOAA records. Gains in warning accuracy did not carry over consistently.",
+  "question": "A change that helps a river mouth might lose skill in tidal entrances on the open coast. How consistently do the velocity and warning gains travel?",
+  "method": [
+    "Repeat the interaction, shear substitution and common-count warning tests without local adjustment on the 30 earlier and nine later NOAA instruments in the paired survey. Keep the actual clock schedule for predictions, but set the allowance on the complete launch-relative grid with one point per six minutes. For ranking use each complete six-minute slot, match the first observed time only when unique, exclude duplicates and report offsets and retained counts. Compare unranked speeds and calls at the original exact observation times."
+  ],
+  "measured": [
+    "Apply the registered velocity and warning criteria to the Bay and other sites separately in both deployment sets. Require preserved accuracy and timing under leave-one-campaign checks. Retain both weekly and daily losses, survey mask and controls. One group loss is enough to reject an operational claim."
+  ],
+  "results": [
+    "The interaction lowered 14-day axial error on 15 of 16 earlier Bay deployments and 13 of 14 elsewhere. In the later survey it improved two of three in the Bay and five of six elsewhere. No record lost more than 5%.",
+    "False calls rose from 544 to 593 outside the Bay in the earlier survey and from 116 to 131 in the later Bay survey. In that later Bay group the ebb timing penalty rose from 12.955 to 13.163 minutes.",
+    "The equal-count weaker-layer ranking gained 25 and eight detections in the two earlier groups. It gained four in the later Bay group and lost two elsewhere. The six-minute matching excluded eight ambiguous observations. Unranked speeds used the recorded times."
+  ],
+  "limitations": [
+    "All 39 historical NOAA deployments are already open from the paired survey and predecessor studies. Use their exact archived input records. The 28-day history is the only input beyond the clock. Require the earlier coverage rules. Never open another held record here. No paired DSM2 velocity at the same depths. No production change."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The tide turns in two horizontal dimensions at other sites as well. Differences in profile spacing, inlet shape and the strength of the secondary flow can affect opposition tests.",
+  "prediction": "These surveys were already open. Better mean speed on most deployments coexists with losses on timing and warning criteria.",
+  "decision": "Carry the velocity comparison forward to independent observations and retain both warning failures. Do not apply a site-specific exception.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "51a9632a2dc45e39ad95508689fe977878f4652a",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_modal_return_20261229/modal-return-export-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_modal_return_20261229/reproduce.md"
+    },
+    {
+      "label": "Forecast combinations",
+      "path": "tools/validation/bay_modal_return_20261229/ranking.py"
+    },
+    {
+      "label": "Comparison rules",
+      "path": "tools/validation/bay_modal_return_20261229/comparison.py"
+    },
+    {
+      "label": "Velocity errors",
+      "path": "tools/validation/bay_modal_return_20261229/hybrid.csv"
+    },
+    {
+      "label": "Daily errors",
+      "path": "tools/validation/bay_modal_return_20261229/hybrid-daily.csv"
+    },
+    {
+      "label": "Reversals",
+      "path": "tools/validation/bay_modal_return_20261229/hybrid-signs.csv"
+    },
+    {
+      "label": "Site and group omissions",
+      "path": "tools/validation/bay_modal_return_20261229/hybrid-check.csv"
+    },
+    {
+      "label": "Table checksums",
+      "path": "tools/validation/bay_modal_return_20261229/scores.sha256"
+    },
+    {
+      "label": "Ranking coverage",
+      "path": "tools/validation/bay_modal_return_20261229/rank-support.csv"
+    },
+    {
+      "label": "Warning counts",
+      "path": "tools/validation/bay_modal_return_20261229/rank.csv"
+    },
+    {
+      "label": "Omission checks",
+      "path": "tools/validation/bay_modal_return_20261229/rank-check.csv"
+    },
+    {
+      "label": "Clustered uncertainty",
+      "path": "tools/validation/bay_modal_return_20261229/intervals.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_paired_survey_20261229/reproduce.md"
+    }
+  ]
+}

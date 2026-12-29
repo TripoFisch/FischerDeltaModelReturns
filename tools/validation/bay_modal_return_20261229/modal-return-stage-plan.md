@@ -1,0 +1,11 @@
+# Does local water storage explain when a persistent velocity adjustment fails?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Can the sign of local water-level change warn against holding an unusual flow error near launch?
+
+Use the same prelaunch USGS profiles and matched water-surface observations, restricted to the original 27 histories only. Form 25-hour mean water levels and tidal mean velocity residuals. Fit two components of the mean velocity to the time difference between adjacent water-level blocks. Subtract the fitted effect of filling or draining from the last observed velocity offset. Also remove the fitted effect of the absolute height anomaly alone, and test the joint projection onto both stage and change. Use centering and only transitions with both levels present. Require five and the final transition, or leave the current estimate unchanged. Keep the shear forecast fixed.
+
+Keep earlier and later NOAA Bay and non-Bay groups separate from the three USGS stations. Require lower 14-day, first-five-day, and last-day RMS for axial and total horizontal velocity in each group versus the interaction fit. Require no 14-day axial loss above 5% on any launch. Keep the original warning test of no fewer correct calls and no more false calls at 2 cm/s, and both directions of penalized turn time. Also report the Texas pair and the December TOL launch, which motivated these tests. Development only. Apply these checks only to the 27 USGS replays. Require reliable rank for the selected regression or use the unchanged forecast. Report activation support and improvement relative to persisting the entire mean. No comparable NOAA water-surface history was selected.
+
+Development replay only. Restrict USGS archive DOI 10.5066/P14QSDXY to the 27 already scored station starts in fortnight.py, including its masks, omitted windows and 2021–22 time limits. No new USGS test or 2023 profiles. Three sites have 15-minute profiles, two sampled half-depth means and an inland-positive axis. Keep the USGS cross-channel sign as archived. All estimates launched on the original dates use only the 28 preceding days and astronomical clocks. We lack original arrival times, datum revisions and a matched DSM2 forecast of layered speed. Point velocity cannot establish channel discharge or salt flux. No production change.

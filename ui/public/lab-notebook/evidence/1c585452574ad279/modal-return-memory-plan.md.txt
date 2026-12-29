@@ -1,0 +1,11 @@
+# How long does a new flow background last?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Can we learn relaxation and vertical response from the measured tide before launch instead of specifying how fast the correction disappears?
+
+Within the same 28-day tidal fit, end consecutive non-overlapping 25-hour averages at launch. Estimate lag-one persistence of the vector mean error and shear error separately. Use the dot products of consecutive valid blocks divided by the earlier squared norms, bounded in [0,1]. Apply fractional powers to the last valid launch block. Separately estimate the lag matrix connecting both mean and shear with the same scalar coefficients for both horizontal components. Bound the largest singular value at one and use piecewise linear interpolation from one predicted 25-hour block to the next. Preserve gaps. Require at least five valid transitions and full last block support. Otherwise use the unmodified forecast.
+
+Reproduce prior along-channel joint velocity scores and counts. Use common finite profiles. Require lower mean two-layer axial RMS and vector RMS than the joint fit overall, per site, in the first five days and on day 14. Require no individual 14-day axial regression over 5%, lower error than holding everywhere the last scheduled observation exists, no loss of signed hits or increase in false calls at 2 cm/s, and no worse flood or ebb timing with unmatched turns charged 90 minutes. Record sensitivity at 1 and 4 cm/s, daily and per launch. Keep skill separate from heading and sensor placement. Use the same gates versus the interaction model. Require decay to be non-expansive, and retain each launch’s coefficients, history checks and losses.
+
+Development replay only. Restrict USGS archive DOI 10.5066/P14QSDXY to the 27 already scored station starts in fortnight.py, including its masks, omitted windows and 2021–22 time limits. No new USGS test or 2023 profiles. Three sites have 15-minute profiles, two sampled half-depth means and an inland-positive axis. Keep the USGS cross-channel sign as archived. All estimates launched on the original dates use only the 28 preceding days and astronomical clocks. We lack original arrival times, datum revisions and a matched DSM2 forecast of layered speed. Point velocity cannot establish channel discharge or salt flux. No production change.

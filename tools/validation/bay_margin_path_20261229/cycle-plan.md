@@ -1,0 +1,9 @@
+# Does the shared Grant Line error persist across a tide?
+
+The [first junction study](crossing-plan.md) found 94.6% of the combined squared error shared on the matched Doughty Cut and Grant Line East readings. No adjustment to a prediction follows from that alone. Check whether slow, common errors dominate the budget before attributing the residual to a timing problem. This question follows the junction test and precedes inspection of the time components.
+
+Use its source 51a9632a2dc45e39ad95508689fe977878f4652a, six development starts, archived station clocks, quarter-hour masks and control predictions only. No new dates, protected observations, gate changes or forecast adjustments. Compare DGL and GLE, ORX and DGL, then GLE and GLC. Verify the same unpartitioned ledger for every date and pair. Separate the paired errors into half-sum and half-difference as before.
+
+First use nonoverlapping 25-hour blocks from issue. Repeat on blocks starting 12.5 hours later and with 24-hour blocks from issue. Keep complete blocks with at least 80% joint coverage and state the remaining support. For each series split the squared sum exactly into the weighted squared mean over the entire eligible start, the weighted variations of each block mean around it, and the sum of squared deviations within blocks. Use the actual paired sample count for weights. Keep the start bias signed as well. Repeat the aggregation leaving each supported start out. Compute the share of total error in the common block means and the common share of within-block fluctuations.
+
+A block mean includes any residual tide and trends. A time-varying transport problem can also cause a sustained level error. This is not a spectral decomposition, correction or independent validation. No readings are moved or reused in a forecast.

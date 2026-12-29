@@ -1,0 +1,109 @@
+{
+  "id": "modal-return-half-20261229",
+  "title": "Should a pressure step count half a cell on the edge of a camera?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Counting half a cell at the camera boundary reduced the fast near error a little. It still predicted thousands of extra reversals.",
+  "question": "Imposing a uniform vertical inflow was inconsistent with the uniform measured profile in the synthetic test. Does using half the volume on an open face change the projected solution?",
+  "method": [
+    "Retain the zero-anomaly boundary only as a failed constant-flow test and report its defect. For a free exterior correction the face on the rim has only one adjacent interior cell. Count that face with half the interior volume in the pressure norm, double its contribution to the boundary diagonal, and compare with the earlier equal weights in the same one- and two-mode solves. Carry only laws passing the original synthetic checks into the laboratory replay."
+  ],
+  "measured": [
+    "At the primary 5% cutoff require fewer or equal false calls and at least as many signed hits as the common and full controls for both speed regimes in both zones. Also require lower lower-layer anomaly RMS, including the high image-weight subset, and no increase in penalized turn errors in either direction. Retain 2% and 10% for sensitivity. Require a stable change between four and eight substeps, no larger than the full carrier's RMS change. Reject any recorded normalized mass, momentum, vertical-boundary, top or net transport energy defect exceeding 1e−10, mean defect above 1e−12 m/s or accepted stage crossing fraction above 0.8 plus roundoff. Confirm stationary input, axis swap within 1e−12 m/s and the original donor controls. These are measured-mean reconstructions. No operational change. Require true modal pressure residual below 1e−9 per second, projection energy orthogonality error below 1e−10 and no gain in the grid sum of squared face speed including the implied vertical component. Test at both run speeds. Keep the same eight and four substep comparison and also compare to the matching unprojected cosine carrier. Apply the kinetic-energy test to the corresponding face volumes for each pressure projection."
+  ],
+  "results": [
+    "The half-weight two-mode fast case reached 4.2102 mm/s against 4.2555 at full weight and 4.0968 without projection. High image-weight error was 3.516 mm/s. Correct calls fell to 4,604 and false calls to 27,933. The turn penalties were 7.62 and 5.39 seconds.",
+    "The step disagreement was 0.7116 mm/s. With one mode the near error was 4.5894 mm/s, with 4,906 detections and 34,234 false calls.",
+    "The slower two-mode run gave 0.6427 mm/s, 4,369 detections and 2,922 false calls. The corresponding unprojected values were 0.6365, 4,368 and 2,709."
+  ],
+  "limitations": [
+    "Use only the two earlier laboratory development records from Paul M. Branson at UWA, DOI 10.26182/wzfp-n564. Keep 24 layers, sampled elevations, matched streamwise layer contrast, complete wet columns and image sensitivity unchanged. Start Run24 at zero and evaluate from 342 seconds, Run21 at second 42 after both gaps, evaluate from second 344. The camera measures a finite part of the tank. No new views of Run09, no real-world forecast or salinity claim."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The projected correction depends on the distance to the assumed exterior pressure. Both ways of placing the boundary admit an adjustable velocity.",
+  "prediction": "The change of edge weight left the near-wake error above the simpler transport and failed the false-call test at both speeds.",
+  "decision": "Reject half weighting as a remedy. The flow outside the measurement area remains unknown.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "51a9632a2dc45e39ad95508689fe977878f4652a",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_modal_return_20261229/modal-return-half-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_modal_return_20261229/reproduce.md"
+    },
+    {
+      "label": "Pressure projection",
+      "path": "tools/validation/bay_modal_return_20261229/projection.h.txt"
+    },
+    {
+      "label": "Transport implementation",
+      "path": "tools/validation/bay_modal_return_20261229/pressure.cpp.txt"
+    },
+    {
+      "label": "Pressure experiment driver",
+      "path": "tools/validation/bay_modal_return_20261229/pressure_cases.py"
+    },
+    {
+      "label": "Checks on adjustable boundaries",
+      "path": "tools/validation/bay_modal_return_20261229/projection.json"
+    },
+    {
+      "label": "Prescribed shear test",
+      "path": "tools/validation/bay_modal_return_20261229/fixed.json"
+    },
+    {
+      "label": "Uniform rim test",
+      "path": "tools/validation/bay_modal_return_20261229/flat.json"
+    },
+    {
+      "label": "Velocity errors and counts",
+      "path": "tools/validation/bay_modal_return_20261229/pressure-scores.csv"
+    },
+    {
+      "label": "Turn penalties",
+      "path": "tools/validation/bay_modal_return_20261229/pressure-turns.csv"
+    },
+    {
+      "label": "Transport budgets",
+      "path": "tools/validation/bay_modal_return_20261229/pressure-balance.csv"
+    },
+    {
+      "label": "Step comparison",
+      "path": "tools/validation/bay_modal_return_20261229/pressure-delta.csv"
+    },
+    {
+      "label": "Unprojected controls",
+      "path": "tools/validation/bay_modal_return_20261229/tank-scores.csv"
+    },
+    {
+      "label": "Table checksums",
+      "path": "tools/validation/bay_modal_return_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_paired_survey_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_paired_survey_20261229/reproduce.md"
+    }
+  ]
+}

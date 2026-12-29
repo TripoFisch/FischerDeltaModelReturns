@@ -1,0 +1,97 @@
+namespace {
+// Project the nonconstant vertical cosine modes. Face rates are in 1/s,
+// pressure unknowns are scaled by horizontal spacing squared.
+struct Projection {
+    int n,m,k,edges;
+    bool adjustable,prescribed,half;
+    double dx,dz;
+    const int* face;
+    const double* basis;
+    std::vector<Pair> amplitude;
+    std::vector<double> phi,r,b,p,A,correction;
+    double raw=0.,defect=0.,ortho=0.,gain=0.,vertical=0.,removed=0.,it=0.;
+    Projection(int n,int m,int k,int e,bool open,bool supplied,bool rim,double dx,double dz,const int* f,const double* basis):
+        n(n),m(m),k(k),edges(e),adjustable(open),prescribed(supplied),half(rim),dx(dx),dz(dz),face(f),basis(basis),
+        amplitude(n*k),phi(n*k),r(n),b(n),p(n),A(n),correction(e*k){}
+
+    void apply(const double* x,double lambda) {
+        for(int a=0;a<n;a++)A[a]=lambda*x[a];
+        for(int i=0;i<edges;i++) {
+            int a=face[4*i],c=face[4*i+1];
+            if(c>=0) {
+                double u=x[a]-x[c];
+                A[a]+=u;
+                A[c]-=u;
+            } else if(adjustable)A[a]+=half? 2.*x[a] : x[a];
+        }
+    }
+    double rate(int j,int i)const{
+        const int* f=face+4*i;
+        if(f[1]<0 && !adjustable && !prescribed)return 0.;
+        int a=f[0],c=f[1]<0?a:f[1];
+        return .5*f[3]*(amplitude[a*k+j]+amplitude[c*k+j]).component(f[2])/dx;
+    }
+    bool project(){
+        for(int j=0;j<k;j++) {
+            std::fill(b.begin(),b.end(),0.);
+            double wave=2.*dx/dz*std::sin(.5*(j+1)*std::acos(-1.)/m);
+            double lambda=wave*wave;
+            auto x=phi.data()+n*j;
+            for(int i=0;i<edges;i++){
+                double u=rate(j,i);
+                b[face[4*i]]+=u;
+                int c=face[4*i+1];
+                if(c>=0)b[c]-=u;
+            }
+            apply(x,lambda);
+            double rr=0.;
+            for(int a=0;a<n;a++){p[a]=r[a]=b[a]-A[a];rr+=r[a]*r[a];}
+            int count=0;
+            while(rr>1.e-22) {
+                if(++count>160)return false;
+                apply(p.data(),lambda);
+                double den=std::inner_product(p.begin(),p.end(),A.begin(),0.);
+                if(!(den>0.))return false;
+                double h=rr/den,next=0.;
+                for(int a=0;a<n;a++) {
+                    x[a]+=h*p[a];
+                    r[a]-=h*A[a];
+                    next+=r[a]*r[a];
+                }
+                for(int a=0;a<n;a++)p[a]=r[a]+p[a]*(next/rr);
+                rr=next;
+            }
+            it=std::max(it,double(count));
+            apply(x,lambda);
+            double fixed_work=0.,vertical2=0.,err=0.,old=0.,now=0.;
+            for(int a=0;a<n;a++) {
+                defect=std::max(defect,std::abs(A[a]-b[a]));
+                vertical2+=lambda*x[a]*x[a];
+            }
+            for(int i=0;i<edges;i++) {
+                int a=face[4*i],c=face[4*i+1];
+                double u=rate(j,i);
+                double weight=c<0 && half ? .5 : 1.;
+                double change=c>=0 ? x[a]-x[c] : adjustable ? x[a]/weight : 0.;
+                correction[i*k+j]=change;
+                if(c<0 && prescribed)fixed_work+=x[a]*u;
+                err+=weight*change*(u-change);
+                old+=weight*u*u;
+                now+=weight*(u-change)*(u-change);
+            }
+            double scale=dx*dx/(n*m);
+            raw=std::max(raw,scale*std::abs(err-vertical2));
+            ortho=std::max(ortho,scale*std::abs(err+fixed_work-vertical2));
+            gain=std::max(gain,scale*(vertical2+now-old));
+            vertical=std::max(vertical,scale*vertical2);
+            removed=std::max(removed,scale*(old-now-vertical2));
+        }
+        return true;
+    }
+    double adjust(int i,int z)const{
+        double s=0.;
+        for(int j=0;j<k;j++)s+=correction[i*k+j]*basis[j*m+z];
+        return s;
+    }
+};
+}

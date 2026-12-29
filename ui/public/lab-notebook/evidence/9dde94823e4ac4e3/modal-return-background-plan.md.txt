@@ -1,0 +1,11 @@
+# Is the water already moving faster toward the ocean when we start the forecast?
+
+Registered December 29, 2026 UTC before evaluation.
+
+December at Toland Landing lost most of its opposing currents. Would the most recent measured background have warned us?
+
+Retain the interaction estimate. Fit its entire prelaunch history and separate the average error during the last 25 hours into column mean and upper–lower contrast in both directions. Add either the mean alone, shear alone or both for the next 14 days. As a second option decay those errors with a 25-hour e-folding time. Leave the forecast alone if the last 25 hours lack 80% support. Check these additions against the original fitted forecast before inspecting the residuals at the December launch.
+
+Reproduce prior along-channel joint velocity scores and counts. Use common finite profiles. Require lower mean two-layer axial RMS and vector RMS than the joint fit overall, per site, in the first five days and on day 14. Require no individual 14-day axial regression over 5%, lower error than holding everywhere the last scheduled observation exists, no loss of signed hits or increase in false calls at 2 cm/s, and no worse flood or ebb timing with unmatched turns charged 90 minutes. Record sensitivity at 1 and 4 cm/s, daily and per launch. Keep skill separate from heading and sensor placement. Compare with the interaction control too. Require a smaller opposition count error at TOL in December and no worse short or long horizon group errors. This is a sensitivity to the launch conditions.
+
+Development replay only. Restrict USGS archive DOI 10.5066/P14QSDXY to the 27 already scored station starts in fortnight.py, including its masks, omitted windows and 2021–22 time limits. No new USGS test or 2023 profiles. Three sites have 15-minute profiles, two sampled half-depth means and an inland-positive axis. Keep the USGS cross-channel sign as archived. All estimates launched on the original dates use only the 28 preceding days and astronomical clocks. We lack original arrival times, datum revisions and a matched DSM2 forecast of layered speed. Point velocity cannot establish channel discharge or salt flux. No production change.

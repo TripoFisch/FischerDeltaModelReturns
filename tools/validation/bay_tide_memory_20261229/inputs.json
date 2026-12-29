@@ -1,0 +1,75 @@
+{
+  "base": "51a9632a2dc45e39ad95508689fe977878f4652a",
+  "date": "2026-12-29",
+  "name": "Station tide memory in the Bay and Delta",
+  "quantity": "Electrical conductivity, a proxy for salt, in µS/cm. Historical DWR CDEC sensor 100 event snapshots and the earlier model-matched records.",
+  "sampling": "900-second spacing. The launch tick can be a last reading. The verification clock starts one tick later.",
+  "authoritative_provider": "California Department of Water Resources, California Data Exchange Center",
+  "public_portal": "https://cdec.water.ca.gov/",
+  "first_of_month": {
+    "development": [
+      "2017-04-01",
+      "2017-09-01",
+      "2018-04-01",
+      "2018-09-01"
+    ],
+    "method_transfer": [
+      "2022-04-01",
+      "2023-04-01",
+      "2023-09-01"
+    ],
+    "clock": "Interpret source labels as fixed UTC−08. Shift training and projection one hour earlier in a separate sensitivity while preserving verifying reading identity.",
+    "archive": "input/research-archive-b.tgz",
+    "sha256": "f44ec41057ebbacc7d33071f710a538e454ab9d0d0b51cf2d5083c2c612c5c6a",
+    "groups": "Nine station groups per date, 0 through 8. Use 63 files. URLs, station order, agency row counts and digests are in the following two receipt maps.",
+    "antecedent": {
+      "receipt": "../bay_reaches_20261229/gauge-records.json",
+      "files": [
+        "./antecedent/2017-{04,09}-01-{0..8}.json",
+        "./antecedent/2022-04-01-{0..8}.json"
+      ]
+    },
+    "confirmation": {
+      "receipt": "../bay_reaches_20261229/confirm-records.json",
+      "files": [
+        "./confirmation/2018-{04,09}-01-{0..8}.json",
+        "./confirmation/2023-{04,09}-01-{0..8}.json"
+      ]
+    },
+    "control_tables": [
+      "../bay_reaches_20261229/confidence-error-current.csv",
+      "../bay_reaches_20261229/confirm-error-current.csv",
+      "../bay_front_cadence_20261229/handoff.json"
+    ],
+    "archived_examples": "Source manifest keys include the date and group number. Each input is checked against its historical digest, including locally supplied replacements. A newer revision is not interchangeable."
+  },
+  "local_replay": {
+    "year": 2026,
+    "launches": [
+      "aug19",
+      "sep03",
+      "oct03",
+      "oct18",
+      "nov02",
+      "nov19"
+    ],
+    "identity": "../bay_depth_test_20261229/inputs.json",
+    "verified": "../bay_depth_test_20261229/launches.json",
+    "current": "archive.json",
+    "files": [
+      "hypothesis/{launch}/{launch}-warm.json",
+      "hypothesis/{launch}/{launch}-truth.npz",
+      "src/tools/validation/bay_franks_20261228/{launch}-observed.npz",
+      "src/tools/validation/bay_tidal_reach_20261228/{launch}-margin.npz"
+    ],
+    "models": "Historical solver fields from archived margin files. The original DSM2 QUAL error enters only as matching historical scores in the earlier transfer table.",
+    "controls": [
+      "../bay_depth_test_20261229/meter.json",
+      "../bay_depth_test_20261229/transfer.json",
+      "../bay_depth_travel_20261229/partition.json"
+    ],
+    "source": "Dates and stations were already used in prior diagnostics. Use 2,017 five-minute samples ending at launch, keeping every third sample for 673 quarter hours. Verification contains 1,344 slots except Nov 19 with 1,328. Earlier observations can later enter history, subject to the archived time and a separate exclusion test."
+  },
+  "exclusions": "No additional raw records, protected profiles, gate contrasts or model holdouts. No May, June or September 2022 records, 2023 USGS archives, 2025 data or new network requests.",
+  "limits": "Historical observation timestamps cannot establish first delivery time or exclude later agency revision. The experiments distribute derived measurements of error and metadata only. Access to snapshots and their reuse remain subject to provider terms."
+}
