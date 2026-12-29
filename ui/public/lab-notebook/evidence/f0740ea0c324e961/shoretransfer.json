@@ -1,0 +1,2576 @@
+{
+ "identity": "7671308cfe30353782dcfb3db1a7a8a9353f7595d8827b3bcd7b231316141323",
+ "laws": {
+  "combined": {
+   "cases": {
+    "16": {
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.3086847066879272,
+        "rms_ms": 0.18271898061379302,
+        "p99_ms": 0.544569194316864,
+        "area_rms_ms": 0.14106187992588692
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9390791058540344,
+        "rms_ms": 0.1865870815693944,
+        "p99_ms": 0.5425148010253906,
+        "area_rms_ms": 0.19314705776579758
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.956551194190979,
+        "rms_ms": 0.19387728793194656,
+        "p99_ms": 0.5946994423866272,
+        "area_rms_ms": 0.20408771735118278
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.7249123454093933,
+        "rms_ms": 0.2590578549120902,
+        "p99_ms": 0.6503923535346985,
+        "area_rms_ms": 0.2614166903556369
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.3102061748504639,
+        "rms_ms": 0.18445615221648018,
+        "p99_ms": 0.5493981838226318,
+        "area_rms_ms": 0.1419162895159323
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9377114772796631,
+        "rms_ms": 0.189773603830433,
+        "p99_ms": 0.5542859435081482,
+        "area_rms_ms": 0.196765504559277
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.9576801061630249,
+        "rms_ms": 0.1979392531753536,
+        "p99_ms": 0.6052914261817932,
+        "area_rms_ms": 0.2087728859699749
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.7912217378616333,
+        "rms_ms": 0.2625248172572026,
+        "p99_ms": 0.6434128284454346,
+        "area_rms_ms": 0.26498136166484976
+       }
+      },
+      "linear": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.7905336022377014,
+        "rms_ms": 0.020708508904506373,
+        "p99_ms": 0.08989941328763962,
+        "area_rms_ms": 0.009692364618627877
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.431219220161438,
+        "rms_ms": 0.05876985328713923,
+        "p99_ms": 0.24744808673858643,
+        "area_rms_ms": 0.055828719950269404
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.5791071653366089,
+        "rms_ms": 0.0628217061517657,
+        "p99_ms": 0.23799708485603333,
+        "area_rms_ms": 0.060278609255189304
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.3611714839935303,
+        "rms_ms": 0.0632140695653662,
+        "p99_ms": 0.22644579410552979,
+        "area_rms_ms": 0.05993506422805338
+       }
+      },
+      "raw_linear": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.062282360478489375,
+        "p99_ms": 0.27246713638305664,
+        "area_rms_ms": 0.03471304128336682
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.15994542855796628,
+        "p99_ms": 0.4082760810852051,
+        "area_rms_ms": 0.16000976390558333
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.153712859497461,
+        "p99_ms": 0.4228377938270569,
+        "area_rms_ms": 0.15550980506121978
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.565083920955658,
+        "rms_ms": 0.16218470292335763,
+        "p99_ms": 0.4378610849380493,
+        "area_rms_ms": 0.16259799564329377
+       }
+      },
+      "spline": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.069097638130188,
+        "rms_ms": 0.01798852764212592,
+        "p99_ms": 0.07523999363183975,
+        "area_rms_ms": 0.009007796463140368
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.3275507986545563,
+        "rms_ms": 0.03367505905624267,
+        "p99_ms": 0.14084580540657043,
+        "area_rms_ms": 0.032861708323707245
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.3275507986545563,
+        "rms_ms": 0.0340627605484421,
+        "p99_ms": 0.12912903726100922,
+        "area_rms_ms": 0.033625280088808024
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.2524530291557312,
+        "rms_ms": 0.037613058114212845,
+        "p99_ms": 0.12497222423553467,
+        "area_rms_ms": 0.03612648112804433
+       }
+      },
+      "raw_spline": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.045145690215763014,
+        "p99_ms": 0.18819113075733185,
+        "area_rms_ms": 0.025328671004132997
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.08657751918527697,
+        "p99_ms": 0.2754592001438141,
+        "area_rms_ms": 0.08650549340942731
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.08416608295978949,
+        "p99_ms": 0.2643957734107971,
+        "area_rms_ms": 0.08466902333232784
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.37244197726249695,
+        "rms_ms": 0.1110354898310287,
+        "p99_ms": 0.31630194187164307,
+        "area_rms_ms": 0.11210462604153652
+       }
+      },
+      "local": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.9045681357383728,
+        "rms_ms": 0.019063491643250923,
+        "p99_ms": 0.08120150864124298,
+        "area_rms_ms": 0.009237885433743346
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.3744012117385864,
+        "rms_ms": 0.043501496183955254,
+        "p99_ms": 0.17766514420509338,
+        "area_rms_ms": 0.04152894801528196
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.5339870452880859,
+        "rms_ms": 0.04589080327101038,
+        "p99_ms": 0.17171402275562286,
+        "area_rms_ms": 0.044256427539066695
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.33268991112709045,
+        "rms_ms": 0.04904114421657102,
+        "p99_ms": 0.1831372231245041,
+        "area_rms_ms": 0.046658837882686335
+       }
+      },
+      "raw_local": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.05354246752673846,
+        "p99_ms": 0.22538726031780243,
+        "area_rms_ms": 0.029995792592210878
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.11633614847199748,
+        "p99_ms": 0.3114987015724182,
+        "area_rms_ms": 0.11637028624878464
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.11318883092569652,
+        "p99_ms": 0.31754031777381897,
+        "area_rms_ms": 0.11408643176262986
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.5124799013137817,
+        "rms_ms": 0.13495959424503104,
+        "p99_ms": 0.36094793677330017,
+        "area_rms_ms": 0.13573860251164607
+       }
+      },
+      "tidal": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.0835065841674805,
+        "rms_ms": 0.018697705585251145,
+        "p99_ms": 0.07930146902799606,
+        "area_rms_ms": 0.009292604047906786
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.3324592709541321,
+        "rms_ms": 0.03323789817942642,
+        "p99_ms": 0.14465878903865814,
+        "area_rms_ms": 0.03258328717024542
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.3324592709541321,
+        "rms_ms": 0.0331281709881272,
+        "p99_ms": 0.13004544377326965,
+        "area_rms_ms": 0.032892795904563475
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.22199729084968567,
+        "rms_ms": 0.03654532971264607,
+        "p99_ms": 0.12189342081546783,
+        "area_rms_ms": 0.035184903081529176
+       }
+      },
+      "raw_tidal": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.047566958851157366,
+        "p99_ms": 0.19884122908115387,
+        "area_rms_ms": 0.02673652328846648
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.08538810302137435,
+        "p99_ms": 0.2785695791244507,
+        "area_rms_ms": 0.08535857545250206
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.08316203931569684,
+        "p99_ms": 0.2742534279823303,
+        "area_rms_ms": 0.08363625689548508
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.42736274003982544,
+        "rms_ms": 0.11118969163183269,
+        "p99_ms": 0.30228251218795776,
+        "area_rms_ms": 0.11251365115439046
+       }
+      }
+     },
+     "assessment": {
+      "linear": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_linear": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "spline": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_spline": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "local": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_local": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "tidal": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_tidal": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      }
+     },
+     "time": {
+      "linear": {
+       "max_weight": 0.75,
+       "sum_abs_weight": 1.0,
+       "signal": 7012.683405011818,
+       "bounds": {
+        "shared_trace": 7.316679587184133e-14,
+        "flux": 7.56770796199674e-12,
+        "bank": 6.482459828381763e-12,
+        "divergence": 1.4482369147290404e-12,
+        "spoke": 1.4598079838720365e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 7.753781483188504e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 2.0806910169094148e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2741.2322038524135,
+        "strict": 2883,
+        "release": 2883,
+        "sign": 761,
+        "rss": 250163073.35561734
+       },
+       "local": 6.066572698843152e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1008,
+         "stationary": 0,
+         "max_change_m2s": 7.5639818470586
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1090,
+         "stationary": 0,
+         "max_change_m2s": 3.118542478098827
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 70,
+         "stationary": 0,
+         "max_change_m2s": 2.6706310812893586
+        }
+       },
+       "witness": {
+        "row": 229,
+        "cell": {
+         "original_triangle": 14680,
+         "aspect": 1.4625886301559157,
+         "depth_m": 1.628333330154419,
+         "area_m2": 115307.00390625,
+         "mesh_xy_m": [
+          1964417.0,
+          534325.6875
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "spline": {
+       "max_weight": 0.949399972598773,
+       "sum_abs_weight": 1.5490381027831859,
+       "signal": 5103.553030078092,
+       "bounds": {
+        "shared_trace": 5.3247894023844325e-14,
+        "flux": 5.507477903906526e-12,
+        "bank": 4.717677326749574e-12,
+        "divergence": 1.0539694247645686e-12,
+        "spoke": 1.0623903902602841e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 9.807446986087598e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 3.1020838603735674e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2124.1409893318123,
+        "strict": 2883,
+        "release": 2882,
+        "sign": 542,
+        "rss": 124812008.17513935
+       },
+       "local": 4.415011157817671e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1068,
+         "stationary": 0,
+         "max_change_m2s": 6.064665783631271
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1151,
+         "stationary": 0,
+         "max_change_m2s": 2.6926007240816805
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 140,
+         "stationary": 0,
+         "max_change_m2s": 2.1893166269282336
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "local": {
+       "max_weight": 1.0546875,
+       "sum_abs_weight": 1.625,
+       "signal": 5979.313035865748,
+       "bounds": {
+        "shared_trace": 6.238513149422461e-14,
+        "flux": 6.452550650789841e-12,
+        "bank": 5.527221794815047e-12,
+        "divergence": 1.234828576044458e-12,
+        "spoke": 1.244694563223656e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 8.948505637818016e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 2.7114567710637244e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2408.361049820959,
+        "strict": 2883,
+        "release": 2881,
+        "sign": 658,
+        "rss": 168343668.26834986
+       },
+       "local": 5.172618686207321e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 966,
+         "stationary": 0,
+         "max_change_m2s": 6.47269873399868
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1120,
+         "stationary": 0,
+         "max_change_m2s": 2.7466434340026242
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 89,
+         "stationary": 0,
+         "max_change_m2s": 2.304835542000326
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "tidal": {
+       "max_weight": 0.8577260410017897,
+       "sum_abs_weight": 1.626256433191891,
+       "signal": 5358.920284733052,
+       "bounds": {
+        "shared_trace": 5.5912266948527994e-14,
+        "flux": 5.783056408549191e-12,
+        "bank": 4.953736460490279e-12,
+        "divergence": 1.1067070522382418e-12,
+        "spoke": 1.1155493788577688e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 9.524353572487598e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 3.118959386043682e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2101.615899076295,
+        "strict": 2883,
+        "release": 2881,
+        "sign": 499,
+        "rss": 132937029.5509685
+       },
+       "local": 4.635925738698525e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1076,
+         "stationary": 0,
+         "max_change_m2s": 5.785030485078268
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1170,
+         "stationary": 0,
+         "max_change_m2s": 2.535237709132723
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 154,
+         "stationary": 0,
+         "max_change_m2s": 2.080067048552749
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      }
+     },
+     "hidden": 93,
+     "series": {
+      "name": "shoretransfer-combined-16.npz",
+      "bytes": 119859,
+      "sha256": "be2f75196df60f897d59c1b44139fc0f0333b23e95dbe6d1963aa22782c7d6e0"
+     }
+    }
+   },
+   "both": [
+    "linear",
+    "spline",
+    "local",
+    "tidal"
+   ],
+   "solve": {
+    "freedoms": 44261,
+    "released": 58,
+    "bank_normal": 8.673617379884035e-19,
+    "residual": 3.463489591733952e-16,
+    "ratio": [
+     0.031227152142292207,
+     0.0228180917993101,
+     0.047050431511206,
+     0.07371707257473369,
+     0.023714578165324705,
+     0.023131657701470364,
+     0.027397801685435343,
+     0.02140375912443341,
+     0.19280038670602564,
+     0.20272996288771752,
+     0.19723194115793832,
+     0.13786252519668382,
+     0.14535645555397583,
+     0.1474078595983265,
+     0.19766475231329578,
+     0.19453366612005846,
+     0.1975512067607638,
+     0.19954963061616168,
+     0.20994823314286876,
+     0.038104315244142394,
+     0.2248109519441544,
+     0.2211285847039159,
+     0.10247665668455566,
+     0.17534047914186016,
+     0.18005176573559237,
+     0.03925159322564741,
+     0.03234405800531427,
+     0.16804160853626884,
+     0.17248017614857658,
+     0.19536546422304316,
+     0.12218968675373963
+    ],
+    "positive": true,
+    "prepare_s": 1.147431151010096
+   }
+  },
+  "projection": {
+   "cases": {
+    "16": {
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.3086847066879272,
+        "rms_ms": 0.18271898061379302,
+        "p99_ms": 0.544569194316864,
+        "area_rms_ms": 0.14106187992588692
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9390791058540344,
+        "rms_ms": 0.1865870815693944,
+        "p99_ms": 0.5425148010253906,
+        "area_rms_ms": 0.19314705776579758
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.956551194190979,
+        "rms_ms": 0.19387728793194656,
+        "p99_ms": 0.5946994423866272,
+        "area_rms_ms": 0.20408771735118278
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.7249123454093933,
+        "rms_ms": 0.2590578549120902,
+        "p99_ms": 0.6503923535346985,
+        "area_rms_ms": 0.2614166903556369
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.3102061748504639,
+        "rms_ms": 0.18445615221648018,
+        "p99_ms": 0.5493981838226318,
+        "area_rms_ms": 0.1419162895159323
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9377114772796631,
+        "rms_ms": 0.189773603830433,
+        "p99_ms": 0.5542859435081482,
+        "area_rms_ms": 0.196765504559277
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.9576801061630249,
+        "rms_ms": 0.1979392531753536,
+        "p99_ms": 0.6052914261817932,
+        "area_rms_ms": 0.2087728859699749
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.7912217378616333,
+        "rms_ms": 0.2625248172572026,
+        "p99_ms": 0.6434128284454346,
+        "area_rms_ms": 0.26498136166484976
+       }
+      },
+      "linear": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.0567632913589478,
+        "rms_ms": 0.021100925610235355,
+        "p99_ms": 0.09095476567745209,
+        "area_rms_ms": 0.009496953458745004
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.5192875862121582,
+        "rms_ms": 0.05920543321940178,
+        "p99_ms": 0.2719656527042389,
+        "area_rms_ms": 0.05393944671665702
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.8185946345329285,
+        "rms_ms": 0.06698900294131319,
+        "p99_ms": 0.26404646039009094,
+        "area_rms_ms": 0.061511305562144875
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.38930511474609375,
+        "rms_ms": 0.06353835384960628,
+        "p99_ms": 0.23872703313827515,
+        "area_rms_ms": 0.05947487018058826
+       }
+      },
+      "raw_linear": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.062282360478489375,
+        "p99_ms": 0.27246713638305664,
+        "area_rms_ms": 0.03471304128336682
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.15994542855796628,
+        "p99_ms": 0.4082760810852051,
+        "area_rms_ms": 0.16000976390558333
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.153712859497461,
+        "p99_ms": 0.4228377938270569,
+        "area_rms_ms": 0.15550980506121978
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.565083920955658,
+        "rms_ms": 0.16218470292335763,
+        "p99_ms": 0.4378610849380493,
+        "area_rms_ms": 0.16259799564329377
+       }
+      },
+      "spline": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.2916033267974854,
+        "rms_ms": 0.01833076879286981,
+        "p99_ms": 0.07669749110937119,
+        "area_rms_ms": 0.00896038448943436
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.31526070833206177,
+        "rms_ms": 0.032149146473397366,
+        "p99_ms": 0.13962088525295258,
+        "area_rms_ms": 0.03069488891199382
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.31526070833206177,
+        "rms_ms": 0.03426348697908376,
+        "p99_ms": 0.1340951919555664,
+        "area_rms_ms": 0.03325980534826063
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.28214484453201294,
+        "rms_ms": 0.03752175993750079,
+        "p99_ms": 0.13321952521800995,
+        "area_rms_ms": 0.035820680568024885
+       }
+      },
+      "raw_spline": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.045145690215763014,
+        "p99_ms": 0.18819113075733185,
+        "area_rms_ms": 0.025328671004132997
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.08657751918527697,
+        "p99_ms": 0.2754592001438141,
+        "area_rms_ms": 0.08650549340942731
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.08416608295978949,
+        "p99_ms": 0.2643957734107971,
+        "area_rms_ms": 0.08466902333232784
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.37244197726249695,
+        "rms_ms": 0.1110354898310287,
+        "p99_ms": 0.31630194187164307,
+        "area_rms_ms": 0.11210462604153652
+       }
+      },
+      "local": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.1751753091812134,
+        "rms_ms": 0.01942536902871907,
+        "p99_ms": 0.08256778120994568,
+        "area_rms_ms": 0.009128784680925406
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.46515288949012756,
+        "rms_ms": 0.04334644084315788,
+        "p99_ms": 0.19843366742134094,
+        "area_rms_ms": 0.039935561400398306
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.7509769797325134,
+        "rms_ms": 0.04814933423072964,
+        "p99_ms": 0.19179314374923706,
+        "area_rms_ms": 0.0447680229741692
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.3619793653488159,
+        "rms_ms": 0.049262304395997485,
+        "p99_ms": 0.1941145807504654,
+        "area_rms_ms": 0.04643002506952894
+       }
+      },
+      "raw_local": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.05354246752673846,
+        "p99_ms": 0.22538726031780243,
+        "area_rms_ms": 0.029995792592210878
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.11633614847199748,
+        "p99_ms": 0.3114987015724182,
+        "area_rms_ms": 0.11637028624878464
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.11318883092569652,
+        "p99_ms": 0.31754031777381897,
+        "area_rms_ms": 0.11408643176262986
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.5124799013137817,
+        "rms_ms": 0.13495959424503104,
+        "p99_ms": 0.36094793677330017,
+        "area_rms_ms": 0.13573860251164607
+       }
+      },
+      "tidal": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.2952576875686646,
+        "rms_ms": 0.01887116697166012,
+        "p99_ms": 0.07995117455720901,
+        "area_rms_ms": 0.009193011787490851
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.33754801750183105,
+        "rms_ms": 0.03131041905419796,
+        "p99_ms": 0.14253273606300354,
+        "area_rms_ms": 0.030145314628683258
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.33754801750183105,
+        "rms_ms": 0.032838918096234716,
+        "p99_ms": 0.13186311721801758,
+        "area_rms_ms": 0.0322435522023391
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.251997709274292,
+        "rms_ms": 0.036303722268799674,
+        "p99_ms": 0.13105866312980652,
+        "area_rms_ms": 0.03474600308877337
+       }
+      },
+      "raw_tidal": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.047566958851157366,
+        "p99_ms": 0.19884122908115387,
+        "area_rms_ms": 0.02673652328846648
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.08538810302137435,
+        "p99_ms": 0.2785695791244507,
+        "area_rms_ms": 0.08535857545250206
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.08316203931569684,
+        "p99_ms": 0.2742534279823303,
+        "area_rms_ms": 0.08363625689548508
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.42736274003982544,
+        "rms_ms": 0.11118969163183269,
+        "p99_ms": 0.30228251218795776,
+        "area_rms_ms": 0.11251365115439046
+       }
+      }
+     },
+     "assessment": {
+      "linear": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_linear": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "spline": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_spline": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "local": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_local": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "tidal": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_tidal": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      }
+     },
+     "time": {
+      "linear": {
+       "max_weight": 0.75,
+       "sum_abs_weight": 1.0,
+       "signal": 7012.683405011818,
+       "bounds": {
+        "shared_trace": 9.732053225813577e-14,
+        "flux": 1.2397879288735882e-11,
+        "bank": 6.482459828381763e-12,
+        "divergence": 1.6318533877004452e-12,
+        "spoke": 1.4293953175413692e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 7.753781483188504e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 2.080691017576115e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2741.2322038524135,
+        "strict": 2883,
+        "release": 2883,
+        "sign": 761,
+        "rss": 250163073.35561734
+       },
+       "local": 6.066572698843152e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 936,
+         "stationary": 0,
+         "max_change_m2s": 7.566993824319596
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1102,
+         "stationary": 0,
+         "max_change_m2s": 2.1959081945496104
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 90,
+         "stationary": 0,
+         "max_change_m2s": 2.437656428147129
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "spline": {
+       "max_weight": 0.949399972598773,
+       "sum_abs_weight": 1.5490381027831859,
+       "signal": 5103.553030078092,
+       "bounds": {
+        "shared_trace": 7.082602601735227e-14,
+        "flux": 9.022685148648003e-12,
+        "bank": 4.717677326749574e-12,
+        "divergence": 1.187598216039495e-12,
+        "spoke": 1.0402572571298615e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 9.807446986087598e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 3.102083858685163e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2124.1409893318123,
+        "strict": 2883,
+        "release": 2882,
+        "sign": 542,
+        "rss": 124812008.17513935
+       },
+       "local": 4.415011157817671e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1040,
+         "stationary": 0,
+         "max_change_m2s": 6.066826414521271
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1238,
+         "stationary": 0,
+         "max_change_m2s": 1.8678034868684898
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 139,
+         "stationary": 0,
+         "max_change_m2s": 1.9836574753474379
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "local": {
+       "max_weight": 1.0546875,
+       "sum_abs_weight": 1.625,
+       "signal": 5979.313035865748,
+       "bounds": {
+        "shared_trace": 8.297963754824373e-14,
+        "flux": 1.0570960781610175e-11,
+        "bank": 5.527221794815047e-12,
+        "divergence": 1.3913878140749334e-12,
+        "spoke": 1.2187634264898296e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 8.948505637818016e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 2.711456767792767e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2408.361049820959,
+        "strict": 2883,
+        "release": 2881,
+        "sign": 658,
+        "rss": 168343668.26834986
+       },
+       "local": 5.172618686207321e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 883,
+         "stationary": 0,
+         "max_change_m2s": 6.475172927706729
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1156,
+         "stationary": 0,
+         "max_change_m2s": 1.9160927555303324
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 84,
+         "stationary": 0,
+         "max_change_m2s": 2.0978164208092656
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "tidal": {
+       "max_weight": 0.8577260410017897,
+       "sum_abs_weight": 1.626256433191891,
+       "signal": 5358.920284733052,
+       "bounds": {
+        "shared_trace": 7.436995859051792e-14,
+        "flux": 9.474154609716983e-12,
+        "bank": 4.953736460490279e-12,
+        "divergence": 1.2470222475476956e-12,
+        "spoke": 1.092308766798232e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 9.524353572487598e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 3.1189593864041595e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2101.615899076295,
+        "strict": 2883,
+        "release": 2881,
+        "sign": 499,
+        "rss": 132937029.5509685
+       },
+       "local": 4.635925738698525e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1003,
+         "stationary": 0,
+         "max_change_m2s": 5.787135417305697
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1255,
+         "stationary": 0,
+         "max_change_m2s": 1.7614702192015654
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 122,
+         "stationary": 0,
+         "max_change_m2s": 1.887151409126818
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      }
+     },
+     "hidden": 93,
+     "series": {
+      "name": "shoretransfer-projection-16.npz",
+      "bytes": 119860,
+      "sha256": "fc8af9735783dfc7e6c63f510f4de1c0a62b196f9e380a72644ddf385438c317"
+     }
+    }
+   },
+   "both": [
+    "linear",
+    "spline",
+    "local",
+    "tidal"
+   ],
+   "solve": {
+    "freedoms": 44261,
+    "released": 58,
+    "bank_normal": 4.336808689942018e-19,
+    "residual": 6.847821364172566e-16,
+    "ratio": [
+     0.11720637672825826,
+     0.08370105889915756,
+     0.2039005925120912,
+     0.31854455415721,
+     0.09178594684514867,
+     0.07688029258768247,
+     0.11869063754651643,
+     0.07272723275219443,
+     0.5384323598448976,
+     0.5398479586924937,
+     0.513174928633491,
+     0.3321009054671224,
+     0.3878271629557277,
+     0.4421708345092592,
+     0.5164360492222053,
+     0.541377393305634,
+     0.5362255189359371,
+     0.5366428860050214,
+     0.5370107066975162,
+     0.15595629632237587,
+     0.5517241964722279,
+     0.5688620715701881,
+     0.38912062627334515,
+     0.536363130729366,
+     0.4599122459207999,
+     0.16954187109484703,
+     0.1127058664243196,
+     0.44598131804198116,
+     0.4201278404825729,
+     0.4815842395602552,
+     0.4041925242728141
+    ],
+    "positive": true,
+    "prepare_s": 0.970529152022209
+   }
+  },
+  "gradient": {
+   "cases": {
+    "16": {
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.3086847066879272,
+        "rms_ms": 0.18271898061379302,
+        "p99_ms": 0.544569194316864,
+        "area_rms_ms": 0.14106187992588692
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9390791058540344,
+        "rms_ms": 0.1865870815693944,
+        "p99_ms": 0.5425148010253906,
+        "area_rms_ms": 0.19314705776579758
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.956551194190979,
+        "rms_ms": 0.19387728793194656,
+        "p99_ms": 0.5946994423866272,
+        "area_rms_ms": 0.20408771735118278
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.7249123454093933,
+        "rms_ms": 0.2590578549120902,
+        "p99_ms": 0.6503923535346985,
+        "area_rms_ms": 0.2614166903556369
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.3102061748504639,
+        "rms_ms": 0.18445615221648018,
+        "p99_ms": 0.5493981838226318,
+        "area_rms_ms": 0.1419162895159323
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9377114772796631,
+        "rms_ms": 0.189773603830433,
+        "p99_ms": 0.5542859435081482,
+        "area_rms_ms": 0.196765504559277
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.9576801061630249,
+        "rms_ms": 0.1979392531753536,
+        "p99_ms": 0.6052914261817932,
+        "area_rms_ms": 0.2087728859699749
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.7912217378616333,
+        "rms_ms": 0.2625248172572026,
+        "p99_ms": 0.6434128284454346,
+        "area_rms_ms": 0.26498136166484976
+       }
+      },
+      "linear": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.9518561959266663,
+        "rms_ms": 0.02259123138118142,
+        "p99_ms": 0.09663282334804535,
+        "area_rms_ms": 0.010278508548872313
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.6709333062171936,
+        "rms_ms": 0.07589046206121067,
+        "p99_ms": 0.3258967101573944,
+        "area_rms_ms": 0.07227608842575645
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.7070935964584351,
+        "rms_ms": 0.07499055718852793,
+        "p99_ms": 0.3017730414867401,
+        "area_rms_ms": 0.07208636893960323
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.36553817987442017,
+        "rms_ms": 0.06568120357318358,
+        "p99_ms": 0.22803547978401184,
+        "area_rms_ms": 0.06291845078011225
+       }
+      },
+      "raw_linear": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.062282360478489375,
+        "p99_ms": 0.27246713638305664,
+        "area_rms_ms": 0.03471304128336682
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.15994542855796628,
+        "p99_ms": 0.4082760810852051,
+        "area_rms_ms": 0.16000976390558333
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.9424238204956055,
+        "rms_ms": 0.153712859497461,
+        "p99_ms": 0.4228377938270569,
+        "area_rms_ms": 0.15550980506121978
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.565083920955658,
+        "rms_ms": 0.16218470292335763,
+        "p99_ms": 0.4378610849380493,
+        "area_rms_ms": 0.16259799564329377
+       }
+      },
+      "spline": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.0703731775283813,
+        "rms_ms": 0.019134600234862943,
+        "p99_ms": 0.07986032962799072,
+        "area_rms_ms": 0.009390351779503635
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.5122376680374146,
+        "rms_ms": 0.04249630060544837,
+        "p99_ms": 0.18003378808498383,
+        "area_rms_ms": 0.041346538154081416
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.5122376680374146,
+        "rms_ms": 0.03981301858398384,
+        "p99_ms": 0.15403328835964203,
+        "area_rms_ms": 0.03958291542583668
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.25567427277565,
+        "rms_ms": 0.039465101084041915,
+        "p99_ms": 0.12733851373195648,
+        "area_rms_ms": 0.03825307379491751
+       }
+      },
+      "raw_spline": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.045145690215763014,
+        "p99_ms": 0.18819113075733185,
+        "area_rms_ms": 0.025328671004132997
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.08657751918527697,
+        "p99_ms": 0.2754592001438141,
+        "area_rms_ms": 0.08650549340942731
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.6753613352775574,
+        "rms_ms": 0.08416608295978949,
+        "p99_ms": 0.2643957734107971,
+        "area_rms_ms": 0.08466902333232784
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.37244197726249695,
+        "rms_ms": 0.1110354898310287,
+        "p99_ms": 0.31630194187164307,
+        "area_rms_ms": 0.11210462604153652
+       }
+      },
+      "local": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.9962706565856934,
+        "rms_ms": 0.020510235443482048,
+        "p99_ms": 0.0868111103773117,
+        "area_rms_ms": 0.009704190618119442
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.5812140703201294,
+        "rms_ms": 0.055232115764222704,
+        "p99_ms": 0.23099379241466522,
+        "area_rms_ms": 0.05276552982155543
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.6494730114936829,
+        "rms_ms": 0.054053908892592935,
+        "p99_ms": 0.2140943706035614,
+        "area_rms_ms": 0.052251041702095054
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.33685559034347534,
+        "rms_ms": 0.05096681402638973,
+        "p99_ms": 0.18432173132896423,
+        "area_rms_ms": 0.048925275449378115
+       }
+      },
+      "raw_local": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.05354246752673846,
+        "p99_ms": 0.22538726031780243,
+        "area_rms_ms": 0.029995792592210878
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.11633614847199748,
+        "p99_ms": 0.3114987015724182,
+        "area_rms_ms": 0.11637028624878464
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.7973352074623108,
+        "rms_ms": 0.11318883092569652,
+        "p99_ms": 0.31754031777381897,
+        "area_rms_ms": 0.11408643176262986
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.5124799013137817,
+        "rms_ms": 0.13495959424503104,
+        "p99_ms": 0.36094793677330017,
+        "area_rms_ms": 0.13573860251164607
+       }
+      },
+      "tidal": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 1.0846120119094849,
+        "rms_ms": 0.019773590893166715,
+        "p99_ms": 0.08408744633197784,
+        "area_rms_ms": 0.009647931440943662
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.48835331201553345,
+        "rms_ms": 0.042064125633381425,
+        "p99_ms": 0.19188132882118225,
+        "area_rms_ms": 0.04106843361238377
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.48835331201553345,
+        "rms_ms": 0.03876865276758136,
+        "p99_ms": 0.15799841284751892,
+        "area_rms_ms": 0.03881461197012142
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.22487987577915192,
+        "rms_ms": 0.03843126587612934,
+        "p99_ms": 0.12051228433847427,
+        "area_rms_ms": 0.03733587479132454
+       }
+      },
+      "raw_tidal": {
+       "domain": {
+        "n": 1475073,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.047566958851157366,
+        "p99_ms": 0.19884122908115387,
+        "area_rms_ms": 0.02673652328846648
+       },
+       "touching": {
+        "n": 6045,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.08538810302137435,
+        "p99_ms": 0.2785695791244507,
+        "area_rms_ms": 0.08535857545250206
+       },
+       "ring": {
+        "n": 18042,
+        "max_ms": 0.6479709148406982,
+        "rms_ms": 0.08316203931569684,
+        "p99_ms": 0.2742534279823303,
+        "area_rms_ms": 0.08363625689548508
+       },
+       "restored": {
+        "n": 2418,
+        "max_ms": 0.42736274003982544,
+        "rms_ms": 0.11118969163183269,
+        "p99_ms": 0.30228251218795776,
+        "area_rms_ms": 0.11251365115439046
+       }
+      }
+     },
+     "assessment": {
+      "linear": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_linear": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "spline": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_spline": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "local": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_local": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "tidal": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "raw_tidal": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      }
+     },
+     "time": {
+      "linear": {
+       "max_weight": 0.75,
+       "sum_abs_weight": 1.0,
+       "signal": 7012.683405011818,
+       "bounds": {
+        "shared_trace": 1.0011035722276322e-13,
+        "flux": 9.066237387449672e-12,
+        "bank": 6.5113518613958964e-12,
+        "divergence": 1.2239197406447975e-12,
+        "spoke": 1.5814586491947062e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 7.753781483188504e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 2.0806910174001862e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2741.2322038524135,
+        "strict": 2883,
+        "release": 2883,
+        "sign": 761,
+        "rss": 250163073.35561734
+       },
+       "local": 6.066572698843152e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1091,
+         "stationary": 0,
+         "max_change_m2s": 7.573855997593955
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1073,
+         "stationary": 0,
+         "max_change_m2s": 4.004315305512971
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 85,
+         "stationary": 0,
+         "max_change_m2s": 2.8945428257767336
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7504,
+         "aspect": 1.8436330168136137,
+         "depth_m": 1.2983333269755046,
+         "area_m2": 19797.015625,
+         "mesh_xy_m": [
+          1993561.9583333333,
+          542634.5625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "spline": {
+       "max_weight": 0.949399972598773,
+       "sum_abs_weight": 1.5490381027831859,
+       "signal": 5103.553030078092,
+       "bounds": {
+        "shared_trace": 7.285635005015208e-14,
+        "flux": 6.5980482246008485e-12,
+        "bank": 4.738703803223475e-12,
+        "divergence": 8.907202764174439e-13,
+        "spoke": 1.1509229227819745e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 9.807446986087598e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 3.1020838587689995e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2124.1409893318123,
+        "strict": 2883,
+        "release": 2882,
+        "sign": 542,
+        "rss": 124812008.17513935
+       },
+       "local": 4.415011157817671e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1163,
+         "stationary": 0,
+         "max_change_m2s": 6.072863593905431
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1157,
+         "stationary": 0,
+         "max_change_m2s": 3.4663103866534195
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 164,
+         "stationary": 0,
+         "max_change_m2s": 2.384793495139708
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "local": {
+       "max_weight": 1.0546875,
+       "sum_abs_weight": 1.625,
+       "signal": 5979.313035865748,
+       "bounds": {
+        "shared_trace": 8.535836132848153e-14,
+        "flux": 7.730260766982377e-12,
+        "bank": 5.551856374712182e-12,
+        "divergence": 1.0435661839319166e-12,
+        "spoke": 1.3484191101589606e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 8.948505637818016e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 2.7114567685525534e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2408.361049820959,
+        "strict": 2883,
+        "release": 2881,
+        "sign": 658,
+        "rss": 168343668.26834986
+       },
+       "local": 5.172618686207321e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1049,
+         "stationary": 0,
+         "max_change_m2s": 6.481262313061299
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1122,
+         "stationary": 0,
+         "max_change_m2s": 3.5304003963866295
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 101,
+         "stationary": 0,
+         "max_change_m2s": 2.502915677361984
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7504,
+         "aspect": 1.8436330168136137,
+         "depth_m": 1.2983333269755046,
+         "area_m2": 19797.015625,
+         "mesh_xy_m": [
+          1993561.9583333333,
+          542634.5625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      },
+      "tidal": {
+       "max_weight": 0.8577260410017897,
+       "sum_abs_weight": 1.626256433191891,
+       "signal": 5358.920284733052,
+       "bounds": {
+        "shared_trace": 7.650187425394455e-14,
+        "flux": 6.928195761281107e-12,
+        "bank": 4.97581504194684e-12,
+        "divergence": 9.35289381570986e-13,
+        "spoke": 1.2085118270959163e-13
+       },
+       "budget": {
+        "checks": 2883,
+        "max_m3s": 9.524353572487598e-05,
+        "strict": 0,
+        "release": 0,
+        "sign": 0,
+        "rss": 3.118959386254412e-07
+       },
+       "raw": {
+        "checks": 2883,
+        "max_m3s": 2101.615899076295,
+        "strict": 2883,
+        "release": 2881,
+        "sign": 499,
+        "rss": 132937029.5509685
+       },
+       "local": 4.635925738698525e-09,
+       "passes": true,
+       "point": {
+        "endpoint_a": {
+         "count": 6324,
+         "opposite": 1146,
+         "stationary": 0,
+         "max_change_m2s": 5.792801749392619
+        },
+        "endpoint_b": {
+         "count": 6324,
+         "opposite": 1187,
+         "stationary": 0,
+         "max_change_m2s": 3.2622924631078107
+        },
+        "middle": {
+         "count": 6324,
+         "opposite": 163,
+         "stationary": 0,
+         "max_change_m2s": 2.263773553125106
+        }
+       },
+       "witness": {
+        "row": 233,
+        "cell": {
+         "original_triangle": 7494,
+         "aspect": 1.2306705785147785,
+         "depth_m": 1.187333345413208,
+         "area_m2": 16263.359375,
+         "mesh_xy_m": [
+          1993490.4583333333,
+          542527.0625
+         ],
+         "adjacent_opening": false
+        }
+       },
+       "eligible": true
+      }
+     },
+     "hidden": 93,
+     "series": {
+      "name": "shoretransfer-gradient-16.npz",
+      "bytes": 119856,
+      "sha256": "afaabe9ab58e672576eba641880cfc4de3c4bdcf7b66b736da7631f1352c6588"
+     }
+    }
+   },
+   "both": [
+    "linear",
+    "spline",
+    "local",
+    "tidal"
+   ],
+   "solve": {
+    "freedoms": 44261,
+    "released": 58,
+    "bank_normal": 8.673617379884035e-19,
+    "residual": 3.6387225045231403e-16,
+    "ratio": [
+     0.22168076994485555,
+     0.21667779518060454,
+     0.2230903755729154,
+     0.2242111217386944,
+     0.21920284816210758,
+     0.2200038822155083,
+     0.21485471134111786,
+     0.2170581130834049,
+     0.3643811795353369,
+     0.38263202304043825,
+     0.3810447634082677,
+     0.3486299909930237,
+     0.34695629880956025,
+     0.2205729974144468,
+     0.3808831437272868,
+     0.3656567365764868,
+     0.3745792102013465,
+     0.3777494757757815,
+     0.40123298697733945,
+     0.22699484981691836,
+     0.41398207117701186,
+     0.4060133856119531,
+     0.2625935043123016,
+     0.24080097210482188,
+     0.3763415674460043,
+     0.21931637858862965,
+     0.22150833638108713,
+     0.36857892849299845,
+     0.376094818361693,
+     0.3903909255990167,
+     0.29689301934715245
+    ],
+    "positive": true,
+    "prepare_s": 0.9753483040258288
+   }
+  }
+ }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "freeport-tide-warning-20261229",
+  "title": "How often would an uncertainty band from the previous fortnight miss on the next one?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A nominal 80% flow interval from recent daily differences covered only about half the later readings.",
+  "question": "A forecast interval relying on years of archive is unavailable when a station first appears.",
+  "method": [
+    "Use the preceding seven or fourteen days of strictly earlier 24.84 h repeat errors as proxies, or leave out the first and last week of a 28-day harmonic fit and predict the omitted week. Build limits without future observations and score width, interval penalty, wet-day coverage and each day to 14. Compare the frozen bounds over the independent periods without tuning."
+  ],
+  "measured": [
+    "Require 80% of a full 14 days per site and ≥90% of 21-day fit readings with no gaps longer than 12 h. Show exception counts. Score raw RMSE and bias by station and start, day 14, both weeks and the full window. Compare against persistence, a 25-hour level alone and available paired solver or issued references with exact support. Require lower mean and median, no individual weekly loss over 5% against the reference and gains in both periods before follow-up. Check 15-minute clock offsets, ±3% observation scale, and the original USGS quality flags. A gauge-output win cannot establish a change to hydraulic transport."
+  ],
+  "results": [
+    "Mean daily coverage was 50.7% with the preceding week and 53.4% with two. Mean widths were 319 and 317 m³/s. These are 100-sample or 25-hour repeats at quarter-hour resolution.",
+    "Rehearsing a missing final or initial week improved mean coverage to 72.4% or 73.8% and widened intervals to 480 or 553. Interval penalties averaged 914 and 902 compared with 976 and 959 for repeats. Smaller penalties are better.",
+    "Final-day coverage reached 74% and 80% for the two week omissions. The latter does not rescue coverage over all 14 days."
+  ],
+  "limitations": [
+    "These are means of site-start root mean square errors in m³/s, with one vote per eligible pair. Discharge is signed in gauge convention. Forecast clocks were reconstructed from a later USGS archive. No matched issued competitor or network replay is available on these four dates. Seven of 52 nominal starts lacked sufficient history or targets. No separate rainfall classification was available. The dates are seasonal contrasts only.",
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications. The 2024 and 2026 windows are development data. The two earlier windows are independent only of this method choice. Keep missing scores out of the paired denominator. Keep the station-only method separate from a model of the physical network."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The upper and lower errors of a nearly periodic repeat miss changes in through-flow. Predicting back into an earlier week is a sensitivity test.",
+  "prediction": "Average coverage stayed below target. Four dates cannot calibrate probabilities across water conditions.",
+  "decision": "Withhold calibrated error bars. Keep width, coverage and penalty together.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-tide-warning-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "clock inputs",
+      "path": "tools/validation/bay_reaches_20261229/clock_inputs.py"
+    },
+    {
+      "label": "clock score",
+      "path": "tools/validation/bay_reaches_20261229/clock_score.py"
+    },
+    {
+      "label": "lunar",
+      "path": "tools/validation/bay_reaches_20261229/lunar.py"
+    },
+    {
+      "label": "meter tides",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "collect meters",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "flow compare",
+      "path": "tools/validation/bay_reaches_20261229/flow_compare.py"
+    },
+    {
+      "label": "flow earlier 2019",
+      "path": "tools/validation/bay_reaches_20261229/flow-earlier-2019.json"
+    },
+    {
+      "label": "flow earlier 2021",
+      "path": "tools/validation/bay_reaches_20261229/flow-earlier-2021.json"
+    },
+    {
+      "label": "flow starts 2019",
+      "path": "tools/validation/bay_reaches_20261229/flow-starts-2019.json"
+    },
+    {
+      "label": "flow starts 2021",
+      "path": "tools/validation/bay_reaches_20261229/flow-starts-2021.json"
+    },
+    {
+      "label": "flow earlier synthetic",
+      "path": "tools/validation/bay_reaches_20261229/flow-earlier-synthetic.json"
+    },
+    {
+      "label": "flow score full",
+      "path": "tools/validation/bay_reaches_20261229/flow-score-full.csv"
+    },
+    {
+      "label": "flow score by date",
+      "path": "tools/validation/bay_reaches_20261229/flow-score-by-date.csv"
+    },
+    {
+      "label": "flow bounds day",
+      "path": "tools/validation/bay_reaches_20261229/flow-bounds-day.csv"
+    },
+    {
+      "label": "flow bounds period",
+      "path": "tools/validation/bay_reaches_20261229/flow-bounds-period.csv"
+    },
+    {
+      "label": "flow range 2019",
+      "path": "tools/validation/bay_reaches_20261229/flow-range-2019.csv"
+    },
+    {
+      "label": "flow range 2021",
+      "path": "tools/validation/bay_reaches_20261229/flow-range-2021.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Does one delayed reading remove a whole day of warming?
+
+Apply archived 2023, 2024 and 2026 weather and standard water data. Earlier studies reviewed these dates. Biological screens and observations stay at the original thermometer, no issued comparator, no 2025 or new requests, no forecast change. Known timing uncertainty makes the final reported hour an important operational issue. We never fill a verification value. Artificial gaps demonstrate sensitivity at known missing times and cannot establish how real missing data arise.
+
+The [previous comparison](../bay_riffle_hours_20261229/README.md) kept the measured daily pattern only if every hourly value was present. The [one-hour embargo](../bay_riffle_hours_20261229/stress-2026.json) therefore forced every otherwise complete launch to a flat daily pattern, even when the other 23 hours were usable.
+
+The primary correction retains all complete days and, for incomplete supported days only, uses the median centred profile from the six preceding complete daily slots. Retain the earlier mean forecast, 18-hour input threshold and last reading within three hours. Require lower hourly and sixth-warmest-hour errors over all dates and day 14 under a final-hour embargo in both later years, no added misses or false alarms at six hours above 17.5°C, and no new damage above 0.05°C with natural or civil-clock gaps. At least ten naturally incomplete starts per year are required for a claim about field performance. Insufficient support retains this as a diagnostic.
+
+The previous six daily slots belong to the same seven-day history as the current day. Missing days in that history do not trigger a longer search. This trial changes the daily temperature pattern only at a supported incomplete launch. Tests of adjusting the launching mean are separate. In every case, verify only against the original future measured hours.

@@ -1,0 +1,114 @@
+{
+  "id": "freeport-tide-carrier-20261229",
+  "title": "Can local spring-neap phasing improve the 25-hour estimate of non-tidal flow?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Removing the last fraction of tide from the daily mean gained one local win but no improvement in average error.",
+  "question": "A daily average retains some part of each astronomical mode. That remainder depends on the cutoff time and on gaps.",
+  "method": [
+    "Subtract the exact predicted residual over the available last 25 hours to estimate an untidal mean. Compare mean, robust median and four-block median. Blend only the excess over a 21-day simple model at fixed weights. Require equal constant-input forecasts and near-exact removal of a known synthetic signal. Keep the original method when the longer archive is unavailable."
+  ],
+  "measured": [
+    "Require 80% of a full 14 days per site and ≥90% of 21-day fit readings with no gaps longer than 12 h. Show exception counts. Score raw RMSE and bias by station and start, day 14, both weeks and the full window. Compare against persistence, a 25-hour level alone and available paired solver or issued references with exact support. Require lower mean and median, no individual weekly loss over 5% against the reference and gains in both periods before follow-up. Check 15-minute clock offsets, ±3% observation scale, and the original USGS quality flags. A gauge-output win cannot establish a change to hydraulic transport."
+  ],
+  "results": [
+    "The amended quarter correction scored 215.99 and improved 43 of 45 against the four-term forecast. The existing quarter correction scored 215.97 and improved 42. Both lost one final day by over 5%.",
+    "The median and four-block estimates scored 198.57 and 193.74, with two and three full-interval losses over 5%. They use the full oscillation correction.",
+    "Constant-input invariance passed. The pure 100 m³/s sine left 0.449 m³/s RMS error in the full reconstruction, so this is approximate recovery."
+  ],
+  "limitations": [
+    "These are means of site-start root mean square errors in m³/s, with one vote per eligible pair. Discharge is signed in gauge convention. Forecast clocks were reconstructed from a later USGS archive. No matched issued competitor or network replay is available on these four dates. Seven of 52 nominal starts lacked sufficient history or targets.",
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications. The 2024 and 2026 windows are development data. The two earlier windows are independent only of this method choice. Keep missing scores out of the paired denominator. Keep the station-only method separate from a model of the physical network."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The remaining fraction of the tide in 25 hours was too small to explain the broader deficit.",
+  "prediction": "A 0.02 m³/s change in the mean gives no evidence of a general advantage.",
+  "decision": "Keep the original quarter estimate for subsequent comparisons.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-tide-carrier-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "clock inputs",
+      "path": "tools/validation/bay_reaches_20261229/clock_inputs.py"
+    },
+    {
+      "label": "clock score",
+      "path": "tools/validation/bay_reaches_20261229/clock_score.py"
+    },
+    {
+      "label": "lunar",
+      "path": "tools/validation/bay_reaches_20261229/lunar.py"
+    },
+    {
+      "label": "meter tides",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "collect meters",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "flow compare",
+      "path": "tools/validation/bay_reaches_20261229/flow_compare.py"
+    },
+    {
+      "label": "flow earlier 2019",
+      "path": "tools/validation/bay_reaches_20261229/flow-earlier-2019.json"
+    },
+    {
+      "label": "flow earlier 2021",
+      "path": "tools/validation/bay_reaches_20261229/flow-earlier-2021.json"
+    },
+    {
+      "label": "flow starts 2019",
+      "path": "tools/validation/bay_reaches_20261229/flow-starts-2019.json"
+    },
+    {
+      "label": "flow starts 2021",
+      "path": "tools/validation/bay_reaches_20261229/flow-starts-2021.json"
+    },
+    {
+      "label": "flow earlier synthetic",
+      "path": "tools/validation/bay_reaches_20261229/flow-earlier-synthetic.json"
+    },
+    {
+      "label": "flow score full",
+      "path": "tools/validation/bay_reaches_20261229/flow-score-full.csv"
+    },
+    {
+      "label": "flow score by date",
+      "path": "tools/validation/bay_reaches_20261229/flow-score-by-date.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

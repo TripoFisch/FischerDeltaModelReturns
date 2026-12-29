@@ -1,0 +1,312 @@
+{
+  "id": "montezuma-terminal-feedback-20261229",
+  "title": "What if terminal pumps draw from resident water?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Exchanging some of the salt in terminal withdrawals with the adjacent Tom Paine cell lowered five-period error from 472 to 424 µS/cm. The fully mixed limit did better on average and failed September’s final day at the surveyed platform.",
+  "results": [
+    "All 80 synthetic exchange checks closed. The zero limit reproduced every stored array on all six dates. Across the 24 paired runs, substep counts and hydraulic histories matched their originals. The largest measured terminal salt imbalance was less than 1.6 parts in 100 million by the registered normalization. The conservative swept fraction stayed below 0.079 per substep. No non-target or western conductivity sample changed.",
+    "The original instrument guard assumed no existing network split. September’s initialization did enable separate river routing. Keeping the control and checking for disjoint ports, nodes and cells at every active step restored exact identity. Each September replay verified 42,887 split-active substeps and each November 19 replay 40,003.",
+    "The mapped fraction of 0.299 reduced registered error on all five ordinary dates, averaging 423.54 µS/cm against 472.18. At the platform all five also improved, averaging 489.60 against 572.82. The later November 19 supplement moved from 475.81 to 464.64 at the registered point and 454.84 to 449.80 at the platform.",
+    "This fraction had no 5% lead veto at either location or on any regional station period. Hourly and most influential reading checks preserved the full-period sign five times out of five. At the registered point on October 3 the improvement was just 0.27 µS/cm and changed sign under a +0.5% measurement stress.",
+    "Giving withdrawals fully mixed water and using rapid stirred exchange lowered registered averages to 337.39 and 337.23 µS/cm respectively. At the platform, September 3’s last day worsened 9.87% and 9.90%. Both fail the sensor-position safeguard.",
+    "For the original, fully mixed, stirred and partial cases the regional mean of 233 error scores was 433.93, 431.03, 431.03 and 432.88 µS/cm. Each beat holding in 96 of 231 comparisons. At Tom Paine this stays two wins in five complete windows. The target has no direct DSM2 pairing, and every scored concentration elsewhere stayed unchanged."
+  ],
+  "physics": "The terminal source and withdrawal can interact with resident water conservatively without moving the gauge, changing the water held or inventing a new flow. The estimated contact fraction comes from the visible geometry and the model’s first cell. It has not been measured as a hydraulic split.",
+  "prediction": "The partial mixture qualifies for the registered doubled-clock challenge. Full mixing fails the alternative location on one late lead. The apparent gain at one ordinary date is smaller than a plausible observation-scale error.",
+  "decision": "Take the partial mixture to the separately registered timing, location and length challenges. Leave all active inputs and solvers unchanged. Independent outfall and pump data remain necessary before inferring a true contact rate.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The September identity control stopped at the normal initialized river split. Registered the disjoint-route verification before retrying. Any shared port, cell or node remains prohibited."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the fixed-clock experiment and retained the failed full-mixing limits. Registered the doubled-clock follow-up separately."
+    }
+  ],
+  "question": "When a drain and pump share a channel end, does accounting for the mixed water actually removed improve both the gauge and downstream transport?",
+  "method": [
+    "Change the salt carried by each terminal outflow, balancing the change in the existing first water cell. Hold the source schedule, all water and the operation clocks fixed."
+  ],
+  "measured": [
+    "Reversals, salt mass and withdrawn load, stability, step dependence, local and full regional conductivity scores and lead-band harm."
+  ],
+  "limitations": [
+    "The location of an instrument does not determine mixing time or the position of every contributing outfall. All timing and demand tests remain conditional."
+  ],
+  "reproduction": [
+    "Use tp_feedback.py check, then tp_feedback.py CASE ARM for aug19, oct03, nov02 in arm order mzero, mterminal, mstir, msplit. Use tp_disjoint.py with the same arms for sep03, oct18 and nov19. The disjoint routing check is the only implementation difference. Run tp_feedback.py score tp-fb-early aug19 oct03 nov02 and tp_disjoint.py score tp-fb-complete aug19 oct03 nov02 sep03 oct18 nov19.",
+    "The positive partial mixture continues in the terminal-check study with its own predeclared challenges."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-feedback-plan.md"
+    },
+    {
+      "label": "Time audit",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-step-review.json"
+    },
+    {
+      "label": "Sampling location",
+      "path": "tools/validation/bay_montezuma_20261229/tp-map.md"
+    },
+    {
+      "label": "Original clock",
+      "path": "tools/validation/bay_montezuma_20261229/tp_matched.py"
+    },
+    {
+      "label": "Original transport",
+      "path": "tools/validation/bay_montezuma_20261229/tp_resolution.py"
+    },
+    {
+      "label": "tp feedback.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_feedback.py"
+    },
+    {
+      "label": "tp disjoint.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_disjoint.py"
+    },
+    {
+      "label": "tp disjoint check.md",
+      "path": "tools/validation/bay_montezuma_20261229/tp-disjoint-check.md"
+    },
+    {
+      "label": "tp pair review.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_pair_review.py"
+    },
+    {
+      "label": "tp pair.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_pair.py"
+    },
+    {
+      "label": "tp operator.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_operator.py"
+    },
+    {
+      "label": "tp terminal.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_terminal.py"
+    },
+    {
+      "label": "terminal pair plan.md",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-pair-plan.md"
+    },
+    {
+      "label": "aug19 mzero trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mzero-trace.json"
+    },
+    {
+      "label": "aug19 mzero allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mzero-allocation.json"
+    },
+    {
+      "label": "aug19 mterminal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mterminal-trace.json"
+    },
+    {
+      "label": "aug19 mterminal allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mterminal-allocation.json"
+    },
+    {
+      "label": "aug19 mstir trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mstir-trace.json"
+    },
+    {
+      "label": "aug19 mstir allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mstir-allocation.json"
+    },
+    {
+      "label": "aug19 msplit trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-msplit-trace.json"
+    },
+    {
+      "label": "aug19 msplit allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-msplit-allocation.json"
+    },
+    {
+      "label": "oct03 mzero trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mzero-trace.json"
+    },
+    {
+      "label": "oct03 mzero allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mzero-allocation.json"
+    },
+    {
+      "label": "oct03 mterminal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mterminal-trace.json"
+    },
+    {
+      "label": "oct03 mterminal allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mterminal-allocation.json"
+    },
+    {
+      "label": "oct03 mstir trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mstir-trace.json"
+    },
+    {
+      "label": "oct03 mstir allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mstir-allocation.json"
+    },
+    {
+      "label": "oct03 msplit trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-msplit-trace.json"
+    },
+    {
+      "label": "oct03 msplit allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-msplit-allocation.json"
+    },
+    {
+      "label": "nov02 mzero trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mzero-trace.json"
+    },
+    {
+      "label": "nov02 mzero allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mzero-allocation.json"
+    },
+    {
+      "label": "nov02 mterminal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mterminal-trace.json"
+    },
+    {
+      "label": "nov02 mterminal allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mterminal-allocation.json"
+    },
+    {
+      "label": "nov02 mstir trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mstir-trace.json"
+    },
+    {
+      "label": "nov02 mstir allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mstir-allocation.json"
+    },
+    {
+      "label": "nov02 msplit trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-msplit-trace.json"
+    },
+    {
+      "label": "nov02 msplit allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-msplit-allocation.json"
+    },
+    {
+      "label": "tp fb early scores.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-fb-early-scores.json"
+    },
+    {
+      "label": "tp fb early summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-fb-early-summary.json"
+    },
+    {
+      "label": "sep03 mzero trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mzero-trace.json"
+    },
+    {
+      "label": "sep03 mzero allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mzero-allocation.json"
+    },
+    {
+      "label": "sep03 mterminal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mterminal-trace.json"
+    },
+    {
+      "label": "sep03 mterminal allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mterminal-allocation.json"
+    },
+    {
+      "label": "sep03 mstir trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mstir-trace.json"
+    },
+    {
+      "label": "sep03 mstir allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mstir-allocation.json"
+    },
+    {
+      "label": "sep03 msplit trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-msplit-trace.json"
+    },
+    {
+      "label": "sep03 msplit allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-msplit-allocation.json"
+    },
+    {
+      "label": "oct18 mzero trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mzero-trace.json"
+    },
+    {
+      "label": "oct18 mzero allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mzero-allocation.json"
+    },
+    {
+      "label": "oct18 mterminal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mterminal-trace.json"
+    },
+    {
+      "label": "oct18 mterminal allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mterminal-allocation.json"
+    },
+    {
+      "label": "oct18 mstir trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mstir-trace.json"
+    },
+    {
+      "label": "oct18 mstir allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mstir-allocation.json"
+    },
+    {
+      "label": "oct18 msplit trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-msplit-trace.json"
+    },
+    {
+      "label": "oct18 msplit allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-msplit-allocation.json"
+    },
+    {
+      "label": "nov19 mzero trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mzero-trace.json"
+    },
+    {
+      "label": "nov19 mzero allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mzero-allocation.json"
+    },
+    {
+      "label": "nov19 mterminal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mterminal-trace.json"
+    },
+    {
+      "label": "nov19 mterminal allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mterminal-allocation.json"
+    },
+    {
+      "label": "nov19 mstir trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mstir-trace.json"
+    },
+    {
+      "label": "nov19 mstir allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mstir-allocation.json"
+    },
+    {
+      "label": "nov19 msplit trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-msplit-trace.json"
+    },
+    {
+      "label": "nov19 msplit allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-msplit-allocation.json"
+    },
+    {
+      "label": "tp fb complete scores.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-fb-complete-scores.json"
+    },
+    {
+      "label": "tp fb complete summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-fb-complete-summary.json"
+    }
+  ]
+}

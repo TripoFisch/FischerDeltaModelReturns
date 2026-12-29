@@ -1,0 +1,160 @@
+{
+  "id": "riffle-volume-arrival-20261229",
+  "title": "Does the older inflow temperature belong in the launch state?",
+  "date": "2026-12-29",
+  "phase": "Travel-time hypothesis at Robinson Riffle",
+  "status": "completed",
+  "summary": "Accounting for the incoming water improved first-day predictions in four autumns.",
+  "question": "Can the already measured water behind a lagged gauge improve its future daily temperature?",
+  "method": [
+    "Keep the earlier three-day bounded intake calendar. Compare future source means at the lagged departures with the lagged source mean responsible for the previous measured day. Use previously measured values before the issue and the repeated latest source cycle about each forecast mean thereafter. Use the earlier attenuation and air response unchanged. Delays longer than 72 hours or incomplete source support fall back to the original calculation."
+  ],
+  "measured": [
+    "Require lower root mean square error over all leads and day 14 than both the matched instantaneous forecast and last daily mean in 2024 and 2026 with issued air. Also require no deterioration above 0.05°C in 2021–23, at least 80% physical support, no added six-hour false calls or misses against both baselines, and no added 0.05°C error in the disjoint, unflagged and embargo tests. A plausible lag must also improve the first 24 hours. All results are exploratory and cannot change live behavior."
+  ],
+  "results": [
+    "Across 2021, 2022, 2023, 2024 and 2026 the first-day errors changed from 0.297, 0.382, 0.830, 0.523 and 0.632°C to 0.318, 0.283, 0.683, 0.364 and 0.615°C.",
+    "In 2024 delaying the measured change alone gave 0.897°C over all leads and 0.819°C at day 14 versus 0.928 and 0.833°C. In 2026 it gave 1.196 and 1.461°C versus 1.207 and 1.464°C."
+  ],
+  "limitations": [
+    "A 2024 early-summer timing diagnostic gave an eleven-hour lead from hatchery to riffle. Use only that estimate and the median positive initial flow for those 39 starts to specify effective volume. Freeze before evaluating the new projection. Use the same public and previously studied instruments and dates, five autumn periods, no new requests or 2025 observations. The earlier 2021–22 periods lack issued weather inputs in this archive. The diagnostic does not establish real geometry or a travel time.",
+    "The effective volume comes from a timing association. Surveyed depth is unknown. Some temperatures were previously studied. Air forcing differs between the earlier and later archives."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the original study archives, weather and water data."
+  ],
+  "physics": "The launch reading may represent older water. Delaying a future objective as well can duplicate an operating lead.",
+  "prediction": "The measured-only alternative helped in both later trials, but the primary full delay missed the 2026 day-14 requirement.",
+  "decision": "Preserve the measured-only change for a fresh comparison.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_volume_20261229/arrival-plan.md"
+    },
+    {
+      "label": "Temperature timing at the barrier",
+      "path": "tools/validation/bay_intake_wave_20261229/README.md"
+    },
+    {
+      "label": "Earlier heating scenario",
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md"
+    },
+    {
+      "label": "Response to the autumn schedule",
+      "path": "tools/validation/bay_riffle_target_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/errors-2021.json",
+      "label": "errors-2021.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/errors-2022.json",
+      "label": "errors-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/errors-2023.json",
+      "label": "errors-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/errors-2024.json",
+      "label": "errors-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/errors-2026.json",
+      "label": "errors-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/qk_source.py",
+      "label": "Source contracts"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/qk_data.py",
+      "label": "Launch chronology"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/qk_delay.py",
+      "label": "Departure-time interpolation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/qk_metrics.py",
+      "label": "Paired error checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/qk_run.py",
+      "label": "Five-season comparison"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/choice.json",
+      "label": "Earlier timing and effective volume"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/support-2021.json",
+      "label": "support-2021.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/support-2022.json",
+      "label": "support-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/support-2023.json",
+      "label": "support-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/support-2024.json",
+      "label": "support-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/support-2026.json",
+      "label": "support-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_volume_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

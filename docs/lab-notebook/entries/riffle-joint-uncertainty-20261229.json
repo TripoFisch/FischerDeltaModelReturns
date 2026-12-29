@@ -1,0 +1,140 @@
+{
+  "id": "riffle-joint-uncertainty-20261229",
+  "title": "Are combined errors more predictable?",
+  "date": "2026-12-29",
+  "phase": "Joint intake and daily exposure trial",
+  "status": "completed",
+  "summary": "The combined calculation produced intervals that were too narrow in 2026.",
+  "question": "Do 2023 residuals transfer better under the combined method?",
+  "method": [
+    "Add 2023 signed lead-specific error samples for daily means and sixth-highest readings to each 2024 and 2026 forecast. Score nominal 80% bands and crossing probabilities on common support disaggregated by day 14."
+  ],
+  "measured": [
+    "Require 75–85% coverage and lower interval and probability errors than the earlier bounded forecast in both summers at day 14 and all leads. These retrospectively computed errors are unavailable at the time of historical issue."
+  ],
+  "results": [
+    "The 80% day-14 intervals for daily means covered 85.4% of 2024 observations and 61.5% in 2026. The sixth-highest hourly reading gave 85.1% and 59.3%. Only 54 of 91 complete final days were inside the 2026 hourly threshold interval.",
+    "For the sixth-highest hourly reading, day-14 probability errors fell from 0.0216 to 0.0190 and from 0.1173 to 0.1088. Daily-mean threshold errors rose from 0.0191 to 0.0229 and from 0.0270 to 0.0290."
+  ],
+  "limitations": [
+    "Combine previously reported candidates on 96 autumn launches per summer, without fitting their weights. All observations have already been used. This is an integration test on overlapping historical starts, including reverse-time checks with an effective volume inferred in 2024. The intervals use 2023 errors of that later method. No new reserve or 2025 observations, external downloads or changes to public results.",
+    "The temperature screen describes one point in the river. The comparison has no dated competitor for water temperature. A timing estimate and previous choices used the same seasons, so these results require independent checks."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md to rerun the joint forecast with the original measurements, weather and prior decisions."
+  ],
+  "physics": "The previous residual distribution did not represent the later warm conditions adequately.",
+  "prediction": "Both the coverage and daily-mean probability requirements failed.",
+  "decision": "Do not publish these bands as calibrated uncertainty.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_joint_20261229/uncertainty-plan.md"
+    },
+    {
+      "label": "Incoming water temperature",
+      "path": "tools/validation/bay_riffle_volume_20261229/README.md"
+    },
+    {
+      "label": "Measured daily patterns",
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md"
+    },
+    {
+      "label": "Effect of a missing reading",
+      "path": "tools/validation/bay_riffle_gaps_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/calibration.json",
+      "label": "Earlier residuals by lead"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/bands-2024.json",
+      "label": "bands-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/bands-2026.json",
+      "label": "bands-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/scores-2026.json",
+      "label": "scores-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/qm_source.py",
+      "label": "Prior sources and plans"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/qm_joint.py",
+      "label": "Matched temperature projections"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/qm_run.py",
+      "label": "Forecast and warning checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/choice.json",
+      "label": "Fixed combination"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/tests-2024.json",
+      "label": "tests-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/tests-2026.json",
+      "label": "tests-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

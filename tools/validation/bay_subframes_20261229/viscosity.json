@@ -1,0 +1,3761 @@
+{
+ "identity": "fb49121ceef526e9f0dc13a7d12a28ffdea486d257cf86aa5410006a39ae915b",
+ "templates": {
+  "matrix": 4.6351811278100286e-15,
+  "uniform_error": [
+   9.070012556983142e-09,
+   8.940696716308594e-08
+  ],
+  "impulse": 1.0743276190536277e-10,
+  "seconds": 2.5479026419925503
+ },
+ "laws": {
+  "gradient": {
+   "freedoms": 27486,
+   "residual": 7.337934898434356e-16,
+   "ratio": [
+    0.2623424803662867,
+    0.2604084154985716,
+    0.25839241758087,
+    0.26016840984734874,
+    0.2540184013589179,
+    0.2616731400993134,
+    0.261084040008059,
+    0.26002725081041644,
+    0.3833169048006344,
+    0.40584823319059704,
+    0.4042474593492886,
+    0.3755887902034499,
+    0.37468670697724604,
+    0.24443059931435995,
+    0.4060972782687205,
+    0.38443147007641404,
+    0.3960423590709873,
+    0.39821284775603444,
+    0.4265931727547644,
+    0.24748796258284808,
+    0.4329370909470925,
+    0.4265623437748242,
+    0.32251174452771186,
+    0.25916293600170515,
+    0.4098539535782159,
+    0.2603354835918132,
+    0.29138697361440535,
+    0.4018496361782705,
+    0.4081300606489165,
+    0.42264996924192816,
+    0.3264775697650849
+   ],
+   "positive": true,
+   "prepare_s": 0.65622505400097,
+   "flux": {
+    "shared": 1.2542753536751666e-13,
+    "contact": 2.5646151868841116e-14,
+    "balance": 2.1853726444245914e-13,
+    "sea": 2.9265478929119126e-13,
+    "bank": 1.2404745805275922e-13
+   },
+   "basis_s": 1.435532696021255,
+   "affine": {
+    "residual": 1.0408340855860843e-17,
+    "peak_flux": {
+     "original_triangle": 38,
+     "aspect": 34803.781994761084,
+     "depth_m": 66.07198015205375,
+     "area_m2": 250.529296875,
+     "mesh_xy_m": [
+      1915603.375,
+      514542.3958333333
+     ],
+     "adjacent_opening": false
+    },
+    "skinniest": {
+     "original_triangle": 38,
+     "aspect": 34803.781994761084,
+     "depth_m": 66.07198015205375,
+     "area_m2": 250.529296875,
+     "mesh_xy_m": [
+      1915603.375,
+      514542.3958333333
+     ],
+     "adjacent_opening": false
+    }
+   },
+   "4": {
+    "cert": {
+     "primary": {
+      "ratio_scale": 867.1907619030635,
+      "bounds": {
+       "shared_trace": 1.4453220490460506e-11,
+       "flux": 6.691870817769939e-11,
+       "bank": 8.351911392779957e-13,
+       "divergence": 1.7291336151626547e-13,
+       "spoke": 2.8883254518210394e-13
+      },
+      "boundary": 2.5378752970000865e-10,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 15547,
+        "opposite": 748,
+        "stationary": 9596,
+        "max_change_m2s": 0.5718418793606472
+       },
+       "endpoint_b": {
+        "count": 15547,
+        "opposite": 1057,
+        "stationary": 9595,
+        "max_change_m2s": 0.4401262819135575
+       },
+       "middle": {
+        "count": 15547,
+        "opposite": 237,
+        "stationary": 0,
+        "max_change_m2s": 0.2200631409567788
+       }
+      }
+     },
+     "with_tide": {
+      "ratio_scale": 846.5054828161567,
+      "bounds": {
+       "shared_trace": 1.4108464858039234e-11,
+       "flux": 6.532248250786722e-11,
+       "bank": 8.152691537520381e-13,
+       "divergence": 1.6878882364299535e-13,
+       "spoke": 2.819429632481796e-13
+      },
+      "boundary": 2.4773388370740045e-10,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 15624,
+        "opposite": 724,
+        "stationary": 9672,
+        "max_change_m2s": 0.5570237210421097
+       },
+       "endpoint_b": {
+        "count": 15624,
+        "opposite": 547,
+        "stationary": 9672,
+        "max_change_m2s": 0.43391932774984665
+       },
+       "middle": {
+        "count": 15624,
+        "opposite": 132,
+        "stationary": 0,
+        "max_change_m2s": 0.2169596638749235
+       }
+      }
+     }
+    },
+    "methods": {
+     "n": 372,
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.09889306873083115,
+        "rms_ms": 0.012261880140224243,
+        "p99_ms": 0.03537606820464134,
+        "area_rms_ms": 0.009429916397639685
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.013780460508287202,
+        "p99_ms": 0.042016949504613876,
+        "area_rms_ms": 0.012231774780258354
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.014254721173516852,
+        "p99_ms": 0.044010892510414124,
+        "area_rms_ms": 0.012855540017220852
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.019374259552883594,
+        "p99_ms": 0.05428900942206383,
+        "area_rms_ms": 0.016890718958802946
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.012402390396083983,
+        "p99_ms": 0.03578268736600876,
+        "area_rms_ms": 0.009527187932897951
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.013938158176991467,
+        "p99_ms": 0.042026158422231674,
+        "area_rms_ms": 0.012441668435314687
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.014478298509777877,
+        "p99_ms": 0.044739749282598495,
+        "area_rms_ms": 0.013141836266962888
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.019519787193923045,
+        "p99_ms": 0.05557107925415039,
+        "area_rms_ms": 0.017005300241029777
+       }
+      },
+      "tide": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.004471657110344054,
+        "p99_ms": 0.019832363352179527,
+        "area_rms_ms": 0.0028815755114638742
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10651123523712158,
+        "rms_ms": 0.012116272464696208,
+        "p99_ms": 0.03830782324075699,
+        "area_rms_ms": 0.011784286558836113
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.011347197787689228,
+        "p99_ms": 0.03753632307052612,
+        "area_rms_ms": 0.010634008790370167
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.015525237200966185,
+        "p99_ms": 0.05201297998428345,
+        "area_rms_ms": 0.012104597524972982
+       }
+      },
+      "geometry": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.12299191206693649,
+        "rms_ms": 0.011500163005013301,
+        "p99_ms": 0.0329083651304245,
+        "area_rms_ms": 0.009047383391081968
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.009868302094223333,
+        "p99_ms": 0.03529849275946617,
+        "area_rms_ms": 0.00785795189422255
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.010819331238852465,
+        "p99_ms": 0.038208331912755966,
+        "area_rms_ms": 0.00893102386226028
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.013506495018868322,
+        "p99_ms": 0.03717794641852379,
+        "area_rms_ms": 0.00973200857552531
+       }
+      },
+      "tide_geometry": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.15504884719848633,
+        "rms_ms": 0.0019448580611090903,
+        "p99_ms": 0.008108796551823616,
+        "area_rms_ms": 0.0011311488782640323
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.0045159210537077795,
+        "p99_ms": 0.01687968708574772,
+        "area_rms_ms": 0.003535362308206387
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.004185414891853494,
+        "p99_ms": 0.014951929450035095,
+        "area_rms_ms": 0.004128252199818486
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.0061784066908474634,
+        "p99_ms": 0.02533540315926075,
+        "area_rms_ms": 0.005693952962155941
+       }
+      },
+      "minimum": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.10880328714847565,
+        "rms_ms": 0.01150017024280004,
+        "p99_ms": 0.03293684497475624,
+        "area_rms_ms": 0.009043701486236377
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10880328714847565,
+        "rms_ms": 0.011222449262719765,
+        "p99_ms": 0.038730770349502563,
+        "area_rms_ms": 0.008572480575400426
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.10880328714847565,
+        "rms_ms": 0.011577611829238258,
+        "p99_ms": 0.04043463617563248,
+        "area_rms_ms": 0.009305781384260756
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.10880328714847565,
+        "rms_ms": 0.014718928883774225,
+        "p99_ms": 0.04192379489541054,
+        "area_rms_ms": 0.010180343888580527
+       }
+      },
+      "tide_minimum": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.10594151169061661,
+        "rms_ms": 0.0020095322878839797,
+        "p99_ms": 0.009005962871015072,
+        "area_rms_ms": 0.0011548900717870117
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10594151169061661,
+        "rms_ms": 0.007253827262513574,
+        "p99_ms": 0.027678312733769417,
+        "area_rms_ms": 0.00543647816256338
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.10594151169061661,
+        "rms_ms": 0.00592884882861802,
+        "p99_ms": 0.021243112161755562,
+        "area_rms_ms": 0.004934211500952733
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.10594151169061661,
+        "rms_ms": 0.008730158171228311,
+        "p99_ms": 0.03215543553233147,
+        "area_rms_ms": 0.006567110295915083
+       }
+      }
+     },
+     "assessment": {
+      "tide": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      },
+      "geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      }
+     },
+     "tide_contact": {
+      "geometry": {
+       "checks": 11532,
+       "max_m3s": 9.094947017729282e-13,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 4.0304717135802576e-23
+      },
+      "minimum": {
+       "checks": 11532,
+       "max_m3s": 7.02016222930979e-12,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 3.242383915363737e-21
+      }
+     },
+     "archive": {
+      "name": "visc-cost-gradient-velocity-4.npz",
+      "bytes": 272760,
+      "sha256": "ffea1b9d9a9146dc56ed5eca356db207f5c782bed617d88ce7fb7c33400d4e19"
+     }
+    },
+    "decision": {
+     "minimum": false,
+     "tide_minimum": false
+    },
+    "peak": {
+     "velocity": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 11447,
+       "aspect": 1.7311642518125263,
+       "depth_m": 2.2290000120798745,
+       "area_m2": 23963.015625,
+       "mesh_xy_m": [
+        1994457.7916666667,
+        554493.8958333334
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "transport": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 10016,
+       "aspect": 1.49883496141834,
+       "depth_m": 5.64299996693929,
+       "area_m2": 16445.94140625,
+       "mesh_xy_m": [
+        1995421.5,
+        554322.6666666666
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "tide": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 10078,
+       "aspect": 1.3355240506862225,
+       "depth_m": 2.759999990463257,
+       "area_m2": 18550.09765625,
+       "mesh_xy_m": [
+        1993770.2083333333,
+        552564.2083333334
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "geometry": {
+      "row": 447,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_geometry": {
+      "row": 219,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "minimum": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 12294,
+       "aspect": 2.3140866803685416,
+       "depth_m": 3.9926666418711343,
+       "area_m2": 10981.6171875,
+       "mesh_xy_m": [
+        1994039.25,
+        552796.875
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "tide_minimum": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 12294,
+       "aspect": 2.3140866803685416,
+       "depth_m": 3.9926666418711343,
+       "area_m2": 10981.6171875,
+       "mesh_xy_m": [
+        1994039.25,
+        552796.875
+       ],
+       "adjacent_opening": true
+      }
+     }
+    }
+   },
+   "16": {
+    "cert": {
+     "primary": {
+      "ratio_scale": 6951.729500765399,
+      "bounds": {
+       "shared_trace": 1.1586248802294386e-10,
+       "flux": 5.364457028706502e-10,
+       "bank": 6.695208409456876e-12,
+       "divergence": 1.3861389778775142e-12,
+       "spoke": 2.3153910458147073e-12
+      },
+      "boundary": 2.034456932255856e-09,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 19528,
+        "opposite": 898,
+        "stationary": 12088,
+        "max_change_m2s": 4.213540359401686
+       },
+       "endpoint_b": {
+        "count": 19528,
+        "opposite": 1298,
+        "stationary": 12088,
+        "max_change_m2s": 3.0342600133557935
+       },
+       "middle": {
+        "count": 19528,
+        "opposite": 602,
+        "stationary": 0,
+        "max_change_m2s": 0.9538242836458943
+       }
+      }
+     },
+     "with_tide": {
+      "ratio_scale": 6820.928187125303,
+      "bounds": {
+       "shared_trace": 1.1368245992585775e-10,
+       "flux": 5.263521279373419e-10,
+       "bank": 6.569233707052998e-12,
+       "divergence": 1.3600578711293076e-12,
+       "spoke": 2.271825456798372e-12
+      },
+      "boundary": 1.996177301373503e-09,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 19530,
+        "opposite": 926,
+        "stationary": 12090,
+        "max_change_m2s": 3.6654661135500137
+       },
+       "endpoint_b": {
+        "count": 19530,
+        "opposite": 517,
+        "stationary": 12090,
+        "max_change_m2s": 2.8352460875609973
+       },
+       "middle": {
+        "count": 19530,
+        "opposite": 151,
+        "stationary": 0,
+        "max_change_m2s": 0.9959352923519937
+       }
+      }
+     }
+    },
+    "methods": {
+     "n": 465,
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.1795676946640015,
+        "rms_ms": 0.15638530308651183,
+        "p99_ms": 0.4838874340057373,
+        "area_rms_ms": 0.12160689682436235
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.7438492774963379,
+        "rms_ms": 0.151366327962039,
+        "p99_ms": 0.49511831998825073,
+        "area_rms_ms": 0.13957197649617514
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8679105043411255,
+        "rms_ms": 0.16134138528401987,
+        "p99_ms": 0.5610548853874207,
+        "area_rms_ms": 0.15195486588567045
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.6837162971496582,
+        "rms_ms": 0.20759522619752313,
+        "p99_ms": 0.5909907221794128,
+        "area_rms_ms": 0.19272947883959876
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.1806330680847168,
+        "rms_ms": 0.15742945407521208,
+        "p99_ms": 0.48687803745269775,
+        "area_rms_ms": 0.12226879341336314
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.744596004486084,
+        "rms_ms": 0.1532479585469691,
+        "p99_ms": 0.5025336146354675,
+        "area_rms_ms": 0.1419342690220285
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8687502145767212,
+        "rms_ms": 0.16389144140515377,
+        "p99_ms": 0.565306544303894,
+        "area_rms_ms": 0.1550552195235086
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.7393833994865417,
+        "rms_ms": 0.2094976396737432,
+        "p99_ms": 0.5932862162590027,
+        "area_rms_ms": 0.19434599166825944
+       }
+      },
+      "tide": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 0.5734147429466248,
+        "rms_ms": 0.042097752035193184,
+        "p99_ms": 0.1974882036447525,
+        "area_rms_ms": 0.028564998164458337
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.5034934282302856,
+        "rms_ms": 0.1193489192350915,
+        "p99_ms": 0.3211931586265564,
+        "area_rms_ms": 0.1302025974164717
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.543526828289032,
+        "rms_ms": 0.10789123458644878,
+        "p99_ms": 0.319735586643219,
+        "area_rms_ms": 0.11468111919552318
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.543526828289032,
+        "rms_ms": 0.1306690710554518,
+        "p99_ms": 0.40910544991493225,
+        "area_rms_ms": 0.10588179015436328
+       }
+      },
+      "geometry": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.239762306213379,
+        "rms_ms": 0.14982899605612338,
+        "p99_ms": 0.46756237745285034,
+        "area_rms_ms": 0.11824411757933705
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.7554954290390015,
+        "rms_ms": 0.12033386690821565,
+        "p99_ms": 0.46034321188926697,
+        "area_rms_ms": 0.09795126418737009
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8815042972564697,
+        "rms_ms": 0.13510642365596684,
+        "p99_ms": 0.5285890102386475,
+        "area_rms_ms": 0.11105972702735796
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.5789230465888977,
+        "rms_ms": 0.1630187687009537,
+        "p99_ms": 0.46269750595092773,
+        "area_rms_ms": 0.11325138631738961
+       }
+      },
+      "tide_geometry": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.2725424766540527,
+        "rms_ms": 0.018940482090195637,
+        "p99_ms": 0.07748521119356155,
+        "area_rms_ms": 0.011046713748078947
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.2784932553768158,
+        "rms_ms": 0.03860014818916681,
+        "p99_ms": 0.1333482414484024,
+        "area_rms_ms": 0.0339099981212739
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.40812429785728455,
+        "rms_ms": 0.038163451880409094,
+        "p99_ms": 0.13150843977928162,
+        "area_rms_ms": 0.042071858968036335
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.40812429785728455,
+        "rms_ms": 0.05041296483378745,
+        "p99_ms": 0.1950823962688446,
+        "area_rms_ms": 0.049276785418517786
+       }
+      },
+      "minimum": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.206507921218872,
+        "rms_ms": 0.149582634084145,
+        "p99_ms": 0.46697670221328735,
+        "area_rms_ms": 0.1181716067686652
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.7583903670310974,
+        "rms_ms": 0.12615144588329924,
+        "p99_ms": 0.4652353525161743,
+        "area_rms_ms": 0.10097757825754354
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8847073316574097,
+        "rms_ms": 0.1383135673844898,
+        "p99_ms": 0.5321268439292908,
+        "area_rms_ms": 0.11284059711220155
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.566439151763916,
+        "rms_ms": 0.16701164479026007,
+        "p99_ms": 0.4674299657344818,
+        "area_rms_ms": 0.11294985740019148
+       }
+      },
+      "tide_minimum": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 0.8558523654937744,
+        "rms_ms": 0.018574395504103957,
+        "p99_ms": 0.08294361084699631,
+        "area_rms_ms": 0.01107818120821923
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.4302443861961365,
+        "rms_ms": 0.060521004438649106,
+        "p99_ms": 0.20467974245548248,
+        "area_rms_ms": 0.05257820299807323
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.4302443861961365,
+        "rms_ms": 0.05120136071514343,
+        "p99_ms": 0.16731901466846466,
+        "area_rms_ms": 0.04850695493506459
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.4302443861961365,
+        "rms_ms": 0.06946293045595954,
+        "p99_ms": 0.23893290758132935,
+        "area_rms_ms": 0.053374520389356445
+       }
+      }
+     },
+     "assessment": {
+      "tide": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      }
+     },
+     "tide_contact": {
+      "geometry": {
+       "checks": 14415,
+       "max_m3s": 1.1368683772161603e-12,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 6.650052846115629e-23
+      },
+      "minimum": {
+       "checks": 14415,
+       "max_m3s": 5.928768587182276e-11,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 3.775078883443688e-19
+      }
+     },
+     "archive": {
+      "name": "visc-cost-gradient-velocity-16.npz",
+      "bytes": 345106,
+      "sha256": "68076a7609173b84508ac6815e6ac5da43decb17e268fca1d25e17cc81aa2121"
+     }
+    },
+    "decision": {
+     "minimum": false,
+     "tide_minimum": true
+    },
+    "peak": {
+     "velocity": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "transport": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide": {
+      "row": 121,
+      "cell": {
+       "original_triangle": 7234,
+       "aspect": 1.5250559716618126,
+       "depth_m": 5.915635683395327,
+       "area_m2": 12527.265625,
+       "mesh_xy_m": [
+        2005740.4166666667,
+        542919.4375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "geometry": {
+      "row": 185,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_geometry": {
+      "row": 121,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "minimum": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_minimum": {
+      "row": 233,
+      "cell": {
+       "original_triangle": 11423,
+       "aspect": 3.322749211287287,
+       "depth_m": 2.6397372774821712,
+       "area_m2": 37940.0859375,
+       "mesh_xy_m": [
+        1985631.1666666667,
+        541999.2916666666
+       ],
+       "adjacent_opening": false
+      }
+     }
+    }
+   }
+  },
+  "projection": {
+   "freedoms": 27486,
+   "residual": 1.282355435757515e-15,
+   "ratio": [
+    0.24673612024549516,
+    0.2460096710776117,
+    0.36377358927452164,
+    0.34155177370496304,
+    0.28769439791187923,
+    0.2383652561334554,
+    0.3098632802532736,
+    0.23042406413510164,
+    0.5869627234602268,
+    0.6050252217741684,
+    0.5816671993981852,
+    0.4766464451437534,
+    0.5055926812002046,
+    0.48414865706949184,
+    0.5921900400234856,
+    0.5899671375770478,
+    0.5940930735960728,
+    0.5924533254830125,
+    0.5932788964196684,
+    0.3141707660326679,
+    0.5900328614460307,
+    0.6069683316319026,
+    0.6454801416445176,
+    0.4446691502775309,
+    0.5588996952384875,
+    0.3283847259007219,
+    0.4170237410038733,
+    0.5584491302488793,
+    0.55717932137183,
+    0.5875514254790025,
+    0.5007395274542362
+   ],
+   "positive": true,
+   "prepare_s": 0.6767801579553634,
+   "flux": {
+    "shared": 1.2542753536751666e-13,
+    "contact": 2.5646151868841116e-14,
+    "balance": 2.1853726444245914e-13,
+    "sea": 2.9687363678476686e-13,
+    "bank": 1.2404745805275922e-13
+   },
+   "basis_s": 1.4439401190029457,
+   "affine": {
+    "residual": 1.919037845299343e-17,
+    "peak_flux": {
+     "original_triangle": 38,
+     "aspect": 34803.781994761084,
+     "depth_m": 66.07198015205375,
+     "area_m2": 250.529296875,
+     "mesh_xy_m": [
+      1915603.375,
+      514542.3958333333
+     ],
+     "adjacent_opening": false
+    },
+    "skinniest": {
+     "original_triangle": 38,
+     "aspect": 34803.781994761084,
+     "depth_m": 66.07198015205375,
+     "area_m2": 250.529296875,
+     "mesh_xy_m": [
+      1915603.375,
+      514542.3958333333
+     ],
+     "adjacent_opening": false
+    }
+   },
+   "4": {
+    "cert": {
+     "primary": {
+      "ratio_scale": 867.1907619030635,
+      "bounds": {
+       "shared_trace": 1.6467094937214492e-10,
+       "flux": 8.419824093446253e-11,
+       "bank": 8.351911392780094e-13,
+       "divergence": 2.5350415037345307e-13,
+       "spoke": 3.369713027124546e-13
+      },
+      "boundary": 2.574460752723153e-10,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 15547,
+        "opposite": 1020,
+        "stationary": 9596,
+        "max_change_m2s": 0.5718418793606472
+       },
+       "endpoint_b": {
+        "count": 15547,
+        "opposite": 1309,
+        "stationary": 9595,
+        "max_change_m2s": 0.4608421015026315
+       },
+       "middle": {
+        "count": 15547,
+        "opposite": 364,
+        "stationary": 0,
+        "max_change_m2s": 0.2200631409567788
+       }
+      }
+     },
+     "with_tide": {
+      "ratio_scale": 846.5054828161567,
+      "bounds": {
+       "shared_trace": 1.6074301944610003e-10,
+       "flux": 8.218984302610167e-11,
+       "bank": 8.152691537520514e-13,
+       "divergence": 2.474572638860365e-13,
+       "spoke": 3.289334571228762e-13
+      },
+      "boundary": 2.513051612418774e-10,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 15624,
+        "opposite": 749,
+        "stationary": 9672,
+        "max_change_m2s": 0.5570237210421097
+       },
+       "endpoint_b": {
+        "count": 15624,
+        "opposite": 1000,
+        "stationary": 9672,
+        "max_change_m2s": 0.4742312283758509
+       },
+       "middle": {
+        "count": 15624,
+        "opposite": 178,
+        "stationary": 0,
+        "max_change_m2s": 0.2169596638749235
+       }
+      }
+     }
+    },
+    "methods": {
+     "n": 372,
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.09889306873083115,
+        "rms_ms": 0.012261880140224243,
+        "p99_ms": 0.03537606820464134,
+        "area_rms_ms": 0.009429916397639685
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.013780460508287202,
+        "p99_ms": 0.042016949504613876,
+        "area_rms_ms": 0.012231774780258354
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.014254721173516852,
+        "p99_ms": 0.044010892510414124,
+        "area_rms_ms": 0.012855540017220852
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.019374259552883594,
+        "p99_ms": 0.05428900942206383,
+        "area_rms_ms": 0.016890718958802946
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.012402390396083983,
+        "p99_ms": 0.03578268736600876,
+        "area_rms_ms": 0.009527187932897951
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.013938158176991467,
+        "p99_ms": 0.042026158422231674,
+        "area_rms_ms": 0.012441668435314687
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.014478298509777877,
+        "p99_ms": 0.044739749282598495,
+        "area_rms_ms": 0.013141836266962888
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.019519787193923045,
+        "p99_ms": 0.05557107925415039,
+        "area_rms_ms": 0.017005300241029777
+       }
+      },
+      "tide": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.004471657110344054,
+        "p99_ms": 0.019832363352179527,
+        "area_rms_ms": 0.0028815755114638742
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10651123523712158,
+        "rms_ms": 0.012116272464696208,
+        "p99_ms": 0.03830782324075699,
+        "area_rms_ms": 0.011784286558836113
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.011347197787689228,
+        "p99_ms": 0.03753632307052612,
+        "area_rms_ms": 0.010634008790370167
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.015525237200966185,
+        "p99_ms": 0.05201297998428345,
+        "area_rms_ms": 0.012104597524972982
+       }
+      },
+      "geometry": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.12299191206693649,
+        "rms_ms": 0.011500163005013301,
+        "p99_ms": 0.0329083651304245,
+        "area_rms_ms": 0.009047383391081968
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.009868302094223333,
+        "p99_ms": 0.03529849275946617,
+        "area_rms_ms": 0.00785795189422255
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.010819331238852465,
+        "p99_ms": 0.038208331912755966,
+        "area_rms_ms": 0.00893102386226028
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.013506495018868322,
+        "p99_ms": 0.03717794641852379,
+        "area_rms_ms": 0.00973200857552531
+       }
+      },
+      "tide_geometry": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.15504884719848633,
+        "rms_ms": 0.0019448580611090903,
+        "p99_ms": 0.008108796551823616,
+        "area_rms_ms": 0.0011311488782640323
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.0045159210537077795,
+        "p99_ms": 0.01687968708574772,
+        "area_rms_ms": 0.003535362308206387
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.004185414891853494,
+        "p99_ms": 0.014951929450035095,
+        "area_rms_ms": 0.004128252199818486
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.0061784066908474634,
+        "p99_ms": 0.02533540315926075,
+        "area_rms_ms": 0.005693952962155941
+       }
+      },
+      "minimum": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.1060665026307106,
+        "rms_ms": 0.011485203722459904,
+        "p99_ms": 0.03289506956934929,
+        "area_rms_ms": 0.009035117473219894
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.1060665026307106,
+        "rms_ms": 0.010935802651421625,
+        "p99_ms": 0.037358857691287994,
+        "area_rms_ms": 0.008285866750938916
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.1060665026307106,
+        "rms_ms": 0.011365950438869064,
+        "p99_ms": 0.03942954167723656,
+        "area_rms_ms": 0.00915492612653366
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.1060665026307106,
+        "rms_ms": 0.014214110790298457,
+        "p99_ms": 0.03843514621257782,
+        "area_rms_ms": 0.00992299048494771
+       }
+      },
+      "tide_minimum": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.13095062971115112,
+        "rms_ms": 0.0019151196607110877,
+        "p99_ms": 0.008477059192955494,
+        "area_rms_ms": 0.0010973265552621308
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10302263498306274,
+        "rms_ms": 0.006856083972735223,
+        "p99_ms": 0.026103217154741287,
+        "area_rms_ms": 0.004929089746135
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.10302263498306274,
+        "rms_ms": 0.005553155413524553,
+        "p99_ms": 0.020482072606682777,
+        "area_rms_ms": 0.0045402422135849855
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.10302263498306274,
+        "rms_ms": 0.00810929358515694,
+        "p99_ms": 0.030399970710277557,
+        "area_rms_ms": 0.0060305443502852996
+       }
+      }
+     },
+     "assessment": {
+      "tide": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      },
+      "geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      }
+     },
+     "tide_contact": {
+      "geometry": {
+       "checks": 11532,
+       "max_m3s": 9.094947017729282e-13,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 4.0304717135802576e-23
+      },
+      "minimum": {
+       "checks": 11532,
+       "max_m3s": 7.02016222930979e-12,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 3.2390969455434452e-21
+      }
+     },
+     "archive": {
+      "name": "visc-cost-projection-velocity-4.npz",
+      "bytes": 272727,
+      "sha256": "31a0ea30d05b70e153bfd107d42962efc2d0146e8310aceaba8d90a4c1c21679"
+     }
+    },
+    "decision": {
+     "minimum": false,
+     "tide_minimum": false
+    },
+    "peak": {
+     "velocity": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 11447,
+       "aspect": 1.7311642518125263,
+       "depth_m": 2.2290000120798745,
+       "area_m2": 23963.015625,
+       "mesh_xy_m": [
+        1994457.7916666667,
+        554493.8958333334
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "transport": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 10016,
+       "aspect": 1.49883496141834,
+       "depth_m": 5.64299996693929,
+       "area_m2": 16445.94140625,
+       "mesh_xy_m": [
+        1995421.5,
+        554322.6666666666
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "tide": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 10078,
+       "aspect": 1.3355240506862225,
+       "depth_m": 2.759999990463257,
+       "area_m2": 18550.09765625,
+       "mesh_xy_m": [
+        1993770.2083333333,
+        552564.2083333334
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "geometry": {
+      "row": 447,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_geometry": {
+      "row": 219,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "minimum": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 12294,
+       "aspect": 2.3140866803685416,
+       "depth_m": 3.9926666418711343,
+       "area_m2": 10981.6171875,
+       "mesh_xy_m": [
+        1994039.25,
+        552796.875
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "tide_minimum": {
+      "row": 219,
+      "cell": {
+       "original_triangle": 12737,
+       "aspect": 7.587668077909296,
+       "depth_m": 4.18788704416937,
+       "area_m2": 7182.83203125,
+       "mesh_xy_m": [
+        1985513.0833333333,
+        541887.1458333334
+       ],
+       "adjacent_opening": false
+      }
+     }
+    }
+   },
+   "16": {
+    "cert": {
+     "primary": {
+      "ratio_scale": 6951.729500765399,
+      "bounds": {
+       "shared_trace": 1.320064681221025e-09,
+       "flux": 6.749649801759359e-10,
+       "bank": 6.6952084094569855e-12,
+       "divergence": 2.0321852562753594e-12,
+       "spoke": 2.7012895534504917e-12
+      },
+      "boundary": 2.0637852188361757e-09,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 19528,
+        "opposite": 1609,
+        "stationary": 12088,
+        "max_change_m2s": 4.213540359401686
+       },
+       "endpoint_b": {
+        "count": 19528,
+        "opposite": 1821,
+        "stationary": 12088,
+        "max_change_m2s": 5.2125035297759545
+       },
+       "middle": {
+        "count": 19528,
+        "opposite": 887,
+        "stationary": 0,
+        "max_change_m2s": 1.3564391357964318
+       }
+      }
+     },
+     "with_tide": {
+      "ratio_scale": 6820.928187125303,
+      "bounds": {
+       "shared_trace": 1.2952268053550849e-09,
+       "flux": 6.622650749137485e-10,
+       "bank": 6.569233707053106e-12,
+       "divergence": 1.993948368454626e-12,
+       "spoke": 2.650463032931434e-12
+      },
+      "boundary": 2.0249537571596156e-09,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 19530,
+        "opposite": 888,
+        "stationary": 12090,
+        "max_change_m2s": 3.6654661135500137
+       },
+       "endpoint_b": {
+        "count": 19530,
+        "opposite": 1035,
+        "stationary": 12090,
+        "max_change_m2s": 5.065855000152737
+       },
+       "middle": {
+        "count": 19530,
+        "opposite": 166,
+        "stationary": 0,
+        "max_change_m2s": 1.2822884639636398
+       }
+      }
+     }
+    },
+    "methods": {
+     "n": 465,
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.1795676946640015,
+        "rms_ms": 0.15638530308651183,
+        "p99_ms": 0.4838874340057373,
+        "area_rms_ms": 0.12160689682436235
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.7438492774963379,
+        "rms_ms": 0.151366327962039,
+        "p99_ms": 0.49511831998825073,
+        "area_rms_ms": 0.13957197649617514
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8679105043411255,
+        "rms_ms": 0.16134138528401987,
+        "p99_ms": 0.5610548853874207,
+        "area_rms_ms": 0.15195486588567045
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.6837162971496582,
+        "rms_ms": 0.20759522619752313,
+        "p99_ms": 0.5909907221794128,
+        "area_rms_ms": 0.19272947883959876
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.1806330680847168,
+        "rms_ms": 0.15742945407521208,
+        "p99_ms": 0.48687803745269775,
+        "area_rms_ms": 0.12226879341336314
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.744596004486084,
+        "rms_ms": 0.1532479585469691,
+        "p99_ms": 0.5025336146354675,
+        "area_rms_ms": 0.1419342690220285
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8687502145767212,
+        "rms_ms": 0.16389144140515377,
+        "p99_ms": 0.565306544303894,
+        "area_rms_ms": 0.1550552195235086
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.7393833994865417,
+        "rms_ms": 0.2094976396737432,
+        "p99_ms": 0.5932862162590027,
+        "area_rms_ms": 0.19434599166825944
+       }
+      },
+      "tide": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 0.5734147429466248,
+        "rms_ms": 0.042097752035193184,
+        "p99_ms": 0.1974882036447525,
+        "area_rms_ms": 0.028564998164458337
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.5034934282302856,
+        "rms_ms": 0.1193489192350915,
+        "p99_ms": 0.3211931586265564,
+        "area_rms_ms": 0.1302025974164717
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.543526828289032,
+        "rms_ms": 0.10789123458644878,
+        "p99_ms": 0.319735586643219,
+        "area_rms_ms": 0.11468111919552318
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.543526828289032,
+        "rms_ms": 0.1306690710554518,
+        "p99_ms": 0.40910544991493225,
+        "area_rms_ms": 0.10588179015436328
+       }
+      },
+      "geometry": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.239762306213379,
+        "rms_ms": 0.14982899605612338,
+        "p99_ms": 0.46756237745285034,
+        "area_rms_ms": 0.11824411757933705
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.7554954290390015,
+        "rms_ms": 0.12033386690821565,
+        "p99_ms": 0.46034321188926697,
+        "area_rms_ms": 0.09795126418737009
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8815042972564697,
+        "rms_ms": 0.13510642365596684,
+        "p99_ms": 0.5285890102386475,
+        "area_rms_ms": 0.11105972702735796
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.5789230465888977,
+        "rms_ms": 0.1630187687009537,
+        "p99_ms": 0.46269750595092773,
+        "area_rms_ms": 0.11325138631738961
+       }
+      },
+      "tide_geometry": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.2725424766540527,
+        "rms_ms": 0.018940482090195637,
+        "p99_ms": 0.07748521119356155,
+        "area_rms_ms": 0.011046713748078947
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.2784932553768158,
+        "rms_ms": 0.03860014818916681,
+        "p99_ms": 0.1333482414484024,
+        "area_rms_ms": 0.0339099981212739
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.40812429785728455,
+        "rms_ms": 0.038163451880409094,
+        "p99_ms": 0.13150843977928162,
+        "area_rms_ms": 0.042071858968036335
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.40812429785728455,
+        "rms_ms": 0.05041296483378745,
+        "p99_ms": 0.1950823962688446,
+        "area_rms_ms": 0.049276785418517786
+       }
+      },
+      "minimum": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.2052690982818604,
+        "rms_ms": 0.14949261019405913,
+        "p99_ms": 0.4667728841304779,
+        "area_rms_ms": 0.1180839171501693
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.7582153677940369,
+        "rms_ms": 0.12414729708566678,
+        "p99_ms": 0.458235502243042,
+        "area_rms_ms": 0.09864652180382374
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8828062415122986,
+        "rms_ms": 0.13695942572541298,
+        "p99_ms": 0.5281729102134705,
+        "area_rms_ms": 0.11168428469584663
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.545220136642456,
+        "rms_ms": 0.16379563427889945,
+        "p99_ms": 0.44822460412979126,
+        "area_rms_ms": 0.11233478388280899
+       }
+      },
+      "tide_minimum": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.0876586437225342,
+        "rms_ms": 0.017806388024021777,
+        "p99_ms": 0.07806853950023651,
+        "area_rms_ms": 0.010500190962942404
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.41989150643348694,
+        "rms_ms": 0.05698222084559896,
+        "p99_ms": 0.19721272587776184,
+        "area_rms_ms": 0.04749422244652668
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.41989150643348694,
+        "rms_ms": 0.047458637205833654,
+        "p99_ms": 0.1594875603914261,
+        "area_rms_ms": 0.043667523770266226
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.41989150643348694,
+        "rms_ms": 0.06428395437421126,
+        "p99_ms": 0.22740072011947632,
+        "area_rms_ms": 0.048128592661007705
+       }
+      }
+     },
+     "assessment": {
+      "tide": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      }
+     },
+     "tide_contact": {
+      "geometry": {
+       "checks": 14415,
+       "max_m3s": 1.1368683772161603e-12,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 6.650052846115629e-23
+      },
+      "minimum": {
+       "checks": 14415,
+       "max_m3s": 5.925926416239236e-11,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 3.769795710867353e-19
+      }
+     },
+     "archive": {
+      "name": "visc-cost-projection-velocity-16.npz",
+      "bytes": 345113,
+      "sha256": "68e6a3707914acd19e497937ac33349b6e6decb053f10417808d471aa3fb9076"
+     }
+    },
+    "decision": {
+     "minimum": false,
+     "tide_minimum": true
+    },
+    "peak": {
+     "velocity": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "transport": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide": {
+      "row": 121,
+      "cell": {
+       "original_triangle": 7234,
+       "aspect": 1.5250559716618126,
+       "depth_m": 5.915635683395327,
+       "area_m2": 12527.265625,
+       "mesh_xy_m": [
+        2005740.4166666667,
+        542919.4375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "geometry": {
+      "row": 185,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_geometry": {
+      "row": 121,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "minimum": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_minimum": {
+      "row": 121,
+      "cell": {
+       "original_triangle": 12737,
+       "aspect": 7.587668077909296,
+       "depth_m": 4.18788704416937,
+       "area_m2": 7182.83203125,
+       "mesh_xy_m": [
+        1985513.0833333333,
+        541887.1458333334
+       ],
+       "adjacent_opening": false
+      }
+     }
+    }
+   }
+  },
+  "combined": {
+   "freedoms": 27486,
+   "residual": 6.010285459075194e-16,
+   "ratio": [
+    0.07091164362140898,
+    0.06793945087073631,
+    0.09542408846127912,
+    0.08763146433366706,
+    0.06921937643029313,
+    0.06826625692958181,
+    0.08095532751340968,
+    0.06377242278997942,
+    0.21923473263139842,
+    0.2367703463024625,
+    0.23137722218133266,
+    0.18883647110157384,
+    0.19437776207127133,
+    0.14428698599547604,
+    0.2350695371465166,
+    0.22066475902255778,
+    0.22831013473490674,
+    0.22917783056907037,
+    0.24102186149823904,
+    0.07455646731531346,
+    0.24758678917632382,
+    0.24323059228521401,
+    0.22860743965616148,
+    0.11187129361025096,
+    0.22932712407694586,
+    0.09253221224868942,
+    0.1274179692126043,
+    0.22111792529556362,
+    0.22675045617157044,
+    0.24438943401931845,
+    0.1648710882099043
+   ],
+   "positive": true,
+   "prepare_s": 0.6571953360107727,
+   "flux": {
+    "shared": 1.2542753536751666e-13,
+    "contact": 2.5646151868841116e-14,
+    "balance": 2.1853726444245914e-13,
+    "sea": 2.893241202173158e-13,
+    "bank": 1.2404745805275922e-13
+   },
+   "basis_s": 1.416592515015509,
+   "affine": {
+    "residual": 1.1872013788716274e-17,
+    "peak_flux": {
+     "original_triangle": 38,
+     "aspect": 34803.781994761084,
+     "depth_m": 66.07198015205375,
+     "area_m2": 250.529296875,
+     "mesh_xy_m": [
+      1915603.375,
+      514542.3958333333
+     ],
+     "adjacent_opening": false
+    },
+    "skinniest": {
+     "original_triangle": 38,
+     "aspect": 34803.781994761084,
+     "depth_m": 66.07198015205375,
+     "area_m2": 250.529296875,
+     "mesh_xy_m": [
+      1915603.375,
+      514542.3958333333
+     ],
+     "adjacent_opening": false
+    }
+   },
+   "4": {
+    "cert": {
+     "primary": {
+      "ratio_scale": 867.1907619030635,
+      "bounds": {
+       "shared_trace": 1.0561275802042875e-10,
+       "flux": 1.0575830677258523e-10,
+       "bank": 8.351911392779972e-13,
+       "divergence": 2.1614181666707356e-13,
+       "spoke": 3.610406814776299e-13
+      },
+      "boundary": 2.5089920424818765e-10,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 15547,
+        "opposite": 553,
+        "stationary": 9596,
+        "max_change_m2s": 0.5718418793606472
+       },
+       "endpoint_b": {
+        "count": 15547,
+        "opposite": 935,
+        "stationary": 9595,
+        "max_change_m2s": 0.4401262819135575
+       },
+       "middle": {
+        "count": 15547,
+        "opposite": 283,
+        "stationary": 0,
+        "max_change_m2s": 0.2200631409567788
+       }
+      }
+     },
+     "with_tide": {
+      "ratio_scale": 846.5054828161567,
+      "bounds": {
+       "shared_trace": 1.030935552443333e-10,
+       "flux": 1.032356321922555e-10,
+       "bank": 8.152691537520396e-13,
+       "divergence": 2.1098614158781202e-13,
+       "spoke": 3.5242870406022447e-13
+      },
+      "boundary": 2.4491445407491866e-10,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 15624,
+        "opposite": 460,
+        "stationary": 9672,
+        "max_change_m2s": 0.5570237210421097
+       },
+       "endpoint_b": {
+        "count": 15624,
+        "opposite": 537,
+        "stationary": 9672,
+        "max_change_m2s": 0.43391932774984665
+       },
+       "middle": {
+        "count": 15624,
+        "opposite": 115,
+        "stationary": 0,
+        "max_change_m2s": 0.2169596638749235
+       }
+      }
+     }
+    },
+    "methods": {
+     "n": 372,
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.09889306873083115,
+        "rms_ms": 0.012261880140224243,
+        "p99_ms": 0.03537606820464134,
+        "area_rms_ms": 0.009429916397639685
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.013780460508287202,
+        "p99_ms": 0.042016949504613876,
+        "area_rms_ms": 0.012231774780258354
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.014254721173516852,
+        "p99_ms": 0.044010892510414124,
+        "area_rms_ms": 0.012855540017220852
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.09326330572366714,
+        "rms_ms": 0.019374259552883594,
+        "p99_ms": 0.05428900942206383,
+        "area_rms_ms": 0.016890718958802946
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.012402390396083983,
+        "p99_ms": 0.03578268736600876,
+        "area_rms_ms": 0.009527187932897951
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.013938158176991467,
+        "p99_ms": 0.042026158422231674,
+        "area_rms_ms": 0.012441668435314687
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.014478298509777877,
+        "p99_ms": 0.044739749282598495,
+        "area_rms_ms": 0.013141836266962888
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.10294593125581741,
+        "rms_ms": 0.019519787193923045,
+        "p99_ms": 0.05557107925415039,
+        "area_rms_ms": 0.017005300241029777
+       }
+      },
+      "tide": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.004471657110344054,
+        "p99_ms": 0.019832363352179527,
+        "area_rms_ms": 0.0028815755114638742
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10651123523712158,
+        "rms_ms": 0.012116272464696208,
+        "p99_ms": 0.03830782324075699,
+        "area_rms_ms": 0.011784286558836113
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.011347197787689228,
+        "p99_ms": 0.03753632307052612,
+        "area_rms_ms": 0.010634008790370167
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.11858213692903519,
+        "rms_ms": 0.015525237200966185,
+        "p99_ms": 0.05201297998428345,
+        "area_rms_ms": 0.012104597524972982
+       }
+      },
+      "geometry": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.12299191206693649,
+        "rms_ms": 0.011500163005013301,
+        "p99_ms": 0.0329083651304245,
+        "area_rms_ms": 0.009047383391081968
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.009868302094223333,
+        "p99_ms": 0.03529849275946617,
+        "area_rms_ms": 0.00785795189422255
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.010819331238852465,
+        "p99_ms": 0.038208331912755966,
+        "area_rms_ms": 0.00893102386226028
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.07419917732477188,
+        "rms_ms": 0.013506495018868322,
+        "p99_ms": 0.03717794641852379,
+        "area_rms_ms": 0.00973200857552531
+       }
+      },
+      "tide_geometry": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.15504884719848633,
+        "rms_ms": 0.0019448580611090903,
+        "p99_ms": 0.008108796551823616,
+        "area_rms_ms": 0.0011311488782640323
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.0045159210537077795,
+        "p99_ms": 0.01687968708574772,
+        "area_rms_ms": 0.003535362308206387
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.004185414891853494,
+        "p99_ms": 0.014951929450035095,
+        "area_rms_ms": 0.004128252199818486
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.06065810099244118,
+        "rms_ms": 0.0061784066908474634,
+        "p99_ms": 0.02533540315926075,
+        "area_rms_ms": 0.005693952962155941
+       }
+      },
+      "minimum": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.10873182117938995,
+        "rms_ms": 0.011496056407787718,
+        "p99_ms": 0.032917570322752,
+        "area_rms_ms": 0.009040443407070161
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10873182117938995,
+        "rms_ms": 0.0111913950569126,
+        "p99_ms": 0.038115423172712326,
+        "area_rms_ms": 0.008582126788221244
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.10873182117938995,
+        "rms_ms": 0.01153613010127905,
+        "p99_ms": 0.040029242634773254,
+        "area_rms_ms": 0.009297043452312364
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.10873182117938995,
+        "rms_ms": 0.014502108664432484,
+        "p99_ms": 0.03988640755414963,
+        "area_rms_ms": 0.010033557865497644
+       }
+      },
+      "tide_minimum": {
+       "domain": {
+        "n": 3647832,
+        "max_ms": 0.10586433112621307,
+        "rms_ms": 0.001974117562951684,
+        "p99_ms": 0.008824650198221207,
+        "area_rms_ms": 0.001130322172114186
+       },
+       "touching": {
+        "n": 14508,
+        "max_ms": 0.10586433112621307,
+        "rms_ms": 0.0072468092978856926,
+        "p99_ms": 0.02723662182688713,
+        "area_rms_ms": 0.005557473148950114
+       },
+       "ring": {
+        "n": 51708,
+        "max_ms": 0.10586433112621307,
+        "rms_ms": 0.005841855877244389,
+        "p99_ms": 0.020861681550741196,
+        "area_rms_ms": 0.0048498077615702455
+       },
+       "restored": {
+        "n": 9672,
+        "max_ms": 0.10586433112621307,
+        "rms_ms": 0.008413475595273397,
+        "p99_ms": 0.03147629648447037,
+        "area_rms_ms": 0.006136887794143366
+       }
+      }
+     },
+     "assessment": {
+      "tide": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      },
+      "geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        }
+       },
+       "all_velocity": false
+      }
+     },
+     "tide_contact": {
+      "geometry": {
+       "checks": 11532,
+       "max_m3s": 9.094947017729282e-13,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 4.0304717135802576e-23
+      },
+      "minimum": {
+       "checks": 11532,
+       "max_m3s": 7.02016222930979e-12,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 3.2387332023532046e-21
+      }
+     },
+     "archive": {
+      "name": "visc-cost-combined-velocity-4.npz",
+      "bytes": 272770,
+      "sha256": "d939b44d8357bfdffaa972f031eeea4fbc27edf7af61a6eb265f7d05e2ddbf7f"
+     }
+    },
+    "decision": {
+     "minimum": false,
+     "tide_minimum": false
+    },
+    "peak": {
+     "velocity": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 11447,
+       "aspect": 1.7311642518125263,
+       "depth_m": 2.2290000120798745,
+       "area_m2": 23963.015625,
+       "mesh_xy_m": [
+        1994457.7916666667,
+        554493.8958333334
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "transport": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 10016,
+       "aspect": 1.49883496141834,
+       "depth_m": 5.64299996693929,
+       "area_m2": 16445.94140625,
+       "mesh_xy_m": [
+        1995421.5,
+        554322.6666666666
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "tide": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 10078,
+       "aspect": 1.3355240506862225,
+       "depth_m": 2.759999990463257,
+       "area_m2": 18550.09765625,
+       "mesh_xy_m": [
+        1993770.2083333333,
+        552564.2083333334
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "geometry": {
+      "row": 447,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_geometry": {
+      "row": 219,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "minimum": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 12294,
+       "aspect": 2.3140866803685416,
+       "depth_m": 3.9926666418711343,
+       "area_m2": 10981.6171875,
+       "mesh_xy_m": [
+        1994039.25,
+        552796.875
+       ],
+       "adjacent_opening": true
+      }
+     },
+     "tide_minimum": {
+      "row": 343,
+      "cell": {
+       "original_triangle": 12294,
+       "aspect": 2.3140866803685416,
+       "depth_m": 3.9926666418711343,
+       "area_m2": 10981.6171875,
+       "mesh_xy_m": [
+        1994039.25,
+        552796.875
+       ],
+       "adjacent_opening": true
+      }
+     }
+    }
+   },
+   "16": {
+    "cert": {
+     "primary": {
+      "ratio_scale": 6951.729500765399,
+      "bounds": {
+       "shared_trace": 8.466318575357259e-10,
+       "flux": 8.477986314436321e-10,
+       "bank": 6.695208409456888e-12,
+       "divergence": 1.7326746424006315e-12,
+       "spoke": 2.894238807268384e-12
+      },
+      "boundary": 2.0113030217977092e-09,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 19528,
+        "opposite": 1025,
+        "stationary": 12088,
+        "max_change_m2s": 4.213540359401686
+       },
+       "endpoint_b": {
+        "count": 19528,
+        "opposite": 1243,
+        "stationary": 12088,
+        "max_change_m2s": 2.5703935420175563
+       },
+       "middle": {
+        "count": 19528,
+        "opposite": 769,
+        "stationary": 0,
+        "max_change_m2s": 0.9182683529268418
+       }
+      }
+     },
+     "with_tide": {
+      "ratio_scale": 6820.928187125303,
+      "bounds": {
+       "shared_trace": 8.307019282824322e-10,
+       "flux": 8.318467485801097e-10,
+       "bank": 6.5692337070530104e-12,
+       "divergence": 1.7000732416539636e-12,
+       "spoke": 2.839781820997965e-12
+      },
+      "boundary": 1.973459046805519e-09,
+      "holds": true,
+      "profile": {
+       "endpoint_a": {
+        "count": 19530,
+        "opposite": 548,
+        "stationary": 12090,
+        "max_change_m2s": 3.6654661135500137
+       },
+       "endpoint_b": {
+        "count": 19530,
+        "opposite": 585,
+        "stationary": 12090,
+        "max_change_m2s": 2.462649464626434
+       },
+       "middle": {
+        "count": 19530,
+        "opposite": 139,
+        "stationary": 0,
+        "max_change_m2s": 0.995935292351994
+       }
+      }
+     }
+    },
+    "methods": {
+     "n": 465,
+     "stats": {
+      "velocity": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.1795676946640015,
+        "rms_ms": 0.15638530308651183,
+        "p99_ms": 0.4838874340057373,
+        "area_rms_ms": 0.12160689682436235
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.7438492774963379,
+        "rms_ms": 0.151366327962039,
+        "p99_ms": 0.49511831998825073,
+        "area_rms_ms": 0.13957197649617514
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8679105043411255,
+        "rms_ms": 0.16134138528401987,
+        "p99_ms": 0.5610548853874207,
+        "area_rms_ms": 0.15195486588567045
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.6837162971496582,
+        "rms_ms": 0.20759522619752313,
+        "p99_ms": 0.5909907221794128,
+        "area_rms_ms": 0.19272947883959876
+       }
+      },
+      "transport": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.1806330680847168,
+        "rms_ms": 0.15742945407521208,
+        "p99_ms": 0.48687803745269775,
+        "area_rms_ms": 0.12226879341336314
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.744596004486084,
+        "rms_ms": 0.1532479585469691,
+        "p99_ms": 0.5025336146354675,
+        "area_rms_ms": 0.1419342690220285
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8687502145767212,
+        "rms_ms": 0.16389144140515377,
+        "p99_ms": 0.565306544303894,
+        "area_rms_ms": 0.1550552195235086
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.7393833994865417,
+        "rms_ms": 0.2094976396737432,
+        "p99_ms": 0.5932862162590027,
+        "area_rms_ms": 0.19434599166825944
+       }
+      },
+      "tide": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 0.5734147429466248,
+        "rms_ms": 0.042097752035193184,
+        "p99_ms": 0.1974882036447525,
+        "area_rms_ms": 0.028564998164458337
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.5034934282302856,
+        "rms_ms": 0.1193489192350915,
+        "p99_ms": 0.3211931586265564,
+        "area_rms_ms": 0.1302025974164717
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.543526828289032,
+        "rms_ms": 0.10789123458644878,
+        "p99_ms": 0.319735586643219,
+        "area_rms_ms": 0.11468111919552318
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.543526828289032,
+        "rms_ms": 0.1306690710554518,
+        "p99_ms": 0.40910544991493225,
+        "area_rms_ms": 0.10588179015436328
+       }
+      },
+      "geometry": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.239762306213379,
+        "rms_ms": 0.14982899605612338,
+        "p99_ms": 0.46756237745285034,
+        "area_rms_ms": 0.11824411757933705
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.7554954290390015,
+        "rms_ms": 0.12033386690821565,
+        "p99_ms": 0.46034321188926697,
+        "area_rms_ms": 0.09795126418737009
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8815042972564697,
+        "rms_ms": 0.13510642365596684,
+        "p99_ms": 0.5285890102386475,
+        "area_rms_ms": 0.11105972702735796
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.5789230465888977,
+        "rms_ms": 0.1630187687009537,
+        "p99_ms": 0.46269750595092773,
+        "area_rms_ms": 0.11325138631738961
+       }
+      },
+      "tide_geometry": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.2725424766540527,
+        "rms_ms": 0.018940482090195637,
+        "p99_ms": 0.07748521119356155,
+        "area_rms_ms": 0.011046713748078947
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.2784932553768158,
+        "rms_ms": 0.03860014818916681,
+        "p99_ms": 0.1333482414484024,
+        "area_rms_ms": 0.0339099981212739
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.40812429785728455,
+        "rms_ms": 0.038163451880409094,
+        "p99_ms": 0.13150843977928162,
+        "area_rms_ms": 0.042071858968036335
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.40812429785728455,
+        "rms_ms": 0.05041296483378745,
+        "p99_ms": 0.1950823962688446,
+        "area_rms_ms": 0.049276785418517786
+       }
+      },
+      "minimum": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 1.2065306901931763,
+        "rms_ms": 0.14955021343401903,
+        "p99_ms": 0.46679139137268066,
+        "area_rms_ms": 0.11813861470140005
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.758438766002655,
+        "rms_ms": 0.12624670691592033,
+        "p99_ms": 0.4639003574848175,
+        "area_rms_ms": 0.1015773390274146
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.8846235275268555,
+        "rms_ms": 0.13822728952773775,
+        "p99_ms": 0.5296316146850586,
+        "area_rms_ms": 0.1131343770843578
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.549895703792572,
+        "rms_ms": 0.1658853033457277,
+        "p99_ms": 0.458333283662796,
+        "area_rms_ms": 0.11318428335624624
+       }
+      },
+      "tide_minimum": {
+       "domain": {
+        "n": 4559790,
+        "max_ms": 0.8526386618614197,
+        "rms_ms": 0.018174325020076383,
+        "p99_ms": 0.08076939731836319,
+        "area_rms_ms": 0.01079316286182323
+       },
+       "touching": {
+        "n": 18135,
+        "max_ms": 0.4299796223640442,
+        "rms_ms": 0.06144854168171742,
+        "p99_ms": 0.20656146109104156,
+        "area_rms_ms": 0.05572438165444861
+       },
+       "ring": {
+        "n": 64635,
+        "max_ms": 0.4299796223640442,
+        "rms_ms": 0.05067756397200602,
+        "p99_ms": 0.16957418620586395,
+        "area_rms_ms": 0.0481091798470617
+       },
+       "restored": {
+        "n": 12090,
+        "max_ms": 0.4299796223640442,
+        "rms_ms": 0.06683439148811945,
+        "p99_ms": 0.2356262058019638,
+        "area_rms_ms": 0.049163567753473
+       }
+      }
+     },
+     "assessment": {
+      "tide": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      },
+      "geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_geometry": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": false
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": false
+      },
+      "tide_minimum": {
+       "checks": {
+        "domain": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "touching": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "ring": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        },
+        "restored": {
+         "rms": true,
+         "rms_weighted": true,
+         "tail": true,
+         "peak": true
+        }
+       },
+       "all_velocity": true
+      }
+     },
+     "tide_contact": {
+      "geometry": {
+       "checks": 14415,
+       "max_m3s": 1.1368683772161603e-12,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 6.650052846115629e-23
+      },
+      "minimum": {
+       "checks": 14415,
+       "max_m3s": 5.928768587182276e-11,
+       "strict": 0,
+       "release": 0,
+       "sign": 0,
+       "rss": 3.7682867931388605e-19
+      }
+     },
+     "archive": {
+      "name": "visc-cost-combined-velocity-16.npz",
+      "bytes": 345097,
+      "sha256": "8b14c2782777032a945d33357a3046d6fafbdaf4bd9c12f67c7dcd5fa785e6f2"
+     }
+    },
+    "decision": {
+     "minimum": false,
+     "tide_minimum": true
+    },
+    "peak": {
+     "velocity": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "transport": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide": {
+      "row": 121,
+      "cell": {
+       "original_triangle": 7234,
+       "aspect": 1.5250559716618126,
+       "depth_m": 5.915635683395327,
+       "area_m2": 12527.265625,
+       "mesh_xy_m": [
+        2005740.4166666667,
+        542919.4375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "geometry": {
+      "row": 185,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_geometry": {
+      "row": 121,
+      "cell": {
+       "original_triangle": 12735,
+       "aspect": 10.286962332630338,
+       "depth_m": 8.267374708360641,
+       "area_m2": 955.734375,
+       "mesh_xy_m": [
+        1985395.4583333333,
+        541781.9375
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "minimum": {
+      "row": 457,
+      "cell": {
+       "original_triangle": 12244,
+       "aspect": 1.704121129738611,
+       "depth_m": 1.9793333212534587,
+       "area_m2": 23713.7265625,
+       "mesh_xy_m": [
+        1992978.1666666667,
+        550942.4791666666
+       ],
+       "adjacent_opening": false
+      }
+     },
+     "tide_minimum": {
+      "row": 233,
+      "cell": {
+       "original_triangle": 11423,
+       "aspect": 3.322749211287287,
+       "depth_m": 2.6397372774821712,
+       "area_m2": 37940.0859375,
+       "mesh_xy_m": [
+        1985631.1666666667,
+        541999.2916666666
+       ],
+       "adjacent_opening": false
+      }
+     }
+    }
+   }
+  }
+ },
+ "context": {
+  "11423": {
+   "cell": {
+    "original_triangle": 11423,
+    "aspect": 3.322749211287287,
+    "depth_m": 2.6397372774821712,
+    "area_m2": 37940.0859375,
+    "mesh_xy_m": [
+     1985631.1666666667,
+     541999.2916666666
+    ],
+    "adjacent_opening": false
+   },
+   "adjacent": [
+    {
+     "original_triangle": 10054,
+     "aspect": 1.8289553858853207,
+     "depth_m": 2.473982135871894,
+     "area_m2": 85089.99609375,
+     "mesh_xy_m": [
+      1985573.4166666667,
+      542160.0208333334
+     ],
+     "adjacent_opening": false
+    },
+    {
+     "original_triangle": 12737,
+     "aspect": 7.587668077909296,
+     "depth_m": 4.18788704416937,
+     "area_m2": 7182.83203125,
+     "mesh_xy_m": [
+      1985513.0833333333,
+      541887.1458333334
+     ],
+     "adjacent_opening": false
+    }
+   ],
+   "port": 13,
+   "face_nodes": [
+    2967,
+    2845
+   ],
+   "distance_m": 6495.375432766474,
+   "closer_restored_m": 13252.09259663053
+  },
+  "12244": {
+   "cell": {
+    "original_triangle": 12244,
+    "aspect": 1.704121129738611,
+    "depth_m": 1.9793333212534587,
+    "area_m2": 23713.7265625,
+    "mesh_xy_m": [
+     1992978.1666666667,
+     550942.4791666666
+    ],
+    "adjacent_opening": false
+   },
+   "adjacent": [
+    {
+     "original_triangle": 11405,
+     "aspect": 1.933058805899089,
+     "depth_m": 2.418333331743876,
+     "area_m2": 20905.2421875,
+     "mesh_xy_m": [
+      1992874.75,
+      550963.3125
+     ],
+     "adjacent_opening": false
+    },
+    {
+     "original_triangle": 12245,
+     "aspect": 1.6702155556198108,
+     "depth_m": 2.365999976793925,
+     "area_m2": 23506.4765625,
+     "mesh_xy_m": [
+      1992989.625,
+      550801.4583333334
+     ],
+     "adjacent_opening": false
+    }
+   ],
+   "port": 22,
+   "face_nodes": [
+    3607,
+    3259
+   ],
+   "distance_m": 443.5398720019385,
+   "closer_restored_m": 1704.628047262475
+  },
+  "12294": {
+   "cell": {
+    "original_triangle": 12294,
+    "aspect": 2.3140866803685416,
+    "depth_m": 3.9926666418711343,
+    "area_m2": 10981.6171875,
+    "mesh_xy_m": [
+     1994039.25,
+     552796.875
+    ],
+    "adjacent_opening": true
+   },
+   "adjacent": [
+    {
+     "original_triangle": 11436,
+     "aspect": 1.5070849559289416,
+     "depth_m": 3.685666640599569,
+     "area_m2": 13770.375,
+     "mesh_xy_m": [
+      1993961.1666666667,
+      552713.6666666666
+     ],
+     "adjacent_opening": true
+    },
+    {
+     "original_triangle": 12295,
+     "aspect": 1.5073973429951688,
+     "depth_m": 5.023999929428101,
+     "area_m2": 13248.0,
+     "mesh_xy_m": [
+      1993996.5,
+      552903.4791666666
+     ],
+     "adjacent_opening": true
+    }
+   ],
+   "port": 27,
+   "face_nodes": [
+    1881,
+    1882
+   ],
+   "distance_m": 32.474096882644155,
+   "closer_restored_m": 32.474096882644155
+  },
+  "12737": {
+   "cell": {
+    "original_triangle": 12737,
+    "aspect": 7.587668077909296,
+    "depth_m": 4.18788704416937,
+    "area_m2": 7182.83203125,
+    "mesh_xy_m": [
+     1985513.0833333333,
+     541887.1458333334
+    ],
+    "adjacent_opening": false
+   },
+   "adjacent": [
+    {
+     "original_triangle": 11423,
+     "aspect": 3.322749211287287,
+     "depth_m": 2.6397372774821712,
+     "area_m2": 37940.0859375,
+     "mesh_xy_m": [
+      1985631.1666666667,
+      541999.2916666666
+     ],
+     "adjacent_opening": false
+    },
+    {
+     "original_triangle": 12738,
+     "aspect": 3.9136533625567314,
+     "depth_m": 4.658881070242107,
+     "area_m2": 10885.96875,
+     "mesh_xy_m": [
+      1985567.9583333333,
+      541861.6458333334
+     ],
+     "adjacent_opening": false
+    },
+    {
+     "original_triangle": 12740,
+     "aspect": 1.3479779508115568,
+     "depth_m": 4.197816699861721,
+     "area_m2": 1341.4609375,
+     "mesh_xy_m": [
+      1985404.0416666667,
+      541850.7708333334
+     ],
+     "adjacent_opening": false
+    }
+   ],
+   "port": 13,
+   "face_nodes": [
+    2967,
+    2845
+   ],
+   "distance_m": 6656.188527754787,
+   "closer_restored_m": 13413.192156275887
+  }
+ }
+}

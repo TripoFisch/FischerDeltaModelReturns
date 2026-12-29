@@ -1,0 +1,102 @@
+{
+  "id": "subframes-resistance-20261229",
+  "title": "Can depth-dependent resistance keep the extra current out of the shallowest water?",
+  "date": "2026-12-29",
+  "phase": "Hydraulics between archived forecast times",
+  "status": "completed",
+  "summary": "Making shallow water harder to cross lowered several peak discrepancies. None of the continuous local profiles passed both the average and extreme current checks.",
+  "question": "Would portable wet-channel conductance reduce the hidden-quarter-hour velocity peaks?",
+  "method": [
+    "On the original stationary safe graph change only mobility, holding the measured-clock model q series and matched boundary areas fixed. Use edge width times a depth factor divided by centroid distance. Compare still depth, its square, its five-thirds power as a wide-channel friction proxy, and the lower-envelope depth from the known tide plus pressure. Keep the instantaneous forcing targets available. Compare each constant graph and its shared continuous reconstruction on hourly and four-hour clocks.",
+    "Use the same direct velocity holdbacks, truth mask, synthetic tide terms and capture of both baseline and tide-aware currents. Keep global, opening, immediately adjacent and six-branch samples. Retain worst-point slope, depth and location for each. Source correction success requires both local flux conservation and bounded velocity errors."
+  ],
+  "measured": [
+    "Preserve all earlier strict and release budgets. Require less velocity RMS than both linear references in every region, peak and 99th percentile within 0.001 m/s of the better reference, no bank leak and no discontinuous final correction. Compare computation independently. Keep expensive transfer conditional."
+  ],
+  "results": [
+    "Squaring depth in the mobility reduced the hourly known-tide peak discrepancy from 0.155 to 0.101 m/s for constant transport per triangle. The linear velocity reference gave 0.099 m/s. The allowance was 0.001 m/s.",
+    "The five-thirds law delivered 0.00184 m/s RMS with a 0.120 m/s maximum. Both alternatives passed all four-hour velocity checks before smoothing, but still permitted jumps parallel to interior edges.",
+    "Across four depth rules, five profile choices and two background inputs, no continuous version passed the combined tests at either clock. The earlier tests of flux and continuity now passed."
+  ],
+  "limitations": [
+    "These depth laws test plausible resistance choices for redistributed flux, not calibrated friction coefficients. The analytical tide inputs are prescribed rather than forecast.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records the archived forcing, solver and survey identities."
+  ],
+  "physics": "A depth penalty can reduce local errors. A fitted depth exponent alone cannot establish correct momentum transfer around a shallow channel.",
+  "prediction": "The pressure model is the benchmark in this reconstruction study. No new gauge or independent forecast supports a change.",
+  "decision": "Reject selecting a resistance law solely on the aggregate velocity difference. Keep the full set of checks for global smooth fields.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject selecting a resistance law solely on the aggregate velocity difference. Keep the full set of checks for global smooth fields."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_subframes_20261229/subframes-resistance-plan.md"
+    },
+    {
+      "label": "Earlier moving boundary tests",
+      "path": "tools/validation/bay_crossclock_20261229/README.md"
+    },
+    {
+      "label": "Pressure and survey sources",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "DWR branch geometry and forcing",
+      "path": "tools/validation/bay_passage_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_subframes_20261229/README.md"
+    },
+    {
+      "label": "resistance.json",
+      "path": "tools/validation/bay_subframes_20261229/resistance.json"
+    },
+    {
+      "label": "resistance.sha256",
+      "path": "tools/validation/bay_subframes_20261229/resistance.sha256"
+    },
+    {
+      "label": "stabilize.py",
+      "path": "tools/validation/bay_subframes_20261229/stabilize.py"
+    },
+    {
+      "label": "affine_split.py",
+      "path": "tools/validation/bay_subframes_20261229/affine_split.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_subframes_20261229/quickcheck.py"
+    },
+    {
+      "label": "Private research archive identity",
+      "path": "tools/validation/bay_subframes_20261229/bundle.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_subframes_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_subframes_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_subframes_20261229/checks.txt"
+    }
+  ]
+}

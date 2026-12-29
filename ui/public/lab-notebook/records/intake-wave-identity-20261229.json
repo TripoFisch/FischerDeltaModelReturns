@@ -1,0 +1,156 @@
+{
+  "id": "intake-wave-identity-20261229",
+  "title": "Do the upstream loggers and hatchery thermometer agree?",
+  "date": "2026-12-29",
+  "phase": "Diversion pool versus fish barrier temperatures",
+  "status": "completed",
+  "summary": "The gate and hatchery temperature series are closely related but numerically distinct.",
+  "question": "Is one station merely repeating another, or could it provide an earlier signal?",
+  "method": [
+    "Align the original hourly CDEC samples from WQ5, WQ4, ORF and FRA on the same standard clock. Keep the existing paired oxygen and temperature screen at WQ sites. Record valid hours, flags, missingness, quantization, exact agreement, simultaneous differences and repeated-value runs. Keep separate calendar support."
+  ],
+  "measured": [
+    "At least 120 paired hours for a diagnostic. Identical rounded values cannot by themselves establish common equipment."
+  ],
+  "results": [
+    "In summer 2024 only 701 gate hours survived the paired screen, against 1,909 hatchery hours. Of 690 matched readings just 40 were identical. Their root mean square difference was 0.291°C.",
+    "In autumn 2026 the sites shared 1,909 hours. Only 58 were identical. Their root mean square difference was 0.427°C. Both archives had 0.1°F spacing."
+  ],
+  "limitations": [
+    "Combine signed public inputs from prior diversion-pool and riffle studies only. The summer and autumn periods in 2024 and 2026 have already been studied. The new test is the transfer between instruments through the barrier and hatchery. No new external request, protected 2025 date, later water or model change. A shared signal can arise from common operations, instrumentation or weather, and logger depths remain unknown. Short-lead research only, no claim of an issued water forecast.",
+    "The pool loggers require paired temperature and oxygen. Apparent lags can reflect shared forcing or a reporting cycle. An association is insufficient to estimate actual travel time."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the paired pool measurements and offline trials."
+  ],
+  "physics": "A common water supply or data path is possible. The exact logger depths are unknown.",
+  "prediction": "These observations support a test of relative timing.",
+  "decision": "Keep gauges distinct and retain missing data.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_intake_wave_20261229/identity-plan.md"
+    },
+    {
+      "label": "Aerial placement of the pool stations",
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md"
+    },
+    {
+      "label": "Prior transport calculation",
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md"
+    },
+    {
+      "label": "Daily temperature and exposure",
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/sites-summer-2024.json",
+      "label": "sites-summer-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/sites-fall-2024.json",
+      "label": "sites-fall-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/sites-summer-2026.json",
+      "label": "sites-summer-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/sites-fall-2026.json",
+      "label": "sites-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_source.py",
+      "label": "Existing archives"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_data.py",
+      "label": "Alignment and support"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_lag.py",
+      "label": "Signed timing analysis"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_predict.py",
+      "label": "Causal temperature pulse"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_score.py",
+      "label": "Matched scoring"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_run.py",
+      "label": "Training and transfer"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/choice.json",
+      "label": "Frozen arrival times"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/gates-summer-2024.json",
+      "label": "gates-summer-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/gates-fall-2024.json",
+      "label": "gates-fall-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/gates-summer-2026.json",
+      "label": "gates-summer-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/gates-fall-2026.json",
+      "label": "gates-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

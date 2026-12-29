@@ -3,7 +3,7 @@
 from readout import *
 import readout as parent
 import bounded_readout as guard
-import oscillator as pretest
+import point_oscillation as pretest
 from gauge_predict import harmonics, BASIC, enabled, basis
 from confidence import infer
 

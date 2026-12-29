@@ -1,0 +1,156 @@
+{
+  "id": "riffle-hours-duration-20261229",
+  "title": "Can we forecast a sustained warm spell?",
+  "date": "2026-12-29",
+  "phase": "Subdaily heat exposure at Robinson Riffle",
+  "status": "completed",
+  "summary": "The hourly proposal traded missed warm days for false warnings in opposite directions.",
+  "question": "How much do missed warnings depend on brief afternoon peaks?",
+  "method": [
+    "For complete days compare at least six hours above 17.5°C with six in a row and compare week-long exposure by total hours and degree-hours. Count distinct measured dates and both kinds of wrong call. Compare forecasts of the sixth-highest reading and daily maximum. Report raw and ±0.3°C observed-temperature stresses."
+  ],
+  "measured": [
+    "Primary model keeps the published bounded three-day inlet response and the earlier clear-sky daily energy estimate. Project a parcel through the assumed 0.35 square kilometre reach and 0.6 metre depth using the measured starting flow and dated GEFS air temperatures. Require no additional missed or false six-hour calls against repeating the last measured day or the earlier three-day forecast. Require lower hourly and sixth-warmest-hour root mean square errors on all leads and day 14 in both 2024 and 2026, and no new damage above 0.05°C in the seven disjoint starts or the one-hour clock checks. Weekly and consecutive-hour events are separate diagnostics. No adoption based on these previously reviewed periods."
+  ],
+  "results": [
+    "In 2024 the parcel raised six-hour misses from 89 to 101 and lowered false calls from 37 to 33. In 2026 misses fell from 124 to 71 while false calls rose from 125 to 182.",
+    "The second week's mean absolute error in warm hours increased from 5.10 to 5.88 hours in 2024 and from 8.71 to 9.30 hours in 2026. In 2026 the earlier six-hour consecutive test missed 126 against the parcel's 71."
+  ],
+  "limitations": [
+    "Forecast-shaped trials on 96 daily launches from August 3 through November 6 in each of 2023, 2024 and 2026. Earlier studies already inspected these measurements. Use 2023 alone for all residuals and any trial decisions. Keep the later seasons as separate transfer checks. No 2025, new weather retrieval, withheld reserve, external issued water-temperature competitor or change to live behavior. The instrument clock and observation delivery times remain uncertain. Warm exposure screens use the thermometer only and do not establish an effect on fish.",
+    "Travel times reflect assumed mean depth and area. The hour of publication of corrected water readings is unknown. The 17.5°C threshold describes only measured water exposure."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public, then follow reproduce.md to repeat the three archived seasons."
+  ],
+  "physics": "Duration and continuity measure different aspects of exposure. Repeated forecasts concern only ten and twenty-one observed dates respectively.",
+  "prediction": "The original no-added-miss and no-added-false criteria failed.",
+  "decision": "Leave warning behavior unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_hours_20261229/duration-plan.md"
+    },
+    {
+      "label": "Earlier temperature and exposure results",
+      "path": "tools/validation/bay_riffle_target_20261229/README.md"
+    },
+    {
+      "label": "Previous energy equation",
+      "path": "tools/validation/bay_riffle_reach_20261229/methods.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/hourly-2023.json",
+      "label": "hourly-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/hourly-2024.json",
+      "label": "hourly-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/hourly-2026.json",
+      "label": "hourly-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/weeks-2023.json",
+      "label": "weeks-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/weeks-2024.json",
+      "label": "weeks-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/weeks-2026.json",
+      "label": "weeks-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_source.py",
+      "label": "Archived data"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_history.py",
+      "label": "Upstream and downstream cycles"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_forecast.py",
+      "label": "Forecast reconstruction"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_parcel.py",
+      "label": "Heat exchange and travel time"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_measure.py",
+      "label": "Hourly exposure measures"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_events.py",
+      "label": "Week totals and acceptance checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_run.py",
+      "label": "Launch evaluation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/choice.json",
+      "label": "Frozen primary method"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/gates-2024.json",
+      "label": "gates-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/gates-2026.json",
+      "label": "gates-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "river-mouth-outage-20261229",
+  "title": "Does fitting the tide directly on paired observations recover from regular telemetry gaps?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A paired trend fit recovered useful local discharge estimates through regular three-hour outages.",
+  "question": "Mean removal by a full 25-hour moving window fails if any short burst of readings is missed each day. Using a paired intercept and slow drift can avoid filling gaps.",
+  "method": [
+    "Remove a constant and linear trend from the paired solver and gauge histories by projection, then fit a two-component derivative response at valid points. Separately compare omitting a linear trend and using a 25 h rolling mean with at least two thirds coverage. Require half the prior readings and at least 12 samples per quarter of the fitted interval. Test the original recurring three-hour gaps and complete histories. No interpolated observations. Reject ill-conditioned fits or a negative in-phase gain."
+  ],
+  "measured": [
+    "Recover the stored 72-hour reference and unadjusted series on their native clocks before scoring. No future gauge observations in an estimate. Report root mean square error separately for the whole trace, both weeks, last day, signs, misses, false turns, mean lag, and nominal and held pre-start cases. Require at least 80% observations per window, no >5% local losses against the solver, no more total false or missed reversals on primary starts and improvements in typical and mean error on both main and extra cases. Report any trade relative to the much stronger three-day response separately. Repeat the ±15 minute, ±3% and delay screens. Keep net volume across each complete trace to 1e-10 relative or tighter. No changes to physical cells or claims about transporting water."
+  ],
+  "results": [
+    "The previous complete-window rule returned unadjusted water on all 24 outage cases and scored 265.82. Trend removal gave 117.74, a constant alone 117.80 and a partial rolling mean 120.17. All three improved all 24 under those gaps.",
+    "With complete inputs the trend and constant scored 116.09 and 116.17 compared with 117.80. Each improved 17. The trend lost one nominal case by 5.07% relative to the prior method.",
+    "The trend fit missed four turns during outages but predicted 32 false ones compared with nine and 24 for the fallback. Timing shifts still produced large harm."
+  ],
+  "limitations": [
+    "Unit is m³/s for discharge RMSE. The model's time step is five minutes and target spacing is fifteen. The stricter comparator estimates amplitude and a slope term from the preceding three days. A timestamp perturbation tests uncertainty, not an observed equipment failure. The twelve extra traces are 72 hours each, outside the six scoring windows but previously examined. Physical currents and channel volumes are unchanged.",
+    "Four USGS discharge estimates at 106, 144, 310 and 430 from the six development dates and non-overlapping prelaunch checks described by current.py and stress_flow.py. These are local estimates from the historical hydraulic solution. Historical calibration information was available to the hindcast. No equivalence to an issued river forecast, external model comparison, or production activation. The same cases were examined earlier."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Fitting only paired valid points avoids filling outages and preserves estimates of rapid motion. This does not reconstruct missing through-flow.",
+  "prediction": "A substantial outage improvement is real on this particular synthetic gap pattern. It failed the event and timing requirements.",
+  "decision": "Keep the sparse fit as an outage experiment. Test irregular gaps and failure around slack separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-outage-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "forecasts guide",
+      "path": "tools/validation/bay_reaches_20261229/forecasts-guide.md"
+    },
+    {
+      "label": "rotation",
+      "path": "tools/validation/bay_reaches_20261229/rotation.py"
+    },
+    {
+      "label": "rotation score",
+      "path": "tools/validation/bay_reaches_20261229/rotation_score.py"
+    },
+    {
+      "label": "rotation lock",
+      "path": "tools/validation/bay_reaches_20261229/rotation-lock.json"
+    },
+    {
+      "label": "rotation skill",
+      "path": "tools/validation/bay_reaches_20261229/rotation-skill.csv"
+    },
+    {
+      "label": "rotation rollup",
+      "path": "tools/validation/bay_reaches_20261229/rotation-rollup.csv"
+    },
+    {
+      "label": "rotation events",
+      "path": "tools/validation/bay_reaches_20261229/rotation-events.csv"
+    },
+    {
+      "label": "rotation timing",
+      "path": "tools/validation/bay_reaches_20261229/rotation-timing.csv"
+    },
+    {
+      "label": "current",
+      "path": "tools/validation/bay_reaches_20261229/current.py"
+    },
+    {
+      "label": "stress flow",
+      "path": "tools/validation/bay_reaches_20261229/stress_flow.py"
+    },
+    {
+      "label": "current stress checks",
+      "path": "tools/validation/bay_reaches_20261229/current-stress-checks.csv"
+    },
+    {
+      "label": "meter tides",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "mouth score",
+      "path": "tools/validation/bay_reaches_20261229/mouth_score.py"
+    },
+    {
+      "label": "mouth seal",
+      "path": "tools/validation/bay_reaches_20261229/mouth_seal.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

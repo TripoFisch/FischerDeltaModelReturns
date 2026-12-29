@@ -1,0 +1,150 @@
+{
+  "id": "river-mouth-calendar-20261229",
+  "title": "Does the new tide prediction transfer to previously unscored early summer and winter?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "On separate June and December dates the nonlinear correction improved 38 of 41 station starts and cut average error by 10.2%.",
+  "question": "A successful result on earlier familiar years may overstate generality in periods of seasonal changes.",
+  "method": [
+    "Use the identical methods as in generalize, with no tuning between cohorts. Acquire 30 days before through 15 days after 1 June and 1 December 08 UTC, 2016 and 2020, on the same 13 USGS stations. Keep both collections separate. Freeze all predictions before looking at the verification periods. Retain any gauge that is missing as a documented exclusion."
+  ],
+  "measured": [
+    "Require at least 90% prior support on 21 days and 90 of the last 100, no gaps beyond 12 hours. At least 80% whole and within each scored window. Report equally weighted errors, gains, misses, sign and day 14. Require mean and median improvement, no >5% weekly or entire deterioration and check both delays, ±15 minutes and ±3% and unqualified readings. Keep event and net volume checks separate. Report harms. No promotion from repeated dates, isolated site outputs or historical forcing."
+  ],
+  "results": [
+    "The prior quarter estimate scored 237.65 and the nonlinear version 213.32, with a median improvement of 8.40. The original tide scored 260.72. Holding the last reading scored 975.74 and lost to the new method 40 times. Ten starts lacked earlier support and one lacked targets.",
+    "June 2016 improved from 199.79 to 172.99 and December from 299.97 to 280.83. June 2020 improved from 225.32 to 193.82 and December from 222.15 to 200.33.",
+    "On day 14 the change was 227.45 to 198.72 at 36 of 41. With one day of input delay the full-duration change was 235.30 to 210.98 at 37 of 41. The worst deterioration across checks was 4.47%."
+  ],
+  "limitations": [
+    "Site starts receive equal weight. Error is root mean square signed-discharge error in m³/s at the native gauge, without smoothing the target. These are reconstructed issue-time estimates with later USGS snapshots. Actual delivery and subsequent revisions are unknown. Sensor perturbations are sensitivity scenarios. Their outcomes are correlated and must not be counted as new forecasts.",
+    "Replayed USGS continuous discharge 00060. Later revisions and delivery times unknown. No 2025 access. Prior predictions are sealed before scores. The 2022–24 and 2026 dates were used in earlier studies. June and December of 2016 and 2020 are separate tests of this rule. No common issued external reference identified. Peak times and sign are diagnostics, not ecological thresholds."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A fixed adjustment transferred to other seasons without importing contemporaneous measurements. A point prediction does not impose an adjustment to water movement.",
+  "prediction": "The method cleared these independent calendar checks. No equally timed external forecast was available.",
+  "decision": "Retain the frozen algorithm as a candidate benchmark and keep these dates separate for any later comparison. No operating switch.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-calendar-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "forecasts guide",
+      "path": "tools/validation/bay_reaches_20261229/forecasts-guide.md"
+    },
+    {
+      "label": "mouth seal",
+      "path": "tools/validation/bay_reaches_20261229/mouth_seal.py"
+    },
+    {
+      "label": "mouth score",
+      "path": "tools/validation/bay_reaches_20261229/mouth_score.py"
+    },
+    {
+      "label": "mouth rollup",
+      "path": "tools/validation/bay_reaches_20261229/mouth_rollup.py"
+    },
+    {
+      "label": "river mode",
+      "path": "tools/validation/bay_reaches_20261229/river_mode.py"
+    },
+    {
+      "label": "clock inputs",
+      "path": "tools/validation/bay_reaches_20261229/clock_inputs.py"
+    },
+    {
+      "label": "lunar",
+      "path": "tools/validation/bay_reaches_20261229/lunar.py"
+    },
+    {
+      "label": "meter tides",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "collect meters",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "mouth comparison",
+      "path": "tools/validation/bay_reaches_20261229/mouth-comparison.csv"
+    },
+    {
+      "label": "mouth coverage",
+      "path": "tools/validation/bay_reaches_20261229/mouth-coverage.csv"
+    },
+    {
+      "label": "mouth calendar",
+      "path": "tools/validation/bay_reaches_20261229/mouth-calendar.csv"
+    },
+    {
+      "label": "mouth site",
+      "path": "tools/validation/bay_reaches_20261229/mouth-site.csv"
+    },
+    {
+      "label": "mouth seal 2016",
+      "path": "tools/validation/bay_reaches_20261229/mouth-seal-2016.json"
+    },
+    {
+      "label": "discharge archive 2016",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2016.json"
+    },
+    {
+      "label": "mouth support 2016",
+      "path": "tools/validation/bay_reaches_20261229/mouth-support-2016.csv"
+    },
+    {
+      "label": "mouth skill 2016",
+      "path": "tools/validation/bay_reaches_20261229/mouth-skill-2016.csv"
+    },
+    {
+      "label": "mouth seal 2020",
+      "path": "tools/validation/bay_reaches_20261229/mouth-seal-2020.json"
+    },
+    {
+      "label": "discharge archive 2020",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2020.json"
+    },
+    {
+      "label": "mouth support 2020",
+      "path": "tools/validation/bay_reaches_20261229/mouth-support-2020.csv"
+    },
+    {
+      "label": "mouth skill 2020",
+      "path": "tools/validation/bay_reaches_20261229/mouth-skill-2020.csv"
+    },
+    {
+      "label": "mouth older",
+      "path": "tools/validation/bay_reaches_20261229/mouth_older.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

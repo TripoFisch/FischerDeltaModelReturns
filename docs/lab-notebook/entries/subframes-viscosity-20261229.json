@@ -1,0 +1,103 @@
+{
+  "id": "subframes-viscosity-20261229",
+  "title": "Can a shear penalty or the native pressure pattern remove the remaining current peaks?",
+  "date": "2026-12-29",
+  "phase": "Hydraulics between archived forecast times",
+  "status": "completed",
+  "summary": "Penalizing transport gradients cut the worst hourly discrepancy and shifted it to an opening on channel 464. The local guard still failed.",
+  "question": "The minimum-energy current passed four-hour tests and missed hourly peaks. Can we change its physical cost without fitting anything to those peaks?",
+  "method": [
+    "Keep all earlier contact, boundary and divergence constraints. Explore three independent alternatives on the original connected grid. Penalize velocity gradients with a local length equal to one cell hydraulic radius (twice area divided by perimeter). Project the actual still-water native unit responses onto the continuous, balanced space. Finally, combine the projection with the gradient penalty. The length is set from geometry for all cells alike. This is a grid-scale smoothing test without calibration of an eddy viscosity.",
+    "Use each still-water pressure solution as a piecewise-linear transport target. Multiply the nodal pressure responses by instantaneous still-water depth at the nodes. Check the impulse basis against a native solve. Hold geometry, boundary fluxes, clocks and evaluation support fixed. The synthetic indicator fields are known, while no hidden velocity may inform the correction. Use exact product quadrature on each split triangle for the pressure projection and physical gradients of transport. Check the alternative objectives against zero free parameters.",
+    "Retain the previous geometry-only minimum energy as a control. For the recurring maximum discrepancy include its original grid location, nearest mapped contact, distance to the contact and neighbouring cell depths. A numerical feature at a modelled connection does not establish that the same feature exists in nature."
+  ],
+  "measured": [
+    "Use the previous minimization, current and budget rules at both time spacings. An extreme must remain below the better linear reference plus 0.001 m/s even if the average improves. Count wrong-sign incremental face midpoints separately. Include direct arithmetic failures. Do not transfer a partial pass."
+  ],
+  "results": [
+    "The still-water impulse basis matched the independent pressure solve within 1.08 × 10⁻¹⁰ m/s. All three variants passed the four-hour current and continuity checks with the prescribed tide.",
+    "Combining the pressure projection and gradient penalty gave 0.00197 m/s RMS at hourly spacing and 0.01817 m/s at four-hour spacing. The respective worst discrepancies were 0.10586 and 0.853 m/s.",
+    "The hourly peak moved to original triangle 12294 at row 343, 32.5 m from the edge at opening 27. The local threshold was 0.09426 m/s. The added midpoint flow still opposed its required mean in 115 of 15,624 active comparisons."
+  ],
+  "limitations": [
+    "The nominal pressure pattern derives from the same model as the target currents. It may recover its own numerical choices even when the coastline or forcing is wrong.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records the archived forcing, solver and survey identities."
+  ],
+  "physics": "The geometric length in the shear penalty is the triangle inradius. The gradient is a transport gradient. There is no calibrated physical viscosity in this test.",
+  "prediction": "The tide is prescribed. A drop in discrepancy on a known model calculation provides no direct evidence about a real current.",
+  "decision": "Keep the continuous pressure projection and shear penalty for a separate time-interpolation test. Hold operational use.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the continuous pressure projection and shear penalty for a separate time-interpolation test. Hold operational use."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_subframes_20261229/subframes-viscosity-plan.md"
+    },
+    {
+      "label": "Earlier moving boundary tests",
+      "path": "tools/validation/bay_crossclock_20261229/README.md"
+    },
+    {
+      "label": "Pressure and survey sources",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "DWR branch geometry and forcing",
+      "path": "tools/validation/bay_passage_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_subframes_20261229/README.md"
+    },
+    {
+      "label": "viscosity.json",
+      "path": "tools/validation/bay_subframes_20261229/viscosity.json"
+    },
+    {
+      "label": "viscosity.sha256",
+      "path": "tools/validation/bay_subframes_20261229/viscosity.sha256"
+    },
+    {
+      "label": "shear.py",
+      "path": "tools/validation/bay_subframes_20261229/shear.py"
+    },
+    {
+      "label": "energy.py",
+      "path": "tools/validation/bay_subframes_20261229/energy.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_subframes_20261229/quickcheck.py"
+    },
+    {
+      "label": "Private research archive identity",
+      "path": "tools/validation/bay_subframes_20261229/bundle.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_subframes_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_subframes_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_subframes_20261229/checks.txt"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "river-mouth-complete-20261229",
+  "title": "Will a fully consistent warmup preserve the September transfer?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Recomputing the warmup and the entire September release with the same salt transport improved error slightly. It still trailed holding the last reading.",
+  "question": "The initial September application used a different method on the earlier week. Recreate the whole sequence on the same water before relying on it.",
+  "method": [
+    "Use the separately verified September 18 clock. Restore the original seven-day computation and two-thirds alternative from the locally generated, hash-verified earlier state. Rebuild the same weekly and half-tide adjustment and compare against the no-rebuild control. Score only after verifying original forecast and operator identities. Follow the point screen, full withheld version and day-14 denominator. Check both additional arms and 25-hour diagnostics. Do not select alternative timings or remove stations."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "The original averaged 493.88 µS/cm on 42 sites and the explicit reference 491.21. The two-thirds transport change for the forecast alone gave 490.22. Extending it through the seven-day warmup gave 489.51, improving 36 sites against the original. Both additional marsh sites improved at nominal locations.",
+    "The delayed ramp at the sensor reduced error to 483.56 and improved 40 sites. Returning the reserved sites to the hydraulic trace gave 486.26 and improved 39. Maximum ramp loss across the reported windows was 3.28%.",
+    "Both ramp options beat holding in only 11 of 42 pairs. Holding averaged 451.90. The earlier water-state identity and the original forecast were verified before scoring."
+  ],
+  "limitations": [
+    "This September date is separate from the original six. Historical boundary information and the initial gauge estimates differ from an issued forecast. This start has no paired DSM2 result.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. The six 2026 dates are known development records. The September 18 transfer is not pooled. Comparisons of point forecasts and historical hydraulic hindcasts describe matched errors, not equal information at issue."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A consistent transport clock removes a mismatch between initialization and prediction. Most error remained after that correction. A sensor adjustment is a separate readout.",
+  "prediction": "The extra start supported a modest physical gain. A distinct persistence deficit remains even with local history.",
+  "decision": "Keep this as a consistency test. Do not use this date to tune the ramp or combine it with the three shared DSM2 dates.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-complete-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "forecasts guide",
+      "path": "tools/validation/bay_reaches_20261229/forecasts-guide.md"
+    },
+    {
+      "label": "consistent start",
+      "path": "tools/validation/bay_reaches_20261229/consistent_start.py"
+    },
+    {
+      "label": "consistent score",
+      "path": "tools/validation/bay_reaches_20261229/consistent_score.py"
+    },
+    {
+      "label": "exchange restart",
+      "path": "tools/validation/bay_reaches_20261229/exchange_restart.py"
+    },
+    {
+      "label": "september",
+      "path": "tools/validation/bay_reaches_20261229/september.py"
+    },
+    {
+      "label": "september predict",
+      "path": "tools/validation/bay_reaches_20261229/september_predict.py"
+    },
+    {
+      "label": "september scores",
+      "path": "tools/validation/bay_reaches_20261229/september_scores.py"
+    },
+    {
+      "label": "guard september",
+      "path": "tools/validation/bay_reaches_20261229/guard_september.py"
+    },
+    {
+      "label": "late guard",
+      "path": "tools/validation/bay_reaches_20261229/late_guard.py"
+    },
+    {
+      "label": "late guard scores",
+      "path": "tools/validation/bay_reaches_20261229/late_guard_scores.py"
+    },
+    {
+      "label": "consistent clock quality",
+      "path": "tools/validation/bay_reaches_20261229/consistent-clock-quality.json"
+    },
+    {
+      "label": "consistent clock stress",
+      "path": "tools/validation/bay_reaches_20261229/consistent-clock-stress.csv"
+    },
+    {
+      "label": "consistent clock summary",
+      "path": "tools/validation/bay_reaches_20261229/consistent-clock-summary.csv"
+    },
+    {
+      "label": "consistent econtrolfixed meter",
+      "path": "tools/validation/bay_reaches_20261229/consistent-econtrolfixed-meter.csv"
+    },
+    {
+      "label": "consistent econtrolfixed meter",
+      "path": "tools/validation/bay_reaches_20261229/consistent-econtrolfixed-meter.json"
+    },
+    {
+      "label": "consistent econtrolrecent meter",
+      "path": "tools/validation/bay_reaches_20261229/consistent-econtrolrecent-meter.csv"
+    },
+    {
+      "label": "consistent econtrolrecent meter",
+      "path": "tools/validation/bay_reaches_20261229/consistent-econtrolrecent-meter.json"
+    },
+    {
+      "label": "consistent september",
+      "path": "tools/validation/bay_reaches_20261229/consistent-september.json"
+    },
+    {
+      "label": "consistent twothirdsfixed meter",
+      "path": "tools/validation/bay_reaches_20261229/consistent-twothirdsfixed-meter.csv"
+    },
+    {
+      "label": "consistent twothirdsfixed meter",
+      "path": "tools/validation/bay_reaches_20261229/consistent-twothirdsfixed-meter.json"
+    },
+    {
+      "label": "consistent twothirdsrecent meter",
+      "path": "tools/validation/bay_reaches_20261229/consistent-twothirdsrecent-meter.csv"
+    },
+    {
+      "label": "consistent twothirdsrecent meter",
+      "path": "tools/validation/bay_reaches_20261229/consistent-twothirdsrecent-meter.json"
+    },
+    {
+      "label": "september econtrolfixed forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-econtrolfixed-forecast.json"
+    },
+    {
+      "label": "september econtrolrecent forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-econtrolrecent-forecast.json"
+    },
+    {
+      "label": "september twothirdsfixed forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-twothirdsfixed-forecast.json"
+    },
+    {
+      "label": "september twothirdsrecent forecast",
+      "path": "tools/validation/bay_reaches_20261229/september-twothirdsrecent-forecast.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

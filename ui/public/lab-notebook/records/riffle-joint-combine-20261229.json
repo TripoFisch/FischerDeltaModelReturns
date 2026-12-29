@@ -1,0 +1,128 @@
+{
+  "id": "riffle-joint-combine-20261229",
+  "title": "Do the two separate improvements work together?",
+  "date": "2026-12-29",
+  "phase": "Joint intake and daily exposure trial",
+  "status": "completed",
+  "summary": "Combining in-transit water with the recent hourly pattern reduced all three temperature errors in both years.",
+  "question": "Can older water at launch and the recent daily pattern improve both mean and hourly temperature?",
+  "method": [
+    "Compare the previous mean and cycle, the bounded inlet treatment, the measured-only water correction, the median daily cycle and their combination. Keep the original air forecast, measured support and weather chronology. Also test delaying the planned changes, restoring only incomplete cycles and using the fitted daily harmonics only on incomplete cycles."
+  ],
+  "measured": [
+    "Primary is the measured-input travel correction with unchanged calendar and seven-day median daily pattern. Require lower daily, hourly and sixth-warmest-hour root mean square error than the earlier bounded forecast and holding the previous day across all leads and day 14 in both 2024 and 2026. No additional missed or false six-hour warnings in either year. No added 0.05°C error against the bounded forecast under either clock stress or seven disjoint windows. Require at least 80% travel support. A passing historical check would justify another independent test only."
+  ],
+  "results": [
+    "For 2024, overall daily, hourly and sixth-warmest-hour errors fell from 0.928, 0.998 and 0.973°C to 0.897, 0.933 and 0.936°C. At day 14 they fell from 0.833, 0.910 and 0.895°C to 0.819, 0.877 and 0.858°C.",
+    "For 2026, the same comparison gave 1.207, 1.454 and 1.421°C versus 1.196, 1.403 and 1.406°C. At day 14 the values fell from 1.464, 1.708 and 1.776°C to 1.461, 1.674 and 1.728°C. Correcting only incomplete hourly patterns gave 1.459 or 1.464°C overall hourly error."
+  ],
+  "limitations": [
+    "Combine previously reported candidates on 96 autumn launches per summer, without fitting their weights. All observations have already been used. This is an integration test on overlapping historical starts, including reverse-time checks with an effective volume inferred in 2024. The intervals use 2023 errors of that later method. No new reserve or 2025 observations, external downloads or changes to public results.",
+    "The temperature screen describes one point in the river. The comparison has no dated competitor for water temperature. A timing estimate and previous choices used the same seasons, so these results require independent checks."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md to rerun the joint forecast with the original measurements, weather and prior decisions."
+  ],
+  "physics": "Water already in transit can change the daily mean. Repeating a typical hourly cycle can reduce the effect of an unusual last day without changing the mean.",
+  "prediction": "All point-error comparisons passed, including holding yesterday. The separate tests of warnings and uncertainty failed.",
+  "decision": "Keep these combined temperature estimates for independent checks.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_joint_20261229/combine-plan.md"
+    },
+    {
+      "label": "Incoming water temperature",
+      "path": "tools/validation/bay_riffle_volume_20261229/README.md"
+    },
+    {
+      "label": "Measured daily patterns",
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md"
+    },
+    {
+      "label": "Effect of a missing reading",
+      "path": "tools/validation/bay_riffle_gaps_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/scores-2026.json",
+      "label": "scores-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/qm_source.py",
+      "label": "Prior sources and plans"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/qm_joint.py",
+      "label": "Matched temperature projections"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/qm_run.py",
+      "label": "Forecast and warning checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/choice.json",
+      "label": "Fixed combination"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/tests-2024.json",
+      "label": "tests-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/tests-2026.json",
+      "label": "tests-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_joint_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

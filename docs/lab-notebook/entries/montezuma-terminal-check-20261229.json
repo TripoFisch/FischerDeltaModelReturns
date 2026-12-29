@@ -1,0 +1,332 @@
+{
+  "id": "montezuma-terminal-check-20261229",
+  "title": "Does a promising Tom Paine intake correction survive finer timing and location uncertainty?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Accounting for water already near Tom Paine’s pump reduced the average conductivity error by 10.3% at the ordinary station and 14.5% at the surveyed platform. Both gains survived a doubled numerical clock. The effect stayed local.",
+  "results": [
+    "At the mapped exchange fraction of 0.299, the mean of five ordinary registered errors fell from 472.18 to 423.54 µS/cm. Twice as many tracer steps gave 472.20 to 423.59. The same station at its surveyed platform changed from 572.82 to 489.60 with the ordinary clock and 572.83 to 489.64 with the shorter steps. All five periods improved at both positions under both clocks.",
+    "At the two main positions, hourly subsampling and the single-reading challenge retained five improvements out of five. A +0.5% scale stress reversed the marginal October 3 gain at the registered position. All five platform gains survived the four scale stresses. Neither clock produced a loss over 5% on any lead at the main locations or the modeled 10 m and 50 m brackets around the platform and earlier stage position, including later November readings.",
+    "Exchanging only over the projected platform distance lowered the registered average to 455.14 µS/cm. Half the first-cell length gave 394.40. Neither limit produced a 5% regression among the station-location tests. The nominal length was retained for evaluation. No fraction was chosen by minimizing errors.",
+    "Treating an entire 197 m cell as the instrument gives a different result. For that position the nominal exchange improved only two primary periods and led to 15 losses over 5% under each clock. The August 19 first two days worsened by about 21%. This contradicts any claim that the average water throughout the entire cell improved reliably.",
+    "Across 233 station periods mean error fell from 433.925 to 432.882 µS/cm on the ordinary clock and from 434.352 to 433.309 on the finer one. The number beating a held reading stayed at 96 of 231. Against their own clock controls all non-target and western samples matched exactly. The 24 new runs kept original water and passed closure and nonnegativity checks. The largest relative terminal imbalance was below 1.6 × 10⁻⁸.",
+    "The global clock alone changed concentrations elsewhere by up to 22.63 µS/cm on November 19. On October 3 at Port Chicago it moved error from 2,865.02 to 2,862.63 against 2,863.56 for DSM2 QUAL. That shifted the matched win count from 14 to 15 of 21 while the matched mean error increased from 853.079 to 853.886 against 859.409. Every one of those scores was identical with and without local exchange on the same clock. The target gauge has no direct QUAL pairing."
+  ],
+  "physics": "Conserving the exchange with the mobile cell survives finer timing, credible sampling locations and two contact lengths. The fraction is an assumption derived from the aerial extent and current grid. The image cannot measure the pump’s capture zone or the quality of water entering it.",
+  "prediction": "This is a repeatable local gain against observations in previously inspected historical periods. It does not improve the number beating a held reading. It establishes neither a prospective 14-day gain nor a new win over another model.",
+  "decision": "Keep the fixed mapped fraction as a research candidate only. Require an independent date, verified withdrawal and return measurements and a check under physical grid refinement before deployment. Leave the full-cell report, shared solver and numerical clock unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the separate timing and survey challenge on all six development histories. Retained the marginal scale change, adverse first-cell results and unrelated Port Chicago clock sensitivity."
+    }
+  ],
+  "question": "Can changing a fraction of the terminal salt transfer lower error without depending on a numerical clock or one interpretation of the gauge’s location?",
+  "method": [
+    "Repeat historical transfers with twice as many tracer steps and independent contact limits. Use predeclared point locations, clock-matched controls and unchanged pump commands."
+  ],
+  "measured": [
+    "Station and regional error, broad and day-specific regressions, site positions, single-reading sensitivity, input flux, nonnegative tracer and closure."
+  ],
+  "limitations": [
+    "Six previously inspected development dates. The inlet length and cell length do not measure flow into the intake."
+  ],
+  "reproduction": [
+    "Follow terminal-reproduction.md. Run tp_terminal_challenge.py CASE ARM for mzeroh, msplith, mshort and mhalf using the six unchanged inputs. Finish with tp_terminal_challenge.py score tp-finer mzeroh msplith and tp_terminal_challenge.py score tp-extent mshort mhalf.",
+    "The msplith-vs-mzeroh section isolates the local action on the doubled clock. The mzeroh-vs-mzero section isolates numerical timing. Do not compare a proposed local intervention to a different global control."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-check-plan.md"
+    },
+    {
+      "label": "Original feedback",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-feedback-plan.md"
+    },
+    {
+      "label": "Ordinary paired results",
+      "path": "tools/validation/bay_montezuma_20261229/tp-fb-complete-summary.json"
+    },
+    {
+      "label": "Revised routing guard",
+      "path": "tools/validation/bay_montezuma_20261229/tp-disjoint-check.md"
+    },
+    {
+      "label": "Gauge locations",
+      "path": "tools/validation/bay_montezuma_20261229/tp-map.md"
+    },
+    {
+      "label": "Earlier passive treatment",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-plan.md"
+    },
+    {
+      "label": "tp terminal challenge.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_terminal_challenge.py"
+    },
+    {
+      "label": "terminal reproduction.md",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-reproduction.md"
+    },
+    {
+      "label": "tp disjoint.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_disjoint.py"
+    },
+    {
+      "label": "tp feedback.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_feedback.py"
+    },
+    {
+      "label": "tp operator.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_operator.py"
+    },
+    {
+      "label": "tp terminal.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_terminal.py"
+    },
+    {
+      "label": "tp matched.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_matched.py"
+    },
+    {
+      "label": "tp resolution.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_resolution.py"
+    },
+    {
+      "label": "gate scores.py",
+      "path": "tools/validation/bay_montezuma_20261229/gate_scores.py"
+    },
+    {
+      "label": "aug19 mzeroh trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mzeroh-trace.json"
+    },
+    {
+      "label": "aug19 mzeroh allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mzeroh-allocation.json"
+    },
+    {
+      "label": "aug19 msplith trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-msplith-trace.json"
+    },
+    {
+      "label": "aug19 msplith allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-msplith-allocation.json"
+    },
+    {
+      "label": "sep03 mzeroh trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mzeroh-trace.json"
+    },
+    {
+      "label": "sep03 mzeroh allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mzeroh-allocation.json"
+    },
+    {
+      "label": "sep03 msplith trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-msplith-trace.json"
+    },
+    {
+      "label": "sep03 msplith allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-msplith-allocation.json"
+    },
+    {
+      "label": "oct03 mzeroh trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mzeroh-trace.json"
+    },
+    {
+      "label": "oct03 mzeroh allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mzeroh-allocation.json"
+    },
+    {
+      "label": "oct03 msplith trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-msplith-trace.json"
+    },
+    {
+      "label": "oct03 msplith allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-msplith-allocation.json"
+    },
+    {
+      "label": "oct18 mzeroh trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mzeroh-trace.json"
+    },
+    {
+      "label": "oct18 mzeroh allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mzeroh-allocation.json"
+    },
+    {
+      "label": "oct18 msplith trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-msplith-trace.json"
+    },
+    {
+      "label": "oct18 msplith allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-msplith-allocation.json"
+    },
+    {
+      "label": "nov02 mzeroh trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mzeroh-trace.json"
+    },
+    {
+      "label": "nov02 mzeroh allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mzeroh-allocation.json"
+    },
+    {
+      "label": "nov02 msplith trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-msplith-trace.json"
+    },
+    {
+      "label": "nov02 msplith allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-msplith-allocation.json"
+    },
+    {
+      "label": "nov19 mzeroh trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mzeroh-trace.json"
+    },
+    {
+      "label": "nov19 mzeroh allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mzeroh-allocation.json"
+    },
+    {
+      "label": "nov19 msplith trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-msplith-trace.json"
+    },
+    {
+      "label": "nov19 msplith allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-msplith-allocation.json"
+    },
+    {
+      "label": "tp finer competitor.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-finer-competitor.json"
+    },
+    {
+      "label": "tp finer positions.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-finer-positions.json"
+    },
+    {
+      "label": "tp finer region.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-finer-region.json"
+    },
+    {
+      "label": "tp finer summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-finer-summary.json"
+    },
+    {
+      "label": "aug19 mshort trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mshort-trace.json"
+    },
+    {
+      "label": "aug19 mshort allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mshort-allocation.json"
+    },
+    {
+      "label": "aug19 mhalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mhalf-trace.json"
+    },
+    {
+      "label": "aug19 mhalf allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mhalf-allocation.json"
+    },
+    {
+      "label": "sep03 mshort trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mshort-trace.json"
+    },
+    {
+      "label": "sep03 mshort allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mshort-allocation.json"
+    },
+    {
+      "label": "sep03 mhalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mhalf-trace.json"
+    },
+    {
+      "label": "sep03 mhalf allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mhalf-allocation.json"
+    },
+    {
+      "label": "oct03 mshort trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mshort-trace.json"
+    },
+    {
+      "label": "oct03 mshort allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mshort-allocation.json"
+    },
+    {
+      "label": "oct03 mhalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mhalf-trace.json"
+    },
+    {
+      "label": "oct03 mhalf allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mhalf-allocation.json"
+    },
+    {
+      "label": "oct18 mshort trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mshort-trace.json"
+    },
+    {
+      "label": "oct18 mshort allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mshort-allocation.json"
+    },
+    {
+      "label": "oct18 mhalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mhalf-trace.json"
+    },
+    {
+      "label": "oct18 mhalf allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mhalf-allocation.json"
+    },
+    {
+      "label": "nov02 mshort trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mshort-trace.json"
+    },
+    {
+      "label": "nov02 mshort allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mshort-allocation.json"
+    },
+    {
+      "label": "nov02 mhalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mhalf-trace.json"
+    },
+    {
+      "label": "nov02 mhalf allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mhalf-allocation.json"
+    },
+    {
+      "label": "nov19 mshort trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mshort-trace.json"
+    },
+    {
+      "label": "nov19 mshort allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mshort-allocation.json"
+    },
+    {
+      "label": "nov19 mhalf trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mhalf-trace.json"
+    },
+    {
+      "label": "nov19 mhalf allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mhalf-allocation.json"
+    },
+    {
+      "label": "tp extent competitor.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-extent-competitor.json"
+    },
+    {
+      "label": "tp extent positions.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-extent-positions.json"
+    },
+    {
+      "label": "tp extent region.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-extent-region.json"
+    },
+    {
+      "label": "tp extent summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-extent-summary.json"
+    }
+  ]
+}

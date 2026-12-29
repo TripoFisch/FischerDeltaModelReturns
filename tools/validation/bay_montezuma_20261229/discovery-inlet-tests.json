@@ -1,0 +1,28 @@
+{
+ "command": [
+  "cargo",
+  "test",
+  "--offline",
+  "--frozen",
+  "--release",
+  "--jobs",
+  "1",
+  "-p",
+  "fdmr-math",
+  "--lib",
+  "inlet_tests"
+ ],
+ "source": "10a532308cc60bda90237f51aa36f11cb8ad0c6c28df069a7202a360bb261c96",
+ "prior": "f570330e687b63d772f99bccad6438f9844c71122e3752ad0846fe83c9e45e5e",
+ "patch": "d0cc2b81f50f7d4db7e2aad63202b325b05b340edef5c6daa5020d318386932c",
+ "output": [
+  "",
+  "running 3 tests",
+  "test saint_venant::inlet_tests::analytical_step_and_reversal ... ok",
+  "test saint_venant::inlet_tests::derivatives ... ok",
+  "test saint_venant::inlet_tests::stationary_and_zero_length ... ok",
+  "",
+  "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 144 filtered out; finished in 0.00s",
+  ""
+ ]
+}

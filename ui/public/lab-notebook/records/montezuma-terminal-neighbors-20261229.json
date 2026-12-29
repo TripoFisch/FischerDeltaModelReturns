@@ -1,0 +1,242 @@
+{
+  "id": "montezuma-terminal-neighbors-20261229",
+  "title": "Is a drainage correction at Tom Paine Slough tied to one chosen pair?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Moving the proposed Tom Paine correction one return downstream erased the apparent improvement. Spreading uncertainty over the entire reach reduced average error but made nine lead comparisons worse by more than 5%.",
+  "results": [
+    "Returns at 151 through 154 each supplied a modeled 0.08495 m³/s across all six water histories. At 155 the August rates ranged from 0.216 to 0.379 m³/s. No input was negative. The 18 replays kept all water histories and original tracer step counts. Relative change in total incoming EC load was below 1.1 × 10⁻¹⁶. No conductivity sample at another station changed.",
+    "The registered station averaged 472.18 µS/cm error in five ordinary windows. Grouping 152 and 153 instead of 151 and 152 raised the error to 506.01. Combining the four upper returns gave 572.45. Both alternatives improved only one of five intervals and had 31 and 29 station-window losses over 5% respectively.",
+    "A one-neighbor uncertainty model along all ten returns reduced the ordinary station mean to 421.31 µS/cm and the platform mean from 572.82 to 454.91. The ordinary case improved four of five dates and the platform three. The later November 19 readings improved from 475.81 to 463.80 µS/cm at the registered point.",
+    "The ten-return alternative lost nine registered lead tests and 19 platform tests including the later supplement. October 18’s final day worsened from 226.50 to 291.10 µS/cm on 95 readings. The same hourly comparison went from 226.04 to 290.82. Removing the most influential reading retained a 64.67 loss and all four scale checks agreed.",
+    "Over 233 station periods the original, shifted pair, upper block and ten-return alternative gave 433.93, 434.65, 436.08 and 432.83 µS/cm mean errors. Their wins against the last reading numbered 96, 95, 94 and 96 in 231 comparisons. No matched DSM2 site changed. The Tom Paine sensor has no such direct matchup."
+  ],
+  "physics": "The result is sensitive to where the imposed salt enters, even when assigned water volumes are identical. The numerical response does not establish the actual drain assignments, a shared pipe or a constant natural flow.",
+  "prediction": "The original pair’s favorable average does not generalize to the nearby pair or all four upper outlets. Broader smoothing helps on average but leaves repeated large late errors.",
+  "decision": "Retain the unmodified source records. Obtain verified drainage assignments and intake conditions before reconsidering any regrouping.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the three nearby source controls using all available windows. The wider blur’s mean gain did not survive individual day checks."
+    }
+  ],
+  "question": "Would a conservative assignment of return-water salt across nearby outlets give the same gains away from the original pair?",
+  "method": [
+    "Hold every flow in place. Shift the test one outlet, combine the four upper inputs, and distribute uncertainty over the entire ten-node reach."
+  ],
+  "measured": [
+    "Combined supply, tracer balances, the platform and ordinary station comparisons, sensitivity to lead day and paired site errors."
+  ],
+  "limitations": [
+    "The older survey describes real drainage. It does not establish the present assignment of return water."
+  ],
+  "reproduction": [
+    "After the original nested clock checks, run tp_neighbor.py CASE ARM for dzshift, dzhead, dzreflect on each of aug19, oct03, nov02, sep03, oct18 and nov19. Run tp_neighbor.py score tp-neighbor aug19 oct03 nov02 sep03 oct18 nov19. The station ratios are paired with the clock-matched tjbase case."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-neighbors-plan.md"
+    },
+    {
+      "label": "Paired registered comparison",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-pair-plan.md"
+    },
+    {
+      "label": "Prior source inputs",
+      "path": "tools/validation/bay_montezuma_20261229/tp-source-cards.json"
+    },
+    {
+      "label": "Prior three-date results",
+      "path": "tools/validation/bay_montezuma_20261229/tp-pair-pilot-summary.json"
+    },
+    {
+      "label": "tp neighbor.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_neighbor.py"
+    },
+    {
+      "label": "tp pair review.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_pair_review.py"
+    },
+    {
+      "label": "tp pair.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_pair.py"
+    },
+    {
+      "label": "tp matched.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_matched.py"
+    },
+    {
+      "label": "tp resolution.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_resolution.py"
+    },
+    {
+      "label": "tp terminal.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_terminal.py"
+    },
+    {
+      "label": "tp operator.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_operator.py"
+    },
+    {
+      "label": "aug19 dzshift trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dzshift-trace.json"
+    },
+    {
+      "label": "aug19 dzshift allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dzshift-allocation.json"
+    },
+    {
+      "label": "aug19 dzhead trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dzhead-trace.json"
+    },
+    {
+      "label": "aug19 dzhead allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dzhead-allocation.json"
+    },
+    {
+      "label": "aug19 dzreflect trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dzreflect-trace.json"
+    },
+    {
+      "label": "aug19 dzreflect allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dzreflect-allocation.json"
+    },
+    {
+      "label": "sep03 dzshift trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dzshift-trace.json"
+    },
+    {
+      "label": "sep03 dzshift allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dzshift-allocation.json"
+    },
+    {
+      "label": "sep03 dzhead trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dzhead-trace.json"
+    },
+    {
+      "label": "sep03 dzhead allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dzhead-allocation.json"
+    },
+    {
+      "label": "sep03 dzreflect trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dzreflect-trace.json"
+    },
+    {
+      "label": "sep03 dzreflect allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dzreflect-allocation.json"
+    },
+    {
+      "label": "oct03 dzshift trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dzshift-trace.json"
+    },
+    {
+      "label": "oct03 dzshift allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dzshift-allocation.json"
+    },
+    {
+      "label": "oct03 dzhead trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dzhead-trace.json"
+    },
+    {
+      "label": "oct03 dzhead allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dzhead-allocation.json"
+    },
+    {
+      "label": "oct03 dzreflect trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dzreflect-trace.json"
+    },
+    {
+      "label": "oct03 dzreflect allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dzreflect-allocation.json"
+    },
+    {
+      "label": "oct18 dzshift trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dzshift-trace.json"
+    },
+    {
+      "label": "oct18 dzshift allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dzshift-allocation.json"
+    },
+    {
+      "label": "oct18 dzhead trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dzhead-trace.json"
+    },
+    {
+      "label": "oct18 dzhead allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dzhead-allocation.json"
+    },
+    {
+      "label": "oct18 dzreflect trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dzreflect-trace.json"
+    },
+    {
+      "label": "oct18 dzreflect allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dzreflect-allocation.json"
+    },
+    {
+      "label": "nov02 dzshift trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dzshift-trace.json"
+    },
+    {
+      "label": "nov02 dzshift allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dzshift-allocation.json"
+    },
+    {
+      "label": "nov02 dzhead trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dzhead-trace.json"
+    },
+    {
+      "label": "nov02 dzhead allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dzhead-allocation.json"
+    },
+    {
+      "label": "nov02 dzreflect trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dzreflect-trace.json"
+    },
+    {
+      "label": "nov02 dzreflect allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dzreflect-allocation.json"
+    },
+    {
+      "label": "nov19 dzshift trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dzshift-trace.json"
+    },
+    {
+      "label": "nov19 dzshift allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dzshift-allocation.json"
+    },
+    {
+      "label": "nov19 dzhead trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dzhead-trace.json"
+    },
+    {
+      "label": "nov19 dzhead allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dzhead-allocation.json"
+    },
+    {
+      "label": "nov19 dzreflect trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dzreflect-trace.json"
+    },
+    {
+      "label": "nov19 dzreflect allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dzreflect-allocation.json"
+    },
+    {
+      "label": "tp neighbor scores.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-neighbor-scores.json"
+    },
+    {
+      "label": "tp neighbor summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-neighbor-summary.json"
+    }
+  ]
+}

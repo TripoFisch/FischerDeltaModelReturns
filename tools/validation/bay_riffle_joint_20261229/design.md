@@ -1,0 +1,19 @@
+# Joint thermal comparison at Robinson Riffle
+
+Combine previously reported candidates on 96 autumn launches per summer, without fitting their weights. All observations have already been used. This is an integration test on overlapping historical starts, including reverse-time checks with an effective volume inferred in 2024. The intervals use 2023 errors of that later method. No new reserve or 2025 observations, external downloads or changes to public results.
+
+Primary is the measured-input travel correction with unchanged calendar and seven-day median daily pattern. Require lower daily, hourly and sixth-warmest-hour root mean square error than the earlier bounded forecast and holding the previous day across all leads and day 14 in both 2024 and 2026. No additional missed or false six-hour warnings in either year. No added 0.05°C error against the bounded forecast under either clock stress or seven disjoint windows. Require at least 80% travel support. A passing historical check would justify another independent test only.
+
+Require 75–85% coverage and lower interval and probability errors than the earlier bounded forecast in both summers at day 14 and all leads. These retrospectively computed errors are unavailable at the time of historical issue.
+
+## Matched forecasts
+
+Use 96 daily starts in each of 2023, 2024 and 2026, August 3 through November 6. These are historical calculations with the [same archived weather and source chronology](../bay_riffle_hours_20261229/methods.md). Forecast inputs end at issue. The gauge archive may contain late corrections. The model parameters reflect work that happened later. Each forecast has 14 daily estimates, each day has 24 hourly estimates, and successive forecasts share verification dates. There is no external water-temperature prediction for this exact site and schedule among these inputs.
+
+Compare the previous daily mean and pattern held through the fortnight (hold) and the [bounded three-day inlet response](../bay_riffle_target_20261229/methods.md) with the same pattern (bounded). The previous pattern is flat if its last observed day was incomplete. Estimate the arrival of water from [recent upstream temperatures](../bay_riffle_volume_20261229/methods.md) with no change to the timing of planned cooling (measured). Replace the daily pattern at every launch with a zero-centred seven-day median (median). Combine these two changes (joint). Also delay planned cooling with the median pattern (full_lag), or use the measured correction and [restore incomplete launches only](../bay_riffle_gaps_20261229/README.md) via a median of earlier complete days (gaps) or two harmonics (harmonics).
+
+## Measurements
+
+Daily temperature comparisons need at least 18 usable hours. All hourly and duration comparisons and the daily clock stresses use complete 24-hour targets. Apply the same target mask to every alternative in each comparison. Flagged-hour exclusion is separate. Average squared errors over all start and lead combinations, then repeat with each distinct verification date weighted equally. Score both six hours above 17.5°C anywhere on a day and six consecutive hours. The sixth highest reading determines the former. Count separate dates involved in false and missed warnings. These are indicators of possible habitat conditions, with no independent field measurement of fish exposure.
+
+Add the 10th and 90th percentiles of signed observation minus forecast errors from 2023 at each lead. Coverage counts measured values inside these bounds. Interval score is width plus ten times distance outside. Estimate the chance of crossing from the entire 2023 empirical residual distribution and compute the mean squared probability error. Lower values favor the forecast. Repeated dates and in-sample 2023 weather calibration make these bounds exploratory.

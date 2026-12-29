@@ -1,0 +1,156 @@
+{
+  "id": "riffle-hours-probability-20261229",
+  "title": "Do the 2023 errors give useful probabilities for a long warm day?",
+  "date": "2026-12-29",
+  "phase": "Subdaily heat exposure at Robinson Riffle",
+  "status": "completed",
+  "summary": "The sixth-highest temperature supported an exposure forecast, but the bands transferred unevenly.",
+  "question": "Can hourly exposure uncertainty improve when expressed through one order statistic?",
+  "method": [
+    "Fit no parameters to later summers. Use the empirical 2023 errors in the sixth-warmest hourly reading at each lead for an 80% predictive band and chance of at least six hours exceeding 17.5°C. Compare the last measured profile and the existing inlet forecast, using matching lead and measured date."
+  ],
+  "measured": [
+    "Require 75–85% empirical coverage, lower interval score and lower mean squared probability error than both baselines in both later summers for all days and day 14. Also report event support, width and outcome counts."
+  ],
+  "results": [
+    "The 2023 parcel errors supplied an 80% day-14 band. It contained 80.9% of 94 observations in 2024 and 67.0% of 91 in 2026.",
+    "The day-14 probability error rose from 0.0216 to 0.0322 in 2024 and fell from 0.1173 to 0.0979 in 2026. Day-14 observed warm events numbered only four and thirteen."
+  ],
+  "limitations": [
+    "Forecast-shaped trials on 96 daily launches from August 3 through November 6 in each of 2023, 2024 and 2026. Earlier studies already inspected these measurements. Use 2023 alone for all residuals and any trial decisions. Keep the later seasons as separate transfer checks. No 2025, new weather retrieval, withheld reserve, external issued water-temperature competitor or change to live behavior. The instrument clock and observation delivery times remain uncertain. Warm exposure screens use the thermometer only and do not establish an effect on fish.",
+    "Travel times reflect assumed mean depth and area. The hour of publication of corrected water readings is unknown. The 17.5°C threshold describes only measured water exposure."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public, then follow reproduce.md to repeat the three archived seasons."
+  ],
+  "physics": "A threshold defined by six hourly readings can use the sixth-highest temperature without assuming continuity.",
+  "prediction": "One year's errors did not provide reliable coverage or probability gains in both later years.",
+  "decision": "Keep these uncertainty estimates out of alerts.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_hours_20261229/probability-plan.md"
+    },
+    {
+      "label": "Earlier temperature and exposure results",
+      "path": "tools/validation/bay_riffle_target_20261229/README.md"
+    },
+    {
+      "label": "Previous energy equation",
+      "path": "tools/validation/bay_riffle_reach_20261229/methods.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/hourly-2023.json",
+      "label": "hourly-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/hourly-2024.json",
+      "label": "hourly-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/hourly-2026.json",
+      "label": "hourly-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/intervals-2024.json",
+      "label": "intervals-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/intervals-2026.json",
+      "label": "intervals-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/residuals.json",
+      "label": "residuals.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_source.py",
+      "label": "Archived data"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_history.py",
+      "label": "Upstream and downstream cycles"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_forecast.py",
+      "label": "Forecast reconstruction"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_parcel.py",
+      "label": "Heat exchange and travel time"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_measure.py",
+      "label": "Hourly exposure measures"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_events.py",
+      "label": "Week totals and acceptance checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/qh_run.py",
+      "label": "Launch evaluation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/choice.json",
+      "label": "Frozen primary method"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/gates-2024.json",
+      "label": "gates-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/gates-2026.json",
+      "label": "gates-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_hours_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

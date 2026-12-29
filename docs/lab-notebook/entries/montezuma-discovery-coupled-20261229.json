@@ -1,0 +1,357 @@
+{
+  "id": "montezuma-discovery-coupled-20261229",
+  "title": "Does moving water through separate canal mouths help the full Delta simulation?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Separating Discovery Bay’s two residential waterways improved the western tide on all six dates, lowering mean error by about 11%. Eastern sensor placement, nearby salt and regional checks prevent adoption.",
+  "results": [
+    "In the isolated build the analytical step, sign and reversal, zero-length and derivative checks passed. October controls reproduced the existing equations and the prior minimum-rule simulation exactly. We ran 16 October 3 configurations and carried three through five more dates. All 30 minimum-rule or revised runs passed the water and entrance checks. The maximum new port residual was below 0.00000061 m and reconstructed local storage error was below 2.1 × 10⁻¹¹ of the reference volume. The three new November 19 runs each subdivided once. Solver CPU time for the minimum and revised cases ranged from 78 to 190 seconds.",
+    "Giving the western arm 66.4% of storage, keeping the original combined return allowance and separating the two basins reduced centered level error at western DBD on every date. The mean fell from 0.3208 to 0.2847 ft. Including the traced acceleration term gave 0.2846. Median absolute lag fell from 32.5 to 26.0 and 25.0 minutes. The median amplitude error rose from 0.0899 to 0.0934 and 0.1147 ft.",
+    "With DBI represented at the outside edge, its error fell from 0.2975 to 0.2954 and 0.2935 ft. Error in the difference between gauges fell from 0.0809 to 0.0717 and 0.0753 ft. The comparison at the projected DBI location disagreed. DBI error there worsened from 0.2547 to 0.2823 ft with both alternatives. Each lost over 5% in all six full periods there. The two 50 m location challenges and the inside edge retained serious losses. The projected gauge difference improved despite those individual losses.",
+    "In the original undivided basin, adding approach inertia alone reduced the exterior DBI error to 0.2952 ft but increased the exterior difference error to 0.0830. Projected DBI changed to 0.2551. None of the three options passed every gauge support. The alternative lower western fraction and unrestricted two-way transfers did not qualify for the same six-date challenge.",
+    "Across 26 nearby conductivity comparisons the mean error moved from 75.77 to 75.89 and 75.93 µS/cm with the separate basins, and 75.79 with inertia alone. November 2 at Victoria Island worsened 6.10% and 5.61% in the first two days under the split alternatives. VCU also worsened above 5% on days three through five. The inertia-only version avoided these lead losses but improved just 115 of 233 complete comparisons.",
+    "Mean regional conductivity error was 433.925 µS/cm originally, 433.910 and 433.932 with the two basin splits and 433.849 with inertia alone. All four beat holding at 96 of 231 station periods. On the same 21 conditional DSM2 QUAL comparisons all four won 14. Their respective average errors were 853.079, 852.908, 852.907 and 853.087 µS/cm against 859.409 for QUAL."
+  ],
+  "physics": "The mapped arms and repeatable western improvement support resolving different pathways. DBI is offset from the simplified approach. The velocity profile, hidden pumps and hydraulic capacities have not been measured. The new entrance response also changed operating decisions elsewhere. The broad differences cannot all be attributed to the port equations.",
+  "prediction": "The western result survives hourly and outlier checks, while the eastern answer depends on where the model samples Indian Slough. Nearby conductivity fails to improve. A tiny change in the watershed average cannot resolve those failures.",
+  "decision": "Retain the current network. Prioritize measured approach sections and independent operation logs. No option passed the location and salt criteria required to consider adoption, so the additional ordering prerequisite was not invoked.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed 31 coupled simulations with independent observations and kept all failed position and lead comparisons."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Separated the offline implementation from the public evidence. The model and the result tables are unchanged."
+    }
+  ],
+  "question": "Do physically traced entrances and separate storage help in the coupled model without compromising the rest of the Delta?",
+  "method": [
+    "Use an isolated build with controlled momentum rows and two separate storage configurations. Reproduce the original numerical controls first and check paired tide and conductivity over multiple issues."
+  ],
+  "measured": [
+    "Approach momentum and stage, shared and separate storage, near-field and network EC, balances, operation sensitivity and comparator performance."
+  ],
+  "limitations": [
+    "The mapped body proportions remain hypotheses about volume. Western tide and district pump operations are unmeasured. These are historical conditional runs.",
+    "The local Discovery Bay solver patch and its build and execution sources stay in the offline research archive. The public record includes the methods, numerical checks, result tables and digests. A complete rebuild requires the matching archived build."
+  ],
+  "reproduction": [
+    "With the locally archived implementation, run discovery_inlet_build.py once with the offline source and existing numerical controls. Run discovery_inlet.py CASE ARM for the keys in discovery-physical-screen.json excluding the four prior aliases. Add the five remaining dates for branchdrytotal, branchmobiletotal and rline.",
+    "Run discovery_coupled_review.py with an output stem, comma-separated dates and the new arms from the corresponding screen file. Use dates oct03,aug19,nov02,sep03,oct18,nov19 for discovery-complete and discovery-inertia-full. Run node_recheck.py network discovery-transfer branchdrytotal branchmobiletotal and node_recheck.py network discovery-inertia-transfer rline. Compare only matching gauge support definitions."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-coupled-plan.md"
+    },
+    {
+      "label": "Physical routes",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Pilot under imposed eastern tide",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-arm-trial-decisions.json"
+    },
+    {
+      "label": "Pressure alternatives",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-west-arm-plan.md"
+    },
+    {
+      "label": "Numerical control",
+      "path": "tools/validation/bay_montezuma_20261229/node-valve-plan.md"
+    },
+    {
+      "label": "Regional criteria",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-entrance-plan.md"
+    },
+    {
+      "label": "Paired gauges",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-gauges-plan.md"
+    },
+    {
+      "label": "discovery coupled review.py",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_coupled_review.py"
+    },
+    {
+      "label": "discovery inlet build.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inlet-build.json"
+    },
+    {
+      "label": "discovery inlet tests.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inlet-tests.json"
+    },
+    {
+      "label": "node197 cases.py",
+      "path": "tools/validation/bay_montezuma_20261229/node197_cases.py"
+    },
+    {
+      "label": "node recheck.py",
+      "path": "tools/validation/bay_montezuma_20261229/node_recheck.py"
+    },
+    {
+      "label": "node197 build.py",
+      "path": "tools/validation/bay_montezuma_20261229/node197_build.py"
+    },
+    {
+      "label": "adaptive build.py",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive_build.py"
+    },
+    {
+      "label": "discovery tank.py",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_tank.py"
+    },
+    {
+      "label": "gate scores.py",
+      "path": "tools/validation/bay_montezuma_20261229/gate_scores.py"
+    },
+    {
+      "label": "discovery coupled screen coverage.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-coupled-screen-coverage.json"
+    },
+    {
+      "label": "discovery coupled screen gauges.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-coupled-screen-gauges.json"
+    },
+    {
+      "label": "discovery coupled screen screen.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-coupled-screen-screen.json"
+    },
+    {
+      "label": "oct03 rarchive trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-rarchive-trace.json"
+    },
+    {
+      "label": "oct03 rzero trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-rzero-trace.json"
+    },
+    {
+      "label": "oct03 rline trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-rline-trace.json"
+    },
+    {
+      "label": "oct03 branchdryopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-branchdryopen-trace.json"
+    },
+    {
+      "label": "oct03 branchmobileopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-branchmobileopen-trace.json"
+    },
+    {
+      "label": "oct03 rmed trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-rmed-trace.json"
+    },
+    {
+      "label": "oct03 rwide trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-rwide-trace.json"
+    },
+    {
+      "label": "oct03 rwest trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-rwest-trace.json"
+    },
+    {
+      "label": "oct03 rextend trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-rextend-trace.json"
+    },
+    {
+      "label": "oct03 rtotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-rtotal-trace.json"
+    },
+    {
+      "label": "oct03 branchdrytotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-branchdrytotal-trace.json"
+    },
+    {
+      "label": "oct03 branchmobiletotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-branchmobiletotal-trace.json"
+    },
+    {
+      "label": "oct03 bounddryopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-bounddryopen-trace.json"
+    },
+    {
+      "label": "oct03 bounddrytotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-bounddrytotal-trace.json"
+    },
+    {
+      "label": "oct03 boundmobileopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-boundmobileopen-trace.json"
+    },
+    {
+      "label": "oct03 boundmobiletotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-boundmobiletotal-trace.json"
+    },
+    {
+      "label": "discovery physical gauges.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-physical-gauges.json"
+    },
+    {
+      "label": "discovery physical screen.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-physical-screen.json"
+    },
+    {
+      "label": "discovery physical coverage.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-physical-coverage.json"
+    },
+    {
+      "label": "aug19 branchdrytotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-branchdrytotal-trace.json"
+    },
+    {
+      "label": "aug19 branchmobiletotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-branchmobiletotal-trace.json"
+    },
+    {
+      "label": "nov02 branchdrytotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-branchdrytotal-trace.json"
+    },
+    {
+      "label": "nov02 branchmobiletotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-branchmobiletotal-trace.json"
+    },
+    {
+      "label": "discovery contrast gauges.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-contrast-gauges.json"
+    },
+    {
+      "label": "discovery contrast coverage.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-contrast-coverage.json"
+    },
+    {
+      "label": "discovery contrast screen.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-contrast-screen.json"
+    },
+    {
+      "label": "aug19 rline trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-rline-trace.json"
+    },
+    {
+      "label": "nov02 rline trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-rline-trace.json"
+    },
+    {
+      "label": "discovery tide coverage.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tide-coverage.json"
+    },
+    {
+      "label": "discovery tide gauges.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tide-gauges.json"
+    },
+    {
+      "label": "discovery tide screen.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-tide-screen.json"
+    },
+    {
+      "label": "sep03 branchdrytotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-branchdrytotal-trace.json"
+    },
+    {
+      "label": "sep03 branchmobiletotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-branchmobiletotal-trace.json"
+    },
+    {
+      "label": "oct18 branchdrytotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-branchdrytotal-trace.json"
+    },
+    {
+      "label": "oct18 branchmobiletotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-branchmobiletotal-trace.json"
+    },
+    {
+      "label": "nov19 branchdrytotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-branchdrytotal-trace.json"
+    },
+    {
+      "label": "nov19 branchmobiletotal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-branchmobiletotal-trace.json"
+    },
+    {
+      "label": "discovery complete screen.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-complete-screen.json"
+    },
+    {
+      "label": "discovery complete gauges.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-complete-gauges.json"
+    },
+    {
+      "label": "discovery complete coverage.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-complete-coverage.json"
+    },
+    {
+      "label": "discovery transfer summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-transfer-summary.json"
+    },
+    {
+      "label": "discovery transfer checks.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-transfer-checks.json"
+    },
+    {
+      "label": "discovery transfer competitor.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-transfer-competitor.json"
+    },
+    {
+      "label": "discovery transfer regional.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-transfer-regional.json"
+    },
+    {
+      "label": "branchdrytotal flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/branchdrytotal-flow.json"
+    },
+    {
+      "label": "branchmobiletotal flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/branchmobiletotal-flow.json"
+    },
+    {
+      "label": "sep03 rline trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-rline-trace.json"
+    },
+    {
+      "label": "oct18 rline trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-rline-trace.json"
+    },
+    {
+      "label": "nov19 rline trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-rline-trace.json"
+    },
+    {
+      "label": "discovery inertia full screen.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-full-screen.json"
+    },
+    {
+      "label": "discovery inertia full gauges.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-full-gauges.json"
+    },
+    {
+      "label": "discovery inertia full coverage.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-full-coverage.json"
+    },
+    {
+      "label": "discovery inertia transfer summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-transfer-summary.json"
+    },
+    {
+      "label": "discovery inertia transfer checks.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-transfer-checks.json"
+    },
+    {
+      "label": "discovery inertia transfer competitor.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-transfer-competitor.json"
+    },
+    {
+      "label": "discovery inertia transfer regional.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-transfer-regional.json"
+    },
+    {
+      "label": "rline flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/rline-flow.json"
+    }
+  ]
+}

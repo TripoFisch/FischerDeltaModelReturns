@@ -1,0 +1,164 @@
+{
+  "id": "riffle-gaps-gaps-20261229",
+  "title": "Do brief daytime telemetry gaps have the same effect as late data?",
+  "date": "2026-12-29",
+  "phase": "Thermal sensor reporting gaps",
+  "status": "completed",
+  "summary": "The timing of gaps changed which reconstruction worked best.",
+  "question": "Would masked peak hours benefit from a different physical approach?",
+  "method": [
+    "Independently withhold the last hour, six daylight hours, the first six hours, and six evenly spaced hours. Keep original support rules and both earlier-year tests. Calculate errors in the hidden measurements only where the raw thermometer originally recorded complete unflagged days. Compare profile reconstruction methods and the prior flat fallback."
+  ],
+  "measured": [
+    "The primary correction retains all complete days and, for incomplete supported days only, uses the median centred profile from the six preceding complete daily slots. Retain the earlier mean forecast, 18-hour input threshold and last reading within three hours. Require lower hourly and sixth-warmest-hour errors over all dates and day 14 under a final-hour embargo in both later years, no added misses or false alarms at six hours above 17.5°C, and no new damage above 0.05°C with natural or civil-clock gaps. At least ten naturally incomplete starts per year are required for a claim about field performance. Insufficient support retains this as a diagnostic."
+  ],
+  "results": [
+    "For six missing daytime hours, two periodic waves reduced masked thermometer error from 0.838 to 0.170°C in 2024 and from 1.282 to 0.495°C in 2026.",
+    "When six gaps were evenly spaced, linear interpolation gave 0.046 and 0.138°C. With the earliest block absent it gave 0.427°C in both years."
+  ],
+  "limitations": [
+    "Apply archived 2023, 2024 and 2026 weather and standard water data. Earlier studies reviewed these dates. Biological screens and observations stay at the original thermometer, no issued comparator, no 2025 or new requests, no forecast change. Known timing uncertainty makes the final reported hour an important operational issue. We never fill a verification value. Artificial gaps demonstrate sensitivity at known missing times and cannot establish how real missing data arise.",
+    "The last-hour test represents a delayed report. The remaining field cases are too few to establish performance when a sensor actually fails."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the original records and missing-hour masks."
+  ],
+  "physics": "Nearby valid observations help interpolate a short gap. A long block removes the information needed to bracket the daily maximum.",
+  "prediction": "The reconstruction score describes input quality only.",
+  "decision": "Preserve separate tests of clustered and isolated losses.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_gaps_20261229/gaps-plan.md"
+    },
+    {
+      "label": "Earlier exposure tests",
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md"
+    },
+    {
+      "label": "Earlier operating scenario",
+      "path": "tools/validation/bay_riffle_target_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/peak-2023.json",
+      "label": "peak-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/peak-2024.json",
+      "label": "peak-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/peak-2026.json",
+      "label": "peak-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/regular-2023.json",
+      "label": "regular-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/regular-2024.json",
+      "label": "regular-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/regular-2026.json",
+      "label": "regular-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/early-2023.json",
+      "label": "early-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/early-2024.json",
+      "label": "early-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/early-2026.json",
+      "label": "early-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_source.py",
+      "label": "Earlier measurements and controls"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_gaps.py",
+      "label": "Artificial loss at issue"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_restore.py",
+      "label": "Alternative cycle estimates"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_metrics.py",
+      "label": "Temperature and warning checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_run.py",
+      "label": "Reproduction of each scenario"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/choice.json",
+      "label": "Registered primary fallback"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/tests-2023.json",
+      "label": "tests-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/tests-2024.json",
+      "label": "tests-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/tests-2026.json",
+      "label": "tests-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

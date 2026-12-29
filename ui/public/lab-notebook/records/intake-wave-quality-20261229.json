@@ -1,0 +1,172 @@
+{
+  "id": "intake-wave-quality-20261229",
+  "title": "Does a missing hour change the inferred value of an upstream instrument?",
+  "date": "2026-12-29",
+  "phase": "Diversion pool versus fish barrier temperatures",
+  "status": "completed",
+  "summary": "Clock shifts and completeness did not rescue the short arrival calculation.",
+  "question": "Is apparent improvement robust to clock or station quality?",
+  "method": [
+    "Test civil labels with the uncertain final hour withheld and a separate one-hour embargo. Compare complete unflagged targets, paired dates and non-overlapping starts. Preserve the suspected WQ outage and missing periods. Track physical support explicitly."
+  ],
+  "measured": [
+    "The primary pulse starts at WQ4 and arrives two hours later at ORF and five hours later at FRA. Repeat yesterday's temperature by hour and add only the already observed change upstream versus that same hour a day earlier. Limit additions to arrivals supported at issue. Require ≥80% of daily launches usable and lower mean squared error than the last instantaneous observation, previous daily mean and previous daily pattern on paired first-arrival, six-hour and twelve-hour leads in 2024 fall and both 2026 periods. Require no extra misses or false alarms on six-hour exposure and no greater than 0.05°C added error on either clock alternative. Report day one and day 14 separately. No deployment."
+  ],
+  "results": [
+    "After withholding the last hour the first twelve hours of the autumn 2024 riffle forecast gave 0.861°C versus the 0.712°C repeated-day control. A civil clock gave 0.852 versus 0.704°C.",
+    "The autumn 2026 complete unflagged comparison gave 1.068 versus 1.014°C. Only 15 of 39 first-summer launches had full arrival support at the riffle."
+  ],
+  "limitations": [
+    "Combine signed public inputs from prior diversion-pool and riffle studies only. The summer and autumn periods in 2024 and 2026 have already been studied. The new test is the transfer between instruments through the barrier and hatchery. No new external request, protected 2025 date, later water or model change. A shared signal can arise from common operations, instrumentation or weather, and logger depths remain unknown. Short-lead research only, no claim of an issued water forecast.",
+    "The pool loggers require paired temperature and oxygen. Apparent lags can reflect shared forcing or a reporting cycle. An association is insufficient to estimate actual travel time."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the paired pool measurements and offline trials."
+  ],
+  "physics": "Incomplete paired gate records limit what can be learned during the selection period.",
+  "prediction": "The short delay lost even on well-supported hours.",
+  "decision": "Keep clock and support checks for the next comparison.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_intake_wave_20261229/quality-plan.md"
+    },
+    {
+      "label": "Aerial placement of the pool stations",
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md"
+    },
+    {
+      "label": "Prior transport calculation",
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md"
+    },
+    {
+      "label": "Daily temperature and exposure",
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/forecasts-summer-2024.json",
+      "label": "forecasts-summer-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/forecasts-fall-2024.json",
+      "label": "forecasts-fall-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/forecasts-summer-2026.json",
+      "label": "forecasts-summer-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/forecasts-fall-2026.json",
+      "label": "forecasts-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/stress-summer-2024.json",
+      "label": "stress-summer-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/stress-fall-2024.json",
+      "label": "stress-fall-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/stress-summer-2026.json",
+      "label": "stress-summer-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/stress-fall-2026.json",
+      "label": "stress-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_source.py",
+      "label": "Existing archives"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_data.py",
+      "label": "Alignment and support"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_lag.py",
+      "label": "Signed timing analysis"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_predict.py",
+      "label": "Causal temperature pulse"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_score.py",
+      "label": "Matched scoring"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/qi_run.py",
+      "label": "Training and transfer"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/choice.json",
+      "label": "Frozen arrival times"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/gates-summer-2024.json",
+      "label": "gates-summer-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/gates-fall-2024.json",
+      "label": "gates-fall-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/gates-summer-2026.json",
+      "label": "gates-summer-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/gates-fall-2026.json",
+      "label": "gates-fall-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_intake_wave_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

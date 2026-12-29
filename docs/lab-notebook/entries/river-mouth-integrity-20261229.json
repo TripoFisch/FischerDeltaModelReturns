@@ -1,0 +1,158 @@
+{
+  "id": "river-mouth-integrity-20261229",
+  "title": "Do the original clock and prediction hashes survive a clean evidence replay?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "All 67 evidence checks reproduced after isolating temporary outputs and restoring the earlier control files.",
+  "question": "A comparison of the published notebook trees found that two different scripts used the same oscillator filename and intermediate warm-start diagnostic tables replaced earlier control tables. Isolating source and input paths should leave all forecast numbers unchanged.",
+  "method": [
+    "Restore the periodic-face script and the seven pre-existing control tables from the earlier 00549266 evidence. Give the point readout a separate filename and redirect intermediate warmup diagnostics to disposable output. Recompute the 54 main forecast receipts across all six dates, verify the separate September start again, and recheck the published phase margins and original controls by byte hash. Report failures instead of accepting any changed results."
+  ],
+  "measured": [
+    "Require matching outputs for the original numerical reference, the legacy control tables and recalculated trial results. A filename or temporary path is not a model setting. No promotion."
+  ],
+  "results": [
+    "Two independent experiments had shared a script name. The periodic-face implementation now retains oscillator.py and the later point estimate uses point_oscillation.py. Seven archived control tables were restored from revision 00549266 and compared with the earlier evidence.",
+    "The six-date rerun reproduced 54 forecast receipts. Four readout summary and pair tables, the independent September calculation, the original source and all seven control tables also matched byte for byte.",
+    "Warmup diagnostics now use private temporary locations. No forecast coefficients, observed inputs or scores changed."
+  ],
+  "limitations": [
+    "The earlier source and control tables are part of this comparison. Independent verification against stations still requires the correctly dated data snapshots.",
+    "Reproducibility test across existing Bay replay inputs only. Internal paths and caches stay private."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "This test checks data identity and reproducibility. It says nothing about the independent accuracy of either adjustment.",
+  "prediction": "The integrity repair did not change the result.",
+  "decision": "Retain the separated source names and temporary output handling. Preserve the earlier checksums as the replay oracle.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-integrity-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "forecasts guide",
+      "path": "tools/validation/bay_reaches_20261229/forecasts-guide.md"
+    },
+    {
+      "label": "readout replay",
+      "path": "tools/validation/bay_reaches_20261229/readout_replay.py"
+    },
+    {
+      "label": "readout before",
+      "path": "tools/validation/bay_reaches_20261229/readout-before.json"
+    },
+    {
+      "label": "readout repeated",
+      "path": "tools/validation/bay_reaches_20261229/readout-repeated.json"
+    },
+    {
+      "label": "oscillator",
+      "path": "tools/validation/bay_reaches_20261229/oscillator.py"
+    },
+    {
+      "label": "point oscillation",
+      "path": "tools/validation/bay_reaches_20261229/point_oscillation.py"
+    },
+    {
+      "label": "oscillator score",
+      "path": "tools/validation/bay_reaches_20261229/oscillator_score.py"
+    },
+    {
+      "label": "staged",
+      "path": "tools/validation/bay_reaches_20261229/staged.py"
+    },
+    {
+      "label": "staged scores",
+      "path": "tools/validation/bay_reaches_20261229/staged_scores.py"
+    },
+    {
+      "label": "exchange restart",
+      "path": "tools/validation/bay_reaches_20261229/exchange_restart.py"
+    },
+    {
+      "label": "consistent start",
+      "path": "tools/validation/bay_reaches_20261229/consistent_start.py"
+    },
+    {
+      "label": "osc scores",
+      "path": "tools/validation/bay_reaches_20261229/osc-scores.csv"
+    },
+    {
+      "label": "osc pairs",
+      "path": "tools/validation/bay_reaches_20261229/osc-pairs.csv"
+    },
+    {
+      "label": "staged pairs",
+      "path": "tools/validation/bay_reaches_20261229/staged-pairs.csv"
+    },
+    {
+      "label": "staged scores",
+      "path": "tools/validation/bay_reaches_20261229/staged-scores.csv"
+    },
+    {
+      "label": "guarded pairs",
+      "path": "tools/validation/bay_reaches_20261229/guarded-pairs.csv"
+    },
+    {
+      "label": "guarded scores",
+      "path": "tools/validation/bay_reaches_20261229/guarded-scores.csv"
+    },
+    {
+      "label": "aug19 meter innovation",
+      "path": "tools/validation/bay_reaches_20261229/aug19-meter-innovation.csv"
+    },
+    {
+      "label": "nov02 meter innovation",
+      "path": "tools/validation/bay_reaches_20261229/nov02-meter-innovation.csv"
+    },
+    {
+      "label": "nov19 meter innovation",
+      "path": "tools/validation/bay_reaches_20261229/nov19-meter-innovation.csv"
+    },
+    {
+      "label": "oct03 meter innovation",
+      "path": "tools/validation/bay_reaches_20261229/oct03-meter-innovation.csv"
+    },
+    {
+      "label": "oct18 meter innovation",
+      "path": "tools/validation/bay_reaches_20261229/oct18-meter-innovation.csv"
+    },
+    {
+      "label": "sep03 meter innovation",
+      "path": "tools/validation/bay_reaches_20261229/sep03-meter-innovation.csv"
+    },
+    {
+      "label": "sep18 meter innovation",
+      "path": "tools/validation/bay_reaches_20261229/sep18-meter-innovation.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

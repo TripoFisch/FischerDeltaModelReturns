@@ -1,0 +1,152 @@
+{
+  "id": "riffle-gaps-boundary-20261229",
+  "title": "What happens when the latest hourly reading arrives late?",
+  "date": "2026-12-29",
+  "phase": "Thermal sensor reporting gaps",
+  "status": "completed",
+  "summary": "Withholding one hour removed the previous thermal pattern at every usable launch.",
+  "question": "Does the earlier rule erase a full temperature cycle because one reading has not arrived?",
+  "method": [
+    "Replay the previous launch, alternate civil and last-hour embargo controls for 96 starts per year. Reproduce their missed and false calls. Count supported incomplete launch days separately from complete dates under the raw archive. Identify all prior samples usable before each launch."
+  ],
+  "measured": [
+    "Require prior counts and point errors to match. Keep all omitted records outside verification. No extrapolation beyond the last observed launch cutoff."
+  ],
+  "results": [
+    "All earlier clock, exposure and hourly comparisons reproduced. The original calendar had 3, 2 and 5 incomplete but supported days across the 2023, 2024 and 2026 launch sets.",
+    "Removing the last hour made 94, 96 and 95 launches respectively depend on the flat estimate. The median of earlier complete days was available at all of them."
+  ],
+  "limitations": [
+    "Apply archived 2023, 2024 and 2026 weather and standard water data. Earlier studies reviewed these dates. Biological screens and observations stay at the original thermometer, no issued comparator, no 2025 or new requests, no forecast change. Known timing uncertainty makes the final reported hour an important operational issue. We never fill a verification value. Artificial gaps demonstrate sensitivity at known missing times and cannot establish how real missing data arise.",
+    "The last-hour test represents a delayed report. The remaining field cases are too few to establish performance when a sensor actually fails."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the original records and missing-hour masks."
+  ],
+  "physics": "The observed archive cannot show when an originally missing message would have arrived.",
+  "prediction": "There were fewer than ten naturally incomplete starts in every year.",
+  "decision": "Keep real and simulated reporting loss separate.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_gaps_20261229/boundary-plan.md"
+    },
+    {
+      "label": "Earlier exposure tests",
+      "path": "tools/validation/bay_riffle_hours_20261229/README.md"
+    },
+    {
+      "label": "Earlier operating scenario",
+      "path": "tools/validation/bay_riffle_target_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/main-2023.json",
+      "label": "main-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/main-2024.json",
+      "label": "main-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/main-2026.json",
+      "label": "main-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/embargo-2023.json",
+      "label": "embargo-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/embargo-2024.json",
+      "label": "embargo-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/embargo-2026.json",
+      "label": "embargo-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_source.py",
+      "label": "Earlier measurements and controls"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_gaps.py",
+      "label": "Artificial loss at issue"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_restore.py",
+      "label": "Alternative cycle estimates"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_metrics.py",
+      "label": "Temperature and warning checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/qj_run.py",
+      "label": "Reproduction of each scenario"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/choice.json",
+      "label": "Registered primary fallback"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/tests-2023.json",
+      "label": "tests-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/tests-2024.json",
+      "label": "tests-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/tests-2026.json",
+      "label": "tests-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_gaps_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

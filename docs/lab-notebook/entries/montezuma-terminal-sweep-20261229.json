@@ -1,0 +1,198 @@
+{
+  "id": "montezuma-terminal-sweep-20261229",
+  "title": "Do simultaneous supply and withdrawal bypass Tom Paine’s end cell?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "A flow-based estimate of net water passing the pump reduced average Tom Paine error by 28%. It again failed the surveyed gauge on September’s last day. A complementary mechanism changed little.",
+  "results": [
+    "Prescribed flow, local demand and net water direction agreed to 0.000001 m³/s or better. Both rules preserved the original water histories, tracer step counts and all samples away from Tom Paine. The largest local swept fraction was below 0.078 and relative terminal imbalance below 1.6 × 10⁻⁸.",
+    "Allowing net throughflow to exchange with resident water reduced registered error from 472.18 to 340.24 µS/cm over the five complete periods. Four registered periods improved. At the platform all five improved, reducing the mean from 572.82 to 337.82. The later November 19 supplement moved from 475.81 to about 449 at the registered point.",
+    "On the surveyed platform September’s last day worsened from 211.36 to 232.59 µS/cm, a 10.04% increase. The hourly comparison worsened from 212.09 to 232.99. Removing the most influential reading left an 18.81 loss. All four scale checks still showed a loss.",
+    "Tying the interaction to overlapping pump and supply rates instead reduced mean error to 467.25 µS/cm at the registered point and 571.05 at the platform. At both locations only two of five periods improved. Neither rule beat the two-of-five holding result at the main sensor.",
+    "The 233 paired regional periods averaged 433.93 µS/cm originally, 431.09 with throughflow contact and 433.82 with overlap contact. All three beat holding in 96 of 231 periods. No matched DSM2 position changed. The target itself has no matched competitor."
+  ],
+  "physics": "The paired flow limits use only the actual modeled withdrawal and terminal flux. They establish sensitivity to which water the withdrawals remove. They cannot determine whether field conditions correspond to either limit.",
+  "prediction": "The net-flow hypothesis repeats the failure of full resident mixing. Its nominal main-station result masks the loss at the surveyed location. The opposite hypothesis avoids large losses but fails the minimum count of improving periods.",
+  "decision": "Reject both as replacements. Reserve the doubled-clock and survey challenge for the earlier partial geometric exchange that met both nominal safeguards.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed both hydraulic alternatives and retained the surveyed September veto."
+    }
+  ],
+  "question": "Can the observed disagreement between source water and terminal measurements be explained by the fraction of water sliding past the intake?",
+  "method": [
+    "Use two opposite water-dependent exchange rules. Conserve the salt transfer between a junction and its first cell and compare both with the archived water and unchanged routing."
+  ],
+  "measured": [
+    "The same six windows, regional, held and individual lead scores, mass, substeps and demand checks as the conservative feedback study."
+  ],
+  "limitations": [
+    "The direction of flow is modeled. There are no concurrent pump intake samples or direct intake fractions."
+  ],
+  "reproduction": [
+    "Use the verified mzero baseline and transfer schedules from the terminal feedback trial. Run tp_sweep_flow.py CASE ARM for mnet and mopp on aug19, oct03, nov02, sep03, oct18, nov19. Finish with tp_sweep_flow.py score tp-sweep-flow aug19 oct03 nov02 sep03 oct18 nov19."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-sweep-plan.md"
+    },
+    {
+      "label": "Transfer accounting",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-feedback-plan.md"
+    },
+    {
+      "label": "Earlier three-date checks",
+      "path": "tools/validation/bay_montezuma_20261229/tp-fb-early-summary.json"
+    },
+    {
+      "label": "Existing route",
+      "path": "tools/validation/bay_montezuma_20261229/tp-disjoint-check.md"
+    },
+    {
+      "label": "tp sweep flow.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_sweep_flow.py"
+    },
+    {
+      "label": "tp disjoint.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_disjoint.py"
+    },
+    {
+      "label": "tp feedback.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_feedback.py"
+    },
+    {
+      "label": "tp pair review.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_pair_review.py"
+    },
+    {
+      "label": "tp matched.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_matched.py"
+    },
+    {
+      "label": "tp resolution.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_resolution.py"
+    },
+    {
+      "label": "tp terminal.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_terminal.py"
+    },
+    {
+      "label": "tp operator.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_operator.py"
+    },
+    {
+      "label": "aug19 mnet trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mnet-trace.json"
+    },
+    {
+      "label": "aug19 mnet allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mnet-allocation.json"
+    },
+    {
+      "label": "aug19 mopp trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mopp-trace.json"
+    },
+    {
+      "label": "aug19 mopp allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-mopp-allocation.json"
+    },
+    {
+      "label": "sep03 mnet trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mnet-trace.json"
+    },
+    {
+      "label": "sep03 mnet allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mnet-allocation.json"
+    },
+    {
+      "label": "sep03 mopp trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mopp-trace.json"
+    },
+    {
+      "label": "sep03 mopp allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-mopp-allocation.json"
+    },
+    {
+      "label": "oct03 mnet trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mnet-trace.json"
+    },
+    {
+      "label": "oct03 mnet allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mnet-allocation.json"
+    },
+    {
+      "label": "oct03 mopp trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mopp-trace.json"
+    },
+    {
+      "label": "oct03 mopp allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-mopp-allocation.json"
+    },
+    {
+      "label": "oct18 mnet trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mnet-trace.json"
+    },
+    {
+      "label": "oct18 mnet allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mnet-allocation.json"
+    },
+    {
+      "label": "oct18 mopp trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mopp-trace.json"
+    },
+    {
+      "label": "oct18 mopp allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-mopp-allocation.json"
+    },
+    {
+      "label": "nov02 mnet trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mnet-trace.json"
+    },
+    {
+      "label": "nov02 mnet allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mnet-allocation.json"
+    },
+    {
+      "label": "nov02 mopp trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mopp-trace.json"
+    },
+    {
+      "label": "nov02 mopp allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-mopp-allocation.json"
+    },
+    {
+      "label": "nov19 mnet trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mnet-trace.json"
+    },
+    {
+      "label": "nov19 mnet allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mnet-allocation.json"
+    },
+    {
+      "label": "nov19 mopp trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mopp-trace.json"
+    },
+    {
+      "label": "nov19 mopp allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-mopp-allocation.json"
+    },
+    {
+      "label": "tp sweep flow scores.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-sweep-flow-scores.json"
+    },
+    {
+      "label": "tp sweep flow summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-sweep-flow-summary.json"
+    }
+  ]
+}

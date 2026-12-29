@@ -1,0 +1,111 @@
+{
+  "id": "subframes-dual-20261229",
+  "title": "Can the compact 15-minute channel history restore the missing coastal discharge?",
+  "date": "2026-12-29",
+  "phase": "Hydraulics between archived forecast times",
+  "status": "completed",
+  "summary": "Sending a missing quarter-hour flow to sea restores the water budget, but the current can still jump sideways between triangles.",
+  "question": "Can a coarse Bay field carry the full channel clock without injecting a net source into its interior?",
+  "method": [
+    "Retain the original 15-minute channel forcing as an explicit input. Start from the time-interpolated edge transport with hourly spacing on all three grids, and four-hour spacing as a stress. Establish independent coarse frames by retaining only the matching row indices or regenerating their earlier pressure solution when missing. Reconstruct the 31 signed residuals at every intervening quarter-hour. In this budget test the endpoint transport is the prescribed discharge, so the new correction must carry the actual minus linearly blended boundary values. Keep the previous finite-precision error separate.",
+    "Construct a finite-volume graph on wet triangles. Screen for safe depth over the complete idealised tide and pressure envelope without using future water measurements. Exclude edges touching unsupported wet components. Use the prior flow convention, contact ownership and open sea. Prescribe additional inward flow on each safe edge in proportion to length times still depth. Route it over interior and open edges with a minimum-energy potential on the triangle graph. Check total sea discharge, local residuals and total impulse across every contact. A face in a closed component or a dry opening must be reported, never silently rerouted.",
+    "Compute a divergence-free constant vector transport per triangle from its three signed fluxes. Test an area-scaled conductance proportional to edge length and water depth divided by centroid separation, a uniform weighting, and a direct opening-only patch. Quantify tangential jumps, required velocities, wet support, storage, width of the basis and time on each mesh. Check the actual total pressure signal separately at withheld times."
+  ],
+  "measured": [
+    "Require the earlier release budgets at every supported contact, no disconnected or missing channels, no source through any non-channel bank, added sea residual below 10⁻⁶ m³/s, and worst local continuity residual below 10⁻⁶ m³/s. A large tangential jump or an unsupported active opening precludes promotion. This is a linear correction to known transports, distinct from a new pressure solve."
+  ],
+  "results": [
+    "All 42, 68 and 67 channel edges stayed on the connected safe subset across the original, shoreline and full meshes. The original mesh retained 9,806 of its 13,163 triangles.",
+    "The geometry-weighted and uniform graphs passed 11,532 hidden contact checks per grid at hourly spacing and 14,415 at four-hour spacing. Changing the opening alone failed local balance and the ocean discharge test.",
+    "Weighting by geometry cut the largest hourly sideways jump on the original grid from 0.706 to 0.194 m/s. With four-hour spacing this grew to 1.797 m/s. The finest grid still had a 0.096 m/s hourly jump."
+  ],
+  "limitations": [
+    "The extra vertical-mean field uses a fixed safe wet graph. It assumes the existing pressure and sea tests are adequate at endpoints. A face budget cannot establish correct interior temperature, wave response or turbulence.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records the archived forcing, solver and survey identities."
+  ],
+  "physics": "Correcting the signed volume in each element leaves the current parallel to a neighbouring face unconstrained.",
+  "prediction": "The safe subset excludes water that could cross the shallow limit. This calculation preserves a specified section budget without demonstrating trajectory accuracy.",
+  "decision": "Preserve the graph as a balance control. Reject its constant per-triangle current for tracking.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Preserve the graph as a balance control. Reject its constant per-triangle current for tracking."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_subframes_20261229/subframes-dual-plan.md"
+    },
+    {
+      "label": "Earlier moving boundary tests",
+      "path": "tools/validation/bay_crossclock_20261229/README.md"
+    },
+    {
+      "label": "Pressure and survey sources",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "DWR branch geometry and forcing",
+      "path": "tools/validation/bay_passage_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_subframes_20261229/README.md"
+    },
+    {
+      "label": "hourly.json",
+      "path": "tools/validation/bay_subframes_20261229/hourly.json"
+    },
+    {
+      "label": "budgets.json",
+      "path": "tools/validation/bay_subframes_20261229/budgets.json"
+    },
+    {
+      "label": "budgets.sha256",
+      "path": "tools/validation/bay_subframes_20261229/budgets.sha256"
+    },
+    {
+      "label": "hourly.py",
+      "path": "tools/validation/bay_subframes_20261229/hourly.py"
+    },
+    {
+      "label": "triangle_flux.py",
+      "path": "tools/validation/bay_subframes_20261229/triangle_flux.py"
+    },
+    {
+      "label": "budgets.py",
+      "path": "tools/validation/bay_subframes_20261229/budgets.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_subframes_20261229/quickcheck.py"
+    },
+    {
+      "label": "Private research archive identity",
+      "path": "tools/validation/bay_subframes_20261229/bundle.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_subframes_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_subframes_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_subframes_20261229/checks.txt"
+    }
+  ]
+}

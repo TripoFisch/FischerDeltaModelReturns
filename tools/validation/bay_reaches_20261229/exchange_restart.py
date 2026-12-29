@@ -22,6 +22,8 @@ def derive(c, st, d, points, cells, west):
     with (
         patch.object(admit, "history", lambda _: (st, None)),
         patch.object(water_weights, "SCR", d),
+        # Intermediate calibration diagnostics must stay inside this isolated start.
+        patch.object(__import__("region_review"), "HERE", d),
         patch.object(admit, "SCR", d),
         patch.object(passage, "pack", keep),
     ):
