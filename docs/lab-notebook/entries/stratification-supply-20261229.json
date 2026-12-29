@@ -1,0 +1,148 @@
+{
+  "id": "stratification-supply-20261229",
+  "title": "Can a physically finite supply keep the embedded profile from becoming too salty?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Bounding the vertical range by the local salt supply improved both reversal directions and velocity error in all five supported second fortnights.",
+  "question": "Can we retain the improved velocity and reduce the excessive internal contrast at Van Sickle?",
+  "method": [
+    "Continue the coupled linear correction with median pressure and 60-second steps. Compare the open profile to two physical alternatives. Bound the anomaly to the range of the two incoming concentrations while preserving its sum, or apply exponential renewal of each layer by water from its incoming end over half the distance between the stations. Remove the common imported concentration after explicitly balancing incoming and outgoing fluxes, keeping only the anomaly. Test a whole-distance sensitivity.",
+    "Compare a bounded upstream history with the instantaneous range limit using a trailing 25-hour minimum and maximum of both adjacent gauges including the present. Keep all gaps and earlier scoring masks. Compare a 24-cell version of the finite renewal and range limits. Preserve axis reversal, homogeneous tracer, bed drag, profile sampling and the previous checks.",
+    "Report the RMS error in vertical difference and currents, both direction timings, opposing counts, supports, limits and conservation diagnostics. CM31 has no named upper reference. Compare the magnitude of the simulated difference to availability, without assigning a sensor."
+  ],
+  "measured": [
+    "A credible transfer must keep the improvement in all three CM24 second halves, avoid worsening both turns at other sites and remain stable with refinement. Keep unsupported chemistry explicit. These are sensitivities after looking at the same windows."
+  ],
+  "results": [
+    "At Bay Point the 12-cell bound reduced current error from 5.70 to 5.29 cm/s and vertical salt error from 2,821 to 2,321 µS/cm. Flood and ebb errors fell from 9.93 and 6.40 minutes to 8.85 and 5.55. The 24-cell check retained the improvement.",
+    "At Van Sickle current error fell from 4.53 to 3.64 cm/s. Summer simulated difference fell from 10,067 to 1,521 µS/cm relative to the open profile. No verified upper height exists there. Correct opposing detections increased from 15 to 38 of 74, with false alarms rising from 2 to 11.",
+    "All 522 eligible layer turns were matched. Both partial Toland cases had lower current error but higher vertical error. January salt error rose from 41 to 163 µS/cm."
+  ],
+  "limitations": [
+    "The adjacent end members are gauges, not absolute extremal salt bounds. Older and lateral water may come from outside this span. Renewal represents export of anomalies without evolving the section-mean salt budget.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Scaling the anomalies about the same mean controls accumulation without changing total salt. The two end gauges cannot represent every parcel or side-channel source.",
+  "prediction": "Useful conditional improvements survive refinement. False alarms and Toland chemistry prevent a broad validation claim.",
+  "decision": "Keep this bounded method as a candidate for future reach-scale tests only.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep this bounded method as a candidate for future reach-scale tests only."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_stratification_20261229/stratification-supply-plan.md"
+    },
+    {
+      "label": "Earlier signed mixing result",
+      "path": "tools/validation/bay_bed_density_20261229/overturn.json"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "First network transport attempt",
+      "path": "tools/validation/bay_cadence_20261229/strain.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "section.py",
+      "path": "tools/validation/bay_stratification_20261229/section.py"
+    },
+    {
+      "label": "section.json",
+      "path": "tools/validation/bay_stratification_20261229/section.json"
+    },
+    {
+      "label": "section.sha256",
+      "path": "tools/validation/bay_stratification_20261229/section.sha256"
+    },
+    {
+      "label": "column_run.py",
+      "path": "tools/validation/bay_stratification_20261229/column_run.py"
+    },
+    {
+      "label": "column-run.json",
+      "path": "tools/validation/bay_stratification_20261229/column-run.json"
+    },
+    {
+      "label": "column-run.sha256",
+      "path": "tools/validation/bay_stratification_20261229/column-run.sha256"
+    },
+    {
+      "label": "profile.py",
+      "path": "tools/validation/bay_stratification_20261229/profile.py"
+    },
+    {
+      "label": "stack.cpp.txt",
+      "path": "tools/validation/bay_stratification_20261229/stack.cpp.txt"
+    },
+    {
+      "label": "feedback.py",
+      "path": "tools/validation/bay_stratification_20261229/feedback.py"
+    },
+    {
+      "label": "feedback.cpp.txt",
+      "path": "tools/validation/bay_stratification_20261229/feedback.cpp.txt"
+    },
+    {
+      "label": "feedback.json",
+      "path": "tools/validation/bay_stratification_20261229/feedback.json"
+    },
+    {
+      "label": "feedback.sha256",
+      "path": "tools/validation/bay_stratification_20261229/feedback.sha256"
+    },
+    {
+      "label": "supply.py",
+      "path": "tools/validation/bay_stratification_20261229/supply.py"
+    },
+    {
+      "label": "supply.cpp.txt",
+      "path": "tools/validation/bay_stratification_20261229/supply.cpp.txt"
+    },
+    {
+      "label": "All fourteen lead days, cumulative scores and support",
+      "path": "tools/validation/bay_stratification_20261229/supply.json"
+    },
+    {
+      "label": "supply.sha256",
+      "path": "tools/validation/bay_stratification_20261229/supply.sha256"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_stratification_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_stratification_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_stratification_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_stratification_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913"
+}

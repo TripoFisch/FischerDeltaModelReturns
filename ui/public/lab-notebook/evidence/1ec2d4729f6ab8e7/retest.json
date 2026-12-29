@@ -1,0 +1,2639 @@
+{
+  "cases": {
+    "2022-01-CM24": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1168,
+          "rms": {
+            "split": 0.04215031221886868,
+            "local": 0.04048364787957022,
+            "lag": 0.04057593247053418,
+            "slow": 0.04221813469993651,
+            "regional": 0.043493390088698645,
+            "remote_local": 0.043493390088698645,
+            "neutral": 0.042255209400913
+          },
+          "opposite": {
+            "observed": 26,
+            "split": 1,
+            "local": 3,
+            "lag": 3,
+            "slow": 3,
+            "regional": 3,
+            "remote_local": 3,
+            "neutral": 1
+          },
+          "timing": {
+            "flood": {
+              "observed": 52,
+              "matched": {
+                "split": 52,
+                "local": 52,
+                "lag": 52,
+                "slow": 52,
+                "regional": 52,
+                "remote_local": 52,
+                "neutral": 52
+              },
+              "predicted": {
+                "split": 52,
+                "local": 52,
+                "lag": 52,
+                "slow": 52,
+                "regional": 52,
+                "remote_local": 52,
+                "neutral": 52
+              },
+              "common": 52,
+              "mae": {
+                "split": 3.67222436137784,
+                "local": 3.3714436599268365,
+                "lag": 3.404104629030021,
+                "slow": 3.5479197500703425,
+                "regional": 4.010722505716751,
+                "remote_local": 4.010722505716751,
+                "neutral": 3.709115648427262
+              }
+            },
+            "ebb": {
+              "observed": 49,
+              "matched": {
+                "split": 48,
+                "local": 48,
+                "lag": 48,
+                "slow": 48,
+                "regional": 48,
+                "remote_local": 48,
+                "neutral": 48
+              },
+              "predicted": {
+                "split": 48,
+                "local": 48,
+                "lag": 48,
+                "slow": 48,
+                "regional": 48,
+                "remote_local": 48,
+                "neutral": 48
+              },
+              "common": 48,
+              "mae": {
+                "split": 7.450820271624252,
+                "local": 6.451063519654174,
+                "lag": 6.436558053673555,
+                "slow": 6.89145205092306,
+                "regional": 6.815506747613351,
+                "remote_local": 6.815506747613351,
+                "neutral": 7.450820271624252
+              }
+            }
+          },
+          "correct": {
+            "split": 1,
+            "local": 3,
+            "lag": 3,
+            "slow": 2,
+            "regional": 1,
+            "remote_local": 1,
+            "neutral": 1
+          },
+          "slack": {
+            "split": 0.003400017322583372,
+            "local": 0.006276441727882238,
+            "lag": 0.006184245030889681,
+            "slow": 0.005987681523007566,
+            "regional": 0.008183916616809289,
+            "remote_local": 0.008183916616809289,
+            "neutral": 0.0032555510574372427,
+            "observed": 0.04370198628511914
+          },
+          "means": {
+            "split": 2.3927949001299655,
+            "local": 106.1448457890838,
+            "lag": 112.57158626647482,
+            "slow": 113.46022964014446,
+            "regional": 219.90323551251828,
+            "remote_local": 219.90323551251828,
+            "neutral": 0.0,
+            "observed": 1040.3758561643835
+          },
+          "salt_rms": {
+            "split": 2112.7705316959687,
+            "local": 1987.3011202572777,
+            "lag": 1991.3873819704831,
+            "slow": 2043.1036560029977,
+            "regional": 2061.358356349464,
+            "remote_local": 2061.358356349464,
+            "neutral": 2117.5465681589903
+          },
+          "salt_std": {
+            "split": 10.037422889891717,
+            "local": 273.79413384578834,
+            "lag": 292.1915605293276,
+            "slow": 190.8467374869361,
+            "regional": 238.03980289825822,
+            "remote_local": 238.03980289825822,
+            "neutral": 0.0,
+            "observed": 1844.348542502784
+          },
+          "prior_error": 1844.348542502784,
+          "centered": {
+            "local": {
+              "correlation": 0.39606825852466815,
+              "rms": 1754.0177199301547,
+              "unexplained": 1844.348542502784
+            },
+            "lag": {
+              "correlation": 0.35460412779755807,
+              "rms": 1762.0451020988262,
+              "unexplained": 1844.348542502784
+            },
+            "slow": {
+              "correlation": 0.17464244114808095,
+              "rms": 1820.7415990408945,
+              "unexplained": 1844.348542502784
+            },
+            "regional": {
+              "correlation": -0.13408980812645763,
+              "rms": 1891.0375332214917,
+              "unexplained": 1844.348542502784
+            },
+            "split": {
+              "correlation": 0.4140933628670713,
+              "rms": 1840.2147929335194,
+              "unexplained": 1844.348542502784
+            },
+            "remote_local": {
+              "correlation": -0.13408980812645763,
+              "rms": 1891.0375332214917,
+              "unexplained": 1844.348542502784
+            }
+          }
+        },
+        {
+          "n": 1236,
+          "rms": {
+            "split": 0.06327250256455776,
+            "local": 0.05893649753814667,
+            "lag": 0.059114296009731546,
+            "slow": 0.060170945728524924,
+            "regional": 0.0621777550047825,
+            "remote_local": 0.0621777550047825,
+            "neutral": 0.06350495880376163
+          },
+          "opposite": {
+            "observed": 60,
+            "split": 2,
+            "local": 3,
+            "lag": 3,
+            "slow": 3,
+            "regional": 2,
+            "remote_local": 2,
+            "neutral": 1
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 11.1491486661964,
+                "local": 10.287847977959448,
+                "lag": 10.47368661093491,
+                "slow": 10.520531774050108,
+                "regional": 11.188372364129734,
+                "remote_local": 11.188372364129734,
+                "neutral": 11.273158688305152
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 9.959964077091879,
+                "local": 8.814680270022816,
+                "lag": 8.812578975395471,
+                "slow": 9.37276290419201,
+                "regional": 9.735797373370993,
+                "remote_local": 9.735797373370993,
+                "neutral": 9.959964077091879
+              }
+            }
+          },
+          "correct": {
+            "split": 2,
+            "local": 3,
+            "lag": 3,
+            "slow": 3,
+            "regional": 2,
+            "remote_local": 2,
+            "neutral": 1
+          },
+          "slack": {
+            "split": 0.009059395323904406,
+            "local": 0.015492709719278559,
+            "lag": 0.014995810032770365,
+            "slow": 0.014054441169710443,
+            "regional": 0.010129174601812589,
+            "remote_local": 0.010129174601812589,
+            "neutral": 0.008690802053038125,
+            "observed": 0.07583408311864118
+          },
+          "means": {
+            "split": 7.607643229968207,
+            "local": 439.26131479791104,
+            "lag": 435.020136987636,
+            "slow": 576.7853414389708,
+            "regional": 296.73736920097195,
+            "remote_local": 296.73736920097195,
+            "neutral": 0.0,
+            "observed": 2887.499190938511
+          },
+          "salt_rms": {
+            "split": 3427.1336114211367,
+            "local": 3053.9578712481025,
+            "lag": 3069.9685304909162,
+            "slow": 3010.501523547487,
+            "regional": 3205.557632847716,
+            "remote_local": 3205.557632847716,
+            "neutral": 3437.3036067463486
+          },
+          "salt_std": {
+            "split": 18.60424766611446,
+            "local": 485.1769709491149,
+            "lag": 494.4443731528687,
+            "slow": 789.3712604674179,
+            "regional": 368.5347228049858,
+            "remote_local": 368.5347228049858,
+            "neutral": 0.0,
+            "observed": 1864.780015787626
+          },
+          "prior_error": 2624.7417246555883,
+          "centered": {
+            "local": {
+              "correlation": 0.2100093534420829,
+              "rms": 1825.5930491730091,
+              "unexplained": 1864.780015787626
+            },
+            "lag": {
+              "correlation": 0.16909779618350254,
+              "rms": 1846.6329543622837,
+              "unexplained": 1864.780015787626
+            },
+            "slow": {
+              "correlation": 0.12798559946657243,
+              "rms": 1929.6945170188872,
+              "unexplained": 1864.780015787626
+            },
+            "regional": {
+              "correlation": 0.03613708769636152,
+              "rms": 1887.7375136748853,
+              "unexplained": 1864.780015787626
+            },
+            "split": {
+              "correlation": 0.37876935819232554,
+              "rms": 1857.8130863920014,
+              "unexplained": 1864.780015787626
+            },
+            "remote_local": {
+              "correlation": 0.03613708769636152,
+              "rms": 1887.7375136748853,
+              "unexplained": 1864.780015787626
+            }
+          }
+        }
+      ],
+      "stats": {
+        "split": {
+          "starts": 25,
+          "overturns": 1163,
+          "limited": 0
+        },
+        "local": {
+          "mean_speed": 6.245004513516506e-17,
+          "mean_salt": 3.600083194517841e-13,
+          "limited": 0,
+          "steps": 35685,
+          "max_half_residual": 6.678685382510707e-17,
+          "mean_abs_energy": 0.000592947062654813,
+          "net_abs": 0.0,
+          "range_limiter": 487,
+          "signed_energy": -0.0005914717239276318
+        },
+        "lag": {
+          "mean_speed": 6.938893903907228e-17,
+          "mean_salt": 4.168517383125921e-13,
+          "limited": 0,
+          "steps": 35685,
+          "max_half_residual": 6.071532165918825e-17,
+          "mean_abs_energy": 0.0005954431803846472,
+          "net_abs": 0.0,
+          "range_limiter": 491,
+          "signed_energy": -0.0005940591261194538
+        },
+        "slow": {
+          "mean_speed": 6.938893903907228e-17,
+          "mean_salt": 6.063298011819521e-13,
+          "limited": 128,
+          "steps": 35685,
+          "max_half_residual": 7.37257477290143e-17,
+          "mean_abs_energy": 0.0005997248028746353,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.000598459846171301
+        },
+        "regional": {
+          "mean_speed": 6.707597440443654e-17,
+          "mean_salt": 2.0842586915629605e-13,
+          "limited": 0,
+          "steps": 35685,
+          "max_half_residual": 6.461844948013606e-17,
+          "mean_abs_energy": 0.0006038608368612394,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.000603016528303352
+        },
+        "remote_local": {
+          "mean_speed": 6.707597440443654e-17,
+          "mean_salt": 2.0842586915629605e-13,
+          "limited": 0,
+          "steps": 35685,
+          "max_half_residual": 6.461844948013606e-17,
+          "mean_abs_energy": 0.0006038608368612394,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.000603016528303352
+        },
+        "neutral": {
+          "starts": 25,
+          "overturns": 0,
+          "limited": 0
+        }
+      },
+      "prior_mean": 1040.3758561643835
+    },
+    "2022-08-CM24": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1236,
+          "rms": {
+            "split": 0.05489996279409047,
+            "local": 0.052378554155574436,
+            "lag": 0.0526763775295632,
+            "slow": 0.0524771862341687,
+            "regional": 0.053698339379548966,
+            "remote_local": 0.053698339379548966,
+            "neutral": 0.05513968881845536
+          },
+          "opposite": {
+            "observed": 39,
+            "split": 8,
+            "local": 14,
+            "lag": 13,
+            "slow": 14,
+            "regional": 11,
+            "remote_local": 11,
+            "neutral": 8
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 9.332693339842889,
+                "local": 8.312744142004737,
+                "lag": 8.53910439978871,
+                "slow": 8.067304926820928,
+                "regional": 8.891267098072502,
+                "remote_local": 8.891267098072502,
+                "neutral": 9.470924974522656
+              }
+            },
+            "ebb": {
+              "observed": 52,
+              "matched": {
+                "split": 52,
+                "local": 52,
+                "lag": 52,
+                "slow": 52,
+                "regional": 52,
+                "remote_local": 52,
+                "neutral": 52
+              },
+              "predicted": {
+                "split": 52,
+                "local": 52,
+                "lag": 52,
+                "slow": 52,
+                "regional": 52,
+                "remote_local": 52,
+                "neutral": 52
+              },
+              "common": 52,
+              "mae": {
+                "split": 3.816468131226989,
+                "local": 2.9724577522764983,
+                "lag": 2.9483768731498947,
+                "slow": 3.1348980120025,
+                "regional": 3.402454036861085,
+                "remote_local": 3.402454036861085,
+                "neutral": 3.81646813151355
+              }
+            }
+          },
+          "correct": {
+            "split": 8,
+            "local": 14,
+            "lag": 13,
+            "slow": 14,
+            "regional": 11,
+            "remote_local": 11,
+            "neutral": 8
+          },
+          "slack": {
+            "split": 0.01337429888203977,
+            "local": 0.020798935289405577,
+            "lag": 0.01976139755845235,
+            "slow": 0.021537415115254914,
+            "regional": 0.016617668833399525,
+            "remote_local": 0.016617668833399525,
+            "neutral": 0.01276645732053634,
+            "observed": 0.07372090851033039
+          },
+          "means": {
+            "split": 8.228840530645831,
+            "local": 688.6491394600447,
+            "lag": 673.6130570483301,
+            "slow": 935.0767350679141,
+            "regional": 595.1918729786727,
+            "remote_local": 595.1918729786727,
+            "neutral": 0.0,
+            "observed": 2611.1569579288025
+          },
+          "salt_rms": {
+            "split": 2940.508574085534,
+            "local": 2365.8467937305486,
+            "lag": 2386.886049541318,
+            "slow": 2343.350682893514,
+            "regional": 2503.0304129514466,
+            "remote_local": 2503.0304129514466,
+            "neutral": 2951.5250158339927
+          },
+          "salt_std": {
+            "split": 19.996190246798687,
+            "local": 636.8846296222616,
+            "lag": 634.8522365327981,
+            "slow": 989.5992219931439,
+            "regional": 649.9658394315035,
+            "remote_local": 649.9658394315035,
+            "neutral": 0.0,
+            "observed": 1375.9939171936235
+          },
+          "prior_error": 1375.9939171936235,
+          "centered": {
+            "local": {
+              "correlation": 0.22695660145516997,
+              "rms": 1378.8381846074667,
+              "unexplained": 1375.9939171936235
+            },
+            "lag": {
+              "correlation": 0.20219039441301906,
+              "rms": 1393.9686673866956,
+              "unexplained": 1375.9939171936235
+            },
+            "slow": {
+              "correlation": 0.06999369140097793,
+              "rms": 1637.695792738106,
+              "unexplained": 1375.9939171936235
+            },
+            "regional": {
+              "correlation": 0.06416333156396997,
+              "rms": 1483.5922702757337,
+              "unexplained": 1375.9939171936235
+            },
+            "split": {
+              "correlation": 0.4071145576886999,
+              "rms": 1367.9751057415585,
+              "unexplained": 1375.9939171936235
+            },
+            "remote_local": {
+              "correlation": 0.06416333156396997,
+              "rms": 1483.5922702757337,
+              "unexplained": 1375.9939171936235
+            }
+          }
+        },
+        {
+          "n": 1273,
+          "rms": {
+            "split": 0.05366382003275582,
+            "local": 0.05028238216182105,
+            "lag": 0.050530417829988405,
+            "slow": 0.050266501011857326,
+            "regional": 0.05190533552992067,
+            "remote_local": 0.05190533552992067,
+            "neutral": 0.053992927426061085
+          },
+          "opposite": {
+            "observed": 52,
+            "split": 9,
+            "local": 13,
+            "lag": 13,
+            "slow": 14,
+            "regional": 11,
+            "remote_local": 11,
+            "neutral": 8
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 10.539426291361451,
+                "local": 9.150078667258775,
+                "lag": 9.370250801176384,
+                "slow": 8.736911868193635,
+                "regional": 9.743705201480124,
+                "remote_local": 9.743705201480124,
+                "neutral": 10.752733630921554
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 4.820159682452127,
+                "local": 4.071790179513671,
+                "lag": 4.069480811970101,
+                "slow": 4.350626406501289,
+                "regional": 4.517000250380348,
+                "remote_local": 4.517000250380348,
+                "neutral": 4.821046607154939
+              }
+            }
+          },
+          "correct": {
+            "split": 9,
+            "local": 13,
+            "lag": 13,
+            "slow": 14,
+            "regional": 11,
+            "remote_local": 11,
+            "neutral": 8
+          },
+          "slack": {
+            "split": 0.014175635326440209,
+            "local": 0.02142770184367834,
+            "lag": 0.02057800838829784,
+            "slow": 0.022593157585030166,
+            "regional": 0.017811479856525776,
+            "remote_local": 0.017811479856525776,
+            "neutral": 0.013445812590207936,
+            "observed": 0.0662377856575764
+          },
+          "means": {
+            "split": 8.790240361849364,
+            "local": 638.0834074708168,
+            "lag": 630.2461999579266,
+            "slow": 1091.4161857607496,
+            "regional": 644.8164320639586,
+            "remote_local": 644.8164320639586,
+            "neutral": 0.0,
+            "observed": 2244.6975648075413
+          },
+          "salt_rms": {
+            "split": 2624.2875393285076,
+            "local": 2093.4264517243423,
+            "lag": 2107.67112972086,
+            "slow": 2142.0552384139028,
+            "regional": 2237.59947185629,
+            "remote_local": 2237.59947185629,
+            "neutral": 2636.008313184898
+          },
+          "salt_std": {
+            "split": 22.46668407366176,
+            "local": 563.7944024661452,
+            "lag": 567.2232659879865,
+            "slow": 1075.0740336854926,
+            "regional": 652.0898476717331,
+            "remote_local": 652.0898476717331,
+            "neutral": 0.0,
+            "observed": 1381.981428864724
+          },
+          "prior_error": 1429.743038637988,
+          "centered": {
+            "local": {
+              "correlation": 0.27370190715370746,
+              "rms": 1342.0973355999101,
+              "unexplained": 1381.981428864724
+            },
+            "lag": {
+              "correlation": 0.2524521947584246,
+              "rms": 1354.92596904555,
+              "unexplained": 1381.981428864724
+            },
+            "slow": {
+              "correlation": -0.06484541365451976,
+              "rms": 1805.0880048242448,
+              "unexplained": 1381.981428864724
+            },
+            "regional": {
+              "correlation": -0.06221754184727087,
+              "rms": 1564.3630517059207,
+              "unexplained": 1381.981428864724
+            },
+            "split": {
+              "correlation": 0.36674664798081263,
+              "rms": 1373.90084269753,
+              "unexplained": 1381.981428864724
+            },
+            "remote_local": {
+              "correlation": -0.06221754184727087,
+              "rms": 1564.3630517059207,
+              "unexplained": 1381.981428864724
+            }
+          }
+        }
+      ],
+      "stats": {
+        "split": {
+          "starts": 23,
+          "overturns": 1199,
+          "limited": 0
+        },
+        "local": {
+          "mean_speed": 7.864079757761526e-17,
+          "mean_salt": 4.168517383125921e-13,
+          "limited": 0,
+          "steps": 37290,
+          "max_half_residual": 7.589415207398531e-17,
+          "mean_abs_energy": 0.000571080195621431,
+          "net_abs": 0.0,
+          "range_limiter": 108,
+          "signed_energy": -0.0005683438755093274
+        },
+        "lag": {
+          "mean_speed": 7.806255641895632e-17,
+          "mean_salt": 3.600083194517841e-13,
+          "limited": 0,
+          "steps": 37290,
+          "max_half_residual": 6.613633252161577e-17,
+          "mean_abs_energy": 0.0005730579669288896,
+          "net_abs": 0.0,
+          "range_limiter": 97,
+          "signed_energy": -0.0005705199530893349
+        },
+        "slow": {
+          "mean_speed": 6.360652745248292e-17,
+          "mean_salt": 6.821210263296962e-13,
+          "limited": 0,
+          "steps": 37290,
+          "max_half_residual": 6.201636426617085e-17,
+          "mean_abs_energy": 0.000582649381433914,
+          "net_abs": 0.0,
+          "range_limiter": 575,
+          "signed_energy": -0.0005799052337467906
+        },
+        "regional": {
+          "mean_speed": 6.129356281784719e-17,
+          "mean_salt": 4.3579954459952813e-13,
+          "limited": 0,
+          "steps": 37290,
+          "max_half_residual": 5.724587470723463e-17,
+          "mean_abs_energy": 0.0005878200503118711,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.0005861387496588447
+        },
+        "remote_local": {
+          "mean_speed": 6.129356281784719e-17,
+          "mean_salt": 4.3579954459952813e-13,
+          "limited": 0,
+          "steps": 37290,
+          "max_half_residual": 5.724587470723463e-17,
+          "mean_abs_energy": 0.0005878200503118711,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.0005861387496588447
+        },
+        "neutral": {
+          "starts": 23,
+          "overturns": 0,
+          "limited": 0
+        }
+      },
+      "prior_mean": 2611.1569579288025
+    },
+    "2021-08-CM24": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1302,
+          "rms": {
+            "split": 0.05182830863198061,
+            "local": 0.04677689112686936,
+            "lag": 0.046935261978600346,
+            "slow": 0.04697386244786951,
+            "regional": 0.049282404439402,
+            "remote_local": 0.04928588250153413,
+            "neutral": 0.052099121379091576
+          },
+          "opposite": {
+            "observed": 46,
+            "split": 5,
+            "local": 10,
+            "lag": 10,
+            "slow": 12,
+            "regional": 8,
+            "remote_local": 8,
+            "neutral": 4
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 9.316882618392507,
+                "local": 7.506780866602504,
+                "lag": 7.684124051006855,
+                "slow": 7.227921808690384,
+                "regional": 8.374667600073197,
+                "remote_local": 8.390505821064666,
+                "neutral": 9.496451080190363
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 4.30981342466893,
+                "local": 3.9735826809235193,
+                "lag": 3.9931458483139672,
+                "slow": 4.236685629244204,
+                "regional": 4.39709895407712,
+                "remote_local": 4.394186576897347,
+                "neutral": 4.309813422875272
+              }
+            }
+          },
+          "correct": {
+            "split": 5,
+            "local": 10,
+            "lag": 10,
+            "slow": 12,
+            "regional": 8,
+            "remote_local": 8,
+            "neutral": 4
+          },
+          "slack": {
+            "split": 0.010264072040879736,
+            "local": 0.018633899198044254,
+            "lag": 0.018171072982008835,
+            "slow": 0.017271814232096797,
+            "regional": 0.012569428612859007,
+            "remote_local": 0.012584226842064854,
+            "neutral": 0.00967563968025071,
+            "observed": 0.050715534623384136
+          },
+          "means": {
+            "split": 9.401334949635947,
+            "local": 894.8741099889198,
+            "lag": 901.3261103148728,
+            "slow": 1333.1378737598602,
+            "regional": 935.2775302461278,
+            "remote_local": 889.6812216046972,
+            "neutral": 0.0,
+            "observed": 2564.285714285714
+          },
+          "salt_rms": {
+            "split": 2910.2887070404768,
+            "local": 2219.115028216497,
+            "lag": 2229.0036360286326,
+            "slow": 2220.2027732899105,
+            "regional": 2439.710336146369,
+            "remote_local": 2447.1022733328455,
+            "neutral": 2922.3238969226777
+          },
+          "salt_std": {
+            "split": 22.317031013318505,
+            "local": 744.5575433706831,
+            "lag": 757.0536321059972,
+            "slow": 1091.1353928171184,
+            "regional": 971.9716447854307,
+            "remote_local": 886.0509325268397,
+            "neutral": 0.0,
+            "observed": 1401.5761606261538
+          },
+          "prior_error": 1401.5761606261538,
+          "centered": {
+            "local": {
+              "correlation": 0.1826667464740128,
+              "rms": 1462.0316015379108,
+              "unexplained": 1401.5761606261538
+            },
+            "lag": {
+              "correlation": 0.15763516997703939,
+              "rms": 1484.2582541424547,
+              "unexplained": 1401.5761606261538
+            },
+            "slow": {
+              "correlation": -0.08454246651381181,
+              "rms": 1847.5863577361504,
+              "unexplained": 1401.5761606261538
+            },
+            "regional": {
+              "correlation": -0.1429114193377303,
+              "rms": 1816.1824965106005,
+              "unexplained": 1401.5761606261538
+            },
+            "split": {
+              "correlation": 0.3607468893711008,
+              "rms": 1393.68079794185,
+              "unexplained": 1401.5761606261538
+            },
+            "remote_local": {
+              "correlation": -0.17494105159103635,
+              "rms": 1784.3792560000613,
+              "unexplained": 1401.5761606261538
+            }
+          }
+        },
+        {
+          "n": 1105,
+          "rms": {
+            "split": 0.05419321769868619,
+            "local": 0.04952333010765303,
+            "lag": 0.049702183894793,
+            "slow": 0.04964744052128095,
+            "regional": 0.05121984883617711,
+            "remote_local": 0.05121984883617711,
+            "neutral": 0.05439322729504596
+          },
+          "opposite": {
+            "observed": 32,
+            "split": 3,
+            "local": 6,
+            "lag": 6,
+            "slow": 8,
+            "regional": 4,
+            "remote_local": 4,
+            "neutral": 3
+          },
+          "timing": {
+            "flood": {
+              "observed": 44,
+              "matched": {
+                "split": 44,
+                "local": 44,
+                "lag": 44,
+                "slow": 44,
+                "regional": 44,
+                "remote_local": 44,
+                "neutral": 44
+              },
+              "predicted": {
+                "split": 44,
+                "local": 44,
+                "lag": 44,
+                "slow": 44,
+                "regional": 44,
+                "remote_local": 44,
+                "neutral": 44
+              },
+              "common": 44,
+              "mae": {
+                "split": 7.699681311761114,
+                "local": 6.704494912007993,
+                "lag": 6.853722135536373,
+                "slow": 6.66733507735824,
+                "regional": 7.1181418331847945,
+                "remote_local": 7.1181418331847945,
+                "neutral": 7.806219759481874
+              }
+            },
+            "ebb": {
+              "observed": 46,
+              "matched": {
+                "split": 46,
+                "local": 46,
+                "lag": 46,
+                "slow": 46,
+                "regional": 46,
+                "remote_local": 46,
+                "neutral": 46
+              },
+              "predicted": {
+                "split": 46,
+                "local": 46,
+                "lag": 46,
+                "slow": 46,
+                "regional": 46,
+                "remote_local": 46,
+                "neutral": 46
+              },
+              "common": 46,
+              "mae": {
+                "split": 4.092107942651795,
+                "local": 3.4649092837682236,
+                "lag": 3.449670448575331,
+                "slow": 3.8814915963651044,
+                "regional": 3.9346686359494925,
+                "remote_local": 3.9346686359494925,
+                "neutral": 4.092107942651795
+              }
+            }
+          },
+          "correct": {
+            "split": 3,
+            "local": 6,
+            "lag": 6,
+            "slow": 7,
+            "regional": 4,
+            "remote_local": 4,
+            "neutral": 3
+          },
+          "slack": {
+            "split": 0.012584924055665785,
+            "local": 0.021572017564241416,
+            "lag": 0.02081691605913608,
+            "slow": 0.02046611156142676,
+            "regional": 0.016597836614426566,
+            "remote_local": 0.016597836614426566,
+            "neutral": 0.012006383144473814,
+            "observed": 0.0693865141794604
+          },
+          "means": {
+            "split": 7.166484628995583,
+            "local": 852.3293528502833,
+            "lag": 855.0293175991346,
+            "slow": 1349.1905235599925,
+            "regional": 816.5746793553617,
+            "remote_local": 816.5746793553617,
+            "neutral": 0.0,
+            "observed": 2096.289592760181
+          },
+          "salt_rms": {
+            "split": 2411.1771980455555,
+            "local": 1815.5931840509168,
+            "lag": 1828.7379171316106,
+            "slow": 1860.863659253388,
+            "regional": 1915.1311777267224,
+            "remote_local": 1915.1311777267224,
+            "neutral": 2421.5585273450374
+          },
+          "salt_std": {
+            "split": 18.04375545545637,
+            "local": 614.5710452919387,
+            "lag": 627.6961417435812,
+            "slow": 1070.8855808493051,
+            "regional": 651.240087118253,
+            "remote_local": 651.240087118253,
+            "neutral": 0.0,
+            "observed": 1212.2358040591032
+          },
+          "prior_error": 1299.4368066226855,
+          "centered": {
+            "local": {
+              "correlation": 0.06595370469267141,
+              "rms": 1322.475531529962,
+              "unexplained": 1212.2358040591032
+            },
+            "lag": {
+              "correlation": 0.039401729533040664,
+              "rms": 1342.9651145364815,
+              "unexplained": 1212.2358040591032
+            },
+            "slow": {
+              "correlation": -0.11105860192535577,
+              "rms": 1704.3052951657812,
+              "unexplained": 1212.2358040591032
+            },
+            "regional": {
+              "correlation": -0.08640619454386383,
+              "rms": 1424.800746880152,
+              "unexplained": 1212.2358040591032
+            },
+            "split": {
+              "correlation": 0.4686333349530495,
+              "rms": 1203.8854262126072,
+              "unexplained": 1212.2358040591032
+            },
+            "remote_local": {
+              "correlation": -0.08640619454386383,
+              "rms": 1424.800746880152,
+              "unexplained": 1212.2358040591032
+            }
+          }
+        }
+      ],
+      "stats": {
+        "split": {
+          "starts": 16,
+          "overturns": 1099,
+          "limited": 0
+        },
+        "local": {
+          "mean_speed": 5.3198186596622086e-17,
+          "mean_salt": 4.547473508864641e-13,
+          "limited": 0,
+          "steps": 35865,
+          "max_half_residual": 5.5077470362263625e-17,
+          "mean_abs_energy": 0.0005761138128813432,
+          "net_abs": 0.0,
+          "range_limiter": 113,
+          "signed_energy": -0.000573219698769602
+        },
+        "lag": {
+          "mean_speed": 5.782411586589357e-17,
+          "mean_salt": 4.926429634603361e-13,
+          "limited": 0,
+          "steps": 35865,
+          "max_half_residual": 5.767955557622884e-17,
+          "mean_abs_energy": 0.0005779940143742882,
+          "net_abs": 0.0,
+          "range_limiter": 126,
+          "signed_energy": -0.0005752388514260965
+        },
+        "slow": {
+          "mean_speed": 5.782411586589357e-17,
+          "mean_salt": 5.873819948950162e-13,
+          "limited": 0,
+          "steps": 35865,
+          "max_half_residual": 7.28583859910259e-17,
+          "mean_abs_energy": 0.0005802449047721892,
+          "net_abs": 0.0,
+          "range_limiter": 169,
+          "signed_energy": -0.0005771360152869548
+        },
+        "regional": {
+          "mean_speed": 5.146346312064528e-17,
+          "mean_salt": 4.547473508864641e-13,
+          "limited": 0,
+          "steps": 35865,
+          "max_half_residual": 6.071532165918825e-17,
+          "mean_abs_energy": 0.0005865787183557839,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.0005846405434023038
+        },
+        "remote_local": {
+          "mean_speed": 5.146346312064528e-17,
+          "mean_salt": 4.168517383125921e-13,
+          "limited": 0,
+          "steps": 35865,
+          "max_half_residual": 6.071532165918825e-17,
+          "mean_abs_energy": 0.0005868352350666587,
+          "net_abs": 0.0,
+          "range_limiter": 211,
+          "signed_energy": -0.0005849021033877064
+        },
+        "neutral": {
+          "starts": 16,
+          "overturns": 0,
+          "limited": 0
+        }
+      },
+      "prior_mean": 2564.285714285714
+    },
+    "2022-01-CM31": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1249,
+          "rms": {
+            "split": 0.021951063909986048,
+            "local": 0.022145554292488007,
+            "lag": 0.02221378086874465,
+            "slow": 0.023566577097497293,
+            "regional": 0.026129015836464195,
+            "remote_local": 0.02615402918810021,
+            "neutral": 0.02192583937326948
+          },
+          "opposite": {
+            "observed": 2,
+            "split": 2,
+            "local": 3,
+            "lag": 3,
+            "slow": 6,
+            "regional": 11,
+            "remote_local": 11,
+            "neutral": 2
+          },
+          "timing": {
+            "flood": {
+              "observed": 52,
+              "matched": {
+                "split": 52,
+                "local": 52,
+                "lag": 52,
+                "slow": 52,
+                "regional": 52,
+                "remote_local": 52,
+                "neutral": 52
+              },
+              "predicted": {
+                "split": 52,
+                "local": 52,
+                "lag": 52,
+                "slow": 52,
+                "regional": 52,
+                "remote_local": 52,
+                "neutral": 52
+              },
+              "common": 52,
+              "mae": {
+                "split": 0.9686558911433587,
+                "local": 1.6193891520826862,
+                "lag": 1.5792572006153374,
+                "slow": 2.009429191167538,
+                "regional": 4.00147149239022,
+                "remote_local": 3.994663424933186,
+                "neutral": 0.8697337535424874
+              }
+            },
+            "ebb": {
+              "observed": 48,
+              "matched": {
+                "split": 48,
+                "local": 48,
+                "lag": 48,
+                "slow": 48,
+                "regional": 48,
+                "remote_local": 48,
+                "neutral": 48
+              },
+              "predicted": {
+                "split": 48,
+                "local": 48,
+                "lag": 48,
+                "slow": 48,
+                "regional": 48,
+                "remote_local": 48,
+                "neutral": 48
+              },
+              "common": 48,
+              "mae": {
+                "split": 4.185350417702769,
+                "local": 3.709015442368885,
+                "lag": 3.7012129832680025,
+                "slow": 3.8622587286711982,
+                "regional": 3.934305557825913,
+                "remote_local": 3.922554653525973,
+                "neutral": 4.178735094377771
+              }
+            }
+          },
+          "correct": {
+            "split": 1,
+            "local": 1,
+            "lag": 1,
+            "slow": 1,
+            "regional": 1,
+            "remote_local": 1,
+            "neutral": 1
+          },
+          "slack": {
+            "split": 0.007135573171566922,
+            "local": 0.00980285527698439,
+            "lag": 0.00979650842239424,
+            "slow": 0.010393189083322943,
+            "regional": 0.01589228259747708,
+            "remote_local": 0.01590362712379936,
+            "neutral": 0.006852485974463621,
+            "observed": 0.008193367785353341
+          },
+          "means": {
+            "split": 4.706222701557795,
+            "local": 172.17780127905925,
+            "lag": 177.83575341132988,
+            "slow": 239.5784256720061,
+            "regional": 719.1449408433739,
+            "remote_local": 705.8257504483278,
+            "neutral": 0.0
+          }
+        },
+        {
+          "n": 1344,
+          "rms": {
+            "split": 0.03735433732165514,
+            "local": 0.028766403453060068,
+            "lag": 0.02844242259758148,
+            "slow": 0.028383255128244095,
+            "regional": 0.03877621932179562,
+            "remote_local": 0.02940140735626259,
+            "neutral": 0.03749190947045528
+          },
+          "opposite": {
+            "observed": 33,
+            "split": 11,
+            "local": 22,
+            "lag": 21,
+            "slow": 32,
+            "regional": 41,
+            "remote_local": 25,
+            "neutral": 10
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 5.4750051937169495,
+                "local": 3.4541873187516576,
+                "lag": 3.384942244117459,
+                "slow": 3.9633167999348156,
+                "regional": 5.566990195256141,
+                "remote_local": 4.295216676537637,
+                "neutral": 5.801400828002779
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 5.042138903160338,
+                "local": 4.976534148954131,
+                "lag": 4.971662100335514,
+                "slow": 4.646257847892465,
+                "regional": 4.4212333239890915,
+                "remote_local": 4.753106174576613,
+                "neutral": 5.04193364366613
+              }
+            }
+          },
+          "correct": {
+            "split": 10,
+            "local": 20,
+            "lag": 20,
+            "slow": 23,
+            "regional": 25,
+            "remote_local": 19,
+            "neutral": 9
+          },
+          "slack": {
+            "split": 0.016147677348102345,
+            "local": 0.026841895562490798,
+            "lag": 0.026388114754625755,
+            "slow": 0.030294956796629663,
+            "regional": 0.03148361931229613,
+            "remote_local": 0.025507778686637932,
+            "neutral": 0.015142957020552277,
+            "observed": 0.023013413415858507
+          },
+          "means": {
+            "split": 15.759633822973207,
+            "local": 957.2047688322127,
+            "lag": 968.1198009715268,
+            "slow": 1902.6179127756247,
+            "regional": 7418.795417249388,
+            "remote_local": 1885.2313753898093,
+            "neutral": 0.0
+          }
+        }
+      ],
+      "stats": {
+        "split": {
+          "starts": 3,
+          "overturns": 1036,
+          "limited": 0
+        },
+        "local": {
+          "mean_speed": 5.088522196198634e-17,
+          "mean_salt": 4.168517383125921e-13,
+          "limited": 0,
+          "steps": 38850,
+          "max_half_residual": 4.85722573273506e-17,
+          "mean_abs_energy": 0.00030005456627420365,
+          "net_abs": 0.0,
+          "range_limiter": 1997,
+          "signed_energy": -0.00029706704372621685
+        },
+        "lag": {
+          "mean_speed": 5.4354668913939954e-17,
+          "mean_salt": 3.410605131648481e-13,
+          "limited": 0,
+          "steps": 38850,
+          "max_half_residual": 4.7596475372113645e-17,
+          "mean_abs_energy": 0.000303546762021365,
+          "net_abs": 0.0,
+          "range_limiter": 2054,
+          "signed_energy": -0.00030067023296372937
+        },
+        "slow": {
+          "mean_speed": 4.5102810375396984e-17,
+          "mean_salt": 6.442254137558242e-13,
+          "limited": 1845,
+          "steps": 38850,
+          "max_half_residual": 5.334274688628682e-17,
+          "mean_abs_energy": 0.00030576154031880217,
+          "net_abs": 0.0,
+          "range_limiter": 1709,
+          "signed_energy": -0.0003019131030358539
+        },
+        "regional": {
+          "mean_speed": 5.695675412790517e-17,
+          "mean_salt": 2.4253192047278085e-12,
+          "limited": 154,
+          "steps": 38850,
+          "max_half_residual": 6.982261990806649e-17,
+          "mean_abs_energy": 0.00031082634560103384,
+          "net_abs": 0.0,
+          "range_limiter": 1863,
+          "signed_energy": -0.00030388100461150924
+        },
+        "remote_local": {
+          "mean_speed": 4.394632805807911e-17,
+          "mean_salt": 4.926429634603361e-13,
+          "limited": 0,
+          "steps": 38850,
+          "max_half_residual": 5.594483210025203e-17,
+          "mean_abs_energy": 0.00030625658366893667,
+          "net_abs": 0.0,
+          "range_limiter": 3584,
+          "signed_energy": -0.0003024888867810664
+        },
+        "neutral": {
+          "starts": 3,
+          "overturns": 0,
+          "limited": 0
+        }
+      }
+    },
+    "2022-08-CM31": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1336,
+          "rms": {
+            "split": 0.05015829922909044,
+            "local": 0.04323498127531883,
+            "lag": 0.04285032674062836,
+            "slow": 0.03890050013530423,
+            "regional": 0.04312604550597995,
+            "remote_local": 0.04084363436414099,
+            "neutral": 0.05015241048700538
+          },
+          "opposite": {
+            "observed": 44,
+            "split": 6,
+            "local": 28,
+            "lag": 27,
+            "slow": 36,
+            "regional": 41,
+            "remote_local": 27,
+            "neutral": 3
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 7.819219995565988,
+                "local": 7.063402063523729,
+                "lag": 7.078040019712514,
+                "slow": 6.2262942968971196,
+                "regional": 6.093959924523477,
+                "remote_local": 6.006468857879992,
+                "neutral": 7.828038627212798
+              }
+            },
+            "ebb": {
+              "observed": 52,
+              "matched": {
+                "split": 52,
+                "local": 52,
+                "lag": 52,
+                "slow": 52,
+                "regional": 52,
+                "remote_local": 52,
+                "neutral": 52
+              },
+              "predicted": {
+                "split": 52,
+                "local": 52,
+                "lag": 52,
+                "slow": 52,
+                "regional": 52,
+                "remote_local": 52,
+                "neutral": 52
+              },
+              "common": 52,
+              "mae": {
+                "split": 6.981967972233319,
+                "local": 7.018003652230478,
+                "lag": 7.046343393767109,
+                "slow": 6.3610562626988845,
+                "regional": 5.625834346605608,
+                "remote_local": 6.116940077322607,
+                "neutral": 6.979605599091603
+              }
+            }
+          },
+          "correct": {
+            "split": 4,
+            "local": 18,
+            "lag": 18,
+            "slow": 25,
+            "regional": 27,
+            "remote_local": 20,
+            "neutral": 3
+          },
+          "slack": {
+            "split": 0.016511948639935214,
+            "local": 0.029143192140705473,
+            "lag": 0.028682231946112892,
+            "slow": 0.03413903433408395,
+            "regional": 0.03062407363481238,
+            "remote_local": 0.026770124497831886,
+            "neutral": 0.015477014383750577,
+            "observed": 0.018785748704875482
+          },
+          "means": {
+            "split": 17.286084705906404,
+            "local": 1514.5359611157714,
+            "lag": 1495.025774629032,
+            "slow": 2594.122501835456,
+            "regional": 6590.380533405446,
+            "remote_local": 1954.7124772551563,
+            "neutral": 0.0
+          }
+        },
+        {
+          "n": 1344,
+          "rms": {
+            "split": 0.05326846991546342,
+            "local": 0.044078311596318615,
+            "lag": 0.04373779231353304,
+            "slow": 0.03820160964523151,
+            "regional": 0.03627134681827668,
+            "remote_local": 0.041270877566692926,
+            "neutral": 0.0533332113846807
+          },
+          "opposite": {
+            "observed": 41,
+            "split": 6,
+            "local": 27,
+            "lag": 26,
+            "slow": 39,
+            "regional": 50,
+            "remote_local": 33,
+            "neutral": 5
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 7.1737376768141985,
+                "local": 5.352700819571813,
+                "lag": 5.398525147664326,
+                "slow": 4.642664437078768,
+                "regional": 5.540559434159486,
+                "remote_local": 4.457678137002168,
+                "neutral": 7.4363134748267905
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "predicted": {
+                "split": 54,
+                "local": 54,
+                "lag": 54,
+                "slow": 54,
+                "regional": 54,
+                "remote_local": 54,
+                "neutral": 54
+              },
+              "common": 54,
+              "mae": {
+                "split": 4.663421821332088,
+                "local": 4.627927270959373,
+                "lag": 4.642523308043127,
+                "slow": 4.435076418988131,
+                "regional": 5.142609800591513,
+                "remote_local": 4.311071846220228,
+                "neutral": 4.661834295839071
+              }
+            }
+          },
+          "correct": {
+            "split": 5,
+            "local": 18,
+            "lag": 17,
+            "slow": 26,
+            "regional": 31,
+            "remote_local": 23,
+            "neutral": 4
+          },
+          "slack": {
+            "split": 0.016783283338523643,
+            "local": 0.032326639837659356,
+            "lag": 0.03151151366962322,
+            "slow": 0.037679981903716034,
+            "regional": 0.04141830660151275,
+            "remote_local": 0.03095388283675796,
+            "neutral": 0.015820994545880165,
+            "observed": 0.030222352651765847
+          },
+          "means": {
+            "split": 15.665067176139289,
+            "local": 1521.2941762059088,
+            "lag": 1495.8482284695037,
+            "slow": 2597.868050020113,
+            "regional": 9511.667926614915,
+            "remote_local": 2054.5409277448944,
+            "neutral": 0.0
+          }
+        }
+      ],
+      "stats": {
+        "split": {
+          "starts": 2,
+          "overturns": 1051,
+          "limited": 0
+        },
+        "local": {
+          "mean_speed": 4.7704895589362195e-17,
+          "mean_salt": 5.305385760342082e-13,
+          "limited": 0,
+          "steps": 40170,
+          "max_half_residual": 4.9981720151581754e-17,
+          "mean_abs_energy": 0.0002481401846967256,
+          "net_abs": 0.0,
+          "range_limiter": 2455,
+          "signed_energy": -0.00024130353842627796
+        },
+        "lag": {
+          "mean_speed": 4.625929269271486e-17,
+          "mean_salt": 6.063298011819521e-13,
+          "limited": 0,
+          "steps": 40170,
+          "max_half_residual": 4.954803928258755e-17,
+          "mean_abs_energy": 0.0002493867622947752,
+          "net_abs": 0.0,
+          "range_limiter": 2401,
+          "signed_energy": -0.00024295915052112237
+        },
+        "slow": {
+          "mean_speed": 5.0596101382656876e-17,
+          "mean_salt": 7.579122514774402e-13,
+          "limited": 0,
+          "steps": 40170,
+          "max_half_residual": 5.355958732078392e-17,
+          "mean_abs_energy": 0.0002636366103085994,
+          "net_abs": 0.0,
+          "range_limiter": 11849,
+          "signed_energy": -0.00025486657831745336
+        },
+        "regional": {
+          "mean_speed": 6.881069788041334e-17,
+          "mean_salt": 2.2737367544323206e-12,
+          "limited": 0,
+          "steps": 40170,
+          "max_half_residual": 7.806255641895632e-17,
+          "mean_abs_energy": 0.000263609817676982,
+          "net_abs": 0.0,
+          "range_limiter": 6542,
+          "signed_energy": -0.00025031826143679905
+        },
+        "remote_local": {
+          "mean_speed": 4.307896632009071e-17,
+          "mean_salt": 5.305385760342082e-13,
+          "limited": 0,
+          "steps": 40170,
+          "max_half_residual": 5.117434254131581e-17,
+          "mean_abs_energy": 0.0002570420998562943,
+          "net_abs": 0.0,
+          "range_limiter": 7550,
+          "signed_energy": -0.0002509801932681098
+        },
+        "neutral": {
+          "starts": 2,
+          "overturns": 0,
+          "limited": 0
+        }
+      }
+    },
+    "2022-01-TOL": {
+      "strong": false,
+      "halves": [
+        {
+          "n": 205,
+          "rms": {
+            "split": 0.01483814736562555,
+            "local": 0.009211174485239936,
+            "lag": 0.009208038262355908,
+            "slow": 0.009132918765039882,
+            "regional": 0.01116699235511398,
+            "remote_local": 0.01116699235511398,
+            "neutral": 0.01483814736562555
+          },
+          "opposite": {
+            "observed": 0,
+            "split": 0,
+            "local": 0,
+            "lag": 0,
+            "slow": 0,
+            "regional": 0,
+            "remote_local": 0,
+            "neutral": 0
+          },
+          "timing": {
+            "flood": {
+              "observed": 8,
+              "matched": {
+                "split": 8,
+                "local": 8,
+                "lag": 8,
+                "slow": 8,
+                "regional": 8,
+                "remote_local": 8,
+                "neutral": 8
+              },
+              "predicted": {
+                "split": 8,
+                "local": 8,
+                "lag": 8,
+                "slow": 8,
+                "regional": 8,
+                "remote_local": 8,
+                "neutral": 8
+              },
+              "common": 8,
+              "mae": {
+                "split": 0.8373538488522172,
+                "local": 0.647013914771378,
+                "lag": 0.6477691261097789,
+                "slow": 0.6503716460429132,
+                "regional": 0.9948128801770508,
+                "remote_local": 0.9948128801770508,
+                "neutral": 0.8373538488522172
+              }
+            },
+            "ebb": {
+              "observed": 8,
+              "matched": {
+                "split": 8,
+                "local": 8,
+                "lag": 8,
+                "slow": 8,
+                "regional": 8,
+                "remote_local": 8,
+                "neutral": 8
+              },
+              "predicted": {
+                "split": 8,
+                "local": 8,
+                "lag": 8,
+                "slow": 8,
+                "regional": 8,
+                "remote_local": 8,
+                "neutral": 8
+              },
+              "common": 8,
+              "mae": {
+                "split": 1.0958521855063736,
+                "local": 0.8019776870496571,
+                "lag": 0.7997451280243695,
+                "slow": 0.7554354760795832,
+                "regional": 0.6536987498402596,
+                "remote_local": 0.6536987498402596,
+                "neutral": 1.0958521855063736
+              }
+            }
+          },
+          "correct": {
+            "split": 0,
+            "local": 0,
+            "lag": 0,
+            "slow": 0,
+            "regional": 0,
+            "remote_local": 0,
+            "neutral": 0
+          },
+          "slack": {
+            "split": 3.4348675910052866e-05,
+            "local": -0.000129223161125566,
+            "lag": -0.00014204170167571664,
+            "slow": -0.0002025798858266838,
+            "regional": 0.005838609537975383,
+            "remote_local": 0.005838609537975383,
+            "neutral": 3.4348675910052866e-05,
+            "observed": 0.001296730325123798
+          },
+          "means": {
+            "split": 0.05497317185820424,
+            "local": 0.8442624274040826,
+            "lag": 1.0134053451243217,
+            "slow": 1.347658634057111,
+            "regional": 187.6331325282878,
+            "remote_local": 187.6331325282878,
+            "neutral": 0.0,
+            "observed": 11.336585365853658
+          },
+          "salt_rms": {
+            "split": 17.637156368000767,
+            "local": 16.737718546881045,
+            "lag": 16.564498844408927,
+            "slow": 16.239742436464603,
+            "regional": 210.7110550763035,
+            "remote_local": 210.7110550763035,
+            "neutral": 17.683946143876152
+          },
+          "salt_std": {
+            "split": 0.08684410025412298,
+            "local": 1.3951011669486928,
+            "lag": 1.7470291936699185,
+            "slow": 1.5344927665530863,
+            "regional": 118.31626531276915,
+            "remote_local": 118.31626531276915,
+            "neutral": 0.0,
+            "observed": 13.572169445679082
+          },
+          "prior_error": 13.572169445679082,
+          "centered": {
+            "local": {
+              "correlation": 0.42482418914676295,
+              "rms": 13.040796812690953,
+              "unexplained": 13.572169445679082
+            },
+            "lag": {
+              "correlation": 0.4099645252993387,
+              "rms": 12.954326544673766,
+              "unexplained": 13.572169445679082
+            },
+            "slow": {
+              "correlation": 0.5427697268434528,
+              "rms": 12.804318691344326,
+              "unexplained": 13.572169445679082
+            },
+            "regional": {
+              "correlation": 0.2691062739833647,
+              "rms": 115.40656909367256,
+              "unexplained": 13.572169445679082
+            },
+            "split": {
+              "correlation": 0.17681659708299746,
+              "rms": 13.557083427256876,
+              "unexplained": 13.572169445679082
+            },
+            "remote_local": {
+              "correlation": 0.2691062739833647,
+              "rms": 115.40656909367256,
+              "unexplained": 13.572169445679082
+            }
+          }
+        },
+        {
+          "n": 1217,
+          "rms": {
+            "split": 0.013728843664101044,
+            "local": 0.009255510087880968,
+            "lag": 0.009446667762543643,
+            "slow": 0.009767763182507515,
+            "regional": 0.01169579637351056,
+            "remote_local": 0.01169579637351056,
+            "neutral": 0.013728734596456068
+          },
+          "opposite": {
+            "observed": 0,
+            "split": 0,
+            "local": 0,
+            "lag": 0,
+            "slow": 0,
+            "regional": 1,
+            "remote_local": 1,
+            "neutral": 0
+          },
+          "timing": {
+            "flood": {
+              "observed": 48,
+              "matched": {
+                "split": 48,
+                "local": 48,
+                "lag": 48,
+                "slow": 48,
+                "regional": 48,
+                "remote_local": 48,
+                "neutral": 48
+              },
+              "predicted": {
+                "split": 48,
+                "local": 48,
+                "lag": 48,
+                "slow": 48,
+                "regional": 48,
+                "remote_local": 48,
+                "neutral": 48
+              },
+              "common": 48,
+              "mae": {
+                "split": 1.3957293767792482,
+                "local": 1.1828388539142907,
+                "lag": 1.2459350726567209,
+                "slow": 1.6410398703689377,
+                "regional": 2.877052412290747,
+                "remote_local": 2.877052412290747,
+                "neutral": 1.39433994765083
+              }
+            },
+            "ebb": {
+              "observed": 50,
+              "matched": {
+                "split": 50,
+                "local": 50,
+                "lag": 50,
+                "slow": 50,
+                "regional": 50,
+                "remote_local": 50,
+                "neutral": 50
+              },
+              "predicted": {
+                "split": 50,
+                "local": 50,
+                "lag": 50,
+                "slow": 50,
+                "regional": 50,
+                "remote_local": 50,
+                "neutral": 50
+              },
+              "common": 50,
+              "mae": {
+                "split": 2.397889106422663,
+                "local": 1.5951640865951777,
+                "lag": 1.6103975423425436,
+                "slow": 1.869477676525712,
+                "regional": 1.5368917164206506,
+                "remote_local": 1.5368917164206506,
+                "neutral": 2.397889106422663
+              }
+            }
+          },
+          "correct": {
+            "split": 0,
+            "local": 0,
+            "lag": 0,
+            "slow": 0,
+            "regional": 0,
+            "remote_local": 0,
+            "neutral": 0
+          },
+          "slack": {
+            "split": 0.003200761056039958,
+            "local": 0.005197230011987609,
+            "lag": 0.005434915860103011,
+            "slow": 0.005977364470429648,
+            "regional": 0.010657875048764722,
+            "remote_local": 0.010657875048764722,
+            "neutral": 0.0031974428935053825,
+            "observed": 0.005645316651888218
+          },
+          "means": {
+            "split": 1.44335333285897,
+            "local": 114.97975159019813,
+            "lag": 133.42121857254327,
+            "slow": 136.96377707657857,
+            "regional": 264.0478298632133,
+            "remote_local": 264.0478298632133,
+            "neutral": 0.0,
+            "observed": 19.583401807723913
+          },
+          "salt_rms": {
+            "split": 41.199626699483716,
+            "local": 162.75517359733885,
+            "lag": 186.23519017704731,
+            "slow": 181.41992836994163,
+            "regional": 314.2743471225801,
+            "remote_local": 314.2743471225801,
+            "neutral": 42.1617088834609
+          },
+          "salt_std": {
+            "split": 2.3033695882120147,
+            "local": 119.99102265048293,
+            "lag": 135.55147703844614,
+            "slow": 122.71412137753833,
+            "regional": 179.89970943048476,
+            "remote_local": 179.89970943048476,
+            "neutral": 0.0,
+            "observed": 37.33764949231461
+          },
+          "prior_error": 38.23754765981787,
+          "centered": {
+            "local": {
+              "correlation": -0.1782111897114315,
+              "rms": 131.86653472689625,
+              "unexplained": 37.33764949231461
+            },
+            "lag": {
+              "correlation": -0.19325503492070853,
+              "rms": 147.39232522251754,
+              "unexplained": 37.33764949231461
+            },
+            "slow": {
+              "correlation": -0.29269599020754133,
+              "rms": 138.32945424419776,
+              "unexplained": 37.33764949231461
+            },
+            "regional": {
+              "correlation": -0.39061172568362573,
+              "rms": 197.49812321849137,
+              "unexplained": 37.33764949231461
+            },
+            "split": {
+              "correlation": 0.18056296845446243,
+              "rms": 36.99118653823315,
+              "unexplained": 37.33764949231461
+            },
+            "remote_local": {
+              "correlation": -0.39061172568362573,
+              "rms": 197.49812321849137,
+              "unexplained": 37.33764949231461
+            }
+          }
+        }
+      ],
+      "stats": {
+        "split": {
+          "starts": 2,
+          "overturns": 622,
+          "limited": 0
+        },
+        "local": {
+          "mean_speed": 3.5850951836854015e-17,
+          "mean_salt": 1.3263464400855204e-13,
+          "limited": 0,
+          "steps": 21300,
+          "max_half_residual": 3.382710778154774e-17,
+          "mean_abs_energy": 0.0002290670004579707,
+          "net_abs": 0.0,
+          "range_limiter": 2,
+          "signed_energy": -0.00022842060002215044
+        },
+        "lag": {
+          "mean_speed": 3.700743415417188e-17,
+          "mean_salt": 1.2316074086508402e-13,
+          "limited": 0,
+          "steps": 21300,
+          "max_half_residual": 4.163336342344337e-17,
+          "mean_abs_energy": 0.00023120335973279098,
+          "net_abs": 0.0,
+          "range_limiter": 3,
+          "signed_energy": -0.00023055047749635698
+        },
+        "slow": {
+          "mean_speed": 4.163336342344337e-17,
+          "mean_salt": 8.526512829121202e-14,
+          "limited": 21,
+          "steps": 21300,
+          "max_half_residual": 3.5561831257524545e-17,
+          "mean_abs_energy": 0.00022669099214932321,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.00022578565056515873
+        },
+        "regional": {
+          "mean_speed": 3.700743415417188e-17,
+          "mean_salt": 1.3263464400855204e-13,
+          "limited": 0,
+          "steps": 21300,
+          "max_half_residual": 3.165870343657673e-17,
+          "mean_abs_energy": 0.00023683671575529242,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.0002357271814147826
+        },
+        "remote_local": {
+          "mean_speed": 3.700743415417188e-17,
+          "mean_salt": 1.3263464400855204e-13,
+          "limited": 0,
+          "steps": 21300,
+          "max_half_residual": 3.165870343657673e-17,
+          "mean_abs_energy": 0.00023683671575529242,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.0002357271814147826
+        },
+        "neutral": {
+          "starts": 2,
+          "overturns": 0,
+          "limited": 0
+        }
+      },
+      "prior_mean": 11.336585365853658
+    },
+    "2021-08-TOL": {
+      "strong": false,
+      "halves": [
+        {
+          "n": 320,
+          "rms": {
+            "split": 0.01711035005884378,
+            "local": 0.017237769963596154,
+            "lag": 0.017201331856169372,
+            "slow": 0.017230617979855773,
+            "regional": 0.01689365333952101,
+            "remote_local": 0.01689365333952101,
+            "neutral": 0.01710938485541654
+          },
+          "opposite": {
+            "observed": 2,
+            "split": 0,
+            "local": 0,
+            "lag": 0,
+            "slow": 0,
+            "regional": 0,
+            "remote_local": 0,
+            "neutral": 0
+          },
+          "timing": {
+            "flood": {
+              "observed": 14,
+              "matched": {
+                "split": 14,
+                "local": 14,
+                "lag": 14,
+                "slow": 14,
+                "regional": 14,
+                "remote_local": 14,
+                "neutral": 14
+              },
+              "predicted": {
+                "split": 14,
+                "local": 14,
+                "lag": 14,
+                "slow": 14,
+                "regional": 14,
+                "remote_local": 14,
+                "neutral": 14
+              },
+              "common": 14,
+              "mae": {
+                "split": 2.5687062428998098,
+                "local": 2.7172893610383784,
+                "lag": 2.695111079939774,
+                "slow": 2.679096629843116,
+                "regional": 2.401606078126601,
+                "remote_local": 2.401606078126601,
+                "neutral": 2.555755394643971
+              }
+            },
+            "ebb": {
+              "observed": 12,
+              "matched": {
+                "split": 12,
+                "local": 12,
+                "lag": 12,
+                "slow": 12,
+                "regional": 12,
+                "remote_local": 12,
+                "neutral": 12
+              },
+              "predicted": {
+                "split": 12,
+                "local": 12,
+                "lag": 12,
+                "slow": 12,
+                "regional": 12,
+                "remote_local": 12,
+                "neutral": 12
+              },
+              "common": 12,
+              "mae": {
+                "split": 1.4272149484604597,
+                "local": 1.8770025509099166,
+                "lag": 1.8844776824116707,
+                "slow": 1.849264733493328,
+                "regional": 1.5641146811346214,
+                "remote_local": 1.5641146811346214,
+                "neutral": 1.4272149484604597
+              }
+            }
+          },
+          "correct": {
+            "split": 0,
+            "local": 0,
+            "lag": 0,
+            "slow": 0,
+            "regional": 0,
+            "remote_local": 0,
+            "neutral": 0
+          },
+          "slack": {
+            "split": 0.006654389801940578,
+            "local": 0.015278810096297436,
+            "lag": 0.01535837650851337,
+            "slow": 0.015723316481139123,
+            "regional": 0.01082275520223097,
+            "remote_local": 0.01082275520223097,
+            "neutral": 0.0064268337712797535,
+            "observed": 0.008596659706713007
+          },
+          "means": {
+            "split": 4.977954229820273,
+            "local": 603.7424102623064,
+            "lag": 613.6561202913196,
+            "slow": 640.9971224485848,
+            "regional": 281.4257971364053,
+            "remote_local": 281.4257971364053,
+            "neutral": 0.0,
+            "observed": -195.96875
+          },
+          "salt_rms": {
+            "split": 454.3841381315851,
+            "local": 837.0342257821577,
+            "lag": 846.2899170226783,
+            "slow": 872.6936532481849,
+            "regional": 545.4035031356499,
+            "remote_local": 545.4035031356499,
+            "neutral": 455.1939833741215
+          },
+          "salt_std": {
+            "split": 8.23473409887347,
+            "local": 324.82207481301265,
+            "lag": 325.12392567960535,
+            "slow": 334.3225479841486,
+            "regional": 206.522678148393,
+            "remote_local": 206.522678148393,
+            "neutral": 0.0,
+            "observed": 410.8501083405449
+          },
+          "prior_error": 410.8501083405449,
+          "centered": {
+            "local": {
+              "correlation": 0.7988525606205659,
+              "rms": 247.16058602182497,
+              "unexplained": 410.8501083405449
+            },
+            "lag": {
+              "correlation": 0.8002457955750851,
+              "rms": 246.40250213830166,
+              "unexplained": 410.8501083405449
+            },
+            "slow": {
+              "correlation": 0.798968773408475,
+              "rms": 247.14841851818994,
+              "unexplained": 410.8501083405449
+            },
+            "regional": {
+              "correlation": 0.8361239056239576,
+              "rms": 263.7412133077902,
+              "unexplained": 410.8501083405449
+            },
+            "split": {
+              "correlation": 0.41088633626472526,
+              "rms": 407.5357248693131,
+              "unexplained": 410.8501083405449
+            },
+            "remote_local": {
+              "correlation": 0.8361239056239576,
+              "rms": 263.7412133077902,
+              "unexplained": 410.8501083405449
+            }
+          }
+        },
+        {
+          "n": 1125,
+          "rms": {
+            "split": 0.024530389747387284,
+            "local": 0.02348879052696854,
+            "lag": 0.023508285997281993,
+            "slow": 0.023317634707825077,
+            "regional": 0.023684732053119897,
+            "remote_local": 0.023684732053119897,
+            "neutral": 0.02454984440002048
+          },
+          "opposite": {
+            "observed": 8,
+            "split": 0,
+            "local": 7,
+            "lag": 8,
+            "slow": 9,
+            "regional": 1,
+            "remote_local": 1,
+            "neutral": 0
+          },
+          "timing": {
+            "flood": {
+              "observed": 44,
+              "matched": {
+                "split": 44,
+                "local": 44,
+                "lag": 44,
+                "slow": 44,
+                "regional": 44,
+                "remote_local": 44,
+                "neutral": 44
+              },
+              "predicted": {
+                "split": 44,
+                "local": 44,
+                "lag": 44,
+                "slow": 44,
+                "regional": 44,
+                "remote_local": 44,
+                "neutral": 44
+              },
+              "common": 44,
+              "mae": {
+                "split": 4.06465447854928,
+                "local": 3.168975253674117,
+                "lag": 3.145539576441727,
+                "slow": 3.0904836124655874,
+                "regional": 3.5610384845428844,
+                "remote_local": 3.5610384845428844,
+                "neutral": 4.115030238912865
+              }
+            },
+            "ebb": {
+              "observed": 44,
+              "matched": {
+                "split": 44,
+                "local": 44,
+                "lag": 44,
+                "slow": 44,
+                "regional": 44,
+                "remote_local": 44,
+                "neutral": 44
+              },
+              "predicted": {
+                "split": 44,
+                "local": 44,
+                "lag": 44,
+                "slow": 44,
+                "regional": 44,
+                "remote_local": 44,
+                "neutral": 44
+              },
+              "common": 44,
+              "mae": {
+                "split": 3.0921274825761262,
+                "local": 2.4760071454061703,
+                "lag": 2.4853167163885455,
+                "slow": 2.628075581297956,
+                "regional": 2.6379492042416874,
+                "remote_local": 2.6379492042416874,
+                "neutral": 3.0921274825761262
+              }
+            }
+          },
+          "correct": {
+            "split": 0,
+            "local": 2,
+            "lag": 2,
+            "slow": 2,
+            "regional": 1,
+            "remote_local": 1,
+            "neutral": 0
+          },
+          "slack": {
+            "split": 0.008198635216457724,
+            "local": 0.019244311032088207,
+            "lag": 0.019471112210532403,
+            "slow": 0.020300428519430657,
+            "regional": 0.01362260293306434,
+            "remote_local": 0.01362260293306434,
+            "neutral": 0.007938162826704578,
+            "observed": 0.02413799790666409
+          },
+          "means": {
+            "split": 5.153747615572503,
+            "local": 865.0513819169146,
+            "lag": 910.3708616004798,
+            "slow": 1010.8238074701871,
+            "regional": 384.5938599737961,
+            "remote_local": 384.5938599737961,
+            "neutral": 0.0,
+            "observed": -671.5822222222222
+          },
+          "salt_rms": {
+            "split": 1217.027607985642,
+            "local": 1701.4257408497772,
+            "lag": 1744.703238905902,
+            "slow": 1853.168113193622,
+            "regional": 1323.4755299751334,
+            "remote_local": 1323.4755299751334,
+            "neutral": 1216.4528761937308
+          },
+          "salt_std": {
+            "split": 8.777781636775282,
+            "local": 435.26183781935475,
+            "lag": 447.85766417469955,
+            "slow": 485.227997503478,
+            "regional": 277.65658306330647,
+            "remote_local": 277.65658306330647,
+            "neutral": 0.0,
+            "observed": 1014.2657042388162
+          },
+          "prior_error": 1120.2424263320597,
+          "centered": {
+            "local": {
+              "correlation": 0.7753406548513117,
+              "rms": 730.4838932218693,
+              "unexplained": 1014.2657042388162
+            },
+            "lag": {
+              "correlation": 0.7571850499259691,
+              "rms": 735.8082851073286,
+              "unexplained": 1014.2657042388162
+            },
+            "slow": {
+              "correlation": 0.6709732448109236,
+              "rms": 777.0083699756607,
+              "unexplained": 1014.2657042388162
+            },
+            "regional": {
+              "correlation": 0.8340185749757826,
+              "rms": 797.5459622116016,
+              "unexplained": 1014.2657042388162
+            },
+            "split": {
+              "correlation": 0.3160362070271356,
+              "rms": 1011.5258897956853,
+              "unexplained": 1014.2657042388162
+            },
+            "remote_local": {
+              "correlation": 0.8340185749757826,
+              "rms": 797.5459622116016,
+              "unexplained": 1014.2657042388162
+            }
+          }
+        }
+      ],
+      "stats": {
+        "split": {
+          "starts": 2,
+          "overturns": 639,
+          "limited": 0
+        },
+        "local": {
+          "mean_speed": 3.5850951836854015e-17,
+          "mean_salt": 3.600083194517841e-13,
+          "limited": 0,
+          "steps": 21645,
+          "max_half_residual": 3.426078865054194e-17,
+          "mean_abs_energy": 0.00028123432778085535,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.0002783192004304349
+        },
+        "lag": {
+          "mean_speed": 3.8163916471489756e-17,
+          "mean_salt": 3.600083194517841e-13,
+          "limited": 0,
+          "steps": 21645,
+          "max_half_residual": 3.7730235602495554e-17,
+          "mean_abs_energy": 0.00028144883355245574,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.00027846928531687667
+        },
+        "slow": {
+          "mean_speed": 3.5850951836854015e-17,
+          "mean_salt": 3.410605131648481e-13,
+          "limited": 0,
+          "steps": 21645,
+          "max_half_residual": 3.946495907847236e-17,
+          "mean_abs_energy": 0.0002785992152335823,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.00027515569219668573
+        },
+        "regional": {
+          "mean_speed": 3.353798720221827e-17,
+          "mean_salt": 1.8947806286936006e-13,
+          "limited": 0,
+          "steps": 21645,
+          "max_half_residual": 3.0791341698588326e-17,
+          "mean_abs_energy": 0.0002781371536792189,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.0002765940084107007
+        },
+        "remote_local": {
+          "mean_speed": 3.353798720221827e-17,
+          "mean_salt": 1.8947806286936006e-13,
+          "limited": 0,
+          "steps": 21645,
+          "max_half_residual": 3.0791341698588326e-17,
+          "mean_abs_energy": 0.0002781371536792189,
+          "net_abs": 0.0,
+          "range_limiter": 0,
+          "signed_energy": -0.0002765940084107007
+        },
+        "neutral": {
+          "starts": 2,
+          "overturns": 0,
+          "limited": 0
+        }
+      },
+      "prior_mean": -195.96875
+    }
+  }
+}

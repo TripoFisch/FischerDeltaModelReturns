@@ -1,0 +1,16 @@
+{
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913",
+  "date": "2026-12-29",
+  "scope": "Source 419b6536f7ec3e92729cb34c844d877c11405913. Days 1–28 UTC in August 2021, January 2022 and August 2022 only. Two preceding days of conductivity allowed. No new queries, no 2023 or May, June or September 2022 measurements, protected salinity, gate tests, forecast or deployment. These are known retrospective campaigns.",
+  "stations": "../bay_bed_density_20261229/inputs.json",
+  "profiles": "Stumpner and Violette 2025. USGS DOI 10.5066/P14QSDXY, CC0 1.0. The open profile archive is checked against the previous receipt before any permitted velocity row is decoded.",
+  "conductance": "USGS approved specific conductance 00095. Exact series labels, clocks and response hashes in ../bay_bed_density_20261229/{sensors,water}.json",
+  "regional": "DWR CDEC MRZ and MAL 100. Exact identity, URLs and clocks in ../bay_bed_density_20261229/regional.json and compare.py.",
+  "terrain": {
+    "source": "California DWR Bay–Delta DEM 4.3, 10 m, NAVD88, EPSG:26910",
+    "url": "https://data.cnra.ca.gov/dataset/f902e012-7d8d-429c-8a1a-2bf5b4312532/resource/d10040a8-4880-4f0e-90e7-86f57556bd9d/download/dem_delta_10m_20250312.zip",
+    "sha256": "6cdda568e4d5ecd7d42d3c425a1e108fe487417eb8ca6b13319e967df3c7d06a",
+    "limit": "Archive release postdates all trials. Later surveys are possible."
+  },
+  "interpretation": "Derived scientific diagnostics. Agencies have not validated these results. Source copies stay outside Git."
+}

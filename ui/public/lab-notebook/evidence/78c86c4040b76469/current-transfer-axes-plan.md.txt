@@ -1,0 +1,11 @@
+# Can realistic uncertainty in sensor direction and depth change which forecast is closer?
+
+Registered December 29, 2026 UTC before evaluation.
+
+An apparent agreement may come from the chosen instrument axis or the lowest and highest bins.
+
+Repeat the fixed forecast comparisons at headings rotated plus or minus ten degrees. Test a reduced vertical span, dropping the deepest and two shallowest bins when at least four remain. Preserve all time masks, clocks, earlier cutoffs and scoring rules. Score the same stations under each perturbation with a matching primary subset.
+
+Use only up-looking, six-minute instruments with a recorded flood axis, at least six contiguous bins, good quality bin flags and monotonically decreasing depths. Remove the most surface-exposed bin. Require complete target clock bounds to one interval and 80% paired coverage in each fortnight. Retain every excluded station and reason, with no substitution. Report equal-issue velocity RMS error, day 14, 90-minute penalized flood and ebb timing, missed turns, opposing samples found and false calls at 2 cm/s. Check mean velocity to 1e−12 m/s. Require lower mean velocity and day 14 errors, no station loss above 5%, at least as many hits and no more false calls, no worse mean timing in either direction and no loss against a held profile on matched issues. Require gains on both coasts for general adoption. No setting may be chosen per site. Keep agreement as a candidate only if aggregate velocity benefit survives all three perturbations. A rotation is a stress test, without an assumed calibration distribution.
+
+Freeze the immediately preceding study at 419b6536. These instruments were selected from the NOAA inventory by geography and deployment span before downloading readings. Start the 28 days of fitting on 2013-07-31 for SFB1320, 1322, 1325, 1326, 1327 and 1330, on 2013-06-01 for SFB1312, 1315 and 1318, on 2019-08-16 for NYH1905 and 1924 and on 2019-06-27 for NYH1932, all at 00 UTC. Score the following 14 days at actual observation timestamps. Leave SFB1317, 1328, 1329, 1331, 1332 and NYH1920 for future studies. No new USGS data. This hindcast cannot establish when each agency reading became available. Shared tide dates reduce independence. No rival profile forecast is available on this grid.

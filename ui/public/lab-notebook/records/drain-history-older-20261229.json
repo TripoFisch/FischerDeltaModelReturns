@@ -1,0 +1,118 @@
+{
+  "id": "drain-history-older-20261229",
+  "title": "How long does earlier river or drain water remain in the south Delta?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "The numerical handoff failed. Every nonzero linked test for the October 18 and November 2 starts lost more tracer than allowed by the budget rule.",
+  "results": [
+    "Independent labels tracked water that entered 14 to 7 days before issue from named island drains or from the two main rivers. Both earlier intervals met their budget. On the later water, the November river and drain discrepancies were 4.10 and 3.89 parts per million. For October they were 14.70 and 6.63. The allowable discrepancy was 1 part per million.",
+    "Passing concentration across the whole common wet footprint instead of only the shared water volume produced the same four failures. The November empty restart had exactly zero tracer afterward. The common-volume handoffs themselves discarded under 0.015% of each incoming label, inside the 5% limit.",
+    "The August 19 simulation feeding September 3 had one tiny negative river value, about −1.24 × 10⁻³²². Its timestamp matched. The other two August label tests were nonnegative. This looks consistent with floating-point underflow. The strict nonnegativity rule was kept, with no clipping or September transfer.",
+    "No earlier-water percentages from these failures count as validated results. In particular, no evidence here supports changing a conductivity restart."
+  ],
+  "physics": "The small differences in stored volume at the join did not explain the later conservation failure. A follow-up isolates the initial flow calculation of the later water history.",
+  "prediction": "These are passive numerical tests. Their failures cannot be blamed on a field instrument and cannot be scored against a salinity reading.",
+  "decision": "Reject the original handoff as a method of tracing water from earlier dates. Keep the earlier successful within-run labels separate.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The first failed assertion stopped the historical handoff. Repeated the exact test with failed records retained and evaluated the alternate transfer and empty control. No tolerance changed."
+    }
+  ],
+  "question": "Can an earlier week of inflow still matter at the end of a two-week prediction?",
+  "method": [
+    "Pass independent conservative source labels between two archived water histories at their identical clock. Check the influence of mismatched cell volumes with another handoff."
+  ],
+  "measured": [
+    "Model arrival at 43 station locations, water-volume discontinuities and tracer budgets."
+  ],
+  "limitations": [
+    "Comparisons across the seam between water histories are conditional. There are no direct measurements of labeled water in the Delta."
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913",
+  "reproduction": [
+    "Run the accompanying source study scripts from the guide against trusted experimental histories. Verify the compact evidence independently."
+  ],
+  "evidence": [
+    {
+      "label": "Drainage study and reproduction guide",
+      "path": "tools/validation/bay_drain_history_20261229/reproduce.md"
+    },
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_drain_history_20261229/older-plan.md"
+    },
+    {
+      "label": "Prior water and salt study",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "Island sampling review",
+      "path": "tools/validation/land_drains/land_salt_191.md"
+    },
+    {
+      "label": "Discovery Bay map evidence",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Previous seven-day labels",
+      "path": "tools/validation/bay_supply_origin_20261229/memory-records.json"
+    },
+    {
+      "label": "chemistry.py",
+      "path": "tools/validation/bay_drain_history_20261229/chemistry.py"
+    },
+    {
+      "label": "routes.py",
+      "path": "tools/validation/bay_drain_history_20261229/routes.py"
+    },
+    {
+      "label": "review.py",
+      "path": "tools/validation/bay_drain_history_20261229/review.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_drain_history_20261229/verify.py"
+    },
+    {
+      "label": "identity.py",
+      "path": "tools/validation/bay_drain_history_20261229/identity.py"
+    },
+    {
+      "label": "attention.py",
+      "path": "tools/validation/bay_drain_history_20261229/attention.py"
+    },
+    {
+      "label": "bridge.py",
+      "path": "tools/validation/bay_drain_history_20261229/bridge.py"
+    },
+    {
+      "label": "handoff.py",
+      "path": "tools/validation/bay_drain_history_20261229/handoff.py"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_drain_history_20261229/receipts.json"
+    },
+    {
+      "label": "history inputs.json",
+      "path": "tools/validation/bay_drain_history_20261229/history-inputs.json"
+    },
+    {
+      "label": "age audit.json",
+      "path": "tools/validation/bay_drain_history_20261229/age-audit.json"
+    },
+    {
+      "label": "older comparison.md",
+      "path": "tools/validation/bay_drain_history_20261229/older-comparison.md"
+    }
+  ]
+}

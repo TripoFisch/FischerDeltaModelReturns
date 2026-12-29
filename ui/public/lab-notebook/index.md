@@ -174,6 +174,18 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can the same cubic tide correction work on a very narrow triangle?](https://tripofisch.com/sturgeon/lab-notebook/subframes-conditioning-20261229.html) · 2026-12-29 · completed
 - [Which channel or moving boundary made the biggest current discrepancy?](https://tripofisch.com/sturgeon/lab-notebook/subframes-attribution-20261229.html) · 2026-12-29 · completed
 - [What do the sparse tidal snapshots miss between frames?](https://tripofisch.com/sturgeon/lab-notebook/subframes-alias-20261229.html) · 2026-12-29 · completed
+- [Can the bounded profile pass a tougher salt comparison?](https://tripofisch.com/sturgeon/lab-notebook/stratification-test-20261229.html) · 2026-12-29 · completed
+- [Can a physically finite supply keep the embedded profile from becoming too salty?](https://tripofisch.com/sturgeon/lab-notebook/stratification-supply-20261229.html) · 2026-12-29 · completed
+- [What water column do these gauges and current profiles actually sample?](https://tripofisch.com/sturgeon/lab-notebook/stratification-section-20261229.html) · 2026-12-29 · completed
+- [Does a finite salt supply stop the deep layer from accumulating too much salt?](https://tripofisch.com/sturgeon/lab-notebook/stratification-renewal-20261229.html) · 2026-12-29 · completed
+- [Could treating the thin bed boundary and the surface separately produce the missing salt layer?](https://tripofisch.com/sturgeon/lab-notebook/stratification-profile-20261229.html) · 2026-12-29 · completed
+- [How much of the apparent skill comes from the same lower gauge?](https://tripofisch.com/sturgeon/lab-notebook/stratification-independence-20261229.html) · 2026-12-29 · completed
+- [Can a resolved salt profile drive the simpler momentum rule?](https://tripofisch.com/sturgeon/lab-notebook/stratification-hybrid-20261229.html) · 2026-12-29 · completed
+- [Can the passage of the salt front tell us the local gradient?](https://tripofisch.com/sturgeon/lab-notebook/stratification-front-20261229.html) · 2026-12-29 · completed
+- [Can the channel model and the salt profile share the same moving water?](https://tripofisch.com/sturgeon/lab-notebook/stratification-feedback-20261229.html) · 2026-12-29 · completed
+- [Does salt really mix as fast as momentum?](https://tripofisch.com/sturgeon/lab-notebook/stratification-diffusion-20261229.html) · 2026-12-29 · completed
+- [Do the bed, pressure height and sensor separation change the apparent stratification?](https://tripofisch.com/sturgeon/lab-notebook/stratification-depth-20261229.html) · 2026-12-29 · completed
+- [Can tidal straining build the observed salt difference without feeding it back?](https://tripofisch.com/sturgeon/lab-notebook/stratification-column-20261229.html) · 2026-12-29 · completed
 - [Can a broad reach carry several flow speeds at the same water level?](https://tripofisch.com/sturgeon/lab-notebook/strait-wet-profile-20261229.html) · 2026-12-29 · completed
 - [Can the weather test survive two simultaneous gauge outages?](https://tripofisch.com/sturgeon/lab-notebook/strait-weather-support-20261229.html) · 2026-12-29 · completed
 - [Does the offshore weather correction travel through the inlet?](https://tripofisch.com/sturgeon/lab-notebook/strait-weather-route-20261229.html) · 2026-12-29 · completed
@@ -1073,6 +1085,11 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can the Eastern Scheldt tide laboratory provide repeatable physical cases?](https://tripofisch.com/sturgeon/lab-notebook/dutch-eastern-scheldt-sources-20261229.html) · 2026-12-29 · completed
 - [Does the Dutch detail model match measurements after the barrier was built?](https://tripofisch.com/sturgeon/lab-notebook/dutch-completion-20261229.html) · 2026-12-29 · completed
 - [How much does narrowing the mouth change the peak tidal discharge?](https://tripofisch.com/sturgeon/lab-notebook/dutch-aperture-20261229.html) · 2026-12-29 · completed
+- [Which nearby drains reach Bacon, Middle River, Grant Line Canal and Discovery Bay?](https://tripofisch.com/sturgeon/lab-notebook/drain-history-routes-20261229.html) · 2026-12-29 · completed
+- [How long does earlier river or drain water remain in the south Delta?](https://tripofisch.com/sturgeon/lab-notebook/drain-history-older-20261229.html) · 2026-12-29 · completed
+- [Does a drain sample represent all the land connected to its model node?](https://tripofisch.com/sturgeon/lab-notebook/drain-history-identity-20261229.html) · 2026-12-29 · completed
+- [Is a cold first water step spoiling the older tracer handoff?](https://tripofisch.com/sturgeon/lab-notebook/drain-history-first-step-20261229.html) · 2026-12-29 · completed
+- [Can historical island drain measurements explain the salt excess at Bacon and Middle River?](https://tripofisch.com/sturgeon/lab-notebook/drain-history-chemistry-20261229.html) · 2026-12-29 · completed
 - [Can a wave moving through the mapped inlet explain Indian Slough’s tide?](https://tripofisch.com/sturgeon/lab-notebook/discovery-followup-wave-20261229.html) · 2026-12-29 · completed
 - [Does the salt error near Discovery Bay persist after a tide cycle?](https://tripofisch.com/sturgeon/lab-notebook/discovery-followup-salt-20261229.html) · 2026-12-29 · completed
 - [Would late readings or uncertain gauges undo the shared salt result?](https://tripofisch.com/sturgeon/lab-notebook/discovery-followup-reporting-20261229.html) · 2026-12-29 · completed
@@ -1349,6 +1366,14 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Which water reaches Emmaton when the tide turns?](https://tripofisch.com/sturgeon/lab-notebook/decker-exchange-20261229.html) · 2026-12-29 · completed
 - [Could deep salt travel upstream under an outgoing surface current?](https://tripofisch.com/sturgeon/lab-notebook/decker-counterflow-20261229.html) · 2026-12-29 · completed
 - [Should a bank current move with the shoreline or stay over the same bed?](https://tripofisch.com/sturgeon/lab-notebook/decker-banks-20261229.html) · 2026-12-29 · completed
+- [Can mixing from bed stress or horizontal deformation reduce false opposition around the cylinder?](https://tripofisch.com/sturgeon/lab-notebook/current-transfer-wake-mixing-20261229.html) · 2026-12-29 · completed
+- [How often can an island wake put two layers in opposition without a salt gradient?](https://tripofisch.com/sturgeon/lab-notebook/current-transfer-wake-20261229.html) · 2026-12-29 · completed
+- [Does an oscillating viscous layer recover the island’s observed velocity split and reversal order?](https://tripofisch.com/sturgeon/lab-notebook/current-transfer-stokes-20261229.html) · 2026-12-29 · completed
+- [Can a physically smooth transition at slack keep the useful part of the two-estimate rule?](https://tripofisch.com/sturgeon/lab-notebook/current-transfer-slack-20261229.html) · 2026-12-29 · completed
+- [Will the two estimates of shear agree at stations outside the first study?](https://tripofisch.com/sturgeon/lab-notebook/current-transfer-sites-20261229.html) · 2026-12-29 · completed
+- [Can we evaluate the thin instrument at the Grizzly Bay entrance without quietly changing the primary test?](https://tripofisch.com/sturgeon/lab-notebook/current-transfer-shoal-20261229.html) · 2026-12-29 · completed
+- [Does softening the shear correction near slack help on the original 31 development issues?](https://tripofisch.com/sturgeon/lab-notebook/current-transfer-return-20261229.html) · 2026-12-29 · completed
+- [Can realistic uncertainty in sensor direction and depth change which forecast is closer?](https://tripofisch.com/sturgeon/lab-notebook/current-transfer-axes-20261229.html) · 2026-12-29 · completed
 - [Does the discharge balance hold between moving tide snapshots?](https://tripofisch.com/sturgeon/lab-notebook/crossclock-volume-20261229.html) · 2026-12-29 · completed
 - [What happens after the certified release velocity?](https://tripofisch.com/sturgeon/lab-notebook/crossclock-travel-20261229.html) · 2026-12-29 · completed
 - [Can the six mapped interfaces share a continuous transport field?](https://tripofisch.com/sturgeon/lab-notebook/crossclock-trace-20261229.html) · 2026-12-29 · completed

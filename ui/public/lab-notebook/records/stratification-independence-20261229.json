@@ -1,0 +1,127 @@
+{
+  "id": "stratification-independence-20261229",
+  "title": "How much of the apparent skill comes from the same lower gauge?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The one-way salt profile lost accuracy when the pressure came from two other gauges.",
+  "question": "Bay Point contributes one end of the imposed gradient and one end of the measured vertical difference. Do the gains survive when the gradient comes from two other gauges?",
+  "method": [
+    "Use the same 25-hour trailing CDEC Martinez–Mallard gradient over 30 km, excluding every local EC value from the dynamics and midpoint positivity bound. Keep the original paired timestamp masks. Compare the instantaneous local lower pressure gradient, its 25-hour mean, the independent CDEC pressure, and the local slope lagged one quarter hour with no future samples. Require the same timestamps in all arms. Do not change the pressure height or vertical mesh between them.",
+    "Use the previous twelve-cell Richardson column, 60-second steps and pressure median, coupled one-way to the signed momentum equation with only the previous step's simulated jump. Repeat the unstratified momentum calculation with the corresponding pressure slope. Compare to the original coupled two-layer local method. Alongside RMS report temporal correlation against the measured salt difference and its error after removing each half's mean. Compare to zero difference and to the first fortnight mean carried into the second as simple diagnostic controls.",
+    "Use the same observed-mean, earlier checksums and masks. Exclude any CM31 upper assignment. Report first and second half station support and adverse transfer. Preserve the original controls and all weak periods."
+  ],
+  "measured": [
+    "A reduction in salt RMS against zero alone is insufficient to establish front timing. Require savings against the first-half mean control and a positive centered comparison independent of the local height pair. Document whenever the result depends on an end sensor or the forecast horizon is undefined."
+  ],
+  "results": [
+    "Bay Point vertical error rose from 2,262 to 2,435 µS/cm with Martinez–Mallard pressure. Velocity error rose from 5.04 to 5.39 cm/s.",
+    "The first-fortnight mean beat both profiles in all three second halves. Correlations with the remote gradient ranged from 0.025 to 0.207. Local correlations were 0.241–0.388."
+  ],
+  "limitations": [
+    "The sites still share a waterway. The independent pair controls gauge reuse but samples a longer reach and changes spatial and temporal support. This remains a historical mechanism check.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "The distant gauges sample a different reach. The test removes reuse of the local lower reading but also changes the physical forcing scale.",
+  "prediction": "Some velocity improvement survives. The previous measured mean remains the stronger salt benchmark.",
+  "decision": "Keep the remote-pressure and prior-mean controls in the final two-way test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the remote-pressure and prior-mean controls in the final two-way test."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_stratification_20261229/stratification-independence-plan.md"
+    },
+    {
+      "label": "Earlier signed mixing result",
+      "path": "tools/validation/bay_bed_density_20261229/overturn.json"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "First network transport attempt",
+      "path": "tools/validation/bay_cadence_20261229/strain.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "section.py",
+      "path": "tools/validation/bay_stratification_20261229/section.py"
+    },
+    {
+      "label": "section.json",
+      "path": "tools/validation/bay_stratification_20261229/section.json"
+    },
+    {
+      "label": "section.sha256",
+      "path": "tools/validation/bay_stratification_20261229/section.sha256"
+    },
+    {
+      "label": "column_run.py",
+      "path": "tools/validation/bay_stratification_20261229/column_run.py"
+    },
+    {
+      "label": "column-run.json",
+      "path": "tools/validation/bay_stratification_20261229/column-run.json"
+    },
+    {
+      "label": "column-run.sha256",
+      "path": "tools/validation/bay_stratification_20261229/column-run.sha256"
+    },
+    {
+      "label": "profile.py",
+      "path": "tools/validation/bay_stratification_20261229/profile.py"
+    },
+    {
+      "label": "stack.cpp.txt",
+      "path": "tools/validation/bay_stratification_20261229/stack.cpp.txt"
+    },
+    {
+      "label": "independence.py",
+      "path": "tools/validation/bay_stratification_20261229/independence.py"
+    },
+    {
+      "label": "independence.json",
+      "path": "tools/validation/bay_stratification_20261229/independence.json"
+    },
+    {
+      "label": "independence.sha256",
+      "path": "tools/validation/bay_stratification_20261229/independence.sha256"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_stratification_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_stratification_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_stratification_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_stratification_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913"
+}

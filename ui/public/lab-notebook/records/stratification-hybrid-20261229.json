@@ -1,0 +1,131 @@
+{
+  "id": "stratification-hybrid-20261229",
+  "title": "Can a resolved salt profile drive the simpler momentum rule?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A simulated salt profile could drive the simplified momentum rule and improve all three Bay Point months.",
+  "question": "A twelve-layer salinity profile captures substantially more of the measured contrast, while the original signed momentum rule gives better velocities. Can they exchange only the information each needs?",
+  "method": [
+    "Use the archived bed profile solver with twelve and twenty-four vertical cells at the median pressure height. For each following momentum interval supply the simulated concentration difference between lower and upper half means, with no observed salt difference. Keep the signed one-step momentum stress, testing the recorded sampled thickness and the median pressure depth. Compare both concentration diffusivities, each at 60-second intervals with a log-law bed. Include current, previous-only and opposite sign controls.",
+    "Report simulated 4–30 ft difference at CM24, separate from the lower-minus-upper half average used in the momentum equation. For CM31 and Toland use the half averages for transfer. In addition to the direct previous-state check compare the unstratified solver and an independent, fully coupled extension that restricts momentum viscosity only on vertical faces where the previous velocity difference times the local horizontal gradient is positive. Retain ordinary viscosity elsewhere. Do not tune to reversal labels.",
+    "Require exact column conservation and inversion under reversed signs. Compare mean concentration and RMS error, sampled velocities, both tide directions, false and missed opposing samples by fortnight at every campaign. Keep partial Toland results separate."
+  ],
+  "measured": [
+    "Require a joint gain against the original two-layer coupled calculation in each supported CM24 second half, no loss of crossings, and credible transfer before recommending further testing. Growth at CM31 remains unsupported by a vertical reference even when the velocity error improves."
+  ],
+  "results": [
+    "With the preceding simulated vertical half difference, the 12-cell profile and pressure-depth momentum gave 5.04 cm/s and 2,262 µS/cm errors. Flood and ebb errors fell to 7.28 and 5.47 minutes. Forty opposing intervals were correct, two false.",
+    "Using a signed viscosity switch on each face instead gave 5.84 cm/s and 2,582 µS/cm. The one-way transfer worsened Van Sickle summer flood timing to 8.10 minutes from 7.17."
+  ],
+  "limitations": [
+    "A one-way embedded profile is a diagnostic, since the corrected velocity does not drive its salt. Testing the coupled variant prevents mistaking such information transfer for a self-contained solver.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "The profile can supply useful information, but the one-way version moved salt with different velocities from those reported for the channel.",
+  "prediction": "Better local diagnostics do not show that sharing the same transport will work.",
+  "decision": "Require a two-way correction with the same half-volume fluxes before further consideration.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Require a two-way correction with the same half-volume fluxes before further consideration."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_stratification_20261229/stratification-hybrid-plan.md"
+    },
+    {
+      "label": "Earlier signed mixing result",
+      "path": "tools/validation/bay_bed_density_20261229/overturn.json"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "First network transport attempt",
+      "path": "tools/validation/bay_cadence_20261229/strain.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "section.py",
+      "path": "tools/validation/bay_stratification_20261229/section.py"
+    },
+    {
+      "label": "section.json",
+      "path": "tools/validation/bay_stratification_20261229/section.json"
+    },
+    {
+      "label": "section.sha256",
+      "path": "tools/validation/bay_stratification_20261229/section.sha256"
+    },
+    {
+      "label": "column_run.py",
+      "path": "tools/validation/bay_stratification_20261229/column_run.py"
+    },
+    {
+      "label": "column-run.json",
+      "path": "tools/validation/bay_stratification_20261229/column-run.json"
+    },
+    {
+      "label": "column-run.sha256",
+      "path": "tools/validation/bay_stratification_20261229/column-run.sha256"
+    },
+    {
+      "label": "profile.py",
+      "path": "tools/validation/bay_stratification_20261229/profile.py"
+    },
+    {
+      "label": "stack.cpp.txt",
+      "path": "tools/validation/bay_stratification_20261229/stack.cpp.txt"
+    },
+    {
+      "label": "hybrid.py",
+      "path": "tools/validation/bay_stratification_20261229/hybrid.py"
+    },
+    {
+      "label": "faces.cpp.txt",
+      "path": "tools/validation/bay_stratification_20261229/faces.cpp.txt"
+    },
+    {
+      "label": "hybrid.json",
+      "path": "tools/validation/bay_stratification_20261229/hybrid.json"
+    },
+    {
+      "label": "hybrid.sha256",
+      "path": "tools/validation/bay_stratification_20261229/hybrid.sha256"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_stratification_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_stratification_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_stratification_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_stratification_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913"
+}

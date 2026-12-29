@@ -1,0 +1,110 @@
+{
+  "id": "current-transfer-axes-20261229",
+  "title": "Can realistic uncertainty in sensor direction and depth change which forecast is closer?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Every eligible station retained the velocity benefit when we rotated the heading both ways or removed the outer measurement bins. Turn timing was more sensitive.",
+  "question": "An apparent agreement may come from the chosen instrument axis or the lowest and highest bins.",
+  "method": [
+    "Repeat the fixed forecast comparisons at headings rotated plus or minus ten degrees. Test a reduced vertical span, dropping the deepest and two shallowest bins when at least four remain. Preserve all time masks, clocks, earlier cutoffs and scoring rules. Score the same stations under each perturbation with a matching primary subset."
+  ],
+  "measured": [
+    "Use only up-looking, six-minute instruments with a recorded flood axis, at least six contiguous bins, good quality bin flags and monotonically decreasing depths. Remove the most surface-exposed bin. Require complete target clock bounds to one interval and 80% paired coverage in each fortnight. Retain every excluded station and reason, with no substitution. Report equal-issue velocity RMS error, day 14, 90-minute penalized flood and ebb timing, missed turns, opposing samples found and false calls at 2 cm/s. Check mean velocity to 1e−12 m/s. Require lower mean velocity and day 14 errors, no station loss above 5%, at least as many hits and no more false calls, no worse mean timing in either direction and no loss against a held profile on matched issues. Require gains on both coasts for general adoption. No setting may be chosen per site. Keep agreement as a candidate only if aggregate velocity benefit survives all three perturbations. A rotation is a stress test, without an assumed calibration distribution."
+  ],
+  "results": [
+    "At +10° mean error fell from 0.13515 to 0.13389 m/s. At −10° it fell from 0.13795 to 0.13675. Inside the reduced column the change was 0.13983 to 0.13904. All three comparisons used the same ten stations and beat holding the last profile.",
+    "At +10° the corrected estimate found 236 versus 218 opposing samples with 430 versus 466 false calls. At −10° the corresponding counts were 261 versus 245 with 473 versus 514 false calls. The inner column gave 151 versus 136 with 370 versus 387 false calls.",
+    "Flood timing improved slightly at +10° from 18.84 to 18.77 minutes but worsened at −10° from 19.18 to 19.44. The primary difference does not have a stable sign under rotation."
+  ],
+  "limitations": [
+    "These are deliberately bracketed sensitivities. Ten degrees is not an estimate of a provider’s actual heading error.",
+    "Freeze the immediately preceding study at 419b6536. These instruments were selected from the NOAA inventory by geography and deployment span before downloading readings. Start the 28 days of fitting on 2013-07-31 for SFB1320, 1322, 1325, 1326, 1327 and 1330, on 2013-06-01 for SFB1312, 1315 and 1318, on 2019-08-16 for NYH1905 and 1924 and on 2019-06-27 for NYH1932, all at 00 UTC. Score the following 14 days at actual observation timestamps. Leave SFB1317, 1328, 1329, 1331, 1332 and NYH1920 for future studies. No new USGS data. This hindcast cannot establish when each agency reading became available. Shared tide dates reduce independence. No rival profile forecast is available on this grid."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The projected velocity can change sign near slack as the chosen channel axis rotates. The depth range changes how much of the shear an instrument sees.",
+  "prediction": "Velocity skill persisted but a reliable timing advantage did not.",
+  "decision": "Keep the original instrument headings. Require an independent check of channel orientation and local turns.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_current_transfer_20261229/current-transfer-axes-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_current_transfer_20261229/reproduce.md"
+    },
+    {
+      "label": "download",
+      "path": "tools/validation/bay_current_transfer_20261229/download.py"
+    },
+    {
+      "label": "issue",
+      "path": "tools/validation/bay_current_transfer_20261229/issue.py"
+    },
+    {
+      "label": "verify profiles",
+      "path": "tools/validation/bay_current_transfer_20261229/verify_profiles.py"
+    },
+    {
+      "label": "instrument",
+      "path": "tools/validation/bay_current_transfer_20261229/instrument.json"
+    },
+    {
+      "label": "receipts",
+      "path": "tools/validation/bay_current_transfer_20261229/receipts.json"
+    },
+    {
+      "label": "predictions",
+      "path": "tools/validation/bay_current_transfer_20261229/predictions.json"
+    },
+    {
+      "label": "support",
+      "path": "tools/validation/bay_current_transfer_20261229/support.csv"
+    },
+    {
+      "label": "velocity",
+      "path": "tools/validation/bay_current_transfer_20261229/velocity.csv"
+    },
+    {
+      "label": "daily",
+      "path": "tools/validation/bay_current_transfer_20261229/daily.csv"
+    },
+    {
+      "label": "transfer",
+      "path": "tools/validation/bay_current_transfer_20261229/transfer.csv"
+    },
+    {
+      "label": "forecast",
+      "path": "tools/validation/bay_current_transfer_20261229/forecast.sha256"
+    },
+    {
+      "label": "observation",
+      "path": "tools/validation/bay_current_transfer_20261229/observation.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_cadence_20261229/spread.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_cadence_20261229/reproduce.md"
+    }
+  ]
+}

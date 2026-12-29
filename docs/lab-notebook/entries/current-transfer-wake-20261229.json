@@ -1,0 +1,82 @@
+{
+  "id": "current-transfer-wake-20261229",
+  "title": "How often can an island wake put two layers in opposition without a salt gradient?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The physical flume showed opposing layer motion around an island. Simulating it with neutral drag and zero horizontal salt gradient missed those currents.",
+  "question": "A reversal indicator can mistake an island wake for an effect of density. Can real laboratory velocities expose this ambiguity?",
+  "method": [
+    "Use Paul Branson’s oscillatory shallow island wake experiment, UWA 2025, DOI 10.26182/wzfp-n564, Run24 only. Verify the archive and units. Identify the main motion from coordinates and metadata. Split the measured water column into lower and upper halves. Require at least two valid height samples per half. Compare local opposite flow against a neutral two-layer drag model driven by the measured column mean with zero salinity contrast. Confirm the stabilizing rule collapses to neutral. If physical dimensions or time are unavailable, report only the diagnostic. Separate near versus far field using recorded island position where identified. Otherwise use fixed thirds of the observed streamwise extent without claiming cause. Do not report tide timing without a resolved time axis."
+  ],
+  "measured": [
+    "Show both signs, missing observations, sensitivity to a threshold of 2%, 5% and 10% of representative speed, and comparison after averaging over horizontal positions. When possible, use the first half to identify scales, the last half for the diagnostic. Check exact neutral identity and zero added mean. Do not infer a salt flux from velocity alone."
+  ],
+  "results": [
+    "In Branson’s oscillatory flume 2,977 of 2,997 fluid columns had complete profiles. At a threshold of 5% of reference speed the near zone had 5,363 opposed samples out of 157,208. The far zone had 7,824 out of 354,836. Both flow directions were included.",
+    "Near the island the count varied from 9,178 at 2% to 2,296 at 10%. Farther away it went from 15,898 to 1,161. After spatial averaging, only four of 172 near frames and two far frames had opposing halves at 5%.",
+    "The neutral drag approximation made no positive calls at 5%. Its solution with the stabilizing switch was identical when density forcing was zero."
+  ],
+  "limitations": [
+    "The laboratory threshold is about 0.26 mm/s at 5%. Correlated pixels are not independent events. No density profile was supplied, and the test assumes a neutral fluid.",
+    "Use only the published laboratory run. Leave Run09 sealed. Keep raw files outside the notebook. Archive access failures or missing dimensions must stay visible. This is an independent physical analogy with no estuary model competitor, and no basis for tuning a field coefficient."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The observed layer motion challenges the neutral approximation. Velocity measurements alone cannot identify the separate effects of bottom friction, a wake or density.",
+  "prediction": "This is a measured-mean reconstruction and a check on the indicator. It does not measure forecast accuracy.",
+  "decision": "Use this wake as an independent control when evaluating density-driven reversals.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_current_transfer_20261229/current-transfer-wake-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_current_transfer_20261229/reproduce.md"
+    },
+    {
+      "label": "wake source",
+      "path": "tools/validation/bay_current_transfer_20261229/wake_source.py"
+    },
+    {
+      "label": "wake",
+      "path": "tools/validation/bay_current_transfer_20261229/wake.py"
+    },
+    {
+      "label": "wake source",
+      "path": "tools/validation/bay_current_transfer_20261229/wake-source.json"
+    },
+    {
+      "label": "wake check",
+      "path": "tools/validation/bay_current_transfer_20261229/wake-check.json"
+    },
+    {
+      "label": "wake scores",
+      "path": "tools/validation/bay_current_transfer_20261229/wake-scores.csv"
+    },
+    {
+      "label": "wake turns",
+      "path": "tools/validation/bay_current_transfer_20261229/wake-turns.csv"
+    },
+    {
+      "label": "wake",
+      "path": "tools/validation/bay_current_transfer_20261229/wake.sha256"
+    }
+  ]
+}

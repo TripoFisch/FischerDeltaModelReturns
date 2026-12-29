@@ -1,0 +1,123 @@
+{
+  "id": "stratification-renewal-20261229",
+  "title": "Does a finite salt supply stop the deep layer from accumulating too much salt?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Replacing the old water keeps Van Sickle from accumulating salt but also washes out too much at Bay Point.",
+  "question": "A weak scalar diffusivity allows a large contrast to build at Van Sickle. Does replacement of the original two layers by through-flow avoid this drift?",
+  "method": [
+    "Use an adjacent-reach box centered at the station. In each layer start at the same imposed midpoint concentration plus or minus half the previous vertical jump. Each inflowing end member has the observed lower concentration at that end. Compare full replacement over a full chord with a half-chord distance to either boundary. With lower and upper speeds U ± δ, compute the residence loss using their average absolute speed, allowing two ends to feed during opposition.",
+    "Compare an exact constant-source differential equation dJ/dt = 2 δ G − (K + (|U+δ|+|U−δ|)/L) J with the corresponding explicit two-box inflow calculation using exponential replacement by west or east end members over half a chord. Include the finite bound |J| ≤ |Cwest−Ceast| alone and an open-memory control. Use the 1981 scalar, 300-second primary and 60-second sensitivity updates, actual pressure, sampled thickness and the 7.92 m gauge separation at CM24. Test an additional scalar limit with mean throughflow only. No fitted residence time.",
+    "Track the imported and exported salt explicitly during exponential replacement. Preserve the incoming column mean for the signed anomaly step. Check that reversing both station order and velocity leaves the vertical prediction unchanged. Preserve equal end members, nonnegative concentrations and a declining or constant scalar spread under neutral renewal."
+  ],
+  "measured": [
+    "Require consistent velocity and concentration gains against both the split and open-memory controls, acceptable comparable timing and no evidence of the accumulating layer at CM31. Report all gauge support and pressure sensitivities."
+  ],
+  "results": [
+    "In August at Van Sickle the unrestricted calculation had a 21,677 µS/cm difference. A finite range reduced it to 1,583. Half-reach renewal and explicit replacement gave 130 and 124 respectively.",
+    "Bay Point salt error rose from 2,556 to 2,743 µS/cm with half-reach renewal and to 2,751 with explicit replacement. A range bound alone gave 2,562. End swapping and mass accounting checks passed."
+  ],
+  "limitations": [
+    "A local renewal model discards actual incoming vertical structure and the diagnosed midpoint concentration is reimposed. Vertical conservation alone does not validate a network salt budget.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Wholesale replacement assumes the entering water has no layering. Restricting the available range is less aggressive.",
+  "prediction": "No two-layer renewal method met the common transfer standard.",
+  "decision": "Carry the finite-supply alternatives into the resolved column without adopting them.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Carry the finite-supply alternatives into the resolved column without adopting them."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_stratification_20261229/stratification-renewal-plan.md"
+    },
+    {
+      "label": "Earlier signed mixing result",
+      "path": "tools/validation/bay_bed_density_20261229/overturn.json"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "First network transport attempt",
+      "path": "tools/validation/bay_cadence_20261229/strain.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "section.py",
+      "path": "tools/validation/bay_stratification_20261229/section.py"
+    },
+    {
+      "label": "section.json",
+      "path": "tools/validation/bay_stratification_20261229/section.json"
+    },
+    {
+      "label": "section.sha256",
+      "path": "tools/validation/bay_stratification_20261229/section.sha256"
+    },
+    {
+      "label": "column_run.py",
+      "path": "tools/validation/bay_stratification_20261229/column_run.py"
+    },
+    {
+      "label": "column-run.json",
+      "path": "tools/validation/bay_stratification_20261229/column-run.json"
+    },
+    {
+      "label": "column-run.sha256",
+      "path": "tools/validation/bay_stratification_20261229/column-run.sha256"
+    },
+    {
+      "label": "renewal.py",
+      "path": "tools/validation/bay_stratification_20261229/renewal.py"
+    },
+    {
+      "label": "renewal.json",
+      "path": "tools/validation/bay_stratification_20261229/renewal.json"
+    },
+    {
+      "label": "renewal.sha256",
+      "path": "tools/validation/bay_stratification_20261229/renewal.sha256"
+    },
+    {
+      "label": "diffusion.py",
+      "path": "tools/validation/bay_stratification_20261229/diffusion.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_stratification_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_stratification_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_stratification_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_stratification_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913"
+}

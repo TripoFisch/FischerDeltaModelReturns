@@ -1,0 +1,2643 @@
+{
+  "cases": {
+    "2022-01-CM24": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1170,
+          "rms": {
+            "sampled": 0.04220595478065242,
+            "sampled_linear_ec": 0.04220595478065242,
+            "five": 0.04341945300511856,
+            "five_linear_ec": 0.04341945300511856,
+            "mapped": 0.04012368216545643,
+            "mapped_linear_ec": 0.04012368216545643,
+            "median": 0.040490431222083706,
+            "median_linear_ec": 0.040490431222083706,
+            "pressure": 0.04044586560905764,
+            "pressure_linear_ec": 0.04044586560905764,
+            "step": 0.03859286176030074,
+            "linear": 0.03850998844327731
+          },
+          "opposite": {
+            "observed": 26,
+            "sampled": 1,
+            "sampled_linear_ec": 1,
+            "five": 0,
+            "five_linear_ec": 0,
+            "mapped": 2,
+            "mapped_linear_ec": 2,
+            "median": 2,
+            "median_linear_ec": 2,
+            "pressure": 2,
+            "pressure_linear_ec": 2,
+            "step": 1,
+            "linear": 1
+          },
+          "timing": {
+            "flood": {
+              "observed": 52,
+              "matched": {
+                "sampled": 52,
+                "sampled_linear_ec": 52,
+                "five": 52,
+                "five_linear_ec": 52,
+                "mapped": 52,
+                "mapped_linear_ec": 52,
+                "median": 52,
+                "median_linear_ec": 52,
+                "pressure": 52,
+                "pressure_linear_ec": 52,
+                "step": 52,
+                "linear": 52
+              },
+              "predicted": {
+                "sampled": 52,
+                "sampled_linear_ec": 52,
+                "five": 52,
+                "five_linear_ec": 52,
+                "mapped": 52,
+                "mapped_linear_ec": 52,
+                "median": 52,
+                "median_linear_ec": 52,
+                "pressure": 52,
+                "pressure_linear_ec": 52,
+                "step": 52,
+                "linear": 52
+              },
+              "common": 52,
+              "mae": {
+                "sampled": 3.67222436137784,
+                "sampled_linear_ec": 3.67222436137784,
+                "five": 3.768007068393322,
+                "five_linear_ec": 3.768007068393322,
+                "mapped": 3.5324234514712143,
+                "mapped_linear_ec": 3.5324234514712143,
+                "median": 3.560270461253822,
+                "median_linear_ec": 3.560270461253822,
+                "pressure": 3.5623860659364324,
+                "pressure_linear_ec": 3.5623860659364324,
+                "step": 3.547938665876595,
+                "linear": 3.5755666806004367
+              }
+            },
+            "ebb": {
+              "observed": 49,
+              "matched": {
+                "sampled": 49,
+                "sampled_linear_ec": 49,
+                "five": 49,
+                "five_linear_ec": 49,
+                "mapped": 49,
+                "mapped_linear_ec": 49,
+                "median": 49,
+                "median_linear_ec": 49,
+                "pressure": 49,
+                "pressure_linear_ec": 49,
+                "step": 49,
+                "linear": 49
+              },
+              "predicted": {
+                "sampled": 50,
+                "sampled_linear_ec": 50,
+                "five": 50,
+                "five_linear_ec": 50,
+                "mapped": 50,
+                "mapped_linear_ec": 50,
+                "median": 50,
+                "median_linear_ec": 50,
+                "pressure": 50,
+                "pressure_linear_ec": 50,
+                "step": 50,
+                "linear": 50
+              },
+              "common": 49,
+              "mae": {
+                "sampled": 7.6016398660686555,
+                "sampled_linear_ec": 7.6016398660686555,
+                "five": 7.840308834323469,
+                "five_linear_ec": 7.840308834323469,
+                "mapped": 7.100897830663895,
+                "mapped_linear_ec": 7.100897830663895,
+                "median": 7.190804154973249,
+                "median_linear_ec": 7.190804154973249,
+                "pressure": 7.161460860651367,
+                "pressure_linear_ec": 7.161460860651367,
+                "step": 7.037358843930522,
+                "linear": 7.017344635740226
+              }
+            }
+          },
+          "correct": {
+            "sampled": 1,
+            "sampled_linear_ec": 1,
+            "five": 0,
+            "five_linear_ec": 0,
+            "mapped": 2,
+            "mapped_linear_ec": 2,
+            "median": 2,
+            "median_linear_ec": 2,
+            "pressure": 2,
+            "pressure_linear_ec": 2,
+            "step": 1,
+            "linear": 1
+          },
+          "slack": {
+            "sampled": 0.0034894598562143168,
+            "sampled_linear_ec": 0.0034894598562143168,
+            "five": 0.0010512605430801642,
+            "five_linear_ec": 0.0010512605430801642,
+            "mapped": 0.007251240560531485,
+            "mapped_linear_ec": 0.007251240560531485,
+            "median": 0.0066124706579281526,
+            "median_linear_ec": 0.0066124706579281526,
+            "pressure": 0.006701711221657296,
+            "pressure_linear_ec": 0.006701711221657296,
+            "step": 0.005409786530004471,
+            "linear": 0.0049088577190612055,
+            "observed": 0.04370198628511914
+          },
+          "means": {
+            "sampled": 2.416080713593776,
+            "sampled_linear_ec": 4.727643565206902,
+            "five": 0.8519562147890805,
+            "five_linear_ec": 2.7006330443842024,
+            "mapped": 6.033715053981386,
+            "mapped_linear_ec": 8.118164031185655,
+            "median": 5.300112080770268,
+            "median_linear_ec": 7.49149730398722,
+            "pressure": 5.282536929568978,
+            "pressure_linear_ec": 7.469474795202926,
+            "step": 7.469474795202926,
+            "linear": 7.469474795202926,
+            "observed": 1044.8282051282051
+          },
+          "salt_rms": {
+            "sampled": 2120.5157717813604,
+            "sampled_linear_ec": 2115.9170118356456,
+            "five": 2123.6896472726053,
+            "five_linear_ec": 2120.084958424934,
+            "mapped": 2113.1692330206265,
+            "mapped_linear_ec": 2109.0101092155237,
+            "median": 2114.648683707453,
+            "median_linear_ec": 2110.2706929391775,
+            "pressure": 2114.5726371834157,
+            "pressure_linear_ec": 2110.2148504543425,
+            "step": 2110.2148504543425,
+            "linear": 2110.2148504543425
+          },
+          "salt_std": {
+            "sampled": 10.085038225330107,
+            "sampled_linear_ec": 19.733805167431118,
+            "five": 4.01111534856896,
+            "five_linear_ec": 12.714914765735715,
+            "mapped": 24.3265981841214,
+            "mapped_linear_ec": 32.73063321893656,
+            "median": 21.375053871945138,
+            "median_linear_ec": 30.212787204112605,
+            "pressure": 21.354688661988575,
+            "pressure_linear_ec": 30.038619970417976,
+            "step": 30.038619970417976,
+            "linear": 30.038619970417976,
+            "observed": 1850.809237763062
+          }
+        },
+        {
+          "n": 1236,
+          "rms": {
+            "sampled": 0.06327250256455776,
+            "sampled_linear_ec": 0.06327250256455776,
+            "five": 0.06630461994932535,
+            "five_linear_ec": 0.06630461994932535,
+            "mapped": 0.05839338093134533,
+            "mapped_linear_ec": 0.05839338093134533,
+            "median": 0.05923202069615128,
+            "median_linear_ec": 0.05923202069615128,
+            "pressure": 0.05923003536938349,
+            "pressure_linear_ec": 0.05923003536938349,
+            "step": 0.06303025773268314,
+            "linear": 0.06535807044491733
+          },
+          "opposite": {
+            "observed": 60,
+            "sampled": 2,
+            "sampled_linear_ec": 2,
+            "five": 0,
+            "five_linear_ec": 0,
+            "mapped": 5,
+            "mapped_linear_ec": 5,
+            "median": 5,
+            "median_linear_ec": 5,
+            "pressure": 5,
+            "pressure_linear_ec": 5,
+            "step": 2,
+            "linear": 1
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 11.1491486661964,
+                "sampled_linear_ec": 11.1491486661964,
+                "five": 12.019729236899703,
+                "five_linear_ec": 12.019729236899703,
+                "mapped": 10.075338397864941,
+                "mapped_linear_ec": 10.075338397864941,
+                "median": 10.250750091616753,
+                "median_linear_ec": 10.250750091616753,
+                "pressure": 10.28106194720776,
+                "pressure_linear_ec": 10.28106194720776,
+                "step": 11.035772964841238,
+                "linear": 11.311993736359808
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 9.959964077091879,
+                "sampled_linear_ec": 9.959964077091879,
+                "five": 10.782787889449132,
+                "five_linear_ec": 10.782787889449132,
+                "mapped": 8.562801814672572,
+                "mapped_linear_ec": 8.562801814672572,
+                "median": 8.804081132911422,
+                "median_linear_ec": 8.804081132911422,
+                "pressure": 8.746297495301675,
+                "pressure_linear_ec": 8.746297495301675,
+                "step": 8.990927075415298,
+                "linear": 9.06199868602885
+              }
+            }
+          },
+          "correct": {
+            "sampled": 2,
+            "sampled_linear_ec": 2,
+            "five": 0,
+            "five_linear_ec": 0,
+            "mapped": 5,
+            "mapped_linear_ec": 5,
+            "median": 5,
+            "median_linear_ec": 5,
+            "pressure": 5,
+            "pressure_linear_ec": 5,
+            "step": 2,
+            "linear": 1
+          },
+          "slack": {
+            "sampled": 0.009059395323904406,
+            "sampled_linear_ec": 0.009059395323904406,
+            "five": 0.003734693697186169,
+            "five_linear_ec": 0.003734693697186169,
+            "mapped": 0.017082209318307316,
+            "mapped_linear_ec": 0.017082209318307316,
+            "median": 0.015736330655055527,
+            "median_linear_ec": 0.015736330655055527,
+            "pressure": 0.015849303014519433,
+            "pressure_linear_ec": 0.015849303014519433,
+            "step": 0.012655945733508464,
+            "linear": 0.01154095054627021,
+            "observed": 0.07583408311864118
+          },
+          "means": {
+            "sampled": 7.607643229968207,
+            "sampled_linear_ec": 14.886185449099269,
+            "five": 2.73833410876368,
+            "five_linear_ec": 8.680300058052165,
+            "mapped": 18.44764269522922,
+            "mapped_linear_ec": 24.820693063679553,
+            "median": 16.328749975021342,
+            "median_linear_ec": 23.080037657916087,
+            "pressure": 16.039373971428287,
+            "pressure_linear_ec": 22.817047500250318,
+            "step": 22.817047500250318,
+            "linear": 22.817047500250318,
+            "observed": 2887.499190938511
+          },
+          "salt_rms": {
+            "sampled": 3427.1336114211367,
+            "sampled_linear_ec": 3417.485888203993,
+            "five": 3433.621807974292,
+            "five_linear_ec": 3425.6889466223197,
+            "mapped": 3412.984727382887,
+            "mapped_linear_ec": 3404.6816514289612,
+            "median": 3415.716196529815,
+            "median_linear_ec": 3406.889162816006,
+            "pressure": 3415.93704147113,
+            "pressure_linear_ec": 3407.1196452547324,
+            "step": 3407.1196452547324,
+            "linear": 3407.1196452547324
+          },
+          "salt_std": {
+            "sampled": 18.60424766611446,
+            "sampled_linear_ec": 36.40368935911701,
+            "five": 7.8855683913272365,
+            "five_linear_ec": 24.996620955036036,
+            "mapped": 41.12202901571343,
+            "mapped_linear_ec": 55.328329869415086,
+            "median": 36.71258654781511,
+            "median_linear_ec": 51.89177869336375,
+            "pressure": 36.44073798577335,
+            "pressure_linear_ec": 51.35453045325736,
+            "step": 51.35453045325736,
+            "linear": 51.35453045325736,
+            "observed": 1864.780015787626
+          }
+        }
+      ],
+      "stats": {
+        "sampled": {
+          "starts": 25,
+          "overturns": 1163,
+          "limited": 0
+        },
+        "sampled_linear_ec": {
+          "starts": 25,
+          "overturns": 1163,
+          "limited": 0
+        },
+        "five": {
+          "starts": 25,
+          "overturns": 1223,
+          "limited": 0
+        },
+        "five_linear_ec": {
+          "starts": 25,
+          "overturns": 1223,
+          "limited": 0
+        },
+        "mapped": {
+          "starts": 25,
+          "overturns": 1097,
+          "limited": 0
+        },
+        "mapped_linear_ec": {
+          "starts": 25,
+          "overturns": 1097,
+          "limited": 0
+        },
+        "median": {
+          "starts": 25,
+          "overturns": 1106,
+          "limited": 0
+        },
+        "median_linear_ec": {
+          "starts": 25,
+          "overturns": 1106,
+          "limited": 0
+        },
+        "pressure": {
+          "starts": 25,
+          "overturns": 1105,
+          "limited": 0
+        },
+        "pressure_linear_ec": {
+          "starts": 25,
+          "overturns": 1105,
+          "limited": 0
+        },
+        "step": {
+          "starts": 25,
+          "overturns": 1105,
+          "limited": 0
+        },
+        "linear": {
+          "starts": 25,
+          "overturns": 1105,
+          "limited": 0
+        }
+      },
+      "velocity_multiplier": {
+        "step": [
+          0.6641975308641974,
+          0.7868312757201603,
+          0.8855967078189257
+        ],
+        "linear": [
+          0.663023679417122,
+          0.7217925837794941,
+          0.7772795216741379
+        ]
+      }
+    },
+    "2022-08-CM24": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1237,
+          "rms": {
+            "sampled": 0.05487635093096889,
+            "sampled_linear_ec": 0.05487635093096889,
+            "five": 0.05798602736153277,
+            "five_linear_ec": 0.05798602736153277,
+            "mapped": 0.05118540112708401,
+            "mapped_linear_ec": 0.05118540112708401,
+            "median": 0.05151018929659524,
+            "median_linear_ec": 0.05151018929659524,
+            "pressure": 0.051487001184696284,
+            "pressure_linear_ec": 0.051487001184696284,
+            "step": 0.054260782092319486,
+            "linear": 0.05682253039004822
+          },
+          "opposite": {
+            "observed": 39,
+            "sampled": 8,
+            "sampled_linear_ec": 8,
+            "five": 5,
+            "five_linear_ec": 5,
+            "mapped": 13,
+            "mapped_linear_ec": 13,
+            "median": 13,
+            "median_linear_ec": 13,
+            "pressure": 13,
+            "pressure_linear_ec": 13,
+            "step": 7,
+            "linear": 7
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 9.332693339842889,
+                "sampled_linear_ec": 9.332693339842889,
+                "five": 10.205410712088147,
+                "five_linear_ec": 10.205410712088147,
+                "mapped": 8.477683599624369,
+                "mapped_linear_ec": 8.477683599624369,
+                "median": 8.550155481254613,
+                "median_linear_ec": 8.550155481254613,
+                "pressure": 8.589241647265023,
+                "pressure_linear_ec": 8.589241647265023,
+                "step": 9.33154092811876,
+                "linear": 9.626497331592772
+              }
+            },
+            "ebb": {
+              "observed": 52,
+              "matched": {
+                "sampled": 52,
+                "sampled_linear_ec": 52,
+                "five": 52,
+                "five_linear_ec": 52,
+                "mapped": 52,
+                "mapped_linear_ec": 52,
+                "median": 52,
+                "median_linear_ec": 52,
+                "pressure": 52,
+                "pressure_linear_ec": 52,
+                "step": 52,
+                "linear": 52
+              },
+              "predicted": {
+                "sampled": 52,
+                "sampled_linear_ec": 52,
+                "five": 52,
+                "five_linear_ec": 52,
+                "mapped": 52,
+                "mapped_linear_ec": 52,
+                "median": 52,
+                "median_linear_ec": 52,
+                "pressure": 52,
+                "pressure_linear_ec": 52,
+                "step": 52,
+                "linear": 52
+              },
+              "common": 52,
+              "mae": {
+                "sampled": 3.8164688290025177,
+                "sampled_linear_ec": 3.8164688290025177,
+                "five": 4.416598544742626,
+                "five_linear_ec": 4.416598544742626,
+                "mapped": 2.9288343442603946,
+                "mapped_linear_ec": 2.9288343442603946,
+                "median": 3.008115580663658,
+                "median_linear_ec": 3.008115580663658,
+                "pressure": 2.9502565098496585,
+                "pressure_linear_ec": 2.9502565098496585,
+                "step": 3.0175315849483013,
+                "linear": 3.040614648793752
+              }
+            }
+          },
+          "correct": {
+            "sampled": 8,
+            "sampled_linear_ec": 8,
+            "five": 5,
+            "five_linear_ec": 5,
+            "mapped": 13,
+            "mapped_linear_ec": 13,
+            "median": 13,
+            "median_linear_ec": 13,
+            "pressure": 13,
+            "pressure_linear_ec": 13,
+            "step": 7,
+            "linear": 7
+          },
+          "slack": {
+            "sampled": 0.013374296197441514,
+            "sampled_linear_ec": 0.013374296197441514,
+            "five": 0.007724642552151051,
+            "five_linear_ec": 0.007724642552151051,
+            "mapped": 0.020076468021697783,
+            "mapped_linear_ec": 0.020076468021697783,
+            "median": 0.019481896430763215,
+            "median_linear_ec": 0.019481896430763215,
+            "pressure": 0.01952031184288202,
+            "pressure_linear_ec": 0.01952031184288202,
+            "step": 0.015938045191637586,
+            "linear": 0.014487330661502467,
+            "observed": 0.07372090851033039
+          },
+          "means": {
+            "sampled": 8.222188098219732,
+            "sampled_linear_ec": 15.514094343040892,
+            "five": 2.9134184513839854,
+            "five_linear_ec": 9.235303417411123,
+            "mapped": 17.06939436506568,
+            "mapped_linear_ec": 22.966305523022935,
+            "median": 16.16696558972413,
+            "median_linear_ec": 22.28173372268622,
+            "pressure": 15.806127234545615,
+            "pressure_linear_ec": 21.979117716801696,
+            "step": 21.979117716801696,
+            "linear": 21.979117716801696,
+            "observed": 2608.803556992724
+          },
+          "salt_rms": {
+            "sampled": 2939.332145824034,
+            "sampled_linear_ec": 2929.664920250217,
+            "five": 2946.3767315120613,
+            "five_linear_ec": 2937.850907994375,
+            "mapped": 2927.953592219567,
+            "mapped_linear_ec": 2920.3120168020027,
+            "median": 2929.101313630478,
+            "median_linear_ec": 2921.162138231035,
+            "pressure": 2929.458623035288,
+            "pressure_linear_ec": 2921.4859608549295,
+            "step": 2921.4859608549295,
+            "linear": 2921.4859608549295
+          },
+          "salt_std": {
+            "sampled": 19.98947427042028,
+            "sampled_linear_ec": 37.717282309101584,
+            "five": 8.841335351353521,
+            "five_linear_ec": 28.026325756962557,
+            "mapped": 37.23013690191711,
+            "mapped_linear_ec": 50.09191776032349,
+            "median": 35.48278635940991,
+            "median_linear_ec": 48.90330179844376,
+            "pressure": 35.231908629261454,
+            "pressure_linear_ec": 48.40988591332475,
+            "step": 48.40988591332475,
+            "linear": 48.40988591332475,
+            "observed": 1377.923885945906
+          }
+        },
+        {
+          "n": 1273,
+          "rms": {
+            "sampled": 0.05366382003275582,
+            "sampled_linear_ec": 0.05366382003275582,
+            "five": 0.056798426573698935,
+            "five_linear_ec": 0.056798426573698935,
+            "mapped": 0.049688264226034645,
+            "mapped_linear_ec": 0.049688264226034645,
+            "median": 0.0500341442580519,
+            "median_linear_ec": 0.0500341442580519,
+            "pressure": 0.050024103439998996,
+            "pressure_linear_ec": 0.050024103439998996,
+            "step": 0.05352984425735622,
+            "linear": 0.056264853426244474
+          },
+          "opposite": {
+            "observed": 52,
+            "sampled": 9,
+            "sampled_linear_ec": 9,
+            "five": 5,
+            "five_linear_ec": 5,
+            "mapped": 15,
+            "mapped_linear_ec": 15,
+            "median": 14,
+            "median_linear_ec": 14,
+            "pressure": 14,
+            "pressure_linear_ec": 14,
+            "step": 11,
+            "linear": 9
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 10.539426291361451,
+                "sampled_linear_ec": 10.539426291361451,
+                "five": 11.65164676287936,
+                "five_linear_ec": 11.65164676287936,
+                "mapped": 9.16008866240305,
+                "mapped_linear_ec": 9.16008866240305,
+                "median": 9.278766676231667,
+                "median_linear_ec": 9.278766676231667,
+                "pressure": 9.32201021902815,
+                "pressure_linear_ec": 9.32201021902815,
+                "step": 10.245993161780966,
+                "linear": 10.586983987716613
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 4.820159682452127,
+                "sampled_linear_ec": 4.820159682452127,
+                "five": 5.410933124384394,
+                "five_linear_ec": 5.410933124384394,
+                "mapped": 3.939051367342472,
+                "mapped_linear_ec": 3.939051367342472,
+                "median": 4.022923014644119,
+                "median_linear_ec": 4.022923014644119,
+                "pressure": 3.99388371511466,
+                "pressure_linear_ec": 3.99388371511466,
+                "step": 4.157170092962958,
+                "linear": 4.20844217631276
+              }
+            }
+          },
+          "correct": {
+            "sampled": 9,
+            "sampled_linear_ec": 9,
+            "five": 5,
+            "five_linear_ec": 5,
+            "mapped": 15,
+            "mapped_linear_ec": 15,
+            "median": 14,
+            "median_linear_ec": 14,
+            "pressure": 14,
+            "pressure_linear_ec": 14,
+            "step": 11,
+            "linear": 9
+          },
+          "slack": {
+            "sampled": 0.014175635326440209,
+            "sampled_linear_ec": 0.014175635326440209,
+            "five": 0.007981599234303789,
+            "five_linear_ec": 0.007981599234303789,
+            "mapped": 0.022311552641672328,
+            "mapped_linear_ec": 0.022311552641672328,
+            "median": 0.02158379421205324,
+            "median_linear_ec": 0.02158379421205324,
+            "pressure": 0.021526582274935733,
+            "pressure_linear_ec": 0.021526582274935733,
+            "step": 0.017475163469888855,
+            "linear": 0.015921297131018634,
+            "observed": 0.0662377856575764
+          },
+          "means": {
+            "sampled": 8.790240361849364,
+            "sampled_linear_ec": 16.58592781418663,
+            "five": 2.937100897118074,
+            "five_linear_ec": 9.310374875792526,
+            "mapped": 21.247613180367036,
+            "mapped_linear_ec": 28.58796073831533,
+            "median": 19.942333410459995,
+            "median_linear_ec": 27.48504414108059,
+            "pressure": 19.604050021486792,
+            "pressure_linear_ec": 27.134496395449972,
+            "step": 27.134496395449972,
+            "linear": 27.134496395449972,
+            "observed": 2244.6975648075413
+          },
+          "salt_rms": {
+            "sampled": 2624.2875393285076,
+            "sampled_linear_ec": 2614.035210352144,
+            "five": 2632.150154373771,
+            "five_linear_ec": 2623.8640285924,
+            "mapped": 2606.4504674008185,
+            "mapped_linear_ec": 2596.592432386647,
+            "median": 2608.3064450957163,
+            "median_linear_ec": 2598.170613147277,
+            "pressure": 2608.6143011639833,
+            "pressure_linear_ec": 2598.575776973511,
+            "step": 2598.575776973511,
+            "linear": 2598.575776973511
+          },
+          "salt_std": {
+            "sampled": 22.46668407366176,
+            "sampled_linear_ec": 42.391423320703495,
+            "five": 8.467206934710813,
+            "five_linear_ec": 26.840368606478503,
+            "mapped": 66.09354546442452,
+            "mapped_linear_ec": 88.92667928174262,
+            "median": 61.44955773707573,
+            "median_linear_ec": 84.69138350517875,
+            "pressure": 61.03925811178514,
+            "pressure_linear_ec": 83.41059586642962,
+            "step": 83.41059586642962,
+            "linear": 83.41059586642962,
+            "observed": 1381.981428864724
+          }
+        }
+      ],
+      "stats": {
+        "sampled": {
+          "starts": 23,
+          "overturns": 1200,
+          "limited": 0
+        },
+        "sampled_linear_ec": {
+          "starts": 23,
+          "overturns": 1200,
+          "limited": 0
+        },
+        "five": {
+          "starts": 23,
+          "overturns": 1285,
+          "limited": 0
+        },
+        "five_linear_ec": {
+          "starts": 23,
+          "overturns": 1285,
+          "limited": 0
+        },
+        "mapped": {
+          "starts": 23,
+          "overturns": 1124,
+          "limited": 0
+        },
+        "mapped_linear_ec": {
+          "starts": 23,
+          "overturns": 1124,
+          "limited": 0
+        },
+        "median": {
+          "starts": 23,
+          "overturns": 1132,
+          "limited": 0
+        },
+        "median_linear_ec": {
+          "starts": 23,
+          "overturns": 1132,
+          "limited": 0
+        },
+        "pressure": {
+          "starts": 23,
+          "overturns": 1131,
+          "limited": 0
+        },
+        "pressure_linear_ec": {
+          "starts": 23,
+          "overturns": 1131,
+          "limited": 0
+        },
+        "step": {
+          "starts": 23,
+          "overturns": 1131,
+          "limited": 0
+        },
+        "linear": {
+          "starts": 23,
+          "overturns": 1131,
+          "limited": 0
+        }
+      },
+      "velocity_multiplier": {
+        "step": [
+          0.6880952380952379,
+          0.7952380952380951,
+          0.8896825396825354
+        ],
+        "linear": [
+          0.6774193548387097,
+          0.7304347826086957,
+          0.7845579078455766
+        ]
+      }
+    },
+    "2021-08-CM24": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1303,
+          "rms": {
+            "sampled": 0.051879195837704,
+            "sampled_linear_ec": 0.051879195837704,
+            "five": 0.05470572055048139,
+            "five_linear_ec": 0.05470572055048139,
+            "mapped": 0.04774095803906538,
+            "mapped_linear_ec": 0.04774095803906538,
+            "median": 0.04837047920016197,
+            "median_linear_ec": 0.04837047920016197,
+            "pressure": 0.04841619600198244,
+            "pressure_linear_ec": 0.04841619600198244,
+            "step": 0.05371051026804684,
+            "linear": 0.05678893633612418
+          },
+          "opposite": {
+            "observed": 46,
+            "sampled": 5,
+            "sampled_linear_ec": 5,
+            "five": 2,
+            "five_linear_ec": 2,
+            "mapped": 8,
+            "mapped_linear_ec": 8,
+            "median": 8,
+            "median_linear_ec": 8,
+            "pressure": 8,
+            "pressure_linear_ec": 8,
+            "step": 7,
+            "linear": 4
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 9.316882618392507,
+                "sampled_linear_ec": 9.316882618392507,
+                "five": 10.404333167674917,
+                "five_linear_ec": 10.404333167674917,
+                "mapped": 7.902838418743125,
+                "mapped_linear_ec": 7.902838418743125,
+                "median": 8.122023089823347,
+                "median_linear_ec": 8.122023089823347,
+                "pressure": 8.182260812018756,
+                "pressure_linear_ec": 8.182260812018756,
+                "step": 9.12269719414137,
+                "linear": 9.444272028075325
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "sampled_linear_ec": 54,
+                "five": 54,
+                "five_linear_ec": 54,
+                "mapped": 54,
+                "mapped_linear_ec": 54,
+                "median": 54,
+                "median_linear_ec": 54,
+                "pressure": 54,
+                "pressure_linear_ec": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 4.30981342466893,
+                "sampled_linear_ec": 4.30981342466893,
+                "five": 4.7014897306346235,
+                "five_linear_ec": 4.7014897306346235,
+                "mapped": 3.6978532608460495,
+                "mapped_linear_ec": 3.6978532608460495,
+                "median": 3.7831508617296263,
+                "median_linear_ec": 3.7831508617296263,
+                "pressure": 3.7597997018860445,
+                "pressure_linear_ec": 3.7597997018860445,
+                "step": 3.8985068024722516,
+                "linear": 3.937303733356573
+              }
+            }
+          },
+          "correct": {
+            "sampled": 5,
+            "sampled_linear_ec": 5,
+            "five": 2,
+            "five_linear_ec": 2,
+            "mapped": 8,
+            "mapped_linear_ec": 8,
+            "median": 8,
+            "median_linear_ec": 8,
+            "pressure": 8,
+            "pressure_linear_ec": 8,
+            "step": 7,
+            "linear": 4
+          },
+          "slack": {
+            "sampled": 0.010264072040879542,
+            "sampled_linear_ec": 0.010264072040879542,
+            "five": 0.004194966127716376,
+            "five_linear_ec": 0.004194966127716376,
+            "mapped": 0.019549950934354913,
+            "mapped_linear_ec": 0.019549950934354913,
+            "median": 0.01809354807305135,
+            "median_linear_ec": 0.01809354807305135,
+            "pressure": 0.018176522913042177,
+            "pressure_linear_ec": 0.018176522913042177,
+            "step": 0.014364994038692845,
+            "linear": 0.013157914444950349,
+            "observed": 0.050715534623384136
+          },
+          "means": {
+            "sampled": 9.394119803857244,
+            "sampled_linear_ec": 18.381856943606888,
+            "five": 3.3395077759014287,
+            "five_linear_ec": 10.585972488985457,
+            "mapped": 23.205322058357684,
+            "mapped_linear_ec": 31.221993279568558,
+            "median": 20.577305210900896,
+            "median_linear_ec": 28.94751982284265,
+            "pressure": 20.09776202677374,
+            "pressure_linear_ec": 28.481095168146982,
+            "step": 28.481095168146982,
+            "linear": 28.481095168146982,
+            "observed": 2563.6224098234843
+          },
+          "salt_rms": {
+            "sampled": 2909.552904093821,
+            "sampled_linear_ec": 2898.1867979115655,
+            "five": 2917.218728763102,
+            "five_linear_ec": 2907.848236438726,
+            "mapped": 2892.3311396751315,
+            "mapped_linear_ec": 2882.4250298127963,
+            "median": 2895.585261720098,
+            "median_linear_ec": 2885.199166865944,
+            "pressure": 2895.993176998148,
+            "pressure_linear_ec": 2885.652909730485,
+            "step": 2885.652909730485,
+            "linear": 2885.652909730485
+          },
+          "salt_std": {
+            "sampled": 22.30998475980636,
+            "sampled_linear_ec": 43.65485610481814,
+            "five": 9.49257799394204,
+            "five_linear_ec": 30.090712834556754,
+            "mapped": 52.78161522177983,
+            "mapped_linear_ec": 71.01591745181813,
+            "median": 46.40670407892508,
+            "median_linear_ec": 65.28352339964458,
+            "pressure": 45.98016160467949,
+            "pressure_linear_ec": 64.2233583308259,
+            "step": 64.2233583308259,
+            "linear": 64.2233583308259,
+            "observed": 1401.2426516158137
+          }
+        },
+        {
+          "n": 1105,
+          "rms": {
+            "sampled": 0.05419321769868619,
+            "sampled_linear_ec": 0.05419321769868619,
+            "five": 0.05674105581798827,
+            "five_linear_ec": 0.05674105581798827,
+            "mapped": 0.05047437962392372,
+            "mapped_linear_ec": 0.05047437962392372,
+            "median": 0.05102833127096397,
+            "median_linear_ec": 0.05102833127096397,
+            "pressure": 0.05100353707151596,
+            "pressure_linear_ec": 0.05100353707151596,
+            "step": 0.056328613856686305,
+            "linear": 0.05943485034363749
+          },
+          "opposite": {
+            "observed": 32,
+            "sampled": 3,
+            "sampled_linear_ec": 3,
+            "five": 2,
+            "five_linear_ec": 2,
+            "mapped": 6,
+            "mapped_linear_ec": 6,
+            "median": 5,
+            "median_linear_ec": 5,
+            "pressure": 5,
+            "pressure_linear_ec": 5,
+            "step": 3,
+            "linear": 2
+          },
+          "timing": {
+            "flood": {
+              "observed": 44,
+              "matched": {
+                "sampled": 44,
+                "sampled_linear_ec": 44,
+                "five": 44,
+                "five_linear_ec": 44,
+                "mapped": 44,
+                "mapped_linear_ec": 44,
+                "median": 44,
+                "median_linear_ec": 44,
+                "pressure": 44,
+                "pressure_linear_ec": 44,
+                "step": 44,
+                "linear": 44
+              },
+              "predicted": {
+                "sampled": 44,
+                "sampled_linear_ec": 44,
+                "five": 44,
+                "five_linear_ec": 44,
+                "mapped": 44,
+                "mapped_linear_ec": 44,
+                "median": 44,
+                "median_linear_ec": 44,
+                "pressure": 44,
+                "pressure_linear_ec": 44,
+                "step": 44,
+                "linear": 44
+              },
+              "common": 44,
+              "mae": {
+                "sampled": 7.699681311761114,
+                "sampled_linear_ec": 7.699681311761114,
+                "five": 8.522098601965064,
+                "five_linear_ec": 8.522098601965064,
+                "mapped": 6.7689586768604135,
+                "mapped_linear_ec": 6.7689586768604135,
+                "median": 6.893823359246281,
+                "median_linear_ec": 6.893823359246281,
+                "pressure": 6.931050054474988,
+                "pressure_linear_ec": 6.931050054474988,
+                "step": 7.689398223364895,
+                "linear": 7.9492072759365495
+              }
+            },
+            "ebb": {
+              "observed": 46,
+              "matched": {
+                "sampled": 46,
+                "sampled_linear_ec": 46,
+                "five": 46,
+                "five_linear_ec": 46,
+                "mapped": 46,
+                "mapped_linear_ec": 46,
+                "median": 46,
+                "median_linear_ec": 46,
+                "pressure": 46,
+                "pressure_linear_ec": 46,
+                "step": 46,
+                "linear": 46
+              },
+              "predicted": {
+                "sampled": 46,
+                "sampled_linear_ec": 46,
+                "five": 46,
+                "five_linear_ec": 46,
+                "mapped": 46,
+                "mapped_linear_ec": 46,
+                "median": 46,
+                "median_linear_ec": 46,
+                "pressure": 46,
+                "pressure_linear_ec": 46,
+                "step": 46,
+                "linear": 46
+              },
+              "common": 46,
+              "mae": {
+                "sampled": 4.092107942651795,
+                "sampled_linear_ec": 4.092107942651795,
+                "five": 4.732686518165081,
+                "five_linear_ec": 4.732686518165081,
+                "mapped": 3.0883553108281414,
+                "mapped_linear_ec": 3.0883553108281414,
+                "median": 3.2337692015520902,
+                "median_linear_ec": 3.2337692015520902,
+                "pressure": 3.1666029022763604,
+                "pressure_linear_ec": 3.1666029022763604,
+                "step": 3.3083628595037307,
+                "linear": 3.344426401607368
+              }
+            }
+          },
+          "correct": {
+            "sampled": 3,
+            "sampled_linear_ec": 3,
+            "five": 2,
+            "five_linear_ec": 2,
+            "mapped": 6,
+            "mapped_linear_ec": 6,
+            "median": 5,
+            "median_linear_ec": 5,
+            "pressure": 5,
+            "pressure_linear_ec": 5,
+            "step": 3,
+            "linear": 2
+          },
+          "slack": {
+            "sampled": 0.012584924055665785,
+            "sampled_linear_ec": 0.012584924055665785,
+            "five": 0.006393230542224179,
+            "five_linear_ec": 0.006393230542224179,
+            "mapped": 0.02131311336430952,
+            "mapped_linear_ec": 0.02131311336430952,
+            "median": 0.02001348943734702,
+            "median_linear_ec": 0.02001348943734702,
+            "pressure": 0.020158608737993175,
+            "pressure_linear_ec": 0.020158608737993175,
+            "step": 0.01588970024179233,
+            "linear": 0.014568005607716795,
+            "observed": 0.0693865141794604
+          },
+          "means": {
+            "sampled": 7.166484628995583,
+            "sampled_linear_ec": 14.022952441447952,
+            "five": 2.5486732427086944,
+            "five_linear_ec": 8.079090285527144,
+            "mapped": 16.80673753107184,
+            "mapped_linear_ec": 22.612909440642998,
+            "median": 15.128983241252925,
+            "median_linear_ec": 21.2829881166179,
+            "pressure": 14.804428757427731,
+            "pressure_linear_ec": 20.991202835681545,
+            "step": 20.991202835681545,
+            "linear": 20.991202835681545,
+            "observed": 2096.289592760181
+          },
+          "salt_rms": {
+            "sampled": 2411.1771980455555,
+            "sampled_linear_ec": 2401.3498796993003,
+            "five": 2417.711372312713,
+            "five_linear_ec": 2409.445201514037,
+            "mapped": 2397.8806850947585,
+            "mapped_linear_ec": 2389.8148277245778,
+            "median": 2400.1743879735723,
+            "median_linear_ec": 2391.592374080907,
+            "pressure": 2400.409349043683,
+            "pressure_linear_ec": 2391.8603557377087,
+            "step": 2391.8603557377087,
+            "linear": 2391.8603557377087
+          },
+          "salt_std": {
+            "sampled": 18.04375545545637,
+            "sampled_linear_ec": 35.30695141565449,
+            "five": 8.102129402224644,
+            "five_linear_ec": 25.683102034699946,
+            "mapped": 38.09132199891943,
+            "mapped_linear_ec": 51.25061382338403,
+            "median": 34.65988778721868,
+            "median_linear_ec": 48.758463680973335,
+            "pressure": 34.583561631538764,
+            "pressure_linear_ec": 48.31996077840775,
+            "step": 48.31996077840775,
+            "linear": 48.31996077840775,
+            "observed": 1212.2358040591032
+          }
+        }
+      ],
+      "stats": {
+        "sampled": {
+          "starts": 16,
+          "overturns": 1100,
+          "limited": 0
+        },
+        "sampled_linear_ec": {
+          "starts": 16,
+          "overturns": 1100,
+          "limited": 0
+        },
+        "five": {
+          "starts": 16,
+          "overturns": 1172,
+          "limited": 0
+        },
+        "five_linear_ec": {
+          "starts": 16,
+          "overturns": 1172,
+          "limited": 0
+        },
+        "mapped": {
+          "starts": 16,
+          "overturns": 1010,
+          "limited": 0
+        },
+        "mapped_linear_ec": {
+          "starts": 16,
+          "overturns": 1010,
+          "limited": 0
+        },
+        "median": {
+          "starts": 16,
+          "overturns": 1021,
+          "limited": 0
+        },
+        "median_linear_ec": {
+          "starts": 16,
+          "overturns": 1021,
+          "limited": 0
+        },
+        "pressure": {
+          "starts": 16,
+          "overturns": 1019,
+          "limited": 0
+        },
+        "pressure_linear_ec": {
+          "starts": 16,
+          "overturns": 1019,
+          "limited": 0
+        },
+        "step": {
+          "starts": 16,
+          "overturns": 1019,
+          "limited": 0
+        },
+        "linear": {
+          "starts": 16,
+          "overturns": 1019,
+          "limited": 0
+        }
+      },
+      "velocity_multiplier": {
+        "step": [
+          0.6765432098765432,
+          0.7761316872428026,
+          0.8855967078189257
+        ],
+        "linear": [
+          0.6685032139577594,
+          0.7162534435261729,
+          0.7772795216741379
+        ]
+      }
+    },
+    "2022-01-CM31": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1251,
+          "rms": {
+            "sampled": 0.02199878072488351,
+            "five": 0.02205221583865579,
+            "mapped": 0.022665099244019965,
+            "median": 0.022428419814875627,
+            "pressure": 0.022462418536914365,
+            "step": 0.021694448100799596,
+            "linear": 0.021708137950571083
+          },
+          "opposite": {
+            "observed": 2,
+            "sampled": 2,
+            "five": 0,
+            "mapped": 3,
+            "median": 3,
+            "pressure": 3,
+            "step": 3,
+            "linear": 2
+          },
+          "timing": {
+            "flood": {
+              "observed": 52,
+              "matched": {
+                "sampled": 52,
+                "five": 52,
+                "mapped": 52,
+                "median": 52,
+                "pressure": 52,
+                "step": 52,
+                "linear": 52
+              },
+              "predicted": {
+                "sampled": 52,
+                "five": 52,
+                "mapped": 52,
+                "median": 52,
+                "pressure": 52,
+                "step": 52,
+                "linear": 52
+              },
+              "common": 52,
+              "mae": {
+                "sampled": 0.9686558911433587,
+                "five": 0.8552576150172032,
+                "mapped": 1.6686787011388402,
+                "median": 1.5098830026646073,
+                "pressure": 1.488026218632093,
+                "step": 1.0500382829744082,
+                "linear": 0.9283116206240195
+              }
+            },
+            "ebb": {
+              "observed": 49,
+              "matched": {
+                "sampled": 48,
+                "five": 48,
+                "mapped": 48,
+                "median": 48,
+                "pressure": 48,
+                "step": 48,
+                "linear": 48
+              },
+              "predicted": {
+                "sampled": 48,
+                "five": 48,
+                "mapped": 48,
+                "median": 48,
+                "pressure": 48,
+                "step": 48,
+                "linear": 48
+              },
+              "common": 48,
+              "mae": {
+                "sampled": 4.185350417702769,
+                "five": 4.183146333244319,
+                "mapped": 4.33159493887797,
+                "median": 4.270439437668149,
+                "pressure": 4.298784146240602,
+                "step": 4.009975608671084,
+                "linear": 3.9677642867124328
+              }
+            }
+          },
+          "correct": {
+            "sampled": 1,
+            "five": 0,
+            "mapped": 1,
+            "median": 1,
+            "pressure": 1,
+            "step": 1,
+            "linear": 1
+          },
+          "slack": {
+            "sampled": 0.007172970033585331,
+            "five": 0.0031913372335858393,
+            "mapped": 0.011912018965613847,
+            "median": 0.01087759597767725,
+            "pressure": 0.011056702084876427,
+            "step": 0.008990388413721991,
+            "linear": 0.008288037936775476,
+            "observed": 0.007303401377379398
+          },
+          "means": {
+            "sampled": 4.7561524573859,
+            "five": 1.1518213086312001,
+            "mapped": 11.888934566298488,
+            "median": 10.007219135740238,
+            "pressure": 10.227589212193744,
+            "step": 10.227589212193744,
+            "linear": 10.227589212193744
+          }
+        },
+        {
+          "n": 1344,
+          "rms": {
+            "sampled": 0.03735433732165514,
+            "five": 0.03946479260556822,
+            "mapped": 0.03615722489985284,
+            "median": 0.036258567548142454,
+            "pressure": 0.036443296997732834,
+            "step": 0.04120112544973482,
+            "linear": 0.04342843370744002
+          },
+          "opposite": {
+            "observed": 33,
+            "sampled": 11,
+            "five": 2,
+            "mapped": 17,
+            "median": 16,
+            "pressure": 16,
+            "step": 12,
+            "linear": 9
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 5.4750051937169495,
+                "five": 7.155636999066229,
+                "mapped": 4.137600409694844,
+                "median": 4.284836059298228,
+                "pressure": 4.300968793324298,
+                "step": 5.060132093727589,
+                "linear": 5.377688503513734
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 5.042138903160338,
+                "five": 4.829011392745155,
+                "mapped": 5.688194245237995,
+                "median": 5.454073709194307,
+                "pressure": 5.551479560495527,
+                "step": 5.260329385253566,
+                "linear": 5.214133845021327
+              }
+            }
+          },
+          "correct": {
+            "sampled": 10,
+            "five": 2,
+            "mapped": 16,
+            "median": 15,
+            "pressure": 15,
+            "step": 11,
+            "linear": 9
+          },
+          "slack": {
+            "sampled": 0.016147677348102345,
+            "five": 0.006257229402142078,
+            "mapped": 0.027618567344826084,
+            "median": 0.02511668625503605,
+            "pressure": 0.025288990419264308,
+            "step": 0.020544844243908882,
+            "linear": 0.018947312631479217,
+            "observed": 0.023013413415858507
+          },
+          "means": {
+            "sampled": 15.759633822973207,
+            "five": 3.9083109824669644,
+            "mapped": 38.79944462498167,
+            "median": 32.843946080120816,
+            "pressure": 32.780917993472386,
+            "step": 32.780917993472386,
+            "linear": 32.780917993472386
+          }
+        }
+      ],
+      "stats": {
+        "sampled": {
+          "starts": 3,
+          "overturns": 1036,
+          "limited": 0
+        },
+        "five": {
+          "starts": 3,
+          "overturns": 1145,
+          "limited": 0
+        },
+        "mapped": {
+          "starts": 3,
+          "overturns": 946,
+          "limited": 0
+        },
+        "median": {
+          "starts": 3,
+          "overturns": 959,
+          "limited": 0
+        },
+        "pressure": {
+          "starts": 3,
+          "overturns": 957,
+          "limited": 0
+        },
+        "step": {
+          "starts": 3,
+          "overturns": 957,
+          "limited": 0
+        },
+        "linear": {
+          "starts": 3,
+          "overturns": 957,
+          "limited": 0
+        }
+      },
+      "velocity_multiplier": {
+        "step": [
+          0.7053763440860215,
+          0.8100358422939032,
+          0.8989247311827957
+        ],
+        "linear": [
+          0.6933076552720269,
+          0.7476117956527738,
+          0.8008898776418243
+        ]
+      }
+    },
+    "2022-08-CM31": {
+      "strong": true,
+      "halves": [
+        {
+          "n": 1338,
+          "rms": {
+            "sampled": 0.050146999023702794,
+            "five": 0.05159207481151637,
+            "mapped": 0.050197085953090526,
+            "median": 0.04998753078685974,
+            "pressure": 0.05020900878684672,
+            "step": 0.054252933903730205,
+            "linear": 0.05677585200419163
+          },
+          "opposite": {
+            "observed": 44,
+            "sampled": 6,
+            "five": 2,
+            "mapped": 16,
+            "median": 14,
+            "pressure": 14,
+            "step": 9,
+            "linear": 6
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 7.819219995565988,
+                "five": 8.915859858194986,
+                "mapped": 7.573160158677234,
+                "median": 7.561587990848003,
+                "pressure": 7.6454718155717405,
+                "step": 7.865990660256809,
+                "linear": 8.089013288487438
+              }
+            },
+            "ebb": {
+              "observed": 52,
+              "matched": {
+                "sampled": 52,
+                "five": 52,
+                "mapped": 52,
+                "median": 52,
+                "pressure": 52,
+                "step": 52,
+                "linear": 52
+              },
+              "predicted": {
+                "sampled": 52,
+                "five": 52,
+                "mapped": 52,
+                "median": 52,
+                "pressure": 52,
+                "step": 52,
+                "linear": 52
+              },
+              "common": 52,
+              "mae": {
+                "sampled": 6.981974081207927,
+                "five": 6.1229752311483026,
+                "mapped": 8.437878109586354,
+                "median": 8.148896025708662,
+                "pressure": 8.247257229800407,
+                "step": 7.813273890445439,
+                "linear": 7.699087623435144
+              }
+            }
+          },
+          "correct": {
+            "sampled": 4,
+            "five": 2,
+            "mapped": 10,
+            "median": 9,
+            "pressure": 9,
+            "step": 6,
+            "linear": 3
+          },
+          "slack": {
+            "sampled": 0.01651193932424363,
+            "five": 0.006403006673028473,
+            "mapped": 0.028106064784212098,
+            "median": 0.02565839823028105,
+            "pressure": 0.025662049925281323,
+            "step": 0.020980742756613966,
+            "linear": 0.019302201873162804,
+            "observed": 0.018785748704875482
+          },
+          "means": {
+            "sampled": 17.27682885073746,
+            "five": 4.323876720986891,
+            "mapped": 41.95643823566512,
+            "median": 35.60647922727806,
+            "pressure": 34.884899102187575,
+            "step": 34.884899102187575,
+            "linear": 34.884899102187575
+          }
+        },
+        {
+          "n": 1344,
+          "rms": {
+            "sampled": 0.05326846991546342,
+            "five": 0.05500614672079767,
+            "mapped": 0.05247732635392513,
+            "median": 0.05248636373329482,
+            "pressure": 0.052698831994235154,
+            "step": 0.057271830696885434,
+            "linear": 0.05996387734060072
+          },
+          "opposite": {
+            "observed": 41,
+            "sampled": 6,
+            "five": 0,
+            "mapped": 14,
+            "median": 12,
+            "pressure": 12,
+            "step": 7,
+            "linear": 5
+          },
+          "timing": {
+            "flood": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 7.1737376768141985,
+                "five": 8.951348165740017,
+                "mapped": 6.22684039865379,
+                "median": 6.269240387404959,
+                "pressure": 6.35951109609946,
+                "step": 6.951043357934664,
+                "linear": 7.298301465395424
+              }
+            },
+            "ebb": {
+              "observed": 54,
+              "matched": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "predicted": {
+                "sampled": 54,
+                "five": 54,
+                "mapped": 54,
+                "median": 54,
+                "pressure": 54,
+                "step": 54,
+                "linear": 54
+              },
+              "common": 54,
+              "mae": {
+                "sampled": 4.663421821332088,
+                "five": 4.426081229415205,
+                "mapped": 5.40451946951173,
+                "median": 5.201391009544885,
+                "pressure": 5.260352216660976,
+                "step": 5.001771265364908,
+                "linear": 4.953038235229474
+              }
+            }
+          },
+          "correct": {
+            "sampled": 5,
+            "five": 0,
+            "mapped": 11,
+            "median": 11,
+            "pressure": 11,
+            "step": 6,
+            "linear": 4
+          },
+          "slack": {
+            "sampled": 0.016783283338523643,
+            "five": 0.007288682716359619,
+            "mapped": 0.027925349221870635,
+            "median": 0.025563451295247546,
+            "pressure": 0.02549451782751043,
+            "step": 0.020823065027330518,
+            "linear": 0.019164176067565843,
+            "observed": 0.030222352651765847
+          },
+          "means": {
+            "sampled": 15.665067176139289,
+            "five": 4.0760571925677755,
+            "mapped": 39.39528489280375,
+            "median": 33.10620002677592,
+            "pressure": 32.62976964734858,
+            "step": 32.62976964734858,
+            "linear": 32.62976964734858
+          }
+        }
+      ],
+      "stats": {
+        "sampled": {
+          "starts": 2,
+          "overturns": 1052,
+          "limited": 0
+        },
+        "five": {
+          "starts": 2,
+          "overturns": 1199,
+          "limited": 0
+        },
+        "mapped": {
+          "starts": 2,
+          "overturns": 914,
+          "limited": 0
+        },
+        "median": {
+          "starts": 2,
+          "overturns": 942,
+          "limited": 0
+        },
+        "pressure": {
+          "starts": 2,
+          "overturns": 935,
+          "limited": 0
+        },
+        "step": {
+          "starts": 2,
+          "overturns": 935,
+          "limited": 0
+        },
+        "linear": {
+          "starts": 2,
+          "overturns": 935,
+          "limited": 0
+        }
+      },
+      "velocity_multiplier": {
+        "step": [
+          0.7161290322580646,
+          0.8071684587813656,
+          0.8989247311827957
+        ],
+        "linear": [
+          0.6985204947853503,
+          0.7460109138633715,
+          0.8008898776418243
+        ]
+      }
+    },
+    "2022-01-TOL": {
+      "strong": false,
+      "halves": [
+        {
+          "n": 206,
+          "rms": {
+            "sampled": 0.01479381628061872,
+            "five": 0.01481470636245399,
+            "mapped": 0.01471119273955447,
+            "median": 0.01470762156291291,
+            "pressure": 0.014672475444376845,
+            "step": 0.0091685564349924,
+            "linear": 0.006337051583631858
+          },
+          "opposite": {
+            "observed": 0,
+            "sampled": 0,
+            "five": 0,
+            "mapped": 0,
+            "median": 0,
+            "pressure": 0,
+            "step": 0,
+            "linear": 0
+          },
+          "timing": {
+            "flood": {
+              "observed": 8,
+              "matched": {
+                "sampled": 8,
+                "five": 8,
+                "mapped": 8,
+                "median": 8,
+                "pressure": 8,
+                "step": 8,
+                "linear": 8
+              },
+              "predicted": {
+                "sampled": 8,
+                "five": 8,
+                "mapped": 8,
+                "median": 8,
+                "pressure": 8,
+                "step": 8,
+                "linear": 8
+              },
+              "common": 8,
+              "mae": {
+                "sampled": 0.8373538488522172,
+                "five": 0.8104100320488214,
+                "mapped": 0.973021050915122,
+                "median": 0.9846453969366848,
+                "pressure": 0.9593244977295399,
+                "step": 0.7734224405139685,
+                "linear": 0.6001079971902072
+              }
+            },
+            "ebb": {
+              "observed": 8,
+              "matched": {
+                "sampled": 8,
+                "five": 8,
+                "mapped": 8,
+                "median": 8,
+                "pressure": 8,
+                "step": 8,
+                "linear": 8
+              },
+              "predicted": {
+                "sampled": 8,
+                "five": 8,
+                "mapped": 8,
+                "median": 8,
+                "pressure": 8,
+                "step": 8,
+                "linear": 8
+              },
+              "common": 8,
+              "mae": {
+                "sampled": 1.0958521855063736,
+                "five": 1.077475555241108,
+                "mapped": 1.1903830110095441,
+                "median": 1.1961640869267285,
+                "pressure": 1.2019663276150823,
+                "step": 0.941896007861942,
+                "linear": 0.8502688170410693
+              }
+            }
+          },
+          "correct": {
+            "sampled": 0,
+            "five": 0,
+            "mapped": 0,
+            "median": 0,
+            "pressure": 0,
+            "step": 0,
+            "linear": 0
+          },
+          "slack": {
+            "sampled": 3.4348675910052866e-05,
+            "five": 1.3624742890856552e-05,
+            "mapped": 0.0001557688947312985,
+            "median": 0.0001642085509250413,
+            "pressure": 2.7796829044350795e-05,
+            "step": 0.0007342182377282692,
+            "linear": 0.000341632697606722,
+            "observed": 0.001296730325123798
+          },
+          "means": {
+            "sampled": 0.0551000533513032,
+            "five": 0.04700748836787136,
+            "mapped": 0.11006960775339829,
+            "median": 0.11414797607813136,
+            "pressure": 0.11276777547913507,
+            "step": 0.11276777547913507,
+            "linear": 0.11276777547913507,
+            "observed": 11.466019417475728
+          },
+          "salt_rms": {
+            "sampled": 17.791816066693823,
+            "five": 17.799937916462117,
+            "mapped": 17.73419182665148,
+            "median": 17.729816354906202,
+            "pressure": 17.730505798335678,
+            "step": 17.730505798335678,
+            "linear": 17.730505798335678
+          },
+          "salt_std": {
+            "sampled": 0.08664165364106549,
+            "five": 0.07709960006884231,
+            "mapped": 0.14713185738657833,
+            "median": 0.15148265989087728,
+            "pressure": 0.15789873559995166,
+            "step": 0.15789873559995166,
+            "linear": 0.15789873559995166,
+            "observed": 13.66543050734514
+          }
+        },
+        {
+          "n": 1217,
+          "rms": {
+            "sampled": 0.013728843664101044,
+            "five": 0.013751222351052986,
+            "mapped": 0.013610367952701622,
+            "median": 0.013605036186295631,
+            "pressure": 0.01349199669772954,
+            "step": 0.00966466888859909,
+            "linear": 0.007685657153527281
+          },
+          "opposite": {
+            "observed": 0,
+            "sampled": 0,
+            "five": 0,
+            "mapped": 0,
+            "median": 0,
+            "pressure": 0,
+            "step": 0,
+            "linear": 0
+          },
+          "timing": {
+            "flood": {
+              "observed": 48,
+              "matched": {
+                "sampled": 48,
+                "five": 48,
+                "mapped": 48,
+                "median": 48,
+                "pressure": 48,
+                "step": 48,
+                "linear": 48
+              },
+              "predicted": {
+                "sampled": 48,
+                "five": 48,
+                "mapped": 48,
+                "median": 48,
+                "pressure": 48,
+                "step": 48,
+                "linear": 48
+              },
+              "common": 48,
+              "mae": {
+                "sampled": 1.3957293767792482,
+                "five": 1.3198863263241947,
+                "mapped": 1.8170619153728087,
+                "median": 1.8461738778278232,
+                "pressure": 1.797622038749978,
+                "step": 1.3917517312026273,
+                "linear": 1.0853642417738836
+              }
+            },
+            "ebb": {
+              "observed": 50,
+              "matched": {
+                "sampled": 50,
+                "five": 50,
+                "mapped": 50,
+                "median": 50,
+                "pressure": 50,
+                "step": 50,
+                "linear": 50
+              },
+              "predicted": {
+                "sampled": 50,
+                "five": 50,
+                "mapped": 50,
+                "median": 50,
+                "pressure": 50,
+                "step": 50,
+                "linear": 50
+              },
+              "common": 50,
+              "mae": {
+                "sampled": 2.397889106422663,
+                "five": 2.441415201202035,
+                "mapped": 2.0461478325724602,
+                "median": 2.016994550228119,
+                "pressure": 1.9593358480930327,
+                "step": 1.8611177148669957,
+                "linear": 1.822101916372776
+              }
+            }
+          },
+          "correct": {
+            "sampled": 0,
+            "five": 0,
+            "mapped": 0,
+            "median": 0,
+            "pressure": 0,
+            "step": 0,
+            "linear": 0
+          },
+          "slack": {
+            "sampled": 0.003200761056039958,
+            "five": 0.0028669183870499784,
+            "mapped": 0.005381608294447025,
+            "median": 0.005544407985296046,
+            "pressure": 0.00557729456013323,
+            "step": 0.004761043852796327,
+            "linear": 0.003990370092053923,
+            "observed": 0.005645316651888218
+          },
+          "means": {
+            "sampled": 1.44335333285897,
+            "five": 1.2299596259168477,
+            "mapped": 2.967774968858692,
+            "median": 3.089013321392192,
+            "pressure": 3.009360900602209,
+            "step": 3.009360900602209,
+            "linear": 3.009360900602209,
+            "observed": 19.583401807723913
+          },
+          "salt_rms": {
+            "sampled": 41.199626699483716,
+            "five": 41.341108754212996,
+            "mapped": 40.211343124797544,
+            "median": 40.1327034938813,
+            "pressure": 40.01976022859498,
+            "step": 40.01976022859498,
+            "linear": 40.01976022859498
+          },
+          "salt_std": {
+            "sampled": 2.3033695882120147,
+            "five": 2.024587029626314,
+            "mapped": 4.320137457138905,
+            "median": 4.484809436992689,
+            "pressure": 4.577488947177634,
+            "step": 4.577488947177634,
+            "linear": 4.577488947177634,
+            "observed": 37.33764949231461
+          }
+        }
+      ],
+      "stats": {
+        "sampled": {
+          "starts": 2,
+          "overturns": 622,
+          "limited": 0
+        },
+        "five": {
+          "starts": 2,
+          "overturns": 627,
+          "limited": 0
+        },
+        "mapped": {
+          "starts": 2,
+          "overturns": 599,
+          "limited": 0
+        },
+        "median": {
+          "starts": 2,
+          "overturns": 599,
+          "limited": 0
+        },
+        "pressure": {
+          "starts": 2,
+          "overturns": 597,
+          "limited": 0
+        },
+        "step": {
+          "starts": 2,
+          "overturns": 597,
+          "limited": 0
+        },
+        "linear": {
+          "starts": 2,
+          "overturns": 597,
+          "limited": 0
+        }
+      },
+      "velocity_multiplier": {
+        "step": [
+          0.622222222222222,
+          0.7901234567901241,
+          0.9555555555555555
+        ],
+        "linear": [
+          0.6136363636363634,
+          0.6841216216216219,
+          0.7714285714285712
+        ]
+      }
+    },
+    "2021-08-TOL": {
+      "strong": false,
+      "halves": [
+        {
+          "n": 320,
+          "rms": {
+            "sampled": 0.01711035005884378,
+            "five": 0.017233976766784034,
+            "mapped": 0.016644067310322423,
+            "median": 0.016632559247673335,
+            "pressure": 0.016665752081546872,
+            "step": 0.016946345451701955,
+            "linear": 0.019846581794322166
+          },
+          "opposite": {
+            "observed": 2,
+            "sampled": 0,
+            "five": 0,
+            "mapped": 0,
+            "median": 0,
+            "pressure": 0,
+            "step": 0,
+            "linear": 0
+          },
+          "timing": {
+            "flood": {
+              "observed": 14,
+              "matched": {
+                "sampled": 14,
+                "five": 14,
+                "mapped": 14,
+                "median": 14,
+                "pressure": 14,
+                "step": 14,
+                "linear": 14
+              },
+              "predicted": {
+                "sampled": 14,
+                "five": 14,
+                "mapped": 14,
+                "median": 14,
+                "pressure": 14,
+                "step": 14,
+                "linear": 14
+              },
+              "common": 14,
+              "mae": {
+                "sampled": 2.5687062428998098,
+                "five": 2.5807378882808343,
+                "mapped": 2.516790524125099,
+                "median": 2.5256849003157447,
+                "pressure": 2.545291722619108,
+                "step": 2.530422031879425,
+                "linear": 2.599371670612267
+              }
+            },
+            "ebb": {
+              "observed": 12,
+              "matched": {
+                "sampled": 12,
+                "five": 12,
+                "mapped": 12,
+                "median": 12,
+                "pressure": 12,
+                "step": 12,
+                "linear": 12
+              },
+              "predicted": {
+                "sampled": 12,
+                "five": 12,
+                "mapped": 12,
+                "median": 12,
+                "pressure": 12,
+                "step": 12,
+                "linear": 12
+              },
+              "common": 12,
+              "mae": {
+                "sampled": 1.4272149484604597,
+                "five": 1.4209800014893215,
+                "mapped": 1.504295744933188,
+                "median": 1.5209259657810132,
+                "pressure": 1.561130319101115,
+                "step": 1.5365343857556581,
+                "linear": 1.5323136240864794
+              }
+            }
+          },
+          "correct": {
+            "sampled": 0,
+            "five": 0,
+            "mapped": 0,
+            "median": 0,
+            "pressure": 0,
+            "step": 0,
+            "linear": 0
+          },
+          "slack": {
+            "sampled": 0.006654389801940578,
+            "five": 0.0059005902891905455,
+            "mapped": 0.011570516681398326,
+            "median": 0.011939519301205433,
+            "pressure": 0.01168084080856993,
+            "step": 0.009888504750317098,
+            "linear": 0.008316942939392193,
+            "observed": 0.008596659706713007
+          },
+          "means": {
+            "sampled": 4.977954229820273,
+            "five": 4.212607358996881,
+            "mapped": 10.931796872087059,
+            "median": 11.418702010754036,
+            "pressure": 10.42924803809959,
+            "step": 10.42924803809959,
+            "linear": 10.42924803809959,
+            "observed": -195.96875
+          },
+          "salt_rms": {
+            "sampled": 454.3841381315851,
+            "five": 454.4114907313405,
+            "mapped": 454.58090177280775,
+            "median": 454.6127838704223,
+            "pressure": 455.0171972487828,
+            "step": 455.0171972487828,
+            "linear": 455.0171972487828
+          },
+          "salt_std": {
+            "sampled": 8.23473409887347,
+            "five": 7.3016857323482895,
+            "mapped": 15.148346755867516,
+            "median": 15.695101023201447,
+            "pressure": 14.5905447505274,
+            "step": 14.5905447505274,
+            "linear": 14.5905447505274,
+            "observed": 410.8501083405449
+          }
+        },
+        {
+          "n": 1125,
+          "rms": {
+            "sampled": 0.024530389747387284,
+            "five": 0.02482093521007457,
+            "mapped": 0.022759536649766255,
+            "median": 0.02263966221597532,
+            "pressure": 0.022685206512570288,
+            "step": 0.022326818368056778,
+            "linear": 0.024596879858008118
+          },
+          "opposite": {
+            "observed": 8,
+            "sampled": 0,
+            "five": 0,
+            "mapped": 2,
+            "median": 2,
+            "pressure": 2,
+            "step": 0,
+            "linear": 0
+          },
+          "timing": {
+            "flood": {
+              "observed": 44,
+              "matched": {
+                "sampled": 44,
+                "five": 44,
+                "mapped": 44,
+                "median": 44,
+                "pressure": 44,
+                "step": 44,
+                "linear": 44
+              },
+              "predicted": {
+                "sampled": 44,
+                "five": 44,
+                "mapped": 44,
+                "median": 44,
+                "pressure": 44,
+                "step": 44,
+                "linear": 44
+              },
+              "common": 44,
+              "mae": {
+                "sampled": 4.06465447854928,
+                "five": 4.177903093651614,
+                "mapped": 3.5314955153417857,
+                "median": 3.502435327084227,
+                "pressure": 3.566155275414613,
+                "step": 3.8729964051056993,
+                "linear": 4.1764632380482825
+              }
+            },
+            "ebb": {
+              "observed": 44,
+              "matched": {
+                "sampled": 44,
+                "five": 44,
+                "mapped": 44,
+                "median": 44,
+                "pressure": 44,
+                "step": 44,
+                "linear": 44
+              },
+              "predicted": {
+                "sampled": 44,
+                "five": 44,
+                "mapped": 44,
+                "median": 44,
+                "pressure": 44,
+                "step": 44,
+                "linear": 44
+              },
+              "common": 44,
+              "mae": {
+                "sampled": 3.0921274825761262,
+                "five": 3.19306605800309,
+                "mapped": 2.5171791428530756,
+                "median": 2.478636213747615,
+                "pressure": 2.39942723326385,
+                "step": 2.4944073816930707,
+                "linear": 2.522317087785764
+              }
+            }
+          },
+          "correct": {
+            "sampled": 0,
+            "five": 0,
+            "mapped": 2,
+            "median": 2,
+            "pressure": 2,
+            "step": 0,
+            "linear": 0
+          },
+          "slack": {
+            "sampled": 0.008198635216457724,
+            "five": 0.0073048637114777075,
+            "mapped": 0.013997845383288162,
+            "median": 0.014427579891165443,
+            "pressure": 0.01431691732783952,
+            "step": 0.011758303396648429,
+            "linear": 0.010021294074210317,
+            "observed": 0.02413799790666409
+          },
+          "means": {
+            "sampled": 5.153747615572503,
+            "five": 4.340549650266063,
+            "mapped": 11.557713242885997,
+            "median": 12.102069044422986,
+            "pressure": 11.522965807398975,
+            "step": 11.522965807398975,
+            "linear": 11.522965807398975,
+            "observed": -671.5822222222222
+          },
+          "salt_rms": {
+            "sampled": 1217.027607985642,
+            "five": 1216.8684338087148,
+            "mapped": 1218.648878044783,
+            "median": 1218.8148178749532,
+            "pressure": 1219.358765791059,
+            "step": 1219.358765791059,
+            "linear": 1219.358765791059
+          },
+          "salt_std": {
+            "sampled": 8.777781636775282,
+            "five": 7.726577653036664,
+            "mapped": 16.58897732191233,
+            "median": 17.239971353761593,
+            "pressure": 16.622199662474298,
+            "step": 16.622199662474298,
+            "linear": 16.622199662474298,
+            "observed": 1014.2657042388162
+          }
+        }
+      ],
+      "stats": {
+        "sampled": {
+          "starts": 2,
+          "overturns": 639,
+          "limited": 0
+        },
+        "five": {
+          "starts": 2,
+          "overturns": 649,
+          "limited": 0
+        },
+        "mapped": {
+          "starts": 2,
+          "overturns": 593,
+          "limited": 0
+        },
+        "median": {
+          "starts": 2,
+          "overturns": 590,
+          "limited": 0
+        },
+        "pressure": {
+          "starts": 2,
+          "overturns": 588,
+          "limited": 0
+        },
+        "step": {
+          "starts": 2,
+          "overturns": 588,
+          "limited": 0
+        },
+        "linear": {
+          "starts": 2,
+          "overturns": 588,
+          "limited": 0
+        }
+      },
+      "velocity_multiplier": {
+        "step": [
+          0.6407407407407408,
+          0.7888888888888888,
+          0.9370370370370369
+        ],
+        "linear": [
+          0.6206896551724138,
+          0.6835443037974682,
+          0.76056338028169
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,129 @@
+// Conditional vertical test. Bottom cell first. All cells have equal volume.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <numeric>
+
+namespace {
+constexpr int max_layers = 24;
+constexpr double beta_g = 9.81 * .00075 / 1500.;
+constexpr double cd = 9.81 / (50. * 50.);
+using Column = std::array<double, max_layers + 1>;
+
+// Backward-Euler diffusion with insulating top and bottom faces.
+void diffuse(int n, const Column& face, Column& field) {
+    Column upper{};
+    for (int i=0; i<n; ++i) {
+        const double div = 1.+face[i]+face[i+1]-(i ? face[i]*upper[i-1] : 0.);
+        upper[i] = face[i+1]/div;
+        field[i] = (field[i]+(i ? face[i]*field[i-1] : 0.))/div;
+    }
+    for (int i=n-2; i>=0; --i) field[i] += upper[i]*field[i+1];
+}
+
+// Adjacent-pool overturn conserves tracer without sorting water parcels.
+void pool(int n, Column& field) {
+    Column mass{};
+    std::array<int,max_layers> size{};
+    int groups=0;
+    for (int i=0; i<n; ++i) {
+        size[groups]=1;
+        mass[groups++]=field[i];
+        while (groups>1 && mass[groups-1]/size[groups-1] > mass[groups-2]/size[groups-2]) {
+            --groups;
+            size[groups-1]+=size[groups];
+            mass[groups-1]+=mass[groups];
+        }
+    }
+    int k=0;
+    for (int j=0; j<groups; ++j)
+        for (int i=0; i<size[j]; ++i) field[k++]=mass[j]/size[j];
+}
+}
+
+extern "C" int column(int count, int n, int seconds, int closure, int logarithmic,
+    double H, const double* mean, const double* gradient, const double* midpoint,
+    double* vel, double* salt, double* diagnostics) {
+    if (n<2 || n>max_layers || seconds<1 || 900%seconds || H<=0.) return -1;
+    const double dz=H/n, z0=H*std::exp(-1.-.4/std::sqrt(cd));
+    const double drag=logarithmic ? std::pow(.4/std::log(.5*dz/z0),2) : cd;
+    Column v{}, c{}, nu{}, k{};
+    bool warm=false;
+    double w=0.;
+    for (int t=0; t<count; ++t) {
+        const double u=mean[t], g=gradient[t], m=midpoint[t];
+        if (!std::isfinite(u+g+m)) {
+            warm=false;
+            continue;
+        }
+        const double eq=std::sqrt(cd)*std::abs(u);
+        if (!warm) {
+            v.fill(0.);
+            c.fill(0.);
+            w=eq;
+        } else for (int step=0; step<900/seconds; ++step) {
+            w+=(eq-w)*(-std::expm1(-seconds*std::max(w,eq)/H));
+            for (int i=1; i<n; ++i) {
+                const double z=i*dz, du=v[i-1]-v[i];
+                const double ri=beta_g*std::max(0.,c[i-1]-c[i])*dz/std::max(du*du,1.e-14);
+                const double phi=1./(1.+5.*ri);
+                const double neutral=.4*w*z*(1.-z/H);
+                double visc=neutral, diff=neutral;
+                if (closure) {
+                    double top=(closure==1 ? .01 : neutral)*phi*phi+.0001;
+                    diff=top*phi+.00001;
+                    if (closure==1) visc=top;
+                    if (closure==3 || closure==4) {
+                        const double sign=closure==3 ? 1. : -1.;
+                        const double freq=std::sqrt(beta_g*std::max(0.,c[i-1]-c[i])/dz);
+                        const double ell=.4*z*(1.-z/H);
+                        if (sign*du*g>0. && freq>0.)
+                            visc*=std::min(1.,w/(ell*freq));
+                    }
+                }
+                nu[i]=visc*seconds/(dz*dz);
+                k[i]=diff*seconds/(dz*dz);
+            }
+            for (int i=0; i<n; ++i)
+                v[i]+=seconds*beta_g*g*(.5*H-(i+.5)*dz);
+            diffuse(n,nu,v);
+            // Inverse first column solves the rank-one nonlinear bed drag.
+            // Remove its depth mean to enforce the prescribed volume flux.
+            Column q{};
+            q[0]=1.;
+            diffuse(n,nu,q);
+            const double a=seconds*drag/dz;
+            const double b=u+v[0];
+            const double vb=2*b/(1.+std::sqrt(1.+4*a*(q[0]-1./n)*std::abs(b)));
+            for (int i=0; i<n; ++i)
+                v[i]-=a*vb*std::abs(vb)*(q[i]-1./n);
+            double vm=std::accumulate(v.begin(),v.begin()+n,0.)/n;
+            diagnostics[0]=std::max(diagnostics[0],std::abs(vm));
+            for (int i=0; i<n; ++i) {
+                v[i]-=vm;
+                c[i]+=seconds*v[i]*g;
+            }
+            diffuse(n,k,c);
+            pool(n,c);
+            double cm=std::accumulate(c.begin(),c.begin()+n,0.)/n;
+            diagnostics[1]=std::max(diagnostics[1],std::abs(cm));
+            if (!std::isfinite(cm+vm) || std::abs(vm)>1.e-10 || std::abs(cm)>1.e-7) return -2;
+            double scale=1.;
+            if (c[n-1]-cm < -m) {
+                scale=m/(cm-c[n-1]);
+                diagnostics[2]+=1.;
+            }
+            for (int i=0; i<n; ++i) {
+                c[i]=(c[i]-cm)*scale;
+                if (m+c[i] < -1.e-8 || (i>0 && c[i]>c[i-1]+1.e-8)) return -3;
+            }
+            diagnostics[3]+=1.;
+        }
+        warm=true;
+        for (int i=0; i<n; ++i) {
+            vel[t*n+i]=v[i];
+            salt[t*n+i]=c[i];
+        }
+    }
+    return 0;
+}

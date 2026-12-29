@@ -521,6 +521,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_current_diagnosis/RESULTS.md`](../tools/validation/bay_current_diagnosis/RESULTS.md)
 - [`tools/validation/bay_current_diagnosis/basis-followup.md`](../tools/validation/bay_current_diagnosis/basis-followup.md)
 
+## Validation archive / bay_current_transfer_20261229
+
+- [`tools/validation/bay_current_transfer_20261229/current-transfer-axes-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-axes-plan.md)
+- [`tools/validation/bay_current_transfer_20261229/current-transfer-return-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-return-plan.md)
+- [`tools/validation/bay_current_transfer_20261229/current-transfer-shoal-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-shoal-plan.md)
+- [`tools/validation/bay_current_transfer_20261229/current-transfer-sites-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-sites-plan.md)
+- [`tools/validation/bay_current_transfer_20261229/current-transfer-slack-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-slack-plan.md)
+- [`tools/validation/bay_current_transfer_20261229/current-transfer-stokes-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-stokes-plan.md)
+- [`tools/validation/bay_current_transfer_20261229/current-transfer-wake-mixing-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-wake-mixing-plan.md)
+- [`tools/validation/bay_current_transfer_20261229/current-transfer-wake-plan.md`](../tools/validation/bay_current_transfer_20261229/current-transfer-wake-plan.md)
+- [`tools/validation/bay_current_transfer_20261229/reproduce.md`](../tools/validation/bay_current_transfer_20261229/reproduce.md)
+
 ## Validation archive / bay_decker_20261229
 
 - [`tools/validation/bay_decker_20261229/README.md`](../tools/validation/bay_decker_20261229/README.md)
@@ -557,6 +569,17 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_discovery_followup_20261229/reporting-plan.md`](../tools/validation/bay_discovery_followup_20261229/reporting-plan.md)
 - [`tools/validation/bay_discovery_followup_20261229/salt-plan.md`](../tools/validation/bay_discovery_followup_20261229/salt-plan.md)
 - [`tools/validation/bay_discovery_followup_20261229/wave-plan.md`](../tools/validation/bay_discovery_followup_20261229/wave-plan.md)
+
+## Validation archive / bay_drain_history_20261229
+
+- [`tools/validation/bay_drain_history_20261229/chemistry-plan.md`](../tools/validation/bay_drain_history_20261229/chemistry-plan.md)
+- [`tools/validation/bay_drain_history_20261229/clock-extension.md`](../tools/validation/bay_drain_history_20261229/clock-extension.md)
+- [`tools/validation/bay_drain_history_20261229/first-step-plan.md`](../tools/validation/bay_drain_history_20261229/first-step-plan.md)
+- [`tools/validation/bay_drain_history_20261229/identity-plan.md`](../tools/validation/bay_drain_history_20261229/identity-plan.md)
+- [`tools/validation/bay_drain_history_20261229/older-comparison.md`](../tools/validation/bay_drain_history_20261229/older-comparison.md)
+- [`tools/validation/bay_drain_history_20261229/older-plan.md`](../tools/validation/bay_drain_history_20261229/older-plan.md)
+- [`tools/validation/bay_drain_history_20261229/reproduce.md`](../tools/validation/bay_drain_history_20261229/reproduce.md)
+- [`tools/validation/bay_drain_history_20261229/routes-plan.md`](../tools/validation/bay_drain_history_20261229/routes-plan.md)
 
 ## Validation archive / bay_dutch_20261229
 
@@ -2787,6 +2810,23 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_strait_20261229/survey.md`](../tools/validation/bay_strait_20261229/survey.md)
 - [`tools/validation/bay_strait_20261229/uncertainty.md`](../tools/validation/bay_strait_20261229/uncertainty.md)
 - [`tools/validation/bay_strait_20261229/weather.md`](../tools/validation/bay_strait_20261229/weather.md)
+
+## Validation archive / bay_stratification_20261229
+
+- [`tools/validation/bay_stratification_20261229/README.md`](../tools/validation/bay_stratification_20261229/README.md)
+- [`tools/validation/bay_stratification_20261229/reproduce.md`](../tools/validation/bay_stratification_20261229/reproduce.md)
+- [`tools/validation/bay_stratification_20261229/stratification-column-plan.md`](../tools/validation/bay_stratification_20261229/stratification-column-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-depth-plan.md`](../tools/validation/bay_stratification_20261229/stratification-depth-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-diffusion-plan.md`](../tools/validation/bay_stratification_20261229/stratification-diffusion-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-feedback-plan.md`](../tools/validation/bay_stratification_20261229/stratification-feedback-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-front-plan.md`](../tools/validation/bay_stratification_20261229/stratification-front-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-hybrid-plan.md`](../tools/validation/bay_stratification_20261229/stratification-hybrid-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-independence-plan.md`](../tools/validation/bay_stratification_20261229/stratification-independence-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-profile-plan.md`](../tools/validation/bay_stratification_20261229/stratification-profile-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-renewal-plan.md`](../tools/validation/bay_stratification_20261229/stratification-renewal-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-section-plan.md`](../tools/validation/bay_stratification_20261229/stratification-section-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-supply-plan.md`](../tools/validation/bay_stratification_20261229/stratification-supply-plan.md)
+- [`tools/validation/bay_stratification_20261229/stratification-test-plan.md`](../tools/validation/bay_stratification_20261229/stratification-test-plan.md)
 
 ## Validation archive / bay_subframes_20261229
 

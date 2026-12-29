@@ -1,0 +1,123 @@
+{
+  "id": "stratification-profile-20261229",
+  "title": "Could treating the thin bed boundary and the surface separately produce the missing salt layer?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Twelve vertical cells improved the salinity difference and both turns, while increasing velocity error.",
+  "question": "The Bay Point conductivity instruments stand about 7.9 m apart. Does a vertically resolved water column develop a materially different shear and salt response?",
+  "method": [
+    "Use a one-dimensional stack of equal-volume layers on a column, forced by the measured mean current, lower horizontal gradient and local median pressure depth. Compare two and twelve cells, then check twenty-four. Impose bed stress at the bottom face only and zero surface stress. Apply a linear hydrostatic pressure drive of zero vertical mean. Solve the vertical momentum diffusion equation implicitly with a uniform head adjusted to recover the measured mean exactly. Use quadratic bed friction at the sampled layer speed, then a log-law reference variant with the submerged cell-center roughness determined from the same Chézy relation.",
+    "Test ordinary parabolic eddy viscosity and Richardson-limited viscosity and scalar diffusivity following the same 1981 dependence. Advect concentration anomalies according to each layer departure times the adjacent salt gradient. Treat overturn by mass-conserving adjacent pooling. Test 300 and 60 second internal steps. Resolve the Bay Point 4 ft and 30 ft instrument heights independently of the current profiler. Sample velocities at the released fixed bin heights. Compare against the two-layer local control, both reversals and full physical sensor difference. Keep the other sites as current-only or partial controls.",
+    "Verify zero forcing, no gradient, reversed axis and layer-sum conservation. Report any positivity limiter. Keep the pressure depth fixed by campaign to avoid selecting cells from the changing tide."
+  ],
+  "measured": [
+    "Retain an alternative only if velocity and vertical contrast errors improve while preserving reversal timing, conserving the simulated column salt anomaly and remaining reasonable as the mesh changes. Disclose if a result depends on assumed boundary heights or sampled mean placement."
+  ],
+  "results": [
+    "With logarithmic drag at 60 seconds, the Richardson profile lowered Bay Point salt error to 2,262 µS/cm and flood error to 6.38 minutes. It found 56 of 144 opposing intervals with four false alarms.",
+    "Velocity error rose from 5.70 to 7.62 cm/s. Limiting only scalar diffusion gave 6.15 cm/s and found no opposing intervals. Mesh and timestep checks, zero motion, uniform tracer and signed reversal are retained."
+  ],
+  "limitations": [
+    "This is a column forced by observations, not a horizontally resolved channel. The vertical bed reference and placement of the upper sensor remain uncertain. Increasing mesh count alone does not guarantee accuracy.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "The resolved concentration structure is informative, but using the same local viscosity to determine the entire momentum profile creates too much shear.",
+  "prediction": "The direct profile fails the joint velocity and chemistry criterion.",
+  "decision": "Keep the vertical salt calculation and test a shared momentum constraint.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the vertical salt calculation and test a shared momentum constraint."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_stratification_20261229/stratification-profile-plan.md"
+    },
+    {
+      "label": "Earlier signed mixing result",
+      "path": "tools/validation/bay_bed_density_20261229/overturn.json"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "First network transport attempt",
+      "path": "tools/validation/bay_cadence_20261229/strain.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "section.py",
+      "path": "tools/validation/bay_stratification_20261229/section.py"
+    },
+    {
+      "label": "section.json",
+      "path": "tools/validation/bay_stratification_20261229/section.json"
+    },
+    {
+      "label": "section.sha256",
+      "path": "tools/validation/bay_stratification_20261229/section.sha256"
+    },
+    {
+      "label": "column_run.py",
+      "path": "tools/validation/bay_stratification_20261229/column_run.py"
+    },
+    {
+      "label": "column-run.json",
+      "path": "tools/validation/bay_stratification_20261229/column-run.json"
+    },
+    {
+      "label": "column-run.sha256",
+      "path": "tools/validation/bay_stratification_20261229/column-run.sha256"
+    },
+    {
+      "label": "profile.py",
+      "path": "tools/validation/bay_stratification_20261229/profile.py"
+    },
+    {
+      "label": "stack.cpp.txt",
+      "path": "tools/validation/bay_stratification_20261229/stack.cpp.txt"
+    },
+    {
+      "label": "profile.json",
+      "path": "tools/validation/bay_stratification_20261229/profile.json"
+    },
+    {
+      "label": "profile.sha256",
+      "path": "tools/validation/bay_stratification_20261229/profile.sha256"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_stratification_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_stratification_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_stratification_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_stratification_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913"
+}

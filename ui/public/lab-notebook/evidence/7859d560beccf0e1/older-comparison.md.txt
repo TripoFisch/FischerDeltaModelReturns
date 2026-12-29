@@ -1,0 +1,3 @@
+# Clarification of paired dates
+
+29 December 2026 UTC, before running the linked dates. Of the earlier pulses currently recorded, only November 2 has a launch 15 days before it. The October 3 launch is the first of its chain. Keep the earlier label for it as context only. To avoid comparing two different sets of starts, also replay the younger pair of labels for September 3 and October 18 if time permits. The protocol and earlier script do not change. Do not manufacture any missing early weeks. Check the zero forcing limit analytically at every cell and use one native numerical control if feasible.

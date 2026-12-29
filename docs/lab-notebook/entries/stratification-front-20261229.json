@@ -1,0 +1,118 @@
+{
+  "id": "stratification-front-20261229",
+  "title": "Can the passage of the salt front tell us the local gradient?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Converting a change at one salt gauge into a passing spatial front worsened the current reconstruction.",
+  "question": "Does a moving salt front have a much sharper local slope than the mean over the five-kilometre gap?",
+  "method": [
+    "Compare the existing coupled local law with a short trailing Taylor estimate. An advected lower-water front obeys dC/dt ≈ U G. Estimate G from the ratio of summed previous interval displacement times change in lower conductivity to summed displacement squared. Test one hour and one quarter of a lunar semidiurnal tide rounded to three hours. Use the measured mean only for this kinematic proxy. If fewer than half of the relevant 15-minute intervals are complete or RMS speed is below the 0.05 m/s slack threshold, fall back to the adjacent slope.",
+    "Test the local estimate for the straining source alone, both pressure and straining, and a blended guard using the smaller absolute gradient when signs disagree. Do not calibrate a clock or use future samples. Report sign disagreement and potential noise amplification. Preserve the existing support, instability adjustment, conservative vertical moment and gate. Check sign and tracer invariance."
+  ],
+  "measured": [
+    "Require smaller vertical-difference and velocity RMS than the coupled law, a stable flood and ebb response, and no excessive or negative concentration. Score recovery of known imposed slopes in a synthetic translated front. Separate first and second fortnight results."
+  ],
+  "results": [
+    "The synthetic translation recovered the imposed slope under either axis orientation. In the field the one-hour estimate applied to both forces raised Bay Point current error from 5.70 to 6.33 cm/s. The three-hour estimate gave 5.99.",
+    "The one-hour version also increased flood timing error from 9.93 to 12.81 minutes. Mean vertical difference remained about 9 µS/cm. Neither the scalar-only nor disagreement controls established a portable correction."
+  ],
+  "limitations": [
+    "The moving-front approximation fails when mixing, a tributary, lateral exchange or instrument fouling contributes to temporal change. The measured lower sensor contributes to both forcing and verification.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Time variation at a meter includes sources other than advection by the measured mean.",
+  "prediction": "Handing the inferred gradient to both salt and momentum failed the joint check.",
+  "decision": "Reject this moving-front shortcut. Retain the spatial gauge pair.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject this moving-front shortcut. Retain the spatial gauge pair."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_stratification_20261229/stratification-front-plan.md"
+    },
+    {
+      "label": "Earlier signed mixing result",
+      "path": "tools/validation/bay_bed_density_20261229/overturn.json"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "First network transport attempt",
+      "path": "tools/validation/bay_cadence_20261229/strain.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "section.py",
+      "path": "tools/validation/bay_stratification_20261229/section.py"
+    },
+    {
+      "label": "section.json",
+      "path": "tools/validation/bay_stratification_20261229/section.json"
+    },
+    {
+      "label": "section.sha256",
+      "path": "tools/validation/bay_stratification_20261229/section.sha256"
+    },
+    {
+      "label": "column_run.py",
+      "path": "tools/validation/bay_stratification_20261229/column_run.py"
+    },
+    {
+      "label": "column-run.json",
+      "path": "tools/validation/bay_stratification_20261229/column-run.json"
+    },
+    {
+      "label": "column-run.sha256",
+      "path": "tools/validation/bay_stratification_20261229/column-run.sha256"
+    },
+    {
+      "label": "front.py",
+      "path": "tools/validation/bay_stratification_20261229/front.py"
+    },
+    {
+      "label": "front.json",
+      "path": "tools/validation/bay_stratification_20261229/front.json"
+    },
+    {
+      "label": "front.sha256",
+      "path": "tools/validation/bay_stratification_20261229/front.sha256"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_stratification_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_stratification_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_stratification_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_stratification_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "419b6536f7ec3e92729cb34c844d877c11405913"
+}
