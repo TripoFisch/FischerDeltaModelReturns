@@ -38,6 +38,8 @@ Retain the positive marshward convention for the research comparison. Keep the r
 
 The historical study and CDEC can use different revisions of the same instrument. Lower freshwater input during autumn can also influence residual flow.
 
+Use the companion station recheck for corrected summer stage and discharge comparisons. The original sign decision still holds.
+
 ## Reproduction
 
 See the frozen historical volume plan and the earlier station quality rules.
@@ -46,5 +48,6 @@ See the frozen historical volume plan and the earlier station quality rules.
 
 - 2026-12-29 · Registered before inspecting the new numerical results.
 - 2026-12-29 · Accepted the sign convention for the paired comparison. No model parameter was adjusted.
+- 2026-12-29 · Subsequent source-label verification showed a summer clock difference in the new CSV station comparisons. The station recheck preserves this original record and verifies the updated observations. The operating workbook has a separate clock ambiguity.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/montezuma-flow-direction-20261229.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/montezuma-flow-direction-20261229.json)

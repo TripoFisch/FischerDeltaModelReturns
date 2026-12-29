@@ -24,6 +24,10 @@
     {
       "date": "2026-12-29",
       "note": "Confirmed the differential in the historical gate inputs and registered separate hydraulic, observation-location and orientation checks."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Subsequent source-label verification showed a summer clock difference in the new CSV station comparisons. The station recheck preserves this original record and verifies the updated observations. The operating workbook has a separate clock ambiguity."
     }
   ],
   "question": "One of three gates failed shut twice in late August. Does the model contain the same physical openings and did its inputs include those failures?",
@@ -34,7 +38,8 @@
     "Compare recorded radial gates in operation with represented gate state and dimensions. Count support and contradictory intervals. Leave unknowns open."
   ],
   "limitations": [
-    "The workbook dates motivated the study. They carry no explicit time zone or delivery receipts. The initial two-thirds fraction may represent effective capacity. Do not infer that exactly two physical gates were functioning from that alone."
+    "The workbook dates motivated the study. They carry no explicit time zone or delivery receipts. The initial two-thirds fraction may represent effective capacity. Do not infer that exactly two physical gates were functioning from that alone.",
+    "Use the companion station recheck for corrected summer stage and discharge comparisons. The original sign decision still holds."
   ],
   "reproduction": [
     "Follow the linked operations guide with the six previous cases. Check the mutable public sources against the workbook and station hashes. The simulated gate schedules require private input archives."
@@ -75,6 +80,14 @@
     {
       "label": "Hydraulic and field audit",
       "path": "tools/validation/bay_montezuma_20261229/gate_audit.py"
+    },
+    {
+      "label": "Observation clock cross-check",
+      "path": "tools/validation/bay_montezuma_20261229/clocks.md"
+    },
+    {
+      "label": "Corrected station evidence",
+      "path": "tools/validation/bay_montezuma_20261229/checked-source.json"
     }
   ]
 }

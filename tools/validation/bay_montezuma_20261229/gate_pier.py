@@ -45,7 +45,7 @@ def checks():
         assert max(x,y)<1e-12
 
 
-def reproduce(c):
+def reproduce(c, *, retain=False):
     with chdir(HIST/c):
         st, proof, obs, _ = start(c)
     w,src,g,i,last,tr,clock,*_ = st
@@ -99,6 +99,9 @@ def reproduce(c):
         err = float(np.max(abs(ref["y"]-y)))
         assert err <= 1e-5
     result = np.column_stack([y[:,j],full])
+    if retain:
+        # Supplemental verification only. Do this before reading any observations.
+        np.savez_compressed(MC/(c+"-samples.npz"), t=clock[rr],y=result,names=NAMES)
     with np.load(rt.PRIOR/(c+"-observed.npz")) as p:
         np.testing.assert_array_equal(clock[rr],p["t"])
         measured,hold = p["actual"][:,j],p["hold"][j]

@@ -1,0 +1,125 @@
+{
+  "id": "sherman-wake-reversal-20261229",
+  "title": "Can the preceding tidal current carry momentum into the next reversal?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Keeping some memory of incoming flow reversed the small loss from the steady calculation.",
+  "question": "A steady map forgets the preceding tide. Could the sign of approach differ from the instantaneous junction flows?",
+  "method": [
+    "Alternative to instantaneous assignment. Use the recent signed flow through each port and its subreach velocity to define a relaxation time from the approach length and speed. Keep net incoming and outgoing water fixed. Retain current routing only where the relaxed sign still supports it. Compare with a symmetric about-slack mixing limit and a finite travel delay. The three directions use the same geographic input and disjoint station evidence. Assess adverse changes and lost signal at slack. No future observation enters the routing."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation."
+  ],
+  "results": [
+    "Recent current, extra mixing near reversal and travel delay reduced mean relative conductivity error by 0.00255%, 0.00286% and 0.00274%. The corresponding week-two changes were reductions of 0.00346%, 0.00388% and 0.00372%.",
+    "The slack variant moved mean station RMSE from 433.925 to 433.918 µS/cm. There were no station losses over 5% in the seven windows. The 17 recovered sites improved by about 0.00010% on average.",
+    "The stricter QUAL result was 607.90 versus 616.17 µS/cm and 10 of 15 wins. The steady-reading result stayed at 96 of 231."
+  ],
+  "limitations": [
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Current history provides a possible sign for residual momentum. These rules preserve water flows and do not solve the two-dimensional momentum equations.",
+  "prediction": "No measurable lead over the simpler angle rule has been established. Neither method has an independent test here.",
+  "decision": "Keep the simpler angle trial as the reference for further research. Leave the released mixing unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/sherman-wake-reversal-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/moment-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/moment-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/moment-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/moment-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/moment-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/moment-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Transport implementation",
+      "path": "tools/validation/bay_reaches_20261229/branch_front.py"
+    },
+    {
+      "label": "Local exchange",
+      "path": "tools/validation/bay_reaches_20261229/moment_route.py"
+    },
+    {
+      "label": "Flow partition",
+      "path": "tools/validation/bay_reaches_20261229/wake.py"
+    },
+    {
+      "label": "Approach geometry",
+      "path": "tools/validation/bay_reaches_20261229/bank_volume.py"
+    },
+    {
+      "label": "Approach vectors",
+      "path": "tools/validation/bay_reaches_20261229/tangents.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

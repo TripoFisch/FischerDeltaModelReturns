@@ -1,0 +1,4394 @@
+{
+ "aug19": {
+  "receipt": {
+   "source_sha256": {
+    "aug19-checked.npz": "46b7a1e1e15d0d6d32bd934f52bb066b9a9a49350c93ee4baca689c9aff8c039",
+    "aug19-path.json": "6921cc4cf09e2e3d695bbc00251e3bf55657b9cb578ba1a13fd10da88d7d820f",
+    "aug19-amorco.json": "6b940d5767fa469630fe2b1ba87e0548fa8339c5dc22b4493f9400ceeaf1eadf",
+    "aug19-port.json": "e5ee4a551e20c89f4db1152068e2dc284cf7594e9a790b59babd4346a483b050"
+   },
+   "proof": {
+    "positions_ft": {
+     "MSL": [
+      512,
+      7134.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "SSI": [
+      434,
+      7624.0
+     ],
+     "RVB": [
+      430,
+      8399.0
+     ],
+     "PCT": [
+      438,
+      9532.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ],
+     "EMM": [
+      495,
+      4177.0
+     ],
+     "ANH": [
+      51,
+      11789.0
+     ],
+     "MRZ": [
+      441,
+      5512.0
+     ],
+     "river_side": [
+      512,
+      7234.0
+     ],
+     "marsh_side": [
+      513,
+      0.0
+     ],
+     "port": [
+      439,
+      654.8068731841042
+     ]
+    },
+    "projection": {
+     "NOAA": {
+      "id": "9415144",
+      "name": "Port Chicago",
+      "lat": "38.056",
+      "lon": "-122.0395"
+     },
+     "offset_m": 998.2065176361431,
+     "fraction": 0.05569506448788843
+    },
+    "control_z_ft": 0.0,
+    "control_q_cfs": 0.0,
+    "n": 4032,
+    "prescribed_equal": true,
+    "sha256": "6ccba0357967d355d5875deac783de73abdec6630cf04a6a833ecacd7cd5b91f",
+    "runtime_s": 100.60362335300306
+   },
+   "terminal_minus_prescribed_max_abs_ft": {
+    "own": 0.0,
+    "hydro": 1.9073486381415705e-06
+   }
+  },
+  "own": {
+   "gauges": {
+    "CSE": {
+     "n": 1344,
+     "minutes": -3.4410588956972625,
+     "reference": {
+      "phase": -2.6372584628016016,
+      "amplitude_ft": 1.1791580587298187,
+      "residual_ft": 0.24356144698593704
+     },
+     "measured": {
+      "phase": -2.666270492018814,
+      "amplitude_ft": 1.1717372495568636,
+      "residual_ft": 0.24365769224231604
+     },
+     "m2_amplitude_ratio": 0.9937066883290026,
+     "offset_ft": 0.19183693614911346,
+     "demeaned_rmse_ft": 0.0930308995097689
+    },
+    "MSL": {
+     "n": 1344,
+     "minutes": -25.1098500405212,
+     "reference": {
+      "phase": -2.5038783311747044,
+      "amplitude_ft": 1.5691541306785313,
+      "residual_ft": 0.2915101544563556
+     },
+     "measured": {
+      "phase": -2.7155828457142066,
+      "amplitude_ft": 1.2307798871993991,
+      "residual_ft": 0.27635725032804737
+     },
+     "m2_amplitude_ratio": 0.7843588230986507,
+     "offset_ft": -0.24939513360549329,
+     "demeaned_rmse_ft": 0.37686496149517046
+    },
+    "NSL": {
+     "n": 1344,
+     "minutes": -26.351425806024256,
+     "reference": {
+      "phase": -2.5283761314437934,
+      "amplitude_ft": 1.647892561050922,
+      "residual_ft": 0.31685511681976053
+     },
+     "measured": {
+      "phase": -2.7505485378375147,
+      "amplitude_ft": 1.5910841384511887,
+      "residual_ft": 0.35510638251334886
+     },
+     "m2_amplitude_ratio": 0.9655266223402911,
+     "offset_ft": -0.1165945845491272,
+     "demeaned_rmse_ft": 0.4082850821860748
+    },
+    "MRZ": {
+     "n": 1344,
+     "minutes": -3.332452132261064e-06,
+     "reference": {
+      "phase": 2.9395263395991638,
+      "amplitude_ft": 1.6048204682138756,
+      "residual_ft": 0.25830259136907313
+     },
+     "measured": {
+      "phase": 2.9395263115028127,
+      "amplitude_ft": 1.604820413194293,
+      "residual_ft": 0.258302600442046
+     },
+     "m2_amplitude_ratio": 0.9999999657160512,
+     "offset_ft": -2.883729387061152e-08,
+     "demeaned_rmse_ft": 1.1627453773911188e-06
+    },
+    "ANH": {
+     "n": 1343,
+     "minutes": 4.067544539111461,
+     "reference": {
+      "phase": -2.4992782981282002,
+      "amplitude_ft": 1.1279531664192315,
+      "residual_ft": 0.23742413971906498
+     },
+     "measured": {
+      "phase": -2.4649842843992946,
+      "amplitude_ft": 1.0221424122862817,
+      "residual_ft": 0.23103576821142552
+     },
+     "m2_amplitude_ratio": 0.9061922451365124,
+     "offset_ft": -0.2903697564066972,
+     "demeaned_rmse_ft": 0.12737859257294584
+    },
+    "RVB": {
+     "n": 1344,
+     "minutes": 7.230072849861171,
+     "reference": {
+      "phase": -2.0898316735561444,
+      "amplitude_ft": 1.0352705160108677,
+      "residual_ft": 0.2336133966038151
+     },
+     "measured": {
+      "phase": -2.028873959340607,
+      "amplitude_ft": 1.0284595053432544,
+      "residual_ft": 0.21702299638048972
+     },
+     "m2_amplitude_ratio": 0.9934210328969304,
+     "offset_ft": -0.5601324724714888,
+     "demeaned_rmse_ft": 0.11946182339618665
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -6.095418128995601,
+     "reference": {
+      "phase": 2.863777942625017,
+      "amplitude_ft": 1.5679012111496058,
+      "residual_ft": 0.24880964111673728
+     },
+     "measured": {
+      "phase": 2.8123866545913625,
+      "amplitude_ft": 1.6048141034445602,
+      "residual_ft": 0.2566369899378938
+     },
+     "m2_amplitude_ratio": 1.0235428686657428,
+     "offset_ft": 0.8367202156157729,
+     "demeaned_rmse_ft": 0.07983673494980756
+    },
+    "port": {
+     "n": 600,
+     "minutes": -1.1602667986305122,
+     "reference": {
+      "phase": 3.0714671845467327,
+      "amplitude_ft": 1.4757821232242656,
+      "residual_ft": 0.26057673945092263
+     },
+     "measured": {
+      "phase": 3.0616848195009845,
+      "amplitude_ft": 1.3283672265325124,
+      "residual_ft": 0.24805331426267266
+     },
+     "m2_amplitude_ratio": 0.9001106637816675,
+     "offset_ft": 1.226943231790332,
+     "demeaned_rmse_ft": 0.12829697977797025
+    },
+    "PCT": {
+     "n": 600,
+     "minutes": 2.7359802459128617,
+     "reference": {
+      "phase": 3.0714671845467327,
+      "amplitude_ft": 1.4757821232242656,
+      "residual_ft": 0.26057673945092263
+     },
+     "measured": {
+      "phase": 3.0945346010711616,
+      "amplitude_ft": 1.299249261449848,
+      "residual_ft": 0.2472585606343292
+     },
+     "m2_amplitude_ratio": 0.8803801326792526,
+     "offset_ft": 1.2328733525751454,
+     "demeaned_rmse_ft": 0.15886365913956213
+    },
+    "river_side": {
+     "n": 1344,
+     "minutes": -25.1415449696665,
+     "reference": {
+      "phase": -2.5038783311747044,
+      "amplitude_ft": 1.5691541306785313,
+      "residual_ft": 0.2915101544563556
+     },
+     "measured": {
+      "phase": -2.7158500699141617,
+      "amplitude_ft": 1.231165934368903,
+      "residual_ft": 0.2765946636034337
+     },
+     "m2_amplitude_ratio": 0.7846048455651224,
+     "offset_ft": -0.24953720181889644,
+     "demeaned_rmse_ft": 0.3768836155476864
+    },
+    "marsh_side": {
+     "n": 1344,
+     "minutes": -26.06890456893314,
+     "reference": {
+      "phase": -2.5038783311747044,
+      "amplitude_ft": 1.5691541306785313,
+      "residual_ft": 0.2915101544563556
+     },
+     "measured": {
+      "phase": -2.7236687631142193,
+      "amplitude_ft": 1.5295657524826456,
+      "residual_ft": 0.34329217124424727
+     },
+     "m2_amplitude_ratio": 0.974770879786827,
+     "offset_ft": -0.14984147657386201,
+     "demeaned_rmse_ft": 0.3888236380212055
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 672,
+     "observed_min": 6.095412910062984,
+     "simulated_min": 0.0,
+     "added_miss_min": -6.095412910062984,
+     "observed_ratio": 0.9769986306393048,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0235428880239517
+    },
+    "MRZ_port": {
+     "n": 600,
+     "observed_min": 30.893299897750346,
+     "simulated_min": 29.733036645121015,
+     "added_miss_min": -1.1602632526293313,
+     "observed_ratio": 0.9176391296993922,
+     "simulated_ratio": 0.8259767908910093,
+     "relative_ratio": 0.9001106907478864
+    },
+    "amorco_port": {
+     "n": 600,
+     "observed_min": 24.798873531657083,
+     "simulated_min": 29.733036645121015,
+     "added_miss_min": 4.934163113463931,
+     "observed_ratio": 0.9395516600878743,
+     "simulated_ratio": 0.8259767908910093,
+     "relative_ratio": 0.8791180155157806
+    },
+    "port_CSE": {
+     "n": 600,
+     "observed_min": 53.13492187198981,
+     "simulated_min": 50.79551206986044,
+     "added_miss_min": -2.339409802129367,
+     "observed_ratio": 0.8008906977059028,
+     "simulated_ratio": 0.8845055953693814,
+     "relative_ratio": 1.1044023833751444
+    },
+    "PCT_CSE": {
+     "n": 600,
+     "observed_min": 53.13492187198981,
+     "simulated_min": 46.89926502531708,
+     "added_miss_min": -6.2356568466727325,
+     "observed_ratio": 0.8008906977059028,
+     "simulated_ratio": 0.9043285837716581,
+     "relative_ratio": 1.1291535616059047
+    },
+    "CSE_MSL": {
+     "n": 1344,
+     "observed_min": 15.81995126944468,
+     "simulated_min": -5.848839875379257,
+     "added_miss_min": -21.668791144823935,
+     "observed_ratio": 1.3307411326763214,
+     "simulated_ratio": 1.0503889738632655,
+     "relative_ratio": 0.7893262995115922
+    },
+    "CSE_river_side": {
+     "n": 1344,
+     "observed_min": 15.81995126944468,
+     "simulated_min": -5.880534804524559,
+     "added_miss_min": -21.700486073969238,
+     "observed_ratio": 1.3307411326763214,
+     "simulated_ratio": 1.0507184395089553,
+     "relative_ratio": 0.789573880079743
+    },
+    "CSE_marsh_side": {
+     "n": 1344,
+     "observed_min": 15.81995126944468,
+     "simulated_min": -6.807894403791197,
+     "added_miss_min": -22.627845673235875,
+     "observed_ratio": 1.3307411326763214,
+     "simulated_ratio": 1.305382886019121,
+     "relative_ratio": 0.9809442677959452
+    },
+    "MSL_NSL": {
+     "n": 1344,
+     "observed_min": -2.9056352077210206,
+     "simulated_min": -4.147210973224081,
+     "added_miss_min": -1.2415757655030606,
+     "observed_ratio": 1.0501789013793965,
+     "simulated_ratio": 1.292744669456413,
+     "relative_ratio": 1.230975663059322
+    },
+    "CSE_NSL": {
+     "n": 1344,
+     "observed_min": 12.914316061723659,
+     "simulated_min": -9.996050848603337,
+     "added_miss_min": -22.910366910326996,
+     "observed_ratio": 1.397516260734393,
+     "simulated_ratio": 1.3578847468175281,
+     "relative_ratio": 0.9716414649114433
+    },
+    "CSE_ANH": {
+     "n": 1343,
+     "observed_min": 16.382365848530537,
+     "simulated_min": 23.89916345466335,
+     "added_miss_min": 7.516797606132812,
+     "observed_ratio": 0.9566184145451473,
+     "simulated_ratio": 0.8723837278420136,
+     "relative_ratio": 0.9119453635615141
+    },
+    "CSE_RVB": {
+     "n": 1344,
+     "observed_min": 64.9291991529665,
+     "simulated_min": 75.60033089852494,
+     "added_miss_min": 10.67113174555844,
+     "observed_ratio": 0.8779743380001611,
+     "simulated_ratio": 0.8777219515144755,
+     "relative_ratio": 0.9997125354640086
+    },
+    "MRZ_CSE": {
+     "n": 1344,
+     "observed_min": 83.78475434086688,
+     "simulated_min": 80.34369877762175,
+     "added_miss_min": -3.441055563245129,
+     "observed_ratio": 0.7347601068686466,
+     "simulated_ratio": 0.7301360575446539,
+     "relative_ratio": 0.9937067223971928
+    },
+    "MRZ_NSL": {
+     "n": 1344,
+     "observed_min": 96.69907040259054,
+     "simulated_min": 70.34764792901848,
+     "added_miss_min": -26.351422473572057,
+     "observed_ratio": 1.026839197087874,
+     "simulated_ratio": 0.9914406156413706,
+     "relative_ratio": 0.9655266554423574
+    }
+   }
+  },
+  "hydro": {
+   "gauges": {
+    "CSE": {
+     "n": 1344,
+     "minutes": -3.406299234872216,
+     "reference": {
+      "phase": -2.6372584628016016,
+      "amplitude_ft": 1.1791580587298187,
+      "residual_ft": 0.24356144698593704
+     },
+     "measured": {
+      "phase": -2.665977428654889,
+      "amplitude_ft": 1.1717206611708666,
+      "residual_ft": 0.2435903722738889
+     },
+     "m2_amplitude_ratio": 0.9936926203371211,
+     "offset_ft": 0.19182012153085273,
+     "demeaned_rmse_ft": 0.0930299669194517
+    },
+    "MSL": {
+     "n": 1344,
+     "minutes": -25.087093517009315,
+     "reference": {
+      "phase": -2.5038783311747044,
+      "amplitude_ft": 1.5691541306785313,
+      "residual_ft": 0.2915101544563556
+     },
+     "measured": {
+      "phase": -2.7153909824113627,
+      "amplitude_ft": 1.230836287934791,
+      "residual_ft": 0.27625473839070314
+     },
+     "m2_amplitude_ratio": 0.7843947664991676,
+     "offset_ft": -0.24949027282326106,
+     "demeaned_rmse_ft": 0.3767507141824022
+    },
+    "NSL": {
+     "n": 1344,
+     "minutes": -26.341221976653717,
+     "reference": {
+      "phase": -2.5283761314437934,
+      "amplitude_ft": 1.647892561050922,
+      "residual_ft": 0.31685511681976053
+     },
+     "measured": {
+      "phase": -2.750462507983101,
+      "amplitude_ft": 1.5908915943993942,
+      "residual_ft": 0.35502490720319807
+     },
+     "m2_amplitude_ratio": 0.9654097797400237,
+     "offset_ft": -0.11656744067546931,
+     "demeaned_rmse_ft": 0.4082239654354276
+    },
+    "MRZ": {
+     "n": 1344,
+     "minutes": 3.1036864635197195e-07,
+     "reference": {
+      "phase": 2.9395263395991638,
+      "amplitude_ft": 1.6048204682138756,
+      "residual_ft": 0.25830259136907313
+     },
+     "measured": {
+      "phase": 2.9395263422159235,
+      "amplitude_ft": 1.6048204624028921,
+      "residual_ft": 0.25830259321241456
+     },
+     "m2_amplitude_ratio": 0.9999999963790445,
+     "offset_ft": -1.429801896753907e-09,
+     "demeaned_rmse_ft": 1.1453106993312307e-07
+    },
+    "ANH": {
+     "n": 1343,
+     "minutes": 4.124551371474518,
+     "reference": {
+      "phase": -2.4992782981282002,
+      "amplitude_ft": 1.1279531664192315,
+      "residual_ft": 0.23742413971906498
+     },
+     "measured": {
+      "phase": -2.4645036521473545,
+      "amplitude_ft": 1.0222164961242954,
+      "residual_ft": 0.2309645289902119
+     },
+     "m2_amplitude_ratio": 0.9062579250248441,
+     "offset_ft": -0.2903938301087806,
+     "demeaned_rmse_ft": 0.12745765892046515
+    },
+    "RVB": {
+     "n": 1344,
+     "minutes": 7.263807583481562,
+     "reference": {
+      "phase": -2.0898316735561444,
+      "amplitude_ft": 1.0352705160108677,
+      "residual_ft": 0.2336133966038151
+     },
+     "measured": {
+      "phase": -2.028589537275453,
+      "amplitude_ft": 1.0288805644984336,
+      "residual_ft": 0.21702942148675727
+     },
+     "m2_amplitude_ratio": 0.993827747034605,
+     "offset_ft": -0.5602553029561106,
+     "demeaned_rmse_ft": 0.1197600621034761
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -6.095412614178178,
+     "reference": {
+      "phase": 2.863777942625017,
+      "amplitude_ft": 1.5679012111496058,
+      "residual_ft": 0.24880964111673728
+     },
+     "measured": {
+      "phase": 2.812386701087528,
+      "amplitude_ft": 1.6048141303787598,
+      "residual_ft": 0.256636994778339
+     },
+     "m2_amplitude_ratio": 1.0235428858442484,
+     "offset_ft": 0.8367202322908809,
+     "demeaned_rmse_ft": 0.07983670764976243
+    },
+    "port": {
+     "n": 600,
+     "minutes": -1.1449195864882589,
+     "reference": {
+      "phase": 3.0714671845467327,
+      "amplitude_ft": 1.4757821232242656,
+      "residual_ft": 0.26057673945092263
+     },
+     "measured": {
+      "phase": 3.0618142139056053,
+      "amplitude_ft": 1.3282161991552175,
+      "residual_ft": 0.2480091594834688
+     },
+     "m2_amplitude_ratio": 0.9000083266040326,
+     "offset_ft": 1.2269366839727531,
+     "demeaned_rmse_ft": 0.12840872840659817
+    },
+    "PCT": {
+     "n": 600,
+     "minutes": 2.75393249963623,
+     "reference": {
+      "phase": 3.0714671845467327,
+      "amplitude_ft": 1.4757821232242656,
+      "residual_ft": 0.26057673945092263
+     },
+     "measured": {
+      "phase": 3.0946859589308566,
+      "amplitude_ft": 1.2990904847338582,
+      "residual_ft": 0.24720861400275
+     },
+     "m2_amplitude_ratio": 0.8802725444970331,
+     "offset_ft": 1.2328650388070506,
+     "demeaned_rmse_ft": 0.15901322962240566
+    },
+    "river_side": {
+     "n": 1344,
+     "minutes": -25.118990387790717,
+     "reference": {
+      "phase": -2.5038783311747044,
+      "amplitude_ft": 1.5691541306785313,
+      "residual_ft": 0.2915101544563556
+     },
+     "measured": {
+      "phase": -2.715659909208345,
+      "amplitude_ft": 1.2312250349323797,
+      "residual_ft": 0.2764923041043114
+     },
+     "m2_amplitude_ratio": 0.7846425095283502,
+     "offset_ft": -0.249634216427803,
+     "demeaned_rmse_ft": 0.37676988787461935
+    },
+    "marsh_side": {
+     "n": 1344,
+     "minutes": -26.047176136584874,
+     "reference": {
+      "phase": -2.5038783311747044,
+      "amplitude_ft": 1.5691541306785313,
+      "residual_ft": 0.2915101544563556
+     },
+     "measured": {
+      "phase": -2.723485567785909,
+      "amplitude_ft": 1.5292362710968925,
+      "residual_ft": 0.343163180693204
+     },
+     "m2_amplitude_ratio": 0.974560905903885,
+     "offset_ft": -0.14969989819186075,
+     "demeaned_rmse_ft": 0.38863251871559384
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 672,
+     "observed_min": 6.095412910062984,
+     "simulated_min": 0.0,
+     "added_miss_min": -6.095412910062984,
+     "observed_ratio": 0.9769986306393048,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0235428880239517
+    },
+    "MRZ_port": {
+     "n": 600,
+     "observed_min": 30.893299897750346,
+     "simulated_min": 29.748380238651418,
+     "added_miss_min": -1.1449196590989281,
+     "observed_ratio": 0.9176391296993922,
+     "simulated_ratio": 0.8258828586966048,
+     "relative_ratio": 0.9000083278566754
+    },
+    "amorco_port": {
+     "n": 600,
+     "observed_min": 24.798873531657083,
+     "simulated_min": 29.748380238651418,
+     "added_miss_min": 4.949506706994335,
+     "observed_ratio": 0.9395516600878743,
+     "simulated_ratio": 0.8258828586966048,
+     "relative_ratio": 0.8790180399653189
+    },
+    "port_CSE": {
+     "n": 600,
+     "observed_min": 53.13492187198981,
+     "simulated_min": 50.815023148508104,
+     "added_miss_min": -2.319898723481707,
+     "observed_ratio": 0.8008906977059028,
+     "simulated_ratio": 0.8845914113965393,
+     "relative_ratio": 1.1045095341104492
+    },
+    "PCT_CSE": {
+     "n": 600,
+     "observed_min": 53.13492187198981,
+     "simulated_min": 46.91617106238351,
+     "added_miss_min": -6.2187508096062984,
+     "observed_ratio": 0.8008906977059028,
+     "simulated_ratio": 0.904424022851007,
+     "relative_ratio": 1.1292727277787948
+    },
+    "CSE_MSL": {
+     "n": 1344,
+     "observed_min": 15.81995126944468,
+     "simulated_min": -5.86084301269242,
+     "added_miss_min": -21.6807942821371,
+     "observed_ratio": 1.3307411326763214,
+     "simulated_ratio": 1.050451979488739,
+     "relative_ratio": 0.7893736457789664
+    },
+    "CSE_river_side": {
+     "n": 1344,
+     "observed_min": 15.81995126944468,
+     "simulated_min": -5.8927398834738245,
+     "added_miss_min": -21.712691152918502,
+     "observed_ratio": 1.3307411326763214,
+     "simulated_ratio": 1.0507837539555307,
+     "relative_ratio": 0.7896229613360232
+    },
+    "CSE_marsh_side": {
+     "n": 1344,
+     "observed_min": 15.81995126944468,
+     "simulated_min": -6.820925632267977,
+     "added_miss_min": -22.64087690171266,
+     "observed_ratio": 1.3307411326763214,
+     "simulated_ratio": 1.3051201722164487,
+     "relative_ratio": 0.980746848631375
+    },
+    "MSL_NSL": {
+     "n": 1344,
+     "observed_min": -2.9056352077210206,
+     "simulated_min": -4.159763667365423,
+     "added_miss_min": -1.2541284596444027,
+     "observed_ratio": 1.0501789013793965,
+     "simulated_ratio": 1.292528998368042,
+     "relative_ratio": 1.2307702970135104
+    },
+    "CSE_NSL": {
+     "n": 1344,
+     "observed_min": 12.914316061723659,
+     "simulated_min": -10.020606680057845,
+     "added_miss_min": -22.934922741781506,
+     "observed_ratio": 1.397516260734393,
+     "simulated_ratio": 1.357739644882307,
+     "relative_ratio": 0.9715376364700161
+    },
+    "CSE_ANH": {
+     "n": 1343,
+     "observed_min": 16.382365848530537,
+     "simulated_min": 23.92137293685765,
+     "added_miss_min": 7.539007088327114,
+     "observed_ratio": 0.9566184145451473,
+     "simulated_ratio": 0.8724592872607698,
+     "relative_ratio": 0.9120243495162139
+    },
+    "CSE_RVB": {
+     "n": 1344,
+     "observed_min": 64.9291991529665,
+     "simulated_min": 75.59930597132028,
+     "added_miss_min": 10.670106818353773,
+     "observed_ratio": 0.8779743380001611,
+     "simulated_ratio": 0.8780937288161352,
+     "relative_ratio": 1.0001359844027402
+    },
+    "MRZ_CSE": {
+     "n": 1344,
+     "observed_min": 83.78475434086688,
+     "simulated_min": 80.37845479562598,
+     "added_miss_min": -3.4062995452408984,
+     "observed_ratio": 0.7347601068686466,
+     "simulated_ratio": 0.7301256985572413,
+     "relative_ratio": 0.993692623935238
+    },
+    "MRZ_NSL": {
+     "n": 1344,
+     "observed_min": 96.69907040259054,
+     "simulated_min": 70.35784811556817,
+     "added_miss_min": -26.34122228702236,
+     "observed_ratio": 1.026839197087874,
+     "simulated_ratio": 0.991320606678555,
+     "relative_ratio": 0.9654097832357295
+    }
+   }
+  }
+ },
+ "sep03": {
+  "receipt": {
+   "source_sha256": {
+    "sep03-checked.npz": "a1b6fcd4dd872d3360b0eee0a0e1c5f2d283ded3f91e7559cf1187e71ed86a54",
+    "sep03-path.json": "a6c4402a91f08083ab7c11eae4816e92209c3b1a30c10565f401934b0f46d593",
+    "sep03-amorco.json": "e534f4a493de9f1bde2dc9d82f200cab3d6a30499403c09d1bce7da5591959e3",
+    "sep03-port.json": "330de17648497bb655738b47464047d26d9ba4a425022120cf3463eec03d850d"
+   },
+   "proof": {
+    "positions_ft": {
+     "MSL": [
+      512,
+      7134.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "SSI": [
+      434,
+      7624.0
+     ],
+     "RVB": [
+      430,
+      8399.0
+     ],
+     "PCT": [
+      438,
+      9532.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ],
+     "EMM": [
+      495,
+      4177.0
+     ],
+     "ANH": [
+      51,
+      11789.0
+     ],
+     "MRZ": [
+      441,
+      5512.0
+     ],
+     "river_side": [
+      512,
+      7234.0
+     ],
+     "marsh_side": [
+      513,
+      0.0
+     ],
+     "port": [
+      439,
+      654.8068731841042
+     ]
+    },
+    "projection": {
+     "NOAA": {
+      "id": "9415144",
+      "name": "Port Chicago",
+      "lat": "38.056",
+      "lon": "-122.0395"
+     },
+     "offset_m": 998.2065176361431,
+     "fraction": 0.05569506448788843
+    },
+    "control_z_ft": 0.0,
+    "control_q_cfs": 0.0,
+    "n": 4032,
+    "prescribed_equal": true,
+    "sha256": "86d59fa562f1675b5e894689de0f6f1d8946888953b7e7243212371f8a9b9684",
+    "runtime_s": 121.47210375894792
+   },
+   "terminal_minus_prescribed_max_abs_ft": {
+    "own": 0.0,
+    "hydro": 1.9073486381415705e-06
+   }
+  },
+  "own": {
+   "gauges": {
+    "CSE": {
+     "n": 1344,
+     "minutes": -4.617528656565422,
+     "reference": {
+      "phase": -2.4459080351379168,
+      "amplitude_ft": 1.3506618414512253,
+      "residual_ft": 0.24072628438121052
+     },
+     "measured": {
+      "phase": -2.4848390387493637,
+      "amplitude_ft": 1.3611433837879536,
+      "residual_ft": 0.23569007766699104
+     },
+     "m2_amplitude_ratio": 1.0077603009243723,
+     "offset_ft": 0.2435073585086675,
+     "demeaned_rmse_ft": 0.09228272271038314
+    },
+    "MSL": {
+     "n": 1344,
+     "minutes": -21.973779595010384,
+     "reference": {
+      "phase": -2.3391961683913642,
+      "amplitude_ft": 1.6511220864273142,
+      "residual_ft": 0.3021076772464473
+     },
+     "measured": {
+      "phase": -2.524460052255767,
+      "amplitude_ft": 1.4255934101049608,
+      "residual_ft": 0.27579592517420304
+     },
+     "m2_amplitude_ratio": 0.8634088428855369,
+     "offset_ft": -0.1516918012835972,
+     "demeaned_rmse_ft": 0.3171807192452378
+    },
+    "NSL": {
+     "n": 1344,
+     "minutes": -25.223036597382475,
+     "reference": {
+      "phase": -2.3542139875721775,
+      "amplitude_ft": 1.7472292550697006,
+      "residual_ft": 0.3320881528473208
+     },
+     "measured": {
+      "phase": -2.566872793158183,
+      "amplitude_ft": 1.8318945653691137,
+      "residual_ft": 0.3662729468848846
+     },
+     "m2_amplitude_ratio": 1.0484568982883906,
+     "offset_ft": -0.022139083068352095,
+     "demeaned_rmse_ft": 0.44103834578829737
+    },
+    "MRZ": {
+     "n": 1344,
+     "minutes": -5.500055049489383e-07,
+     "reference": {
+      "phase": 3.1274961225570816,
+      "amplitude_ft": 1.854212152189864,
+      "residual_ft": 0.24738264060031034
+     },
+     "measured": {
+      "phase": 3.1274961179199114,
+      "amplitude_ft": 1.8542121774539788,
+      "residual_ft": 0.2473826452245444
+     },
+     "m2_amplitude_ratio": 1.0000000136252558,
+     "offset_ft": 3.383273252395238e-08,
+     "demeaned_rmse_ft": 1.1245420355263377e-06
+    },
+    "ANH": {
+     "n": 1344,
+     "minutes": 2.4110543829238242,
+     "reference": {
+      "phase": -2.3091617497648436,
+      "amplitude_ft": 1.2980608528262847,
+      "residual_ft": 0.23825961984816
+     },
+     "measured": {
+      "phase": -2.2888338267847574,
+      "amplitude_ft": 1.1895097926503784,
+      "residual_ft": 0.2247682921702621
+     },
+     "m2_amplitude_ratio": 0.9163744442800531,
+     "offset_ft": -0.22286559747341986,
+     "demeaned_rmse_ft": 0.12270011064198479
+    },
+    "RVB": {
+     "n": 1344,
+     "minutes": 5.960100101755553,
+     "reference": {
+      "phase": -1.915869244550858,
+      "amplitude_ft": 1.1829036559817259,
+      "residual_ft": 0.22836415771079624
+     },
+     "measured": {
+      "phase": -1.8656188409597259,
+      "amplitude_ft": 1.1778633116266854,
+      "residual_ft": 0.20064570435878953
+     },
+     "m2_amplitude_ratio": 0.9957390068670832,
+     "offset_ft": -0.47188463672806225,
+     "demeaned_rmse_ft": 0.10971109139280487
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -6.360781765864047,
+     "reference": {
+      "phase": 3.0549323166795044,
+      "amplitude_ft": 1.811566964407206,
+      "residual_ft": 0.23885377126061283
+     },
+     "measured": {
+      "phase": 3.00130371222106,
+      "amplitude_ft": 1.8542459653963033,
+      "residual_ft": 0.24791327517816594
+     },
+     "m2_amplitude_ratio": 1.0235591627732419,
+     "offset_ft": 0.8446146176201963,
+     "demeaned_rmse_ft": 0.0882288436082095
+    },
+    "port": {
+     "n": 632,
+     "minutes": -1.480202477981829,
+     "reference": {
+      "phase": 3.012419899351615,
+      "amplitude_ft": 1.6825237808982116,
+      "residual_ft": 0.25157317629445286
+     },
+     "measured": {
+      "phase": 2.9999401136692785,
+      "amplitude_ft": 1.5335545087937748,
+      "residual_ft": 0.24015761724560908
+     },
+     "m2_amplitude_ratio": 0.9114608222506608,
+     "offset_ft": 1.2488492257243504,
+     "demeaned_rmse_ft": 0.12416627996732459
+    },
+    "PCT": {
+     "n": 632,
+     "minutes": 2.428091102099212,
+     "reference": {
+      "phase": 3.012419899351615,
+      "amplitude_ft": 1.6825237808982116,
+      "residual_ft": 0.25157317629445286
+     },
+     "measured": {
+      "phase": 3.03289146119679,
+      "amplitude_ft": 1.5011620966999875,
+      "residual_ft": 0.24033600052976076
+     },
+     "m2_amplitude_ratio": 0.8922085463176012,
+     "offset_ft": 1.2531565183390747,
+     "demeaned_rmse_ft": 0.15347532957819637
+    },
+    "river_side": {
+     "n": 1344,
+     "minutes": -21.99728099588593,
+     "reference": {
+      "phase": -2.3391961683913642,
+      "amplitude_ft": 1.6511220864273142,
+      "residual_ft": 0.3021076772464473
+     },
+     "measured": {
+      "phase": -2.5246581957196,
+      "amplitude_ft": 1.426007507556207,
+      "residual_ft": 0.2760741906289136
+     },
+     "m2_amplitude_ratio": 0.8636596404823048,
+     "offset_ft": -0.15185188452140497,
+     "demeaned_rmse_ft": 0.3172296011161674
+    },
+    "marsh_side": {
+     "n": 1344,
+     "minutes": -24.60575407008804,
+     "reference": {
+      "phase": -2.3391961683913642,
+      "amplitude_ft": 1.6511220864273142,
+      "residual_ft": 0.3021076772464473
+     },
+     "measured": {
+      "phase": -2.546650582172413,
+      "amplitude_ft": 1.7646666336310133,
+      "residual_ft": 0.3524948861676119
+     },
+     "m2_amplitude_ratio": 1.068768111175465,
+     "offset_ft": -0.033749996942142445,
+     "demeaned_rmse_ft": 0.4156002818772816
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 672,
+     "observed_min": 6.360784802937452,
+     "simulated_min": 0.0,
+     "added_miss_min": -6.360784802937452,
+     "observed_ratio": 0.976983114285237,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0235591438359732
+    },
+    "MRZ_port": {
+     "n": 632,
+     "observed_min": 31.289435510703175,
+     "simulated_min": 29.809230547522162,
+     "added_miss_min": -1.4802049631810128,
+     "observed_ratio": 0.9104981720459179,
+     "simulated_ratio": 0.829883395641945,
+     "relative_ratio": 0.9114608036797823
+    },
+    "amorco_port": {
+     "n": 632,
+     "observed_min": 24.948651835403222,
+     "simulated_min": 29.809230547522162,
+     "added_miss_min": 4.86057871211894,
+     "observed_ratio": 0.9318094490121946,
+     "simulated_ratio": 0.829883395641945,
+     "relative_ratio": 0.8906149175903928
+    },
+    "port_CSE": {
+     "n": 632,
+     "observed_min": 52.7240672621142,
+     "simulated_min": 49.63548769033458,
+     "added_miss_min": -3.0885795717796185,
+     "observed_ratio": 0.803076713537451,
+     "simulated_ratio": 0.889354316091121,
+     "relative_ratio": 1.1074338243150248
+    },
+    "PCT_CSE": {
+     "n": 632,
+     "observed_min": 52.7240672621142,
+     "simulated_min": 45.727194110253535,
+     "added_miss_min": -6.996873151860662,
+     "observed_ratio": 0.803076713537451,
+     "simulated_ratio": 0.9085450028047954,
+     "relative_ratio": 1.131330279523073
+    },
+    "CSE_MSL": {
+     "n": 1344,
+     "observed_min": 12.656881585064355,
+     "simulated_min": -4.6993693533806065,
+     "added_miss_min": -17.356250938444962,
+     "observed_ratio": 1.2224540856601516,
+     "simulated_ratio": 1.0473499170510956,
+     "relative_ratio": 0.8567601264840177
+    },
+    "CSE_river_side": {
+     "n": 1344,
+     "observed_min": 12.656881585064355,
+     "simulated_min": -4.722870754256149,
+     "added_miss_min": -17.379752339320504,
+     "observed_ratio": 1.2224540856601516,
+     "simulated_ratio": 1.0476541446998344,
+     "relative_ratio": 0.8570089928032582
+    },
+    "CSE_marsh_side": {
+     "n": 1344,
+     "observed_min": 12.656881585064355,
+     "simulated_min": -7.3313438284582615,
+     "added_miss_min": -19.988225413522617,
+     "observed_ratio": 1.2224540856601516,
+     "simulated_ratio": 1.296459031906019,
+     "relative_ratio": 1.0605380170216399
+    },
+    "MSL_NSL": {
+     "n": 1344,
+     "observed_min": -1.7812335669181996,
+     "simulated_min": -5.03049056929029,
+     "added_miss_min": -3.24925700237209,
+     "observed_ratio": 1.0582071849395114,
+     "simulated_ratio": 1.2850049336537257,
+     "relative_ratio": 1.2143226316566527
+    },
+    "CSE_NSL": {
+     "n": 1344,
+     "observed_min": 10.875648018146155,
+     "simulated_min": -9.729859922670896,
+     "added_miss_min": -20.60550794081705,
+     "observed_ratio": 1.2936096967042332,
+     "simulated_ratio": 1.345849810672478,
+     "relative_ratio": 1.040383211490559
+    },
+    "CSE_ANH": {
+     "n": 1344,
+     "observed_min": 16.219204048553678,
+     "simulated_min": 23.247787088042923,
+     "added_miss_min": 7.028583039489245,
+     "observed_ratio": 0.9610553974276617,
+     "simulated_ratio": 0.873904841193194,
+     "relative_ratio": 0.9093178640193554
+    },
+    "CSE_RVB": {
+     "n": 1344,
+     "observed_min": 62.86684332759887,
+     "simulated_min": 73.44447208591984,
+     "added_miss_min": 10.57762875832097,
+     "observed_ratio": 0.8757955690158161,
+     "simulated_ratio": 0.8653484457668124,
+     "relative_ratio": 0.9880712764272788
+    },
+    "MRZ_CSE": {
+     "n": 1344,
+     "observed_min": 84.18572586377813,
+     "simulated_min": 79.56819775721829,
+     "added_miss_min": -4.6175281065598455,
+     "observed_ratio": 0.7284289663704689,
+     "simulated_ratio": 0.7340817843494812,
+     "relative_ratio": 1.0077602871933806
+    },
+    "MRZ_NSL": {
+     "n": 1344,
+     "observed_min": 95.06137388192428,
+     "simulated_min": 69.8383378345473,
+     "added_miss_min": -25.22303604737698,
+     "observed_ratio": 0.9423027742570804,
+     "simulated_ratio": 0.9879638304848642,
+     "relative_ratio": 1.0484568840028974
+    }
+   }
+  },
+  "hydro": {
+   "gauges": {
+    "CSE": {
+     "n": 1344,
+     "minutes": -4.586253764675246,
+     "reference": {
+      "phase": -2.4459080351379168,
+      "amplitude_ft": 1.3506618414512253,
+      "residual_ft": 0.24072628438121052
+     },
+     "measured": {
+      "phase": -2.4845753559398607,
+      "amplitude_ft": 1.3611200996950215,
+      "residual_ft": 0.23560991668019463
+     },
+     "m2_amplitude_ratio": 1.0077430618996086,
+     "offset_ft": 0.24349694363369684,
+     "demeaned_rmse_ft": 0.09221895289819268
+    },
+    "MSL": {
+     "n": 1344,
+     "minutes": -21.94074459438547,
+     "reference": {
+      "phase": -2.3391961683913642,
+      "amplitude_ft": 1.6511220864273142,
+      "residual_ft": 0.3021076772464473
+     },
+     "measured": {
+      "phase": -2.5241815297333776,
+      "amplitude_ft": 1.4254409735324831,
+      "residual_ft": 0.27565713686190585
+     },
+     "m2_amplitude_ratio": 0.8633165198685228,
+     "offset_ft": -0.15164696118946777,
+     "demeaned_rmse_ft": 0.3170411301198876
+    },
+    "NSL": {
+     "n": 1344,
+     "minutes": -25.216227534448738,
+     "reference": {
+      "phase": -2.3542139875721775,
+      "amplitude_ft": 1.7472292550697006,
+      "residual_ft": 0.3320881528473208
+     },
+     "measured": {
+      "phase": -2.566815385035055,
+      "amplitude_ft": 1.8316845469323508,
+      "residual_ft": 0.366165856580573
+     },
+     "m2_amplitude_ratio": 1.0483366974411616,
+     "offset_ft": -0.022121603187885405,
+     "demeaned_rmse_ft": 0.44097246446309174
+    },
+    "MRZ": {
+     "n": 1344,
+     "minutes": -1.1491477430221939e-07,
+     "reference": {
+      "phase": 3.1274961225570816,
+      "amplitude_ft": 1.854212152189864,
+      "residual_ft": 0.24738264060031034
+     },
+     "measured": {
+      "phase": 3.1274961215882198,
+      "amplitude_ft": 1.8542121473502993,
+      "residual_ft": 0.24738264043164446
+     },
+     "m2_amplitude_ratio": 0.9999999973899617,
+     "offset_ft": -1.6462235149796617e-09,
+     "demeaned_rmse_ft": 1.146979853810279e-07
+    },
+    "ANH": {
+     "n": 1344,
+     "minutes": 2.463032490874988,
+     "reference": {
+      "phase": -2.3091617497648436,
+      "amplitude_ft": 1.2980608528262847,
+      "residual_ft": 0.23825961984816
+     },
+     "measured": {
+      "phase": -2.2883955923830097,
+      "amplitude_ft": 1.1895821368512167,
+      "residual_ft": 0.22468357968976804
+     },
+     "m2_amplitude_ratio": 0.9164301767988181,
+     "offset_ft": -0.2228795350933549,
+     "demeaned_rmse_ft": 0.12271913100041404
+    },
+    "RVB": {
+     "n": 1344,
+     "minutes": 5.990490528392549,
+     "reference": {
+      "phase": -1.915869244550858,
+      "amplitude_ft": 1.1829036559817259,
+      "residual_ft": 0.22836415771079624
+     },
+     "measured": {
+      "phase": -1.8653626151954361,
+      "amplitude_ft": 1.1783213962807033,
+      "residual_ft": 0.2006416974918758
+     },
+     "m2_amplitude_ratio": 0.9961262612742374,
+     "offset_ft": -0.4720188978163579,
+     "demeaned_rmse_ft": 0.11002986050204394
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -6.360784758328029,
+     "reference": {
+      "phase": 3.0549323166795044,
+      "amplitude_ft": 1.811566964407206,
+      "residual_ft": 0.23885377126061283
+     },
+     "measured": {
+      "phase": 3.0013036869911947,
+      "amplitude_ft": 1.8542459287192357,
+      "residual_ft": 0.24791331930144264
+     },
+     "m2_amplitude_ratio": 1.0235591425271962,
+     "offset_ft": 0.8446145862213202,
+     "demeaned_rmse_ft": 0.08822886362050673
+    },
+    "port": {
+     "n": 632,
+     "minutes": -1.4660392678669834,
+     "reference": {
+      "phase": 3.012419899351615,
+      "amplitude_ft": 1.6825237808982116,
+      "residual_ft": 0.25157317629445286
+     },
+     "measured": {
+      "phase": 3.0000595255939553,
+      "amplitude_ft": 1.533389563367006,
+      "residual_ft": 0.24011311401991234
+     },
+     "m2_amplitude_ratio": 0.9113627877214368,
+     "offset_ft": 1.2488439339746036,
+     "demeaned_rmse_ft": 0.12428108001700981
+    },
+    "PCT": {
+     "n": 632,
+     "minutes": 2.444622193815816,
+     "reference": {
+      "phase": 3.012419899351615,
+      "amplitude_ft": 1.6825237808982116,
+      "residual_ft": 0.25157317629445286
+     },
+     "measured": {
+      "phase": 3.0330308370489365,
+      "amplitude_ft": 1.5009885560278697,
+      "residual_ft": 0.24028590980263576
+     },
+     "m2_amplitude_ratio": 0.892105403245219,
+     "offset_ft": 1.2531496510017677,
+     "demeaned_rmse_ft": 0.1536388271737241
+    },
+    "river_side": {
+     "n": 1344,
+     "minutes": -21.96405041943919,
+     "reference": {
+      "phase": -2.3391961683913642,
+      "amplitude_ft": 1.6511220864273142,
+      "residual_ft": 0.3021076772464473
+     },
+     "measured": {
+      "phase": -2.5243780242712175,
+      "amplitude_ft": 1.4258515228775388,
+      "residual_ft": 0.27593236875033184
+     },
+     "m2_amplitude_ratio": 0.863565168559271,
+     "offset_ft": -0.15180486286679903,
+     "demeaned_rmse_ft": 0.3170895649398949
+    },
+    "marsh_side": {
+     "n": 1344,
+     "minutes": -24.598067070555494,
+     "reference": {
+      "phase": -2.3391961683913642,
+      "amplitude_ft": 1.6511220864273142,
+      "residual_ft": 0.3021076772464473
+     },
+     "measured": {
+      "phase": -2.5465857720480325,
+      "amplitude_ft": 1.7644874506509551,
+      "residual_ft": 0.3524087869459419
+     },
+     "m2_amplitude_ratio": 1.0686595892305821,
+     "offset_ft": -0.03373905605148701,
+     "demeaned_rmse_ft": 0.4155255007012726
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 672,
+     "observed_min": 6.360784802937452,
+     "simulated_min": 0.0,
+     "added_miss_min": -6.360784802937452,
+     "observed_ratio": 0.976983114285237,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0235591438359732
+    },
+    "MRZ_port": {
+     "n": 632,
+     "observed_min": 31.289435510703175,
+     "simulated_min": 29.8233963553521,
+     "added_miss_min": -1.4660391553510763,
+     "observed_ratio": 0.9104981720459179,
+     "simulated_ratio": 0.8297941537416053,
+     "relative_ratio": 0.9113627893145922
+    },
+    "amorco_port": {
+     "n": 632,
+     "observed_min": 24.948651835403222,
+     "simulated_min": 29.8233963553521,
+     "added_miss_min": 4.874744519948877,
+     "observed_ratio": 0.9318094490121946,
+     "simulated_ratio": 0.8297941537416053,
+     "relative_ratio": 0.8905191448973444
+    },
+    "port_CSE": {
+     "n": 632,
+     "observed_min": 52.7240672621142,
+     "simulated_min": 49.65236359162988,
+     "added_miss_min": -3.071703670484318,
+     "observed_ratio": 0.803076713537451,
+     "simulated_ratio": 0.8894308655777802,
+     "relative_ratio": 1.1075291445819044
+    },
+    "PCT_CSE": {
+     "n": 632,
+     "observed_min": 52.7240672621142,
+     "simulated_min": 45.74170212994703,
+     "added_miss_min": -6.982365132167168,
+     "observed_ratio": 0.803076713537451,
+     "simulated_ratio": 0.9086305162929751,
+     "relative_ratio": 1.131436761863724
+    },
+    "CSE_MSL": {
+     "n": 1344,
+     "observed_min": 12.656881585064355,
+     "simulated_min": -4.697609244645867,
+     "added_miss_min": -17.354490829710222,
+     "observed_ratio": 1.2224540856601516,
+     "simulated_ratio": 1.0472558401362773,
+     "relative_ratio": 0.8566831690621219
+    },
+    "CSE_river_side": {
+     "n": 1344,
+     "observed_min": 12.656881585064355,
+     "simulated_min": -4.72091506969959,
+     "added_miss_min": -17.377796654763944,
+     "observed_ratio": 1.2224540856601516,
+     "simulated_ratio": 1.0475574662346265,
+     "relative_ratio": 0.8569299072438561
+    },
+    "CSE_marsh_side": {
+     "n": 1344,
+     "observed_min": 12.656881585064355,
+     "simulated_min": -7.354931720815894,
+     "added_miss_min": -20.01181330588025,
+     "observed_ratio": 1.2224540856601516,
+     "simulated_ratio": 1.2963495661009736,
+     "relative_ratio": 1.0604484710776823
+    },
+    "MSL_NSL": {
+     "n": 1344,
+     "observed_min": -1.7812335669181996,
+     "simulated_min": -5.056716506981469,
+     "added_miss_min": -3.2754829400632692,
+     "observed_ratio": 1.0582071849395114,
+     "simulated_ratio": 1.2849950162391697,
+     "relative_ratio": 1.2143132597541584
+    },
+    "CSE_NSL": {
+     "n": 1344,
+     "observed_min": 10.875648018146155,
+     "simulated_min": -9.754325751627336,
+     "added_miss_min": -20.629973769773493,
+     "observed_ratio": 1.2936096967042332,
+     "simulated_ratio": 1.3457185353024808,
+     "relative_ratio": 1.040281731600348
+    },
+    "CSE_ANH": {
+     "n": 1344,
+     "observed_min": 16.219204048553678,
+     "simulated_min": 23.268490304103914,
+     "added_miss_min": 7.049286255550236,
+     "observed_ratio": 0.9610553974276617,
+     "simulated_ratio": 0.8739729411958281,
+     "relative_ratio": 0.9093887236210145
+    },
+    "CSE_RVB": {
+     "n": 1344,
+     "observed_min": 62.86684332759887,
+     "simulated_min": 73.44358762066665,
+     "added_miss_min": 10.576744293067776,
+     "observed_ratio": 0.8757955690158161,
+     "simulated_ratio": 0.8656997986766364,
+     "relative_ratio": 0.9884724578470693
+    },
+    "MRZ_CSE": {
+     "n": 1344,
+     "observed_min": 84.18572586377813,
+     "simulated_min": 79.59947221401765,
+     "added_miss_min": -4.586253649760479,
+     "observed_ratio": 0.7284289663704689,
+     "simulated_ratio": 0.7340692388624922,
+     "relative_ratio": 1.0077430645298566
+    },
+    "MRZ_NSL": {
+     "n": 1344,
+     "observed_min": 95.06137388192428,
+     "simulated_min": 69.84514646239032,
+     "added_miss_min": -25.216227419533965,
+     "observed_ratio": 0.9423027742570804,
+     "simulated_ratio": 0.9878505809326399,
+     "relative_ratio": 1.0483367001773605
+    }
+   }
+  }
+ },
+ "oct03": {
+  "receipt": {
+   "source_sha256": {
+    "oct03-checked.npz": "6d44f1e7c280d7b23b80311ebb6745307fb489361016872c08c4709eabb507fe",
+    "oct03-path.json": "4c6fb646267ee60722d14ba44f00ad8ddc1a19900c0c35d1c584023dc14d573d",
+    "oct03-amorco.json": "b1b6e4c8c85a32bdb95d69ea19f6dbfdd6ec57a78f88b817f16106f71898af9b",
+    "oct03-port.json": "0763423942724f55d6c6483e7124ea12001252c1d967ae062efd1f985446dbc1"
+   },
+   "proof": {
+    "positions_ft": {
+     "MSL": [
+      512,
+      7134.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "SSI": [
+      434,
+      7624.0
+     ],
+     "RVB": [
+      430,
+      8399.0
+     ],
+     "PCT": [
+      438,
+      9532.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ],
+     "EMM": [
+      495,
+      4177.0
+     ],
+     "ANH": [
+      51,
+      11789.0
+     ],
+     "MRZ": [
+      441,
+      5512.0
+     ],
+     "river_side": [
+      512,
+      7234.0
+     ],
+     "marsh_side": [
+      513,
+      0.0
+     ],
+     "port": [
+      439,
+      654.8068731841042
+     ]
+    },
+    "projection": {
+     "NOAA": {
+      "id": "9415144",
+      "name": "Port Chicago",
+      "lat": "38.056",
+      "lon": "-122.0395"
+     },
+     "offset_m": 998.2065176361431,
+     "fraction": 0.05569506448788843
+    },
+    "control_z_ft": 0.0,
+    "control_q_cfs": 0.0,
+    "n": 4032,
+    "prescribed_equal": true,
+    "sha256": "8e65c1fb0b9f4815295f5b8978a9e40191d0a5d4c45461e2f86cb9cfc25ec452",
+    "runtime_s": 74.78206858801423
+   },
+   "terminal_minus_prescribed_max_abs_ft": {
+    "own": 0.0,
+    "hydro": 1.9073486381415705e-06
+   }
+  },
+  "own": {
+   "gauges": {
+    "CSE": {
+     "n": 1344,
+     "minutes": -5.000403837486455,
+     "reference": {
+      "phase": -2.1862999557147553,
+      "amplitude_ft": 1.3122263116602606,
+      "residual_ft": 0.2980443204368046
+     },
+     "measured": {
+      "phase": -2.228459031344765,
+      "amplitude_ft": 1.3469830794155195,
+      "residual_ft": 0.28153343600776104
+     },
+     "m2_amplitude_ratio": 1.0264868700211351,
+     "offset_ft": 0.2890822865950329,
+     "demeaned_rmse_ft": 0.10310653623951502
+    },
+    "MSL": {
+     "n": 1344,
+     "minutes": -22.443137290372963,
+     "reference": {
+      "phase": -2.0899578485140626,
+      "amplitude_ft": 1.5476738455438197,
+      "residual_ft": 0.3377219508265663
+     },
+     "measured": {
+      "phase": -2.2791789500791593,
+      "amplitude_ft": 1.4443258997987645,
+      "residual_ft": 0.31451623624675
+     },
+     "m2_amplitude_ratio": 0.9332236917729,
+     "offset_ft": -0.04840414162859004,
+     "demeaned_rmse_ft": 0.2762609294486678
+    },
+    "NSL": {
+     "n": 1344,
+     "minutes": -21.71180751063365,
+     "reference": {
+      "phase": -2.110950747339799,
+      "amplitude_ft": 1.6689360644407656,
+      "residual_ft": 0.4107918501645294
+     },
+     "measured": {
+      "phase": -2.294005909413495,
+      "amplitude_ft": 1.6770071311867256,
+      "residual_ft": 0.36258402804711704
+     },
+     "m2_amplitude_ratio": 1.0048360550879847,
+     "offset_ft": 0.19055651524818046,
+     "demeaned_rmse_ft": 0.35808224811661815
+    },
+    "MRZ": {
+     "n": 1344,
+     "minutes": -2.031777146508205e-06,
+     "reference": {
+      "phase": -2.8954179220051848,
+      "amplitude_ft": 1.8170686234370328,
+      "residual_ft": 0.29526647690223107
+     },
+     "measured": {
+      "phase": -2.8954179391353705,
+      "amplitude_ft": 1.817068609595538,
+      "residual_ft": 0.2952664545089019
+     },
+     "m2_amplitude_ratio": 0.999999992382514,
+     "offset_ft": 5.029496785895138e-08,
+     "demeaned_rmse_ft": 1.1243036606316673e-06
+    },
+    "ANH": {
+     "n": 1344,
+     "minutes": 2.9412260963556243,
+     "reference": {
+      "phase": -2.0581441204027575,
+      "amplitude_ft": 1.2707603107634695,
+      "residual_ft": 0.30101764836088785
+     },
+     "measured": {
+      "phase": -2.03334624857656,
+      "amplitude_ft": 1.1761276309381514,
+      "residual_ft": 0.2731100899744762
+     },
+     "m2_amplitude_ratio": 0.9255306614286191,
+     "offset_ft": -0.17925984080491042,
+     "demeaned_rmse_ft": 0.11867438329068095
+    },
+    "RVB": {
+     "n": 1326,
+     "minutes": 6.3941355782575435,
+     "reference": {
+      "phase": -1.6644489494733108,
+      "amplitude_ft": 1.1485028062817422,
+      "residual_ft": 0.2957805868381025
+     },
+     "measured": {
+      "phase": -1.6105391345476827,
+      "amplitude_ft": 1.166472205445623,
+      "residual_ft": 0.25293236003038894
+     },
+     "m2_amplitude_ratio": 1.0156459340504846,
+     "offset_ft": -0.39220046138883585,
+     "demeaned_rmse_ft": 0.12283921463721842
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -5.968206959415151,
+     "reference": {
+      "phase": -2.97122608103313,
+      "amplitude_ft": 1.7761827038341134,
+      "residual_ft": 0.2812940713691916
+     },
+     "measured": {
+      "phase": -3.021544834628842,
+      "amplitude_ft": 1.816298248439564,
+      "residual_ft": 0.2957853704210973
+     },
+     "m2_amplitude_ratio": 1.0225852579911157,
+     "offset_ft": 0.8619926031203504,
+     "demeaned_rmse_ft": 0.08493077619904786
+    },
+    "port": {
+     "n": 672,
+     "minutes": -1.6305820075858148,
+     "reference": {
+      "phase": -2.7593278798867282,
+      "amplitude_ft": 1.649233048738228,
+      "residual_ft": 0.2976516777271761
+     },
+     "measured": {
+      "phase": -2.7730755355587347,
+      "amplitude_ft": 1.5133932582437573,
+      "residual_ft": 0.28670247798744014
+     },
+     "m2_amplitude_ratio": 0.9176345692330158,
+     "offset_ft": 1.2861975780333208,
+     "demeaned_rmse_ft": 0.11394979477495398
+    },
+    "PCT": {
+     "n": 672,
+     "minutes": 2.234312518301045,
+     "reference": {
+      "phase": -2.7593278798867282,
+      "amplitude_ft": 1.649233048738228,
+      "residual_ft": 0.2976516777271761
+     },
+     "measured": {
+      "phase": -2.7404900912797423,
+      "amplitude_ft": 1.4817095999781011,
+      "residual_ft": 0.28651779773577796
+     },
+     "m2_amplitude_ratio": 0.8984234223972813,
+     "offset_ft": 1.2919512768868384,
+     "demeaned_rmse_ft": 0.1413268774132509
+    },
+    "river_side": {
+     "n": 1344,
+     "minutes": -22.475377867991146,
+     "reference": {
+      "phase": -2.0899578485140626,
+      "amplitude_ft": 1.5476738455438197,
+      "residual_ft": 0.3377219508265663
+     },
+     "measured": {
+      "phase": -2.279450774714596,
+      "amplitude_ft": 1.4450126425164034,
+      "residual_ft": 0.31475141550183267
+     },
+     "m2_amplitude_ratio": 0.9336674175098285,
+     "offset_ft": -0.04841303848701075,
+     "demeaned_rmse_ft": 0.27647812762050217
+    },
+    "marsh_side": {
+     "n": 1344,
+     "minutes": -20.028824920382114,
+     "reference": {
+      "phase": -2.0899578485140626,
+      "amplitude_ft": 1.5476738455438197,
+      "residual_ft": 0.3377219508265663
+     },
+     "measured": {
+      "phase": -2.258823558573005,
+      "amplitude_ft": 1.574881668981404,
+      "residual_ft": 0.3346211908030192
+     },
+     "m2_amplitude_ratio": 1.0175798172954353,
+     "offset_ft": -0.0564223046326015,
+     "demeaned_rmse_ft": 0.2651060740956077
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 672,
+     "observed_min": 5.968206336136935,
+     "simulated_min": 0.0,
+     "added_miss_min": -5.968206336136935,
+     "observed_ratio": 0.9779135543176879,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0225852741122117
+    },
+    "MRZ_port": {
+     "n": 672,
+     "observed_min": 31.101029158625902,
+     "simulated_min": 29.470447774318302,
+     "added_miss_min": -1.6305813843076002,
+     "observed_ratio": 0.908018836749367,
+     "simulated_ratio": 0.8332294872518644,
+     "relative_ratio": 0.9176345836995603
+    },
+    "amorco_port": {
+     "n": 672,
+     "observed_min": 25.132822822488965,
+     "simulated_min": 29.470447774318302,
+     "added_miss_min": 4.337624951829337,
+     "observed_ratio": 0.9285266910764031,
+     "simulated_ratio": 0.8332294872518644,
+     "relative_ratio": 0.8973672973104688
+    },
+    "port_CSE": {
+     "n": 672,
+     "observed_min": 52.995985212813686,
+     "simulated_min": 49.59407998239876,
+     "added_miss_min": -3.4019052304149255,
+     "observed_ratio": 0.796194446167748,
+     "simulated_ratio": 0.8900620906399715,
+     "relative_ratio": 1.1178953770954172
+    },
+    "PCT_CSE": {
+     "n": 672,
+     "observed_min": 52.995985212813686,
+     "simulated_min": 45.7291854565119,
+     "added_miss_min": -7.266799756301786,
+     "observed_ratio": 0.796194446167748,
+     "simulated_ratio": 0.9090944456408901,
+     "relative_ratio": 1.1417995315297083
+    },
+    "CSE_MSL": {
+     "n": 1344,
+     "observed_min": 11.426945096845449,
+     "simulated_min": -6.0157883560410585,
+     "added_miss_min": -17.442733452886507,
+     "observed_ratio": 1.179426011954954,
+     "simulated_ratio": 1.0722672926414814,
+     "relative_ratio": 0.9091433305461425
+    },
+    "CSE_river_side": {
+     "n": 1344,
+     "observed_min": 11.426945096845449,
+     "simulated_min": -6.04802893365924,
+     "added_miss_min": -17.47497403050469,
+     "observed_ratio": 1.179426011954954,
+     "simulated_ratio": 1.0727771303136344,
+     "relative_ratio": 0.9095756066422988
+    },
+    "CSE_marsh_side": {
+     "n": 1344,
+     "observed_min": 11.426945096845449,
+     "simulated_min": -3.6014759860502115,
+     "added_miss_min": -15.02842108289566,
+     "observed_ratio": 1.179426011954954,
+     "simulated_ratio": 1.169191872599301,
+     "relative_ratio": 0.9913227796810336
+    },
+    "MSL_NSL": {
+     "n": 1344,
+     "observed_min": -2.4899258411029845,
+     "simulated_min": -1.7585960613636717,
+     "added_miss_min": 0.7313297797393128,
+     "observed_ratio": 1.0783512748801005,
+     "simulated_ratio": 1.1611002277397229,
+     "relative_ratio": 1.0767365466033534
+    },
+    "CSE_NSL": {
+     "n": 1344,
+     "observed_min": 8.937019255742465,
+     "simulated_min": -7.774384417404731,
+     "added_miss_min": -16.711403673147196,
+     "observed_ratio": 1.2718355436183773,
+     "simulated_ratio": 1.24500979768388,
+     "relative_ratio": 0.9789078500997245
+    },
+    "CSE_ANH": {
+     "n": 1344,
+     "observed_min": 15.200307907942843,
+     "simulated_min": 23.141937841784923,
+     "added_miss_min": 7.94162993384208,
+     "observed_ratio": 0.9684002671426949,
+     "simulated_ratio": 0.8731569452591005,
+     "relative_ratio": 0.9016488066813387
+    },
+    "CSE_RVB": {
+     "n": 1326,
+     "observed_min": 61.875261800300365,
+     "simulated_min": 73.30804918701953,
+     "added_miss_min": 11.43278738671917,
+     "observed_ratio": 0.8730402553181519,
+     "simulated_ratio": 0.863935909237847,
+     "relative_ratio": 0.9895716766496786
+    },
+    "MRZ_CSE": {
+     "n": 1344,
+     "observed_min": 84.10706702841536,
+     "simulated_min": 79.10666522270607,
+     "added_miss_min": -5.000401805709288,
+     "observed_ratio": 0.7221666230624523,
+     "simulated_ratio": 0.7412945621879105,
+     "relative_ratio": 1.0264868778403846
+    },
+    "MRZ_NSL": {
+     "n": 1344,
+     "observed_min": 93.04408628415784,
+     "simulated_min": 71.33228080530134,
+     "added_miss_min": -21.711805478856505,
+     "observed_ratio": 0.9184771796256817,
+     "simulated_ratio": 0.9229189928937308,
+     "relative_ratio": 1.0048360627423094
+    }
+   }
+  },
+  "hydro": {
+   "gauges": {
+    "CSE": {
+     "n": 1344,
+     "minutes": -4.972867797956939,
+     "reference": {
+      "phase": -2.1862999557147553,
+      "amplitude_ft": 1.3122263116602606,
+      "residual_ft": 0.2980443204368046
+     },
+     "measured": {
+      "phase": -2.2282268713011355,
+      "amplitude_ft": 1.3468657711472811,
+      "residual_ft": 0.28148814710120207
+     },
+     "m2_amplitude_ratio": 1.0263974736516248,
+     "offset_ft": 0.2890917867225955,
+     "demeaned_rmse_ft": 0.10301156624523526
+    },
+    "MSL": {
+     "n": 1344,
+     "minutes": -22.420810035862345,
+     "reference": {
+      "phase": -2.0899578485140626,
+      "amplitude_ft": 1.5476738455438197,
+      "residual_ft": 0.3377219508265663
+     },
+     "measured": {
+      "phase": -2.2789907060008576,
+      "amplitude_ft": 1.4441530939535099,
+      "residual_ft": 0.31445374220146494
+     },
+     "m2_amplitude_ratio": 0.9331120365648262,
+     "offset_ft": -0.048391145260791406,
+     "demeaned_rmse_ft": 0.2761212113732818
+    },
+    "NSL": {
+     "n": 1344,
+     "minutes": -21.701861348581385,
+     "reference": {
+      "phase": -2.110950747339799,
+      "amplitude_ft": 1.6689360644407656,
+      "residual_ft": 0.4107918501645294
+     },
+     "measured": {
+      "phase": -2.2939220519868115,
+      "amplitude_ft": 1.6767990650053493,
+      "residual_ft": 0.3625076360406116
+     },
+     "m2_amplitude_ratio": 1.0047113851345877,
+     "offset_ft": 0.19058092360124293,
+     "demeaned_rmse_ft": 0.3579890445675006
+    },
+    "MRZ": {
+     "n": 1344,
+     "minutes": -4.704535958534559e-07,
+     "reference": {
+      "phase": -2.8954179220051848,
+      "amplitude_ft": 1.8170686234370328,
+      "residual_ft": 0.29526647690223107
+     },
+     "measured": {
+      "phase": -2.895417925971642,
+      "amplitude_ft": 1.817068623254446,
+      "residual_ft": 0.2952664814836926
+     },
+     "m2_amplitude_ratio": 0.9999999998995157,
+     "offset_ft": 3.3740486453051478e-09,
+     "demeaned_rmse_ft": 1.1697185695455178e-07
+    },
+    "ANH": {
+     "n": 1344,
+     "minutes": 2.993473421790547,
+     "reference": {
+      "phase": -2.0581441204027575,
+      "amplitude_ft": 1.2707603107634695,
+      "residual_ft": 0.30101764836088785
+     },
+     "measured": {
+      "phase": -2.0329057443660874,
+      "amplitude_ft": 1.1760597784588096,
+      "residual_ft": 0.27307351406527397
+     },
+     "m2_amplitude_ratio": 0.9254772662456194,
+     "offset_ft": -0.17924402466615427,
+     "demeaned_rmse_ft": 0.11877821114185756
+    },
+    "RVB": {
+     "n": 1326,
+     "minutes": 6.4224347917602636,
+     "reference": {
+      "phase": -1.6644489494733108,
+      "amplitude_ft": 1.1485028062817422,
+      "residual_ft": 0.2957805868381025
+     },
+     "measured": {
+      "phase": -1.6103005400818944,
+      "amplitude_ft": 1.166721115124884,
+      "residual_ft": 0.2529124922566958
+     },
+     "m2_amplitude_ratio": 1.0158626594062259,
+     "offset_ft": -0.3922694210391882,
+     "demeaned_rmse_ft": 0.12308535790376507
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -5.968206838599314,
+     "reference": {
+      "phase": -2.97122608103313,
+      "amplitude_ft": 1.7761827038341134,
+      "residual_ft": 0.2812940713691916
+     },
+     "measured": {
+      "phase": -3.0215448336102275,
+      "amplitude_ft": 1.816298270661121,
+      "residual_ft": 0.2957854028164877
+     },
+     "m2_amplitude_ratio": 1.0225852705019665,
+     "offset_ft": 0.8619925619647617,
+     "demeaned_rmse_ft": 0.08493077903717752
+    },
+    "port": {
+     "n": 672,
+     "minutes": -1.6194466372960996,
+     "reference": {
+      "phase": -2.7593278798867282,
+      "amplitude_ft": 1.649233048738228,
+      "residual_ft": 0.2976516777271761
+     },
+     "measured": {
+      "phase": -2.772981651757852,
+      "amplitude_ft": 1.5132100910419544,
+      "residual_ft": 0.2866756119922235
+     },
+     "m2_amplitude_ratio": 0.917523507183936,
+     "offset_ft": 1.2862038527078237,
+     "demeaned_rmse_ft": 0.11407820378902171
+    },
+    "PCT": {
+     "n": 672,
+     "minutes": 2.247421809934904,
+     "reference": {
+      "phase": -2.7593278798867282,
+      "amplitude_ft": 1.649233048738228,
+      "residual_ft": 0.2976516777271761
+     },
+     "measured": {
+      "phase": -2.740379565083177,
+      "amplitude_ft": 1.4815130110047667,
+      "residual_ft": 0.28648773774761915
+     },
+     "m2_amplitude_ratio": 0.898304222158428,
+     "offset_ft": 1.2919579475069911,
+     "demeaned_rmse_ft": 0.14150330577089598
+    },
+    "river_side": {
+     "n": 1344,
+     "minutes": -22.453081328324455,
+     "reference": {
+      "phase": -2.0899578485140626,
+      "amplitude_ft": 1.5476738455438197,
+      "residual_ft": 0.3377219508265663
+     },
+     "measured": {
+      "phase": -2.279262789597264,
+      "amplitude_ft": 1.4448395108314822,
+      "residual_ft": 0.314688808788812
+     },
+     "m2_amplitude_ratio": 0.9335555517666555,
+     "offset_ft": -0.048400039708330525,
+     "demeaned_rmse_ft": 0.27633817044344927
+    },
+    "marsh_side": {
+     "n": 1344,
+     "minutes": -20.01503127709756,
+     "reference": {
+      "phase": -2.0899578485140626,
+      "amplitude_ft": 1.5476738455438197,
+      "residual_ft": 0.3377219508265663
+     },
+     "measured": {
+      "phase": -2.2587072625158573,
+      "amplitude_ft": 1.574700314341948,
+      "residual_ft": 0.3345511892823484
+     },
+     "m2_amplitude_ratio": 1.017462638446689,
+     "offset_ft": -0.05639971443584988,
+     "demeaned_rmse_ft": 0.2649714860185366
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 672,
+     "observed_min": 5.968206336136935,
+     "simulated_min": 0.0,
+     "added_miss_min": -5.968206336136935,
+     "observed_ratio": 0.9779135543176879,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0225852741122117
+    },
+    "MRZ_port": {
+     "n": 672,
+     "observed_min": 31.101029158625902,
+     "simulated_min": 29.48158302379218,
+     "added_miss_min": -1.6194461348337228,
+     "observed_ratio": 0.908018836749367,
+     "simulated_ratio": 0.8331286306247242,
+     "relative_ratio": 0.91752351042326
+    },
+    "amorco_port": {
+     "n": 672,
+     "observed_min": 25.132822822488965,
+     "simulated_min": 29.48158302379218,
+     "added_miss_min": 4.3487602013032145,
+     "observed_ratio": 0.9285266910764031,
+     "simulated_ratio": 0.8331286306247242,
+     "relative_ratio": 0.8972586772480522
+    },
+    "port_CSE": {
+     "n": 672,
+     "observed_min": 52.995985212813686,
+     "simulated_min": 49.610478643938556,
+     "added_miss_min": -3.3855065688751296,
+     "observed_ratio": 0.796194446167748,
+     "simulated_ratio": 0.8900923798777697,
+     "relative_ratio": 1.1179334196087052
+    },
+    "PCT_CSE": {
+     "n": 672,
+     "observed_min": 52.995985212813686,
+     "simulated_min": 45.74361019670756,
+     "added_miss_min": -7.252375016106129,
+     "observed_ratio": 0.796194446167748,
+     "simulated_ratio": 0.9091359719325854,
+     "relative_ratio": 1.141851687497255
+    },
+    "CSE_MSL": {
+     "n": 1344,
+     "observed_min": 11.426945096845449,
+     "simulated_min": -6.020997141059957,
+     "added_miss_min": -17.447942237905405,
+     "observed_ratio": 1.179426011954954,
+     "simulated_ratio": 1.0722323819420831,
+     "relative_ratio": 0.9091137308094533
+    },
+    "CSE_river_side": {
+     "n": 1344,
+     "observed_min": 11.426945096845449,
+     "simulated_min": -6.053268433522066,
+     "added_miss_min": -17.480213530367514,
+     "observed_ratio": 1.179426011954954,
+     "simulated_ratio": 1.0727420220953017,
+     "relative_ratio": 0.9095458394352194
+    },
+    "CSE_marsh_side": {
+     "n": 1344,
+     "observed_min": 11.426945096845449,
+     "simulated_min": -3.615218382295172,
+     "added_miss_min": -15.042163479140621,
+     "observed_ratio": 1.179426011954954,
+     "simulated_ratio": 1.1691590565855674,
+     "relative_ratio": 0.9912949559655984
+    },
+    "MSL_NSL": {
+     "n": 1344,
+     "observed_min": -2.4899258411029845,
+     "simulated_min": -1.7709771538220238,
+     "added_miss_min": 0.7189486872809607,
+     "observed_ratio": 1.0783512748801005,
+     "simulated_ratio": 1.1610950888973608,
+     "relative_ratio": 1.076731781141039
+    },
+    "CSE_NSL": {
+     "n": 1344,
+     "observed_min": 8.937019255742465,
+     "simulated_min": -7.791974294881981,
+     "added_miss_min": -16.728993550624445,
+     "observed_ratio": 1.2718355436183773,
+     "simulated_ratio": 1.244963752829672,
+     "relative_ratio": 0.9788716466342379
+    },
+    "CSE_ANH": {
+     "n": 1344,
+     "observed_min": 15.200307907942843,
+     "simulated_min": 23.166649127690327,
+     "added_miss_min": 7.966341219747484,
+     "observed_ratio": 0.9684002671426949,
+     "simulated_ratio": 0.8731826167480845,
+     "relative_ratio": 0.9016753158530676
+    },
+    "CSE_RVB": {
+     "n": 1326,
+     "observed_min": 61.875261800300365,
+     "simulated_min": 73.30886977154614,
+     "added_miss_min": 11.433607971245777,
+     "observed_ratio": 0.8730402553181519,
+     "simulated_ratio": 0.864193588808009,
+     "relative_ratio": 0.9898668286413449
+    },
+    "MRZ_CSE": {
+     "n": 1344,
+     "observed_min": 84.10706702841536,
+     "simulated_min": 79.13419970091202,
+     "added_miss_min": -4.972867327503337,
+     "observed_ratio": 0.7221666230624523,
+     "simulated_ratio": 0.7412299975413081,
+     "relative_ratio": 1.0263974737547616
+    },
+    "MRZ_NSL": {
+     "n": 1344,
+     "observed_min": 93.04408628415784,
+     "simulated_min": 71.34222540603004,
+     "added_miss_min": -21.701860878127803,
+     "observed_ratio": 0.9184771796256817,
+     "simulated_ratio": 0.9228044794489555,
+     "relative_ratio": 1.0047113852355454
+    }
+   }
+  }
+ },
+ "oct18": {
+  "receipt": {
+   "source_sha256": {
+    "oct18-checked.npz": "c107eb58736ec1da45fafe3ecf5d7baf8cd41dcf7b73e1a025810358c0afa094",
+    "oct18-path.json": "465ee087de834d7f242b37e6f3e15ce51f8c1af979c25903a090e6d102add020",
+    "oct18-amorco.json": "10676817f476b332960d9b31c6f282959768bb21a74dd78bf67119f507d30944",
+    "oct18-port.json": "7a6d1ff7d7f0773221888b26681acee70697c39481983cc7d9babead4b6a956a"
+   },
+   "proof": {
+    "positions_ft": {
+     "MSL": [
+      512,
+      7134.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "SSI": [
+      434,
+      7624.0
+     ],
+     "RVB": [
+      430,
+      8399.0
+     ],
+     "PCT": [
+      438,
+      9532.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ],
+     "EMM": [
+      495,
+      4177.0
+     ],
+     "ANH": [
+      51,
+      11789.0
+     ],
+     "MRZ": [
+      441,
+      5512.0
+     ],
+     "river_side": [
+      512,
+      7234.0
+     ],
+     "marsh_side": [
+      513,
+      0.0
+     ],
+     "port": [
+      439,
+      654.8068731841042
+     ]
+    },
+    "projection": {
+     "NOAA": {
+      "id": "9415144",
+      "name": "Port Chicago",
+      "lat": "38.056",
+      "lon": "-122.0395"
+     },
+     "offset_m": 998.2065176361431,
+     "fraction": 0.05569506448788843
+    },
+    "control_z_ft": 0.0,
+    "control_q_cfs": 0.0,
+    "n": 4032,
+    "prescribed_equal": true,
+    "sha256": "79dc8327eb02f0bb1d40457d8376189771d2f27333bf7f1460a41a0cb7a33220",
+    "runtime_s": 60.895668308017775
+   },
+   "terminal_minus_prescribed_max_abs_ft": {
+    "own": 0.0,
+    "hydro": 1.9073486376974813e-06
+   }
+  },
+  "own": {
+   "gauges": {
+    "CSE": {
+     "n": 1343,
+     "minutes": -5.183838469506832,
+     "reference": {
+      "phase": -2.319773368617793,
+      "amplitude_ft": 1.283116295958784,
+      "residual_ft": 0.2334517347551934
+     },
+     "measured": {
+      "phase": -2.363479006240763,
+      "amplitude_ft": 1.3152433253118632,
+      "residual_ft": 0.2310449899381062
+     },
+     "m2_amplitude_ratio": 1.0250382833218348,
+     "offset_ft": 0.2338414901173026,
+     "demeaned_rmse_ft": 0.09867318584340909
+    },
+    "MSL": {
+     "n": 1343,
+     "minutes": -25.457360756943633,
+     "reference": {
+      "phase": -2.195888909438358,
+      "amplitude_ft": 1.6084135162883217,
+      "residual_ft": 0.2899467064214203
+     },
+     "measured": {
+      "phase": -2.410523333451583,
+      "amplitude_ft": 1.406065756476119,
+      "residual_ft": 0.2622976624429245
+     },
+     "m2_amplitude_ratio": 0.8741941933694057,
+     "offset_ft": -0.0728857658974705,
+     "demeaned_rmse_ft": 0.3533337439230652
+    },
+    "NSL": {
+     "n": 1343,
+     "minutes": -28.086701163353414,
+     "reference": {
+      "phase": -2.2101485003875068,
+      "amplitude_ft": 1.706102079776673,
+      "residual_ft": 0.2748029657089036
+     },
+     "measured": {
+      "phase": -2.4469512461310408,
+      "amplitude_ft": 1.684725745957411,
+      "residual_ft": 0.3514429746472998
+     },
+     "m2_amplitude_ratio": 0.9874706595386953,
+     "offset_ft": 0.07147047519063962,
+     "demeaned_rmse_ft": 0.4451618063929727
+    },
+    "MRZ": {
+     "n": 1343,
+     "minutes": -6.6371150777862625e-06,
+     "reference": {
+      "phase": -3.0298460074306517,
+      "amplitude_ft": 1.7859624450427949,
+      "residual_ft": 0.2288166721394164
+     },
+     "measured": {
+      "phase": -3.0298460633890594,
+      "amplitude_ft": 1.7859623934682878,
+      "residual_ft": 0.22881668827199209
+     },
+     "m2_amplitude_ratio": 0.9999999711222891,
+     "offset_ft": 1.0793634320570635e-08,
+     "demeaned_rmse_ft": 1.1464867145998669e-06
+    },
+    "ANH": {
+     "n": 1343,
+     "minutes": 2.9849875835236124,
+     "reference": {
+      "phase": -2.1929588959769193,
+      "amplitude_ft": 1.244278879007305,
+      "residual_ft": 0.24317970960480695
+     },
+     "measured": {
+      "phase": -2.167792065181175,
+      "amplitude_ft": 1.1465610677391544,
+      "residual_ft": 0.22242819351377402
+     },
+     "m2_amplitude_ratio": 0.9214663103932854,
+     "offset_ft": -0.14865177343947716,
+     "demeaned_rmse_ft": 0.12354799615083649
+    },
+    "RVB": {
+     "n": 1343,
+     "minutes": 5.940828570865286,
+     "reference": {
+      "phase": -1.7868295578187336,
+      "amplitude_ft": 1.1070062042375528,
+      "residual_ft": 0.23708115101506813
+     },
+     "measured": {
+      "phase": -1.7367416350900906,
+      "amplitude_ft": 1.128713766715795,
+      "residual_ft": 0.19504614025273623
+     },
+     "m2_amplitude_ratio": 1.0196092509645807,
+     "offset_ft": -0.3322947204346827,
+     "demeaned_rmse_ft": 0.12961650421082196
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -6.197003803080508,
+     "reference": {
+      "phase": -3.1041466762749006,
+      "amplitude_ft": 1.7471921619188548,
+      "residual_ft": 0.21679634887796928
+     },
+     "measured": {
+      "phase": 3.126790860423641,
+      "amplitude_ft": 1.7863643553817408,
+      "residual_ft": 0.22758125801921997
+     },
+     "m2_amplitude_ratio": 1.0224200831005703,
+     "offset_ft": 0.8721161452247993,
+     "demeaned_rmse_ft": 0.08442202883065458
+    },
+    "port": {
+     "n": 672,
+     "minutes": -2.0645145147644235,
+     "reference": {
+      "phase": -2.891463086152219,
+      "amplitude_ft": 1.6173406104060428,
+      "residual_ft": 0.23931423960817028
+     },
+     "measured": {
+      "phase": -2.908869285010541,
+      "amplitude_ft": 1.4871593904509257,
+      "residual_ft": 0.23095012900640013
+     },
+     "m2_amplitude_ratio": 0.9195090884891375,
+     "offset_ft": 1.3087955612045594,
+     "demeaned_rmse_ft": 0.10980196296439589
+    },
+    "PCT": {
+     "n": 672,
+     "minutes": 1.7642276424717505,
+     "reference": {
+      "phase": -2.891463086152219,
+      "amplitude_ft": 1.6173406104060428,
+      "residual_ft": 0.23931423960817028
+     },
+     "measured": {
+      "phase": -2.8765886462020034,
+      "amplitude_ft": 1.4557794467069372,
+      "residual_ft": 0.23171228429578342
+     },
+     "m2_amplitude_ratio": 0.9001069022445775,
+     "offset_ft": 1.3142086112348157,
+     "demeaned_rmse_ft": 0.13689232402398954
+    },
+    "river_side": {
+     "n": 1343,
+     "minutes": -25.486073440680137,
+     "reference": {
+      "phase": -2.195888909438358,
+      "amplitude_ft": 1.6084135162883217,
+      "residual_ft": 0.2899467064214203
+     },
+     "measured": {
+      "phase": -2.4107654139403856,
+      "amplitude_ft": 1.4066882691399751,
+      "residual_ft": 0.2625087754620901
+     },
+     "m2_amplitude_ratio": 0.874581228579911,
+     "offset_ft": -0.07294193490452376,
+     "demeaned_rmse_ft": 0.35348663773752276
+    },
+    "marsh_side": {
+     "n": 1343,
+     "minutes": -26.36747973020488,
+     "reference": {
+      "phase": -2.195888909438358,
+      "amplitude_ft": 1.6084135162883217,
+      "residual_ft": 0.2899467064214203
+     },
+     "measured": {
+      "phase": -2.4181966686207113,
+      "amplitude_ft": 1.5897872232741062,
+      "residual_ft": 0.3370376170762276
+     },
+     "m2_amplitude_ratio": 0.9884194625165804,
+     "offset_ft": -0.043107911399367725,
+     "demeaned_rmse_ft": 0.3788486142650075
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 671,
+     "observed_min": 6.202626272656552,
+     "simulated_min": 0.0,
+     "added_miss_min": -6.202626272656552,
+     "observed_ratio": 0.9785310952071316,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0219399310844832
+    },
+    "MRZ_port": {
+     "n": 671,
+     "observed_min": 31.41659879765704,
+     "simulated_min": 29.360167836397075,
+     "added_miss_min": -2.0564309612599665,
+     "observed_ratio": 0.9062493278756277,
+     "simulated_ratio": 0.832947666149074,
+     "relative_ratio": 0.919115347761545
+    },
+    "amorco_port": {
+     "n": 672,
+     "observed_min": 25.225976241823258,
+     "simulated_min": 29.35846553013934,
+     "added_miss_min": 4.1324892883160835,
+     "observed_ratio": 0.9256798683378922,
+     "simulated_ratio": 0.8325061939187228,
+     "relative_ratio": 0.899345683528294
+    },
+    "port_CSE": {
+     "n": 671,
+     "observed_min": 52.87903689728712,
+     "simulated_min": 49.655520674235554,
+     "added_miss_min": -3.2235162230515684,
+     "observed_ratio": 0.7927295527189593,
+     "simulated_ratio": 0.8845174987831843,
+     "relative_ratio": 1.1157872136208424
+    },
+    "PCT_CSE": {
+     "n": 671,
+     "observed_min": 52.87903689728712,
+     "simulated_min": 45.82981987933155,
+     "added_miss_min": -7.04921701795557,
+     "observed_ratio": 0.7927295527189593,
+     "simulated_ratio": 0.9034781649545216,
+     "relative_ratio": 1.139705416375243
+    },
+    "CSE_MSL": {
+     "n": 1343,
+     "observed_min": 14.693688507838807,
+     "simulated_min": -5.579833779597991,
+     "added_miss_min": -20.273522287436798,
+     "observed_ratio": 1.2535212290219302,
+     "simulated_ratio": 1.069053709999038,
+     "relative_ratio": 0.8528405305374649
+    },
+    "CSE_river_side": {
+     "n": 1343,
+     "observed_min": 14.693688507838807,
+     "simulated_min": -5.6085464633344975,
+     "added_miss_min": -20.302234971173306,
+     "observed_ratio": 1.2535212290219302,
+     "simulated_ratio": 1.0695270160800314,
+     "relative_ratio": 0.853218111762286
+    },
+    "CSE_marsh_side": {
+     "n": 1343,
+     "observed_min": 14.693688507838807,
+     "simulated_min": -6.48995275285924,
+     "added_miss_min": -21.183641260698046,
+     "observed_ratio": 1.2535212290219302,
+     "simulated_ratio": 1.2087400047418182,
+     "relative_ratio": 0.9642756554549515
+    },
+    "MSL_NSL": {
+     "n": 1343,
+     "observed_min": -1.6913016293069567,
+     "simulated_min": -4.320642035716744,
+     "added_miss_min": -2.6293404064097867,
+     "observed_ratio": 1.0607359752321552,
+     "simulated_ratio": 1.1981841803612865,
+     "relative_ratio": 1.1295781498304034
+    },
+    "CSE_NSL": {
+     "n": 1343,
+     "observed_min": 13.002386878531851,
+     "simulated_min": -9.900475815314735,
+     "added_miss_min": -22.902862693846586,
+     "observed_ratio": 1.329655063340787,
+     "simulated_ratio": 1.2809232432773898,
+     "relative_ratio": 0.9633500285848892
+    },
+    "CSE_ANH": {
+     "n": 1343,
+     "observed_min": 15.041211558036714,
+     "simulated_min": 23.21003761106716,
+     "added_miss_min": 8.168826053030447,
+     "observed_ratio": 0.9697319587680409,
+     "simulated_ratio": 0.8717482504366926,
+     "relative_ratio": 0.8989579466311206
+    },
+    "CSE_RVB": {
+     "n": 1343,
+     "observed_min": 63.2114019783517,
+     "simulated_min": 74.33606901872383,
+     "added_miss_min": 11.124667040372131,
+     "observed_ratio": 0.8627481450622242,
+     "simulated_ratio": 0.8581786692954025,
+     "relative_ratio": 0.9947035808851352
+    },
+    "MRZ_CSE": {
+     "n": 1343,
+     "observed_min": 84.22029883137503,
+     "simulated_min": 79.03646699898329,
+     "added_miss_min": -5.183831832391746,
+     "observed_ratio": 0.7184452839533467,
+     "simulated_ratio": 0.736433941790733,
+     "relative_ratio": 1.0250383129225946
+    },
+    "MRZ_NSL": {
+     "n": 1343,
+     "observed_min": 97.22268570990688,
+     "simulated_min": 69.13599118366854,
+     "added_miss_min": -28.086694526238347,
+     "observed_ratio": 0.9552844095418769,
+     "simulated_ratio": 0.9433153531781382,
+     "relative_ratio": 0.9874706880545883
+    }
+   }
+  },
+  "hydro": {
+   "gauges": {
+    "CSE": {
+     "n": 1343,
+     "minutes": -5.1525541200947504,
+     "reference": {
+      "phase": -2.319773368617793,
+      "amplitude_ft": 1.283116295958784,
+      "residual_ft": 0.2334517347551934
+     },
+     "measured": {
+      "phase": -2.363215243693624,
+      "amplitude_ft": 1.315162530897053,
+      "residual_ft": 0.23097206444663967
+     },
+     "m2_amplitude_ratio": 1.0249753159859316,
+     "offset_ft": 0.23384676985564395,
+     "demeaned_rmse_ft": 0.09862483771305233
+    },
+    "MSL": {
+     "n": 1343,
+     "minutes": -25.431327709287647,
+     "reference": {
+      "phase": -2.195888909438358,
+      "amplitude_ft": 1.6084135162883217,
+      "residual_ft": 0.2899467064214203
+     },
+     "measured": {
+      "phase": -2.4103038453340875,
+      "amplitude_ft": 1.4059280263411442,
+      "residual_ft": 0.26221768355180913
+     },
+     "m2_amplitude_ratio": 0.8741085623214321,
+     "offset_ft": -0.07287497236697693,
+     "demeaned_rmse_ft": 0.3532028294831372
+    },
+    "NSL": {
+     "n": 1343,
+     "minutes": -28.07762769875215,
+     "reference": {
+      "phase": -2.2101485003875068,
+      "amplitude_ft": 1.706102079776673,
+      "residual_ft": 0.2748029657089036
+     },
+     "measured": {
+      "phase": -2.4468747465336516,
+      "amplitude_ft": 1.6845218259948413,
+      "residual_ft": 0.35137110217357453
+     },
+     "m2_amplitude_ratio": 0.9873511356456136,
+     "offset_ft": 0.07148660594633077,
+     "demeaned_rmse_ft": 0.4450893816139577
+    },
+    "MRZ": {
+     "n": 1343,
+     "minutes": -3.361624394422473e-07,
+     "reference": {
+      "phase": -3.0298460074306517,
+      "amplitude_ft": 1.7859624450427949,
+      "residual_ft": 0.2288166721394164
+     },
+     "measured": {
+      "phase": -3.0298460102648823,
+      "amplitude_ft": 1.7859624474876887,
+      "residual_ft": 0.2288166712712138
+     },
+     "m2_amplitude_ratio": 1.0000000013689503,
+     "offset_ft": 1.1184192503204886e-09,
+     "demeaned_rmse_ft": 1.1914366580559529e-07
+    },
+    "ANH": {
+     "n": 1343,
+     "minutes": 3.0399318789403815,
+     "reference": {
+      "phase": -2.1929588959769193,
+      "amplitude_ft": 1.244278879007305,
+      "residual_ft": 0.24317970960480695
+     },
+     "measured": {
+      "phase": -2.167328822454948,
+      "amplitude_ft": 1.146572570309292,
+      "residual_ft": 0.22233953887973493
+     },
+     "m2_amplitude_ratio": 0.9214755547599074,
+     "offset_ft": -0.14864311788113524,
+     "demeaned_rmse_ft": 0.12367546192704103
+    },
+    "RVB": {
+     "n": 1343,
+     "minutes": 5.979771696910306,
+     "reference": {
+      "phase": -1.7868295578187336,
+      "amplitude_ft": 1.1070062042375528,
+      "residual_ft": 0.23708115101506813
+     },
+     "measured": {
+      "phase": -1.736413300369624,
+      "amplitude_ft": 1.1290207357390296,
+      "residual_ft": 0.1949742794709989
+     },
+     "m2_amplitude_ratio": 1.019886547534428,
+     "offset_ft": -0.33235795043054633,
+     "demeaned_rmse_ft": 0.12991714308119282
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -6.196998865268638,
+     "reference": {
+      "phase": -3.1041466762749006,
+      "amplitude_ft": 1.7471921619188548,
+      "residual_ft": 0.21679634887796928
+     },
+     "measured": {
+      "phase": 3.1267909020549953,
+      "amplitude_ft": 1.7863644360366133,
+      "residual_ft": 0.22758118929756518
+     },
+     "m2_amplitude_ratio": 1.0224201292631359,
+     "offset_ft": 0.8721160783469677,
+     "demeaned_rmse_ft": 0.08442199756587683
+    },
+    "port": {
+     "n": 672,
+     "minutes": -2.0517001607304413,
+     "reference": {
+      "phase": -2.891463086152219,
+      "amplitude_ft": 1.6173406104060428,
+      "residual_ft": 0.23931423960817028
+     },
+     "measured": {
+      "phase": -2.9087612454724505,
+      "amplitude_ft": 1.4869819865248568,
+      "residual_ft": 0.23091726478408067
+     },
+     "m2_amplitude_ratio": 0.9193993998280555,
+     "offset_ft": 1.3088004731757614,
+     "demeaned_rmse_ft": 0.109925690166276
+    },
+    "PCT": {
+     "n": 672,
+     "minutes": 1.7792636713883192,
+     "reference": {
+      "phase": -2.891463086152219,
+      "amplitude_ft": 1.6173406104060428,
+      "residual_ft": 0.23931423960817028
+     },
+     "measured": {
+      "phase": -2.876461875424908,
+      "amplitude_ft": 1.455590432489783,
+      "residual_ft": 0.231674628654087
+     },
+     "m2_amplitude_ratio": 0.8999900349527169,
+     "offset_ft": 1.3142135115697382,
+     "demeaned_rmse_ft": 0.1370645268012851
+    },
+    "river_side": {
+     "n": 1343,
+     "minutes": -25.460069291607567,
+     "reference": {
+      "phase": -2.195888909438358,
+      "amplitude_ft": 1.6084135162883217,
+      "residual_ft": 0.2899467064214203
+     },
+     "measured": {
+      "phase": -2.4105461694707238,
+      "amplitude_ft": 1.406550184251721,
+      "residual_ft": 0.2624287622410029
+     },
+     "m2_amplitude_ratio": 0.8744953769709461,
+     "offset_ft": -0.07293112156201191,
+     "demeaned_rmse_ft": 0.3533556266054154
+    },
+    "marsh_side": {
+     "n": 1343,
+     "minutes": -26.354821466116356,
+     "reference": {
+      "phase": -2.195888909438358,
+      "amplitude_ft": 1.6084135162883217,
+      "residual_ft": 0.2899467064214203
+     },
+     "measured": {
+      "phase": -2.4180899450978925,
+      "amplitude_ft": 1.589619177317174,
+      "residual_ft": 0.3369690703180526
+     },
+     "m2_amplitude_ratio": 0.9883149831925568,
+     "offset_ft": -0.04309012707719498,
+     "demeaned_rmse_ft": 0.37876803979226553
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 671,
+     "observed_min": 6.202626272656552,
+     "simulated_min": 0.0,
+     "added_miss_min": -6.202626272656552,
+     "observed_ratio": 0.9785310952071316,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0219399310844832
+    },
+    "MRZ_port": {
+     "n": 671,
+     "observed_min": 31.41659879765704,
+     "simulated_min": 29.37298320875513,
+     "added_miss_min": -2.043615588901911,
+     "observed_ratio": 0.9062493278756277,
+     "simulated_ratio": 0.8328478283201733,
+     "relative_ratio": 0.9190051817996737
+    },
+    "amorco_port": {
+     "n": 672,
+     "observed_min": 25.225976241823258,
+     "simulated_min": 29.371274946361506,
+     "added_miss_min": 4.145298704538249,
+     "observed_ratio": 0.9256798683378922,
+     "simulated_ratio": 0.8324068462894431,
+     "relative_ratio": 0.8992383595681671
+    },
+    "port_CSE": {
+     "n": 671,
+     "observed_min": 52.87903689728712,
+     "simulated_min": 49.67401506456052,
+     "added_miss_min": -3.205021832726601,
+     "observed_ratio": 0.7927295527189593,
+     "simulated_ratio": 0.8845688180772375,
+     "relative_ratio": 1.1158519510762297
+    },
+    "PCT_CSE": {
+     "n": 671,
+     "observed_min": 52.87903689728712,
+     "simulated_min": 45.846091785850696,
+     "added_miss_min": -7.032945111436426,
+     "observed_ratio": 0.7927295527189593,
+     "simulated_ratio": 0.903540160441523,
+     "relative_ratio": 1.1397836214664858
+    },
+    "CSE_MSL": {
+     "n": 1343,
+     "observed_min": 14.693688507838807,
+     "simulated_min": -5.585085081354089,
+     "added_miss_min": -20.278773589192895,
+     "observed_ratio": 1.2535212290219302,
+     "simulated_ratio": 1.0690146604026056,
+     "relative_ratio": 0.8528093786147625
+    },
+    "CSE_river_side": {
+     "n": 1343,
+     "observed_min": 14.693688507838807,
+     "simulated_min": -5.613826663674009,
+     "added_miss_min": -20.307515171512815,
+     "observed_ratio": 1.2535212290219302,
+     "simulated_ratio": 1.0694877258192064,
+     "relative_ratio": 0.853186767848904
+    },
+    "CSE_marsh_side": {
+     "n": 1343,
+     "observed_min": 14.693688507838807,
+     "simulated_min": -6.508578838182797,
+     "added_miss_min": -21.202267346021603,
+     "observed_ratio": 1.2535212290219302,
+     "simulated_ratio": 1.2086864854893016,
+     "relative_ratio": 0.9642329603244045
+    },
+    "MSL_NSL": {
+     "n": 1343,
+     "observed_min": -1.6913016293069567,
+     "simulated_min": -4.337601618771459,
+     "added_miss_min": -2.6462999894645023,
+     "observed_ratio": 1.0607359752321552,
+     "simulated_ratio": 1.1981565161473615,
+     "relative_ratio": 1.1295520696232917
+    },
+    "CSE_NSL": {
+     "n": 1343,
+     "observed_min": 13.002386878531851,
+     "simulated_min": -9.922686700125547,
+     "added_miss_min": -22.925073578657397,
+     "observed_ratio": 1.329655063340787,
+     "simulated_ratio": 1.2808468812184406,
+     "relative_ratio": 0.963292598608458
+    },
+    "CSE_ANH": {
+     "n": 1343,
+     "observed_min": 15.041211558036714,
+     "simulated_min": 23.233697557071846,
+     "added_miss_min": 8.192485999035132,
+     "observed_ratio": 0.9697319587680409,
+     "simulated_ratio": 0.8718105506908197,
+     "relative_ratio": 0.8990221914500769
+    },
+    "CSE_RVB": {
+     "n": 1343,
+     "observed_min": 63.2114019783517,
+     "simulated_min": 74.34372779535676,
+     "added_miss_min": 11.132325817005054,
+     "observed_ratio": 0.8627481450622242,
+     "simulated_ratio": 0.8584647974793969,
+     "relative_ratio": 0.9950352282907332
+    },
+    "MRZ_CSE": {
+     "n": 1343,
+     "observed_min": 84.22029883137503,
+     "simulated_min": 79.06774504744271,
+     "added_miss_min": -5.152553783932319,
+     "observed_ratio": 0.7184452839533467,
+     "simulated_ratio": 0.7363886809306044,
+     "relative_ratio": 1.0249753145827913
+    },
+    "MRZ_NSL": {
+     "n": 1343,
+     "observed_min": 97.22268570990688,
+     "simulated_min": 69.14505834731717,
+     "added_miss_min": -28.07762736258971,
+     "observed_ratio": 0.9552844095418769,
+     "simulated_ratio": 0.943201145334526,
+     "relative_ratio": 0.9873511342939789
+    }
+   }
+  }
+ },
+ "nov02": {
+  "receipt": {
+   "source_sha256": {
+    "nov02-checked.npz": "8f3966d0aaaa98489a8f45d974770bbce72e96eb1ba030a0db71b63d7ca1b6eb",
+    "nov02-path.json": "5d3b394ea462953f776d03a6e640a4520b46f75f8e4c012d5b31ab923dca4430",
+    "nov02-amorco.json": "7511ff3c9b2202b53d47683455b64acfe8b80dcbf2cedd28c547ba6f1e8586f5",
+    "nov02-port.json": "0850af10600b0d211f19dfb84d82e627b61702ca5ba8ff639965a879ca1d8641"
+   },
+   "proof": {
+    "positions_ft": {
+     "MSL": [
+      512,
+      7134.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "SSI": [
+      434,
+      7624.0
+     ],
+     "RVB": [
+      430,
+      8399.0
+     ],
+     "PCT": [
+      438,
+      9532.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ],
+     "EMM": [
+      495,
+      4177.0
+     ],
+     "ANH": [
+      51,
+      11789.0
+     ],
+     "MRZ": [
+      441,
+      5512.0
+     ],
+     "river_side": [
+      512,
+      7234.0
+     ],
+     "marsh_side": [
+      513,
+      0.0
+     ],
+     "port": [
+      439,
+      654.8068731841042
+     ]
+    },
+    "projection": {
+     "NOAA": {
+      "id": "9415144",
+      "name": "Port Chicago",
+      "lat": "38.056",
+      "lon": "-122.0395"
+     },
+     "offset_m": 998.2065176361431,
+     "fraction": 0.05569506448788843
+    },
+    "control_z_ft": 0.0,
+    "control_q_cfs": 0.0,
+    "n": 4032,
+    "prescribed_equal": true,
+    "sha256": "e327acb7cbd8d629c5aedf06f2edf2c70198735b071c068c5f5b6d44f2f5536e",
+    "runtime_s": 93.24601304199314
+   },
+   "terminal_minus_prescribed_max_abs_ft": {
+    "own": 0.0,
+    "hydro": 1.9073486381415705e-06
+   }
+  },
+  "own": {
+   "gauges": {
+    "CSE": {
+     "n": 1344,
+     "minutes": -5.425664521281377,
+     "reference": {
+      "phase": -1.9774610553064782,
+      "amplitude_ft": 1.2253382829097341,
+      "residual_ft": 0.35219041522967814
+     },
+     "measured": {
+      "phase": -2.0232055608164057,
+      "amplitude_ft": 1.2524131352319092,
+      "residual_ft": 0.35129412036524904
+     },
+     "m2_amplitude_ratio": 1.0220958185178726,
+     "offset_ft": 0.23912306539807238,
+     "demeaned_rmse_ft": 0.09800231631490382
+    },
+    "MSL": {
+     "n": 1344,
+     "minutes": -25.044251604903767,
+     "reference": {
+      "phase": -1.8419342181789877,
+      "amplitude_ft": 1.6563372690120304,
+      "residual_ft": 0.40132516006519464
+     },
+     "measured": {
+      "phase": -2.053085663506825,
+      "amplitude_ft": 1.2669082078137297,
+      "residual_ft": 0.3605073807820966
+     },
+     "m2_amplitude_ratio": 0.7648854080119886,
+     "offset_ft": -0.07724384237286916,
+     "demeaned_rmse_ft": 0.44553196246249527
+    },
+    "NSL": {
+     "n": 1344,
+     "minutes": -31.399892443096146,
+     "reference": {
+      "phase": -1.8610907794698954,
+      "amplitude_ft": 1.7246494405739698,
+      "residual_ft": 0.3701393939382418
+     },
+     "measured": {
+      "phase": -2.1258274854052477,
+      "amplitude_ft": 1.8871893404430287,
+      "residual_ft": 0.5005973310027968
+     },
+     "m2_amplitude_ratio": 1.0942451816845544,
+     "offset_ft": 0.01893433061866371,
+     "demeaned_rmse_ft": 0.5523074436387563
+    },
+    "MRZ": {
+     "n": 1344,
+     "minutes": 2.275030922742512e-06,
+     "reference": {
+      "phase": -2.6879358504061126,
+      "amplitude_ft": 1.7139946188599047,
+      "residual_ft": 0.37427995904371325
+     },
+     "measured": {
+      "phase": -2.6879358312250217,
+      "amplitude_ft": 1.7139946048297399,
+      "residual_ft": 0.3742799927587766
+     },
+     "m2_amplitude_ratio": 0.9999999918143472,
+     "offset_ft": 2.304713016728262e-08,
+     "demeaned_rmse_ft": 1.1324051489489134e-06
+    },
+    "ANH": {
+     "n": 1344,
+     "minutes": 2.6733170321868034,
+     "reference": {
+      "phase": -1.8524811112961344,
+      "amplitude_ft": 1.1892797238834656,
+      "residual_ft": 0.3514444334429815
+     },
+     "measured": {
+      "phase": -1.829942016733802,
+      "amplitude_ft": 1.0913270223656109,
+      "residual_ft": 0.3377985889483463
+     },
+     "m2_amplitude_ratio": 0.9176369532324988,
+     "offset_ft": -0.11797568707061493,
+     "demeaned_rmse_ft": 0.11096154501277602
+    },
+    "RVB": {
+     "n": 1344,
+     "minutes": 3.2007023074504413,
+     "reference": {
+      "phase": -1.431258017058219,
+      "amplitude_ft": 1.0425011689720465,
+      "residual_ft": 0.3320307607854018
+     },
+     "measured": {
+      "phase": -1.404272466483812,
+      "amplitude_ft": 1.073637504142694,
+      "residual_ft": 0.3236601952939189
+     },
+     "m2_amplitude_ratio": 1.0298669546829855,
+     "offset_ft": -0.29286684478244734,
+     "demeaned_rmse_ft": 0.10346166678969121
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -5.789994977396488,
+     "reference": {
+      "phase": -2.765187243226141,
+      "amplitude_ft": 1.683710424128211,
+      "residual_ft": 0.3663365004044969
+     },
+     "measured": {
+      "phase": -2.8140034676917507,
+      "amplitude_ft": 1.7149231690882927,
+      "residual_ft": 0.3737901014094296
+     },
+     "m2_amplitude_ratio": 1.0185380719349308,
+     "offset_ft": 0.8609821458089927,
+     "demeaned_rmse_ft": 0.07613406948646603
+    },
+    "port": {
+     "n": 672,
+     "minutes": -2.0457706514984335,
+     "reference": {
+      "phase": -2.552203136250913,
+      "amplitude_ft": 1.5552680367167298,
+      "residual_ft": 0.37473151656823045
+     },
+     "measured": {
+      "phase": -2.5694513030832806,
+      "amplitude_ft": 1.4222534129439346,
+      "residual_ft": 0.3621632981678253
+     },
+     "m2_amplitude_ratio": 0.914474791076143,
+     "offset_ft": 1.3163864557359806,
+     "demeaned_rmse_ft": 0.11389296308198997
+    },
+    "PCT": {
+     "n": 672,
+     "minutes": 1.7736727335242115,
+     "reference": {
+      "phase": -2.552203136250913,
+      "amplitude_ft": 1.5552680367167298,
+      "residual_ft": 0.37473151656823045
+     },
+     "measured": {
+      "phase": -2.5372490634708393,
+      "amplitude_ft": 1.3916080074486419,
+      "residual_ft": 0.36119951484695295
+     },
+     "m2_amplitude_ratio": 0.8947705312496587,
+     "offset_ft": 1.3223883050010574,
+     "demeaned_rmse_ft": 0.14099415007973065
+    },
+    "river_side": {
+     "n": 1344,
+     "minutes": -25.05560242451326,
+     "reference": {
+      "phase": -1.8419342181789877,
+      "amplitude_ft": 1.6563372690120304,
+      "residual_ft": 0.40132516006519464
+     },
+     "measured": {
+      "phase": -2.0531813637898284,
+      "amplitude_ft": 1.2669954217335324,
+      "residual_ft": 0.36057003847120367
+     },
+     "m2_amplitude_ratio": 0.764938062698588,
+     "offset_ft": -0.07727885005407158,
+     "demeaned_rmse_ft": 0.44558218603706534
+    },
+    "marsh_side": {
+     "n": 1344,
+     "minutes": -32.5294378883849,
+     "reference": {
+      "phase": -1.8419342181789877,
+      "amplitude_ft": 1.6563372690120304,
+      "residual_ft": 0.40132516006519464
+     },
+     "measured": {
+      "phase": -2.116194273308352,
+      "amplitude_ft": 1.8771167582689674,
+      "residual_ft": 0.4999239440548986
+     },
+     "m2_amplitude_ratio": 1.1332938003554236,
+     "offset_ft": -0.12327460073169243,
+     "demeaned_rmse_ft": 0.5856964906974912
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 672,
+     "observed_min": 5.789999176481112,
+     "simulated_min": 0.0,
+     "added_miss_min": -5.789999176481112,
+     "observed_ratio": 0.9817992991001964,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0185381074487263
+    },
+    "MRZ_port": {
+     "n": 672,
+     "observed_min": 31.051619122542327,
+     "simulated_min": 29.00584427195927,
+     "added_miss_min": -2.045774850583058,
+     "observed_ratio": 0.906902426022605,
+     "simulated_ratio": 0.829339435480395,
+     "relative_ratio": 0.9144748229615204
+    },
+    "amorco_port": {
+     "n": 672,
+     "observed_min": 25.261619946061217,
+     "simulated_min": 29.00584427195927,
+     "added_miss_min": 3.7442243258980525,
+     "observed_ratio": 0.9237146806417226,
+     "simulated_ratio": 0.829339435480395,
+     "relative_ratio": 0.8978307402283969
+    },
+    "port_CSE": {
+     "n": 672,
+     "observed_min": 53.141461234039944,
+     "simulated_min": 49.717287375178685,
+     "added_miss_min": -3.424173858861259,
+     "observed_ratio": 0.7885698514913518,
+     "simulated_ratio": 0.8809332392872121,
+     "relative_ratio": 1.1171277187698485
+    },
+    "PCT_CSE": {
+     "n": 672,
+     "observed_min": 53.141461234039944,
+     "simulated_min": 45.89784399015604,
+     "added_miss_min": -7.243617243883904,
+     "observed_ratio": 0.7885698514913518,
+     "simulated_ratio": 0.9003327800973671,
+     "relative_ratio": 1.1417286349391218
+    },
+    "CSE_MSL": {
+     "n": 1344,
+     "observed_min": 16.074567725396548,
+     "simulated_min": -3.54401935822584,
+     "added_miss_min": -19.618587083622387,
+     "observed_ratio": 1.3517387746009453,
+     "simulated_ratio": 1.0115737149140778,
+     "relative_ratio": 0.7483500021760568
+    },
+    "CSE_river_side": {
+     "n": 1344,
+     "observed_min": 16.074567725396548,
+     "simulated_min": -3.555370177835339,
+     "added_miss_min": -19.629937903231887,
+     "observed_ratio": 1.3517387746009453,
+     "simulated_ratio": 1.0116433516156975,
+     "relative_ratio": 0.7484015185658566
+    },
+    "CSE_marsh_side": {
+     "n": 1344,
+     "observed_min": 16.074567725396548,
+     "simulated_min": -11.029205641706975,
+     "added_miss_min": -27.10377336710352,
+     "observed_ratio": 1.3517387746009453,
+     "simulated_ratio": 1.498799961021953,
+     "relative_ratio": 1.1087940874259692
+    },
+    "MSL_NSL": {
+     "n": 1344,
+     "observed_min": -2.272121510271297,
+     "simulated_min": -8.627762348463675,
+     "added_miss_min": -6.355640838192377,
+     "observed_ratio": 1.0412429115977606,
+     "simulated_ratio": 1.4896022685808483,
+     "relative_ratio": 1.4306001529413457
+    },
+    "CSE_NSL": {
+     "n": 1344,
+     "observed_min": 13.802446215125249,
+     "simulated_min": -12.171781706689515,
+     "added_miss_min": -25.974227921814766,
+     "observed_ratio": 1.4074884173850772,
+     "simulated_ratio": 1.5068425005727666,
+     "relative_ratio": 1.0705896275667233
+    },
+    "CSE_ANH": {
+     "n": 1344,
+     "observed_min": 14.823621777734473,
+     "simulated_min": 22.92260333120265,
+     "added_miss_min": 8.098981553468178,
+     "observed_ratio": 0.9705725679763775,
+     "simulated_ratio": 0.8713794128033717,
+     "relative_ratio": 0.8977993419082292
+    },
+    "CSE_RVB": {
+     "n": 1344,
+     "observed_min": 64.78405248902587,
+     "simulated_min": 73.41041931775769,
+     "added_miss_min": 8.626366828731818,
+     "observed_ratio": 0.8507864183403168,
+     "simulated_ratio": 0.8572550653933285,
+     "relative_ratio": 1.0076031385945612
+    },
+    "MRZ_CSE": {
+     "n": 1344,
+     "observed_min": 84.26799778609858,
+     "simulated_min": 78.84233098978628,
+     "added_miss_min": -5.425666796312299,
+     "observed_ratio": 0.7149020594503328,
+     "simulated_ratio": 0.7306984115952442,
+     "relative_ratio": 1.022095826884394
+    },
+    "MRZ_NSL": {
+     "n": 1344,
+     "observed_min": 98.0704440012238,
+     "simulated_min": 66.67054928309676,
+     "added_miss_min": -31.399894718127044,
+     "observed_ratio": 1.0062163682410814,
+     "simulated_ratio": 1.1010474216927264,
+     "relative_ratio": 1.0942451906416655
+    }
+   }
+  },
+  "hydro": {
+   "gauges": {
+    "CSE": {
+     "n": 1344,
+     "minutes": -5.394540098086057,
+     "reference": {
+      "phase": -1.9774610553064782,
+      "amplitude_ft": 1.2253382829097341,
+      "residual_ft": 0.35219041522967814
+     },
+     "measured": {
+      "phase": -2.0229431466286565,
+      "amplitude_ft": 1.2522802550657017,
+      "residual_ft": 0.3512217409022963
+     },
+     "m2_amplitude_ratio": 1.0219873748594472,
+     "offset_ft": 0.23915476612281256,
+     "demeaned_rmse_ft": 0.09793400613957684
+    },
+    "MSL": {
+     "n": 1344,
+     "minutes": -25.01409757845787,
+     "reference": {
+      "phase": -1.8419342181789877,
+      "amplitude_ft": 1.6563372690120304,
+      "residual_ft": 0.40132516006519464
+     },
+     "measured": {
+      "phase": -2.052831430864263,
+      "amplitude_ft": 1.2667491076030426,
+      "residual_ft": 0.36043158043549245
+     },
+     "m2_amplitude_ratio": 0.7647893525686537,
+     "offset_ft": -0.07721012666975872,
+     "demeaned_rmse_ft": 0.4454242904503601
+    },
+    "NSL": {
+     "n": 1344,
+     "minutes": -31.403902901891904,
+     "reference": {
+      "phase": -1.8610907794698954,
+      "amplitude_ft": 1.7246494405739698,
+      "residual_ft": 0.3701393939382418
+     },
+     "measured": {
+      "phase": -2.1258612981214156,
+      "amplitude_ft": 1.8869637888468596,
+      "residual_ft": 0.5005229275738781
+     },
+     "m2_amplitude_ratio": 1.0941144005583365,
+     "offset_ft": 0.0189514012474372,
+     "demeaned_rmse_ft": 0.5522486288774793
+    },
+    "MRZ": {
+     "n": 1344,
+     "minutes": 7.619345558767037e-08,
+     "reference": {
+      "phase": -2.6879358504061126,
+      "amplitude_ft": 1.7139946188599047,
+      "residual_ft": 0.37427995904371325
+     },
+     "measured": {
+      "phase": -2.6879358497637154,
+      "amplitude_ft": 1.7139946139134432,
+      "residual_ft": 0.3742799606834777
+     },
+     "m2_amplitude_ratio": 0.9999999971140741,
+     "offset_ft": -2.9412053827501804e-09,
+     "demeaned_rmse_ft": 1.1890275885399266e-07
+    },
+    "ANH": {
+     "n": 1344,
+     "minutes": 2.732725495798477,
+     "reference": {
+      "phase": -1.8524811112961344,
+      "amplitude_ft": 1.1892797238834656,
+      "residual_ft": 0.3514444334429815
+     },
+     "measured": {
+      "phase": -1.8294411360065914,
+      "amplitude_ft": 1.0912719865976668,
+      "residual_ft": 0.337713561215305
+     },
+     "m2_amplitude_ratio": 0.9175906766780105,
+     "offset_ft": -0.11794122991660447,
+     "demeaned_rmse_ft": 0.11113157786598044
+    },
+    "RVB": {
+     "n": 1344,
+     "minutes": 3.2396533087494266,
+     "reference": {
+      "phase": -1.431258017058219,
+      "amplitude_ft": 1.0425011689720465,
+      "residual_ft": 0.3320307607854018
+     },
+     "measured": {
+      "phase": -1.4039440653660227,
+      "amplitude_ft": 1.073759099346133,
+      "residual_ft": 0.3236237073921094
+     },
+     "m2_amplitude_ratio": 1.029983592637031,
+     "offset_ft": -0.29283246756879916,
+     "demeaned_rmse_ft": 0.10371262105463012
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 672,
+     "minutes": -5.789999000619052,
+     "reference": {
+      "phase": -2.765187243226141,
+      "amplitude_ft": 1.683710424128211,
+      "residual_ft": 0.3663365004044969
+     },
+     "measured": {
+      "phase": -2.81400350161208,
+      "amplitude_ft": 1.7149232231160634,
+      "residual_ft": 0.3737900460734771
+     },
+     "m2_amplitude_ratio": 1.0185381040234478,
+     "offset_ft": 0.8609821372940428,
+     "demeaned_rmse_ft": 0.07613408078363645
+    },
+    "port": {
+     "n": 672,
+     "minutes": -2.0346292643362855,
+     "reference": {
+      "phase": -2.552203136250913,
+      "amplitude_ft": 1.5552680367167298,
+      "residual_ft": 0.37473151656823045
+     },
+     "measured": {
+      "phase": -2.569357368553339,
+      "amplitude_ft": 1.4220620302128222,
+      "residual_ft": 0.3621260393327396
+     },
+     "m2_amplitude_ratio": 0.9143517365758291,
+     "offset_ft": 1.316404531283069,
+     "demeaned_rmse_ft": 0.114037962287706
+    },
+    "PCT": {
+     "n": 672,
+     "minutes": 1.7868838592868466,
+     "reference": {
+      "phase": -2.552203136250913,
+      "amplitude_ft": 1.5552680367167298,
+      "residual_ft": 0.37473151656823045
+     },
+     "measured": {
+      "phase": -2.537137678697072,
+      "amplitude_ft": 1.3914020806359606,
+      "residual_ft": 0.3611579130209929
+     },
+     "m2_amplitude_ratio": 0.8946381252541519,
+     "offset_ft": 1.3224079619047955,
+     "demeaned_rmse_ft": 0.14118559020879298
+    },
+    "river_side": {
+     "n": 1344,
+     "minutes": -25.025457584426483,
+     "reference": {
+      "phase": -1.8419342181789877,
+      "amplitude_ft": 1.6563372690120304,
+      "residual_ft": 0.40132516006519464
+     },
+     "measured": {
+      "phase": -2.0529272085986925,
+      "amplitude_ft": 1.2668360802622458,
+      "residual_ft": 0.36049428286976537
+     },
+     "m2_amplitude_ratio": 0.7648418615961509,
+     "offset_ft": -0.07724513028349196,
+     "demeaned_rmse_ft": 0.4454746356503731
+    },
+    "marsh_side": {
+     "n": 1344,
+     "minutes": -32.533306221683944,
+     "reference": {
+      "phase": -1.8419342181789877,
+      "amplitude_ft": 1.6563372690120304,
+      "residual_ft": 0.40132516006519464
+     },
+     "measured": {
+      "phase": -2.116226887745389,
+      "amplitude_ft": 1.8768975124012206,
+      "residual_ft": 0.49985120918226233
+     },
+     "m2_amplitude_ratio": 1.1331614324664383,
+     "offset_ft": -0.12325511849707083,
+     "demeaned_rmse_ft": 0.5856261224509451
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 672,
+     "observed_min": 5.789999176481112,
+     "simulated_min": 0.0,
+     "added_miss_min": -5.789999176481112,
+     "observed_ratio": 0.9817992991001964,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0185381074487263
+    },
+    "MRZ_port": {
+     "n": 672,
+     "observed_min": 31.051619122542327,
+     "simulated_min": 29.016989682343983,
+     "added_miss_min": -2.0346294401983442,
+     "observed_ratio": 0.906902426022605,
+     "simulated_ratio": 0.8292278109272413,
+     "relative_ratio": 0.9143517396507355
+    },
+    "amorco_port": {
+     "n": 672,
+     "observed_min": 25.261619946061217,
+     "simulated_min": 29.016989682343983,
+     "added_miss_min": 3.7553697362827663,
+     "observed_ratio": 0.9237146806417226,
+     "simulated_ratio": 0.8292278109272413,
+     "relative_ratio": 0.8977098971201374
+    },
+    "port_CSE": {
+     "n": 672,
+     "observed_min": 53.141461234039944,
+     "simulated_min": 49.73715407521131,
+     "added_miss_min": -3.4043071588286367,
+     "observed_ratio": 0.7885698514913518,
+     "simulated_ratio": 0.8809589259423627,
+     "relative_ratio": 1.1171602924918873
+    },
+    "PCT_CSE": {
+     "n": 672,
+     "observed_min": 53.141461234039944,
+     "simulated_min": 45.91564095158817,
+     "added_miss_min": -7.225820282451771,
+     "observed_ratio": 0.7885698514913518,
+     "simulated_ratio": 0.9003711121282088,
+     "relative_ratio": 1.1417772444957377
+    },
+    "CSE_MSL": {
+     "n": 1344,
+     "observed_min": 16.074567725396548,
+     "simulated_min": -3.5449897549752674,
+     "added_miss_min": -19.619557480371817,
+     "observed_ratio": 1.3517387746009453,
+     "simulated_ratio": 1.0115540051668241,
+     "relative_ratio": 0.7483354211433721
+    },
+    "CSE_river_side": {
+     "n": 1344,
+     "observed_min": 16.074567725396548,
+     "simulated_min": -3.556349760943879,
+     "added_miss_min": -19.630917486340426,
+     "observed_ratio": 1.3517387746009453,
+     "simulated_ratio": 1.0116234566005997,
+     "relative_ratio": 0.748386800474261
+    },
+    "CSE_marsh_side": {
+     "n": 1344,
+     "observed_min": 16.074567725396548,
+     "simulated_min": -11.064198398201338,
+     "added_miss_min": -27.138766123597886,
+     "observed_ratio": 1.3517387746009453,
+     "simulated_ratio": 1.4987839222161559,
+     "relative_ratio": 1.1087822221113843
+    },
+    "MSL_NSL": {
+     "n": 1344,
+     "observed_min": -2.272121510271297,
+     "simulated_min": -8.661926833705333,
+     "added_miss_min": -6.389805323434036,
+     "observed_ratio": 1.0412429115977606,
+     "simulated_ratio": 1.4896113030759457,
+     "relative_ratio": 1.4306088295863404
+    },
+    "CSE_NSL": {
+     "n": 1344,
+     "observed_min": 13.802446215125249,
+     "simulated_min": -12.2069165886806,
+     "added_miss_min": -26.00936280380585,
+     "observed_ratio": 1.4074884173850772,
+     "simulated_ratio": 1.5068222797682447,
+     "relative_ratio": 1.0705752609799208
+    },
+    "CSE_ANH": {
+     "n": 1344,
+     "observed_min": 14.823621777734473,
+     "simulated_min": 22.950887371619007,
+     "added_miss_min": 8.127265593884534,
+     "observed_ratio": 0.9705725679763775,
+     "simulated_ratio": 0.8714279269223265,
+     "relative_ratio": 0.8978493269588637
+    },
+    "CSE_RVB": {
+     "n": 1344,
+     "observed_min": 64.78405248902587,
+     "simulated_min": 73.41824589586135,
+     "added_miss_min": 8.634193406835479,
+     "observed_ratio": 0.8507864183403168,
+     "simulated_ratio": 0.8574431282475163,
+     "relative_ratio": 1.0078241845000127
+    },
+    "MRZ_CSE": {
+     "n": 1344,
+     "observed_min": 84.26799778609858,
+     "simulated_min": 78.87345761181905,
+     "added_miss_min": -5.394540174279527,
+     "observed_ratio": 0.7149020594503328,
+     "simulated_ratio": 0.7306208811277758,
+     "relative_ratio": 1.021987377808827
+    },
+    "MRZ_NSL": {
+     "n": 1344,
+     "observed_min": 98.0704440012238,
+     "simulated_min": 66.66654102313845,
+     "added_miss_min": -31.403902978085355,
+     "observed_ratio": 1.0062163682410814,
+     "simulated_ratio": 1.1009158217472388,
+     "relative_ratio": 1.0941144037158697
+    }
+   }
+  }
+ },
+ "nov19": {
+  "receipt": {
+   "source_sha256": {
+    "nov19-checked.npz": "6c226940a1e5db6df3d72ef9208cbd65cec9f078d42f7833a4328af3524e9624",
+    "nov19-path.json": "542359c473c5dda93c60725d575f674036e55b6c7bc5100de5ccbfc4789bbaea",
+    "nov19-amorco.json": "ddfcafa125c6ffe9787afb51ed1627c552b9c01e42e578ef1318f68a43c691df",
+    "nov19-port.json": "e51110bedb20a20a916989b09725cd6bebafbf328f3939907651e9fe6e4e63b9"
+   },
+   "proof": {
+    "positions_ft": {
+     "MSL": [
+      512,
+      7134.0
+     ],
+     "NSL": [
+      513,
+      12967.0
+     ],
+     "SSI": [
+      434,
+      7624.0
+     ],
+     "RVB": [
+      430,
+      8399.0
+     ],
+     "PCT": [
+      438,
+      9532.0
+     ],
+     "CSE": [
+      436,
+      3967.0000000000005
+     ],
+     "EMM": [
+      495,
+      4177.0
+     ],
+     "ANH": [
+      51,
+      11789.0
+     ],
+     "MRZ": [
+      441,
+      5512.0
+     ],
+     "river_side": [
+      512,
+      7234.0
+     ],
+     "marsh_side": [
+      513,
+      0.0
+     ],
+     "port": [
+      439,
+      654.8068731841042
+     ]
+    },
+    "projection": {
+     "NOAA": {
+      "id": "9415144",
+      "name": "Port Chicago",
+      "lat": "38.056",
+      "lon": "-122.0395"
+     },
+     "offset_m": 998.2065176361431,
+     "fraction": 0.05569506448788843
+    },
+    "control_z_ft": 0.0,
+    "control_q_cfs": 0.0,
+    "n": 3984,
+    "prescribed_equal": true,
+    "sha256": "5d52f187e4edabd13f72fbf6a9073b28cf34b3876400dc905ca3329521ed677d",
+    "runtime_s": 150.0170098579838
+   },
+   "terminal_minus_prescribed_max_abs_ft": {
+    "own": 0.0,
+    "hydro": 1.907348639029749e-06
+   }
+  },
+  "own": {
+   "gauges": {
+    "CSE": {
+     "n": 1323,
+     "minutes": -11.306976190580942,
+     "reference": {
+      "phase": 3.0504122948906507,
+      "amplitude_ft": 1.3881858092761197,
+      "residual_ft": 0.2940849063758552
+     },
+     "measured": {
+      "phase": 2.95508166163423,
+      "amplitude_ft": 1.4068116731633187,
+      "residual_ft": 0.29440838325473506
+     },
+     "m2_amplitude_ratio": 1.0134174141262196,
+     "offset_ft": 0.6427704129557451,
+     "demeaned_rmse_ft": 0.3268057396541948
+    },
+    "MSL": {
+     "n": 1325,
+     "minutes": -32.20649218330195,
+     "reference": {
+      "phase": -3.093993071606134,
+      "amplitude_ft": 1.7844171020630486,
+      "residual_ft": 0.3209265044914097
+     },
+     "measured": {
+      "phase": 2.917654979011458,
+      "amplitude_ft": 1.4687868525648602,
+      "residual_ft": 0.3139718279168193
+     },
+     "m2_amplitude_ratio": 0.8231185695691475,
+     "offset_ft": 0.3228192525581047,
+     "demeaned_rmse_ft": 0.5383616378402174
+    },
+    "NSL": {
+     "n": 1325,
+     "minutes": -37.92674119835974,
+     "reference": {
+      "phase": -3.109671746706384,
+      "amplitude_ft": 1.8949124941123985,
+      "residual_ft": 0.34130967433709747
+     },
+     "measured": {
+      "phase": 2.853748117011501,
+      "amplitude_ft": 1.907084434019518,
+      "residual_ft": 0.43628869916522306
+     },
+     "m2_amplitude_ratio": 1.006423483904897,
+     "offset_ft": 0.8498398614640774,
+     "demeaned_rmse_ft": 0.6629539650214625
+    },
+    "MRZ": {
+     "n": 1325,
+     "minutes": -6.413680370040883,
+     "reference": {
+      "phase": 2.339460389846827,
+      "amplitude_ft": 1.9581060897850056,
+      "residual_ft": 0.3183967651454377
+     },
+     "measured": {
+      "phase": 2.2853857901594585,
+      "amplitude_ft": 1.9059677059687978,
+      "residual_ft": 0.2792067124481133
+     },
+     "m2_amplitude_ratio": 0.9733730546632781,
+     "offset_ft": 0.37524421870393637,
+     "demeaned_rmse_ft": 0.30244235402286523
+    },
+    "ANH": {
+     "n": 1319,
+     "minutes": -4.674333832749388,
+     "reference": {
+      "phase": -3.1002651677485393,
+      "amplitude_ft": 1.3502443132310686,
+      "residual_ft": 0.2824488195977133
+     },
+     "measured": {
+      "phase": -3.1396751034216255,
+      "amplitude_ft": 1.2308317264117425,
+      "residual_ft": 0.29698705287914573
+     },
+     "m2_amplitude_ratio": 0.9115622368121088,
+     "offset_ft": 0.30685200059435086,
+     "demeaned_rmse_ft": 0.30039989502209674
+    },
+    "RVB": {
+     "n": 1326,
+     "minutes": -4.015331869574614,
+     "reference": {
+      "phase": -2.6871210407121193,
+      "amplitude_ft": 1.1762242128399985,
+      "residual_ft": 0.26155169038625825
+     },
+     "measured": {
+      "phase": -2.7209748424190785,
+      "amplitude_ft": 1.2234391761812542,
+      "residual_ft": 0.28600925820409423
+     },
+     "m2_amplitude_ratio": 1.040141125157809,
+     "offset_ft": 0.17579536555673878,
+     "demeaned_rmse_ft": 0.31028379931700995
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 551,
+     "minutes": -12.81601683213751,
+     "reference": {
+      "phase": 2.2092357252248336,
+      "amplitude_ft": 1.9562980606448557,
+      "residual_ft": 0.2681563897219237
+     },
+     "measured": {
+      "phase": 2.101182167859923,
+      "amplitude_ft": 1.9423603305209893,
+      "residual_ft": 0.22734110665879426
+     },
+     "m2_amplitude_ratio": 0.9928754567597577,
+     "offset_ft": 1.268277909460605,
+     "demeaned_rmse_ft": 0.33289182519740446
+    },
+    "port": {
+     "n": 548,
+     "minutes": -8.283004688829687,
+     "reference": {
+      "phase": 2.42476720599978,
+      "amplitude_ft": 1.7899409369990058,
+      "residual_ft": 0.2876705587031263
+     },
+     "measured": {
+      "phase": 2.3549320821839346,
+      "amplitude_ft": 1.6155766852555713,
+      "residual_ft": 0.23872761838489576
+     },
+     "m2_amplitude_ratio": 0.9025865892336249,
+     "offset_ft": 1.7501698195478852,
+     "demeaned_rmse_ft": 0.30601050159655735
+    },
+    "PCT": {
+     "n": 548,
+     "minutes": -4.390614434460083,
+     "reference": {
+      "phase": 2.42476720599978,
+      "amplitude_ft": 1.7899409369990058,
+      "residual_ft": 0.2876705587031263
+     },
+     "measured": {
+      "phase": 2.3877493466387127,
+      "amplitude_ft": 1.5819771591936886,
+      "residual_ft": 0.24098213722767328
+     },
+     "m2_amplitude_ratio": 0.8838152849032065,
+     "offset_ft": 1.7576880333711729,
+     "demeaned_rmse_ft": 0.30189019341145656
+    },
+    "river_side": {
+     "n": 1325,
+     "minutes": -32.22851449330903,
+     "reference": {
+      "phase": -3.093993071606134,
+      "amplitude_ft": 1.7844171020630486,
+      "residual_ft": 0.3209265044914097
+     },
+     "measured": {
+      "phase": 2.9174693059611787,
+      "amplitude_ft": 1.4691564252351477,
+      "residual_ft": 0.3141073043180079
+     },
+     "m2_amplitude_ratio": 0.8233256807147762,
+     "offset_ft": 0.32260657577398066,
+     "demeaned_rmse_ft": 0.5384688588647064
+    },
+    "marsh_side": {
+     "n": 1325,
+     "minutes": -37.562489928675994,
+     "reference": {
+      "phase": -3.093993071606134,
+      "amplitude_ft": 1.7844171020630486,
+      "residual_ft": 0.3209265044914097
+     },
+     "measured": {
+      "phase": 2.8724978434360064,
+      "amplitude_ft": 1.8433261361315396,
+      "residual_ft": 0.4369237704844663
+     },
+     "m2_amplitude_ratio": 1.0330130405051507,
+     "offset_ft": 0.481967069825007,
+     "demeaned_rmse_ft": 0.6499432519624244
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 550,
+     "observed_min": 5.847377972750699,
+     "simulated_min": 0.0,
+     "added_miss_min": -5.847377972750699,
+     "observed_ratio": 0.9805802383415043,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0198043575621523
+    },
+    "MRZ_port": {
+     "n": 547,
+     "observed_min": 31.60520746223002,
+     "simulated_min": 30.12027224433647,
+     "added_miss_min": -1.4849352178935504,
+     "observed_ratio": 0.8990882439457593,
+     "simulated_ratio": 0.8321100788731757,
+     "relative_ratio": 0.9255043478506162
+    },
+    "amorco_port": {
+     "n": 548,
+     "observed_min": 25.730751094544036,
+     "simulated_min": 30.12016982859993,
+     "added_miss_min": 4.389418734055894,
+     "observed_ratio": 0.9168982976072405,
+     "simulated_ratio": 0.8320329276268181,
+     "relative_ratio": 0.9074429844597933
+    },
+    "port_CSE": {
+     "n": 547,
+     "observed_min": 52.78293910701032,
+     "simulated_min": 49.251677435875564,
+     "added_miss_min": -3.5312616711347573,
+     "observed_ratio": 0.7869452390823947,
+     "simulated_ratio": 0.8879666985916888,
+     "relative_ratio": 1.128371650900498
+    },
+    "PCT_CSE": {
+     "n": 547,
+     "observed_min": 52.78293910701032,
+     "simulated_min": 45.35955314905276,
+     "added_miss_min": -7.423385957957564,
+     "observed_ratio": 0.7869452390823947,
+     "simulated_ratio": 0.9068147372648385,
+     "relative_ratio": 1.1523225406665092
+    },
+    "CSE_MSL": {
+     "n": 1322,
+     "observed_min": 16.426068058733833,
+     "simulated_min": -4.537174485451631,
+     "added_miss_min": -20.963242544185462,
+     "observed_ratio": 1.2852052460917949,
+     "simulated_ratio": 1.0434649428052,
+     "relative_ratio": 0.8119052937095398
+    },
+    "CSE_river_side": {
+     "n": 1322,
+     "observed_min": 16.426068058733833,
+     "simulated_min": -4.559271178361272,
+     "added_miss_min": -20.985339237095104,
+     "observed_ratio": 1.2852052460917949,
+     "simulated_ratio": 1.0437276384719036,
+     "relative_ratio": 0.8121096934873203
+    },
+    "CSE_marsh_side": {
+     "n": 1322,
+     "observed_min": 16.426068058733833,
+     "simulated_min": -9.886218820700403,
+     "added_miss_min": -26.312286879434236,
+     "observed_ratio": 1.2852052460917949,
+     "simulated_ratio": 1.309741320303157,
+     "relative_ratio": 1.0190911718466558
+    },
+    "MSL_NSL": {
+     "n": 1324,
+     "observed_min": -1.8674965262842766,
+     "simulated_min": -7.555024493939263,
+     "added_miss_min": -5.687527967654987,
+     "observed_ratio": 1.0622126795572278,
+     "simulated_ratio": 1.2984201175332342,
+     "relative_ratio": 1.2223730167431883
+    },
+    "CSE_NSL": {
+     "n": 1323,
+     "observed_min": 14.568187215367814,
+     "simulated_min": -12.10224992104833,
+     "added_miss_min": -26.670437136416144,
+     "observed_ratio": 1.3645874833651743,
+     "simulated_ratio": 1.3554497441415199,
+     "relative_ratio": 0.9933036618501585
+    },
+    "CSE_ANH": {
+     "n": 1316,
+     "observed_min": 15.738213039929313,
+     "simulated_min": 22.420728647443646,
+     "added_miss_min": 6.682515607514333,
+     "observed_ratio": 0.9724867508644733,
+     "simulated_ratio": 0.8748145704951159,
+     "relative_ratio": 0.899564513056313
+    },
+    "CSE_RVB": {
+     "n": 1323,
+     "observed_min": 64.71283557831218,
+     "simulated_min": 71.95924902687631,
+     "added_miss_min": 7.246413448564127,
+     "observed_ratio": 0.8470718433128583,
+     "simulated_ratio": 0.8694278096229258,
+     "relative_ratio": 1.026392054566038
+    },
+    "MRZ_CSE": {
+     "n": 1322,
+     "observed_min": 84.29600969583758,
+     "simulated_min": 79.41003171380034,
+     "added_miss_min": -4.885977982037247,
+     "observed_ratio": 0.7087061261237048,
+     "simulated_ratio": 0.7378771483512669,
+     "relative_ratio": 1.0411609567806535
+    },
+    "MRZ_NSL": {
+     "n": 1324,
+     "observed_min": 98.88131363954035,
+     "simulated_min": 67.3400083441817,
+     "added_miss_min": -31.541305295358654,
+     "observed_ratio": 0.9674501304503057,
+     "simulated_ratio": 1.0002512681438571,
+     "relative_ratio": 1.0339047323072703
+    }
+   }
+  },
+  "hydro": {
+   "gauges": {
+    "CSE": {
+     "n": 1323,
+     "minutes": -11.322345217921264,
+     "reference": {
+      "phase": 3.0504122948906507,
+      "amplitude_ft": 1.3881858092761197,
+      "residual_ft": 0.2940849063758552
+     },
+     "measured": {
+      "phase": 2.9549520833027474,
+      "amplitude_ft": 1.4066452574716186,
+      "residual_ft": 0.29467623332321374
+     },
+     "m2_amplitude_ratio": 1.0132975341428716,
+     "offset_ft": 0.6425595079314164,
+     "demeaned_rmse_ft": 0.32639516269536184
+    },
+    "MSL": {
+     "n": 1325,
+     "minutes": -32.22732433030698,
+     "reference": {
+      "phase": -3.093993071606134,
+      "amplitude_ft": 1.7844171020630486,
+      "residual_ft": 0.3209265044914097
+     },
+     "measured": {
+      "phase": 2.9174793403851265,
+      "amplitude_ft": 1.4686184732943757,
+      "residual_ft": 0.3142314881033525
+     },
+     "m2_amplitude_ratio": 0.8230242086317356,
+     "offset_ft": 0.32257528455631784,
+     "demeaned_rmse_ft": 0.5382255134934946
+    },
+    "NSL": {
+     "n": 1325,
+     "minutes": -37.94632955576636,
+     "reference": {
+      "phase": -3.109671746706384,
+      "amplitude_ft": 1.8949124941123985,
+      "residual_ft": 0.34130967433709747
+     },
+     "measured": {
+      "phase": 2.853582964942146,
+      "amplitude_ft": 1.9069366498111626,
+      "residual_ft": 0.43637917308875807
+     },
+     "m2_amplitude_ratio": 1.0063454939139005,
+     "offset_ft": 0.8496941715560954,
+     "demeaned_rmse_ft": 0.6630490070886297
+    },
+    "MRZ": {
+     "n": 1325,
+     "minutes": -6.413677452652962,
+     "reference": {
+      "phase": 2.339460389846827,
+      "amplitude_ft": 1.9581060897850056,
+      "residual_ft": 0.3183967651454377
+     },
+     "measured": {
+      "phase": 2.2853858147563475,
+      "amplitude_ft": 1.905967713575251,
+      "residual_ft": 0.27920668142779764
+     },
+     "m2_amplitude_ratio": 0.9733730585478751,
+     "offset_ft": 0.37524423921693045,
+     "demeaned_rmse_ft": 0.30244237505884297
+    },
+    "ANH": {
+     "n": 1319,
+     "minutes": -4.687362393026428,
+     "reference": {
+      "phase": -3.1002651677485393,
+      "amplitude_ft": 1.3502443132310686,
+      "residual_ft": 0.2824488195977133
+     },
+     "measured": {
+      "phase": -3.13978494896129,
+      "amplitude_ft": 1.230578993204361,
+      "residual_ft": 0.2974037518809273
+     },
+     "m2_amplitude_ratio": 0.9113750609026048,
+     "offset_ft": 0.30651919170096686,
+     "demeaned_rmse_ft": 0.29975592686779323
+    },
+    "RVB": {
+     "n": 1326,
+     "minutes": -4.039205391013339,
+     "reference": {
+      "phase": -2.6871210407121193,
+      "amplitude_ft": 1.1762242128399985,
+      "residual_ft": 0.26155169038625825
+     },
+     "measured": {
+      "phase": -2.721176123281305,
+      "amplitude_ft": 1.2232000529920217,
+      "residual_ft": 0.2863535694759025
+     },
+     "m2_amplitude_ratio": 1.0399378278726297,
+     "offset_ft": 0.1755007917947871,
+     "demeaned_rmse_ft": 0.30958196282607486
+    },
+    "SSI": {
+     "n": 0
+    },
+    "EMM": {
+     "n": 0
+    },
+    "amorco": {
+     "n": 551,
+     "minutes": -12.816011410477943,
+     "reference": {
+      "phase": 2.2092357252248336,
+      "amplitude_ft": 1.9562980606448557,
+      "residual_ft": 0.2681563897219237
+     },
+     "measured": {
+      "phase": 2.101182213570662,
+      "amplitude_ft": 1.9423603000430685,
+      "residual_ft": 0.22734114171067593
+     },
+     "m2_amplitude_ratio": 0.9928754411803726,
+     "offset_ft": 1.2682779330428413,
+     "demeaned_rmse_ft": 0.33289180672855423
+    },
+    "port": {
+     "n": 548,
+     "minutes": -8.288096967911583,
+     "reference": {
+      "phase": 2.42476720599978,
+      "amplitude_ft": 1.7899409369990058,
+      "residual_ft": 0.2876705587031263
+     },
+     "measured": {
+      "phase": 2.3548891484957926,
+      "amplitude_ft": 1.6155084036536111,
+      "residual_ft": 0.23892594881857443
+     },
+     "m2_amplitude_ratio": 0.9025484418285632,
+     "offset_ft": 1.7500589327207203,
+     "demeaned_rmse_ft": 0.305754871651696
+    },
+    "PCT": {
+     "n": 548,
+     "minutes": -4.39628310693233,
+     "reference": {
+      "phase": 2.42476720599978,
+      "amplitude_ft": 1.7899409369990058,
+      "residual_ft": 0.2876705587031263
+     },
+     "measured": {
+      "phase": 2.387701553300565,
+      "amplitude_ft": 1.5819019352675117,
+      "residual_ft": 0.24120255772460877
+     },
+     "m2_amplitude_ratio": 0.8837732589767515,
+     "offset_ft": 1.7575638900911061,
+     "demeaned_rmse_ft": 0.3016070169308159
+    },
+    "river_side": {
+     "n": 1325,
+     "minutes": -32.24968037779258,
+     "reference": {
+      "phase": -3.093993071606134,
+      "amplitude_ft": 1.7844171020630486,
+      "residual_ft": 0.3209265044914097
+     },
+     "measured": {
+      "phase": 2.9172908535493893,
+      "amplitude_ft": 1.4689889534639495,
+      "residual_ft": 0.31436912148477597
+     },
+     "m2_amplitude_ratio": 0.8232318283464007,
+     "offset_ft": 0.32236058873590434,
+     "demeaned_rmse_ft": 0.5383355428393578
+    },
+    "marsh_side": {
+     "n": 1325,
+     "minutes": -37.582783490322576,
+     "reference": {
+      "phase": -3.093993071606134,
+      "amplitude_ft": 1.7844171020630486,
+      "residual_ft": 0.3209265044914097
+     },
+     "measured": {
+      "phase": 2.87232674569509,
+      "amplitude_ft": 1.8431993129930453,
+      "residual_ft": 0.4370107516779751
+     },
+     "m2_amplitude_ratio": 1.0329419679188436,
+     "offset_ft": 0.4818074750864282,
+     "demeaned_rmse_ft": 0.6499316635096913
+    }
+   },
+   "segments": {
+    "MRZ_amorco": {
+     "n": 550,
+     "observed_min": 5.847377972750699,
+     "simulated_min": 0.0,
+     "added_miss_min": -5.847377972750699,
+     "observed_ratio": 0.9805802383415043,
+     "simulated_ratio": 1.0,
+     "relative_ratio": 1.0198043575621523
+    },
+    "MRZ_port": {
+     "n": 547,
+     "observed_min": 31.60520746223002,
+     "simulated_min": 30.11411769423345,
+     "added_miss_min": -1.49108976799657,
+     "observed_ratio": 0.8990882439457593,
+     "simulated_ratio": 0.8320686744392335,
+     "relative_ratio": 0.9254582962708954
+    },
+    "amorco_port": {
+     "n": 548,
+     "observed_min": 25.730751094544036,
+     "simulated_min": 30.1150721499468,
+     "added_miss_min": 4.384321055402765,
+     "observed_ratio": 0.9168982976072405,
+     "simulated_ratio": 0.8319977775913827,
+     "relative_ratio": 0.9074046486536007
+    },
+    "port_CSE": {
+     "n": 547,
+     "observed_min": 52.78293910701032,
+     "simulated_min": 49.241143820885206,
+     "added_miss_min": -3.541795286125115,
+     "observed_ratio": 0.7869452390823947,
+     "simulated_ratio": 0.8879151371081092,
+     "relative_ratio": 1.1283061298438617
+    },
+    "PCT_CSE": {
+     "n": 547,
+     "observed_min": 52.78293910701032,
+     "simulated_min": 45.34971054650211,
+     "added_miss_min": -7.433228560508212,
+     "observed_ratio": 0.7869452390823947,
+     "simulated_ratio": 0.9067681306855128,
+     "relative_ratio": 1.152263315987318
+    },
+    "CSE_MSL": {
+     "n": 1322,
+     "observed_min": 16.426068058733833,
+     "simulated_min": -4.5427428724034495,
+     "added_miss_min": -20.968810931137284,
+     "observed_ratio": 1.2852052460917949,
+     "simulated_ratio": 1.0434808147682335,
+     "relative_ratio": 0.8119176434591862
+    },
+    "CSE_river_side": {
+     "n": 1322,
+     "observed_min": 16.426068058733833,
+     "simulated_min": -4.5651737103052135,
+     "added_miss_min": -20.991241769039046,
+     "observed_ratio": 1.2852052460917949,
+     "simulated_ratio": 1.0437441923857955,
+     "relative_ratio": 0.8121225738532714
+    },
+    "CSE_marsh_side": {
+     "n": 1322,
+     "observed_min": 16.426068058733833,
+     "simulated_min": -9.891188352499901,
+     "added_miss_min": -26.317256411233735,
+     "observed_ratio": 1.2852052460917949,
+     "simulated_ratio": 1.3098200948567984,
+     "relative_ratio": 1.0191524652111834
+    },
+    "MSL_NSL": {
+     "n": 1324,
+     "observed_min": -1.8674965262842766,
+     "simulated_min": -7.553750879873922,
+     "added_miss_min": -5.6862543535896455,
+     "observed_ratio": 1.0622126795572278,
+     "simulated_ratio": 1.298466074382793,
+     "relative_ratio": 1.2224162819483995
+    },
+    "CSE_NSL": {
+     "n": 1323,
+     "observed_min": 14.568187215367814,
+     "simulated_min": -12.106472778712966,
+     "added_miss_min": -26.67465999408078,
+     "observed_ratio": 1.3645874833651743,
+     "simulated_ratio": 1.3555054214041498,
+     "relative_ratio": 0.9933444633841815
+    },
+    "CSE_ANH": {
+     "n": 1316,
+     "observed_min": 15.738213039929313,
+     "simulated_min": 22.42319717797077,
+     "added_miss_min": 6.684984138041457,
+     "observed_ratio": 0.9724867508644733,
+     "simulated_ratio": 0.8747385206009742,
+     "relative_ratio": 0.8994863115856255
+    },
+    "CSE_RVB": {
+     "n": 1323,
+     "observed_min": 64.71283557831218,
+     "simulated_min": 71.95051916183151,
+     "added_miss_min": 7.237683583519328,
+     "observed_ratio": 0.8470718433128583,
+     "simulated_ratio": 0.8693617477794766,
+     "relative_ratio": 1.026314066088472
+    },
+    "MRZ_CSE": {
+     "n": 1322,
+     "observed_min": 84.29600969583758,
+     "simulated_min": 79.39468355312981,
+     "added_miss_min": -4.901326142707774,
+     "observed_ratio": 0.7087061261237048,
+     "simulated_ratio": 0.7377900240267052,
+     "relative_ratio": 1.0410380224340319
+    },
+    "MRZ_NSL": {
+     "n": 1324,
+     "observed_min": 98.88131363954035,
+     "simulated_min": 67.32043442654737,
+     "added_miss_min": -31.560879212992987,
+     "observed_ratio": 0.9674501304503057,
+     "simulated_ratio": 1.000173946848743,
+     "relative_ratio": 1.03382480953639
+    }
+   }
+  }
+ }
+}

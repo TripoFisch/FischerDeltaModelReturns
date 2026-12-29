@@ -1,0 +1,152 @@
+{
+  "id": "montezuma-station-recheck-20261229",
+  "title": "Do the gate comparisons change on the verified gauge clock?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The corrected station clock cuts the apparent flow error substantially. The logged gate mode helps more than the old test indicated, yet fails the wider salt checks.",
+  "results": [
+    "Holding model water fixed, the mean National Steel flow RMSE across six starts fell from 100.89 to 78.52 m³/s after clock verification. For retrospective mode it fell from 95.16 to 68.48. All seven candidate schedules still miss at least one acceptance check.",
+    "The supervised August 2018 diversion, reported at 196 million m³, measures 192.9–193.3 million m³ in the shifted CSV sensitivity. The two 2026 gate-state contrasts give +41.8 and +27.8 m³/s against the open reference. The slope test alone remains inconclusive.",
+    "Roaring River’s de-meaned water-level RMSE on the original bank fell from 0.750 to 0.385 feet. The other bank gave 0.447 feet on the corrected clock. Neither the model clock nor the computational water was edited."
+  ],
+  "physics": "The seasonal CSV mismatch biased tidal timing, stage and flow in the original diagnostic. The sign of marsh inflow and the broader decision survive independent checks. The operating ledger’s own clock is still ambiguous.",
+  "prediction": "This is a correction to the historical verification record. Simulated concentration, held observations, the original model ingest and forecast inputs stayed unchanged.",
+  "decision": "Use the corrected station clock for further water comparisons and report the original findings alongside it. Keep the operating-log interpretations separate and hold current deployment.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The first measurements were retained. Rechecked all seven gate schedules without rerunning model water or changing input times."
+    }
+  ],
+  "question": "The summer CSV observation labels differed from JSON by an hour. Which apparent stage or flow gains survive comparison to the right observation times?",
+  "method": [
+    "Repeat the station-only comparisons on common UTC instants using verified JSON timestamps. Recheck sign tests and both clock assumptions for the separate gate workbook. Preserve original results and leave all solver and EC times intact."
+  ],
+  "measured": [
+    "Use the same quality thresholds and report changed support, gate flow, stage and monitor comparisons. Include both active and open dates and every previous veto."
+  ],
+  "limitations": [
+    "Current public observations are revised historical series. A corrected research comparator does not imply that the deployed JSON ingestion was wrong."
+  ],
+  "reproduction": [
+    "Retrieve the exact JSON records with fetch_exact.py. Run recheck.py prepare, the original gate schedules and recheck.py replay before the sensor alternatives."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/station-recheck-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Source comparison",
+      "path": "tools/validation/bay_montezuma_20261229/cdec-clock-plan.md"
+    },
+    {
+      "label": "Flow protocol",
+      "path": "tools/validation/bay_montezuma_20261229/gate-replay-plan.md"
+    },
+    {
+      "label": "Sensor protocol",
+      "path": "tools/validation/bay_montezuma_20261229/gate-sensors-plan.md"
+    },
+    {
+      "label": "Original position test",
+      "path": "tools/validation/bay_montezuma_20261229/gate-bank-plan.md"
+    },
+    {
+      "label": "Operating sources",
+      "path": "tools/validation/bay_montezuma_20261229/operations.md"
+    },
+    {
+      "label": "Replay guide",
+      "path": "tools/validation/bay_montezuma_20261229/replay-guide.md"
+    },
+    {
+      "label": "Control schedule",
+      "path": "tools/validation/bay_montezuma_20261229/marsh.py"
+    },
+    {
+      "label": "Run solver and sample",
+      "path": "tools/validation/bay_montezuma_20261229/gate_cases.py"
+    },
+    {
+      "label": "Score and compare",
+      "path": "tools/validation/bay_montezuma_20261229/gate_scores.py"
+    },
+    {
+      "label": "Additional observations",
+      "path": "tools/validation/bay_montezuma_20261229/followup.py"
+    },
+    {
+      "label": "CSV clock finding",
+      "path": "tools/validation/bay_montezuma_20261229/clocks.md"
+    },
+    {
+      "label": "Audit replacement scores",
+      "path": "tools/validation/bay_montezuma_20261229/recheck.py"
+    },
+    {
+      "label": "Verified water scores",
+      "path": "tools/validation/bay_montezuma_20261229/checked-water.json"
+    },
+    {
+      "label": "Verified screens",
+      "path": "tools/validation/bay_montezuma_20261229/checked-verdicts.json"
+    },
+    {
+      "label": "Original comparison",
+      "path": "tools/validation/bay_montezuma_20261229/replay-water.json"
+    },
+    {
+      "label": "Original screens and benchmark",
+      "path": "tools/validation/bay_montezuma_20261229/replay-summary.json"
+    },
+    {
+      "label": "Initial bank comparison",
+      "path": "tools/validation/bay_montezuma_20261229/side-summary.json"
+    },
+    {
+      "label": "Initial metrics",
+      "path": "tools/validation/bay_montezuma_20261229/side-metrics.json"
+    },
+    {
+      "label": "Verified bank comparison",
+      "path": "tools/validation/bay_montezuma_20261229/checked-side-summary.json"
+    },
+    {
+      "label": "Verified metrics",
+      "path": "tools/validation/bay_montezuma_20261229/checked-side-metrics.json"
+    },
+    {
+      "label": "Exact observation retrieval",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_exact.py"
+    },
+    {
+      "label": "Checked observations and directions",
+      "path": "tools/validation/bay_montezuma_20261229/checked-source.json"
+    },
+    {
+      "label": "Older sign contrast",
+      "path": "tools/validation/bay_montezuma_20261229/orientation.json"
+    }
+  ]
+}

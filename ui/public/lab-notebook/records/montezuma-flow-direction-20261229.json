@@ -23,6 +23,10 @@
     {
       "date": "2026-12-29",
       "note": "Accepted the sign convention for the paired comparison. No model parameter was adjusted."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Subsequent source-label verification showed a summer clock difference in the new CSV station comparisons. The station recheck preserves this original record and verifies the updated observations. The operating workbook has a separate clock ambiguity."
     }
   ],
   "question": "Can a published 2018 diversion volume and two tidal-operation intervals in 2026 identify the observed flow sign after the pressure test failed?",
@@ -33,7 +37,8 @@
     "Require consistency across both clocks, 95% coverage, agreement within 20% of published 2018 volume and both 2026 contrasts above 10 m³/s in the same direction."
   ],
   "limitations": [
-    "The historical study and CDEC can use different revisions of the same instrument. Lower freshwater input during autumn can also influence residual flow."
+    "The historical study and CDEC can use different revisions of the same instrument. Lower freshwater input during autumn can also influence residual flow.",
+    "Use the companion station recheck for corrected summer stage and discharge comparisons. The original sign decision still holds."
   ],
   "reproduction": [
     "See the frozen historical volume plan and the earlier station quality rules."
@@ -94,6 +99,14 @@
     {
       "label": "Volume calculation",
       "path": "tools/validation/bay_montezuma_20261229/gate_direction.py"
+    },
+    {
+      "label": "Observation clock cross-check",
+      "path": "tools/validation/bay_montezuma_20261229/clocks.md"
+    },
+    {
+      "label": "Corrected station evidence",
+      "path": "tools/validation/bay_montezuma_20261229/checked-source.json"
     }
   ]
 }

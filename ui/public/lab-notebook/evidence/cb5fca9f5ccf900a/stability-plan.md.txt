@@ -1,0 +1,11 @@
+# How dependent are the independent results on overlapping weather events?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+Successive 14-day forecasts share target days. An apparent gain may depend on the first day chosen to evaluate a sequence of independent starts.
+
+For both primary methods on 2024 and 2026, re-evaluate every offset for nonoverlapping starts exactly 14 days apart. Show the change in RMSE against hold, daily mean and seasonal controls across offsets by reach and year. Also report whether the primary reduced error at individual gauges at each lead across all matched cases. Recompute on complete days and under the time and measurement stresses from the point study.
+
+Report the number of offsets with an improvement and unsupported offsets. Require all 14 offsets and all complete-day panels to improve RMSE before a robustness claim. These are sensitivity tests rather than significance estimates. Use the unchanged measurements, three controls and every check from the 2023 development plan. Record the candidate, training years, input identities and script hashes before first retrieval of these challenge targets. Replay both new years without recalibration, selection or altered gates. Keep every exploratory alternative visible. No promotion from a secondary result or from averages that fail any year, river, season, day-14, station, offset or timing protection. Do not represent this as a fully independent weather record, as the same GEFS fields were already tested elsewhere.
+
+Sturgeon 2.1.3 research study on a new CDEC extraction for the upper Sacramento and Feather. Temperatures in degrees Celsius and discharge in cubic metres per second. Freeze historical 2021–22 fits. The 2023 calendar supports development. The 2024 and 2026 new station targets will be acquired and scored only after locking transfer scripts and choices. No 2025 or protected dates. Existing regional GEFS control forecasts and some short 2026 flow and transit records were already studied, so independence is limited to the new target comparisons. Archived measurement times, no proven receipt histories. No future releases or observations supplied to a forecast. No equivalent external water forecast. No operational changes.

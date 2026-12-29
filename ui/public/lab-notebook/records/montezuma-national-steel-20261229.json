@@ -23,6 +23,10 @@
     {
       "date": "2026-12-29",
       "note": "Kept the failed October threshold. Registered the historical diversion check without choosing a sign from modeled discharge."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Subsequent source-label verification showed a summer clock difference in the new CSV station comparisons. The station recheck preserves this original record and verifies the updated observations. The operating workbook has a separate clock ambiguity."
     }
   ],
   "question": "Can the water levels at Roaring River and National Steel establish how to compare the discharge directions without choosing the sign that fits our model?",
@@ -33,7 +37,8 @@
     "Use common quarter-hour observations with blank flags and valid native units. Require at least 500 paired samples in both periods and consistent direction before making a signed comparison."
   ],
   "limitations": [
-    "A slope between distant sites need not match the exact local slope. Velocity and flow from one instrument are not independent evidence."
+    "A slope between distant sites need not match the exact local slope. Velocity and flow from one instrument are not independent evidence.",
+    "Use the companion station recheck for corrected summer stage and discharge comparisons. The original sign decision still holds."
   ],
   "reproduction": [
     "Use recorded CSV hashes and gate audit clocks."
@@ -86,6 +91,14 @@
     {
       "label": "Direction checks",
       "path": "tools/validation/bay_montezuma_20261229/sign.json"
+    },
+    {
+      "label": "Observation clock cross-check",
+      "path": "tools/validation/bay_montezuma_20261229/clocks.md"
+    },
+    {
+      "label": "Corrected station evidence",
+      "path": "tools/validation/bay_montezuma_20261229/checked-source.json"
     }
   ]
 }

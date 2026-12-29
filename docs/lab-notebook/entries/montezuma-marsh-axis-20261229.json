@@ -1,0 +1,85 @@
+{
+  "id": "montezuma-marsh-axis-20261229",
+  "title": "How much of the Montezuma entrance is really a narrow channel?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The apparently missing kilometre at the east entrance is open river on the map. The surveyed narrow part measures 1.72 km, close to the model's 1.74 km.",
+  "results": [
+    "The first four narrow cuts began near 38.0710° N, 121.8651° W, about 1.05 km into the drawn route. This agrees with the bank turning into the slough in the aerial image. The full drawn route measures 2.77 km.",
+    "At +1 m the transects covered 87–98% of the seven modeled reach lengths. Their mean wetted areas were within 3% of the table along channels 511, 512 and 513, allowing for rounding. Inertia was also close. Adding a kilometre of narrow water would misrepresent the entrance.",
+    "Farther west, mean surface width was 17% smaller than the model in 516 and 6% smaller in 517. The corresponding geometric resistance estimates were about 12% and 7% lower despite comparable cross-sectional area. Bank storage and momentum need separate checks.",
+    "The two historical packages had identical named cross-section fields. The initial bytewise check included memory padding and failed. Hashing each named numerical field removed that artifact."
+  ],
+  "physics": "The direct route past the eastern gates looks close in surveyed mean area and length. Uniformly slowing the tide there is poorly supported. Missing off-channel storage or bends on the longer western path are independent hypotheses.",
+  "prediction": "This topographic evidence does not establish tidal or salt forecast improvement.",
+  "decision": "Leave entrance length and observation coordinates in place. Test connected western storage and the effect of channel bends separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Finished the independent seven-reach survey. Excluded disconnected cuts and checked three stage levels."
+    }
+  ],
+  "question": "Could a broad river crossing masquerade as a missing kilometre of slough in the mapped geometry?",
+  "method": [
+    "Inspect the 2022 aerial photograph and independently intersect bed elevations along seven East-to-West marsh reaches. Compare each supported section with the historical cross-section table at three water levels."
+  ],
+  "measured": [
+    "Measure width, area, storage width, inertia and Manning resistance geometry. Require enough supported length and stable signs under trimming and exclusion of the narrowest cut."
+  ],
+  "limitations": [
+    "The bed grid can smooth small channels or omit modern changes. Aerial water color cannot measure depth or roughness. This check entails no live model change."
+  ],
+  "reproduction": [
+    "Run marsh_axis.py tables, marsh_axis.py cut, then marsh_axis.py summarize. The two archived packages share identical numerical section fields."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/marsh-axis-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Gate geometry record",
+      "path": "tools/validation/bay_montezuma_20261229/gate-map.json"
+    },
+    {
+      "label": "Original terrain procedure",
+      "path": "tools/validation/bay_montezuma_20261229/gate_map.py"
+    },
+    {
+      "label": "Survey calculations",
+      "path": "tools/validation/bay_montezuma_20261229/marsh_axis.py"
+    },
+    {
+      "label": "Terrain cuts and aerial source",
+      "path": "tools/validation/bay_montezuma_20261229/marsh-transects.json"
+    },
+    {
+      "label": "Original hydraulic sections",
+      "path": "tools/validation/bay_montezuma_20261229/marsh-hydraulic-tables.json"
+    },
+    {
+      "label": "Sensitivity across stages",
+      "path": "tools/validation/bay_montezuma_20261229/marsh-sections.json"
+    }
+  ]
+}

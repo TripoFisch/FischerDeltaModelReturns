@@ -38,6 +38,8 @@ Withhold direction under the slope test. Try an independently published diversio
 
 A slope between distant sites need not match the exact local slope. Velocity and flow from one instrument are not independent evidence.
 
+Use the companion station recheck for corrected summer stage and discharge comparisons. The original sign decision still holds.
+
 ## Reproduction
 
 Use recorded CSV hashes and gate audit clocks.
@@ -46,5 +48,6 @@ Use recorded CSV hashes and gate audit clocks.
 
 - 2026-12-29 · Registered before inspecting the new numerical results.
 - 2026-12-29 · Kept the failed October threshold. Registered the historical diversion check without choosing a sign from modeled discharge.
+- 2026-12-29 · Subsequent source-label verification showed a summer clock difference in the new CSV station comparisons. The station recheck preserves this original record and verifies the updated observations. The operating workbook has a separate clock ambiguity.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/montezuma-national-steel-20261229.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/montezuma-national-steel-20261229.json)

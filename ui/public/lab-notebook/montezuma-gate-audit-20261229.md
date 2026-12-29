@@ -40,6 +40,8 @@ Use both clock conversions to test measured operations and keep post-issue break
 
 The workbook dates motivated the study. They carry no explicit time zone or delivery receipts. The initial two-thirds fraction may represent effective capacity. Do not infer that exactly two physical gates were functioning from that alone.
 
+Use the companion station recheck for corrected summer stage and discharge comparisons. The original sign decision still holds.
+
 ## Reproduction
 
 Follow the linked operations guide with the six previous cases. Check the mutable public sources against the workbook and station hashes. The simulated gate schedules require private input archives.
@@ -48,5 +50,6 @@ Follow the linked operations guide with the six previous cases. Check the mutabl
 
 - 2026-12-29 · Registered before inspecting the new numerical results.
 - 2026-12-29 · Confirmed the differential in the historical gate inputs and registered separate hydraulic, observation-location and orientation checks.
+- 2026-12-29 · Subsequent source-label verification showed a summer clock difference in the new CSV station comparisons. The station recheck preserves this original record and verifies the updated observations. The operating workbook has a separate clock ambiguity.
 
 [Evidence and original files](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-audit-20261229.html#evidence) · [Record](https://tripofisch.com/sturgeon/lab-notebook/records/montezuma-gate-audit-20261229.json)

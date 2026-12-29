@@ -1,0 +1,128 @@
+{
+  "id": "montezuma-gate-bank-20261229",
+  "title": "Is the Roaring River sample on the same side of the gates as the model?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Sampling conductivity on the marsh side of the gates helped slightly, but that side’s water level matched the gauge worse when the gates closed. Leave the operational gauge unchanged.",
+  "results": [
+    "Across six starts the opposite point reduced Roaring River conductivity RMSE from 1,283 to 1,276 µS/cm. With both gate mode and available openings reconstructed the corresponding reduction was 1,246 to 1,228 µS/cm.",
+    "The corrected de-meaned water-level error grew from 0.385 to 0.447 feet. In the tidal August and November 2 windows during simulated closure the error grew from 0.367 to 0.560 feet. Quarter-hour change error grew from 0.087 to 0.109 feet. The full logged reconstruction also worsened both closed-gate comparisons.",
+    "With gates open in the October 3 reference window the difference was small, from 0.276 to 0.265 feet. Correcting the comparison clock kept the overall result mixed."
+  ],
+  "physics": "The historical field description supports a downstream location. A sensor near a closed gate may measure a different side, structure or local pressure from the mixed channel. The water-level evidence does not resolve which intake the modern record represents.",
+  "prediction": "Only the sampled value changed. No independent forecast benefit has been demonstrated.",
+  "decision": "Retain the present public sample. Continue checking where and how the gauge reads, including the unblended downstream-cell test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Compared the same model trajectories on both sides and preserved both observation-clock interpretations."
+    }
+  ],
+  "question": "A station on one side of a gate can sample different salt from the other side. Does independent stage evidence support changing the observation location?",
+  "method": [
+    "Use the aerial view and dashboard coordinates to fix symmetric sampling distances on either side of the structure. Compare stage changes and conductivity against the original and retrospective simulations."
+  ],
+  "measured": [
+    "Compare de-meaned and first-difference stage errors at the gauge, with the open case as a negative control. Keep the original location in the full Delta benchmark."
+  ],
+  "limitations": [
+    "The gauge mast does not identify its intake. Prior issue history and physical quantities must not be edited for a better test score."
+  ],
+  "reproduction": [
+    "Run the original gate schedules, then followup.py sides and recheck.py replay. See the replay guide and source-label check."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/gate-bank-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Paired schedule plan",
+      "path": "tools/validation/bay_montezuma_20261229/gate-replay-plan.md"
+    },
+    {
+      "label": "Replay guide",
+      "path": "tools/validation/bay_montezuma_20261229/replay-guide.md"
+    },
+    {
+      "label": "Control schedule",
+      "path": "tools/validation/bay_montezuma_20261229/marsh.py"
+    },
+    {
+      "label": "Run solver and sample",
+      "path": "tools/validation/bay_montezuma_20261229/gate_cases.py"
+    },
+    {
+      "label": "Score and compare",
+      "path": "tools/validation/bay_montezuma_20261229/gate_scores.py"
+    },
+    {
+      "label": "Additional observations",
+      "path": "tools/validation/bay_montezuma_20261229/followup.py"
+    },
+    {
+      "label": "CSV clock finding",
+      "path": "tools/validation/bay_montezuma_20261229/clocks.md"
+    },
+    {
+      "label": "Audit replacement scores",
+      "path": "tools/validation/bay_montezuma_20261229/recheck.py"
+    },
+    {
+      "label": "Verified water scores",
+      "path": "tools/validation/bay_montezuma_20261229/checked-water.json"
+    },
+    {
+      "label": "Verified screens",
+      "path": "tools/validation/bay_montezuma_20261229/checked-verdicts.json"
+    },
+    {
+      "label": "Original comparison",
+      "path": "tools/validation/bay_montezuma_20261229/replay-water.json"
+    },
+    {
+      "label": "Original screens and benchmark",
+      "path": "tools/validation/bay_montezuma_20261229/replay-summary.json"
+    },
+    {
+      "label": "Initial bank comparison",
+      "path": "tools/validation/bay_montezuma_20261229/side-summary.json"
+    },
+    {
+      "label": "Initial metrics",
+      "path": "tools/validation/bay_montezuma_20261229/side-metrics.json"
+    },
+    {
+      "label": "Verified bank comparison",
+      "path": "tools/validation/bay_montezuma_20261229/checked-side-summary.json"
+    },
+    {
+      "label": "Verified metrics",
+      "path": "tools/validation/bay_montezuma_20261229/checked-side-metrics.json"
+    },
+    {
+      "label": "Independent geometry",
+      "path": "tools/validation/bay_montezuma_20261229/gate-map.json"
+    }
+  ]
+}

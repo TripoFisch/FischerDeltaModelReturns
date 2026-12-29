@@ -145,6 +145,6 @@ if __name__=="__main__":
                 if c!="aug19":
                     gs.ALIASES[c].update(planned=gs.actual(c,"hold"),plannedpac=gs.actual(c,"hold"))
             with patch.object(np,"load",verified_load):
-                gs.report(["hold","planned","plannedpac"],"planned")
+                gs.report(["issuegate","planned","plannedpac"],"planned")
         else:
             raise ValueError(sys.argv[1])

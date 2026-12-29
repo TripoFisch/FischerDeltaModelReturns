@@ -1,0 +1,116 @@
+{
+  "id": "thermal-source-response-20261229",
+  "title": "How much of the earlier Delta weather signal reaches the upper rivers?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The earlier air signal did not compensate for a cold inlet. In the Sacramento summer the direct trial missed by 1.79°C against 0.60°C holding the daily water mean.",
+  "question": "The same archived regional air predictions might help an upstream forecast but the water can be controlled by reservoirs rather than air.",
+  "method": [
+    "Fit a daily water-anomaly balance from earlier CDEC water and the earlier three-phase air proxy. Enforce nonnegative retention and atmospheric weight with sum at most one. Test the raw fourteen-day issued air departure, the trailing three-day average from day six and a 50% blend of smoothed and seasonal water, tapering the smoothed increment by the daily heat retention to the forecast lead. No future water observations."
+  ],
+  "measured": [
+    "Identical days for each comparison, at least 18 valid measurements in each daily mean, issue at 08 UTC on each of the 22 May 26 to June 16 and 142 July 1 to November 19 dates in the designated year. Score absolute and root mean squared errors against measurements. Require lower overall and second-week MAE and RMSE, no increase in day-14 RMSE or whole 90th percentile absolute error, no station RMSE more than 5% worse in any river or season against all primary controls. No deterioration under a 0.3°C temperature offset or a 5% flow offset. Retain all reported measurements inside physical limits. Missing data and event days remain visible. Do not replace a model on exploratory evidence. Primary controls are the last raw reading no more than two hours old, the latest measured daily mean, and an annual plus semiannual normal from the two fitting periods with the local daily anomaly relaxed by its clipped lag-one coefficient. Require the latest daily mean with at least 18 readings. Stress the launch histories, leave targets and fits unchanged and apply the same rules to the altered controls. Fit only on measured 2021–22 warm seasons. Use the matched 2023 calendars only at this step."
+  ],
+  "results": [
+    "For temperature in °C, pooled RMSE on 17,835 days was 1.531 (direct), 1.529 (smooth), 1.445 (fading). Holding the last reading gave 1.013 and holding the last day gave 0.971.",
+    "Complete panels passed out of four were 0 (direct), 0 (smooth), 0 (fading)."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research study on a new CDEC extraction for the upper Sacramento and Feather. Temperatures in degrees Celsius and discharge in cubic metres per second. Freeze historical 2021–22 fits. The 2023 calendar supports development. The 2024 and 2026 new station targets will be acquired and scored only after locking transfer scripts and choices. No 2025 or protected dates. Existing regional GEFS control forecasts and some short 2026 flow and transit records were already studied, so independence is limited to the new target comparisons. Archived measurement times, no proven receipt histories. No future releases or observations supplied to a forecast. No equivalent external water forecast. No operational changes.",
+    "All tests use overlapping retrospective issues. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_upper.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The air proxy used for the Delta is distant from these headwater stations. A dry-year seasonal water level can overwhelm a useful weather signal.",
+  "prediction": "At least one river, season, lead or gauge failed a required comparison.",
+  "decision": "Retain this result in the comparison, without changing the forecasting model.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_source_20261229/response-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Earlier Delta temperature comparison",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "air-history.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-history.json"
+    },
+    {
+      "label": "air-weights.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-weights.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/dynamic_source.py",
+      "label": "dynamic_source.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/forcing_source.py",
+      "label": "forcing_source.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/fit_source.py",
+      "label": "fit_source.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/score_source.py",
+      "label": "score_source.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/source-fits.json",
+      "label": "source-fits.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/trials.md",
+      "label": "trials.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/summary-2023.json",
+      "label": "summary-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/scores-2023.json",
+      "label": "scores-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_source_20261229/verify_upper.py",
+      "label": "Receipt verification"
+    }
+  ]
+}
