@@ -1,0 +1,2874 @@
+{
+ "reference": {
+  "level": {
+   "branch_n": 0.009,
+   "loss": 0.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 240.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14296771657866145,
+   "maximum_m": 0.18207643933605724,
+   "lowest_transient_outflow": -0.04507861113003084,
+   "tail_share_range": 1.1308172176427433e-09,
+   "tail_stage_range": 2.1273427464052475e-11,
+   "tail_closure": 2.755373706975206e-11,
+   "branch_fraction": 1.9799698064887445,
+   "main_fraction": -0.9799698064611908,
+   "reverse": true,
+   "test": {
+    "physical": false,
+    "target": 0.409,
+    "predicted": 1.9799698064887445,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 157.09698064887445,
+    "relative_pct": 384.1001971855121,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 6.881247531631218,
+    "stage_rmse_mm": 10.38280583232187,
+    "modeled_trough_mm": 145.4054458819231,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1551951225316312,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 6.881247531631218,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1552035195240694,
+      "measured_m": 0.156934395,
+      "error_mm": -1.7308754759305933,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15542690961676547,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.19746461676545257,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15296371567163886,
+      "measured_m": 0.141104285,
+      "error_mm": 11.85943067163886,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15172251582105364,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.347445821053658,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.15023711667605144,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.596696676051486,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14756505831323338,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 10.141208313233369,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.1454054458819231,
+      "measured_m": 0.140470495,
+      "error_mm": 4.934950881923111,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "deflection": {
+   "branch_n": 0.033935550333483694,
+   "loss": 1.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 1.5084551965015714e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18219707445536454,
+   "lowest_transient_outflow": -0.002171051711223412,
+   "tail_share_range": 6.440854140032926e-07,
+   "tail_stage_range": 5.2112875847942774e-08,
+   "tail_closure": 2.479548504297213e-07,
+   "branch_fraction": 0.8959225023579529,
+   "main_fraction": 0.10407724968719667,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.8959225023579529,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 48.69225023579529,
+    "relative_pct": 119.05195656673668,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.5655047756978675,
+    "stage_rmse_mm": 10.324228535517895,
+    "modeled_trough_mm": 145.0525604959682,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15587937977569785,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.5655047756978675,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1556734085694532,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2609864305468121,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15567127438758718,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.4418293875871615,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15315010929639933,
+      "measured_m": 0.141104285,
+      "error_mm": 12.045824296399331,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15166563479804843,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.29056479804844,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14996101201136383,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.320592011363876,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14711477454457803,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.690924544578012,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.1450525604959682,
+      "measured_m": 0.140470495,
+      "error_mm": 4.582065495968207,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "jet": {
+   "branch_n": 0.04333663934819796,
+   "loss": 1.678524279304514,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18227680822070982,
+   "lowest_transient_outflow": -0.002170768473310602,
+   "tail_share_range": 2.0278140488994012e-07,
+   "tail_stage_range": 2.8770185317439356e-08,
+   "tail_closure": 7.54555654625122e-08,
+   "branch_fraction": 0.722462268036322,
+   "main_fraction": 0.2775376565081126,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.722462268036322,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 31.3462268036322,
+    "relative_pct": 76.64114132917408,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.605557113752603,
+    "stage_rmse_mm": 10.330313702717692,
+    "modeled_trough_mm": 145.0457419860588,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1559194321137526,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.605557113752603,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15570097969304575,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2334153069542553,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.1556856497670409,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.45620476704089086,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15316817803220556,
+      "measured_m": 0.141104285,
+      "error_mm": 12.063893032205563,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15167348820372428,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.298418203724296,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14996000220659017,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.319582206590216,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14710650681730222,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.68265681730221,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.1450457419860588,
+      "measured_m": 0.140470495,
+      "error_mm": 4.575246986058795,
+      "beyond_scatter": true
+     }
+    }
+   }
+  }
+ },
+ "fine": {
+  "level": {
+   "branch_n": 0.009,
+   "loss": 0.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    81,
+    40,
+    56
+   ],
+   "dt": 0.025,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 240.0,
+   "nsteps": {
+    "1": 9600
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14278161104929138,
+   "maximum_m": 0.18231785937989914,
+   "lowest_transient_outflow": -0.04507879237561945,
+   "tail_share_range": 1.1365808294527824e-09,
+   "tail_stage_range": 2.606598270560312e-11,
+   "tail_closure": 3.370459467078035e-11,
+   "branch_fraction": 1.9799737465890985,
+   "main_fraction": -0.9799737465553939,
+   "reverse": true,
+   "test": {
+    "physical": false,
+    "target": 0.409,
+    "predicted": 1.9799737465890985,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 157.09737465890984,
+    "relative_pct": 384.10116053523194,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 6.881242276277899,
+    "stage_rmse_mm": 10.38310612040614,
+    "modeled_trough_mm": 145.40702210919684,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15519511727627788,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 6.881242276277899,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15520351701738003,
+      "measured_m": 0.156934395,
+      "error_mm": -1.7308779826199772,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15542690824591857,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.19746324591854436,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1529641527702771,
+      "measured_m": 0.141104285,
+      "error_mm": 11.859867770277116,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15172277981953597,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.347709819535982,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.15023761767244936,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.59719767244941,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14756502061424875,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 10.14117061424874,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14540702210919684,
+      "measured_m": 0.140470495,
+      "error_mm": 4.936527109196842,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "deflection": {
+   "branch_n": 0.033935550333483694,
+   "loss": 1.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    81,
+    40,
+    56
+   ],
+   "dt": 0.025,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.1824380111121075,
+   "lowest_transient_outflow": -0.0023180549074882676,
+   "tail_share_range": 9.363087264402381e-07,
+   "tail_stage_range": 6.81423916182311e-08,
+   "tail_closure": 3.012774933974782e-07,
+   "branch_fraction": 0.8959251401480864,
+   "main_fraction": 0.10407455857442016,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.8959251401480864,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 48.692514014808644,
+    "relative_pct": 119.05260150319963,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.565505722168214,
+    "stage_rmse_mm": 10.324366412585567,
+    "modeled_trough_mm": 145.05294337741205,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1558793807221682,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.565505722168214,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15567340875378247,
+      "measured_m": 0.156934395,
+      "error_mm": -1.260986246217538,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15567127451787566,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.44182951787563596,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15315038017183963,
+      "measured_m": 0.141104285,
+      "error_mm": 12.046095171839632,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15166578806909434,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.290718069094353,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14996125866215929,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.32083866215933,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.1471147677803208,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.690917780320774,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14505294337741204,
+      "measured_m": 0.140470495,
+      "error_mm": 4.582448377412035,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "jet": {
+   "branch_n": 0.04333663934819796,
+   "loss": 1.678524279304514,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    81,
+    40,
+    56
+   ],
+   "dt": 0.025,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18251890123478903,
+   "lowest_transient_outflow": -0.0023177284970626283,
+   "tail_share_range": 2.9171377624592765e-07,
+   "tail_stage_range": 3.52250707214008e-08,
+   "tail_closure": 7.399789259121548e-08,
+   "branch_fraction": 0.7224644667588123,
+   "main_fraction": 0.27753545924329515,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.7224644667588123,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 31.34644667588123,
+    "relative_pct": 76.64167891413504,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.605557984862426,
+    "stage_rmse_mm": 10.33044494167431,
+    "modeled_trough_mm": 145.04609953846702,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1559194329848624,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.605557984862426,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1557009796606362,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2334153393638025,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15568564977561059,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.4562047756105636,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15316843843492656,
+      "measured_m": 0.141104285,
+      "error_mm": 12.064153434926562,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15167363469493716,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.29856469493718,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.1499602368538973,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.319816853897356,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.1471064999033151,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.682649903315077,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.145046099538467,
+      "measured_m": 0.140470495,
+      "error_mm": 4.5756045384670045,
+      "beyond_scatter": true
+     }
+    }
+   }
+  }
+ },
+ "smooth": {
+  "level": {
+   "branch_n": 0.008,
+   "loss": 0.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 240.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14293260128591864,
+   "maximum_m": 0.1820022046068549,
+   "lowest_transient_outflow": -0.0483190479479974,
+   "tail_share_range": 2.412722910349885e-09,
+   "tail_stage_range": 1.259655990626385e-10,
+   "tail_closure": 6.986462519620318e-10,
+   "branch_fraction": 2.050414084546529,
+   "main_fraction": -1.050414085245175,
+   "reverse": true,
+   "test": {
+    "physical": false,
+    "target": 0.409,
+    "predicted": 2.050414084546529,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 164.1414084546529,
+    "relative_pct": 401.3237370529411,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 6.884325459057789,
+    "stage_rmse_mm": 10.519302877138017,
+    "modeled_trough_mm": 145.58977266407578,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15519820045905777,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 6.884325459057789,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.155235344003717,
+      "measured_m": 0.156934395,
+      "error_mm": -1.699050996283008,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15544343580652495,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.2139908065249274,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1530967441388186,
+      "measured_m": 0.141104285,
+      "error_mm": 11.992459138818607,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15189909417960853,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.52402417960855,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.15045333125398153,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.812911253981571,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14780429772715964,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 10.380447727159625,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14558977266407577,
+      "measured_m": 0.140470495,
+      "error_mm": 5.1192776640757724,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "deflection": {
+   "branch_n": 0.03368414428832066,
+   "loss": 1.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18212189916337407,
+   "lowest_transient_outflow": -0.002171160862374662,
+   "tail_share_range": 7.242976709509463e-07,
+   "tail_stage_range": 5.89342670220816e-08,
+   "tail_closure": 2.8475044855369447e-07,
+   "branch_fraction": 0.901601321541298,
+   "main_fraction": 0.09839839370825343,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.901601321541298,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 49.260132154129806,
+    "relative_pct": 120.4404209147428,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.520875360604334,
+    "stage_rmse_mm": 10.319904223380208,
+    "modeled_trough_mm": 145.0527611793203,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15583475036060432,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.520875360604334,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1556720976413529,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2622973586471076,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15567059096347777,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.44114596347774593,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15314910986693864,
+      "measured_m": 0.141104285,
+      "error_mm": 12.044824866938642,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15166506805277416,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.289998052774173,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.1499608349959802,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.320414995980247,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14711496433933594,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.691114339335922,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.1450527611793203,
+      "measured_m": 0.140470495,
+      "error_mm": 4.58226617932031,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "jet": {
+   "branch_n": 0.04314005458962448,
+   "loss": 1.678524279304514,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.1822018388643606,
+   "lowest_transient_outflow": -0.002170877591570391,
+   "tail_share_range": 2.3068462451369953e-07,
+   "tail_stage_range": 3.2647677145059006e-08,
+   "tail_closure": 8.695368092226374e-08,
+   "branch_fraction": 0.7251402768161599,
+   "main_fraction": 0.2748596362301592,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.7251402768161599,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 31.61402768161599,
+    "relative_pct": 77.29591120199511,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.552385248570631,
+    "stage_rmse_mm": 10.321265927403394,
+    "modeled_trough_mm": 145.04415941915306,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15586626024857062,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.552385248570631,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.155693767162572,
+      "measured_m": 0.156934395,
+      "error_mm": -1.24062783742801,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15568188886802709,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.4524438680270637,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1531597808264739,
+      "measured_m": 0.141104285,
+      "error_mm": 12.055495826473916,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.1516663420513073,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.291272051307317,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.1499542926654164,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.31387266541645,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.1471031932587038,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.679343258703788,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14504415941915305,
+      "measured_m": 0.140470495,
+      "error_mm": 4.573664419153051,
+      "beyond_scatter": true
+     }
+    }
+   }
+  }
+ },
+ "rough": {
+  "level": {
+   "branch_n": 0.01,
+   "loss": 0.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 240.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14300296601242624,
+   "maximum_m": 0.18216061081971516,
+   "lowest_transient_outflow": -0.04184195973717222,
+   "tail_share_range": 1.0553207197006031e-09,
+   "tail_stage_range": 1.4168055617602704e-11,
+   "tail_closure": 7.425737802435606e-11,
+   "branch_fraction": 1.909607819926564,
+   "main_fraction": -0.9096078200008214,
+   "reverse": true,
+   "test": {
+    "physical": false,
+    "target": 0.409,
+    "predicted": 1.909607819926564,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 150.0607819926564,
+    "relative_pct": 366.8967774881575,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 6.90336648192641,
+    "stage_rmse_mm": 10.290885784531312,
+    "modeled_trough_mm": 145.28809884865896,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1552172414819264,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 6.90336648192641,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15518544976331647,
+      "measured_m": 0.156934395,
+      "error_mm": -1.7489452366835356,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15541752108697426,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.1880760869742426,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15287126686468971,
+      "measured_m": 0.141104285,
+      "error_mm": 11.766981864689718,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15159827743281346,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.22320743281347,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.15008574882617565,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.445328826175691,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14740381819303497,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.979968193034955,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14528809884865895,
+      "measured_m": 0.140470495,
+      "error_mm": 4.817603848658952,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "deflection": {
+   "branch_n": 0.03421434752317228,
+   "loss": 1.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.1822808987208475,
+   "lowest_transient_outflow": -0.002170929737562276,
+   "tail_share_range": 5.634909954199685e-07,
+   "tail_stage_range": 4.5422255207094864e-08,
+   "tail_closure": 2.1164489805158837e-07,
+   "branch_fraction": 0.8897163288777152,
+   "main_fraction": 0.11028345947738671,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.8897163288777152,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 48.07163288777153,
+    "relative_pct": 117.5345547378277,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.615708202004829,
+    "stage_rmse_mm": 10.329294295925742,
+    "modeled_trough_mm": 145.0524191810014,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1559295832020048,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.615708202004829,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1556751323593845,
+      "measured_m": 0.156934395,
+      "error_mm": -1.259262640615516,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15567217305695047,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.4427280569504477,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1531515553379165,
+      "measured_m": 0.141104285,
+      "error_mm": 12.0472703379165,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15166656332979894,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.291493329798957,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14996146039077402,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.32104039077406,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14711472360565125,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.690873605651241,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.1450524191810014,
+      "measured_m": 0.140470495,
+      "error_mm": 4.581924181001396,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "jet": {
+   "branch_n": 0.04355530174382655,
+   "loss": 1.678524279304514,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18236040323316122,
+   "lowest_transient_outflow": -0.0021706465364035666,
+   "tail_share_range": 1.7563554188804176e-07,
+   "tail_stage_range": 2.4981818280700452e-08,
+   "tail_closure": 6.438435407041254e-08,
+   "branch_fraction": 0.7195229761620814,
+   "main_fraction": 0.28047695945356454,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.7195229761620814,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 31.05229761620814,
+    "relative_pct": 75.92248805918862,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.665350276499283,
+    "stage_rmse_mm": 10.3406804704545,
+    "modeled_trough_mm": 145.04758846003213,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15597922527649927,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.665350276499283,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1557093421513263,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2250528486736911,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15569001059040197,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.46056559040194567,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15317792630405777,
+      "measured_m": 0.141104285,
+      "error_mm": 12.073641304057775,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15168179102709525,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.306721027095268,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14996664253731887,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.326222537318912,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14711036753086407,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.686517530864053,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14504758846003213,
+      "measured_m": 0.140470495,
+      "error_mm": 4.577093460032128,
+      "beyond_scatter": true
+     }
+    }
+   }
+  }
+ },
+ "center": {
+  "level": {
+   "branch_n": 0.009,
+   "loss": 0.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15616,
+    0.14334999999999998
+   ],
+   "status": "steady",
+   "elapsed": 240.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.1431963316107455,
+   "maximum_m": 0.18237726053229544,
+   "lowest_transient_outflow": -0.04572398138430956,
+   "tail_share_range": 5.514468881528956e-10,
+   "tail_stage_range": 2.504232932132311e-11,
+   "tail_closure": 8.287637243142854e-11,
+   "branch_fraction": 1.9939995948969966,
+   "main_fraction": -0.9939995948141203,
+   "reverse": true,
+   "test": {
+    "physical": false,
+    "target": 0.409,
+    "predicted": 1.9939995948969966,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 158.49995948969965,
+    "relative_pct": 387.53046329999916,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.354403990407543,
+    "stage_rmse_mm": 10.70303303054295,
+    "modeled_trough_mm": 145.68394596916485,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15566827899040753,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.354403990407543,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.155683839152731,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2505558472689915,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15591239345929653,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.6829484592965063,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15341037441840868,
+      "measured_m": 0.141104285,
+      "error_mm": 12.306089418408689,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15214930374952196,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.774233749521972,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.15063719054490973,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.996770544909777,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14790630204200506,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 10.482452042005042,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14568394596916484,
+      "measured_m": 0.140470495,
+      "error_mm": 5.21345096916484,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "deflection": {
+   "branch_n": 0.03395453848094752,
+   "loss": 1.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15616,
+    0.14334999999999998
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 1.5084551965015714e-16,
+   "minimum_m": 0.14334999999999998,
+   "maximum_m": 0.1824986377406382,
+   "lowest_transient_outflow": -0.0022285465228761288,
+   "tail_share_range": 6.425823593225743e-07,
+   "tail_stage_range": 5.2236829140017704e-08,
+   "tail_closure": 2.4778588170182303e-07,
+   "branch_fraction": 0.9076650695134022,
+   "main_fraction": 0.0923346827007161,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.9076650695134022,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 49.86650695134022,
+    "relative_pct": 121.92299988102744,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 8.052947876416278,
+    "stage_rmse_mm": 10.631043398110158,
+    "modeled_trough_mm": 145.29402986780747,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15636682287641626,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 8.052947876416278,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15616347638688646,
+      "measured_m": 0.156934395,
+      "error_mm": -0.7709186131135415,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15616181235265708,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.9323673526570597,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1535860740699328,
+      "measured_m": 0.141104285,
+      "error_mm": 12.481789069932802,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15206866986880394,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.69359986880395,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.15032483566518484,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.684415665184886,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.1474094975948486,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.985647594848574,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14529402986780746,
+      "measured_m": 0.140470495,
+      "error_mm": 4.823534867807455,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "jet": {
+   "branch_n": 0.04336159715028587,
+   "loss": 1.678524279304514,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.15616,
+    0.14334999999999998
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.14334999999999998,
+   "maximum_m": 0.1825801685834671,
+   "lowest_transient_outflow": -0.0022282470040353376,
+   "tail_share_range": 2.030004718767131e-07,
+   "tail_stage_range": 2.98288249100942e-08,
+   "tail_closure": 7.871914187163043e-08,
+   "branch_fraction": 0.7322307728022281,
+   "main_fraction": 0.26776914847863,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.7322307728022281,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 32.32307728022282,
+    "relative_pct": 79.02952880250078,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 8.090782189587253,
+    "stage_rmse_mm": 10.635401037188625,
+    "modeled_trough_mm": 145.28585613175807,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15640465718958724,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 8.090782189587253,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15618951841316664,
+      "measured_m": 0.156934395,
+      "error_mm": -0.7448765868333651,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15617539024225693,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.9459452422569126,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15360137242359076,
+      "measured_m": 0.141104285,
+      "error_mm": 12.497087423590763,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.1520736074761384,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.69853747613842,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.1503209329636543,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.680512963654358,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.1473989198897118,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.97506988971178,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14528585613175807,
+      "measured_m": 0.140470495,
+      "error_mm": 4.815361131758067,
+      "beyond_scatter": true
+     }
+    }
+   }
+  }
+ },
+ "equal_samples": {
+  "level": {
+   "branch_n": 0.009,
+   "loss": 0.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.155916,
+    0.143106
+   ],
+   "status": "steady",
+   "elapsed": 240.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.1429465700610803,
+   "maximum_m": 0.18217665898614957,
+   "lowest_transient_outflow": -0.04550865945249734,
+   "tail_share_range": 5.180262885318143e-10,
+   "tail_stage_range": 2.394481835032991e-11,
+   "tail_closure": 8.534484230438011e-11,
+   "branch_fraction": 1.9893186833658085,
+   "main_fraction": -0.9893186832804637,
+   "reverse": true,
+   "test": {
+    "physical": false,
+    "target": 0.409,
+    "predicted": 1.9893186833658085,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 158.03186833658086,
+    "relative_pct": 386.3859861530094,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.1155250153998315,
+    "stage_rmse_mm": 10.512370041944079,
+    "modeled_trough_mm": 145.44290271019486,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15542940001539982,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.1155250153998315,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15544259199501406,
+      "measured_m": 0.156934395,
+      "error_mm": -1.491803004985942,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15566982189241338,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.44037689241335776,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15317100134265005,
+      "measured_m": 0.141104285,
+      "error_mm": 12.066716342650052,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15191014621278906,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.535076212789075,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.1503981049462414,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.75768494624144,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.147666665655305,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 10.242815655304993,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14544290271019486,
+      "measured_m": 0.140470495,
+      "error_mm": 4.97240771019486,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "deflection": {
+   "branch_n": 0.033930151793233165,
+   "loss": 1.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.155916,
+    0.143106
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.143106,
+   "maximum_m": 0.1822993090679386,
+   "lowest_transient_outflow": -0.0022287449685473187,
+   "tail_share_range": 6.241179560939614e-07,
+   "tail_stage_range": 5.090531868257031e-08,
+   "tail_closure": 2.4659657849035455e-07,
+   "branch_fraction": 0.9060824811597712,
+   "main_fraction": 0.09391727224365032,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.9060824811597712,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 49.70824811597712,
+    "relative_pct": 121.53605896326924,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.810224802369342,
+    "stage_rmse_mm": 10.435147032773664,
+    "modeled_trough_mm": 145.05057664181834,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15612409980236933,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.810224802369342,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15591961267460105,
+      "measured_m": 0.156934395,
+      "error_mm": -1.0147823253989496,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15591788339275806,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.688438392758034,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1533428042499456,
+      "measured_m": 0.141104285,
+      "error_mm": 12.238519249945595,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15182559538199622,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.450525381996236,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.150081868038548,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.44144803854805,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14716640365912065,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.742553659120635,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14505057664181834,
+      "measured_m": 0.140470495,
+      "error_mm": 4.580081641818334,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "jet": {
+   "branch_n": 0.04332954349455757,
+   "loss": 1.678524279304514,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.046,
+   "prescribed_m": [
+    0.155916,
+    0.143106
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.016910393003143e-16,
+   "minimum_m": 0.143106,
+   "maximum_m": 0.18238061280371423,
+   "lowest_transient_outflow": -0.002228447951158741,
+   "tail_share_range": 1.9763128755734272e-07,
+   "tail_stage_range": 2.868694706781305e-08,
+   "tail_closure": 7.699295490048996e-08,
+   "branch_fraction": 0.7310094109490545,
+   "main_fraction": 0.2689905120579906,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.7310094109490545,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 32.20094109490545,
+    "relative_pct": 78.73090732250722,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.84845360662692,
+    "stage_rmse_mm": 10.43952675750835,
+    "modeled_trough_mm": 145.04242116893408,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1561623286066269,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.84845360662692,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15594592726717968,
+      "measured_m": 0.156934395,
+      "error_mm": -0.9884677328203251,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15593160344377083,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.7021584437708062,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15335838519009112,
+      "measured_m": 0.141104285,
+      "error_mm": 12.254100190091128,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15183075253008962,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.45568253008964,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.1500781184704371,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.437698470437134,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14715588809040597,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.73203809040596,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.1450424211689341,
+      "measured_m": 0.140470495,
+      "error_mm": 4.571926168934093,
+      "beyond_scatter": true
+     }
+    }
+   }
+  }
+ },
+ "lower": {
+  "level": {
+   "branch_n": 0.009,
+   "loss": 0.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.04462,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 240.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.11021690000324e-16,
+   "minimum_m": 0.14299887886198703,
+   "maximum_m": 0.18120818957439494,
+   "lowest_transient_outflow": -0.04637857685827433,
+   "tail_share_range": 1.2645906544150876e-09,
+   "tail_stage_range": 3.4941521898090855e-11,
+   "tail_closure": 4.732636504911625e-11,
+   "branch_fraction": 2.0394122998490114,
+   "main_fraction": -1.039412299801685,
+   "reverse": true,
+   "test": {
+    "physical": false,
+    "target": 0.409,
+    "predicted": 2.0394122998490114,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 163.04122998490115,
+    "relative_pct": 398.6338141440126,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 6.819496170869827,
+    "stage_rmse_mm": 10.353414780410503,
+    "modeled_trough_mm": 145.39074280770865,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1551333711708698,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 6.819496170869827,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1551710414356141,
+      "measured_m": 0.156934395,
+      "error_mm": -1.7633535643858944,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15541007139501806,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.18062639501803535,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15292082221269063,
+      "measured_m": 0.141104285,
+      "error_mm": 11.816537212690632,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15168293858727067,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.30786858727068,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.1502020128745415,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.561592874541535,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14753983404478213,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 10.115984044782117,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14539074280770864,
+      "measured_m": 0.140470495,
+      "error_mm": 4.9202478077086385,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "deflection": {
+   "branch_n": 0.033935550333483694,
+   "loss": 1.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.04462,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.11021690000324e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18132374017541159,
+   "lowest_transient_outflow": -0.0021776953263665734,
+   "tail_share_range": 8.919830263298678e-07,
+   "tail_stage_range": 6.935790794471153e-08,
+   "tail_closure": 3.088373133897093e-07,
+   "branch_fraction": 0.9235149415042447,
+   "main_fraction": 0.07648474965844188,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.9235149415042447,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 51.45149415042447,
+    "relative_pct": 125.7982742064168,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.54826185947452,
+    "stage_rmse_mm": 10.321309529683841,
+    "modeled_trough_mm": 145.05200851316118,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.1558621368594745,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.54826185947452,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15567121495333522,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2631800466647858,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.1556701308485579,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.44068584855788684,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1531474786389516,
+      "measured_m": 0.141104285,
+      "error_mm": 12.043193638951594,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15166335510414586,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.288285104145874,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14995915077811037,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.318730778110412,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.1471136520992541,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.689802099254074,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.1450520085131612,
+      "measured_m": 0.140470495,
+      "error_mm": 4.581513513161189,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "jet": {
+   "branch_n": 0.04333663934819796,
+   "loss": 1.678524279304514,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.04462,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 3.11021690000324e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18140197736993288,
+   "lowest_transient_outflow": -0.0021774127527593684,
+   "tail_share_range": 2.791775361998816e-07,
+   "tail_stage_range": 4.149832694144706e-08,
+   "tail_closure": 1.1340051708774723e-07,
+   "branch_fraction": 0.744513114844533,
+   "main_fraction": 0.25548677175494994,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.744513114844533,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 33.5513114844533,
+    "relative_pct": 82.03254641675623,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.581996688702464,
+    "stage_rmse_mm": 10.324171371546768,
+    "modeled_trough_mm": 145.04412487035023,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15589587168870245,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.581996688702464,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1556944280044799,
+      "measured_m": 0.156934395,
+      "error_mm": -1.239966995520092,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15568223343098103,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.4527884309810104,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15316035251884155,
+      "measured_m": 0.141104285,
+      "error_mm": 12.056067518841557,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15166672297853934,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.29165297853935,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14995449513729678,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.314075137296824,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14710320393097054,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.679353930970525,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14504412487035023,
+      "measured_m": 0.140470495,
+      "error_mm": 4.573629870350232,
+      "beyond_scatter": true
+     }
+    }
+   }
+  }
+ },
+ "upper": {
+  "level": {
+   "branch_n": 0.009,
+   "loss": 0.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.04738,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 240.0,
+   "nsteps": {
+    "1": 4800
+   },
+   "stage_closure": 0.0,
+   "continuity": 2.9290392165079057e-16,
+   "minimum_m": 0.14293531766362602,
+   "maximum_m": 0.18294404864666242,
+   "lowest_transient_outflow": -0.04377465763831524,
+   "tail_share_range": 1.016936090891818e-09,
+   "tail_stage_range": 1.1178225012287157e-11,
+   "tail_closure": 8.877343304902752e-12,
+   "branch_fraction": 1.9239058170524839,
+   "main_fraction": -0.9239058170436065,
+   "reverse": true,
+   "test": {
+    "physical": false,
+    "target": 0.409,
+    "predicted": 1.9239058170524839,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 151.4905817052484,
+    "relative_pct": 370.3926203062308,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 6.941538049944739,
+    "stage_rmse_mm": 10.411038775266537,
+    "modeled_trough_mm": 145.41954860421365,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15525541304994472,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 6.941538049944739,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.1552345146745916,
+      "measured_m": 0.156934395,
+      "error_mm": -1.6998803254084094,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15544298606192536,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.2135410619253375,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1530046597283972,
+      "measured_m": 0.141104285,
+      "error_mm": 11.900374728397194,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15176031257646827,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.385242576468286,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.15027066430596714,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.630244305967183,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14758920473437293,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 10.165354734372912,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14541954860421363,
+      "measured_m": 0.140470495,
+      "error_mm": 4.949053604213632,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "deflection": {
+   "branch_n": 0.033935550333483694,
+   "loss": 1.0,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.04738,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 1.4645196082539528e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18306694622974468,
+   "lowest_transient_outflow": -0.0021643540364082183,
+   "tail_share_range": 4.450194512894967e-07,
+   "tail_stage_range": 3.9075724794779276e-08,
+   "tail_closure": 1.7643431449165803e-07,
+   "branch_fraction": 0.8699742334955008,
+   "main_fraction": 0.13002559007018466,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.8699742334955008,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 46.097423349550084,
+    "relative_pct": 112.7076365514672,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.584558202911179,
+    "stage_rmse_mm": 10.327767978827277,
+    "modeled_trough_mm": 145.0532981938018,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15589843320291116,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.584558202911179,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15567634013103393,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2580548689660742,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.15567280266986125,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.4433576698612274,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.1531536249921573,
+      "measured_m": 0.141104285,
+      "error_mm": 12.049339992157293,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.15166868152024066,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.29361152024067,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14996349950766064,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.323079507660681,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14711627466130156,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.692424661301546,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.1450532981938018,
+      "measured_m": 0.140470495,
+      "error_mm": 4.582803193801804,
+      "beyond_scatter": true
+     }
+    }
+   }
+  },
+  "jet": {
+   "branch_n": 0.04333663934819796,
+   "loss": 1.678524279304514,
+   "lengths_m": [
+    3.099,
+    1.525,
+    2.135
+   ],
+   "intervals": [
+    41,
+    20,
+    28
+   ],
+   "dt": 0.05,
+   "total_m3s": 0.04738,
+   "prescribed_m": [
+    0.15566895,
+    0.14315998500000002
+   ],
+   "status": "steady",
+   "elapsed": 120.0,
+   "nsteps": {
+    "1": 2400
+   },
+   "stage_closure": 0.0,
+   "continuity": 2.9290392165079057e-16,
+   "minimum_m": 0.14315998500000002,
+   "maximum_m": 0.18314951590924175,
+   "lowest_transient_outflow": -0.002164070125029165,
+   "tail_share_range": 1.46799535527542e-07,
+   "tail_stage_range": 2.4727831754445262e-08,
+   "tail_closure": 4.661606500810933e-08,
+   "branch_fraction": 0.7017282343141751,
+   "main_fraction": 0.2982717190697599,
+   "reverse": false,
+   "test": {
+    "physical": true,
+    "target": 0.409,
+    "predicted": 0.7017282343141751,
+    "fraction_window": [
+     0.3940756171304676,
+     0.42408276187986405
+    ],
+    "in_window": false,
+    "error_points": 29.27282343141751,
+    "relative_pct": 71.57169543133865,
+    "equal_points": 9.100000000000003,
+    "upstream_mm": 7.630966776345449,
+    "stage_rmse_mm": 10.337099121599481,
+    "modeled_trough_mm": 145.04754916234222,
+    "measured_trough_mm": 134.37507,
+    "locations": {
+     "0": {
+      "axis": "x",
+      "coord": 0.221,
+      "modeled_m": 0.15594484177634543,
+      "measured_m": 0.14831387499999998,
+      "error_mm": 7.630966776345449,
+      "beyond_scatter": true
+     },
+     "1": {
+      "axis": "x",
+      "coord": -1.287,
+      "modeled_m": 0.15570830050454412,
+      "measured_m": 0.156934395,
+      "error_mm": -1.2260944954558817,
+      "beyond_scatter": false
+     },
+     "2": {
+      "axis": "x",
+      "coord": -2.107,
+      "modeled_m": 0.1556894673913931,
+      "measured_m": 0.15522944500000002,
+      "error_mm": 0.460022391393089,
+      "beyond_scatter": false
+     },
+     "4": {
+      "axis": "y",
+      "coord": -0.287,
+      "modeled_m": 0.15317692199727753,
+      "measured_m": 0.141104285,
+      "error_mm": 12.072636997277536,
+      "beyond_scatter": false
+     },
+     "5": {
+      "axis": "y",
+      "coord": -0.73,
+      "modeled_m": 0.1516810476045082,
+      "measured_m": 0.13437506999999999,
+      "error_mm": 17.30597760450822,
+      "beyond_scatter": true
+     },
+     "6": {
+      "axis": "y",
+      "coord": -1.221,
+      "modeled_m": 0.14996615592559634,
+      "measured_m": 0.13464041999999996,
+      "error_mm": 15.325735925596383,
+      "beyond_scatter": true
+     },
+     "7": {
+      "axis": "y",
+      "coord": -2.0,
+      "modeled_m": 0.14711019773081266,
+      "measured_m": 0.13742385000000001,
+      "error_mm": 9.686347730812644,
+      "beyond_scatter": true
+     },
+     "8": {
+      "axis": "y",
+      "coord": -2.533,
+      "modeled_m": 0.14504754916234222,
+      "measured_m": 0.140470495,
+      "error_mm": 4.57705416234222,
+      "beyond_scatter": true
+     }
+    }
+   }
+  }
+ }
+}

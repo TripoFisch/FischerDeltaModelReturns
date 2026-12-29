@@ -1,0 +1,113 @@
+{
+  "id": "montezuma-inlet-area-20261229",
+  "title": "How much marsh can fill and drain behind the Montezuma breach?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "A path through the eastern restoration appears in all three terrain grids. Only part of the project area connects at ordinary test elevations. Narrow cuts change how much can fill, and a separate path may continue east.",
+  "results": [
+    "At +0.5, +1.0 and +1.5 m NAVD88, the 6 ft grid gave 17.2, 32.0 and 83.0 connected acres. At +1.0 m another 55,305 m² of ground lay below the level but disconnected. At +1.5 m that grew to 97,804 m².",
+    "Testing 4, 6 and 8 ft pixels and suppressing narrow paths gave 21 to 42 acres at +1.0 m and 26 to 83 at +1.5 m. Both missed the 10% agreement limit. Moving only the outline ten metres in or out had much less effect. None of the nominal tests exceeded the 630-acre site ceiling.",
+    "The main channel reaches the eastern mask edge. A second test outside that mask connected the probes across the apparent road on every grid at +1.0 and +1.5 m. This could be an open continuation, a bridge or treatment of water in the terrain product. It does not establish an invert or operating rule.",
+    "A flat surface near −0.42 m covers about 69,000 m². It is a poor basis for submerged depths. The 6 ft terrain curve integrates to roughly 229,000 m³ between −0.5 and +1.5 m, including extrapolation across that plateau. The actual tidal prism remains unmeasured here."
+  ],
+  "physics": "Most of the traced interior is isolated or above these levels, and narrow waterways determine whether higher ground can flood. Some of the enclosed area could be impounded as levels fall.",
+  "prediction": "No tidal response or water quality was predicted. A static surface does not measure how quickly the marsh fills or drains.",
+  "decision": "Withhold a single storage curve. Carry the mapped and narrow-path endmembers into isolated hydraulic trials. Check the eastward connection before assigning any extra storage beyond this footprint.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Rejected one deterministic storage curve. The 2025 hydroflattened terrain cannot establish underwater depths."
+    }
+  ],
+  "question": "What proportion of the eastern site has an apparent surface connection to the first tidal opening, and is that stable across resolution and bank assumptions?",
+  "method": [
+    "Trace the apparent restoration envelope on the earlier aerial image before reading new elevations. Compare three resolutions and identify connections, dams, low-water limitations and any apparent cross-road path."
+  ],
+  "measured": [
+    "Connected ground area by level, isolated low pockets, western and eastern coverage, effect of resolution, bank contraction and corridor narrowing, and a conditional storage integral."
+  ],
+  "limitations": [
+    "This is static hydroflattened topography. Bed depth, culverts, hydraulic delay and fully wetted acreage remain unresolved until independently supported."
+  ],
+  "reproduction": [
+    "Run fetch_inlet.py using the established zone2.json and 2022 photo registration. Run inlet_area.py 6, then 4, then 8, then report. Each JSON stores the requested grids and original response hashes. Run inlet_figure.py to render the map and curves."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-area-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Original photo sources",
+      "path": "tools/validation/bay_montezuma_20261229/wetland-crossing.json"
+    },
+    {
+      "label": "Site review",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-evidence.md"
+    },
+    {
+      "label": "Bank projection",
+      "path": "tools/validation/bay_montezuma_20261229/east_origin.py"
+    },
+    {
+      "label": "Three levels and curve spread",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-area.png"
+    },
+    {
+      "label": "Fixed photo references",
+      "path": "tools/validation/bay_montezuma_20261229/inlet_marks.py"
+    },
+    {
+      "label": "DWR image query",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_inlet.py"
+    },
+    {
+      "label": "DWR service constants",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_terrain.py"
+    },
+    {
+      "label": "Raster connection method",
+      "path": "tools/validation/bay_montezuma_20261229/inlet_area.py"
+    },
+    {
+      "label": "Map renderer",
+      "path": "tools/validation/bay_montezuma_20261229/inlet_figure.py"
+    },
+    {
+      "label": "4 ft grid",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-area-4.json"
+    },
+    {
+      "label": "6 ft grid",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-area-6.json"
+    },
+    {
+      "label": "8 ft grid",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-area-8.json"
+    },
+    {
+      "label": "Sensitivity test",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-stability.json"
+    }
+  ]
+}

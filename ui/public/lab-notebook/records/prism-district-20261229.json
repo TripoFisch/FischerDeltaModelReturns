@@ -1,0 +1,116 @@
+{
+  "id": "prism-district-20261229",
+  "title": "Does the distribution of tidal storage resemble the historical Bay Model?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The computed tidal profile peaks near the Gate and shrinks along both reaches. The historical plate supports a qualitative check only.",
+  "question": "Can a historical engineering diagram provide a spatial check on the estimated tidal volume north and south of the Golden Gate?",
+  "method": [
+    "The 1975 San Francisco district dredging study reproduces a historical mean tidal prism plot in Plate II-14. Its source line refers to the district's 1963 Comprehensive Survey of San Francisco Bay and Tributaries, Appendix H, hydraulic model studies, volume I. Obtain a bounded public copy of the 1975 chapter where possible. Verify axis units, labels, reference populations and ambiguous axis marks by direct reading. Record the exact plate and source identity. This is a historical comparator of spatial shape only. No score or parameter calibration follows from the chart.",
+    "Compare cumulative tidal storage at named cross sections along the south and north reaches with the computed tidal exchange there. Use the existing expanded 600 m rotating case, the 300 m version, the doubled stress case and the shortened outlet case. Include the main San Francisco entrance separately. Choose sections on the existing survey before reading plotted numerical values. Show which modeled areas fall landward, where an open eastern edge changes exchange and whether any gate crosses a second pathway. Report both signed complex flux and the change in landward water storage. Use the two independent directions of the equation to check the selected cut.",
+    "Use the single M2 prism from the 2022 entrance fit and a separate mixed astronomical tide using all 56 components over that same year, with 15-minute sampling where supported. Define one crossing as the integral between consecutive flux reversals. Report mean absolute flood and ebb volumes and corresponding changes of stored volume, including each inland open face exactly once. Compare the shape against the source only on sections with plausible locations and compatible quantities. A full daily absolute sum is not a mean one-way prism."
+  ],
+  "measured": [
+    "Do not score against the plate if its historical interpretation, matching cuts or cycle definitions are uncertain. Report profile shape and approximate scale with explicit reading uncertainty where available. If the figure cannot be recovered, retain the derived model section budget and source limits. Preserve original forecast and geometry studies and their controls. No change to the operational model."
+  ],
+  "results": [
+    "The indexed 1975 district chapter attributes Plate II-14 to a 1963 Appendix H hydraulic-model study. The direct file request failed. No sampled value from the 1963 chart is used as ground truth. The 235 billion ft³ estimate in the text is the mean water inventory.",
+    "At 600 m the mixed-tide one-way volume rose from 2.64 billion ft³ at the Dumbarton proxy through 29.41 at Oakland to 58.29 at the entrance. It decreased to 22.15 at Richmond, 8.12 at Carquinez and 6.16 at Port Chicago. The model has no comparable Chipps or Guadalupe transect.",
+    "During a typical flood at the Port Chicago proxy about 174.6 million m³ crossed the cut but only 33.9 million m³ accumulated. Most passed through the eastern boundary. Changing the sampling interval from 15 to 7.5 minutes changed the mean volume by less than 0.10% across all profiles."
+  ],
+  "limitations": [
+    "The depth grid is a diagnostic approximation to a fixed shoreline aligned with local mean sea level. A modern compiled terrain can differ from the bed during any replay. Navigation structures, freshwater discharge, density, wind, waves, flood-dry migration and any subgrid conveyance below the sampling scale are unresolved unless separately registered.",
+    "Modern shore and bed geometry need not match the 1963 physical model. A copied engineering chart is not a set of measurements or a matched forecast. Its credited source must be distinguished from independent verification of the original experiment.",
+    "Historical measurements can have been revised. First receipt is unverified. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes archived station files, terrain and historical publications."
+  ],
+  "physics": "Integrating one open section can differ greatly from counting only the water stored beyond it. Historical cut geometry and inlet timing remain uncertain.",
+  "prediction": "No field score or laboratory error is established from an indexed historical figure. Numerical closure only verifies the internal accounting.",
+  "decision": "Keep these transect budgets for diagnosis. A numerical comparison requires the original figure, matching cut positions and comparable physical model conditions.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep these transect budgets for diagnosis. A numerical comparison requires the original figure, matching cut positions and comparable physical model conditions."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_prism_20261229/prism-district-plan.md"
+    },
+    {
+      "label": "Prior survey check",
+      "path": "tools/validation/bay_strait_20261229/sections.py"
+    },
+    {
+      "label": "Earlier terrain and meter support",
+      "path": "tools/validation/bay_strait_20261229/shore.md"
+    },
+    {
+      "label": "Original terrain checksum",
+      "path": "tools/validation/scorecard_20261225/second/inputs.json"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_prism_20261229/README.md"
+    },
+    {
+      "label": "Methods and equations",
+      "path": "tools/validation/bay_prism_20261229/methods.md"
+    },
+    {
+      "label": "Historical spatial comparison",
+      "path": "tools/validation/bay_prism_20261229/profiles.md"
+    },
+    {
+      "label": "Twelve approximate section locations",
+      "path": "tools/validation/bay_prism_20261229/district.png"
+    },
+    {
+      "label": "district-sections.md",
+      "path": "tools/validation/bay_prism_20261229/district-sections.md"
+    },
+    {
+      "label": "district_source.py",
+      "path": "tools/validation/bay_prism_20261229/district_source.py"
+    },
+    {
+      "label": "district-source.json",
+      "path": "tools/validation/bay_prism_20261229/district-source.json"
+    },
+    {
+      "label": "district.py",
+      "path": "tools/validation/bay_prism_20261229/district.py"
+    },
+    {
+      "label": "district.json",
+      "path": "tools/validation/bay_prism_20261229/district.json"
+    },
+    {
+      "label": "district.sha256",
+      "path": "tools/validation/bay_prism_20261229/district.sha256"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_prism_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_prism_20261229/sources.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_prism_20261229/checks.txt"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "compound-flume-catalogue-20261229",
+  "title": "Can a real compound-channel flume provide a direct comparison?",
+  "date": "2026-12-29",
+  "phase": "Physical flume",
+  "status": "completed",
+  "summary": "The Wallingford archive supplies measured depths and discharges. The French source was offline.",
+  "question": "Can the physical floodplain measurements be tied to their inlet conditions and geometry?",
+  "method": [
+    "Prioritize the French compound-channel measurements by Proust and Nikora at https://doi.org/10.57745/HJKRYH. Inspect the data catalogue, the companion laboratory paper and the license. Retain only small public measurement files and public source receipts. If this dataset is unusable, record the failure and check an alternate physical floodplain flume, starting with Wallingford FCF."
+  ],
+  "measured": [
+    "Require observed flow depth or discharge and geometry with an interpretable hydraulic condition. Preserve the distinction between measured and computed quantities. No numerical-only benchmark, no hidden calibration and no undisclosed recovery from plotted output."
+  ],
+  "results": [
+    "The French metadata endpoint returned maintenance status 503 twice. There is no French measurement or license claim in this comparison.",
+    "The Glasgow archive preserved the original 13,683,270-byte Wark thesis with the straight Wallingford, Northern Ireland and Newcastle experiments. Row checks use the tables directly."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 physical-model exercise. The experimental data must be measured in a laboratory. A separate numerical simulation cannot substitute for measurements. Keep unit conversions, equipment, coordinates, case definitions and calibration support explicit. The archive date is distinct from the original laboratory experiment. No field forecast, fish score or live code changes.",
+    "Retrospective physical-model study. No production change. A measured discharge supplied to reconstruct water depth is not an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the original document and archived inputs. Follow the offline instructions, then run python -B verify_flume.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Measured steady flows at surveyed sections can test hydraulic geometry. No plotted numerical curve replaces a measurement.",
+  "prediction": "This is source qualification only.",
+  "decision": "Use the Glasgow source under its documented limits and keep the French experiment separate.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_compound_flume_20261229/catalogue-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_sources.py",
+      "label": "flume_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_archives.py",
+      "label": "flume_archives.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/observations.json",
+      "label": "observations.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/source-wark.json",
+      "label": "source-wark.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

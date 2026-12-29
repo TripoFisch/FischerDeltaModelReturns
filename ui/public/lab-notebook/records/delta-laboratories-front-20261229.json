@@ -1,0 +1,81 @@
+{
+  "id": "delta-laboratories-front-20261229",
+  "title": "Can a density interface launch from rest without changing the equivalent liquid?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "An initially thin layer of local water changes how quickly salt leaves the lock.",
+  "question": "At a vanished layer, a moving interface can have zero velocity even when a pressure head remains. Is the dry-sided start a numerical obstruction?",
+  "method": [
+    "Compare physically identical homogeneous water in two liquid layers in each column with the material split assigned to the lower layer on the left and upper on the right. Repeat with thin buffers of 0.1%, 1% and 10% of the full depth, filling both with local water. At fixed scale and mesh, inspect wet length and loss of variance before attributing a gain to geometry. Audit sensitivity to detection height and moving initialization."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "At native size and 6.25 mm spacing the speed error increases from −34.1% with pure layers to −36.2%, −41.4% and −70.3% with buffers of 0.1%, 1% and 10%.",
+    "For the three nonzero buffers the mean fraction outside the lock falls from 78.3% to 76.5% to 59.1%. The corresponding loss of concentration variance increases from about 0.6% to 4.6% to 15.3%."
+  ],
+  "limitations": [
+    "The last exchange fraction is measured at each run’s published end of slumping. This is a model diagnostic, not observed gate flux.",
+    "Forensics on the Rome errors. Laboratory cases have been seen. Use them as development controls. Require another experiment with fixed detection rules before making a modeling recommendation. No public solver changes or protected observations."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The original water on either side is homogeneous. Changing the layer labels changes the simulated exchange even when the fluid is the same.",
+  "prediction": "A layer choice that improves these four slumping fronts could still degrade a stratified source.",
+  "decision": "Test a genuinely stratified source and an independent exchange integral before transferring any change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-front-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Protocol and original sources",
+      "path": "tools/validation/bay_reaches_20261229/lock-study.md"
+    },
+    {
+      "label": "Rome releases and detector",
+      "path": "tools/validation/bay_reaches_20261229/roma.py"
+    },
+    {
+      "label": "Similarity controls",
+      "path": "tools/validation/bay_reaches_20261229/similarity.py"
+    },
+    {
+      "label": "Pure and horizontal limits",
+      "path": "tools/validation/bay_reaches_20261229/rome-scales.csv"
+    },
+    {
+      "label": "Thin-layer test",
+      "path": "tools/validation/bay_reaches_20261229/rome-film.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "compound-flume-units-check-20261229",
+  "title": "Are the laboratory calculations independent of unit and section length?",
+  "date": "2026-12-29",
+  "phase": "Physical flume",
+  "status": "completed",
+  "summary": "The steady solver passed mass, force and scaling checks.",
+  "question": "Does the comparison obey the physical limits of a scaled open-channel experiment?",
+  "method": [
+    "Check uniform-flow power-law limits in a no-bench trapezoid and a rectangular section. Test the cross-section solver at a Froude length scale of 20, scaling flow by length to the five-halves power and Manning roughness by the one-sixth power. Test exact zero overbank depth, dry and shallow limits and a vanishing interface drag. For the existing production geometry check equal area and speed at several element lengths."
+  ],
+  "measured": [
+    "Conserve flow and force to numerical precision under the stated scaling. Treat a scaling failure as a bug and withhold any positive decision until explained or corrected."
+  ],
+  "results": [
+    "Across tested geometries the maximum component imbalance was below 1.3 × 10⁻¹⁷ m³/s². Discharge scaling at a length multiple of 20 agreed within 1.2 × 10⁻¹⁵ in relative terms.",
+    "All four computational spacings retained the same area and speed. Dry depth, exact bankfull, zero drag, the trapezoid and rectangular limits passed."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 physical-model exercise. The experimental data must be measured in a laboratory. A separate numerical simulation cannot substitute for measurements. Keep unit conversions, equipment, coordinates, case definitions and calibration support explicit. The archive date is distinct from the original laboratory experiment. No field forecast, fish score or live code changes.",
+    "Retrospective physical-model study. No production change. A measured discharge supplied to reconstruct water depth is not an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the original document and archived inputs. Follow the offline instructions, then run python -B verify_flume.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The equations satisfy the tested steady limits. Actual roughness and geometric similarity remain separate field questions.",
+  "prediction": "These are software and physics checks. They do not measure forecast improvement.",
+  "decision": "Keep the checks with the candidate. Do not infer full-scale accuracy from numerical similarity.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_compound_flume_20261229/units-check-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_checks.py",
+      "label": "flume_checks.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_physics.py",
+      "label": "flume_physics.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/limits.json",
+      "label": "limits.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/source-wark.json",
+      "label": "source-wark.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

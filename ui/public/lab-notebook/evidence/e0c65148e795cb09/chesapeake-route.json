@@ -1,0 +1,534 @@
+{
+ "base": {
+  "occupied_squares": 10269,
+  "split_squares": 791,
+  "max_patches": 5,
+  "patches": 11224,
+  "ncomponents": 863,
+  "outer_edge_pixels": 0,
+  "sea_cut_m": 410400,
+  "spacing_m": 1200,
+  "grid_cells_from_boundary": 31.0,
+  "surface_shift_m": 0.35,
+  "water_pixels": 2993294,
+  "area_km2": 10775.8584,
+  "volume_km3": 78.0946268327747,
+  "wet_inlet_parts": 1,
+  "wet_on_return": 0,
+  "inlet_length_m": 29940,
+  "inlet_area_m2": 279752.94355273247,
+  "north_limits_m": [
+   4087470,
+   4117350
+  ],
+  "station": {
+   "Vienna": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.81833,
+     38.48333
+    ],
+    "at_proxy": false,
+    "row": 2142,
+    "col": 317,
+    "offset_m": 117.3559897071276,
+    "mlw_depth_m": 0.6129999756813049,
+    "patch": 3395,
+    "within_km": [
+     3362,
+     3363,
+     3395,
+     3396,
+     3397,
+     3427
+    ]
+   },
+   "Sharptown": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.723,
+     38.545
+    ],
+    "at_proxy": false,
+    "row": 2031,
+    "col": 175,
+    "offset_m": 79.06602090700181,
+    "mlw_depth_m": 4.322999954223633,
+    "patch": 3163,
+    "within_km": [
+     3163,
+     3164,
+     3200
+    ]
+   },
+   "Seaford vicinity": {
+    "support": "too far",
+    "lonlat": [
+     -75.61,
+     38.64
+    ],
+    "at_proxy": false,
+    "row": 1999,
+    "col": 122,
+    "offset_m": 10858.64718007998,
+    "mlw_depth_m": 1.0829999446868896,
+    "patch": 3072,
+    "within_km": []
+   },
+   "Federalsburg vicinity": {
+    "support": "no connection in search box",
+    "lonlat": [
+     -75.774,
+     38.677
+    ]
+   },
+   "Mouth": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -76.18,
+     37.0
+    ],
+    "at_proxy": true,
+    "row": 4881,
+    "col": 876,
+    "offset_m": 13.633847290632552,
+    "mlw_depth_m": 7.750999927520752,
+    "patch": 10856,
+    "within_km": [
+     10811,
+     10812,
+     10856,
+     10857
+    ]
+   }
+  },
+  "accepted": true,
+  "file": "cb-base.npz",
+  "sha256": "f222bff11487ef986ecbeaa130836e3d70a8a5d856c30cf15990c66373a3ab9b"
+ },
+ "coarse": {
+  "occupied_squares": 5013,
+  "split_squares": 629,
+  "max_patches": 6,
+  "patches": 5863,
+  "ncomponents": 863,
+  "outer_edge_pixels": 0,
+  "sea_cut_m": 410400,
+  "spacing_m": 1800,
+  "grid_cells_from_boundary": 20.666666666666668,
+  "surface_shift_m": 0.35,
+  "water_pixels": 2993294,
+  "area_km2": 10775.8584,
+  "volume_km3": 78.0946268327747,
+  "wet_inlet_parts": 1,
+  "wet_on_return": 0,
+  "inlet_length_m": 29940,
+  "inlet_area_m2": 279752.94355273247,
+  "north_limits_m": [
+   4087470,
+   4117350
+  ],
+  "station": {
+   "Vienna": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.81833,
+     38.48333
+    ],
+    "at_proxy": false,
+    "row": 2142,
+    "col": 317,
+    "offset_m": 117.3559897071276,
+    "mlw_depth_m": 0.6129999756813049,
+    "patch": 1874,
+    "within_km": [
+     1874,
+     1875,
+     1876,
+     1902
+    ]
+   },
+   "Sharptown": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.723,
+     38.545
+    ],
+    "at_proxy": false,
+    "row": 2031,
+    "col": 175,
+    "offset_m": 79.06602090700181,
+    "mlw_depth_m": 4.322999954223633,
+    "patch": 1756,
+    "within_km": [
+     1755,
+     1756,
+     1787
+    ]
+   },
+   "Seaford vicinity": {
+    "support": "too far",
+    "lonlat": [
+     -75.61,
+     38.64
+    ],
+    "at_proxy": false,
+    "row": 1999,
+    "col": 122,
+    "offset_m": 10858.64718007998,
+    "mlw_depth_m": 1.0829999446868896,
+    "patch": 1720,
+    "within_km": []
+   },
+   "Federalsburg vicinity": {
+    "support": "no connection in search box",
+    "lonlat": [
+     -75.774,
+     38.677
+    ]
+   },
+   "Mouth": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -76.18,
+     37.0
+    ],
+    "at_proxy": true,
+    "row": 4881,
+    "col": 876,
+    "offset_m": 13.633847290632552,
+    "mlw_depth_m": 7.750999927520752,
+    "patch": 5656,
+    "within_km": [
+     5656,
+     5657,
+     5688
+    ]
+   }
+  },
+  "accepted": true,
+  "file": "cb-coarse.npz",
+  "sha256": "ed6eac94795ee1b921364ee0a1150f340e26d99d9d710700c5ca45dfbf5bdf7e"
+ },
+ "chart": {
+  "occupied_squares": 10182,
+  "split_squares": 758,
+  "max_patches": 5,
+  "patches": 11120,
+  "ncomponents": 1085,
+  "outer_edge_pixels": 0,
+  "sea_cut_m": 410400,
+  "spacing_m": 1200,
+  "grid_cells_from_boundary": 31.0,
+  "surface_shift_m": 0.0,
+  "water_pixels": 2967250,
+  "area_km2": 10682.1,
+  "volume_km3": 74.30519331886681,
+  "wet_inlet_parts": 1,
+  "wet_on_return": 0,
+  "inlet_length_m": 29940,
+  "inlet_area_m2": 269273.9400190115,
+  "north_limits_m": [
+   4087470,
+   4117350
+  ],
+  "station": {
+   "Vienna": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.81833,
+     38.48333
+    ],
+    "at_proxy": false,
+    "row": 2142,
+    "col": 317,
+    "offset_m": 117.3559897071276,
+    "mlw_depth_m": 0.6129999756813049,
+    "patch": 3374,
+    "within_km": [
+     3342,
+     3343,
+     3374,
+     3375,
+     3376,
+     3406
+    ]
+   },
+   "Sharptown": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.723,
+     38.545
+    ],
+    "at_proxy": false,
+    "row": 2031,
+    "col": 175,
+    "offset_m": 79.06602090700181,
+    "mlw_depth_m": 4.322999954223633,
+    "patch": 3142,
+    "within_km": [
+     3142,
+     3143,
+     3180
+    ]
+   },
+   "Seaford vicinity": {
+    "support": "too far",
+    "lonlat": [
+     -75.61,
+     38.64
+    ],
+    "at_proxy": false,
+    "row": 1999,
+    "col": 122,
+    "offset_m": 10858.64718007998,
+    "mlw_depth_m": 1.0829999446868896,
+    "patch": 3053,
+    "within_km": []
+   },
+   "Federalsburg vicinity": {
+    "support": "no connection in search box",
+    "lonlat": [
+     -75.774,
+     38.677
+    ]
+   },
+   "Mouth": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -76.18,
+     37.0
+    ],
+    "at_proxy": true,
+    "row": 4881,
+    "col": 876,
+    "offset_m": 13.633847290632552,
+    "mlw_depth_m": 7.750999927520752,
+    "patch": 10767,
+    "within_km": [
+     10722,
+     10723,
+     10767,
+     10768
+    ]
+   }
+  },
+  "accepted": true,
+  "file": "cb-chart.npz",
+  "sha256": "903e22e4a4096ea39002ec7521c8822d9933ce373951646ad6a5eb8a06a36d69"
+ },
+ "offshore": {
+  "occupied_squares": 10295,
+  "split_squares": 791,
+  "max_patches": 5,
+  "patches": 11250,
+  "ncomponents": 863,
+  "outer_edge_pixels": 0,
+  "sea_cut_m": 411600,
+  "spacing_m": 1200,
+  "grid_cells_from_boundary": 30.0,
+  "surface_shift_m": 0.35,
+  "water_pixels": 3001636,
+  "area_km2": 10805.8896,
+  "volume_km3": 78.34808585102083,
+  "wet_inlet_parts": 1,
+  "wet_on_return": 0,
+  "inlet_length_m": 20280,
+  "inlet_area_m2": 151284.48065757751,
+  "north_limits_m": [
+   4095450,
+   4115670
+  ],
+  "station": {
+   "Vienna": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.81833,
+     38.48333
+    ],
+    "at_proxy": false,
+    "row": 2142,
+    "col": 317,
+    "offset_m": 117.3559897071276,
+    "mlw_depth_m": 0.6129999756813049,
+    "patch": 3395,
+    "within_km": [
+     3362,
+     3363,
+     3395,
+     3396,
+     3397,
+     3427
+    ]
+   },
+   "Sharptown": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.723,
+     38.545
+    ],
+    "at_proxy": false,
+    "row": 2031,
+    "col": 175,
+    "offset_m": 79.06602090700181,
+    "mlw_depth_m": 4.322999954223633,
+    "patch": 3163,
+    "within_km": [
+     3163,
+     3164,
+     3200
+    ]
+   },
+   "Seaford vicinity": {
+    "support": "too far",
+    "lonlat": [
+     -75.61,
+     38.64
+    ],
+    "at_proxy": false,
+    "row": 1999,
+    "col": 122,
+    "offset_m": 10858.64718007998,
+    "mlw_depth_m": 1.0829999446868896,
+    "patch": 3072,
+    "within_km": []
+   },
+   "Federalsburg vicinity": {
+    "support": "no connection in search box",
+    "lonlat": [
+     -75.774,
+     38.677
+    ]
+   },
+   "Mouth": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -76.18,
+     37.0
+    ],
+    "at_proxy": true,
+    "row": 4881,
+    "col": 876,
+    "offset_m": 13.633847290632552,
+    "mlw_depth_m": 7.750999927520752,
+    "patch": 10876,
+    "within_km": [
+     10830,
+     10831,
+     10876,
+     10877
+    ]
+   }
+  },
+  "accepted": true,
+  "file": "cb-offshore.npz",
+  "sha256": "0f5462f48d21a548dcaf6a54acb318bb2287aa104054d6958d50df45e521a6c7"
+ },
+ "inshore": {
+  "occupied_squares": 10242,
+  "split_squares": 791,
+  "max_patches": 5,
+  "patches": 11197,
+  "ncomponents": 863,
+  "outer_edge_pixels": 0,
+  "sea_cut_m": 409200,
+  "spacing_m": 1200,
+  "grid_cells_from_boundary": 32.0,
+  "surface_shift_m": 0.35,
+  "water_pixels": 2982733,
+  "area_km2": 10737.8388,
+  "volume_km3": 77.75564535360392,
+  "wet_inlet_parts": 1,
+  "wet_on_return": 13,
+  "inlet_length_m": 32400,
+  "inlet_area_m2": 291382.2033691406,
+  "north_limits_m": [
+   4087830,
+   4120170
+  ],
+  "station": {
+   "Vienna": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.81833,
+     38.48333
+    ],
+    "at_proxy": false,
+    "row": 2142,
+    "col": 317,
+    "offset_m": 117.3559897071276,
+    "mlw_depth_m": 0.6129999756813049,
+    "patch": 3395,
+    "within_km": [
+     3362,
+     3363,
+     3395,
+     3396,
+     3397,
+     3427
+    ]
+   },
+   "Sharptown": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -75.723,
+     38.545
+    ],
+    "at_proxy": false,
+    "row": 2031,
+    "col": 175,
+    "offset_m": 79.06602090700181,
+    "mlw_depth_m": 4.322999954223633,
+    "patch": 3163,
+    "within_km": [
+     3163,
+     3164,
+     3200
+    ]
+   },
+   "Seaford vicinity": {
+    "support": "too far",
+    "lonlat": [
+     -75.61,
+     38.64
+    ],
+    "at_proxy": false,
+    "row": 1999,
+    "col": 122,
+    "offset_m": 10858.64718007998,
+    "mlw_depth_m": 1.0829999446868896,
+    "patch": 3072,
+    "within_km": []
+   },
+   "Federalsburg vicinity": {
+    "support": "no connection in search box",
+    "lonlat": [
+     -75.774,
+     38.677
+    ]
+   },
+   "Mouth": {
+    "support": "wet within 500 m",
+    "lonlat": [
+     -76.18,
+     37.0
+    ],
+    "at_proxy": true,
+    "row": 4881,
+    "col": 876,
+    "offset_m": 13.633847290632552,
+    "mlw_depth_m": 7.750999927520752,
+    "patch": 10835,
+    "within_km": [
+     10791,
+     10792,
+     10835,
+     10836
+    ]
+   }
+  },
+  "accepted": false,
+  "file": "cb-inshore.npz",
+  "sha256": "b41a6204ea4253b0620dabb951a4180cbd94f4e78a313fa0e4986f185f82e1aa"
+ }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "montezuma-sill-pressure-20261229",
+  "title": "Can a moving stream and a partly submerged sill explain the Dutch splits?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Directing exchange toward the downstream nose cut average share error from 8.87 to 4.93 points. It still moved far too much water over the high sill. Penalizing the entire incoming current failed when the crest submerged.",
+  "results": [
+    "Friction alone predicted 28.63% in every low-flow case and 27.94% at high flow. The full wet-area calculation averaged 8.36 points of error and recovered only 6% of the observed low-flow contrast. Charging a full incoming velocity head gave 8.87 points overall and 11.24 points in high water.",
+    "The directional calculation gave low shares of 24.85%, 19.43%, 24.01% and 18.14%. Measurements gave 24.03%, 11.06%, 12.92% and 2.40%. It captured just 31% of the measured A1 to D1 drop. Using design heights raised that to 51%, short of the 75% requirement.",
+    "All four high-water directional estimates entered the authors’ plotted ranges. Blocking the path over the dam reduced that to two. Narrowing the side channel by 0.10 m left three. The directional method passed five of eight ranges overall, equal to the unmodified friction control.",
+    "All computations closed to 1e−10 m³/s. Doubling the strip count moved shares by less than 0.001 point. No method passed the combined screen under any of the 20 settings."
+  ],
+  "physics": "Direction and the path over the dam affect partition. A projected area alone cannot represent the large drop in low-water exchange, and upstream velocity cannot be charged as a full loss in every diversion.",
+  "prediction": "The best reduced case improved mean error but failed the dominant contrast. These are exploratory equations checked against known laboratory values. No field forecasts were evaluated.",
+  "decision": "Reject the reduced formulas as general closures. Test the actual two-dimensional block with the side passage, both water regimes and a resolved divider.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Tested four closures under twenty prescribed source and geometry assumptions. No path passed all gates."
+    }
+  ],
+  "question": "How much does each geometric or velocity-head constraint improve the division of flow under two water levels?",
+  "method": [
+    "Hold flow and depth by regime. Compare friction-only channels with kinetic losses across wet faces, an upstream-velocity penalty and an exchange path directed toward the end of the sill. Repeat with the opposite orientation, measured and nominal heights, crest exchange disabled and geometry brackets."
+  ],
+  "measured": [
+    "Eight estimated outlet shares, their published closure ranges and their contrast between low and high water."
+  ],
+  "limitations": [
+    "Diagnostic equations, published targets already visible, uncertain common tail and simplified mobile bed. A scale flume tests physical behavior only."
+  ],
+  "reproduction": [
+    "Run python -Bu sill_pressure.py beside sill-observations.json and the shared marsh.py. Keep all twenty geometry and sensitivity groups."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/sill-pressure-plan.md"
+    },
+    {
+      "label": "Physical data review",
+      "path": "tools/validation/bay_montezuma_20261229/sill-evidence.md"
+    },
+    {
+      "label": "Observed side shares and bounds",
+      "path": "tools/validation/bay_montezuma_20261229/sill-observations.json"
+    },
+    {
+      "label": "Reduced pressure and directional hypotheses",
+      "path": "tools/validation/bay_montezuma_20261229/sill_pressure.py"
+    },
+    {
+      "label": "Individual splits and all sensitivity checks",
+      "path": "tools/validation/bay_montezuma_20261229/sill-pressure.json"
+    }
+  ]
+}

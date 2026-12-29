@@ -1,0 +1,104 @@
+{
+  "id": "compound-flume-constant-width-20261229",
+  "title": "Can a rectangular survey crash the production channel fit?",
+  "date": "2026-12-29",
+  "phase": "Physical flume",
+  "status": "completed",
+  "summary": "A real rectangular survey can crash the hinged fit when it tries to report width agreement.",
+  "question": "The real Newcastle measurements triggered a division by zero during the hinged model fit. How often does the original fit break and is a narrow guarded change safe?",
+  "method": [
+    "Run the unchanged fitted-area and width method on every original Newcastle split and preserve exceptions as unsupported. For a separate control use a study-local source copy that changes only the score of a constant target to one if recovered to numerical precision or zero otherwise. Never replace the fit selection or coefficients. Test constant width, constant area, both constant, insufficient samples, repeated flows, small nonzero spread, nearly tied hinges and units. Verify exact matching of all supported UK scores, inferred geometry and velocities. On the newly supported Newcastle cases include separate matched local physics and control comparisons. Do not edit the live implementation."
+  ],
+  "measured": [
+    "Require no loss of support, finite diagnostics, no changed coefficients or changed velocity on cases that already work, and clear identification of fallback cases. Preserve existing minimum support and the specific failure signature. Any field fix must be a separate decision with tests."
+  ],
+  "results": [
+    "The unchanged code raised division by zero at N3 and N5 on the high split and N3 on systematic omissions. The review patch recovered all three. In 127 synthetic checks it recovered 33 exceptions and left 19 unsupported inputs unsupported.",
+    "Geometry, velocity and coefficients were unchanged on every working synthetic case and all 30 UK fits. Constant-width diagnostic scores changed on three UK A1 checks where round-off had masked a zero variance."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 physical-model exercise. The experimental data must be measured in a laboratory. A separate numerical simulation cannot substitute for measurements. Keep unit conversions, equipment, coordinates, case definitions and calibration support explicit. The archive date is distinct from the original laboratory experiment. No field forecast, fish score or live code changes.",
+    "Retrospective physical-model study. No production change. A measured discharge supplied to reconstruct water depth is not an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the original document and archived inputs. Follow the offline instructions, then run python -B verify_flume.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "This is a scoring exception inside an otherwise fitted hydraulic shape. A perfectly constant response does not have an ordinary coefficient of determination.",
+  "prediction": "The guard restores computation. It does not change the predictions of supported cases or demonstrate a general accuracy gain.",
+  "decision": "Retain a tested six-line patch for review inside the experiment only. Check the Bay configurations and archived surveys separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_compound_flume_20261229/constant-width-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/constant-width.patch.txt",
+      "label": "constant-width.patch.txt"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_guard.py",
+      "label": "flume_guard.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_guarded_fit.py",
+      "label": "flume_guarded_fit.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/guard.json",
+      "label": "guard.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/newcastle-high.json",
+      "label": "newcastle-high.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/newcastle-interior.json",
+      "label": "newcastle-interior.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/source-wark.json",
+      "label": "source-wark.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "input_ids": {
+    "code_and_geometry": {
+      "crates/fdmr-math/src/saint_venant/gate.rs": "c531e6794930907131208c2f1cb1848e70fa1bd1cebede26c905db7e5c47c7de",
+      "python/fdmr_plugins/open_network/__init__.py": "346c558a446ad36e5be8434bdcad075e30585ecbdeb43d15232c20c821158a98",
+      "python/fdmr_plugins/open_network/rules.py": "9390573502220ef0ddcd1c06ee353b3bc375f0a9b36bc894ce1d79d2a356b99b",
+      "regions/rhine-meuse/tidal.json": "d835f4850555cb25714b56a12ef4cb2cab19dd74db6a9d1cb61921495148f821",
+      "regions/rhine-meuse/tidal.toml": "69f5821ee0591ab667befc703ce8a715103430929047c926ab8a95864c608ea3",
+      "tools/validation/scorecard_20261225/evidence/zeeland.json": "755d1208c6a9b0c975d7c6c31e643b220789e85ffc2fe61472c93d1e4d0da1b5",
+      "tools/validation/scorecard_20261225/zeeland.py": "c297dc27ccc10ba48884a90b2c4280e16697b3a7ce8fa5d6c898658ea9d39e54"
+    },
+    "rws": {
+      "ordinary_start": 1795219200,
+      "ordinary_stop": 1796691600,
+      "sha256": {
+        "ordinary.json": "72dd9da582908493f62c5ce16d896331315a5019650f1ddef8b3390032212eed",
+        "pia_marollegat_meting.json": "bbe3a21ad0f205fbfdbdc15f7d346f380464a64b50b8564f25d34caec403abf8",
+        "pia_oosterschelde.roompotsluis.binnen_meting.json": "194f57af232e1eccc771642187c39576c62a64d2d36f19e756ab36cae17fc7fd",
+        "pia_oosterschelde.roompotsluis.buiten_meting.json": "aec951dbcee62fe556399412491ddc3371689de2e412ef5ed2771bee2832da1f",
+        "pia_stavenisse_meting.json": "6fc119bd70a34b60e34abc02739bf81526eaab901b611b35b287b340b79ced61"
+      }
+    }
+  },
+  "measurements": {
+    "ordinary": {
+      "marollegat": {
+        "interval_seconds": 600,
+        "longest_identical_duration_minutes": 20,
+        "missing_10_minute_rows_inside_bounds": 0,
+        "qualifiers": {
+          "Ongecontroleerd:00": 1981
+        },
+        "raw_unit": "m",
+        "reference": "NAP per network, no datum field in SQLite",
+        "rows": 1981,
+        "source": "archived RWS series",
+        "start": "2026-11-24T06:50:00+00:00",
+        "stop": "2026-12-08T00:50:00+00:00"
+      },
+      "oosterschelde.roompotsluis.binnen": {
+        "interval_seconds": 600,
+        "longest_identical_duration_minutes": 30,
+        "missing_10_minute_rows_inside_bounds": 0,
+        "qualifiers": {
+          "Ongecontroleerd:00": 1836
+        },
+        "raw_unit": "m",
+        "reference": "NAP per network, no datum field in SQLite",
+        "rows": 1836,
+        "source": "archived RWS series",
+        "start": "2026-11-25T07:00:00+00:00",
+        "stop": "2026-12-08T00:50:00+00:00"
+      },
+      "oosterschelde.roompotsluis.buiten": {
+        "interval_seconds": 600,
+        "longest_identical_duration_minutes": 30,
+        "missing_10_minute_rows_inside_bounds": 0,
+        "qualifiers": {
+          "Ongecontroleerd:00": 1802,
+          "Ongecontroleerd:25": 34
+        },
+        "raw_unit": "m",
+        "reference": "NAP per network, no datum field in SQLite",
+        "rows": 1836,
+        "source": "archived RWS series",
+        "start": "2026-11-25T07:00:00+00:00",
+        "stop": "2026-12-08T00:50:00+00:00"
+      },
+      "stavenisse": {
+        "interval_seconds": 600,
+        "longest_identical_duration_minutes": 20,
+        "missing_10_minute_rows_inside_bounds": 0,
+        "qualifiers": {
+          "Ongecontroleerd:00": 1981
+        },
+        "raw_unit": "m",
+        "reference": "NAP per network, no datum field in SQLite",
+        "rows": 1981,
+        "source": "archived RWS series",
+        "start": "2026-11-24T06:50:00+00:00",
+        "stop": "2026-12-08T00:50:00+00:00"
+      }
+    },
+    "pia": {
+      "marollegat": {
+        "interval_seconds": 600,
+        "longest_identical_duration_minutes": 20,
+        "missing_10_minute_rows_inside_bounds": 0,
+        "positions": {
+          "Coordinatenstelsel": "ETRS89",
+          "Lat": 51.47857,
+          "Lon": 4.19246
+        },
+        "qualifiers": {
+          "Gecontroleerd:00": 721
+        },
+        "raw_unit": "cm",
+        "reference": "NAP",
+        "rows": 721,
+        "source": "Rijkswaterstaat meting",
+        "start": "2023-12-18T23:00:00+00:00",
+        "stop": "2023-12-23T23:00:00+00:00",
+        "zone": "UTC+01:00 independently checked"
+      },
+      "oosterschelde.roompotsluis.binnen": {
+        "interval_seconds": 600,
+        "longest_identical_duration_minutes": 30,
+        "missing_10_minute_rows_inside_bounds": 0,
+        "positions": {
+          "Coordinatenstelsel": "ETRS89",
+          "Lat": 51.618,
+          "Lon": 3.688
+        },
+        "qualifiers": {
+          "Gecontroleerd:00": 720,
+          "Gecontroleerd:25": 1
+        },
+        "raw_unit": "cm",
+        "reference": "NAP",
+        "rows": 721,
+        "source": "Rijkswaterstaat meting",
+        "start": "2023-12-18T23:00:00+00:00",
+        "stop": "2023-12-23T23:00:00+00:00",
+        "zone": "UTC+01:00 independently checked"
+      },
+      "oosterschelde.roompotsluis.buiten": {
+        "interval_seconds": 600,
+        "longest_identical_duration_minutes": 30,
+        "missing_10_minute_rows_inside_bounds": 0,
+        "positions": {
+          "Coordinatenstelsel": "ETRS89",
+          "Lat": 51.619,
+          "Lon": 3.68
+        },
+        "qualifiers": {
+          "Gecontroleerd:00": 721
+        },
+        "raw_unit": "cm",
+        "reference": "NAP",
+        "rows": 721,
+        "source": "Rijkswaterstaat meting",
+        "start": "2023-12-18T23:00:00+00:00",
+        "stop": "2023-12-23T23:00:00+00:00",
+        "zone": "UTC+01:00 independently checked"
+      },
+      "stavenisse": {
+        "interval_seconds": 600,
+        "longest_identical_duration_minutes": 20,
+        "missing_10_minute_rows_inside_bounds": 0,
+        "positions": {
+          "Coordinatenstelsel": "ETRS89",
+          "Lat": 51.598,
+          "Lon": 4.004
+        },
+        "qualifiers": {
+          "Gecontroleerd:00": 702,
+          "Gecontroleerd:25": 19
+        },
+        "raw_unit": "cm",
+        "reference": "NAP",
+        "rows": 721,
+        "source": "Rijkswaterstaat meting",
+        "start": "2023-12-18T23:00:00+00:00",
+        "stop": "2023-12-23T23:00:00+00:00",
+        "zone": "UTC+01:00 independently checked"
+      }
+    }
+  },
+  "network": {
+    "built_channels": [
+      {
+        "id": "os-roompot-zierikzee",
+        "length_m": 14420.7,
+        "unsurveyed_m": [
+          7210,
+          8652,
+          10094,
+          14421
+        ]
+      },
+      {
+        "id": "os-zierikzee-stavenisse",
+        "length_m": 7175.7,
+        "unsurveyed_m": [
+          0
+        ]
+      },
+      {
+        "id": "os-stavenisse-marollegat",
+        "length_m": 16473.9,
+        "unsurveyed_m": [
+          0,
+          1498,
+          2995,
+          4493,
+          5990,
+          7488,
+          8986,
+          10483,
+          13479,
+          14976,
+          16474
+        ]
+      },
+      {
+        "id": "veerse-meer-fairway",
+        "length_m": 14047.7,
+        "unsurveyed_m": 0.0
+      }
+    ],
+    "channels": [
+      {
+        "coords": [
+          [
+            3.815,
+            51.625
+          ]
+        ],
+        "display_width_m": 5400,
+        "from": "os-roompot",
+        "half_m": 3200,
+        "id": "os-roompot-zierikzee",
+        "names": [
+          "Roompot",
+          "Oosterschelde"
+        ],
+        "sections_from": "ws-vlissingen-terneuzen",
+        "step_m": 50,
+        "to": "os-zierikzee"
+      },
+      {
+        "coords": [
+          [
+            3.965,
+            51.612
+          ]
+        ],
+        "display_width_m": 4600,
+        "from": "os-zierikzee",
+        "half_m": 2800,
+        "id": "os-zierikzee-stavenisse",
+        "names": [
+          "Oosterschelde",
+          "Keeten"
+        ],
+        "sections_from": "ws-terneuzen-hansweert",
+        "step_m": 50,
+        "to": "os-stavenisse"
+      },
+      {
+        "coords": [
+          [
+            4.095,
+            51.535
+          ]
+        ],
+        "display_width_m": 4400,
+        "from": "os-stavenisse",
+        "half_m": 2600,
+        "id": "os-stavenisse-marollegat",
+        "names": [
+          "Oosterschelde"
+        ],
+        "sections_from": "ws-walsoorden-bath",
+        "step_m": 50,
+        "to": "os-marollegat"
+      },
+      {
+        "coords": [
+          [
+            3.775,
+            51.538
+          ]
+        ],
+        "display_width_m": 1400,
+        "from": "veerse-meer-west",
+        "half_m": 350,
+        "id": "veerse-meer-fairway",
+        "names": [
+          "Veerse Meer"
+        ],
+        "step_m": 20,
+        "to": "veerse-meer-east"
+      }
+    ],
+    "gates": [
+      {
+        "close_at": [
+          {
+            "level": 2.75,
+            "station": "oosterschelde.roompotsluis.buiten"
+          }
+        ],
+        "coef": 0.9,
+        "from": "os-roompot",
+        "id": "oosterscheldekering",
+        "min_shut_s": 3600.0,
+        "open_coef": 0.82,
+        "open_standing": true,
+        "rule": "close-at-level",
+        "sill": -7.5,
+        "to": "os-roompot-buiten",
+        "width_m": 1800.0
+      },
+      {
+        "band_m": 0.05,
+        "coef": 0.62,
+        "from": "veerse-meer-east",
+        "id": "zandkreeksluis",
+        "rule": "target-level-sluice",
+        "sill": -3.8,
+        "summer_level": 0.0,
+        "to": "os-zierikzee",
+        "width_m": 14.0,
+        "winter_level": -0.3
+      }
+    ],
+    "intakes": [],
+    "junctions": [
+      {
+        "id": "os-roompot",
+        "lat": 51.615,
+        "lon": 3.715
+      },
+      {
+        "id": "os-zierikzee",
+        "lat": 51.632,
+        "lon": 3.922
+      },
+      {
+        "id": "os-stavenisse",
+        "lat": 51.594,
+        "lon": 4.006
+      },
+      {
+        "id": "os-marollegat",
+        "lat": 51.495,
+        "lon": 4.182
+      },
+      {
+        "id": "os-roompot-buiten",
+        "lat": 51.622,
+        "lon": 3.662,
+        "stage": {
+          "forecast_from": {
+            "site": "vlissingen",
+            "source": "rws"
+          },
+          "site": "oosterschelde.roompotsluis.buiten",
+          "source": "rws"
+        }
+      },
+      {
+        "id": "veerse-meer-west",
+        "lat": 51.552,
+        "lon": 3.675
+      },
+      {
+        "id": "veerse-meer-east",
+        "lat": 51.545,
+        "lon": 3.875
+      }
+    ],
+    "network": {
+      "basins": "top10nl",
+      "bed": "rws_bathymetry",
+      "bed_max": -2.3,
+      "datum": "NAP",
+      "dt_s": 300,
+      "dx_m": 1500,
+      "half_m": 700,
+      "lines": "pdok",
+      "manning": 0.026,
+      "source": "Rijkswaterstaat NWB Vaarwegen (lines) and bodemhoogte 1 m (bed levels), both CC0",
+      "step_m": 20,
+      "theta": 0.6,
+      "top": 3.0
+    },
+    "pools": [
+      {
+        "area_m2": 155000000,
+        "bbox": [
+          3.695,
+          51.555,
+          4.015,
+          51.685
+        ],
+        "bed": -4.8,
+        "id": "oosterschelde-west-pool",
+        "junction": "os-zierikzee",
+        "name": "Western & Central Oosterschelde intertidal flats/channels net of fairway",
+        "opening_m2": 35000
+      },
+      {
+        "area_m2": 115000000,
+        "bbox": [
+          4.015,
+          51.445,
+          4.235,
+          51.645
+        ],
+        "bed": -3.4,
+        "id": "oosterschelde-kom-pool",
+        "junction": "os-marollegat",
+        "name": "Eastern Oosterschelde Kom & Keeten-Mastgat net of fairway",
+        "opening_m2": 28000
+      },
+      {
+        "area_m2": 16300000,
+        "bbox": [
+          3.655,
+          51.515,
+          3.895,
+          51.575
+        ],
+        "bed": -4.0,
+        "id": "veerse-meer-pool",
+        "junction": "veerse-meer-east",
+        "name": "Veerse Meer brackish lagoon net of fairway (20.3 less 4.0 km2)",
+        "opening_m2": 4000
+      }
+    ],
+    "projected": [
+      {
+        "channel": "os-stavenisse-marollegat",
+        "projected_m": 16473.9,
+        "section": 11,
+        "section_coordinate": null,
+        "section_m": 16473.9,
+        "station": {
+          "held_out": true,
+          "lat": 51.495,
+          "lon": 4.182,
+          "off_m": 3000,
+          "site": "marollegat"
+        }
+      },
+      {
+        "channel": "os-roompot-zierikzee",
+        "projected_m": 0.0,
+        "section": 0,
+        "section_coordinate": null,
+        "section_m": 0,
+        "station": {
+          "held_out": true,
+          "lat": 51.615,
+          "lon": 3.715,
+          "off_m": 2000,
+          "site": "oosterschelde.roompotsluis.binnen"
+        }
+      },
+      {
+        "channel": "os-zierikzee-stavenisse",
+        "projected_m": 7175.7,
+        "section": 5,
+        "section_coordinate": null,
+        "section_m": 7175.7,
+        "station": {
+          "held_out": true,
+          "lat": 51.594,
+          "lon": 4.006,
+          "off_m": 2000,
+          "site": "stavenisse"
+        }
+      },
+      {
+        "channel": "os-stavenisse-marollegat",
+        "projected_m": 16473.9,
+        "section": 11,
+        "section_coordinate": null,
+        "section_m": 16473.9,
+        "station": {
+          "held_out": true,
+          "lat": 51.492,
+          "lon": 4.185,
+          "off_m": 3000,
+          "site": "marollegat"
+        }
+      }
+    ],
+    "stations": [
+      {
+        "held_out": true,
+        "lat": 51.495,
+        "lon": 4.182,
+        "off_m": 3000,
+        "site": "marollegat"
+      },
+      {
+        "held_out": true,
+        "lat": 51.615,
+        "lon": 3.715,
+        "off_m": 2000,
+        "site": "oosterschelde.roompotsluis.binnen"
+      },
+      {
+        "held_out": true,
+        "lat": 51.594,
+        "lon": 4.006,
+        "off_m": 2000,
+        "site": "stavenisse"
+      },
+      {
+        "held_out": true,
+        "lat": 51.492,
+        "lon": 4.185,
+        "off_m": 3000,
+        "site": "marollegat"
+      }
+    ]
+  }
+}

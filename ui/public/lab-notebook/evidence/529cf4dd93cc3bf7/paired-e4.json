@@ -1,0 +1,328 @@
+{
+ "oct03": {
+  "runs": [
+   {
+    "case": "oct03",
+    "split": false,
+    "power": 4,
+    "t0": 1790409600,
+    "dt": 300.0,
+    "issue": 1791014400,
+    "steps": 6048,
+    "stations": [
+     "MSL",
+     "NSL",
+     "SSI",
+     "RVB",
+     "PCT",
+     "CSE",
+     "EMM",
+     "ANH",
+     "MRZ",
+     "river_side",
+     "marsh_side",
+     "port"
+    ],
+    "geometry": null,
+    "cycle_equal": true,
+    "counts": {
+     "1": 6046,
+     "2": 2
+    },
+    "isolated": {
+     "base": {
+      "substeps": {
+       "1": 6048
+      },
+      "imbalance": 0.0,
+      "peak_m3s": 0.0
+     },
+     "split": {
+      "substeps": {
+       "1": 6048
+      },
+      "imbalance": 0.0,
+      "peak_m3s": 0.0,
+      "dz_ft": 1.3841363167898932e-14,
+      "dq_cfs": 1.344962282894207e-10,
+      "matches": true
+     },
+     "positive": {
+      "substeps": {
+       "1": 6048
+      },
+      "imbalance": 0.0,
+      "peak_m3s": 0.0,
+      "dz_ft": 0.0006129544406031141,
+      "dq_cfs": 5.2854982659811185,
+      "matches": false
+     },
+     "identity_ok": true
+    },
+    "sha256": "458f35b0d727c9eff7e80879eb1da2742beac1e310ec2979a035bc7efdeacfef",
+    "seconds": 90.73573400796158
+   },
+   {
+    "case": "oct03",
+    "split": true,
+    "power": 4,
+    "t0": 1790409600,
+    "dt": 300.0,
+    "issue": 1791014400,
+    "steps": 6048,
+    "stations": [
+     "MSL",
+     "NSL",
+     "SSI",
+     "RVB",
+     "PCT",
+     "CSE",
+     "EMM",
+     "ANH",
+     "MRZ",
+     "river_side",
+     "marsh_side",
+     "port"
+    ],
+    "geometry": {
+     "original": 484,
+     "leg": 553,
+     "split": 1,
+     "node": 484,
+     "length_m": 9275.9784,
+     "at_m": 1545.9964,
+     "projected_offset_m": 358.81872021541903,
+     "initial_stage_m": 1.844890587615967,
+     "initial_flow_m3s": -51.57702059978476,
+     "manning": 0.02
+    },
+    "cycle_equal": true,
+    "counts": {
+     "1": 6048
+    },
+    "imbalance": 0.0,
+    "worst": 0.0,
+    "sha256": "00a76c606e2f7fab86ab63aded68270705a7ecc09d6cfd14abe5adb715991645",
+    "seconds": 133.55048741702922
+   }
+  ],
+  "passed": false,
+  "first_substep": "2026-10-11T16:35Z",
+  "n_substep": 2,
+  "commands": 0,
+  "first_command": null,
+  "peak_command": 0.0,
+  "stage_ft": {
+   "max": 0.001167239409382681,
+   "maximum_with_warmup": 0.001167239409382681,
+   "rmse": 1.82965633236482e-05,
+   "p50": 5.2830962271599446e-08,
+   "p99": 6.339099579090396e-05,
+   "counts": 236,
+   "first": "2026-09-26T19:45Z",
+   "stations": {
+    "MSL": 0.0003657016376483746,
+    "NSL": 0.0004075321842664792,
+    "SSI": 0.00029317220605618033,
+    "RVB": 0.00022729301214674535,
+    "PCT": 0.001167239409382681,
+    "CSE": 0.000326863047281023,
+    "EMM": 0.00027685603992244623,
+    "ANH": 0.00023977604267777508,
+    "MRZ": 0.0,
+    "river_side": 0.00036643263324576125,
+    "marsh_side": 0.00035242695957915515,
+    "port": 0.0009985222131638771
+   },
+   "first_station": "river_side"
+  },
+  "flow_cfs": {
+   "max": 154.29654646808922,
+   "maximum_with_warmup": 154.29654646808922,
+   "rmse": 1.9170123506954186,
+   "p50": 0.0036198001180309802,
+   "p99": 3.4099481558185554,
+   "counts": 3989,
+   "first": "2026-09-26T17:35Z",
+   "stations": {
+    "MSL": 2.0010549305070526,
+    "NSL": 2.056116813870176,
+    "SSI": 19.10334086966759,
+    "RVB": 8.937761339446297,
+    "PCT": 108.08886924176477,
+    "CSE": 27.95118998317048,
+    "EMM": 5.750803599108963,
+    "ANH": 8.469051001680782,
+    "MRZ": 154.29654646808922,
+    "river_side": 1.996907318583908,
+    "marsh_side": 1.996907318583908,
+    "port": 65.52729747162084
+   },
+   "first_station": "MRZ"
+  }
+ },
+ "nov19": {
+  "runs": [
+   {
+    "case": "nov19",
+    "split": false,
+    "power": 4,
+    "t0": 1794470400,
+    "dt": 300.0,
+    "issue": 1795089600,
+    "steps": 6048,
+    "stations": [
+     "MSL",
+     "NSL",
+     "SSI",
+     "RVB",
+     "PCT",
+     "CSE",
+     "EMM",
+     "ANH",
+     "MRZ",
+     "river_side",
+     "marsh_side",
+     "port"
+    ],
+    "geometry": null,
+    "cycle_equal": true,
+    "counts": {
+     "1": 6047,
+     "3": 1
+    },
+    "isolated": {
+     "base": {
+      "substeps": {
+       "1": 6048
+      },
+      "imbalance": 0.0,
+      "peak_m3s": 0.0
+     },
+     "split": {
+      "substeps": {
+       "1": 6048
+      },
+      "imbalance": 7.78514001149427e-21,
+      "peak_m3s": 3.552713678800501e-15,
+      "dz_ft": 1.2384377571277992e-14,
+      "dq_cfs": 1.3349252509323098e-10,
+      "matches": true
+     },
+     "positive": {
+      "substeps": {
+       "1": 6048
+      },
+      "imbalance": 0.0,
+      "peak_m3s": 0.0,
+      "dz_ft": 0.0007835303274822505,
+      "dq_cfs": 5.638250174224633,
+      "matches": false
+     },
+     "identity_ok": true
+    },
+    "sha256": "61cc51429412e14961009a0e14c2dcd1bfa322e6421cbbe6bfec915b8fd5a8a8",
+    "seconds": 125.86232816096162
+   },
+   {
+    "case": "nov19",
+    "split": true,
+    "power": 4,
+    "t0": 1794470400,
+    "dt": 300.0,
+    "issue": 1795089600,
+    "steps": 6048,
+    "stations": [
+     "MSL",
+     "NSL",
+     "SSI",
+     "RVB",
+     "PCT",
+     "CSE",
+     "EMM",
+     "ANH",
+     "MRZ",
+     "river_side",
+     "marsh_side",
+     "port"
+    ],
+    "geometry": {
+     "original": 484,
+     "leg": 553,
+     "split": 1,
+     "node": 484,
+     "length_m": 9275.9784,
+     "at_m": 1545.9964,
+     "projected_offset_m": 358.81872021541903,
+     "initial_stage_m": 0.4957499361991883,
+     "initial_flow_m3s": 28.682241760401755,
+     "manning": 0.02
+    },
+    "cycle_equal": true,
+    "counts": {
+     "1": 6045,
+     "3": 1,
+     "2": 2
+    },
+    "imbalance": 0.0,
+    "worst": 0.0,
+    "sha256": "65dd8b792a5aa2b93e6c9a5d447cf2f8b4afeae7c08acfdec9aae3112e1b44f9",
+    "seconds": 45.04881982202642
+   }
+  ],
+  "passed": false,
+  "first_substep": "2026-11-26T05:55Z",
+  "n_substep": 2,
+  "commands": 0,
+  "first_command": null,
+  "peak_command": 0.0,
+  "stage_ft": {
+   "max": 0.0003122119711673754,
+   "maximum_with_warmup": 0.0003122119711673754,
+   "rmse": 1.3377020489898323e-05,
+   "p50": 2.657643194403647e-08,
+   "p99": 5.973780174968191e-05,
+   "counts": 220,
+   "first": "2026-11-14T11:10Z",
+   "stations": {
+    "MSL": 0.0002004863008431279,
+    "NSL": 0.00026815604068586296,
+    "SSI": 0.00015836664123503041,
+    "RVB": 0.00025796353240092884,
+    "PCT": 0.0003122119711673754,
+    "CSE": 0.00017767163422410803,
+    "EMM": 0.00015170766377359257,
+    "ANH": 0.000145853463902057,
+    "MRZ": 0.0,
+    "river_side": 0.00020076596219809062,
+    "marsh_side": 0.00020219616377614713,
+    "port": 0.0003034681578002463
+   },
+   "first_station": "EMM"
+  },
+  "flow_cfs": {
+   "max": 80.31850961659802,
+   "maximum_with_warmup": 80.31850961659802,
+   "rmse": 1.4271684812579488,
+   "p50": 0.001545954673019878,
+   "p99": 3.9845512633599727,
+   "counts": 3941,
+   "first": "2026-11-13T07:45Z",
+   "stations": {
+    "MSL": 1.3989209902720177,
+    "NSL": 1.1399407521103058,
+    "SSI": 10.279337804104216,
+    "RVB": 20.32150619459935,
+    "PCT": 22.184006835901528,
+    "CSE": 12.920168037751864,
+    "EMM": 2.0106959711229138,
+    "ANH": 11.190033343300456,
+    "MRZ": 80.31850961659802,
+    "river_side": 1.3972103933447215,
+    "marsh_side": 1.3972103933447215,
+    "port": 19.0607351906001
+   },
+   "first_station": "MRZ"
+  }
+ }
+}

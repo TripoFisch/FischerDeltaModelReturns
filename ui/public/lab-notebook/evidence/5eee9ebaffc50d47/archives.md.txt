@@ -1,0 +1,36 @@
+# What the Dutch laboratories actually measured
+
+## Which barrier studies were recovered?
+
+The Rijkswaterstaat indexes identify [the Oosterschelde tide experiment](https://open.rijkswaterstaat.nl/open-overheid/@235449/getijmodel-oosterschelde-resultaten/) and [the basin partition study](https://open.rijkswaterstaat.nl/@75156/compartimentering-oosterschelde-0/). Direct requests for those records and for Rijnmond returned a certificate error on the research machine. The [attempts](catalog.json) are recorded. No certificate override was used. We cannot verify the full forcing, surveyed grid or discharge series of the original M1437 setup from a catalog citation.
+
+We recovered [Delft Hydraulics Z88, July 1989](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf) through VLIZ. This retrospective contains several distinct experiments. The [archive receipt](z88-receipt.json) identifies the precise edition.
+
+| Physical comparison | Source in Z88 | What can be checked | Main limit |
+| --- | --- | --- | --- |
+| Nine cross sections, 1 to 40 flume | [4.12–4.13](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf#page=51) | Local coefficient for a fixed sill section and two flow directions | Head between a point 40 m upstream and a point 200 m downstream, including the stated wall adjustment |
+| M1000 tidal basin, scale 1 to 400 in plan and 1 to 100 in depth | [4.14](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf#page=53), [4.24–4.25](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf#page=63) | Peak flow relative to original geometry, by direction at several effective openings | Distorted model. Partial-stage forcings and all construction dates cannot be recovered. Direct readings and stage-derived rates are kept separate |
+| M1001 gap experiments, 1 to 80 in all dimensions | [4.14](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf#page=53), [8.26–8.28](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf#page=166) | Completed stage, three channels, ebb and flood. Six pairs with prototype values | Averaging over two hours near the maximum. The work-harbour head includes losses farther from the structure |
+| Field surveys only | [Tables 8.4 and 8.5](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf#page=167) | Conditions at the completed sections with side fill | Three separate dates, no simultaneous measurement of total estuary discharge |
+
+The flume measurements have an uncertainty allowance of roughly 5%. Section coefficients near 0.90 to 0.92 vary with height and head. Head dependence in construction tests can reach about 20%. The larger physical comparisons are closer to 10%. Field uncertainty can reach 15% or more when the head difference is small. These are order-of-magnitude cautions from the report, not Gaussian error bars. They cannot support choosing between nearby coefficients by the third decimal place.
+
+### Why the head matters
+
+A head sensor about 600 m from a structure responds to friction and bends between it and the opening. The report found an earlier construction phase in which only about 55–60% of the measured head was associated with the structure. That example in [section 4.2](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf#page=63) is specific to the unfinished barrier. Applying its adjustment after completion would mix construction phases. Figure 4.17 uses the local coefficient times the opening area, whereas Table 8.5 uses the larger-scale coefficient referenced to the work harbours. The [response test](aperture-contract.md) keeps the local effective area intact, and the [completion test](dutch-completion-plan.md) uses the measured pairs without an extra flume factor.
+
+### Geometry of the finished barrier
+
+The [Rijkswaterstaat design account](https://www.vliz.be/imisdocs/publications/ocrd/242069.pdf#page=139) describes a flow width of 39.5 m at each opening. The original diagram shows an extra span at Roompot. The later design and [monitoring account](https://www.tocardo.com/wp-content/uploads/2021/04/Monitoring-getijdenturbines-Oosterscheldekering-2018.pdf#page=65) support 31 openings in Roompot, 16 in Schaar and 15 in Hammen, with an overhead limit around +1 m NAP. The [Z88 design discussion](https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf#page=20) gives 17,600 m² below mean sea level. The historical design target at Yerseke and the later reported tidal range are different quantities. Neither is a laboratory prediction residual.
+
+A [TU Delft section inventory, Table 3-1](https://repository.tudelft.nl/file/File_5ef0ee87-8461-422d-9f76-a1bc7e8e56b4?preview=1#page=29) supports gross areas including pillars of about 11,991, 4,139 and 4,268 m² in that order. These only determine approximate area shares. A [later survey](https://pure.tudelft.nl/ws/portalfiles/portal/4682731/2016_The_Eastern_Scheldt_Survey_Brand_Kothuis_Prooijen_final.pdf#page=15) gives about 17,900 m² open, with a mean tidal prism of about 880 million cubic metres after compartment works. The prior and modern study windows represent different storage, morphology and tides. Do not use this number as an exact check on the current replays.
+
+## A second, independent laboratory on the Rotterdam waterway
+
+The [Rijkswaterstaat Rijnmond record, 797473](https://open.rijkswaterstaat.nl/@55207/getijmodel-rijnmond/) describes four M900 reports on construction and calibration, bed roughness, Europoort settings for 5 June 1968 and the Haringvliet closure. The [national archive](https://www.nationaalarchief.nl/onderzoeken/archief/3.07.07/invnr/041.2) also identifies Rijnmond as M900. These references do not establish which river inflows or sluice settings applied in an individual experiment. No score for the effect of closing Haringvliet follows from them.
+
+The independent evidence is a later phase of work in the Rotterdam waterway. Breusers and van Os [Publication 249](https://publications.deltares.nl/Pub249.pdf) describes the development of the Europoort laboratory. [Publication 254](https://publications.deltares.nl/Pub254.pdf) explains the Rijnmond tide and salinity controls. Both describe a distorted physical model with 640 to one in plan, 64 to one in depth and 80 to one in time. The corresponding velocity factor is 8 and the discharge factor is 327,680. We do not assume all runs share the same geometry. The [retrieved 249](pub249-receipt.json) and [retrieved 254](pub254-receipt.json) have distinct archive identities.
+
+The reported stage measurement error is below 1 cm at full scale. [Publication 249, printed p. 18](https://publications.deltares.nl/Pub249.pdf#page=23) also distinguishes the error of the tidal control equipment from that of the stage instrument. River forcing can be less certain. The authors discuss discharge errors up to 20% and timing differences up to 30 minutes on [printed p. 21](https://publications.deltares.nl/Pub249.pdf#page=26). They adjusted bed resistance and river boundary conditions to reproduce propagation on 16 June 1973 and retained 22 June 1974 for verification. We use the latter comparison only. No individual 1974 discharge settings or actual issue-time forecasts are inferred from Figure 8.
+
+[Return to results](README.md) · [Numerical audit](checks.txt) · [Rerun instructions](reproduce.md)

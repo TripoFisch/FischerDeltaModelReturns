@@ -1,0 +1,11 @@
+--- a/python/fdmr_plugins/river_routing/channel.py
++++ b/python/fdmr_plugins/river_routing/channel.py
+@@ -132,2 +132,8 @@
+     def r2(c: np.ndarray, y: np.ndarray) -> float:
++        # A rectangular section can have identical widths at every flow.
++        # R-squared is undefined for constant targets. Report a finite fit
++        # diagnostic without changing either exponent or hinge selection.
++        if np.ptp(y) == 0:
++            tol = 64 * np.finfo(float).eps * max(1.0, abs(float(y[0])))
++            return float(np.max(np.abs(d @ c - y)) <= tol)
+         return 1 - float(((d @ c - y) ** 2).sum()) / float(((y - y.mean()) ** 2).sum())

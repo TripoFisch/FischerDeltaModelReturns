@@ -1,0 +1,237 @@
+{
+  "id": "delta-cloud-noise-20261229",
+  "title": "Do small offsets, bad readings or stale gauges erase the advantage?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A frozen final reading barely matters. Losing a whole set of gauges can erase the advantage over the original analysis on the matched five-site panel.",
+  "question": "The reported conductivity gain is smaller than some plausible raw measurement perturbations. How stable is the difference on exactly the same target?",
+  "method": [
+    "Use ±3% prelaunch perturbations to the 35 candidate meter streams within the inverse in isolation. Replace the newest available reading at each eligible site with its penultimate value in a separate case. Withhold every third gauge by stable order in three disjoint groups and retain all three. Preserve the raw target, the original solver and unchanged reconstruction constraints. Also report matched QUAL and persistence changes."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation."
+  ],
+  "results": [
+    "Changing input conductivity by +3% or −3% reduced overall relative error 0.328% or 0.344%. Both retained 12 of 15 strict wins. Repeating the previous reading retained 0.336%.",
+    "Dropping every third instrument at three different offsets left gains of 0.196%, 0.183% and 0.296%. At one offset mean matched error rose to 607.97 µS/cm, against 607.94 before correction. The other offsets kept 12 strict wins."
+  ],
+  "limitations": [
+    "Three percent is a sensitivity assumption, not a specification for any gauge.",
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Distributed observations reduce reliance on an individual report. Coverage loss is more consequential here than the last reading.",
+  "prediction": "None of these changes added a nominal window loss above 5%. The same 96 of 231 comparisons beat holding steady.",
+  "decision": "Keep broad geographic coverage as a separate issue-time check. A stale last value alone is a weak failure test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-noise-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Prelaunch controls and commands",
+      "path": "tools/validation/bay_reaches_20261229/starting-salt.md"
+    },
+    {
+      "label": "Prior water and collocation",
+      "path": "tools/validation/bay_reaches_20261229/sample_cloud.py"
+    },
+    {
+      "label": "Five-minute transport weights",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Forward, inverse and distance alternatives",
+      "path": "tools/validation/bay_reaches_20261229/prepare_cloud.py"
+    },
+    {
+      "label": "Point sample proof · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-prelocation.json"
+    },
+    {
+      "label": "Meter eligibility · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-meter-innovation.csv"
+    },
+    {
+      "label": "Weights and checks · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-weights.json"
+    },
+    {
+      "label": "Point sample proof · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-prelocation.json"
+    },
+    {
+      "label": "Meter eligibility · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-meter-innovation.csv"
+    },
+    {
+      "label": "Weights and checks · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-weights.json"
+    },
+    {
+      "label": "Point sample proof · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-prelocation.json"
+    },
+    {
+      "label": "Meter eligibility · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-meter-innovation.csv"
+    },
+    {
+      "label": "Weights and checks · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-weights.json"
+    },
+    {
+      "label": "Point sample proof · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-prelocation.json"
+    },
+    {
+      "label": "Meter eligibility · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-meter-innovation.csv"
+    },
+    {
+      "label": "Weights and checks · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-weights.json"
+    },
+    {
+      "label": "Point sample proof · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-prelocation.json"
+    },
+    {
+      "label": "Meter eligibility · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-meter-innovation.csv"
+    },
+    {
+      "label": "Weights and checks · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-weights.json"
+    },
+    {
+      "label": "Point sample proof · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-prelocation.json"
+    },
+    {
+      "label": "Meter eligibility · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-meter-innovation.csv"
+    },
+    {
+      "label": "Weights and checks · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-weights.json"
+    },
+    {
+      "label": "Experiment guide",
+      "path": "tools/validation/bay_reaches_20261229/hydraulic.md"
+    },
+    {
+      "label": "Trial implementation",
+      "path": "tools/validation/bay_reaches_20261229/seed_cloud.py"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/sensorstress-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/sensorstress-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/sensorstress-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/sensorstress-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/sensorstress-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/sensorstress-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Earlier window stresses",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Fixed-water replays",
+      "path": "tools/validation/bay_reaches_20261229/stress_cloud.py"
+    },
+    {
+      "label": "Numerical checks · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-resist.json"
+    },
+    {
+      "label": "Numerical checks · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-resist.json"
+    },
+    {
+      "label": "Numerical checks · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-resist.json"
+    },
+    {
+      "label": "Numerical checks · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-resist.json"
+    },
+    {
+      "label": "Numerical checks · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-resist.json"
+    },
+    {
+      "label": "Numerical checks · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-resist.json"
+    },
+    {
+      "label": "Commands and support",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

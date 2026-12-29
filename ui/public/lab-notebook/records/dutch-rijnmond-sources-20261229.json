@@ -1,0 +1,82 @@
+{
+  "id": "dutch-rijnmond-sources-20261229",
+  "title": "Which Rijnmond laboratory cases isolate the effect of Haringvliet closure?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A later Europoort verification day is recoverable. The isolated effect of closing Haringvliet is still unknown.",
+  "question": "Can the Rijnmond physical tide and density model separate bathymetric roughness, the entrance tide and the hydraulic response to closing the Haringvliet?",
+  "method": [
+    "Consult Rijkswaterstaat public catalog record 797473 and the corresponding Delft Hydraulics material. Begin with the roughness and closed Haringvliet volumes of M900 where accessible. Record actual layouts, dates, laboratory measurements, field controls and known limitations, including differences between physical and prototype scales.",
+    "Do not combine the 1968 Europoort setup and the closure scenario unless the apparatus, forcing and meaning of the response match. If a usable paper cannot be recovered, preserve its provenance and seek a separate open report on a related experiment rather than digitizing a substitute model."
+  ],
+  "measured": [
+    "Report both positive and failed archive checks. Forward to a numerical test only a physical result with identifiable forcing and channel support. Do not estimate an accuracy score from a design assumption, chart lacking a scale or an observation already imposed at a boundary."
+  ],
+  "results": [
+    "The Rijnmond catalog identifies an M900 roughness test, a 5 June 1968 case and a separate Haringvliet closure study. Direct retrieval failed certificate verification.",
+    "Delft Hydraulics Publications 249 and 254 were accessible. The 640 to one plan scale, 64 to one depth scale and tidal controls are documented.",
+    "Publication 249 separates the 16 June 1973 calibration from physical verification on 22 June 1974. It warns about uncertainty in the river flows and timing."
+  ],
+  "limitations": [
+    "An archive title alone does not establish comparable operating conditions. A physical model may have used a fixed density structure or been individually calibrated.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Use the linked publication identities, calibration dates and printed page numbers. Source access failures are retained in catalog.json."
+  ],
+  "physics": "The 1974 verification plot preserves a physical response along both the Rotterdam waterway and the Oude Maas. We could not establish identical operating conditions in the older M900 reports.",
+  "prediction": "No numerical forecast or closure benefit follows from a catalog entry.",
+  "decision": "Use the later verification as its own experiment. Leave the isolated Haringvliet effect unscored.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Use the later verification as its own experiment. Leave the isolated Haringvliet effect unscored."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_dutch_20261229/dutch-rijnmond-sources-plan.md"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_dutch_20261229/README.md"
+    },
+    {
+      "label": "Physical apparatus and source assessment",
+      "path": "tools/validation/bay_dutch_20261229/archives.md"
+    },
+    {
+      "label": "catalog.json",
+      "path": "tools/validation/bay_dutch_20261229/catalog.json"
+    },
+    {
+      "label": "pub249-receipt.json",
+      "path": "tools/validation/bay_dutch_20261229/pub249-receipt.json"
+    },
+    {
+      "label": "pub254-receipt.json",
+      "path": "tools/validation/bay_dutch_20261229/pub254-receipt.json"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_dutch_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_dutch_20261229/sources.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_dutch_20261229/checks.txt"
+    }
+  ]
+}

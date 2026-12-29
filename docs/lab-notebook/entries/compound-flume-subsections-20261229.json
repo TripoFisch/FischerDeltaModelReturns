@@ -1,0 +1,100 @@
+{
+  "id": "compound-flume-subsections-20261229",
+  "title": "Do separate floodplain and main-channel conveyances improve overbank geometry?",
+  "date": "2026-12-29",
+  "phase": "Physical flume",
+  "status": "completed",
+  "summary": "Separate banks help at high flow, but their wetted edges matter.",
+  "question": "Does water moving slowly on a bench require a different calculation from water in the center?",
+  "method": [
+    "Test the entire section as one Manning channel, then combine a main channel and two overbank portions using their separate wetted areas and physical perimeters. Compare zero interface perimeter with accounting for the full interface. Include the one-sided bench and the plain trapezoid. Fit effective resistance using training points only. Use the common bed slope, never the measured verification slope in a prediction. Use Wark (1993), University of Glasgow, Appendix 3. Separate rough and smooth surfaces. For repeated measurements at the same flow, give a discharge group one role and never train on a held point. Primary high-flow extrapolation fits the lower 70% of distinct sorted discharges, minimum eight retained for the existing model, and verifies strictly above this range. A second interpolation removes every fourth sorted distinct discharge group. Report any empty test or unavailable fit rather than relaxing minimum counts. Use stage comparisons through the same geometric area inversion. The Sturgeon hydraulic depth is area divided by top width and must not be mistaken for the deepest stage."
+  ],
+  "measured": [
+    "Use matched discharge and measured section. Report inferred stage RMSE in millimetres and normalized section area, top width and mean velocity errors. Require physically admissible states, smaller overall stage and velocity error against the unmodified Sturgeon fit on eligible held observations, no geometric family losing more than 5% and robustness to geometry, slope and reported instrument precision. Report unsupported fits and losses. A bench test alone cannot establish a Bay forecast improvement."
+  ],
+  "results": [
+    "The larger-flow equivalent depth errors were 28.29 mm for a single Manning section, 11.75 mm for divided conveyance and 11.16 mm when the interface acts like a wall.",
+    "On the systematic split even the wall sensitivity missed by 6.20 mm, versus 2.47 mm for the current fit."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 physical-model exercise. The experimental data must be measured in a laboratory. A separate numerical simulation cannot substitute for measurements. Keep unit conversions, equipment, coordinates, case definitions and calibration support explicit. The archive date is distinct from the original laboratory experiment. No field forecast, fish score or live code changes.",
+    "Retrospective physical-model study. No production change. A measured discharge supplied to reconstruct water depth is not an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the original document and archived inputs. Follow the offline instructions, then run python -B verify_flume.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A flooded bench changes resistance. Treating the interface as a solid wall imposes an artificial force.",
+  "prediction": "The divided calculation also increased high-flow mean speed error from 7.04% to 8.61% despite the better overall stage.",
+  "decision": "Do not replace the fitted relation with an uncoupled split.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_compound_flume_20261229/subsections-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_geometry.py",
+      "label": "flume_geometry.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_physics.py",
+      "label": "flume_physics.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/flume_bench.py",
+      "label": "flume_bench.py"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/high.json",
+      "label": "high.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/interior.json",
+      "label": "interior.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/source-wark.json",
+      "label": "source-wark.json"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_compound_flume_20261229/verify_flume.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

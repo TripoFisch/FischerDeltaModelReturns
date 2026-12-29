@@ -1,0 +1,78 @@
+{
+  "id": "delft-prismatic-inputs-20261229",
+  "title": "Can we reconstruct the 1973 Delft tidal flume?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The Delft appendix supports 35 distinct physical experiments on tidal salt intrusion, including 32 with both limits measured.",
+  "question": "The recirculating experiment separates tide strength from mean flow. Do the published controls and reported units allow a physically closed experiment?",
+  "method": [
+    "Check the primary source if available and the Delft compilation. Audit Froude similarity, prototype and original units, repeated settings, any different mouth thresholds, consistency of salinity, observed slack phase convention and missing boundary values. Distinguish measured data from the thesis simulations. Require an unambiguous physical prescription or label the calculation as a sensitivity study."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "The 40 rows contain six appearances of the same reference. The depth series calls that condition 1. Geometry, forcing and both distances identify it as 4. Rows 18, 31 and 32 give only the maximum distance.",
+    "The horizontal, vertical and clock ratios are 640, 64 and 80. A model tide lasts 558.75 s. The published 0.8 m reference amplitude corresponds to 12.5 mm in the laboratory.",
+    "At three higher Chézy values the density contrast also changes from 0.0215 to 0.023. This is not an isolated roughness test. The appendix lists 17.98 m for the deepest case, while the overview lists 19.98. Use the row paired with the measurement."
+  ],
+  "limitations": [
+    "A secondary Delft compilation supplies the observations. No raw 1973 instrument series was available. Do not count any of its numerical predictions as observations.",
+    "Delft appendix located before registration. Do not use measured salt limits to choose physical parameters. A sensitivity test on a known flume is a development experiment. Preserve untouched field and operational records."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Variable upstream inflow imitated different effective channel lengths in a fixed 100 m tank. The width and depth have different scale factors.",
+  "prediction": "The missing mouth concentration history and imposed upstream waveform prevent a unique reconstruction.",
+  "decision": "Retain the full observed ranges. Treat an idealized prismatic tide as a sensitivity test, separating missing limits and repeated controls.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delft-prismatic-inputs-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Delft source, scaling and method",
+      "path": "tools/validation/bay_reaches_20261229/delft-study.md"
+    },
+    {
+      "label": "Measured cases and hydraulic reference",
+      "path": "tools/validation/bay_reaches_20261229/rigter.py"
+    },
+    {
+      "label": "Experimental settings",
+      "path": "tools/validation/bay_reaches_20261229/rigter-settings.csv"
+    },
+    {
+      "label": "Harmonic wave and flood distances",
+      "path": "tools/validation/bay_reaches_20261229/rigter-wave.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

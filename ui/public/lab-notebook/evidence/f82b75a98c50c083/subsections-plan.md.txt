@@ -1,0 +1,11 @@
+# Do separate floodplain and main-channel conveyances improve overbank geometry?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+Does water moving slowly on a bench require a different calculation from water in the center?
+
+Test the entire section as one Manning channel, then combine a main channel and two overbank portions using their separate wetted areas and physical perimeters. Compare zero interface perimeter with accounting for the full interface. Include the one-sided bench and the plain trapezoid. Fit effective resistance using training points only. Use the common bed slope, never the measured verification slope in a prediction. Use Wark (1993), University of Glasgow, Appendix 3. Separate rough and smooth surfaces. For repeated measurements at the same flow, give a discharge group one role and never train on a held point. Primary high-flow extrapolation fits the lower 70% of distinct sorted discharges, minimum eight retained for the existing model, and verifies strictly above this range. A second interpolation removes every fourth sorted distinct discharge group. Report any empty test or unavailable fit rather than relaxing minimum counts. Use stage comparisons through the same geometric area inversion. The Sturgeon hydraulic depth is area divided by top width and must not be mistaken for the deepest stage.
+
+Use matched discharge and measured section. Report inferred stage RMSE in millimetres and normalized section area, top width and mean velocity errors. Require physically admissible states, smaller overall stage and velocity error against the unmodified Sturgeon fit on eligible held observations, no geometric family losing more than 5% and robustness to geometry, slope and reported instrument precision. Report unsupported fits and losses. A bench test alone cannot establish a Bay forecast improvement.
+
+Sturgeon 2.1.3 physical-model exercise. The experimental data must be measured in a laboratory. A separate numerical simulation cannot substitute for measurements. Keep unit conversions, equipment, coordinates, case definitions and calibration support explicit. The archive date is distinct from the original laboratory experiment. No field forecast, fish score or live code changes.

@@ -1,0 +1,80 @@
+{
+  "snapshot": "Sturgeon 2.1.3, d4fb95ab with earlier local research outputs",
+  "date": "2026-12-29",
+  "sources": [
+    {
+      "label": "Prior survey check",
+      "path": "tools/validation/bay_strait_20261229/sections.py"
+    },
+    {
+      "label": "Earlier terrain and meter support",
+      "path": "tools/validation/bay_strait_20261229/shore.md"
+    },
+    {
+      "label": "Original terrain checksum",
+      "path": "tools/validation/scorecard_20261225/second/inputs.json"
+    },
+    {
+      "label": "2021 pressure and station identities",
+      "path": "tools/validation/bay_shelf_20261229/support.json"
+    },
+    {
+      "label": "Earlier levels and currents",
+      "path": "tools/validation/bay_strait_20261229/receipts.json"
+    },
+    {
+      "label": "Measured meter context",
+      "path": "tools/validation/bay_strait_20261229/currents.md"
+    },
+    {
+      "label": "Earlier projection",
+      "path": "tools/validation/bay_strait_20261229/projection.py"
+    },
+    {
+      "label": "Shelf reconstruction",
+      "path": "tools/validation/bay_shelf_20261229/reproduce.md"
+    },
+    {
+      "label": "Golden Gate exchange description",
+      "url": "https://pubs.usgs.gov/publication/ofr20231087/full"
+    },
+    {
+      "label": "USACE 1975 chapter sections 2.054-2.056 and Plate II-14, indexed transcript only",
+      "url": "https://www.spn.usace.army.mil/Portals/68/docs/Dredging/LMTS/1975/1975-11.pdf#page=15"
+    },
+    {
+      "label": "USACE Chesapeake Bay study Supplement C pp. C-61–C-63 and Table C-10",
+      "url": "https://www.govinfo.gov/content/pkg/CZIC-gc512-c45-c47-1984-supp-a-b-c/html/CZIC-gc512-c45-c47-1984-supp-a-b-c.htm"
+    },
+    {
+      "label": "NOAA NOS (1994), CBF (2015) historical DEM proxy",
+      "url": "https://gis.cbf.org/arcgis/rest/services/Bay_Bathymetry/ImageServer"
+    },
+    {
+      "label": "Vienna station",
+      "url": "https://tidesandcurrents.noaa.gov/benchmarks/8571773.html"
+    }
+  ],
+  "locks": {
+    "chesapeake-mesh.sha256": "6cc29b95cda125643cae2322d1bd1c9956d17290c8a57996bbbd11268d98e5bc",
+    "chesapeake-test.sha256": "447c55c392783201864302f6ba8e812c1ab12f09f492b1c61b9504ba286dc8bd",
+    "district.sha256": "8ce4e4f22ff355ca9d0b947c777dd2f1f38edabf1caa66391188270e1b2ff749",
+    "harbor.sha256": "c9bef704d976c99cf1f9583b2a2a8255a6c8833f8ce5920b01d8443e09252a93",
+    "initial.sha256": "232683537e6b970781b3dc48ff9d64c6397762e846284310d8a0ba73049d7b99",
+    "levels.sha256": "90e8b0f92138f14e490baab3476b9fb7df890d4baef51bb49b1253068e343dbd",
+    "modes.sha256": "31c212bd5c0872e9cf7356acf1e3ca1a523506fc64f6b8ffe1dbf5765018a180",
+    "placement.sha256": "d34e55ccb5e464e83470a290604b8a3c80fd9adfddc13171ca36f5b225d1c163",
+    "vector.sha256": "533bb8900ffd09520f69d68d761db37f6433bef8d8e6cc13a292828777146b3a"
+  },
+  "other_inputs": [
+    "chesapeake-source.json",
+    "district-source.json",
+    "survey.json",
+    "traces.txt",
+    "issue-sums.json"
+  ],
+  "private_optional": {
+    "file": "prism-traces.tar.gz",
+    "sha256": "7f970b48137aeaa199b873c55c7f8598ff888438a1a1fe69abea192a7f5213a4"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "sherman-bank-aperture-20261229",
+  "title": "Does a narrow high bench give an independent alternative to an all-depth connection?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A narrow elevated margin passes the numerical screens. A wider version improves more gauges against DSM2 but fails the extra station check.",
+  "question": "An all-depth width derived from an optical footprint can exaggerate the opening at low water. Would matching the deeper elbow while keeping shoal storage above the mapped bench reduce the conflict?",
+  "method": [
+    "Combine the existing positive-mask minimum and median widths with the original two elevated-bench heights, 0 and 0.5 m in native section coordinates. Keep all four combinations. Separately check a wider mean-stage opening with the imagery-supported central depth and a ramp from −1 to −0.5 m. Require total storage at uniform stage and explicit mass transfer. Full hydraulic controls and reruns without retuning the width."
+  ],
+  "measured": [
+    "First check each against a physically identical no-change rerun. Require stable convergence, verified operations, nonnegative concentrations, a bounded water ledger and full-trace salt residual below 1e-6. Require channel water balance across the changed area, common timestamps and the same forcings. Require lower mean and non-worse median relative conductivity error overall and in week two, no 5% site loss in any of the seven bands, no loss in held-reading wins overall or at excluded sites, no loss of matched DSM2 full-period win counts, and no flow station more than 5% worse. Compare against both the guarded restart and any revised numerical control. A rough geometry estimate can justify a survey, never promotion on its own. Treat changed adaptive time steps and forcing operations as possible confounds."
+  ],
+  "results": [
+    "Moving 3.75% of the upper width between reaches 297 and 281 from 0.5 to 1.0 m in section coordinates lowered mean station-relative conductivity error 0.082% over 233 comparisons and 0.095% in week two. Matched five-site wins went from 10 to 11 of 15. Typical absolute scale barely moved, with average station error 433.93 to 433.66 µS/cm.",
+    "The 10.11% elevated alternative won 13 of 15, but the recovered panel worsened by 0.0042%. The two lower benches and the deep connection exceeded the 5% station tolerance in one, six and 58 periods respectively."
+  ],
+  "limitations": [
+    "An optical width is a horizontal constraint. Its submerged aperture and vertical datum remain unmeasured.",
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Shared high-stage storage is compatible with the measured footprint. The elevations remain hypothetical. The wider transfer changed operating steps and cannot determine a true bank elevation.",
+  "prediction": "The narrow elevated case also passes against the minimum-flow control and improves 10 of the 17 restored sites. Mean discharge error rises slightly, from 265.83 to 265.88 m³/s. Holding steady still wins 135 of 231 conductivity pairs.",
+  "decision": "Retest only the narrow geometry with a separate salt analysis. Do not promote a width inferred from these six dates.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/sherman-bank-aperture-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Hydraulic and restart checks",
+      "path": "tools/validation/bay_reaches_20261229/hydraulic.md"
+    },
+    {
+      "label": "Build isolated math library",
+      "path": "tools/validation/bay_reaches_20261229/marsh_build.py"
+    },
+    {
+      "label": "One-way endpoint audit",
+      "path": "tools/validation/bay_reaches_20261229/strip_trial.py"
+    },
+    {
+      "label": "Vegetation classification",
+      "path": "tools/validation/bay_reaches_20261229/habitat.json"
+    },
+    {
+      "label": "Parallel storage transfer",
+      "path": "tools/validation/bay_reaches_20261229/axial.py"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/shelves-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/shelves-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/shelves-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/shelves-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/shelves-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/shelves-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Full water replay",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "Discharge by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/shelves-q.csv"
+    },
+    {
+      "label": "Paired control · Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/shelvesmin-review.json"
+    },
+    {
+      "label": "Paired control · Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/shelvesmin-ec.csv"
+    },
+    {
+      "label": "Paired control · Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/shelvesmin-qual.json"
+    },
+    {
+      "label": "Paired control · Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/shelvesmin-receipts.json"
+    },
+    {
+      "label": "Paired control · Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/shelvesmin-extended.json"
+    },
+    {
+      "label": "Paired control · Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/shelvesmin-extended.csv"
+    },
+    {
+      "label": "Paired control · Discharge by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/shelvesmin-q.csv"
+    },
+    {
+      "label": "Elevated width section",
+      "path": "tools/validation/bay_reaches_20261229/overbank.py"
+    },
+    {
+      "label": "Independent widths",
+      "path": "tools/validation/bay_reaches_20261229/alt_level.py"
+    },
+    {
+      "label": "Footprint",
+      "path": "tools/validation/bay_reaches_20261229/corridor.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

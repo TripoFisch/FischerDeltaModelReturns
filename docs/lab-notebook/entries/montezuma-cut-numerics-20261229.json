@@ -1,0 +1,92 @@
+{
+  "id": "montezuma-cut-numerics-20261229",
+  "title": "Why did an internal bookkeeping junction disturb tides far away?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The extra junction reproduces the isolated channel to roundoff. In the regional model the trajectories separate even more when the nonlinear tolerance is tightened.",
+  "results": [
+    "At the original 0.0001 solver tolerance the maximum change in discharge was 154.30 ft³/s on October 3 and 80.32 ft³/s on November 19, repeating the first failed test. Two accepted step counts differed on each run. The logged rule commands were identical.",
+    "At 0.000001 the peaks grew to 258.59 and 102.44 ft³/s, with 82 and 4 differing step counts. At 0.00000001 they were 852.84 and 255.74 ft³/s, with 214 and 138 differences. Some command vectors diverged before the issue time. All six peak discharge changes were at Martinez, well away from the cut.",
+    "The original prescribed stage held exactly and all new junctions balanced. In all six paired tests with identical prescribed end levels the isolated empty cut changed discharge by less than 0.000000001 ft³/s. A 1% disturbance in initial flow gave a detectable peak of 5.29 or 5.64 ft³/s."
+  ],
+  "physics": "The split alone leaves the local channel equations equivalent. Regional differences accompany altered subdivision and operational feedback. This does not prove a single source of the instability.",
+  "prediction": "This is an identity check. There is no field-accuracy advantage to report. A regional storage comparison at this cut would remain confounded.",
+  "decision": "Reject the regional attachment across all three tolerances. Allow only a separately registered isolated branch experiment with both prescribed ends until whole-network reproducibility is established.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The exact regional identity threshold failed at all tolerances. Prescribed-end isolation and disturbance detection passed."
+    }
+  ],
+  "question": "Does the split differ within the reach, or do network iteration and gate decisions amplify numerical differences?",
+  "method": [
+    "Compare matched convergence settings in each archive and repeat in a single reach with prescribed ends. Keep the original identity tolerances for every pair."
+  ],
+  "measured": [
+    "Subdivided steps, control decisions, water-level and discharge deviations by site and date and a positive sensitivity control."
+  ],
+  "limitations": [
+    "Agreement in a replay with two prescribed end stages would validate the local algebra only."
+  ],
+  "reproduction": [
+    "Use the cut reproducibility note. Each pair contains the original and split monitor digests, count histories, pressure and flow errors and a separately forced reach-level positive control."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/cut-numerics-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Original algorithm",
+      "path": "tools/validation/bay_montezuma_20261229/channel_cut.py"
+    },
+    {
+      "label": "Frozen identity thresholds",
+      "path": "tools/validation/bay_montezuma_20261229/channel-cut-plan.md"
+    },
+    {
+      "label": "Convergence and isolation guide",
+      "path": "tools/validation/bay_montezuma_20261229/cut-numerics.md"
+    },
+    {
+      "label": "Matched solver trials",
+      "path": "tools/validation/bay_montezuma_20261229/cut_precision.py"
+    },
+    {
+      "label": "Reference tolerance",
+      "path": "tools/validation/bay_montezuma_20261229/paired-e4.json"
+    },
+    {
+      "label": "One hundred times tighter",
+      "path": "tools/validation/bay_montezuma_20261229/paired-e6.json"
+    },
+    {
+      "label": "Ten thousand times tighter",
+      "path": "tools/validation/bay_montezuma_20261229/paired-e8.json"
+    },
+    {
+      "label": "Hydraulic forcing setup",
+      "path": "tools/validation/bay_montezuma_20261229/path_water.py"
+    }
+  ]
+}

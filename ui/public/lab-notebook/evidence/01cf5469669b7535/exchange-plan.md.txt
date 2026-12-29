@@ -1,0 +1,11 @@
+# Can lateral momentum transfer resolve the floodplain velocity contrast?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+Does a conservative exchange between the core and the slower side flows improve prediction beyond a divided channel?
+
+Solve a uniform-flow momentum balance with interfacial drag proportional to the submerged interface height times the signed squared velocity difference. Apply the same exchange with opposite signs. Fit a single exchange coefficient on low-flow training points and test fixed values spanning zero, 0.003, 0.01, 0.03 and 0.1. Preserve nonnegative flow, total driving force and the zero-exchange limit. Compare fitted and fixed alternatives. Use Wark (1993), University of Glasgow, Appendix 3. Separate rough and smooth surfaces. For repeated measurements at the same flow, give a discharge group one role and never train on a held point. Primary high-flow extrapolation fits the lower 70% of distinct sorted discharges, minimum eight retained for the existing model, and verifies strictly above this range. A second interpolation removes every fourth sorted distinct discharge group. Report any empty test or unavailable fit rather than relaxing minimum counts. Use stage comparisons through the same geometric area inversion. The Sturgeon hydraulic depth is area divided by top width and must not be mistaken for the deepest stage.
+
+Use matched discharge and measured section. Report inferred stage RMSE in millimetres and normalized section area, top width and mean velocity errors. Require physically admissible states, smaller overall stage and velocity error against the unmodified Sturgeon fit on eligible held observations, no geometric family losing more than 5% and robustness to geometry, slope and reported instrument precision. Report unsupported fits and losses. A bench test alone cannot establish a Bay forecast improvement.
+
+Sturgeon 2.1.3 physical-model exercise. The experimental data must be measured in a laboratory. A separate numerical simulation cannot substitute for measurements. Keep unit conversions, equipment, coordinates, case definitions and calibration support explicit. The archive date is distinct from the original laboratory experiment. No field forecast, fish score or live code changes.

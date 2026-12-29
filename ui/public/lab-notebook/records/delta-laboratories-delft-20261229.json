@@ -1,0 +1,85 @@
+{
+  "id": "delta-laboratories-delft-20261229",
+  "title": "Can we reproduce Dutch freshwater and salt exchange?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "One Dutch laboratory control gives a time-resolved measurement of how much dyed water crosses the gate and returns.",
+  "question": "Salt leaking through a lock chamber is a controlled counterflow analogue of salt slumping into a Bay tributary. Which physical verification is possible?",
+  "method": [
+    "Identify Dutch experiments with density, geometry, time and measurements. Separate navigation forcing, ship mixing, and bubble screen trials from the unforced release. Check zero-effort controls first. Reproduce only applicable tests. Label observations from a real structure separately from its model. Quantify salt displacement from an internal plane and verify total inventory. Preserve data provenance and extraction limitations."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "The same unforced control appears in two charts. Extracting 25 samples from each gives a maximum discrepancy of 0.0144 of the original dye inventory.",
+    "About 81% is on the other side at 25 s, falling to 26% at 50 s and returning to 72% at 75 s. The fraction is about 30% at 100 s."
+  ],
+  "limitations": [
+    "Five-second chart samples and a two-percentage-point reading sensitivity do not replace the underlying frames. The first five seconds are sensitive to gate motion.",
+    "Methods and source leads were seen in an initial search. No computer-generated value or archive index substitutes for a laboratory measurement."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A reflecting density current can carry more than half of the original mass across the gate before reversing. A tracer that only mixes toward equal concentrations cannot reproduce it.",
+  "prediction": "Only the measured no-air release is used. There is no bubble-screen or vessel prediction.",
+  "decision": "Use one control to check two rounds of exchange and preserve distinct measurements of timing and transferred mass.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-delft-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Protocol and original sources",
+      "path": "tools/validation/bay_reaches_20261229/lock-study.md"
+    },
+    {
+      "label": "Rome releases and detector",
+      "path": "tools/validation/bay_reaches_20261229/roma.py"
+    },
+    {
+      "label": "Similarity controls",
+      "path": "tools/validation/bay_reaches_20261229/similarity.py"
+    },
+    {
+      "label": "Dutch controls",
+      "path": "tools/validation/bay_reaches_20261229/delft.py"
+    },
+    {
+      "label": "Reconstructed exchange",
+      "path": "tools/validation/bay_reaches_20261229/delft-analysis.csv"
+    },
+    {
+      "label": "Mass crossing the plane",
+      "path": "tools/validation/bay_reaches_20261229/delft-layered.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

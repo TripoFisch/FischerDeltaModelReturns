@@ -1,0 +1,198 @@
+{
+  "id": "prism-projection-20261229",
+  "title": "Can a short meter history recover a local velocity from the two-dimensional tide?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A short local history recovered much of the current signal but never beat the stronger long-history comparator on the registered monthly tests.",
+  "question": "Do a model velocity and its acceleration explain a sensor's reversal better than fitting weeks of meter tidal cycles?",
+  "method": [
+    "Use NOAA currents at s06010 bin 16 and s08010, s09010 and s10010 bins 4 and 2. Keep each bin separate and the original instrument minute in every UTC hour. Follow the prior 09 UTC launch calendar, every 72 hours from September 6 through October 17, 2023 and May 7 through December 15, 2024 inclusive. Use the original depth and deployment flags, rating nominal comparisons separately from matched vertical support. Mark all unavailable periods. No 2021 meter evaluation.",
+    "Solve the linear depth-integrated momentum and continuity equations as complex harmonics on a connected Bay grid. Each patch carries surface storage equal to its wet area. Each face carries one signed volume flux, positive from west to east or south to north. Impose a unit oscillating surface elevation on the western mouth. At the eastern cut use outgoing long-wave admittance, width times sqrt(gravity times local depth), for the main run. Compare a closed cut and a frequency-dependent continuation into a finite channel. Keep all other exterior edges closed. No river inflow or steady sea-level slope belongs in the harmonic calculation.",
+    "Keep the discharge calculation exactly unchanged. Project the modeled velocity onto the documented flood axis. Compare a regression using that component alone, one adding the centered hourly model acceleration, one using the full two-component modeled velocity, one using both components with both derivatives and one using a local modeled surface and its derivative. As an independent control use the local pair of astronomical gauge curves and their derivatives from the previous study. Compare the four local records and depth bins with the fixed mixed predictor. Check whether a point estimate improves at a cost to reversal counts.",
+    "Repeat the earlier 35-day single-meter control and mixed wave estimate, holding at least 60% of the history and 36 recent hours. For new projection trials use at least 58 observations in the preceding 72 hours, no later than one hour before launch, then repeat ending five hours early. Solve for east and north axes together with a constant intercept, rejecting rank loss or condition numbers above one million. Use model solutions as covariates, never observed levels after launch. Test each model at the instrument's native clock rather than interpolating a forecast to fit a target. Include a held-reading baseline and the unaltered published current harmonic where matched."
+  ],
+  "measured": [
+    "At every supported bin compare vector RMSE and wrong direction when observed speed along the nominal flood bearing exceeds 10 cm/s. Require 70% common hourly data for each launch and horizon and at least four scored launches per bin. Report hours 1–48, days 3–7, week two, day 14 and the entire forecast. Compare additional subsets with the original published harmonic on exact clock and bin matches. Each latitude pair has a different local east and north. Never use a forecast at another location.",
+    "Require at least 1% improvement in whole and second-week vector RMSE over the earlier mixed predictor at every supported study bin, no first-48-hour or day-14 increase and no worse wrong-direction rate overall. Require continued advantage with five hours of latency and disjoint starts every fifth issue when four such starts exist. Flag the supported months and measurement types that fail these conditions. No point improvement can be interpreted as a better volume estimate."
+  ],
+  "results": [
+    "In the main 2024 Martinez bin, adding both velocity components and their rates reduced 14-day error from 36.28 to 20.19 cm/s. It cut the wrong direction rate from 13.04% to 2.76%. The mixed 35-day estimate was still better at 14.33 cm/s and 1.51%.",
+    "At Southampton Shoal, using both velocities alone reached 13.18 cm/s versus the earlier 11.80. At Inner Harbor the gauge-derived estimate reached 16.91 cm/s versus 14.68. A five-hour cutoff at Martinez gave 20.13 versus 14.36 cm/s.",
+    "Forty-eight UTC issue-month and meter-bin groups met the primary data rules. Twenty-two lacked enough starts. No tested projection met the combined short, full, second-week, day-14 and wrong-direction criteria in any supported month. One Martinez projection used a last sample 12 hours old."
+  ],
+  "limitations": [
+    "The depth grid is a diagnostic approximation to a fixed shoreline aligned with local mean sea level. A modern compiled terrain can differ from the bed during any replay. Navigation structures, freshwater discharge, density, wind, waves, flood-dry migration and any subgrid conveyance below the sampling scale are unresolved unless separately registered.",
+    "The PORTS meter samples a specific depth and nearby flow, not a full cross section. A fitted mapping to each point cannot establish a direction or magnitude for all water in a grid cell.",
+    "Historical measurements can have been revised. First receipt is unverified. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes archived station files, terrain and historical publications."
+  ],
+  "physics": "A slope and local projection can relate section velocity to the observation clock and direction. The fitted coefficients have no place in a conserved channel discharge.",
+  "prediction": "Fitting recently observed velocities improved on the direct physical result. The new estimates failed the existing mixed baseline and forecast safeguards.",
+  "decision": "Keep the short-history cases for diagnosis only. A calibrated meter regression does not authorize adjusting water or salt flux.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the short-history cases for diagnosis only. A calibrated meter regression does not authorize adjusting water or salt flux."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_prism_20261229/prism-projection-plan.md"
+    },
+    {
+      "label": "Prior survey check",
+      "path": "tools/validation/bay_strait_20261229/sections.py"
+    },
+    {
+      "label": "Earlier terrain and meter support",
+      "path": "tools/validation/bay_strait_20261229/shore.md"
+    },
+    {
+      "label": "Original terrain checksum",
+      "path": "tools/validation/scorecard_20261225/second/inputs.json"
+    },
+    {
+      "label": "2021 pressure and station identities",
+      "path": "tools/validation/bay_shelf_20261229/support.json"
+    },
+    {
+      "label": "Earlier levels and currents",
+      "path": "tools/validation/bay_strait_20261229/receipts.json"
+    },
+    {
+      "label": "Measured meter context",
+      "path": "tools/validation/bay_strait_20261229/currents.md"
+    },
+    {
+      "label": "Earlier projection",
+      "path": "tools/validation/bay_strait_20261229/projection.py"
+    },
+    {
+      "label": "Study overview",
+      "path": "tools/validation/bay_prism_20261229/README.md"
+    },
+    {
+      "label": "Methods and equations",
+      "path": "tools/validation/bay_prism_20261229/methods.md"
+    },
+    {
+      "label": "Fair forecast comparisons",
+      "path": "tools/validation/bay_prism_20261229/comparison.md"
+    },
+    {
+      "label": "vector.txt",
+      "path": "tools/validation/bay_prism_20261229/vector.txt"
+    },
+    {
+      "label": "ages.json",
+      "path": "tools/validation/bay_prism_20261229/ages.json"
+    },
+    {
+      "label": "months.json",
+      "path": "tools/validation/bay_prism_20261229/months.json"
+    },
+    {
+      "label": "by-month.csv",
+      "path": "tools/validation/bay_prism_20261229/by-month.csv"
+    },
+    {
+      "label": "Independent calculation inputs",
+      "path": "tools/validation/bay_prism_20261229/issue-sums.json"
+    },
+    {
+      "label": "Verification script",
+      "path": "tools/validation/bay_prism_20261229/quickcheck.py"
+    },
+    {
+      "label": "prism_meter.py",
+      "path": "tools/validation/bay_prism_20261229/prism_meter.py"
+    },
+    {
+      "label": "vector.sha256",
+      "path": "tools/validation/bay_prism_20261229/vector.sha256"
+    },
+    {
+      "label": "vector-2023-s06010.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2023-s06010.json"
+    },
+    {
+      "label": "vector-2023-s08010.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2023-s08010.json"
+    },
+    {
+      "label": "vector-2023-s08010_b2.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2023-s08010_b2.json"
+    },
+    {
+      "label": "vector-2023-s09010.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2023-s09010.json"
+    },
+    {
+      "label": "vector-2023-s09010_b2.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2023-s09010_b2.json"
+    },
+    {
+      "label": "vector-2023-s10010.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2023-s10010.json"
+    },
+    {
+      "label": "vector-2023-s10010_b2.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2023-s10010_b2.json"
+    },
+    {
+      "label": "vector-2024-s06010.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2024-s06010.json"
+    },
+    {
+      "label": "vector-2024-s08010.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2024-s08010.json"
+    },
+    {
+      "label": "vector-2024-s08010_b2.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2024-s08010_b2.json"
+    },
+    {
+      "label": "vector-2024-s09010.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2024-s09010.json"
+    },
+    {
+      "label": "vector-2024-s09010_b2.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2024-s09010_b2.json"
+    },
+    {
+      "label": "vector-2024-s10010.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2024-s10010.json"
+    },
+    {
+      "label": "vector-2024-s10010_b2.json",
+      "path": "tools/validation/bay_prism_20261229/vector-2024-s10010_b2.json"
+    },
+    {
+      "label": "prism_months.py",
+      "path": "tools/validation/bay_prism_20261229/prism_months.py"
+    },
+    {
+      "label": "Reproduction guide",
+      "path": "tools/validation/bay_prism_20261229/reproduce.md"
+    },
+    {
+      "label": "Source identities",
+      "path": "tools/validation/bay_prism_20261229/sources.json"
+    },
+    {
+      "label": "Numerical checks",
+      "path": "tools/validation/bay_prism_20261229/checks.txt"
+    }
+  ]
+}

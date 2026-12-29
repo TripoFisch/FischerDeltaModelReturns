@@ -1,0 +1,128 @@
+{
+  "completed": "2026-12-29",
+  "tests": "Laboratory comparisons and measured-stage hindcasts",
+  "publications": [
+    {
+      "name": "z88",
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf",
+      "utc": "2026-12-29T04:24:36.642589+00:00",
+      "byte_limit": 80000000,
+      "status": 200,
+      "observed_url": "https://www.vliz.be/imisdocs/publications/ocrd/116487.pdf",
+      "sha256": "e676b659a0e5a8465b82e7ea521f2f57563c27f61a694ceafca34643c710335c",
+      "size": 8987904,
+      "content_type": "application/pdf",
+      "modified": null
+    },
+    {
+      "name": "pub249",
+      "url": "https://publications.deltares.nl/Pub249.pdf",
+      "utc": "2026-12-29T04:38:38.129572+00:00",
+      "byte_limit": 80000000,
+      "status": 200,
+      "observed_url": "https://publications.deltares.nl/Pub249.pdf",
+      "sha256": "ee651874ac6b8a43e41da263396fe6e177ea0446cf9fede502e5a4238c2b5415",
+      "size": 4992181,
+      "content_type": "application/pdf",
+      "modified": "Thu, 08 Sep 2005 13:06:12 GMT"
+    },
+    {
+      "name": "pub254",
+      "url": "https://publications.deltares.nl/Pub254.pdf",
+      "utc": "2026-12-29T04:38:45.307854+00:00",
+      "byte_limit": 80000000,
+      "status": 200,
+      "observed_url": "https://publications.deltares.nl/Pub254.pdf",
+      "sha256": "ddae4969ebf9d4aa6f10f0826b11328c6d294705b7fb1183e0858ab7d03a24ae",
+      "size": 2121409,
+      "content_type": "application/pdf",
+      "modified": "Mon, 12 Sep 2005 07:10:22 GMT"
+    }
+  ],
+  "catalog_attempts": {
+    "oosterschelde": {
+      "url": "https://open.rijkswaterstaat.nl/@75156/compartimentering-oosterschelde-0/",
+      "utc": "2026-12-29T04:22:46.014321+00:00",
+      "failure": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1029)>"
+    },
+    "current": {
+      "url": "https://open.rijkswaterstaat.nl/open-overheid/@235449/getijmodel-oosterschelde-resultaten/",
+      "utc": "2026-12-29T04:22:48.088935+00:00",
+      "failure": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1029)>"
+    },
+    "rijnmond": {
+      "url": "https://open.rijkswaterstaat.nl/@55207/getijmodel-rijnmond/",
+      "utc": "2026-12-29T04:22:50.127730+00:00",
+      "failure": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1029)>"
+    }
+  },
+  "additional_indexed_sources": [
+    {
+      "title": "Rijkswaterstaat completed design",
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/242069.pdf#page=139",
+      "use": "39.5 m clear width and final span count"
+    },
+    {
+      "title": "Monitoring account",
+      "url": "https://www.tocardo.com/wp-content/uploads/2021/04/Monitoring-getijdenturbines-Oosterscheldekering-2018.pdf#page=65",
+      "use": "Upper beam and opening depths"
+    },
+    {
+      "title": "TU Delft section inventory",
+      "url": "https://repository.tudelft.nl/file/File_5ef0ee87-8461-422d-9f76-a1bc7e8e56b4?preview=1#page=29",
+      "use": "Three pre-pier section shares"
+    },
+    {
+      "title": "RIKZ",
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/126958.pdf#page=17",
+      "use": "Pre-project basin volume"
+    },
+    {
+      "title": "Eastern Scheldt Survey 2016",
+      "url": "https://pure.tudelft.nl/ws/portalfiles/portal/4682731/2016_The_Eastern_Scheldt_Survey_Brand_Kothuis_Prooijen_final.pdf#page=15",
+      "use": "Historic area, opening, mean prism"
+    },
+    {
+      "title": "Nationaal Archief",
+      "url": "https://www.nationaalarchief.nl/onderzoeken/archief/3.07.07/invnr/041.2",
+      "use": "M900 history"
+    }
+  ],
+  "replay": {
+    "code_and_geometry": {
+      "crates/fdmr-math/src/saint_venant/gate.rs": "c531e6794930907131208c2f1cb1848e70fa1bd1cebede26c905db7e5c47c7de",
+      "python/fdmr_plugins/open_network/__init__.py": "346c558a446ad36e5be8434bdcad075e30585ecbdeb43d15232c20c821158a98",
+      "python/fdmr_plugins/open_network/rules.py": "9390573502220ef0ddcd1c06ee353b3bc375f0a9b36bc894ce1d79d2a356b99b",
+      "regions/rhine-meuse/tidal.json": "d835f4850555cb25714b56a12ef4cb2cab19dd74db6a9d1cb61921495148f821",
+      "regions/rhine-meuse/tidal.toml": "69f5821ee0591ab667befc703ce8a715103430929047c926ab8a95864c608ea3",
+      "tools/validation/scorecard_20261225/evidence/zeeland.json": "755d1208c6a9b0c975d7c6c31e643b220789e85ffc2fe61472c93d1e4d0da1b5",
+      "tools/validation/scorecard_20261225/zeeland.py": "c297dc27ccc10ba48884a90b2c4280e16697b3a7ce8fa5d6c898658ea9d39e54"
+    },
+    "rws": {
+      "ordinary_start": 1795219200,
+      "ordinary_stop": 1796691600,
+      "sha256": {
+        "ordinary.json": "72dd9da582908493f62c5ce16d896331315a5019650f1ddef8b3390032212eed",
+        "pia_marollegat_meting.json": "bbe3a21ad0f205fbfdbdc15f7d346f380464a64b50b8564f25d34caec403abf8",
+        "pia_oosterschelde.roompotsluis.binnen_meting.json": "194f57af232e1eccc771642187c39576c62a64d2d36f19e756ab36cae17fc7fd",
+        "pia_oosterschelde.roompotsluis.buiten_meting.json": "aec951dbcee62fe556399412491ddc3371689de2e412ef5ed2771bee2832da1f",
+        "pia_stavenisse_meting.json": "6fc119bd70a34b60e34abc02739bf81526eaab901b611b35b287b340b79ced61"
+      }
+    }
+  },
+  "program": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pypdfium2": "5.16.1",
+    "ruff": "0.17.6",
+    "native_binding_sha256": "cb4ca21642e1e24e746a1a5fd852c9c2b6f094fe63e252414e48445d121d1293"
+  },
+  "local_not_for_git": {
+    "file": "dutch-trajectory.tar.gz",
+    "bytes": 10963849,
+    "sha256": "ac66d842071238ee15223b47f5afef300147013fe9bcfb3033e8792aced47b99",
+    "contents": "78 modeled records only. Individual hashes and column order in model-traces.json."
+  }
+}
