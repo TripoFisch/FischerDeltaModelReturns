@@ -1,0 +1,128 @@
+{
+  "id": "lake-motion-south-20261229",
+  "title": "Do a connected cut and a blind arm need different return rules?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "Leaving Sherman Lake unchanged let all three South Delta combinations lower mean error at every target, across the region and at the eight withheld sites. The gains were small and the counts of wins against holding and DSM2 stayed the same.",
+  "results": [
+    "The three comparisons use mixed bank and newest lagoon water first, complete mixing in both, then oldest water first in both. Across 233 station periods, the original mean RMS error of 433.925 µS/cm fell to 433.901, 433.903 and 433.901. Respectively 93, 99 and 100 periods improved. No station lost more than 5% in any of seven overlapping windows.",
+    "The eight stations withheld from initialization had 48 eligible periods. Mean error fell from 818.7067 to 818.7053, 818.7060 and 818.7062 µS/cm. Only 18, 21 and 22 periods improved.",
+    "Doughty Cut averaged 99.023 before and 98.560, 98.560 and 98.504 µS/cm after. Grant Line East averaged 134.423 before and 133.940, 133.940 and 133.854 after. Each had five eligible periods.",
+    "Grant Line Canal averaged 132.060 before and 132.059, 132.052 and 132.059 µS/cm after. Bacon Island averaged 94.254 before and 94.243, 94.249 and 94.251 after. Victoria Canal averaged 61.144 before and 61.139, 61.142 and 61.143 after. Each had six eligible periods.",
+    "On 231 matched periods Sturgeon averaged 436.117 before and 436.094, 436.093 and 436.091 µS/cm after. Holding the last reading averaged 601.709. Sturgeon beat it on 96 periods under every setup.",
+    "On 21 matched historical periods Sturgeon averaged 853.079 before and 853.076, 853.078 and 853.078 µS/cm after. DSM2 QUAL averaged 859.409. Sturgeon beat it on 14 periods under every setup."
+  ],
+  "physics": "Mixing the bank in Doughty Cut and returning recent arrivals first from the residential fingers fits one plausible distinction between the waterways. Mixing both, or returning the oldest water from both, gave similar scores. The field evidence does not distinguish the return orders. These calculations move water and salt internally without changing the network discharge.",
+  "prediction": "Doughty Cut improved on all five full periods under every rule. Grant Line East improved on only two or three. The regional gain was less than 0.006% and the withheld gain was below 0.002 µS/cm. Choosing these sites after the initial comparisons makes this a development result. The records cannot establish a detectable forecasting gain.",
+  "decision": "Keep the two-location test for independent validation. Require direct confirmation of bank inundation and the sequence of water returning from a residential finger before adding this complexity to the running model.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked conservation, unchanged controls and all six starts with the prior station masks. Rebuilt the matched summaries and verified file digests."
+    }
+  ],
+  "question": "Can the two South Delta settings improve together when a through channel mixes its bank water and a blind arm drains from the opening?",
+  "method": [
+    "Use complete bank mixing at Doughty Cut and return the latest arrivals first from the residential fingers. Compare the same geometry with complete mixing in both places and oldest-first release in both."
+  ],
+  "measured": [
+    "Repeat the six development starts, Grant Line and Discovery Bay targets, eight withheld stations, full 233 station periods and both earlier reference comparisons."
+  ],
+  "limitations": [
+    "This follow-up uses development results from the isolated arms to identify promising locations. It has no fresh out-of-sample support and cannot verify a flow path independently."
+  ],
+  "source_commit": "11ecb000cd886c7cc8649b5db1c8aeabf468ec70",
+  "reproduction": [
+    "Use the guide and public ledgers to reproduce scores. The underlying development restarts require private water histories."
+  ],
+  "evidence": [
+    {
+      "label": "Registered method",
+      "path": "tools/validation/bay_lake_motion_20261229/south-plan.md"
+    },
+    {
+      "label": "Earlier stationary-margin model",
+      "path": "tools/validation/bay_lake_exchange_20261229/reproduce.md"
+    },
+    {
+      "label": "Unchanged development controls",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "West and east Discovery Bay",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Sherman Lake image evidence",
+      "path": "tools/validation/bay_sherman_followup_20261229/README.md"
+    },
+    {
+      "label": "Grant Line controls and gates",
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md"
+    },
+    {
+      "label": "motion.py",
+      "path": "tools/validation/bay_lake_motion_20261229/motion.py"
+    },
+    {
+      "label": "moving side.py",
+      "path": "tools/validation/bay_lake_motion_20261229/moving_side.py"
+    },
+    {
+      "label": "bench.py",
+      "path": "tools/validation/bay_lake_motion_20261229/bench.py"
+    },
+    {
+      "label": "recheck.py",
+      "path": "tools/validation/bay_lake_motion_20261229/recheck.py"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_lake_motion_20261229/reproduce.md"
+    },
+    {
+      "label": "exchange records.json",
+      "path": "tools/validation/bay_lake_motion_20261229/exchange-records.json"
+    },
+    {
+      "label": "exchange summary.json",
+      "path": "tools/validation/bay_lake_motion_20261229/exchange-summary.json"
+    },
+    {
+      "label": "response.json",
+      "path": "tools/validation/bay_lake_motion_20261229/response.json"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_lake_motion_20261229/receipts.json"
+    },
+    {
+      "label": "south.py",
+      "path": "tools/validation/bay_lake_motion_20261229/south.py"
+    },
+    {
+      "label": "review south.py",
+      "path": "tools/validation/bay_lake_motion_20261229/review_south.py"
+    },
+    {
+      "label": "south records.json",
+      "path": "tools/validation/bay_lake_motion_20261229/south-records.json"
+    },
+    {
+      "label": "south summary.json",
+      "path": "tools/validation/bay_lake_motion_20261229/south-summary.json"
+    },
+    {
+      "label": "south checks.json",
+      "path": "tools/validation/bay_lake_motion_20261229/south-checks.json"
+    }
+  ]
+}

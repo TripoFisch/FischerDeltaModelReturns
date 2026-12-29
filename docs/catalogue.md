@@ -560,6 +560,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_delta_signal_20261228/delta-daily-change-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-daily-change-plan.md)
 - [`tools/validation/bay_delta_signal_20261228/delta-tidal-change-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-tidal-change-plan.md)
 
+## Validation archive / bay_depth_travel_20261229
+
+- [`tools/validation/bay_depth_travel_20261229/README.md`](../tools/validation/bay_depth_travel_20261229/README.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-admittance-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-admittance-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-flushing-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-flushing-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-intrusion-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-intrusion-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-memory-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-memory-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-partition-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-partition-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-propagation-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-propagation-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-resilience-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-resilience-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-travel-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-travel-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/depth-travel-uncertainty-plan.md`](../tools/validation/bay_depth_travel_20261229/depth-travel-uncertainty-plan.md)
+- [`tools/validation/bay_depth_travel_20261229/reproduce.md`](../tools/validation/bay_depth_travel_20261229/reproduce.md)
+
 ## Validation archive / bay_discovery_followup_20261229
 
 - [`tools/validation/bay_discovery_followup_20261229/distance-plan.md`](../tools/validation/bay_discovery_followup_20261229/distance-plan.md)
@@ -1396,6 +1410,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_lake_exchange_20261229/grant-plan.md`](../tools/validation/bay_lake_exchange_20261229/grant-plan.md)
 - [`tools/validation/bay_lake_exchange_20261229/reproduce.md`](../tools/validation/bay_lake_exchange_20261229/reproduce.md)
 - [`tools/validation/bay_lake_exchange_20261229/sherman-plan.md`](../tools/validation/bay_lake_exchange_20261229/sherman-plan.md)
+
+## Validation archive / bay_lake_motion_20261229
+
+- [`tools/validation/bay_lake_motion_20261229/components-plan.md`](../tools/validation/bay_lake_motion_20261229/components-plan.md)
+- [`tools/validation/bay_lake_motion_20261229/cut-plan.md`](../tools/validation/bay_lake_motion_20261229/cut-plan.md)
+- [`tools/validation/bay_lake_motion_20261229/joint-plan.md`](../tools/validation/bay_lake_motion_20261229/joint-plan.md)
+- [`tools/validation/bay_lake_motion_20261229/lagoon-plan.md`](../tools/validation/bay_lake_motion_20261229/lagoon-plan.md)
+- [`tools/validation/bay_lake_motion_20261229/reproduce.md`](../tools/validation/bay_lake_motion_20261229/reproduce.md)
+- [`tools/validation/bay_lake_motion_20261229/sherman-plan.md`](../tools/validation/bay_lake_motion_20261229/sherman-plan.md)
+- [`tools/validation/bay_lake_motion_20261229/south-plan.md`](../tools/validation/bay_lake_motion_20261229/south-plan.md)
 
 ## Validation archive / bay_lateral_rivers_20261229
 
@@ -3154,6 +3178,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_tidal_reach_20261228/salt-corridor-plan.md`](../tools/validation/bay_tidal_reach_20261228/salt-corridor-plan.md)
 - [`tools/validation/bay_tidal_reach_20261228/tidal-axis-water-plan.md`](../tools/validation/bay_tidal_reach_20261228/tidal-axis-water-plan.md)
 - [`tools/validation/bay_tidal_reach_20261228/tidal-paired-review-plan.md`](../tools/validation/bay_tidal_reach_20261228/tidal-paired-review-plan.md)
+
+## Validation archive / bay_tidal_vector_20261229
+
+- [`tools/validation/bay_tidal_vector_20261229/reproduce.md`](../tools/validation/bay_tidal_vector_20261229/reproduce.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-acceleration-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-acceleration-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-bulk-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-bulk-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-circulation-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-circulation-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-damping-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-damping-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-drag-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-drag-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-impulse-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-impulse-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-rotation-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-rotation-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-speed-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-speed-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-spin-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-spin-plan.md)
+- [`tools/validation/bay_tidal_vector_20261229/tidal-vector-wall-plan.md`](../tools/validation/bay_tidal_vector_20261229/tidal-vector-wall-plan.md)
 
 ## Validation archive / bay_tide_prediction_20261229
 

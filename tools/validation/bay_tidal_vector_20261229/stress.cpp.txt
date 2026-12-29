@@ -1,0 +1,55 @@
+// Negative definite, shear-dependent diffusion with the same pressure constraint.
+// Storage is allocated once per trajectory. Lengths and speeds are in SI units.
+struct Stress : Column {
+    std::vector<double> below;
+    std::vector<Pair> before;
+    double dz, nu, gain, worst=0., loss=0., high=0.;
+    int variant;
+    Stress(int m,double a,const double *w,double spacing,double molecular,int law):
+        Column(m,a,w),below(m),before(m),dz(spacing),nu(molecular),gain(a/molecular),variant(law) {}
+    static double dot(Pair a,Pair b) {return a.x*b.x+a.y*b.y;}
+    static double length(Pair a) {return std::sqrt(dot(a,a));}
+    Pair solve(Pair *x,Pair target) {
+        if(variant==0) return Column::solve(x,target);
+        double friction=std::sqrt(2.*nu*length(x[0])/dz);
+        const double depth=m*dz;
+        below[0]=2.*alpha;
+        for(int j=1;j<m;j++) {
+            double z=dz*j;
+            double l=variant==3 ? .4*std::min(z,depth-z) : .4*z*(1.-z/depth);
+            if(variant>1) l*=1.-std::exp(-z*friction/(26.*nu));
+            double extra=l*l*length(x[j]-x[j-1])/dz;
+            high=std::max(high,extra/nu);
+            below[j]=alpha+gain*extra;
+        }
+        // Thomas elimination for both velocities and the unit pressure response.
+        for(int j=0;j<m;j++) {
+            double a=below[j],b=(j+1==m ? 0. : below[j+1]);
+            double diag=1.+a+b;
+            before[j]=x[j];
+            if(j) {
+                diag-=a*up[j-1];
+                x[j]=x[j]+x[j-1]*a;
+            }
+            scale[j]=1./diag;
+            x[j]=x[j]*scale[j];
+            up[j]=b*scale[j];
+            p[j]=(1.+(j ? a*p[j-1] : 0.))*scale[j];
+        }
+        for(int j=m-2;j>=0;j--) {
+            x[j]=x[j]+x[j+1]*up[j];
+            p[j]+=p[j+1]*up[j];
+        }
+        Pair f=(target-average(x,mean))*(1./std::inner_product(p.begin(),p.end(),mean,0.));
+        double balance=0.,heat=0.;
+        for(int j=0;j<m;j++) {
+            x[j]=x[j]+f*p[j];
+            Pair d=x[j]-before[j],e=j ? x[j]-x[j-1] : x[j];
+            heat+=below[j]*dot(e,e);
+            balance+=.5*(dot(x[j],x[j])-dot(before[j],before[j])+dot(d,d))-dot(f,x[j]);
+        }
+        worst=std::max(worst,std::abs(balance+heat)/m);
+        loss+=heat/m;
+        return f;
+    }
+};

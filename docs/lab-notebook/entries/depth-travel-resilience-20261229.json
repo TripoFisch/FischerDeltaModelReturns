@@ -1,0 +1,140 @@
+{
+  "id": "depth-travel-resilience-20261229",
+  "title": "Does the all-station improvement survive less precise inputs?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "All 21 original full-window QUAL comparisons survived earlier data cutoffs and both prelaunch scale shifts. Losses outside the matched sites persist.",
+  "question": "How much of the depth-based correction survives a reporting gap, a measurement-scale shift and restrictions on the acceleration of flushing?",
+  "method": [
+    "Freeze the internal-wave clock with the variance-weighted saline-end correction and the equal complex harmonic change. Recompute the forecast using only the available part of the launch week if the final six or 24 hours of data are missing. Require 126 covered hours and a last sample within three hours of the effective cutoff. Calculate the held reading at that earlier time. Shift the entire training series by ±3% in separate trials with the original observations still used for verification. Other experiments leave fitting data unchanged and vary verification targets alone by ±3%. Do not reuse archived comparator errors on changed targets.",
+    "Re-estimate graph neighbors, daily level shifts, and the astronomical response from the time actually retained. Record changed eligibility and predictions. Include the original and perturbed launch-calendar controls. Compare nominal results to the earlier sealed forecast. Evaluate 14, five and second-week bands, day 14 and each forecast day for the nominal trial.",
+    "Investigate three physically different brakes on overcorrection. Impose a minimum one-lunar-day replacement time, prevent a longer-than-five-day memory in the middle of the gradient and only change memory at stations whose modeled and observed levels have a tidal signal larger than the meter tolerance of 3% or 5 µS/cm. Compare the same tide-only control, separate seasonal losses and strong earlier references."
+  ],
+  "measured": [
+    "Averages alone cannot warrant use. Report margins, missing rows and changes against QUAL on both site groups, relative to the five-day and ramp controls and against a held reading. Flag any changed competitor win and any losses exceeding five percent."
+  ],
+  "results": [
+    "On the fixed regional mask the main forecast averaged 343 µS/cm at issue, 348 with the last six hours unavailable, and 353 without the last day. At matched sites the corresponding means were 584, 601 and 625. The full-day scenario retained all 21 matched fits and 120 of the original 122 wider fits.",
+    "Moving training readings by −3% and +3% gave paired errors of 597 and 595. All 21 remained ahead of historical QUAL. Separately moving verification readings only gave regional errors of 357 and 350. No competitor error was reused for rescaled observations.",
+    "The exact last sample was absent in one nominal case and in 41 after a day of delay. The direct delayed-hold comparisons therefore use 121 and 81 cases. The standard archived hold uses the prior study’s definition. Requiring a stronger tidal signal cut losses above 5% from 15 to nine on the 121-case screen, with almost unchanged average error."
+  ],
+  "limitations": [
+    "Revisions are simulated. A common data loss at all gauges and a scale discrepancy are not all plausible instrument outages. Physics from the historical reconstruction remains present. These inspected launches provide no independent forecast validation.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "The input stress tests make reliance on an individual real-time reading less likely. They do not show that historical forcing was available on the issue date.",
+  "prediction": "The narrowest launch margin against QUAL was roughly 12 µS/cm at nominal settings. Repeated wins on the same dates do not estimate future reliability.",
+  "decision": "Use a new independent calendar and a separately verified signal gate before making any operational decision.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Use a new independent calendar and a separately verified signal gate before making any operational decision."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_depth_travel_20261229/depth-travel-resilience-plan.md"
+    },
+    {
+      "label": "Earlier regional design and exact time masks",
+      "path": "tools/validation/bay_channels_20261229/reproduce.md"
+    },
+    {
+      "label": "Paired competitor archive",
+      "path": "tools/validation/bay_channels_20261229/physical-matched.csv"
+    },
+    {
+      "label": "Prelaunch gauge history",
+      "path": "tools/validation/bay_reaches_20261229/past_only.py"
+    },
+    {
+      "label": "Earlier tide and supply results",
+      "path": "tools/validation/bay_tide_supply_20261229/README.md"
+    },
+    {
+      "label": "Profile calendar, gauges and provenance",
+      "path": "tools/validation/bay_forecast_layers_20261229/inputs.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_depth_travel_20261229/README.md"
+    },
+    {
+      "label": "resilience.py",
+      "path": "tools/validation/bay_depth_travel_20261229/resilience.py"
+    },
+    {
+      "label": "resilience.json",
+      "path": "tools/validation/bay_depth_travel_20261229/resilience.json"
+    },
+    {
+      "label": "resilience.sha256",
+      "path": "tools/validation/bay_depth_travel_20261229/resilience.sha256"
+    },
+    {
+      "label": "resilience-predictions.json",
+      "path": "tools/validation/bay_depth_travel_20261229/resilience-predictions.json"
+    },
+    {
+      "label": "flushing.py",
+      "path": "tools/validation/bay_depth_travel_20261229/flushing.py"
+    },
+    {
+      "label": "flushing.json",
+      "path": "tools/validation/bay_depth_travel_20261229/flushing.json"
+    },
+    {
+      "label": "propagation.py",
+      "path": "tools/validation/bay_depth_travel_20261229/propagation.py"
+    },
+    {
+      "label": "memory.py",
+      "path": "tools/validation/bay_depth_travel_20261229/memory.py"
+    },
+    {
+      "label": "paths.py",
+      "path": "tools/validation/bay_depth_travel_20261229/paths.py"
+    },
+    {
+      "label": "paths.json",
+      "path": "tools/validation/bay_depth_travel_20261229/paths.json"
+    },
+    {
+      "label": "partition.py",
+      "path": "tools/validation/bay_depth_travel_20261229/partition.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/bay_depth_travel_20261229/compare.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_depth_travel_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_depth_travel_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_depth_travel_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_depth_travel_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "11ecb000cd886c7cc8649b5db1c8aeabf468ec70"
+}

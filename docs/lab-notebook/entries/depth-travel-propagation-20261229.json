@@ -1,0 +1,144 @@
+{
+  "id": "depth-travel-propagation-20261229",
+  "title": "Can the stronger lower-gauge result carry across the tidal network?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Directly copying a saltier neighbor’s offset inland worsened the network error. Restricting a lasting level adjustment to the saline end was more promising.",
+  "question": "Is a delayed change from the more saline end a better way to move a salt supply correction inland than applying a persistent correction at each gauge?",
+  "method": [
+    "Construct shortest hydraulic paths between the 43 nominal sensors using the supplied graph and published fractional positions. Verify lengths against available matched network distances. If the full geometry is unavailable use only the previously established path distances. Verify the earlier Port Chicago and Collinsville path labels. Inspect support where published channels do not overlap the measured axes. Do not add any links.",
+    "Measure earlier 25-hour concentration, the corresponding model level offset and the closing full-week tendency. Allow a donor only where the prior mean exceeds the receiver by at least the opposing three-percent calibration variation and by 5 µS/cm. Among feasible donors take the nearest connected sensor and bound the imported adjustment by both travel and dilution. Include a companion reversing the concentration direction and a no-travel version. Also test a retained offset only at the more saline end, combining it with the equally blended harmonics. Keep original observations and targets fixed.",
+    "For each link compute propagation delay using a two-layer internal wave with density contrast from the lower-probe conversion. Use the earlier 5 and 10 m depth scenarios if measured bed depth is unavailable. Compare tidal travel at the equivalent positive mean from the earlier Bay Point flow, approximated by 0.25 m/s. At a sloping front the same displacement can cause a larger concentration change where tidal variance is larger. Compare direct concentration transfer and an adjustment scaled by the receiver-to-source ratio of historical tidal amplitude. Keep both hypotheses bounded and include a version excluding the eight uncertain sites as donors."
+  ],
+  "measured": [
+    "Report which donors enter, path and travel times, 14-day paired errors and early/late leads with counts and five-percent losses. Compare to the earlier half harmonic adjustment, Port constant offset and stronger regional alternatives. Require agreement of both DSM2 and non-DSM2 sites for a general claim. Include isolated negative outcomes and any clipping."
+  ],
+  "results": [
+    "A graph reconstructed from the historical channel table matched 129 earlier hydraulic distances to better than a millimetre. Port Chicago to Mallard spans 8.86 km on channels 438, 443 and 437. Mallard to Collinsville spans 6.96 km via 437, 291, 290 and 436. The initial reader stopped on an absent bed field. The revised graph explicitly identifies unavailable depths.",
+    "The half harmonic response alone scored 363 µS/cm regionally. Propagating offsets at the density-wave delay gave 375, tidal travel gave 375, amplitude scaling gave 373, and adding the earlier trend gave 405. A reversed donor direction gave 372. Removing eight flagged donors gave 374.",
+    "Retaining a variance-weighted offset at the saline end improved the whole region to 344 with 20 of 21 wins against QUAL. Outside the eight flagged locations it edged upward from 278.6 to 278.8. The stricter matched group stayed at 507."
+  ],
+  "limitations": [
+    "A shortest path can be blocked by controls or junction flow division. No measured postlaunch flow is assumed. Concentration differences here are between stations that need not share sensor depth. This is a statistical diagnostic informed by physics, not a flux sent around the channel network.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Network distance constrains plausible travel. The same absolute concentration offset does not move intact through branches and mixing zones.",
+  "prediction": "Most of the gain came from the saline end. Direct propagation did not transfer consistently.",
+  "decision": "Keep the saline boundary idea. Test local flushing rather than importing the neighbor’s error.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the saline boundary idea. Test local flushing rather than importing the neighbor’s error."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_depth_travel_20261229/depth-travel-propagation-plan.md"
+    },
+    {
+      "label": "Earlier regional design and exact time masks",
+      "path": "tools/validation/bay_channels_20261229/reproduce.md"
+    },
+    {
+      "label": "Paired competitor archive",
+      "path": "tools/validation/bay_channels_20261229/physical-matched.csv"
+    },
+    {
+      "label": "Prelaunch gauge history",
+      "path": "tools/validation/bay_reaches_20261229/past_only.py"
+    },
+    {
+      "label": "Earlier tide and supply results",
+      "path": "tools/validation/bay_tide_supply_20261229/README.md"
+    },
+    {
+      "label": "Profile calendar, gauges and provenance",
+      "path": "tools/validation/bay_forecast_layers_20261229/inputs.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_depth_travel_20261229/README.md"
+    },
+    {
+      "label": "propagation.py",
+      "path": "tools/validation/bay_depth_travel_20261229/propagation.py"
+    },
+    {
+      "label": "Fitted tidal lags and amplitudes",
+      "path": "tools/validation/bay_depth_travel_20261229/propagation.json"
+    },
+    {
+      "label": "propagation.sha256",
+      "path": "tools/validation/bay_depth_travel_20261229/propagation.sha256"
+    },
+    {
+      "label": "propagation-predictions.json",
+      "path": "tools/validation/bay_depth_travel_20261229/propagation-predictions.json"
+    },
+    {
+      "label": "routes.py",
+      "path": "tools/validation/bay_depth_travel_20261229/routes.py"
+    },
+    {
+      "label": "routes.sha256",
+      "path": "tools/validation/bay_depth_travel_20261229/routes.sha256"
+    },
+    {
+      "label": "paths.py",
+      "path": "tools/validation/bay_depth_travel_20261229/paths.py"
+    },
+    {
+      "label": "paths.sha256",
+      "path": "tools/validation/bay_depth_travel_20261229/paths.sha256"
+    },
+    {
+      "label": "paths.json",
+      "path": "tools/validation/bay_depth_travel_20261229/paths.json"
+    },
+    {
+      "label": "memory.py",
+      "path": "tools/validation/bay_depth_travel_20261229/memory.py"
+    },
+    {
+      "label": "admittance.py",
+      "path": "tools/validation/bay_depth_travel_20261229/admittance.py"
+    },
+    {
+      "label": "partition.py",
+      "path": "tools/validation/bay_depth_travel_20261229/partition.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/bay_depth_travel_20261229/compare.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_depth_travel_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_depth_travel_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_depth_travel_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_depth_travel_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "11ecb000cd886c7cc8649b5db1c8aeabf468ec70"
+}

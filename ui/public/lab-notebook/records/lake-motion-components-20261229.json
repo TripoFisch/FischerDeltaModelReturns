@@ -1,0 +1,116 @@
+{
+  "id": "lake-motion-components-20261229",
+  "title": "Does bank drainage change the average salt error or the missed swings?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "Doughty Cut’s August setback came mainly from missing short-term variation. Across full runs, mixing or returning the oldest water reduced that part of the error in all five available periods.",
+  "results": [
+    "In the first 48 hours from August 19 at Doughty Cut, the absolute average bias was 0.785 initially, 1.717 in the earlier fixed store, and 1.451, 1.477, 1.487 µS/cm with the moving margins. The changing part of the error was 15.782 initially, 18.511 in the earlier fixed store, and 16.455, 16.507, 16.413 µS/cm with the moving margins. The three new results always appear in the order mixed, newest first, oldest first.",
+    "Across the full Doughty Cut records, the size of the average bias was 86.870 before and 86.823, 86.881, 86.793 µS/cm after on 5 periods. The centered error was 68.714 before and 68.149, 68.232, 68.112 µS/cm after on 5 periods.",
+    "At Grant Line East the centered error was 67.980 before and 67.167, 67.213, 67.138 µS/cm after on 5 periods. At Grant Line Canal it was 92.986 before and 92.977, 92.984, 92.985 µS/cm after on 6 periods.",
+    "In the separate Sherman Lake runs, the centered error at Emmaton was 722.568 before and 722.670, 722.652, 722.674 µS/cm after on 6 periods. It was 1247.897 before and 1247.858, 1247.925, 1247.847 µS/cm after on 6 periods at Collinsville and 783.228 before and 783.281, 783.321, 783.272 µS/cm after on 6 periods at Antioch.",
+    "In the separate Discovery Bay runs, the centered error at Bacon Island was 24.692 before and 24.692, 24.688, 24.692 µS/cm after on 6 periods. It was 13.651 before and 13.649, 13.645, 13.650 µS/cm after on 6 periods at Victoria Canal and 92.986 before and 92.987, 92.987, 92.987 µS/cm after on 6 periods at Grant Line Canal.",
+    "For the simultaneous changes the size of the average bias across the network was 481.733 before and 481.758, 481.810, 481.747 µS/cm after on 233 periods. The centered error was 570.386 before and 570.385, 570.403, 570.382 µS/cm after on 233 periods. This calculation takes the square root after averaging the squared components."
+  ],
+  "physics": "For the first two days from August 19, changes in the centered error accounted for more than 92% of the additional squared error in every moving-bank case. A common salt offset would leave most of this particular loss intact. Timing, unresolved circulation and gauge behavior are still competing explanations.",
+  "prediction": "The separation uses the observed period mean after the run. It cannot serve as a forecast correction. The bank changes also reduced the centered error at Grant Line East in four of five full periods under every rule, while the size of its average bias increased.",
+  "decision": "Keep the original total-error test. Seek simultaneous water and conductivity measurements along the cut to separate a timing error from the concentration of stored water.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked conservation, unchanged controls and all six starts with the prior station masks. Rebuilt the matched summaries and verified file digests."
+    }
+  ],
+  "question": "Can a change in the way stored water returns reduce the changing part of the conductivity error even if it shifts the average farther from the gauge?",
+  "method": [
+    "Separate each matched conductivity error into the square of its average and the remaining variance. Compare both parts for all three return laws, first in the cut and then at the other mapped sites."
+  ],
+  "measured": [
+    "Check Doughty Cut's first two days on August 19, then all available starts and windows at each of nine target stations. Preserve the complete network comparison for the simultaneous runs."
+  ],
+  "limitations": [
+    "The centered part includes trends, timing and measurement error as well as tidal swings. It cannot identify a gate cycle, an actual tide height or a failure in a field instrument."
+  ],
+  "source_commit": "11ecb000cd886c7cc8649b5db1c8aeabf468ec70",
+  "reproduction": [
+    "Use the guide and public ledgers to reproduce scores. The underlying development restarts require private water histories."
+  ],
+  "evidence": [
+    {
+      "label": "Registered method",
+      "path": "tools/validation/bay_lake_motion_20261229/components-plan.md"
+    },
+    {
+      "label": "Earlier stationary-margin model",
+      "path": "tools/validation/bay_lake_exchange_20261229/reproduce.md"
+    },
+    {
+      "label": "Unchanged development controls",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "West and east Discovery Bay",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Sherman Lake image evidence",
+      "path": "tools/validation/bay_sherman_followup_20261229/README.md"
+    },
+    {
+      "label": "Grant Line controls and gates",
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md"
+    },
+    {
+      "label": "motion.py",
+      "path": "tools/validation/bay_lake_motion_20261229/motion.py"
+    },
+    {
+      "label": "moving side.py",
+      "path": "tools/validation/bay_lake_motion_20261229/moving_side.py"
+    },
+    {
+      "label": "bench.py",
+      "path": "tools/validation/bay_lake_motion_20261229/bench.py"
+    },
+    {
+      "label": "recheck.py",
+      "path": "tools/validation/bay_lake_motion_20261229/recheck.py"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_lake_motion_20261229/reproduce.md"
+    },
+    {
+      "label": "exchange records.json",
+      "path": "tools/validation/bay_lake_motion_20261229/exchange-records.json"
+    },
+    {
+      "label": "exchange summary.json",
+      "path": "tools/validation/bay_lake_motion_20261229/exchange-summary.json"
+    },
+    {
+      "label": "response.json",
+      "path": "tools/validation/bay_lake_motion_20261229/response.json"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_lake_motion_20261229/receipts.json"
+    },
+    {
+      "label": "components.json",
+      "path": "tools/validation/bay_lake_motion_20261229/components.json"
+    },
+    {
+      "label": "separate.py",
+      "path": "tools/validation/bay_lake_motion_20261229/separate.py"
+    }
+  ]
+}

@@ -75,6 +75,16 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a longer tide record recover the missing lunar cycles without hiding reversals?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-window-20261229.html) · 2026-12-29 · completed
 - [Can we reduce spurious countercurrents without losing the turns that matter?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-opposed-20261229.html) · 2026-12-29 · completed
 - [Does the longer lunar estimate work in a different estuary?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-hudson-20261229.html) · 2026-12-29 · completed
+- [Does shear-driven mixing limit false reversals behind the island?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-wall-20261229.html) · 2026-12-29 · completed
+- [Does a persistent sideways circulation distinguish the two halves of a tidal reversal?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-spin-20261229.html) · 2026-12-29 · completed
+- [Does slack refer to the whole horizontal speed or to flow along the channel?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-speed-20261229.html) · 2026-12-29 · completed
+- [Can local flow directions by depth recover opposing currents?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-rotation-20261229.html) · 2026-12-29 · completed
+- [When the tidal force slows, should the turning correction also fade?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-impulse-20261229.html) · 2026-12-29 · completed
+- [Does the sideways current change the stress when the along-channel tide is turning?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-drag-20261229.html) · 2026-12-29 · completed
+- [Is weaker mixing at a viscous wall important for the slower wake?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-damping-20261229.html) · 2026-12-29 · completed
+- [Can the twice-daily tide and daily tide create a transverse force together?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-circulation-20261229.html) · 2026-12-29 · completed
+- [Can turbulent shear diffusion work with a simpler three-dimensional transport speed?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-bulk-20261229.html) · 2026-12-29 · completed
+- [Is actual angular acceleration more useful than a quarter-cycle proxy?](https://tripofisch.com/sturgeon/lab-notebook/tidal-vector-acceleration-20261229.html) · 2026-12-29 · completed
 - [Can a forecast honestly describe uncertainty in a week's water highs?](https://tripofisch.com/sturgeon/lab-notebook/thermal-weeks-uncertainty-20261229.html) · 2026-12-29 · completed
 - [How dependent are the apparent gains on individual sensors and summer clocks?](https://tripofisch.com/sturgeon/lab-notebook/thermal-weeks-sensors-20261229.html) · 2026-12-29 · completed
 - [Which forecast of the week's water highs transfers best?](https://tripofisch.com/sturgeon/lab-notebook/thermal-weeks-selection-20261229.html) · 2026-12-29 · completed
@@ -781,6 +791,12 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How much support does a cross-section improvement really have?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-confidence-20261229.html) · 2026-12-29 · completed
 - [Can a strip solver exactly represent a surveyed channel?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-cells-20261229.html) · 2026-12-29 · completed
 - [Can a lateral velocity calculation conserve momentum and dissipate energy?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-balance-20261229.html) · 2026-12-29 · completed
+- [Do a connected cut and a blind arm need different return rules?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-south-20261229.html) · 2026-12-29 · completed
+- [Does a rising Sherman Lake carry a different salt signal back on the falling tide?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-sherman-20261229.html) · 2026-12-29 · completed
+- [Which tide returns first from the blind residential fingers?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-lagoon-20261229.html) · 2026-12-29 · completed
+- [Can a single moving-margin rule help across three different tidal settings?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-joint-20261229.html) · 2026-12-29 · completed
+- [Can the order of bank drainage recover Doughty Cut’s early loss?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-cut-20261229.html) · 2026-12-29 · completed
+- [Does bank drainage change the average salt error or the missed swings?](https://tripofisch.com/sturgeon/lab-notebook/lake-motion-components-20261229.html) · 2026-12-29 · completed
 - [Would slower shoal water change salt delivery through Sherman Lake?](https://tripofisch.com/sturgeon/lab-notebook/lake-exchange-sherman-20261229.html) · 2026-12-29 · completed
 - [Does Grant Line exchange salt with a quiet margin of Doughty Cut?](https://tripofisch.com/sturgeon/lab-notebook/lake-exchange-grant-20261229.html) · 2026-12-29 · completed
 - [Can a leveed lake and blind fingers dilute the wrong part of Discovery Bay?](https://tripofisch.com/sturgeon/lab-notebook/lake-exchange-discovery-20261229.html) · 2026-12-29 · completed
@@ -1152,6 +1168,15 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does a salt discrepancy shared by two earlier periods transfer to unseen gauges?](https://tripofisch.com/sturgeon/lab-notebook/discovery-followup-memory-20261229.html) · 2026-12-29 · completed
 - [Could the missing inner survey alone explain the east-side conflict?](https://tripofisch.com/sturgeon/lab-notebook/discovery-followup-limits-20261229.html) · 2026-12-29 · completed
 - [How far from Discovery Bay does the earlier salt discrepancy travel?](https://tripofisch.com/sturgeon/lab-notebook/discovery-followup-distance-20261229.html) · 2026-12-29 · completed
+- [Is the lower-gauge direction robust to publication delay and meter uncertainty?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-uncertainty-20261229.html) · 2026-12-29 · completed
+- [Can observed water depth and a travel time between meters predict a change in the salt supply?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-travel-20261229.html) · 2026-12-29 · completed
+- [Does the all-station improvement survive less precise inputs?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-resilience-20261229.html) · 2026-12-29 · completed
+- [Can the stronger lower-gauge result carry across the tidal network?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-propagation-20261229.html) · 2026-12-29 · completed
+- [Where does the Port Chicago estimate beat the strongest controls?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-partition-20261229.html) · 2026-12-29 · completed
+- [Should a level correction persist when tides dominate the station?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-memory-20261229.html) · 2026-12-29 · completed
+- [Does denser saline water carry the low-frequency anomaly inland first?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-intrusion-20261229.html) · 2026-12-29 · completed
+- [How long should a launch correction last inside a moving salt front?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-flushing-20261229.html) · 2026-12-29 · completed
+- [Can observed tidal phase improve the simulated tide without shifting the salt supply?](https://tripofisch.com/sturgeon/lab-notebook/depth-travel-admittance-20261229.html) · 2026-12-29 · completed
 - [Can a forecast survive a one-hour uncertainty in the last reading?](https://tripofisch.com/sturgeon/lab-notebook/delta-start-uncertainty-20261229.html) · 2026-12-29 · completed
 - [Can the physical Bay Model test transport in the numerical model?](https://tripofisch.com/sturgeon/lab-notebook/delta-sausalito-record-20261229.html) · 2026-12-29 · completed
 - [Where should a Chipps Island flow restriction appear in a useful model?](https://tripofisch.com/sturgeon/lab-notebook/delta-sausalito-pulse-20261229.html) · 2026-12-29 · completed

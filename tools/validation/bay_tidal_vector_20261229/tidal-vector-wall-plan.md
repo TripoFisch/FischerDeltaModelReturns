@@ -1,0 +1,11 @@
+# Does shear-driven mixing limit false reversals behind the island?
+
+Registered December 29, 2026 UTC before evaluation.
+
+A three-dimensional return flow obeyed continuity but produced too many false reversals. Can stronger vertical shear at higher speed create its own dissipation?
+
+In the previous 24-layer balanced face model, use an implicit diffusive stress with a shear-dependent kinematic viscosity. At each interface use molecular viscosity plus squared mixing length times magnitude of the vector vertical gradient entering the diffusion step. Choose length 0.4 times height above bed times one minus fractional height. Keep molecular bed traction and zero stress at the surface. Close the velocity and discrete mechanical energy budgets including pressure work.
+
+Compare the unaltered balanced 24-level full transport to the balanced common-speed projection at the identical clocks. To advance beat both controls in both speed regimes and zones. Demand nonnegative dissipation with maximum discrete energy error under 1e−10 square metres per square second. For each law retain lower-minus-mean RMS error, signed opposing-flow hits and false alarms at 2%, 5% and 10% of imposed speed, and unique matched turns with unmatched turns charged one quarter cycle. Primary threshold 5%. Keep the 0.5 to 1.5 diameter annulus separate from the more distant fluid. Check the high image-weight subset. Require lower error, no detection losses, no extra false alarms and no worse penalized timing in either direction in both zones, mean constraint to 1e−12 m/s, finite flow and stable refinement before carrying a law forward. No deployment. Reject any case with mass closure, normalized transport or sampled mean defects above 1e−10, and reproduce the prior full and common baselines.
+
+Use only the two earlier laboratory development records from Paul M. Branson at UWA, DOI 10.26182/wzfp-n564. Keep 24 layers, sampled elevations, matched streamwise layer contrast, complete wet columns and image sensitivity unchanged. Start Run24 at zero and evaluate from 342 seconds, Run21 at second 42 after both gaps, evaluate from second 344. The camera measures a finite part of the tank. No new views of Run09, no real-world forecast or salinity claim.

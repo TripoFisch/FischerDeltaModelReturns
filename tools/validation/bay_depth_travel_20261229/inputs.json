@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-29",
+  "source": "11ecb000cd886c7cc8649b5db1c8aeabf468ec70",
+  "profile_issues": [
+    "2021-08-15T00:00Z",
+    "2022-01-15T00:00Z",
+    "2022-08-15T00:00Z"
+  ],
+  "profiles": {
+    "locations": {
+      "Bay Point CM24": "380318121571501",
+      "Van Sickle CM31": "11455508",
+      "Toland TOL": "11455485"
+    },
+    "record": "Approved USGS NWIS 00095 in µS/cm at 25 C. Acoustic profiles by Stumpner and Violette, USGS, CC0 1.0.",
+    "source": "https://doi.org/10.5066/P14QSDXY",
+    "mask": "Training UTC days 1–14, scored only days 15–28 for acoustic geometry established by the previous study. Original decoded array digests verified in stage.py.",
+    "fingerprints": "../bay_forecast_layers_20261229/cutoff.json",
+    "slot_definitions": "../bay_forecast_layers_20261229/inputs.json"
+  },
+  "region_issues": [
+    "2026-10-03T08:00Z",
+    "2026-10-18T08:00Z",
+    "2026-11-02T08:00Z"
+  ],
+  "regional": {
+    "clock": "Seven days through nominal issue inclusive, then 1344 quarter-hour targets. Original hydraulic field is retrospective.",
+    "region": "43-gauge order verified by original station-name permutation and training digests.",
+    "prior": "../bay_tide_supply_20261229/port-predictions.json",
+    "raw_hashes": [
+      "../bay_channels_20261229/case-inputs.json",
+      "../bay_channels_20261229/source-receipts.json"
+    ],
+    "matched": [
+      "../bay_tide_supply_20261229/envelope.json",
+      "../bay_channels_20261229/levels-stations.csv",
+      "../bay_channels_20261229/physical-matched.csv"
+    ],
+    "manual": "../bay_channels_20261229/reproduce.md"
+  },
+  "geometry": {
+    "sha256": "f6688061a9652f22e9724947c50f14d38b72a279355635c71a6ad5d2491c406b",
+    "source": "Historical compiled extract.zip geometry.json. See earlier receipt in ../bay_montezuma_20261229/bend_scales.py",
+    "previous": [
+      "../bay_reaches_20261229/aligned-locations.csv",
+      "../bay_reaches_20261229/aligned-edges.csv"
+    ],
+    "details": "paths.json"
+  },
+  "boundary": "Reused authorized data already on the private research machine. No new issue, protected observations, gate trials or competitor payloads opened. No raw gauges, profiles or prediction traces included in this directory."
+}

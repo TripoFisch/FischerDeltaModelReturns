@@ -1,0 +1,110 @@
+{
+  "id": "lake-motion-joint-20261229",
+  "title": "Can a single moving-margin rule help across three different tidal settings?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "The separate sites acted almost independently. Combining all three improved the regional mean under two rules but increased error at the withheld sites under every rule.",
+  "results": [
+    "Complete mixing changed the mean station RMS error from 433.925 to 433.920 µS/cm across 233 station periods. 96 improved and 0 worsened by more than 5%. The mean fell on 3 of six starts. The eight sites withheld during initialization averaged 818.745 against 818.707 before.",
+    "Releasing the newest water first changed the mean station RMS error from 433.925 to 433.949 µS/cm across 233 station periods. 100 improved and 0 worsened by more than 5%. The mean fell on 2 of six starts. The eight sites withheld during initialization averaged 818.789 against 818.707 before.",
+    "Releasing the oldest water first changed the mean station RMS error from 433.925 to 433.913 µS/cm across 233 station periods. 94 improved and 0 worsened by more than 5%. The mean fell on 3 of six starts. The eight sites withheld during initialization averaged 818.737 against 818.707 before.",
+    "Collinsville averaged 1399.468 before and 1399.497, 1399.692, 1399.463 µS/cm in the order above. Bacon Island averaged 94.254 before and 94.254, 94.245, 94.256 µS/cm in the order above. Grant Line Canal averaged 132.060 before and 132.052, 132.065, 132.059 µS/cm in the order above.",
+    "No station lost more than 5% in any of the seven overlapping windows.",
+    "On 231 matched periods Sturgeon averaged 436.117 before and 436.111, 436.143, 436.104 µS/cm after, against 601.709 for the last reading. All four versions beat the last reading 96 times.",
+    "On 21 matched periods the mean was 853.079 before and 853.082, 853.078, 853.082 µS/cm after, against 859.409 for DSM2 QUAL. All four versions beat DSM2 QUAL 14 times. These are historical replays.",
+    "The largest difference at any station between the combined change in mean concentration and the sum of the separate changes was 6.64e-6, 2.03e-5, 4.24e-6 µS/cm."
+  ],
+  "physics": "The largest departure from adding the individual mean concentration changes was about 0.000020 µS/cm. These results concern transport on fixed flows. They leave open the possibility that changing water levels or discharges would connect the effects differently.",
+  "prediction": "The common newest-first rule lowered the matched DSM2 error by about 0.001 µS/cm while it raised the broader average. The other two rules did the reverse. All three kept exactly the original win counts against holding and DSM2.",
+  "decision": "Reject a common drainage rule for all three sites. Check the separate South Delta settings without the Sherman shoal before deciding whether location-specific physics is useful.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Checked conservation, unchanged controls and all six starts with the prior station masks. Rebuilt the matched summaries and verified file digests."
+    }
+  ],
+  "question": "What happens when the same direction-dependent storage physics runs at the shoal, the cut and the lagoon at once?",
+  "method": [
+    "Combine the three preregistered locations for each of the mixed, newest-first and oldest-first rules. Run the full cases independently."
+  ],
+  "measured": [
+    "Compare mean station shifts with the sum from the isolated tests, and check the full measured network against holding and QUAL."
+  ],
+  "limitations": [
+    "The mapped controls represent physically different settings. A common response would still require independent field confirmation."
+  ],
+  "source_commit": "11ecb000cd886c7cc8649b5db1c8aeabf468ec70",
+  "reproduction": [
+    "Use the guide and public ledgers to reproduce scores. The underlying development restarts require private water histories."
+  ],
+  "evidence": [
+    {
+      "label": "Registered method",
+      "path": "tools/validation/bay_lake_motion_20261229/joint-plan.md"
+    },
+    {
+      "label": "Earlier stationary-margin model",
+      "path": "tools/validation/bay_lake_exchange_20261229/reproduce.md"
+    },
+    {
+      "label": "Unchanged development controls",
+      "path": "tools/validation/bay_island_return_20261229/reproduce.md"
+    },
+    {
+      "label": "West and east Discovery Bay",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Sherman Lake image evidence",
+      "path": "tools/validation/bay_sherman_followup_20261229/README.md"
+    },
+    {
+      "label": "Grant Line controls and gates",
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md"
+    },
+    {
+      "label": "motion.py",
+      "path": "tools/validation/bay_lake_motion_20261229/motion.py"
+    },
+    {
+      "label": "moving side.py",
+      "path": "tools/validation/bay_lake_motion_20261229/moving_side.py"
+    },
+    {
+      "label": "bench.py",
+      "path": "tools/validation/bay_lake_motion_20261229/bench.py"
+    },
+    {
+      "label": "recheck.py",
+      "path": "tools/validation/bay_lake_motion_20261229/recheck.py"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_lake_motion_20261229/reproduce.md"
+    },
+    {
+      "label": "exchange records.json",
+      "path": "tools/validation/bay_lake_motion_20261229/exchange-records.json"
+    },
+    {
+      "label": "exchange summary.json",
+      "path": "tools/validation/bay_lake_motion_20261229/exchange-summary.json"
+    },
+    {
+      "label": "response.json",
+      "path": "tools/validation/bay_lake_motion_20261229/response.json"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_lake_motion_20261229/receipts.json"
+    }
+  ]
+}
