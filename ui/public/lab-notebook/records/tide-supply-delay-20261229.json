@@ -1,0 +1,127 @@
+{
+  "id": "tide-supply-delay-20261229",
+  "title": "Does the Port Chicago result depend on the last meter reading?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Withholding the final day still left all three Port Chicago estimates ahead on the original readings. A three-percent downward change in the verification scale reversed the November result.",
+  "question": "Is the tied response still useful with missing late data or realistic changes in a gauge’s scale?",
+  "method": [
+    "Take only the tied equilibrium astronomical prediction with the prior signed and capped agreement correction from the envelope trial. Keep both bounded and plain variants. Hold out the final one, six and 24 hours of prelaunch conductance without adding earlier data. Never update during verification. Retain the exact archived eligibility mask, require at least 126 hours and a last sample within three hours of the earlier cutoff. Leave ineligible results missing.",
+    "For each cutoff reconstruct the undelayed version to the earlier prediction hash or numerical precision. Recheck the candidate against the same hydraulic and historical references plus the actual delayed holds. Recompute RMS under ±3% verification-scale changes as a sensitivity, separately for the candidate, reconstruction and persistence. Exclude QUAL sensitivity because matching competitor traces are out of scope."
+  ],
+  "measured": [
+    "Test whether all three Port Chicago launches improve over the reconstruction and last reading, summarizing strict five-station and full regional support too. Include both lost coverage and adverse changes."
+  ],
+  "results": [
+    "With zero, one, six and 24 hours withheld, the tied response scored 2,004, 2,010, 2,060 and 2,041 µS/cm at Port Chicago. Each variant beat the hydraulic replay, corresponding latest available reading and historical QUAL reference three times on the original scale.",
+    "At 24 hours of delay, lowering November readings by 3% gave 2,572 versus 2,025 for the reconstruction. The nominal result was 2,277 versus 2,540. The two October comparisons still favored the gauge estimate at either scale.",
+    "With a day withheld, 120 station launches remained. The gauge predictor won 67 against the reconstruction, 72 against a delayed hold and 12 of 21 against the earlier QUAL results. Only seven of the stricter 15 matched cases beat QUAL."
+  ],
+  "limitations": [
+    "Selected after the first Port result. This is a sensitivity check with launch-data omissions, not a new period. Scale errors in targets alone do not simulate a consistently miscalibrated meter.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "An early station estimate can retain tidal phase without the latest high or low. A modest offset in the observations can reverse the smaller advantage.",
+  "prediction": "The scale perturbation is a sensitivity bound. It is not evidence of a particular sensor bias or the uncertainty of an issued forecast.",
+  "decision": "Prioritize an independent Port Chicago trial and check station placement. Do not promote the local estimator into the hydraulic solver.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Prioritize an independent Port Chicago trial and check station placement. Do not promote the local estimator into the hydraulic solver."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_tide_supply_20261229/tide-supply-delay-plan.md"
+    },
+    {
+      "label": "Earlier regional design and exact time masks",
+      "path": "tools/validation/bay_channels_20261229/reproduce.md"
+    },
+    {
+      "label": "Paired competitor archive",
+      "path": "tools/validation/bay_channels_20261229/physical-matched.csv"
+    },
+    {
+      "label": "Prelaunch gauge history",
+      "path": "tools/validation/bay_reaches_20261229/past_only.py"
+    },
+    {
+      "label": "Station support and controls",
+      "path": "tools/validation/bay_forecast_layers_20261229/README.md"
+    },
+    {
+      "label": "Two-clock calculation on other current series",
+      "path": "tools/validation/bay_wake_transport_20261229/friction.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_tide_supply_20261229/README.md"
+    },
+    {
+      "label": "delay.py",
+      "path": "tools/validation/bay_tide_supply_20261229/delay.py"
+    },
+    {
+      "label": "delay.sha256",
+      "path": "tools/validation/bay_tide_supply_20261229/delay.sha256"
+    },
+    {
+      "label": "delay.json",
+      "path": "tools/validation/bay_tide_supply_20261229/delay.json"
+    },
+    {
+      "label": "delay-predictions.json",
+      "path": "tools/validation/bay_tide_supply_20261229/delay-predictions.json"
+    },
+    {
+      "label": "envelope.py",
+      "path": "tools/validation/bay_tide_supply_20261229/envelope.py"
+    },
+    {
+      "label": "envelope.json",
+      "path": "tools/validation/bay_tide_supply_20261229/envelope.json"
+    },
+    {
+      "label": "envelope-predictions.json",
+      "path": "tools/validation/bay_tide_supply_20261229/envelope-predictions.json"
+    },
+    {
+      "label": "port.py",
+      "path": "tools/validation/bay_tide_supply_20261229/port.py"
+    },
+    {
+      "label": "portscore.py",
+      "path": "tools/validation/bay_tide_supply_20261229/portscore.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_tide_supply_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_tide_supply_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_tide_supply_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_tide_supply_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "f407f1dbcaf385bf130a9992762c0899e832f061"
+}

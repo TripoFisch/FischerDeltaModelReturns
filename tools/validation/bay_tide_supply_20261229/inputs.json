@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-29",
+  "base": "f407f1dbcaf385bf130a9992762c0899e832f061",
+  "sources": {
+    "profiles": {
+      "station_names": {
+        "CM24": "Bay Point",
+        "CM31": "Van Sickle",
+        "TOL": "Toland"
+      },
+      "archive": "https://doi.org/10.5066/P14QSDXY",
+      "terms": "Stumpner and Violette, USGS 2025, CC0 1.0",
+      "observed": "USGS NWIS 00095 at 25 C, approved unflagged UTC quarter hours",
+      "USGS": {
+        "CM24": "380318121571501",
+        "CM31": "11455508",
+        "TOL": "11455485"
+      },
+      "index": "../bay_forecast_layers_20261229/inputs.json",
+      "hashes": "../bay_forecast_layers_20261229/cutoff.json",
+      "periods": [
+        "2021-08",
+        "2022-01",
+        "2022-08"
+      ],
+      "mask": "UTC days 1–14 training, 15–28 scored. Only the seven launch rows with acoustic geometry from the earlier study. No other days."
+    },
+    "region": {
+      "cases": [
+        "oct03",
+        "oct18",
+        "nov02"
+      ],
+      "year": 2026,
+      "clock": "Seven prelaunch days, including launch. 1344 later quarter hours.",
+      "hidden": "Raw meter archives and hydraulic warm states excluded from this folder.",
+      "receipts": [
+        "port-predictions.json",
+        "../bay_channels_20261229/case-inputs.json",
+        "../bay_channels_20261229/source-receipts.json"
+      ],
+      "baseline": "../bay_channels_20261229/physical-matched.csv",
+      "mask_proof": [
+        "../bay_channels_20261229/regional_scores.py",
+        "../bay_slough_physics_20261228/qual.py"
+      ],
+      "matched": "Previously published 'base' rows only. Verify station, timestamps, n and original hydraulic RMS. No competitor traces opened."
+    }
+  },
+  "protection": "Reuse only existing development observations. No network requests, raw sensor output, new periods, gate studies, frozen external packages or release changes."
+}

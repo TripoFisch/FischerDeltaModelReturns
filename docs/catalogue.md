@@ -1389,6 +1389,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_keswick_orders_20261229/travel-plan.md`](../tools/validation/bay_keswick_orders_20261229/travel-plan.md)
 - [`tools/validation/bay_keswick_orders_20261229/wetness-plan.md`](../tools/validation/bay_keswick_orders_20261229/wetness-plan.md)
 
+## Validation archive / bay_lake_exchange_20261229
+
+- [`tools/validation/bay_lake_exchange_20261229/combined-plan.md`](../tools/validation/bay_lake_exchange_20261229/combined-plan.md)
+- [`tools/validation/bay_lake_exchange_20261229/discovery-plan.md`](../tools/validation/bay_lake_exchange_20261229/discovery-plan.md)
+- [`tools/validation/bay_lake_exchange_20261229/grant-plan.md`](../tools/validation/bay_lake_exchange_20261229/grant-plan.md)
+- [`tools/validation/bay_lake_exchange_20261229/reproduce.md`](../tools/validation/bay_lake_exchange_20261229/reproduce.md)
+- [`tools/validation/bay_lake_exchange_20261229/sherman-plan.md`](../tools/validation/bay_lake_exchange_20261229/sherman-plan.md)
+
 ## Validation archive / bay_lateral_rivers_20261229
 
 - [`tools/validation/bay_lateral_rivers_20261229/README.md`](../tools/validation/bay_lateral_rivers_20261229/README.md)
@@ -1851,6 +1859,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_prism_20261229/prism-walls-plan.md`](../tools/validation/bay_prism_20261229/prism-walls-plan.md)
 - [`tools/validation/bay_prism_20261229/profiles.md`](../tools/validation/bay_prism_20261229/profiles.md)
 - [`tools/validation/bay_prism_20261229/reproduce.md`](../tools/validation/bay_prism_20261229/reproduce.md)
+
+## Validation archive / bay_projected_tide_20261229
+
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-angle-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-angle-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-column-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-column-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-flux-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-flux-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-gauge-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-gauge-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-new-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-new-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-slack-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-slack-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-spread-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-spread-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-strength-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-strength-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-survey-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-survey-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/projected-tide-two-plan.md`](../tools/validation/bay_projected_tide_20261229/projected-tide-two-plan.md)
+- [`tools/validation/bay_projected_tide_20261229/reproduce.md`](../tools/validation/bay_projected_tide_20261229/reproduce.md)
 
 ## Validation archive / bay_pulse_seasons_20261229
 
@@ -3140,6 +3162,21 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_tide_prediction_20261229/tide-prediction-hudson-plan.md`](../tools/validation/bay_tide_prediction_20261229/tide-prediction-hudson-plan.md)
 - [`tools/validation/bay_tide_prediction_20261229/tide-prediction-opposed-plan.md`](../tools/validation/bay_tide_prediction_20261229/tide-prediction-opposed-plan.md)
 - [`tools/validation/bay_tide_prediction_20261229/tide-prediction-window-plan.md`](../tools/validation/bay_tide_prediction_20261229/tide-prediction-window-plan.md)
+
+## Validation archive / bay_tide_supply_20261229
+
+- [`tools/validation/bay_tide_supply_20261229/README.md`](../tools/validation/bay_tide_supply_20261229/README.md)
+- [`tools/validation/bay_tide_supply_20261229/missing-hold.md`](../tools/validation/bay_tide_supply_20261229/missing-hold.md)
+- [`tools/validation/bay_tide_supply_20261229/reproduce.md`](../tools/validation/bay_tide_supply_20261229/reproduce.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-clocks-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-clocks-plan.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-coherence-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-coherence-plan.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-delay-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-delay-plan.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-envelope-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-envelope-plan.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-lag-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-lag-plan.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-port-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-port-plan.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-reservoir-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-reservoir-plan.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-resolve-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-resolve-plan.md)
+- [`tools/validation/bay_tide_supply_20261229/tide-supply-translation-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-translation-plan.md)
 
 ## Validation archive / bay_tributary_rain_20261229
 

@@ -63,6 +63,15 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can contrary physical hypotheses improve peak forecasts and uncertainty?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-consensus-20261229.html) · 2026-12-29 · completed
 - [Where does forecast rainfall actually land?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-basins-20261229.html) · 2026-12-29 · completed
 - [Can historical flood shapes replace a single storm rule?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-analog-20261229.html) · 2026-12-29 · completed
+- [Can individual water parcels remember the salt front's shape?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-translation-20261229.html) · 2026-12-29 · completed
+- [Can a short archive tell two nearby tide components apart?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-resolve-20261229.html) · 2026-12-29 · completed
+- [Does a receding salt supply set the low-frequency error?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-reservoir-20261229.html) · 2026-12-29 · completed
+- [Can the same clocks transport salt skill to Port Chicago?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-port-20261229.html) · 2026-12-29 · completed
+- [How much salt skill survives a reporting delay?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-lag-20261229.html) · 2026-12-29 · completed
+- [Can a moving tidal range survive a week of gauge history?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-envelope-20261229.html) · 2026-12-29 · completed
+- [Does the Port Chicago result depend on the last meter reading?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-delay-20261229.html) · 2026-12-29 · completed
+- [Can the same front link the two lower probes and a nearby upper gauge?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-coherence-20261229.html) · 2026-12-29 · completed
+- [Will two independent tide clocks improve current and conductivity?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-clocks-20261229.html) · 2026-12-29 · completed
 - [Can a longer tide record recover the missing lunar cycles without hiding reversals?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-window-20261229.html) · 2026-12-29 · completed
 - [Can we reduce spurious countercurrents without losing the turns that matter?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-opposed-20261229.html) · 2026-12-29 · completed
 - [Does the longer lunar estimate work in a different estuary?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-hudson-20261229.html) · 2026-12-29 · completed
@@ -552,6 +561,16 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How do late summer and autumn temperatures affect the existing thermal windows?](https://tripofisch.com/sturgeon/lab-notebook/pulse-seasons-habitat-20261229.html) · 2026-12-29 · completed
 - [Is there a stronger physical gate for the change?](https://tripofisch.com/sturgeon/lab-notebook/pulse-seasons-front-20261229.html) · 2026-12-29 · completed
 - [Does the Feather still respond differently under the same autumn rule?](https://tripofisch.com/sturgeon/lab-notebook/pulse-seasons-feather-20261229.html) · 2026-12-29 · completed
+- [Does weighting both clocks for slack help more than replacing one?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-two-20261229.html) · 2026-12-29 · completed
+- [Is there a new cross-estuary test of the two-clock result with untouched currents?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-survey-20261229.html) · 2026-12-29 · completed
+- [Can a different split at slack rescue the detections lost in the new surveys?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-strength-20261229.html) · 2026-12-29 · completed
+- [Can horizontal momentum diffusion or delayed return separate a physical wake from numerical feedback?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-spread-20261229.html) · 2026-12-29 · completed
+- [Can local weighting improve reversals without sacrificing the rest of a tide?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-slack-20261229.html) · 2026-12-29 · completed
+- [Do the reversal improvements persist at the Golden Gate, Alcatraz, Puget Sound and Long Island Sound?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-new-20261229.html) · 2026-12-29 · completed
+- [Is the apparent reversal gain robust to the choice of a detectable opposing speed?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-gauge-20261229.html) · 2026-12-29 · completed
+- [Does moving the velocity difference on a balanced water flux improve island turns?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-flux-20261229.html) · 2026-12-29 · completed
+- [Will enforcing water continuity in every volume stabilize reversing layers?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-column-20261229.html) · 2026-12-29 · completed
+- [Can a phase rotation preserve the strength of the two currents through a change of direction?](https://tripofisch.com/sturgeon/lab-notebook/projected-tide-angle-20261229.html) · 2026-12-29 · completed
 - [What do disconnected channels and mapped banks do to tidal skill?](https://tripofisch.com/sturgeon/lab-notebook/prism-walls-20261229.html) · 2026-12-29 · completed
 - [Does Earth’s rotation change which side of the Bay gets the strongest tide?](https://tripofisch.com/sturgeon/lab-notebook/prism-turn-20261229.html) · 2026-12-29 · completed
 - [Can one coastal tide predict five inner Bay locations through actual water paths?](https://tripofisch.com/sturgeon/lab-notebook/prism-transmission-20261229.html) · 2026-12-29 · completed
@@ -762,6 +781,10 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How much support does a cross-section improvement really have?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-confidence-20261229.html) · 2026-12-29 · completed
 - [Can a strip solver exactly represent a surveyed channel?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-cells-20261229.html) · 2026-12-29 · completed
 - [Can a lateral velocity calculation conserve momentum and dissipate energy?](https://tripofisch.com/sturgeon/lab-notebook/lateral-rivers-balance-20261229.html) · 2026-12-29 · completed
+- [Would slower shoal water change salt delivery through Sherman Lake?](https://tripofisch.com/sturgeon/lab-notebook/lake-exchange-sherman-20261229.html) · 2026-12-29 · completed
+- [Does Grant Line exchange salt with a quiet margin of Doughty Cut?](https://tripofisch.com/sturgeon/lab-notebook/lake-exchange-grant-20261229.html) · 2026-12-29 · completed
+- [Can a leveed lake and blind fingers dilute the wrong part of Discovery Bay?](https://tripofisch.com/sturgeon/lab-notebook/lake-exchange-discovery-20261229.html) · 2026-12-29 · completed
+- [Can the same slow-water calculation transfer across all three waterways?](https://tripofisch.com/sturgeon/lab-notebook/lake-exchange-combined-20261229.html) · 2026-12-29 · completed
 - [Can the changing top of conservation storage be anticipated?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-wetness-20261229.html) · 2026-12-29 · completed
 - [Does tributary travel reduce the false release signal?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-travel-20261229.html) · 2026-12-29 · completed
 - [Does the release forecast survive new dates and gauge checks?](https://tripofisch.com/sturgeon/lab-notebook/keswick-orders-transfer-20261229.html) · 2026-12-29 · completed

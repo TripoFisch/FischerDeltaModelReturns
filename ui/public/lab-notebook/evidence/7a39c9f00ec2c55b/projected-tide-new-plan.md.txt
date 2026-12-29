@@ -1,0 +1,11 @@
+# Do the reversal improvements persist at the Golden Gate, Alcatraz, Puget Sound and Long Island Sound?
+
+Registered December 29, 2026 UTC before evaluation.
+
+The shared slack estimate helped the earlier NOAA and USGS stations. Will it forecast velocity at new instruments and dates with no local adjustments?
+
+Use the six metadata-qualified sites only. Start SFB1203 on May 20 and SFB1204 on May 21 of 2012, PUG1502 on May 30 and PUG1503 on May 29 of 2015, LIS1001 on April 29 and LIS1013 on April 28 of 2010, UTC. Train on each first 28 days and evaluate the next 14. Before requesting targets, freeze all six minute offsets including holding, lunar, agreement, the two unweighted clocks, shared slack estimate as primary, and own-clock and fully weighted alternatives. Keep the primary near-surface bin exclusion, ±10 degree sensor headings, and inner-depth sample as secondary checks. Log any failing coverage or file bounds. No substitutes.
+
+Recompute the dual-clock current error, hits and false calls, original seven-frequency estimate, earlier agreement method and all available holding controls on identical timestamps. Require a lower average two-layer velocity RMS error across issues, lower day-14 error, no issue regression above 5%, no loss of correctly oriented detections, no increase in false opposing calls or missed-turn penalties for flood or ebb against the dual-clock result on these stations. Compare opposing directions at 2 cm/s in both layers and charge missed observed turns 90 minutes. Reconstruct the layer mean to 1e−12 m/s. Keep losses. Keep any failure visible. Compare with seven harmonics and holding as well as the two clocks.
+
+Historical NOAA research survey only. Use the preceding paired method with 80% coverage in each training fortnight, at least 80% of the scored 14 days, actual first and last valid frames each less than a sampling interval from the requested range ends, a complete six-minute clock allowing one-minute drift and prior bin and range screens. Primary score requires at least two sites and two different estuaries. This archive cannot prove the actual availability of readings at launch or establish a head-to-head against an issued service. No protected campaigns.

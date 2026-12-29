@@ -1,0 +1,94 @@
+{
+  "id": "projected-tide-spread-20261229",
+  "title": "Can horizontal momentum diffusion or delayed return separate a physical wake from numerical feedback?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Two moving slabs reduced step sensitivity by almost an order of magnitude. They still produced twice as many false alarms as the common velocity in the fast near field.",
+  "question": "The faster experiment is sensitive to sharp velocity gradients. Does exchange across water columns need explicit damping?",
+  "method": [
+    "With exact continuity, compare adding symmetric molecular diffusion across wet horizontal faces against using a fixed depth-coherent velocity departure shape proportional to the simulated lower-minus-mean velocity. Use the latter as a two-slab advecting speed only, retaining all 24 levels for both transported components. Repeat the slab method with horizontal diffusion. Keep momentum flux internal and add diffusion to the donor stability constraint."
+  ],
+  "measured": [
+    "Compare the common measured column mean with no vertical difference, the previous drag and the same confined diffusion column at the same clock. For each law retain lower-minus-mean RMS error, signed opposing-flow hits and false alarms at 2%, 5% and 10% of imposed speed, and unique matched turns with unmatched turns charged one quarter cycle. Primary threshold 5%. Keep the 0.5 to 1.5 diameter annulus separate from the more distant fluid. Check the high image-weight subset. Require lower error, no detection losses, no extra false alarms and no worse penalized timing in either direction in both zones, mean constraint to 1e−12 m/s, finite flow and stable refinement before carrying a law forward. No deployment. Reject any case with mass closure, normalized transport or sampled mean defects above 1e−10, and compare transport to the earlier bulk and return methods at the same cutoff."
+  ],
+  "results": [
+    "With horizontal molecular diffusion the fast near-island error changed from 4.107 to 4.096 mm/s. Near detections increased from 4,744 to 4,793 but false calls rose from 24,182 to 24,442.",
+    "The two-slab estimate gave 4.088 mm/s and 24,845 false calls, or 4.074 and 24,642 with horizontal diffusion. Its refinement change fell to 0.110 or 0.103 mm/s RMS, compared with 1.053 for all levels.",
+    "In Run24 the laterally diffusive full calculation gave 0.646 mm/s near the island, detected 4,158 of 5,363 and cut false calls from 2,473 to 2,465. Far false calls rose from 6,675 to 6,786."
+  ],
+  "limitations": [
+    "The two-slab option still resolves vertical diffusion on all 24 levels. It tests only the speed used to carry momentum.",
+    "Use only the two earlier laboratory development records from Paul M. Branson at UWA, DOI 10.26182/wzfp-n564. Keep 24 layers, sampled elevations, matched streamwise layer contrast, complete wet columns and image sensitivity unchanged. Start Run24 at zero and evaluate from 342 seconds, Run21 at second 42 after both gaps, evaluate from second 344. The camera measures a finite part of the tank. No new views of Run09, no real-world forecast or salinity claim."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Simpler transport speeds cut sensitivity to fast vertical exchange. The horizontal molecular term is too weak to supply the missing mechanism in the stronger wake.",
+  "prediction": "Neither alternative met the joint requirements in both speed regimes.",
+  "decision": "Reject both as replacements. Test the geometry of the velocity observation and the turbulence retained by these camera averages.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "f407f1dbcaf385bf130a9992762c0899e832f061",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_projected_tide_20261229/projected-tide-spread-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_projected_tide_20261229/reproduce.md"
+    },
+    {
+      "label": "flume",
+      "path": "tools/validation/bay_projected_tide_20261229/flume.py"
+    },
+    {
+      "label": "flux",
+      "path": "tools/validation/bay_projected_tide_20261229/flux.cpp.txt"
+    },
+    {
+      "label": "report",
+      "path": "tools/validation/bay_projected_tide_20261229/report.py"
+    },
+    {
+      "label": "invariants",
+      "path": "tools/validation/bay_projected_tide_20261229/invariants.json"
+    },
+    {
+      "label": "tank balance",
+      "path": "tools/validation/bay_projected_tide_20261229/tank-balance.csv"
+    },
+    {
+      "label": "tank delta",
+      "path": "tools/validation/bay_projected_tide_20261229/tank-delta.csv"
+    },
+    {
+      "label": "tank scores",
+      "path": "tools/validation/bay_projected_tide_20261229/tank-scores.csv"
+    },
+    {
+      "label": "tank turns",
+      "path": "tools/validation/bay_projected_tide_20261229/tank-turns.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_wake_transport_20261229/comparisons.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_wake_transport_20261229/reproduce.md"
+    }
+  ]
+}

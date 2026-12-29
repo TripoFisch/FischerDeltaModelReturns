@@ -1,0 +1,115 @@
+{
+  "id": "tide-supply-resolve-20261229",
+  "title": "Can a short archive tell two nearby tide components apart?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Adjusting the two clocks for weakly resolved frequencies and vertical shear helped short leads. The earlier single astronomical response still won over 14 days.",
+  "question": "Can the winter slowdown and the two August outcomes be reconciled without choosing a clock by month?",
+  "method": [
+    "The equal clock blend failed to match the single astronomical response in four well-sampled current issues. Try two independent alternatives. First, keep the estimated local quadratic products but damp the N2 and Q1 amplitudes in both stages with the previous 0.05 times sample-count penalty. Force the penalty to zero for all astronomical regressors. Test this regularized tide alone and at equal weight with astronomy.",
+    "Second, improve only the vertical response. Keep the predicted mean but reuse the earlier phase analog shear, and test the two-clock and damped variants with and without the original prelaunch river background. A final adaptive test discounts the fixed seven-frequency prediction by the earlier fraction of energy in its poorly separated N2 and Q1 harmonics. Use a continuous attenuation equal to 1 divided by 1 plus the secondary-to-principal energy ratio, multiplying its one-half share. Estimate energy from the measured prelaunch mean velocity only."
+  ],
+  "measured": [
+    "Require lower current RMS than the prior local-stress and combined methods at every well-sampled issue and check the same opposing flows and common event timing. Retain lower and upper salt comparisons for the uncorrected clock variants."
+  ],
+  "results": [
+    "On six eligible profiles, regularizing the two close lines alone averaged 16.61 cm/s and its equal blend with astronomy 12.79. The energy-weighted clock with prior shear and background reached 12.21 versus 11.60 for the prior combination.",
+    "The energy-weighted combination improved days 1–5 to 9.35 from 11.68 but worsened week two to 13.44 from 11.31 cm/s. It recorded 54 opposing-flow hits and 74 false calls versus 50 and 59 previously.",
+    "January Bay Point improved from 18.46 for the blended clock to 16.44 cm/s but the earlier combined estimate still scored 13.74."
+  ],
+  "limitations": [
+    "Damping may remove a real astronomical component. A shared low-frequency change can contaminate both clocks.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Carrying a local vertical response independently of the mean is useful. Reducing the energy of close frequencies was insufficient to correct longer leads.",
+  "prediction": "Early benefits do not persist across issues and horizons.",
+  "decision": "Reject a universal blend. Keep the early forecast advantage as a lead for independent testing.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject a universal blend. Keep the early forecast advantage as a lead for independent testing."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_tide_supply_20261229/tide-supply-resolve-plan.md"
+    },
+    {
+      "label": "Station support and controls",
+      "path": "tools/validation/bay_forecast_layers_20261229/README.md"
+    },
+    {
+      "label": "Two-clock calculation on other current series",
+      "path": "tools/validation/bay_wake_transport_20261229/friction.py"
+    },
+    {
+      "label": "Previous conditional salt-profile study",
+      "path": "tools/validation/bay_stratification_20261229/README.md"
+    },
+    {
+      "label": "Current and salt gauges",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_tide_supply_20261229/README.md"
+    },
+    {
+      "label": "resolve.py",
+      "path": "tools/validation/bay_tide_supply_20261229/resolve.py"
+    },
+    {
+      "label": "resolve.json",
+      "path": "tools/validation/bay_tide_supply_20261229/resolve.json"
+    },
+    {
+      "label": "resolve-predictions.json",
+      "path": "tools/validation/bay_tide_supply_20261229/resolve-predictions.json"
+    },
+    {
+      "label": "resolve.sha256",
+      "path": "tools/validation/bay_tide_supply_20261229/resolve.sha256"
+    },
+    {
+      "label": "paired.json",
+      "path": "tools/validation/bay_tide_supply_20261229/paired.json"
+    },
+    {
+      "label": "clocks.py",
+      "path": "tools/validation/bay_tide_supply_20261229/clocks.py"
+    },
+    {
+      "label": "stage.py",
+      "path": "tools/validation/bay_tide_supply_20261229/stage.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_tide_supply_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_tide_supply_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_tide_supply_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_tide_supply_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "f407f1dbcaf385bf130a9992762c0899e832f061"
+}

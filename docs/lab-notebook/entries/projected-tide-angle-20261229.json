@@ -1,0 +1,90 @@
+{
+  "id": "projected-tide-angle-20261229",
+  "title": "Can a phase rotation preserve the strength of the two currents through a change of direction?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Preserving the unweighted speed while changing phase regained four detections at the six surveys. It increased false calls by 22.",
+  "question": "A blend applied to both velocities can shorten the vector of mean speed and vertical difference, reducing the modeled kinetic energy at a turn. Does this matter?",
+  "method": [
+    "Resolve the two velocities into their mean and half-difference. Use the shared slack direction with the unweighted root mean square speed, then reverse these roles. Try preserving instead the linear blend of both speed norms with the original prelaunch weight. Use only the two end forecasts and their frozen blend to recover that interpolation weight. Zero-length vectors remain zero. Verify energy at every nonzero point. Keep the original weights independent of observations."
+  ],
+  "measured": [
+    "Reproduce the prior dual-clock current error, hits and false calls, original seven-frequency estimate, earlier agreement method and all available holding controls on identical timestamps. Require a lower average two-layer velocity RMS error across issues, lower day-14 error, no issue regression above 5%, no loss of correctly oriented detections, no increase in false opposing calls or missed-turn penalties for flood or ebb against the dual-clock result in both samples. Compare opposing directions at 2 cm/s in both layers and charge missed observed turns 90 minutes. Reconstruct the layer mean to 1e−12 m/s. Keep losses. No promotions on reused dates. Also report each method against the shared slack estimate. This adjustment does not enforce a hydraulic water balance."
+  ],
+  "results": [
+    "Keeping the shared direction and original speed raised correct detections from 277 to 281 in the reopened surveys, with 225 rather than 203 false alarms. The reverse combination found 280 and raised 264 false alarms.",
+    "Interpolating the speed magnitudes separately gave 277 correct detections with 213 false calls. It raised false calls from 509 to 535 on the earlier NOAA set and from 402 to 414 on USGS.",
+    "All three calculations matched their intended mean squared speed to within 1e−12 m²/s². None exceeded the 5% single-issue loss threshold against the unweighted pair."
+  ],
+  "limitations": [
+    "This diagnostic preserves a chosen squared speed of the measured pair. It cannot establish hydraulic energy conservation outside the instrument bins.",
+    "Use the 41 development windows and six additional surveys after the original test was recorded. These are now development data. Keep all 47 issues and the original controls, report each cohort separately. Estimate weights and scales from prior measurements or from the two forecast columns. No new inputs at verification. Use paired scores, including holding on 46 issues. No additional forecast-provider data are available."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Resolving speed and direction separately changes behavior when two predicted currents point in different directions. A correct norm does not determine which layer reverses first.",
+  "prediction": "The forecast error gains were too small to offset additional false alarms. No method restored the original detection count at the six sites.",
+  "decision": "Reject these amplitude substitutions. Separate cross-channel circulation and vertical motion in the next study.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "f407f1dbcaf385bf130a9992762c0899e832f061",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_projected_tide_20261229/projected-tide-angle-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_projected_tide_20261229/reproduce.md"
+    },
+    {
+      "label": "angle",
+      "path": "tools/validation/bay_projected_tide_20261229/angle.py"
+    },
+    {
+      "label": "angle scores",
+      "path": "tools/validation/bay_projected_tide_20261229/angle-scores.csv"
+    },
+    {
+      "label": "angle summary",
+      "path": "tools/validation/bay_projected_tide_20261229/angle-summary.csv"
+    },
+    {
+      "label": "slack",
+      "path": "tools/validation/bay_projected_tide_20261229/slack.py"
+    },
+    {
+      "label": "new test",
+      "path": "tools/validation/bay_projected_tide_20261229/new_test.py"
+    },
+    {
+      "label": "new data",
+      "path": "tools/validation/bay_projected_tide_20261229/new_data.py"
+    },
+    {
+      "label": "predictions",
+      "path": "tools/validation/bay_projected_tide_20261229/predictions.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_wake_transport_20261229/comparisons.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_wake_transport_20261229/reproduce.md"
+    }
+  ]
+}
