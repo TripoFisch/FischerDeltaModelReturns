@@ -3028,6 +3028,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_tidal_reach_20261228/tidal-axis-water-plan.md`](../tools/validation/bay_tidal_reach_20261228/tidal-axis-water-plan.md)
 - [`tools/validation/bay_tidal_reach_20261228/tidal-paired-review-plan.md`](../tools/validation/bay_tidal_reach_20261228/tidal-paired-review-plan.md)
 
+## Validation archive / bay_tide_prediction_20261229
+
+- [`tools/validation/bay_tide_prediction_20261229/README.md`](../tools/validation/bay_tide_prediction_20261229/README.md)
+- [`tools/validation/bay_tide_prediction_20261229/reproduce.md`](../tools/validation/bay_tide_prediction_20261229/reproduce.md)
+- [`tools/validation/bay_tide_prediction_20261229/tide-prediction-hudson-plan.md`](../tools/validation/bay_tide_prediction_20261229/tide-prediction-hudson-plan.md)
+- [`tools/validation/bay_tide_prediction_20261229/tide-prediction-opposed-plan.md`](../tools/validation/bay_tide_prediction_20261229/tide-prediction-opposed-plan.md)
+- [`tools/validation/bay_tide_prediction_20261229/tide-prediction-window-plan.md`](../tools/validation/bay_tide_prediction_20261229/tide-prediction-window-plan.md)
+
 ## Validation archive / bay_tributary_rain_20261229
 
 - [`tools/validation/bay_tributary_rain_20261229/README.md`](../tools/validation/bay_tributary_rain_20261229/README.md)

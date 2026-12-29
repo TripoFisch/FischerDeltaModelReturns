@@ -51,6 +51,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can contrary physical hypotheses improve peak forecasts and uncertainty?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-consensus-20261229.html) · 2026-12-29 · completed
 - [Where does forecast rainfall actually land?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-basins-20261229.html) · 2026-12-29 · completed
 - [Can historical flood shapes replace a single storm rule?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-analog-20261229.html) · 2026-12-29 · completed
+- [Can a longer tide record recover the missing lunar cycles without hiding reversals?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-window-20261229.html) · 2026-12-29 · completed
+- [Can we reduce spurious countercurrents without losing the turns that matter?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-opposed-20261229.html) · 2026-12-29 · completed
+- [Does the longer lunar estimate work in a different estuary?](https://tripofisch.com/sturgeon/lab-notebook/tide-prediction-hudson-20261229.html) · 2026-12-29 · completed
 - [Can a forecast honestly describe uncertainty in a week's water highs?](https://tripofisch.com/sturgeon/lab-notebook/thermal-weeks-uncertainty-20261229.html) · 2026-12-29 · completed
 - [How dependent are the apparent gains on individual sensors and summer clocks?](https://tripofisch.com/sturgeon/lab-notebook/thermal-weeks-sensors-20261229.html) · 2026-12-29 · completed
 - [Which forecast of the week's water highs transfers best?](https://tripofisch.com/sturgeon/lab-notebook/thermal-weeks-selection-20261229.html) · 2026-12-29 · completed
