@@ -1,0 +1,202 @@
+{
+  "id": "delta-cloud-tidecross-20261229",
+  "title": "Should a salt correction attenuate within one tidal excursion?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Limiting propagation by the amount of water in each reach cuts 260 failing interval comparisons to thirteen. It gives up much of the mean gain.",
+  "question": "Unlimited communication through a junction could impose the error in one sensor on an unrelated pool or gated connection.",
+  "method": [
+    "Replace the geometry-only graph by the time-averaged water directly passing between each pair of cells, restricted to the previous 25 h. Compare relaxation over one half, one and two 25-hour periods against an undamped equilibrium on the same graph. Penalize volume at each site in proportion to water actually stored and retain external losses at the appropriate cell. Use no future hydraulic data."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "Unlimited communication on prior transport lowers 433.93 to 394.24 µS/cm. It wins 14 of 15 on the closer DSM2 sites with 525.80 versus 616.17. The wider comparison is 17 of 21, 813.32 versus 859.41.",
+    "As the relaxation time shortens from 50 to 25 to 12.5 hours, the mean errors are 419.46, 423.05 and 425.87. The failing counts fall from 47 to 28 to 13. Holding the last value loses 103, 101 and 101 of 231.",
+    "On the shortest horizon for propagation the worst newly recovered station result is still 6.45% worse. Shortening the spatial reach also reduces the magnitude of the change to the initial inventory."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "A trial on previously studied historical starts. Corrections estimate the initial inventory only. Conductivity is a tracer surrogate. Hydraulics and forecast forcing remain identical. No automatic change to a public run."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Weighting reach storage and actual water passing the cell suppresses some long-range leakage but misses the order of tidal changes.",
+  "prediction": "All four options are useful diagnostics and fail the station guard.",
+  "decision": "Reject the static alternatives. Take the time sequence of exchanges into the next test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-tidecross-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Reconstruction",
+      "path": "tools/validation/bay_reaches_20261229/restart-atlas.md"
+    },
+    {
+      "label": "Candidate field",
+      "path": "tools/validation/bay_reaches_20261229/regional.py"
+    },
+    {
+      "label": "Replay with blind sites",
+      "path": "tools/validation/bay_reaches_20261229/carry_run.py"
+    },
+    {
+      "label": "Salt reconciliation",
+      "path": "tools/validation/bay_reaches_20261229/seed_cloud.py"
+    },
+    {
+      "label": "Launch histories",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "Shifted station targets",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-verification.csv"
+    },
+    {
+      "label": "aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-regional-predictors.json"
+    },
+    {
+      "label": "sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-regional-predictors.json"
+    },
+    {
+      "label": "oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-regional-predictors.json"
+    },
+    {
+      "label": "oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-regional-predictors.json"
+    },
+    {
+      "label": "nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-regional-predictors.json"
+    },
+    {
+      "label": "nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-regional-predictors.json"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/reachstate-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

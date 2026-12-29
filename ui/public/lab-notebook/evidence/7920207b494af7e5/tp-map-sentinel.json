@@ -1,0 +1,135 @@
+{
+ "catalog": "9e762ecc92d94184466316c6cfa842789941505887a24b3d4e11356f82fe5d6d",
+ "selection": "minimum scene cloud cover among returned scenes",
+ "returned": 12,
+ "scene": "S2A_10SFG_20240722_0_L2A",
+ "datetime": "2024-07-22T19:04:08.021000Z",
+ "cloud_percent": 0.001115,
+ "bands": {
+  "visual": {
+   "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FG/2024/7/S2A_10SFG_20240722_0_L2A/TCI.tif",
+   "shape": [
+    3,
+    100,
+    160
+   ],
+   "crs": "EPSG:32610",
+   "bounds": [
+    644200,
+    4181000,
+    645800,
+    4182000
+   ],
+   "transform": [
+    10.0,
+    0.0,
+    644200.0,
+    0.0,
+    -10.0,
+    4182000.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "description": null,
+   "sha256": "fd326cdfe280a973213fe183505bc60b820c3428ce396e4e446bc77af1aaf916",
+   "png": "c2aa5ca7ffc5b3f02dca9a0b1a090a6e8ab57b6bec951086e1bc8515123875e5"
+  },
+  "green": {
+   "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FG/2024/7/S2A_10SFG_20240722_0_L2A/B03.tif",
+   "shape": [
+    1,
+    100,
+    160
+   ],
+   "crs": "EPSG:32610",
+   "bounds": [
+    644200,
+    4181000,
+    645800,
+    4182000
+   ],
+   "transform": [
+    10.0,
+    0.0,
+    644200.0,
+    0.0,
+    -10.0,
+    4182000.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "offset": [
+    0.0
+   ],
+   "scale": [
+    1.0
+   ],
+   "description": [
+    {
+     "nodata": 0,
+     "data_type": "uint16",
+     "bits_per_sample": 15,
+     "spatial_resolution": 10,
+     "scale": 0.0001,
+     "offset": -0.1
+    }
+   ],
+   "sha256": "5886baf6f29729bd4c53a147a5c69780184364166f0ef18eb19670aad3e10440"
+  },
+  "nir": {
+   "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FG/2024/7/S2A_10SFG_20240722_0_L2A/B08.tif",
+   "shape": [
+    1,
+    100,
+    160
+   ],
+   "crs": "EPSG:32610",
+   "bounds": [
+    644200,
+    4181000,
+    645800,
+    4182000
+   ],
+   "transform": [
+    10.0,
+    0.0,
+    644200.0,
+    0.0,
+    -10.0,
+    4182000.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "offset": [
+    0.0
+   ],
+   "scale": [
+    1.0
+   ],
+   "description": [
+    {
+     "nodata": 0,
+     "data_type": "uint16",
+     "bits_per_sample": 15,
+     "spatial_resolution": 10,
+     "scale": 0.0001,
+     "offset": -0.1
+    }
+   ],
+   "sha256": "8430b8c0f3d8b78d12cb89fce84f458f29ae182bcd152829f6a2699788bf76ff"
+  }
+ }
+}

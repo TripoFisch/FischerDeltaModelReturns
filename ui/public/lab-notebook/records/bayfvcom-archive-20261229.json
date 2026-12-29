@@ -1,0 +1,97 @@
+{
+  "id": "bayfvcom-archive-20261229",
+  "title": "Can we recover the static NOAA grid from the same cycle?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The historical NOAA nominal nowcast file contains the static geometry needed by the Bay adapter. The matched spatial forecast file is unavailable.",
+  "question": "The January NCEI catalogue contains forecast stations but no spatial forecast files. Can the static geometry in the same cycle’s n000 file answer the adapter question?",
+  "method": [
+    "Record the failed positive-forecast-lead lookup and confirm the n000 entry in the exact January catalogue. Keep the same seven grid arrays and identical coarsening protocol. Read no hydrodynamic field or station series from the archive. The grid is a historical representation, with no assertion of equivalence to a separately stored current forecast. If the server cannot isolate all seven variables or a material cross-section is absent, retain the failure and withhold transfer.",
+    "Run the current Bay package’s mesh classification and coarsening with the active regional geometry settings on precisely this grid. Report fine and coarse connectivity, crossing and open edge classes, land leakage risk at breaks and the distance and class of gauges used by prior work. Compare area and depth moments and nearest triangles against the previously registered shoreline, including separated waterways at mapped islands. Keep unsupported points visible."
+  ],
+  "measured": [
+    "Require all requested coordinate arrays, valid one-based topology, finite projected and geographic positions, area consistency and the expected connected wet graph with an open sea and Delta crossings. Distinguish any algorithmic projection approximation and spatial resolution limits. Withhold a geometry missing a material path. A static grid alone is not evidence of current or forecast accuracy."
+  ],
+  "results": [
+    "The 5 January 2021 09 UTC catalogue listed a station forecast and no spatial forecast file for that cycle. We read only static geometry and its metadata. The geometry response held 2,526,412 bytes.",
+    "The source had 54,120 vertices and 102,264 triangles. The projected triangle sum and nodal control area differed by 0.088%, within the 0.5% check."
+  ],
+  "limitations": [
+    "One archived grid represents one point in time. It need not agree with today’s shoreline, native issue bathymetry or estuarine freshwater boundaries. A coarsened mesh may still lose narrow openings.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The archive is sufficient to test the mesh adapter, its regional cut and the linked physical calculation. Applying the same mesh to later replays ignores geometry changes.",
+  "prediction": "No competing model forecast, velocity or station observation was read from the field file.",
+  "decision": "Accept these immutable geometry inputs for the research reconstruction. Do not interpret the file as a matched issued forecast.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Accept these immutable geometry inputs for the research reconstruction. Do not interpret the file as a matched issued forecast."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_fvcom_20261229/bayfvcom-archive-plan.md"
+    },
+    {
+      "label": "January catalogue and original station clocks",
+      "path": "tools/validation/bay_shelf_20261229/ncei.json"
+    },
+    {
+      "label": "Native geometry loader",
+      "path": "python/fdmr_plugins/fvcom/mesh.py"
+    },
+    {
+      "label": "Native discharge correction",
+      "path": "python/fdmr_plugins/fvcom/correct.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_fvcom_20261229/README.md"
+    },
+    {
+      "label": "NOAA archive metadata and file hashes",
+      "path": "tools/validation/bay_fvcom_20261229/mesh-requests.json"
+    },
+    {
+      "label": "Topology, gate and station checks",
+      "path": "tools/validation/bay_fvcom_20261229/mesh-audit.json"
+    },
+    {
+      "label": "fetch_grid.py",
+      "path": "tools/validation/bay_fvcom_20261229/fetch_grid.py"
+    },
+    {
+      "label": "Private research archive identity",
+      "path": "tools/validation/bay_fvcom_20261229/bundle.json"
+    },
+    {
+      "label": "recovery.sha256",
+      "path": "tools/validation/bay_fvcom_20261229/recovery.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_fvcom_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_fvcom_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_fvcom_20261229/checks.txt"
+    }
+  ]
+}

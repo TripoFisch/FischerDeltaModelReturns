@@ -392,6 +392,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_feather_energy_20261229/uncertainty-plan.md`](../tools/validation/bay_feather_energy_20261229/uncertainty-plan.md)
 - [`tools/validation/bay_feather_energy_20261229/warnings-plan.md`](../tools/validation/bay_feather_energy_20261229/warnings-plan.md)
 
+## Validation archive / bay_feather_outlets_20261229
+
+- [`tools/validation/bay_feather_outlets_20261229/README.md`](../tools/validation/bay_feather_outlets_20261229/README.md)
+- [`tools/validation/bay_feather_outlets_20261229/archive-plan.md`](../tools/validation/bay_feather_outlets_20261229/archive-plan.md)
+- [`tools/validation/bay_feather_outlets_20261229/chronology-plan.md`](../tools/validation/bay_feather_outlets_20261229/chronology-plan.md)
+- [`tools/validation/bay_feather_outlets_20261229/design.md`](../tools/validation/bay_feather_outlets_20261229/design.md)
+- [`tools/validation/bay_feather_outlets_20261229/exchange-plan.md`](../tools/validation/bay_feather_outlets_20261229/exchange-plan.md)
+- [`tools/validation/bay_feather_outlets_20261229/locations-plan.md`](../tools/validation/bay_feather_outlets_20261229/locations-plan.md)
+- [`tools/validation/bay_feather_outlets_20261229/methods.md`](../tools/validation/bay_feather_outlets_20261229/methods.md)
+- [`tools/validation/bay_feather_outlets_20261229/oxygen-plan.md`](../tools/validation/bay_feather_outlets_20261229/oxygen-plan.md)
+- [`tools/validation/bay_feather_outlets_20261229/reproduce.md`](../tools/validation/bay_feather_outlets_20261229/reproduce.md)
+- [`tools/validation/bay_feather_outlets_20261229/spells-plan.md`](../tools/validation/bay_feather_outlets_20261229/spells-plan.md)
+- [`tools/validation/bay_feather_outlets_20261229/split-plan.md`](../tools/validation/bay_feather_outlets_20261229/split-plan.md)
+- [`tools/validation/bay_feather_outlets_20261229/transit-plan.md`](../tools/validation/bay_feather_outlets_20261229/transit-plan.md)
+- [`tools/validation/bay_feather_outlets_20261229/volumes-plan.md`](../tools/validation/bay_feather_outlets_20261229/volumes-plan.md)
+
 ## Validation archive / bay_feather_shapes_20261227
 
 - [`tools/validation/bay_feather_shapes_20261227/README.md`](../tools/validation/bay_feather_shapes_20261227/README.md)
@@ -470,6 +486,19 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_freeport_heat_20261227/freeport-thermal-warning-plan.md`](../tools/validation/bay_freeport_heat_20261227/freeport-thermal-warning-plan.md)
 - [`tools/validation/bay_freeport_heat_20261227/freeport-thermometer-crosscheck-plan.md`](../tools/validation/bay_freeport_heat_20261227/freeport-thermometer-crosscheck-plan.md)
 
+## Validation archive / bay_fvcom_20261229
+
+- [`tools/validation/bay_fvcom_20261229/README.md`](../tools/validation/bay_fvcom_20261229/README.md)
+- [`tools/validation/bay_fvcom_20261229/bayfvcom-archive-plan.md`](../tools/validation/bay_fvcom_20261229/bayfvcom-archive-plan.md)
+- [`tools/validation/bay_fvcom_20261229/bayfvcom-balance-plan.md`](../tools/validation/bay_fvcom_20261229/bayfvcom-balance-plan.md)
+- [`tools/validation/bay_fvcom_20261229/bayfvcom-coastal-plan.md`](../tools/validation/bay_fvcom_20261229/bayfvcom-coastal-plan.md)
+- [`tools/validation/bay_fvcom_20261229/bayfvcom-grid-plan.md`](../tools/validation/bay_fvcom_20261229/bayfvcom-grid-plan.md)
+- [`tools/validation/bay_fvcom_20261229/bayfvcom-pockets-plan.md`](../tools/validation/bay_fvcom_20261229/bayfvcom-pockets-plan.md)
+- [`tools/validation/bay_fvcom_20261229/bayfvcom-tidal-plan.md`](../tools/validation/bay_fvcom_20261229/bayfvcom-tidal-plan.md)
+- [`tools/validation/bay_fvcom_20261229/coverage.md`](../tools/validation/bay_fvcom_20261229/coverage.md)
+- [`tools/validation/bay_fvcom_20261229/reproduce.md`](../tools/validation/bay_fvcom_20261229/reproduce.md)
+- [`tools/validation/bay_fvcom_20261229/stations.md`](../tools/validation/bay_fvcom_20261229/stations.md)
+
 ## Validation archive / bay_gate_inertia_20261227
 
 - [`tools/validation/bay_gate_inertia_20261227/README.md`](../tools/validation/bay_gate_inertia_20261227/README.md)
@@ -526,6 +555,23 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_gridley_boundary_20261229/trigger-support-plan.md`](../tools/validation/bay_gridley_boundary_20261229/trigger-support-plan.md)
 - [`tools/validation/bay_gridley_boundary_20261229/wave-plan.md`](../tools/validation/bay_gridley_boundary_20261229/wave-plan.md)
 
+## Validation archive / bay_habitat_path_20261229
+
+- [`tools/validation/bay_habitat_path_20261229/README.md`](../tools/validation/bay_habitat_path_20261229/README.md)
+- [`tools/validation/bay_habitat_path_20261229/comparison.md`](../tools/validation/bay_habitat_path_20261229/comparison.md)
+- [`tools/validation/bay_habitat_path_20261229/coupling-plan.md`](../tools/validation/bay_habitat_path_20261229/coupling-plan.md)
+- [`tools/validation/bay_habitat_path_20261229/days-plan.md`](../tools/validation/bay_habitat_path_20261229/days-plan.md)
+- [`tools/validation/bay_habitat_path_20261229/design.md`](../tools/validation/bay_habitat_path_20261229/design.md)
+- [`tools/validation/bay_habitat_path_20261229/hours-plan.md`](../tools/validation/bay_habitat_path_20261229/hours-plan.md)
+- [`tools/validation/bay_habitat_path_20261229/inputs-plan.md`](../tools/validation/bay_habitat_path_20261229/inputs-plan.md)
+- [`tools/validation/bay_habitat_path_20261229/methods.md`](../tools/validation/bay_habitat_path_20261229/methods.md)
+- [`tools/validation/bay_habitat_path_20261229/operated-plan.md`](../tools/validation/bay_habitat_path_20261229/operated-plan.md)
+- [`tools/validation/bay_habitat_path_20261229/reproduce.md`](../tools/validation/bay_habitat_path_20261229/reproduce.md)
+- [`tools/validation/bay_habitat_path_20261229/residence-plan.md`](../tools/validation/bay_habitat_path_20261229/residence-plan.md)
+- [`tools/validation/bay_habitat_path_20261229/scenarios-plan.md`](../tools/validation/bay_habitat_path_20261229/scenarios-plan.md)
+- [`tools/validation/bay_habitat_path_20261229/sensors-plan.md`](../tools/validation/bay_habitat_path_20261229/sensors-plan.md)
+- [`tools/validation/bay_habitat_path_20261229/transfer-plan.md`](../tools/validation/bay_habitat_path_20261229/transfer-plan.md)
+
 ## Validation archive / bay_heatwaves_20261229
 
 - [`tools/validation/bay_heatwaves_20261229/README.md`](../tools/validation/bay_heatwaves_20261229/README.md)
@@ -551,6 +597,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_heatwaves_20261229/supply-plan.md`](../tools/validation/bay_heatwaves_20261229/supply-plan.md)
 - [`tools/validation/bay_heatwaves_20261229/uncertainty-plan.md`](../tools/validation/bay_heatwaves_20261229/uncertainty-plan.md)
 - [`tools/validation/bay_heatwaves_20261229/vintage-plan.md`](../tools/validation/bay_heatwaves_20261229/vintage-plan.md)
+
+## Validation archive / bay_heldout_20261229
+
+- [`tools/validation/bay_heldout_20261229/README.md`](../tools/validation/bay_heldout_20261229/README.md)
+- [`tools/validation/bay_heldout_20261229/heldout-availability-plan.md`](../tools/validation/bay_heldout_20261229/heldout-availability-plan.md)
+- [`tools/validation/bay_heldout_20261229/heldout-channels-plan.md`](../tools/validation/bay_heldout_20261229/heldout-channels-plan.md)
+- [`tools/validation/bay_heldout_20261229/heldout-flats-plan.md`](../tools/validation/bay_heldout_20261229/heldout-flats-plan.md)
+- [`tools/validation/bay_heldout_20261229/reproduce.md`](../tools/validation/bay_heldout_20261229/reproduce.md)
 
 ## Validation archive / bay_hybrid_20261228
 
@@ -931,6 +985,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_montezuma_20261229/bradmoor-water-plan.md`](../tools/validation/bay_montezuma_20261229/bradmoor-water-plan.md)
 - [`tools/validation/bay_montezuma_20261229/cdec-clock-plan.md`](../tools/validation/bay_montezuma_20261229/cdec-clock-plan.md)
 - [`tools/validation/bay_montezuma_20261229/chadbourne-flow-plan.md`](../tools/validation/bay_montezuma_20261229/chadbourne-flow-plan.md)
+- [`tools/validation/bay_montezuma_20261229/chadbourne-identify-plan.md`](../tools/validation/bay_montezuma_20261229/chadbourne-identify-plan.md)
 - [`tools/validation/bay_montezuma_20261229/chadbourne-plan.md`](../tools/validation/bay_montezuma_20261229/chadbourne-plan.md)
 - [`tools/validation/bay_montezuma_20261229/chadbourne-section-plan.md`](../tools/validation/bay_montezuma_20261229/chadbourne-section-plan.md)
 - [`tools/validation/bay_montezuma_20261229/chadbourne-trace.md`](../tools/validation/bay_montezuma_20261229/chadbourne-trace.md)
@@ -943,6 +998,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_montezuma_20261229/cut-numerics.md`](../tools/validation/bay_montezuma_20261229/cut-numerics.md)
 - [`tools/validation/bay_montezuma_20261229/delft-evidence-plan.md`](../tools/validation/bay_montezuma_20261229/delft-evidence-plan.md)
 - [`tools/validation/bay_montezuma_20261229/delft-evidence.md`](../tools/validation/bay_montezuma_20261229/delft-evidence.md)
+- [`tools/validation/bay_montezuma_20261229/delft-grid-plan.md`](../tools/validation/bay_montezuma_20261229/delft-grid-plan.md)
 - [`tools/validation/bay_montezuma_20261229/delft-pressure-plan.md`](../tools/validation/bay_montezuma_20261229/delft-pressure-plan.md)
 - [`tools/validation/bay_montezuma_20261229/design-guide.md`](../tools/validation/bay_montezuma_20261229/design-guide.md)
 - [`tools/validation/bay_montezuma_20261229/dutch-water-plan.md`](../tools/validation/bay_montezuma_20261229/dutch-water-plan.md)
@@ -986,6 +1042,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_montezuma_20261229/rio-temperature.md`](../tools/validation/bay_montezuma_20261229/rio-temperature.md)
 - [`tools/validation/bay_montezuma_20261229/river-inflow-plan.md`](../tools/validation/bay_montezuma_20261229/river-inflow-plan.md)
 - [`tools/validation/bay_montezuma_20261229/season-guide.md`](../tools/validation/bay_montezuma_20261229/season-guide.md)
+- [`tools/validation/bay_montezuma_20261229/sill-acoustic-plan.md`](../tools/validation/bay_montezuma_20261229/sill-acoustic-plan.md)
 - [`tools/validation/bay_montezuma_20261229/sill-block-plan.md`](../tools/validation/bay_montezuma_20261229/sill-block-plan.md)
 - [`tools/validation/bay_montezuma_20261229/sill-evidence-plan.md`](../tools/validation/bay_montezuma_20261229/sill-evidence-plan.md)
 - [`tools/validation/bay_montezuma_20261229/sill-evidence.md`](../tools/validation/bay_montezuma_20261229/sill-evidence.md)
@@ -999,11 +1056,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_montezuma_20261229/terrain-guide.md`](../tools/validation/bay_montezuma_20261229/terrain-guide.md)
 - [`tools/validation/bay_montezuma_20261229/tidal-path-plan.md`](../tools/validation/bay_montezuma_20261229/tidal-path-plan.md)
 - [`tools/validation/bay_montezuma_20261229/tide-clock-plan.md`](../tools/validation/bay_montezuma_20261229/tide-clock-plan.md)
+- [`tools/validation/bay_montezuma_20261229/tom-paine-map-plan.md`](../tools/validation/bay_montezuma_20261229/tom-paine-map-plan.md)
+- [`tools/validation/bay_montezuma_20261229/tom-paine-switch-plan.md`](../tools/validation/bay_montezuma_20261229/tom-paine-switch-plan.md)
+- [`tools/validation/bay_montezuma_20261229/tp-map.md`](../tools/validation/bay_montezuma_20261229/tp-map.md)
 - [`tools/validation/bay_montezuma_20261229/vegetation-controls-plan.md`](../tools/validation/bay_montezuma_20261229/vegetation-controls-plan.md)
 - [`tools/validation/bay_montezuma_20261229/vegetation-current-plan.md`](../tools/validation/bay_montezuma_20261229/vegetation-current-plan.md)
 - [`tools/validation/bay_montezuma_20261229/vegetation-source-plan.md`](../tools/validation/bay_montezuma_20261229/vegetation-source-plan.md)
 - [`tools/validation/bay_montezuma_20261229/vegetation-source.md`](../tools/validation/bay_montezuma_20261229/vegetation-source.md)
 - [`tools/validation/bay_montezuma_20261229/water45.md`](../tools/validation/bay_montezuma_20261229/water45.md)
+- [`tools/validation/bay_montezuma_20261229/wave-growth-plan.md`](../tools/validation/bay_montezuma_20261229/wave-growth-plan.md)
+- [`tools/validation/bay_montezuma_20261229/wave-remote-plan.md`](../tools/validation/bay_montezuma_20261229/wave-remote-plan.md)
 - [`tools/validation/bay_montezuma_20261229/western-blind-plan.md`](../tools/validation/bay_montezuma_20261229/western-blind-plan.md)
 - [`tools/validation/bay_montezuma_20261229/western-contrast-plan.md`](../tools/validation/bay_montezuma_20261229/western-contrast-plan.md)
 - [`tools/validation/bay_montezuma_20261229/western-contrast.md`](../tools/validation/bay_montezuma_20261229/western-contrast.md)
@@ -1129,19 +1191,27 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_reaches_20261229/delft-study.md`](../tools/validation/bay_reaches_20261229/delft-study.md)
 - [`tools/validation/bay_reaches_20261229/delta-clock-attribution-plan.md`](../tools/validation/bay_reaches_20261229/delta-clock-attribution-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-advection-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-advection-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-cloud-attribution-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-attribution-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-blind-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-blind-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-channels-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-channels-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-delay-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-delay-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-distance-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-distance-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-cloud-external-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-external-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-cloud-fraction-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-fraction-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-gain-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-gain-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-hindcast-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-hindcast-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-inverse-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-inverse-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-local-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-local-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-cloud-network-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-network-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-neutral-inverse-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-neutral-inverse-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-noise-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-noise-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-cloud-pastpaths-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-pastpaths-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-cloud-physics-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-physics-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-price-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-price-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-stability-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-stability-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-cloud-tide-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-tide-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-cloud-tidecross-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-tidecross-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-cloud-uncertain-plan.md`](../tools/validation/bay_reaches_20261229/delta-cloud-uncertain-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-dst-reconstruction-plan.md`](../tools/validation/bay_reaches_20261229/delta-dst-reconstruction-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-dutch-agency-plan.md`](../tools/validation/bay_reaches_20261229/delta-dutch-agency-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-dutch-aperture-plan.md`](../tools/validation/bay_reaches_20261229/delta-dutch-aperture-plan.md)
@@ -1195,6 +1265,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_reaches_20261229/delta-meter-timing-plan.md`](../tools/validation/bay_reaches_20261229/delta-meter-timing-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-minimum-availability-plan.md`](../tools/validation/bay_reaches_20261229/delta-minimum-availability-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-background-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-background-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-band-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-band-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-bendcontrol-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-bendcontrol-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-bendinput-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-bendinput-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-bends-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-bends-plan.md)
@@ -1202,16 +1273,27 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_reaches_20261229/delta-mud-boundaries-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-boundaries-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-complete-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-complete-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-contrast-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-contrast-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-current-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-current-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-feeders-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-feeders-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-fresh-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-fresh-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-gain-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-gain-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-independent-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-independent-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-instrument-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-instrument-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-origin-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-origin-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-ownwater-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-ownwater-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-path-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-path-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-pathsafe-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-pathsafe-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-prospect-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-prospect-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-season-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-season-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-september-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-september-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-start-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-start-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-substeps-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-substeps-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-travel-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-travel-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-mud-turnlimit-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-turnlimit-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-mud-washout-plan.md`](../tools/validation/bay_reaches_20261229/delta-mud-washout-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-new-site-veto-plan.md`](../tools/validation/bay_reaches_20261229/delta-new-site-veto-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-restored-verification-plan.md`](../tools/validation/bay_reaches_20261229/delta-restored-verification-plan.md)
+- [`tools/validation/bay_reaches_20261229/delta-sausalito-fresh-plan.md`](../tools/validation/bay_reaches_20261229/delta-sausalito-fresh-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-sausalito-pulse-plan.md`](../tools/validation/bay_reaches_20261229/delta-sausalito-pulse-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-sausalito-record-plan.md`](../tools/validation/bay_reaches_20261229/delta-sausalito-record-plan.md)
 - [`tools/validation/bay_reaches_20261229/delta-start-uncertainty-plan.md`](../tools/validation/bay_reaches_20261229/delta-start-uncertainty-plan.md)
@@ -1260,6 +1342,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_reaches_20261229/freeport-tributary-challenge-plan.md`](../tools/validation/bay_reaches_20261229/freeport-tributary-challenge-plan.md)
 - [`tools/validation/bay_reaches_20261229/freeport-uncertain-drive-plan.md`](../tools/validation/bay_reaches_20261229/freeport-uncertain-drive-plan.md)
 - [`tools/validation/bay_reaches_20261229/freeport-wave-engagement-plan.md`](../tools/validation/bay_reaches_20261229/freeport-wave-engagement-plan.md)
+- [`tools/validation/bay_reaches_20261229/fresh.md`](../tools/validation/bay_reaches_20261229/fresh.md)
 - [`tools/validation/bay_reaches_20261229/freshwater.md`](../tools/validation/bay_reaches_20261229/freshwater.md)
 - [`tools/validation/bay_reaches_20261229/hydraulic.md`](../tools/validation/bay_reaches_20261229/hydraulic.md)
 - [`tools/validation/bay_reaches_20261229/lock-study.md`](../tools/validation/bay_reaches_20261229/lock-study.md)
@@ -1270,9 +1353,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_reaches_20261229/prior-stress.md`](../tools/validation/bay_reaches_20261229/prior-stress.md)
 - [`tools/validation/bay_reaches_20261229/prospective.md`](../tools/validation/bay_reaches_20261229/prospective.md)
 - [`tools/validation/bay_reaches_20261229/reproduce.md`](../tools/validation/bay_reaches_20261229/reproduce.md)
+- [`tools/validation/bay_reaches_20261229/restart-atlas.md`](../tools/validation/bay_reaches_20261229/restart-atlas.md)
 - [`tools/validation/bay_reaches_20261229/river.md`](../tools/validation/bay_reaches_20261229/river.md)
 - [`tools/validation/bay_reaches_20261229/saline-experiment.md`](../tools/validation/bay_reaches_20261229/saline-experiment.md)
 - [`tools/validation/bay_reaches_20261229/sausalito.md`](../tools/validation/bay_reaches_20261229/sausalito.md)
+- [`tools/validation/bay_reaches_20261229/september.md`](../tools/validation/bay_reaches_20261229/september.md)
 - [`tools/validation/bay_reaches_20261229/seto.md`](../tools/validation/bay_reaches_20261229/seto.md)
 - [`tools/validation/bay_reaches_20261229/sherman-aperture-plan.md`](../tools/validation/bay_reaches_20261229/sherman-aperture-plan.md)
 - [`tools/validation/bay_reaches_20261229/sherman-bank-aperture-plan.md`](../tools/validation/bay_reaches_20261229/sherman-bank-aperture-plan.md)
@@ -1317,6 +1402,68 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_reaches_20261229/starting-salt.md`](../tools/validation/bay_reaches_20261229/starting-salt.md)
 - [`tools/validation/bay_reaches_20261229/verification.md`](../tools/validation/bay_reaches_20261229/verification.md)
 - [`tools/validation/bay_reaches_20261229/western-replay.md`](../tools/validation/bay_reaches_20261229/western-replay.md)
+
+## Validation archive / bay_river_axis_20261229
+
+- [`tools/validation/bay_river_axis_20261229/README.md`](../tools/validation/bay_river_axis_20261229/README.md)
+- [`tools/validation/bay_river_axis_20261229/coverage-plan.md`](../tools/validation/bay_river_axis_20261229/coverage-plan.md)
+- [`tools/validation/bay_river_axis_20261229/design.md`](../tools/validation/bay_river_axis_20261229/design.md)
+- [`tools/validation/bay_river_axis_20261229/local-plan.md`](../tools/validation/bay_river_axis_20261229/local-plan.md)
+- [`tools/validation/bay_river_axis_20261229/matched-plan.md`](../tools/validation/bay_river_axis_20261229/matched-plan.md)
+- [`tools/validation/bay_river_axis_20261229/methods.md`](../tools/validation/bay_river_axis_20261229/methods.md)
+- [`tools/validation/bay_river_axis_20261229/path-plan.md`](../tools/validation/bay_river_axis_20261229/path-plan.md)
+- [`tools/validation/bay_river_axis_20261229/physics-plan.md`](../tools/validation/bay_river_axis_20261229/physics-plan.md)
+- [`tools/validation/bay_river_axis_20261229/projection-plan.md`](../tools/validation/bay_river_axis_20261229/projection-plan.md)
+- [`tools/validation/bay_river_axis_20261229/reproduce.md`](../tools/validation/bay_river_axis_20261229/reproduce.md)
+- [`tools/validation/bay_river_axis_20261229/topology-plan.md`](../tools/validation/bay_river_axis_20261229/topology-plan.md)
+- [`tools/validation/bay_river_axis_20261229/transfer-plan.md`](../tools/validation/bay_river_axis_20261229/transfer-plan.md)
+- [`tools/validation/bay_river_axis_20261229/travel-plan.md`](../tools/validation/bay_river_axis_20261229/travel-plan.md)
+- [`tools/validation/bay_river_axis_20261229/width-plan.md`](../tools/validation/bay_river_axis_20261229/width-plan.md)
+
+## Validation archive / bay_river_pulse_20261229
+
+- [`tools/validation/bay_river_pulse_20261229/README.md`](../tools/validation/bay_river_pulse_20261229/README.md)
+- [`tools/validation/bay_river_pulse_20261229/banks-plan.md`](../tools/validation/bay_river_pulse_20261229/banks-plan.md)
+- [`tools/validation/bay_river_pulse_20261229/comparison.md`](../tools/validation/bay_river_pulse_20261229/comparison.md)
+- [`tools/validation/bay_river_pulse_20261229/design.md`](../tools/validation/bay_river_pulse_20261229/design.md)
+- [`tools/validation/bay_river_pulse_20261229/forecast-plan.md`](../tools/validation/bay_river_pulse_20261229/forecast-plan.md)
+- [`tools/validation/bay_river_pulse_20261229/front-plan.md`](../tools/validation/bay_river_pulse_20261229/front-plan.md)
+- [`tools/validation/bay_river_pulse_20261229/geometry-plan.md`](../tools/validation/bay_river_pulse_20261229/geometry-plan.md)
+- [`tools/validation/bay_river_pulse_20261229/methods.md`](../tools/validation/bay_river_pulse_20261229/methods.md)
+- [`tools/validation/bay_river_pulse_20261229/reproduce.md`](../tools/validation/bay_river_pulse_20261229/reproduce.md)
+- [`tools/validation/bay_river_pulse_20261229/sources-plan.md`](../tools/validation/bay_river_pulse_20261229/sources-plan.md)
+- [`tools/validation/bay_river_pulse_20261229/speed-plan.md`](../tools/validation/bay_river_pulse_20261229/speed-plan.md)
+- [`tools/validation/bay_river_pulse_20261229/uncertainty-plan.md`](../tools/validation/bay_river_pulse_20261229/uncertainty-plan.md)
+
+## Validation archive / bay_river_spill_20261229
+
+- [`tools/validation/bay_river_spill_20261229/README.md`](../tools/validation/bay_river_spill_20261229/README.md)
+- [`tools/validation/bay_river_spill_20261229/archive-plan.md`](../tools/validation/bay_river_spill_20261229/archive-plan.md)
+- [`tools/validation/bay_river_spill_20261229/comparison.md`](../tools/validation/bay_river_spill_20261229/comparison.md)
+- [`tools/validation/bay_river_spill_20261229/design.md`](../tools/validation/bay_river_spill_20261229/design.md)
+- [`tools/validation/bay_river_spill_20261229/earlier-plan.md`](../tools/validation/bay_river_spill_20261229/earlier-plan.md)
+- [`tools/validation/bay_river_spill_20261229/events-plan.md`](../tools/validation/bay_river_spill_20261229/events-plan.md)
+- [`tools/validation/bay_river_spill_20261229/members-plan.md`](../tools/validation/bay_river_spill_20261229/members-plan.md)
+- [`tools/validation/bay_river_spill_20261229/methods.md`](../tools/validation/bay_river_spill_20261229/methods.md)
+- [`tools/validation/bay_river_spill_20261229/reaches-plan.md`](../tools/validation/bay_river_spill_20261229/reaches-plan.md)
+- [`tools/validation/bay_river_spill_20261229/reproduce.md`](../tools/validation/bay_river_spill_20261229/reproduce.md)
+- [`tools/validation/bay_river_spill_20261229/spread-plan.md`](../tools/validation/bay_river_spill_20261229/spread-plan.md)
+- [`tools/validation/bay_river_spill_20261229/weirs-plan.md`](../tools/validation/bay_river_spill_20261229/weirs-plan.md)
+
+## Validation archive / bay_river_transfer_20261229
+
+- [`tools/validation/bay_river_transfer_20261229/README.md`](../tools/validation/bay_river_transfer_20261229/README.md)
+- [`tools/validation/bay_river_transfer_20261229/correspondence-plan.md`](../tools/validation/bay_river_transfer_20261229/correspondence-plan.md)
+- [`tools/validation/bay_river_transfer_20261229/design.md`](../tools/validation/bay_river_transfer_20261229/design.md)
+- [`tools/validation/bay_river_transfer_20261229/distortion-plan.md`](../tools/validation/bay_river_transfer_20261229/distortion-plan.md)
+- [`tools/validation/bay_river_transfer_20261229/extremes-plan.md`](../tools/validation/bay_river_transfer_20261229/extremes-plan.md)
+- [`tools/validation/bay_river_transfer_20261229/hydraulic-plan.md`](../tools/validation/bay_river_transfer_20261229/hydraulic-plan.md)
+- [`tools/validation/bay_river_transfer_20261229/methods.md`](../tools/validation/bay_river_transfer_20261229/methods.md)
+- [`tools/validation/bay_river_transfer_20261229/repeat-plan.md`](../tools/validation/bay_river_transfer_20261229/repeat-plan.md)
+- [`tools/validation/bay_river_transfer_20261229/reproduce.md`](../tools/validation/bay_river_transfer_20261229/reproduce.md)
+- [`tools/validation/bay_river_transfer_20261229/sources-plan.md`](../tools/validation/bay_river_transfer_20261229/sources-plan.md)
+- [`tools/validation/bay_river_transfer_20261229/timing-plan.md`](../tools/validation/bay_river_transfer_20261229/timing-plan.md)
+- [`tools/validation/bay_river_transfer_20261229/width-plan.md`](../tools/validation/bay_river_transfer_20261229/width-plan.md)
 
 ## Validation archive / bay_sacramento_20261227
 
@@ -1387,6 +1534,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_shelf_20261229/shelf-sfbofs-plan.md`](../tools/validation/bay_shelf_20261229/shelf-sfbofs-plan.md)
 - [`tools/validation/bay_shelf_20261229/shore.md`](../tools/validation/bay_shelf_20261229/shore.md)
 - [`tools/validation/bay_shelf_20261229/weather.md`](../tools/validation/bay_shelf_20261229/weather.md)
+
+## Validation archive / bay_shoal_20261229
+
+- [`tools/validation/bay_shoal_20261229/README.md`](../tools/validation/bay_shoal_20261229/README.md)
+- [`tools/validation/bay_shoal_20261229/outflow-source.md`](../tools/validation/bay_shoal_20261229/outflow-source.md)
+- [`tools/validation/bay_shoal_20261229/reproduce.md`](../tools/validation/bay_shoal_20261229/reproduce.md)
+- [`tools/validation/bay_shoal_20261229/shoal-budget-plan.md`](../tools/validation/bay_shoal_20261229/shoal-budget-plan.md)
+- [`tools/validation/bay_shoal_20261229/shoal-currents-plan.md`](../tools/validation/bay_shoal_20261229/shoal-currents-plan.md)
+- [`tools/validation/bay_shoal_20261229/shoal-outflow-plan.md`](../tools/validation/bay_shoal_20261229/shoal-outflow-plan.md)
+- [`tools/validation/bay_shoal_20261229/shoal-recession-plan.md`](../tools/validation/bay_shoal_20261229/shoal-recession-plan.md)
+- [`tools/validation/bay_shoal_20261229/shoal-stress-plan.md`](../tools/validation/bay_shoal_20261229/shoal-stress-plan.md)
+- [`tools/validation/bay_shoal_20261229/shoal-tides-plan.md`](../tools/validation/bay_shoal_20261229/shoal-tides-plan.md)
+- [`tools/validation/bay_shoal_20261229/stations.md`](../tools/validation/bay_shoal_20261229/stations.md)
+- [`tools/validation/bay_shoal_20261229/support.md`](../tools/validation/bay_shoal_20261229/support.md)
+- [`tools/validation/bay_shoal_20261229/water.md`](../tools/validation/bay_shoal_20261229/water.md)
+- [`tools/validation/bay_shoal_20261229/year-keys.md`](../tools/validation/bay_shoal_20261229/year-keys.md)
 
 ## Validation archive / bay_slough_bends_20261227
 

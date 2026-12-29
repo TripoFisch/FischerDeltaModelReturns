@@ -1,0 +1,168 @@
+{
+  "id": "river-pulse-speed-20261229",
+  "title": "How fast does the pulse move between Sacramento gauges?",
+  "date": "2026-12-29",
+  "phase": "River pulse travel",
+  "status": "completed",
+  "summary": "Changing the characteristic velocity helped Wilkins more consistently than Colusa.",
+  "question": "Is travel better described by a daily fitted delay, by the Sturgeon channel clock or by a discharge-dependent wave?",
+  "method": [
+    "Test unscaled channel timing, a Manning wave, empirical area derivatives and a fixed historical pulse delay. Include each mapped distance change with the same channel shapes. Measure how much the clock matters beside discharge-dependent speed. Keep the registered rainfall-free historical downstream discharge relation fixed."
+  ],
+  "measured": [
+    "Keep every variant and all issue or station losses. Compare hourly flow RMSE and absolute error at both gauges, plus bias, changes over six hours and high-flow timing. Freeze one nontrivial candidate by the smallest pooled development RMSE with no gauge regression, otherwise follow the least-error contender for diagnosis only. Require better shared-sample RMSE and absolute error at both gauges on transfer, no high-flow timing loss, physically closed balances, no chronology breach and a positive improvement under 7-day block resampling and timing and rating stresses before considering further validation. A corresponding gain over both persistence and direct NOAA is additionally required for any forecast claim. Overlapping forecast issues are not independent replications."
+  ],
+  "results": [
+    "The field-section clock gave travel times of 34.66 and 10.30 hours. The reference delays were 33.18 and 11.47 hours. Winter pooled RMSE increased from 82.16 to 83.35 m³/s with the field clock.",
+    "The Manning control lowered Wilkins error to 20.16 in winter and 19.58 in fall, but raised pooled fall error to 86.11 from 84.66. The section derivative reached 96.82 and 86.86 pooled."
+  ],
+  "limitations": [
+    "These are offline Sacramento River research experiments on the Bend Bridge to Colusa and Colusa to Wilkins Slough reaches. Use the previously studied 2024 CDEC and CNRFC archives, not independent new storms. January to early March is for development, October to early December for chronological transfer. Use no 2025 data. Measured upstream inputs diagnose travel only. Forecast replays use archived NOAA guidance, actual observation delivery times are unknown and no operational changes follow.",
+    "The numerical tests are isolated research only. No production change. The archive transfer compares shared NOAA boundary input. The timing test can select different storms within a window."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the earlier survey, tributary-rain and tributary-route input archives. Follow the offline instructions, then run python -B verify_pulse.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A local derivative of storage governs a small wave in a uniform reach. Changes in storage, flood bypasses and unobserved inflow complicate its use over 187 km.",
+  "prediction": "No single unscaled speed displaced the historical lag at both stations in both periods.",
+  "decision": "Retain the existing wave clock and test varying reaches separately with independent storms.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_river_pulse_20261229/speed-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier projected station controls",
+      "path": "tools/validation/bay_river_axis_20261229/README.md"
+    },
+    {
+      "label": "Earlier downstream flow trials",
+      "path": "tools/validation/bay_tributary_route_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/measured-early.json",
+      "label": "measured-early.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/measured-late.json",
+      "label": "measured-late.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_sources.py",
+      "label": "ph_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_lock.py",
+      "label": "ph_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_issues.py",
+      "label": "ph_issues.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_eval.py",
+      "label": "ph_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_metrics.py",
+      "label": "ph_metrics.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_model.py",
+      "label": "ph_model.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_self.py",
+      "label": "ph_self.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_tables.py",
+      "label": "ph_tables.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/controls.json",
+      "label": "controls.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ranking.json",
+      "label": "ranking.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/comparison.md",
+      "label": "comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/gate-early.json",
+      "label": "gate-early.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/gate-late.json",
+      "label": "gate-late.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/verify_pulse.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

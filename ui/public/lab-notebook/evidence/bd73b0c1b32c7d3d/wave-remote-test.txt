@@ -1,0 +1,52 @@
+--- a/crates/fdmr-math/src/shallow2d.rs
++++ b/crates/fdmr-math/src/shallow2d.rs
+@@ -1179,6 +1179,49 @@
+     }
+ 
+     #[test]
++    fn isolated_deep_cell_does_not_pump_standing_wave() {
++        // A dry column separates the two bodies of still water. The deeper
++        // cell affects the block's Courant limit but can do no work on the
++        // main basin. At this depth and host interval repeating a clipped
++        // last substep each cycle used to amplify mode (23, 23).
++        let side = 24;
++        let cols = side + 2;
++        let depth: f64 = 0.0968;
++        let mut grid = basin(cols, side, 0.1, depth, 0.0);
++        grid.scheme = Scheme::Explicit;
++        for c in 0..grid.bed.len() {
++            if c % cols >= side {
++                grid.bed[c] = None;
++            }
++        }
++        let isolated = side + 1;
++        grid.bed[isolated] = Some(-((G * depth).sqrt() + 0.13).powi(2) / G);
++        let mut water = grid.at_rest(0.0);
++        let mode = |i: usize| {
++            let angle = 23.0 * std::f64::consts::PI * (i as f64 + 0.5) / side as f64;
++            angle.cos()
++        };
++        for c in 0..water.eta.len() {
++            if c % cols < side {
++                water.eta[c] = 1.0e-8 * mode(c % cols) * mode(c / cols);
++            }
++        }
++        let energy = |w: &Water| {
++            let potential = w.eta.iter().map(|z| z * z).sum::<f64>();
++            let kinetic = w.u.iter().chain(&w.v).map(|v| v * v).sum::<f64>();
++            potential + depth / G * kinetic
++        };
++        let initial = energy(&water);
++        let volume = grid.volume(&water);
++        for _ in 0..60 {
++            grid.advance(&mut water, 0.1, &[], &[], (0.0, 0.0));
++            assert_eq!(water.eta[isolated], 0.0);
++            assert!((grid.volume(&water) - volume).abs() < 1.0e-10 * volume);
++            assert!(energy(&water) < 5.0 * initial);
++        }
++    }
++
++    #[test]
+     fn still_water_over_an_uneven_bed_stays_still() {
+         let mut g = basin(20, 10, 50.0, 3.0, 0.03);
+         for (c, b) in g.bed.iter_mut().enumerate() {

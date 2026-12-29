@@ -1,0 +1,181 @@
+{
+  "clock": [
+    "2022-02-01",
+    "2022-02-03T00:00:00",
+    "2022-02-17"
+  ],
+  "diagnostic": true,
+  "input": {
+    "marollegat": {
+      "adapter_count": 2305,
+      "data": {
+        "from": "2022-02-01T00:00:00+00:00",
+        "largest_internal_gap_s": 600,
+        "missing_including_endpoints": 0,
+        "native_count": 2305,
+        "offset_from_development_degrees": {
+          "Lat": 0.0,
+          "Lon": 0.0
+        },
+        "qualifiers": {
+          "Gecontroleerd:25": 2305
+        },
+        "raw_unit": "cm NAP",
+        "repeated_identical": 0,
+        "strict_00": 0,
+        "to": "2022-02-17T00:00:00+00:00",
+        "usable": 2305,
+        "zone": "+01:00"
+      },
+      "file": "winter-marollegat.json",
+      "grades": {
+        "25": 2305
+      },
+      "n": 2305,
+      "sha256": "25dee0a7652b5f0cd8538f396728aff674376e76c0a1b87e229035534e20b1d9"
+    },
+    "oosterschelde.roompotsluis.binnen": {
+      "adapter_count": 2305,
+      "data": {
+        "from": "2022-02-01T00:00:00+00:00",
+        "largest_internal_gap_s": 600,
+        "missing_including_endpoints": 0,
+        "native_count": 2305,
+        "offset_from_development_degrees": {
+          "Lat": 0.0,
+          "Lon": 0.0
+        },
+        "qualifiers": {
+          "Ongecontroleerd:00": 2305
+        },
+        "raw_unit": "cm NAP",
+        "repeated_identical": 0,
+        "strict_00": 2305,
+        "to": "2022-02-17T00:00:00+00:00",
+        "usable": 2305,
+        "zone": "+01:00"
+      },
+      "file": "winter-oosterschelde.roompotsluis.binnen.json",
+      "grades": {
+        "00": 2305
+      },
+      "n": 2305,
+      "sha256": "51da65c5a7c1d9dc76383c063adea1a367dff12944a850ee5ef376389acc2968"
+    },
+    "oosterschelde.roompotsluis.buiten": {
+      "adapter_count": 2305,
+      "data": {
+        "from": "2022-02-01T00:00:00+00:00",
+        "largest_internal_gap_s": 600,
+        "missing_including_endpoints": 0,
+        "native_count": 2305,
+        "offset_from_development_degrees": {
+          "Lat": 0.0,
+          "Lon": 0.0
+        },
+        "qualifiers": {
+          "Gecontroleerd:00": 2305
+        },
+        "raw_unit": "cm NAP",
+        "repeated_identical": 0,
+        "strict_00": 2305,
+        "to": "2022-02-17T00:00:00+00:00",
+        "usable": 2305,
+        "zone": "+01:00"
+      },
+      "file": "winter-oosterschelde.roompotsluis.buiten.json",
+      "grades": {
+        "00": 2305
+      },
+      "n": 2305,
+      "sha256": "3e0a00c256b5bcdf7fb610ac8f3be272645478480c123e8c3d078bd01b29f253"
+    },
+    "stavenisse": {
+      "adapter_count": 2305,
+      "data": {
+        "from": "2022-02-01T00:00:00+00:00",
+        "largest_internal_gap_s": 600,
+        "missing_including_endpoints": 0,
+        "native_count": 2305,
+        "offset_from_development_degrees": {
+          "Lat": 0.0,
+          "Lon": 0.0
+        },
+        "qualifiers": {
+          "Ongecontroleerd:00": 2302,
+          "Ongecontroleerd:25": 3
+        },
+        "raw_unit": "cm NAP",
+        "repeated_identical": 0,
+        "strict_00": 2302,
+        "to": "2022-02-17T00:00:00+00:00",
+        "usable": 2305,
+        "zone": "+01:00"
+      },
+      "file": "winter-stavenisse.json",
+      "grades": {
+        "00": 2302,
+        "25": 3
+      },
+      "n": 2305,
+      "sha256": "c2d46ecbbda671efa2b2f2a8680e077e8d94217977777e3e77032dfd4ef06d63"
+    }
+  },
+  "manifest": "6d99c725fe25ced28dc054a3804084f51ac7aac5e4c81a3a8d182e761f891c2e",
+  "moments": "moments-winter.npz",
+  "period": "winter",
+  "post_hoc": true,
+  "sha256": "a049af7edb7c49abb2b3f51da7c2111334cdd7b780929ee29664f8ae70e19b01",
+  "site_checks": {
+    "marollegat": {
+      "both_00": 0,
+      "expected": 2017,
+      "paired": 2017,
+      "usable": false
+    },
+    "oosterschelde.roompotsluis.binnen": {
+      "both_00": 2017,
+      "expected": 2017,
+      "paired": 2017,
+      "usable": true
+    },
+    "stavenisse": {
+      "both_00": 2014,
+      "expected": 2017,
+      "paired": 2017,
+      "usable": true
+    }
+  },
+  "sites": [
+    "oosterschelde.roompotsluis.binnen",
+    "stavenisse"
+  ],
+  "steps": {
+    "300": {
+      "file": "stages-winter-300.json",
+      "means": {
+        "candidate": [
+          0.11865723955497427,
+          0.11866780923044826
+        ],
+        "current": [
+          0.24976182904415292,
+          0.24982487795940841
+        ],
+        "exterior": [
+          0.4261871460117127,
+          0.4257113392071825
+        ],
+        "span": [
+          0.21590084124918169,
+          0.21595363142973475
+        ],
+        "surface": [
+          0.12133539179561009,
+          0.12135952380985683
+        ]
+      },
+      "sha256": "8ca39d8b889e3709417758c7e22cb56c2b77f6dd6a5f3e1e548ff01e4a8349a5"
+    }
+  }
+}

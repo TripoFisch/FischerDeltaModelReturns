@@ -1,0 +1,144 @@
+{
+  "id": "river-transfer-distortion-20261229",
+  "title": "How much physical distance does cross-channel motion add at unseen sites?",
+  "date": "2026-12-29",
+  "phase": "Independent river geometry",
+  "status": "completed",
+  "summary": "The locked path preserves topology at every new location while individual pixel moves distort length.",
+  "question": "The first study excluded methods that lengthened some reaches by more than 50%. Can the retained center optimizer avoid moving a path backward or repeatedly switching branches?",
+  "method": [
+    "Repeat all existing path tests for nonpositive or backward steps, shifted endpoints, change in length, extra crossings and sharp local bends at each of six windows. Quantify how many points can be closer to water on a path that fails physical continuity. Keep all disqualified methods visible. Compare candidate displacement with the scale of the field widths where available."
+  ],
+  "measured": [
+    "Require zero new self-crossings or reverse or zero steps, unchanged fixed endpoints, and absolute length change below 10% for each window. Do not use a geometry pass as proof of superior flood or tracer travel time."
+  ],
+  "results": [
+    "The center method has no added self-crossings, zero or backward steps, or moved endpoints. Its largest length increase is 4.12% at Ripon with peak lateral displacement 50 m.",
+    "Nearest wet pixels would lengthen Ripon by 19.2%. Local chord midpoints would add 27.6% there and exceed 10% at Keswick and Fair Oaks. The smoothed and coupled paths pass."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 offline research. Use previously studied 2017–24 USGS field snapshots and predefined new local 2020 and 2022 NAIP subsets via the same official California Department of Fish and Wildlife service. No new continuous flow series, 2025 or protected case. Only the new photographic windows test spatial transfer. The field record is already development evidence. Separate the image alignment, time sensitivity and actual field errors. Publish no raw photographs or individual survey histories. No production change.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast. The derived spatial evidence comes from USDA NAIP via CDFW under Creative Commons Attribution."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses and the original and new image subsets. Follow the offline instructions, then run python -B verify_transfer.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Longitudinal continuity limits artificial detours. Fitting surface water still cannot identify the active thread beneath cover.",
+  "prediction": "This is a constraint check. Passing it supplies no evidence of a better travel time.",
+  "decision": "Preserve the geometry constraints and reject unconstrained alternatives even when their pixel scores improve.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_river_transfer_20261229/distortion-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier frozen river path method",
+      "path": "tools/validation/bay_river_axis_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/topology.json",
+      "label": "topology.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/paths.json",
+      "label": "paths.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/travel.json",
+      "label": "travel.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_motion.py",
+      "label": "gp_motion.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_sources.py",
+      "label": "gp_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_lock.py",
+      "label": "gp_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/registry.json",
+      "label": "registry.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_panel.py",
+      "label": "gp_panel.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/observations-2020.json",
+      "label": "observations-2020.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/observations-2022.json",
+      "label": "observations-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/verify_transfer.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

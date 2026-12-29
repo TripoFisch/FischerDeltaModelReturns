@@ -1,0 +1,222 @@
+{
+  "id": "delta-mud-band-20261229",
+  "title": "Does subtracting measurement uncertainty from the initial salt error protect the western gauges?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Keeping just the discrepancy shared across seven days improves both marshes on average and survives the registered sensitivity checks.",
+  "question": "A common weekly residual survives rechecking the target, but the two-sided test overstates it in some early windows.",
+  "method": [
+    "On the original fixed water, estimate a signed weekly increment as the smallest daily residual consistent with all seven days, and alternatively use the median minus its median absolute deviation less a three-percent uncertainty in observed magnitude. Include a zero crossing veto. Apply these under the original geometry, both meter shifts together and opposed, both preissue clock shifts and the second location. Repeat target perturbations. No observation beyond cutoff enters the analysis."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. At the two marsh stations require lower mean and non-increasing median relative errors across starts, week two and day 14 separately and no >5% station-window loss over matched support. Report both map alternatives and held values. Original point and release corrections stay in scope even if their global contribution is small. No calibration on verification time."
+  ],
+  "results": [
+    "On twelve station starts, mean RMS error drops from 4,030.96 to 3,240.83 µS/cm at the agency locations. Ten of twelve improve. The mean relative change is −14.47%, distinct from the 19.6% drop in the mean in physical units. Holding the last reading wins seven of twelve and averages 2,642.14.",
+    "Week two drops from 4,033.58 to 3,496.97 µS/cm. Day 14 drops from 3,971.12 to 3,547.81. On 233 ordinary pairs, including the prior point analysis, 433.93 becomes 433.08. The better aligned DSM2 comparison is 607.4 versus 616.2 across 15 paired cases, with twelve wins. In the first five days it is 592.5 versus 606.9 with eleven wins.",
+    "The alternative based on the median, daily scatter and scale uncertainty gives 3,267.6 at the western sites. A persistent low reading at Sunrise on the November 19 launch produces just over 5% deterioration on days three to five. The smallest common residual stays below that threshold."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Registered in response to a failed perturbation, using revised historical forcing. A three-percent stress is an assumed uncertainty, not a gauge specification. Do not change the live implementation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The seven daily blocks remove most of the response to a single large error. Remaining disagreement could also reflect the supply to the marsh, position or a sustained scale error.",
+  "prediction": "This is a starting-inventory gain on six familiar simulations. The ordinary-site results include an earlier separate change.",
+  "decision": "Carry the smallest persistent discrepancy into a separate September test and isolate its marginal benefit. Withhold the alternative.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-mud-band-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Reconstruction",
+      "path": "tools/validation/bay_reaches_20261229/restart-atlas.md"
+    },
+    {
+      "label": "Candidate field",
+      "path": "tools/validation/bay_reaches_20261229/safe.py"
+    },
+    {
+      "label": "Replay with blind sites",
+      "path": "tools/validation/bay_reaches_20261229/carry_run.py"
+    },
+    {
+      "label": "Salt reconciliation",
+      "path": "tools/validation/bay_reaches_20261229/seed_cloud.py"
+    },
+    {
+      "label": "Launch histories",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "Shifted station targets",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-verification.csv"
+    },
+    {
+      "label": "aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-safe-predictors.json"
+    },
+    {
+      "label": "sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-safe-predictors.json"
+    },
+    {
+      "label": "oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-safe-predictors.json"
+    },
+    {
+      "label": "oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-safe-predictors.json"
+    },
+    {
+      "label": "nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-safe-predictors.json"
+    },
+    {
+      "label": "nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-safe-predictors.json"
+    },
+    {
+      "label": "Week checks",
+      "path": "tools/validation/bay_reaches_20261229/repeated.py"
+    },
+    {
+      "label": "Same meter at both times",
+      "path": "tools/validation/bay_reaches_20261229/safe-repeated.csv"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/leaststress-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Shifted station targets",
+      "path": "tools/validation/bay_reaches_20261229/surestress-verification.csv"
+    },
+    {
+      "label": "Median alternative",
+      "path": "tools/validation/bay_reaches_20261229/surestress-western.csv"
+    },
+    {
+      "label": "Network check",
+      "path": "tools/validation/bay_reaches_20261229/surestress-review.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

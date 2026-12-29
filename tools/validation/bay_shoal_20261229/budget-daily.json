@@ -1,0 +1,987 @@
+{
+  "bands": [
+    "all",
+    "low",
+    "high"
+  ],
+  "clocks": {
+    "fixed_pst": {
+      "0": {
+        "all": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": -18.31723727478077,
+              "mae_m3s": 268.3811683077959,
+              "mean_absolute_fraction": 0.30737326595374365,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 126,
+              "rmse_m3s": 339.1151603844506,
+              "under_days": 132,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 208.28492516589944,
+              "mae_m3s": 218.91650168214872,
+              "mean_absolute_fraction": 0.25072206264501773,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 239,
+              "rmse_m3s": 253.90718031725217,
+              "under_days": 19,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 0.10835919428265385,
+              "mae_m3s": 3.746886482854927,
+              "mean_absolute_fraction": 0.0042912576268101755,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 135,
+              "rmse_m3s": 5.468622773174835,
+              "under_days": 123,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": 31.96909206383727,
+              "mae_m3s": 83.88184741291265,
+              "mean_absolute_fraction": 0.09606872775801832,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 191,
+              "rmse_m3s": 97.12061927794832,
+              "under_days": 67,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": 90.87823045537739,
+              "mae_m3s": 228.78598368658115,
+              "mean_absolute_fraction": 0.2620254448312633,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 183,
+              "rmse_m3s": 291.0052550652182,
+              "under_days": 75,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 169.7121118570667,
+              "mae_m3s": 193.5356529390715,
+              "mean_absolute_fraction": 0.22165372517548823,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 222,
+              "rmse_m3s": 236.29055739184716,
+              "under_days": 36,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 258,
+          "terms_m3s": {
+            "Freeport": 854.8269103629133,
+            "SJR": 109.19546773015806,
+            "YOLO": 78.83388140168935,
+            "minus_CD": -31.86073286955462,
+            "minus_exports": -176.3158331020622,
+            "remaining_inflow": 38.57281330883278
+          }
+        },
+        "high": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": -433.1735481980692,
+              "mae_m3s": 433.1735481980692,
+              "mean_absolute_fraction": 0.22063056492357525,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 0,
+              "rmse_m3s": 526.0804697196564,
+              "under_days": 65,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 101.00895087102424,
+              "mae_m3s": 129.86294626068482,
+              "mean_absolute_fraction": 0.06614377843550534,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 55,
+              "rmse_m3s": 146.19565489389439,
+              "under_days": 10,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 1.322759772341141,
+              "mae_m3s": 3.7777940682180193,
+              "mean_absolute_fraction": 0.0019241637512333867,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 44,
+              "rmse_m3s": 5.396781833655101,
+              "under_days": 21,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": -55.234260103963585,
+              "mae_m3s": 75.65629725881506,
+              "mean_absolute_fraction": 0.038534420381102816,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 28,
+              "rmse_m3s": 106.38900879584406,
+              "under_days": 37,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": -247.4411731821726,
+              "mae_m3s": 250.34092718414183,
+              "mean_absolute_fraction": 0.12750746304313468,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 7,
+              "rmse_m3s": 361.66923355059015,
+              "under_days": 58,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 31.582577684346088,
+              "mae_m3s": 96.08112979467619,
+              "mean_absolute_fraction": 0.04893750791865469,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 44,
+              "rmse_m3s": 114.27192018112741,
+              "under_days": 21,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 65,
+          "terms_m3s": {
+            "Freeport": 1530.1697825327258,
+            "SJR": 185.73237501589662,
+            "YOLO": 279.02375086651864,
+            "minus_CD": 56.55701987630474,
+            "minus_exports": -156.24321097498785,
+            "remaining_inflow": 69.42637318667816
+          }
+        },
+        "low": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": 329.6726059160006,
+              "mae_m3s": 329.6726059160006,
+              "mean_absolute_fraction": 1.5894763133998044,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 336.2827502623715,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 380.60938520948383,
+              "mae_m3s": 380.60938520948383,
+              "mean_absolute_fraction": 1.83506179036993,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 383.3856247012998,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": -0.19731033490706845,
+              "mae_m3s": 3.2295908092918015,
+              "mean_absolute_fraction": 0.015571078704219013,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 26,
+              "rmse_m3s": 4.079141055635369,
+              "under_days": 39,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": 106.44611214953358,
+              "mae_m3s": 106.44611214953358,
+              "mean_absolute_fraction": 0.5132169639787805,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 107.23281169808209,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": 366.55464513639,
+              "mae_m3s": 366.55464513639,
+              "mean_absolute_fraction": 1.7672985730558843,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 369.9314349941892,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 368.8226067265123,
+              "mae_m3s": 368.8226067265123,
+              "mean_absolute_fraction": 1.778233273611861,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 372.1899622172404,
+              "under_days": 0,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 65,
+          "terms_m3s": {
+            "Freeport": 537.082180463764,
+            "SJR": 36.88203922038942,
+            "YOLO": 2.2679615901223396,
+            "minus_CD": -106.64342248444063,
+            "minus_exports": -274.1632730599503,
+            "remaining_inflow": 11.786778482971572
+          }
+        }
+      },
+      "1": {
+        "all": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": -18.31723727478077,
+              "mae_m3s": 268.3811683077959,
+              "mean_absolute_fraction": 0.30737326595374365,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 126,
+              "rmse_m3s": 339.1151603844506,
+              "under_days": 132,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 208.37788783668793,
+              "mae_m3s": 228.66021335147565,
+              "mean_absolute_fraction": 0.2618814017938727,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 233,
+              "rmse_m3s": 262.05502712162024,
+              "under_days": 25,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 1.2536549081877733,
+              "mae_m3s": 36.188398440694115,
+              "mean_absolute_fraction": 0.04144607570079053,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 144,
+              "rmse_m3s": 61.44797105402685,
+              "under_days": 114,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": 32.33150379812712,
+              "mae_m3s": 95.91957121438612,
+              "mean_absolute_fraction": 0.10985536749447161,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 196,
+              "rmse_m3s": 117.30668083731379,
+              "under_days": 62,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": 90.91993743872997,
+              "mae_m3s": 230.25636521392923,
+              "mean_absolute_fraction": 0.2637094525994264,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 185,
+              "rmse_m3s": 292.98067544053197,
+              "under_days": 73,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 169.78575760924977,
+              "mae_m3s": 205.30507096057855,
+              "mean_absolute_fraction": 0.23513307798721972,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 219,
+              "rmse_m3s": 244.7284230488893,
+              "under_days": 39,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 258,
+          "terms_m3s": {
+            "Freeport": 854.8269103629133,
+            "SJR": 109.23717471351061,
+            "YOLO": 78.86582017051985,
+            "minus_CD": -31.077848889939368,
+            "minus_exports": -176.04638403856077,
+            "remaining_inflow": 38.592130227438176
+          }
+        },
+        "high": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": -433.1735481980692,
+              "mae_m3s": 433.1735481980692,
+              "mean_absolute_fraction": 0.22063056492357525,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 0,
+              "rmse_m3s": 526.0804697196564,
+              "under_days": 65,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 99.31734601999752,
+              "mae_m3s": 164.59947610063756,
+              "mean_absolute_fraction": 0.08383631814379117,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 48,
+              "rmse_m3s": 189.45087054215816,
+              "under_days": 17,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 2.3473939751778046,
+              "mae_m3s": 74.69236275790374,
+              "mean_absolute_fraction": 0.03804345454449974,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 38,
+              "rmse_m3s": 101.37340840627766,
+              "under_days": 27,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": -57.27220177100017,
+              "mae_m3s": 111.61016107302795,
+              "mean_absolute_fraction": 0.05684699121446295,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 34,
+              "rmse_m3s": 157.00693046942501,
+              "under_days": 31,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": -248.5389955423548,
+              "mae_m3s": 253.87701155414263,
+              "mean_absolute_fraction": 0.1293085155206372,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 9,
+              "rmse_m3s": 366.19458006919456,
+              "under_days": 56,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 30.025151121786077,
+              "mae_m3s": 139.24105020816148,
+              "mean_absolute_fraction": 0.07092037751559896,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 42,
+              "rmse_m3s": 166.17245951197825,
+              "under_days": 23,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 65,
+          "terms_m3s": {
+            "Freeport": 1530.1697825327258,
+            "SJR": 184.6345526557145,
+            "YOLO": 278.5641466641409,
+            "minus_CD": 59.61959574617798,
+            "minus_exports": -156.5895477909977,
+            "remaining_inflow": 69.29219489821146
+          }
+        },
+        "low": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": 329.6726059160006,
+              "mae_m3s": 329.6726059160006,
+              "mean_absolute_fraction": 1.5894763133998044,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 336.2827502623715,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 380.63247433055125,
+              "mae_m3s": 380.63247433055125,
+              "mean_absolute_fraction": 1.8351731117547685,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 383.47780838622566,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 3.367127185335144,
+              "mae_m3s": 15.473541150126266,
+              "mean_absolute_fraction": 0.07460379388880599,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 32,
+              "rmse_m3s": 21.812055672016772,
+              "under_days": 33,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": 110.33031221436852,
+              "mae_m3s": 110.33031221436852,
+              "mean_absolute_fraction": 0.5319441614734192,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 113.34690218564954,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": 366.49321936147504,
+              "mae_m3s": 366.49321936147504,
+              "mean_absolute_fraction": 1.7670024161641456,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 369.97318793553745,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 368.7646661019471,
+              "mae_m3s": 368.7646661019471,
+              "mean_absolute_fraction": 1.777953919948022,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 372.2347836295955,
+              "under_days": 0,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 65,
+          "terms_m3s": {
+            "Freeport": 537.082180463764,
+            "SJR": 36.82061344547447,
+            "YOLO": 2.2714467404721237,
+            "minus_CD": -106.96318502903335,
+            "minus_exports": -270.30216211618267,
+            "remaining_inflow": 11.867808228604066
+          }
+        }
+      }
+    },
+    "pacific": {
+      "0": {
+        "all": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": -18.129577782250255,
+              "mae_m3s": 268.17983613834775,
+              "mean_absolute_fraction": 0.30714268298529235,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 126,
+              "rmse_m3s": 339.0328855927748,
+              "under_days": 132,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 208.47258465842995,
+              "mae_m3s": 219.13868833743274,
+              "mean_absolute_fraction": 0.25097652996966874,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 239,
+              "rmse_m3s": 254.0172648930417,
+              "under_days": 19,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 0.29601868681318233,
+              "mae_m3s": 3.7596603121759684,
+              "mean_absolute_fraction": 0.004305887318088072,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 138,
+              "rmse_m3s": 5.499524335700314,
+              "under_days": 120,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": 32.156751556367794,
+              "mae_m3s": 84.16417078213155,
+              "mean_absolute_fraction": 0.09639206883518495,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 191,
+              "rmse_m3s": 97.23828974500819,
+              "under_days": 67,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": 91.06588994790789,
+              "mae_m3s": 228.9334990146433,
+              "mean_absolute_fraction": 0.26219439211042816,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 183,
+              "rmse_m3s": 291.0213805555427,
+              "under_days": 75,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 169.89977134959724,
+              "mae_m3s": 193.81797630829047,
+              "mean_absolute_fraction": 0.22197706625265493,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 222,
+              "rmse_m3s": 236.35582781441693,
+              "under_days": 36,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 258,
+          "terms_m3s": {
+            "Freeport": 855.0145698554445,
+            "SJR": 109.19546773015806,
+            "YOLO": 78.83388140168935,
+            "minus_CD": -31.86073286955462,
+            "minus_exports": -176.3158331020622,
+            "remaining_inflow": 38.57281330883278
+          }
+        },
+        "high": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": -432.9050984943828,
+              "mae_m3s": 432.9050984943828,
+              "mean_absolute_fraction": 0.2204938340220133,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 0,
+              "rmse_m3s": 525.9702266599238,
+              "under_days": 65,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 101.27740057471068,
+              "mae_m3s": 130.1096137746851,
+              "mean_absolute_fraction": 0.06626941489966287,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 55,
+              "rmse_m3s": 146.4178592721921,
+              "under_days": 10,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 1.5912094760275661,
+              "mae_m3s": 3.886544017855462,
+              "mean_absolute_fraction": 0.001979553935892004,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 45,
+              "rmse_m3s": 5.469593329450818,
+              "under_days": 20,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": -54.96581040027717,
+              "mae_m3s": 75.91022550271073,
+              "mean_absolute_fraction": 0.03866375499106182,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 28,
+              "rmse_m3s": 106.46581162713665,
+              "under_days": 37,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": -247.17272347848618,
+              "mae_m3s": 250.05977120313852,
+              "mean_absolute_fraction": 0.12736426038642018,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 7,
+              "rmse_m3s": 361.62456850812424,
+              "under_days": 58,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 31.851027388032513,
+              "mae_m3s": 96.33505803857186,
+              "mean_absolute_fraction": 0.049066842528613694,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 44,
+              "rmse_m3s": 114.3846847832282,
+              "under_days": 21,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 65,
+          "terms_m3s": {
+            "Freeport": 1530.438232236413,
+            "SJR": 185.73237501589662,
+            "YOLO": 279.02375086651864,
+            "minus_CD": 56.55701987630474,
+            "minus_exports": -156.24321097498785,
+            "remaining_inflow": 69.42637318667816
+          }
+        },
+        "low": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": 329.7701265944079,
+              "mae_m3s": 329.7701265944079,
+              "mean_absolute_fraction": 1.5899464974721644,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 336.3361714737031,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 380.70690588789125,
+              "mae_m3s": 380.70690588789125,
+              "mean_absolute_fraction": 1.8355319744422904,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 383.4518189747809,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": -0.09978965649968839,
+              "mae_m3s": 2.9066789231069365,
+              "mean_absolute_fraction": 0.014014198377508235,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 29,
+              "rmse_m3s": 3.7166019281428673,
+              "under_days": 36,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": 106.54363282794094,
+              "mae_m3s": 106.54363282794094,
+              "mean_absolute_fraction": 0.5136871480511407,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 107.31709038893335,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": 366.65216581479734,
+              "mae_m3s": 366.65216581479734,
+              "mean_absolute_fraction": 1.7677687571282446,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 369.99312095882976,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 368.9201274049197,
+              "mae_m3s": 368.9201274049197,
+              "mean_absolute_fraction": 1.7787034576842213,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 372.2518243735128,
+              "under_days": 0,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 65,
+          "terms_m3s": {
+            "Freeport": 537.179701142171,
+            "SJR": 36.88203922038942,
+            "YOLO": 2.2679615901223396,
+            "minus_CD": -106.64342248444063,
+            "minus_exports": -274.1632730599503,
+            "remaining_inflow": 11.786778482971572
+          }
+        }
+      },
+      "1": {
+        "all": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": -18.129577782250255,
+              "mae_m3s": 268.17983613834775,
+              "mean_absolute_fraction": 0.30714268298529235,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 126,
+              "rmse_m3s": 339.0328855927748,
+              "under_days": 132,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 208.56554732921842,
+              "mae_m3s": 228.9135704890547,
+              "mean_absolute_fraction": 0.26217156824378196,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 232,
+              "rmse_m3s": 262.16948647338063,
+              "under_days": 26,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 1.441314400718298,
+              "mae_m3s": 36.18238311760039,
+              "mean_absolute_fraction": 0.04143918643386937,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 144,
+              "rmse_m3s": 61.51438538577175,
+              "under_days": 114,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": 32.51916329065765,
+              "mae_m3s": 96.22054382462605,
+              "mean_absolute_fraction": 0.11020006729123966,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 196,
+              "rmse_m3s": 117.40302754401777,
+              "under_days": 62,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": 91.10759693126046,
+              "mae_m3s": 230.40835426017136,
+              "mean_absolute_fraction": 0.2638835235665781,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 185,
+              "rmse_m3s": 292.99721573246194,
+              "under_days": 73,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 169.97341710178026,
+              "mae_m3s": 205.58487910602068,
+              "mean_absolute_fraction": 0.2354535384131404,
+              "mean_reference_m3s": 873.1441476376947,
+              "n": 258,
+              "over_days": 219,
+              "rmse_m3s": 244.79824004379398,
+              "under_days": 39,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 258,
+          "terms_m3s": {
+            "Freeport": 855.0145698554445,
+            "SJR": 109.23717471351061,
+            "YOLO": 78.86582017051985,
+            "minus_CD": -31.077848889939368,
+            "minus_exports": -176.04638403856077,
+            "remaining_inflow": 38.592130227438176
+          }
+        },
+        "high": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": -432.9050984943828,
+              "mae_m3s": 432.9050984943828,
+              "mean_absolute_fraction": 0.2204938340220133,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 0,
+              "rmse_m3s": 525.9702266599238,
+              "under_days": 65,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 99.58579572368393,
+              "mae_m3s": 164.8461436146378,
+              "mean_absolute_fraction": 0.08396195460794867,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 48,
+              "rmse_m3s": 189.65699223768783,
+              "under_days": 17,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 2.615843678864226,
+              "mae_m3s": 74.9344923157194,
+              "mean_absolute_fraction": 0.03816677966753135,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 38,
+              "rmse_m3s": 101.39291778584882,
+              "under_days": 27,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": -57.003752067313734,
+              "mae_m3s": 111.9281289546009,
+              "mean_absolute_fraction": 0.05700894347039089,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 34,
+              "rmse_m3s": 157.07512811112517,
+              "under_days": 31,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": -248.27054583866837,
+              "mae_m3s": 253.6136127929921,
+              "mean_absolute_fraction": 0.1291743572422415,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 9,
+              "rmse_m3s": 366.1557506788987,
+              "under_days": 56,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 30.2936008254725,
+              "mae_m3s": 139.484994948451,
+              "mean_absolute_fraction": 0.07104462717508093,
+              "mean_reference_m3s": 1963.3433307307955,
+              "n": 65,
+              "over_days": 42,
+              "rmse_m3s": 166.2856257558259,
+              "under_days": 23,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 65,
+          "terms_m3s": {
+            "Freeport": 1530.438232236413,
+            "SJR": 184.6345526557145,
+            "YOLO": 278.5641466641409,
+            "minus_CD": 59.61959574617798,
+            "minus_exports": -156.5895477909977,
+            "remaining_inflow": 69.29219489821146
+          }
+        },
+        "low": {
+          "metrics": {
+            "Freeport": {
+              "bias_m3s": 329.7701265944079,
+              "mae_m3s": 329.7701265944079,
+              "mean_absolute_fraction": 1.5899464974721644,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 336.3361714737031,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "all_inflows": {
+              "bias_m3s": 380.7299950089586,
+              "mae_m3s": 380.7299950089586,
+              "mean_absolute_fraction": 1.8356432958271287,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 383.5461084430005,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "full": {
+              "bias_m3s": 3.4646478637425204,
+              "mae_m3s": 15.319223412112247,
+              "mean_absolute_fraction": 0.07385976971176163,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 31,
+              "rmse_m3s": 21.6855286252929,
+              "under_days": 34,
+              "wrong_sign": 0
+            },
+            "minus_exports": {
+              "bias_m3s": 110.42783289277588,
+              "mae_m3s": 110.42783289277588,
+              "mean_absolute_fraction": 0.5324143455457794,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 113.41506466690721,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "plus_SJR": {
+              "bias_m3s": 366.5907400398824,
+              "mae_m3s": 366.5907400398824,
+              "mean_absolute_fraction": 1.7674726002365055,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 370.03657031144274,
+              "under_days": 0,
+              "wrong_sign": 0
+            },
+            "plus_Yolo": {
+              "bias_m3s": 368.8621867803545,
+              "mae_m3s": 368.8621867803545,
+              "mean_absolute_fraction": 1.7784241040203823,
+              "mean_reference_m3s": 207.4095745477632,
+              "n": 65,
+              "over_days": 65,
+              "rmse_m3s": 372.29828108626526,
+              "under_days": 0,
+              "wrong_sign": 0
+            }
+          },
+          "target_n": 65,
+          "terms_m3s": {
+            "Freeport": 537.179701142171,
+            "SJR": 36.82061344547447,
+            "YOLO": 2.2714467404721237,
+            "minus_CD": -106.96318502903335,
+            "minus_exports": -270.30216211618267,
+            "remaining_inflow": 11.867808228604066
+          }
+        }
+      }
+    }
+  },
+  "columns": [
+    "Freeport",
+    "plus_SJR",
+    "plus_Yolo",
+    "all_inflows",
+    "minus_exports",
+    "full"
+  ],
+  "passes": {
+    "Freeport": false,
+    "all_inflows": false,
+    "full": true,
+    "minus_exports": false,
+    "plus_SJR": false,
+    "plus_Yolo": false
+  },
+  "primary": "fixed_pst",
+  "sha256": "3c79c5594e6c9b5b4b2bfe3fb45dfe0394b0a6d3fab4ada06e045176a3befb3d"
+}

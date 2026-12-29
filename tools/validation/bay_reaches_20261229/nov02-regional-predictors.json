@@ -1,0 +1,459 @@
+{
+  "rounding": 1.194128155024943e-07,
+  "substeps": 2,
+  "n": 6278,
+  "uncertainty": 4.060299964078044e-16,
+  "external": 5507.966812250116,
+  "lost": 5796.297651974438,
+  "tag": "nov02",
+  "eligible": 33,
+  "ebb_and_flood": 24,
+  "issue": 1793606400,
+  "shapes": {
+    "anchored": {
+      "digest": "d7cc29d35c85ab9222bfbc8c1340ef21bb5d67da3d9eb515b027bca3fd64852a",
+      "coverage": 0.8799053371738667,
+      "largest": 1149.81170653229
+    },
+    "anchormed": {
+      "digest": "17ee2d8fa8ff32d0697dca5cec7c7463990616d71eb4377ef510df6401b2b11f",
+      "coverage": 0.8799053371738667,
+      "largest": 1093.5089137299374
+    },
+    "anchorhalf": {
+      "digest": "2e9fd09600174fcd6f68d0c774e5a59ca76b2e2874381183c56308c44862b2c8",
+      "coverage": 0.4399526685869333,
+      "largest": 574.905853266145
+    },
+    "fluxunbound": {
+      "digest": "7227c7a877d9d9c67f367e1233e62713b8f18ee93f82fd6b74ad009def436c30",
+      "coverage": 0.6909489634957271,
+      "largest": 1149.81170653229
+    },
+    "fluxshort": {
+      "digest": "a1bad4bda030e0a759bcfd9938ca0b7fa16f6c75e0013d3576ac52254437051f",
+      "coverage": 0.07132057675500632,
+      "largest": 1149.81170653229
+    },
+    "fluxone": {
+      "digest": "6499e6099b6894720eb5a81e197a9e878faa380120f49487a58d692bea108407",
+      "coverage": 0.10194404547418054,
+      "largest": 1149.81170653229
+    },
+    "fluxlong": {
+      "digest": "89fda863ff9557aa7baeb4ca5c79d0b3bb9f5d6802e851c73943ba5d472bace0",
+      "coverage": 0.1458934722658202,
+      "largest": 1149.81170653229
+    },
+    "fluxdown": {
+      "digest": "1bd2bc0a54ffb2b78c736a338cdadd0cbe52c18b92946cef3222f22c47779753",
+      "coverage": 0.13645234813911666,
+      "largest": 1149.81170653229
+    },
+    "fluxup": {
+      "digest": "11639e6a24ee4370e009166cbabcfcd49fbdef2a930b77556473ed81a6331c99",
+      "coverage": 0.12854817125799478,
+      "largest": 1149.81170653229
+    },
+    "fluxmix": {
+      "digest": "cac23121838b7a79429d857baa2c19de2180c415399f97a60b1cd48c11416de0",
+      "coverage": 0.1325002596985557,
+      "largest": 1149.81170653229
+    },
+    "fluxratio": {
+      "digest": "913afec2a0dd7696cf516be0e120a5484e43b8db61f0b1ae16f429f1f2c5426f",
+      "coverage": 0.1325002596985557,
+      "largest": 1265.1929849569065
+    },
+    "fluxboth": {
+      "digest": "85d51ff1ca10f3e7ec1a614abffc0728d7b36f6bed04a6bb1f2bbd0545f25537",
+      "coverage": 0.1325002596985557,
+      "largest": 1149.81170653229
+    },
+    "fluxnoise": {
+      "digest": "048edf06ec6818e5e329e249bbd82e09fff95667dc5e6dfcd13eaedb72102021",
+      "coverage": 0.1325002596985557,
+      "largest": 647.1750738728879
+    },
+    "fluxscale": {
+      "digest": "1c264c29d41feea3b15160dc55659b6dabdf11c581b95103a51786a74772494d",
+      "coverage": 0.1325002596985557,
+      "largest": 899.552943645692
+    },
+    "fluxcloud": {
+      "digest": "c75f2156511828f965281ddcbb26a9a99a3b24084090621d73de07d5f120a720",
+      "coverage": 0.06965067015122924,
+      "largest": 579.6992525909727
+    },
+    "fluxrobust": {
+      "digest": "3a4262f0dedd620d0b2a9de393418f648fe72bf56c5b78fd9e2a59ae85960c8b",
+      "coverage": 0.06965067015122924,
+      "largest": 329.70430771224244
+    }
+  },
+  "starting_points": [
+    {
+      "name": "Sacramento R at Mallard Island",
+      "cell": 4384,
+      "average": 56.589044694345745,
+      "median": 120.26056861977668,
+      "noise": 578.2561161285121,
+      "limit": 12207.167843244226,
+      "scale": 367.06387096774193,
+      "logratio": 0.004635730970733121,
+      "agreement": true
+    },
+    {
+      "name": "Grizzly Bay",
+      "cell": 5696,
+      "average": 850.7255064867259,
+      "median": 817.9065524183206,
+      "noise": 170.73147854543276,
+      "limit": 18392.8331230453,
+      "scale": 564.5458762886598,
+      "logratio": 0.04626134625643028,
+      "agreement": true
+    },
+    {
+      "name": "Hunter Cut at Montezuma Slough",
+      "cell": 5453,
+      "average": 549.4579394130748,
+      "median": 821.7892371700291,
+      "noise": 905.1625603034481,
+      "limit": 14923.755566375932,
+      "scale": 455.95453608247425,
+      "logratio": 0.036821831965946863,
+      "agreement": false
+    },
+    {
+      "name": "Montezuma Slough at Roaring River",
+      "cell": 5285,
+      "average": 1149.81170653229,
+      "median": 1093.5089137299374,
+      "noise": 585.8175350489837,
+      "limit": 7767.0529096204555,
+      "scale": 250.2587628865979,
+      "logratio": 0.14830830827691519,
+      "agreement": true
+    },
+    {
+      "name": "Montezuma Slough at National Steel",
+      "cell": 5305,
+      "average": 732.2665714489832,
+      "median": 505.46589107532964,
+      "noise": 449.1371033782052,
+      "limit": 8478.27908540953,
+      "scale": 265.3323711340206,
+      "logratio": 0.08642346910696012,
+      "agreement": true
+    },
+    {
+      "name": "Sacramento R near Sherman Island",
+      "cell": 4324,
+      "average": -215.61050950724984,
+      "median": -216.31436826207573,
+      "noise": 329.82122864628195,
+      "limit": 3649.310517911518,
+      "scale": 106.24515789473683,
+      "logratio": -0.0590997289575894,
+      "agreement": true
+    },
+    {
+      "name": "Threemile Slough at San Joaquin R",
+      "cell": 2399,
+      "average": -390.6052016706652,
+      "median": -298.9723125028339,
+      "noise": 217.5929183242556,
+      "limit": 927.500684499716,
+      "scale": 21.522061855670103,
+      "logratio": -0.4206181558292008,
+      "agreement": true
+    },
+    {
+      "name": "Sacramento R at Rio Vista Bridge",
+      "cell": 4256,
+      "average": -140.71414963989062,
+      "median": -130.13496313716388,
+      "noise": 124.59009199142025,
+      "limit": 292.5530063062534,
+      "scale": 6.356597938144329,
+      "logratio": -0.47325361971090557,
+      "agreement": true
+    },
+    {
+      "name": "Cache Slough at Liberty Island",
+      "cell": 3807,
+      "average": 11.026843494452065,
+      "median": 11.040044065633367,
+      "noise": 2.2836253810754386,
+      "limit": 158.32162979916572,
+      "scale": 4.915051546391752,
+      "logratio": 0.06967654552401982,
+      "agreement": true
+    },
+    {
+      "name": "Georgiana Slough at Sacramento R",
+      "cell": 3056,
+      "average": 2.1651345161476097,
+      "median": 1.91566894373247,
+      "noise": 1.259536602352938,
+      "limit": 149.99990696873036,
+      "scale": 4.532474226804124,
+      "logratio": 0.014434489678896927,
+      "agreement": false
+    },
+    {
+      "name": "Sacramento R at Hood",
+      "cell": 4050,
+      "average": 9.21220124531657,
+      "median": 6.436864321643384,
+      "noise": 6.660648587080516,
+      "limit": 148.9196725732181,
+      "scale": 4.605773195876289,
+      "logratio": 0.06187994142073994,
+      "agreement": true
+    },
+    {
+      "name": "False River near Oakley",
+      "cell": 2140,
+      "average": -204.72688939546214,
+      "median": -212.42755208912035,
+      "noise": 94.88184290414449,
+      "limit": 861.683032326597,
+      "scale": 22.77958762886598,
+      "logratio": -0.2387167532865069,
+      "agreement": true
+    },
+    {
+      "name": "Dutch Slough at Jersey Island",
+      "cell": 2065,
+      "average": -156.7928521082403,
+      "median": -164.74054989859656,
+      "noise": 60.832371608686344,
+      "limit": 923.1283848170068,
+      "scale": 25.3419587628866,
+      "logratio": -0.1702595600383067,
+      "agreement": true
+    },
+    {
+      "name": "Holland Cut near Bethel Island",
+      "cell": 931,
+      "average": -83.86134445430184,
+      "median": -82.87153864085172,
+      "noise": 10.236459036618953,
+      "limit": 565.7223388938177,
+      "scale": 15.713749999999997,
+      "logratio": -0.1485099910918278,
+      "agreement": true
+    },
+    {
+      "name": "Turner Cut near Holt",
+      "cell": 1358,
+      "average": 5.899806226578535,
+      "median": 6.03145754288164,
+      "noise": 1.1379509195769515,
+      "limit": 312.32844740217473,
+      "scale": 9.458350515463916,
+      "logratio": 0.018890311520075614,
+      "agreement": true
+    },
+    {
+      "name": "Victoria Canal near Byron",
+      "cell": 1704,
+      "average": -92.74906195276216,
+      "median": -88.37900395082187,
+      "noise": 5.145615657878238,
+      "limit": 419.65288149184505,
+      "scale": 11.198350515463916,
+      "logratio": -0.22192006806469708,
+      "agreement": true
+    },
+    {
+      "name": "Victoria Island",
+      "cell": 1117,
+      "average": -95.21976129084184,
+      "median": -96.2798017516929,
+      "noise": 1.473343938785149,
+      "limit": 408.8057569340805,
+      "scale": 10.835876288659794,
+      "logratio": -0.23398347550370827,
+      "agreement": true
+    },
+    {
+      "name": "West Canal at Clifton Court Intake",
+      "cell": 1723,
+      "average": -177.27859172154805,
+      "median": -183.17965878782923,
+      "noise": 37.5619233147566,
+      "limit": 439.72177008757814,
+      "scale": 10.532474226804124,
+      "logratio": -0.4087587218476229,
+      "agreement": true
+    },
+    {
+      "name": "Old R at Clifton Court Intake",
+      "cell": 769,
+      "average": -170.52675003900487,
+      "median": -178.13949764915327,
+      "noise": 34.49884918699104,
+      "limit": 434.58296264836827,
+      "scale": 10.479587628865978,
+      "logratio": -0.39754603637249686,
+      "agreement": true
+    },
+    {
+      "name": "Old R upstream of Mountain House Creek",
+      "cell": 740,
+      "average": -244.06848542652617,
+      "median": -244.58587595769268,
+      "noise": 14.336304439587934,
+      "limit": 433.87960353800526,
+      "scale": 9.355360824742268,
+      "logratio": -0.5781059029007285,
+      "agreement": true
+    },
+    {
+      "name": "Old R above Doughty Cut",
+      "cell": 651,
+      "average": -64.21320658831809,
+      "median": -67.97754013032966,
+      "noise": 3.343217486589026,
+      "limit": 300.147840407561,
+      "scale": 8.041237113402062,
+      "logratio": -0.2147602335762008,
+      "agreement": false
+    },
+    {
+      "name": "Union Island",
+      "cell": 641,
+      "average": -45.93105169502313,
+      "median": -50.33454376542244,
+      "noise": 3.160068437474081,
+      "limit": 301.25418564132593,
+      "scale": 8.348659793814432,
+      "logratio": -0.15276248828486352,
+      "agreement": false
+    },
+    {
+      "name": "Old R near Tracy",
+      "cell": 702,
+      "average": -200.83971547676478,
+      "median": -199.40750553939665,
+      "noise": 41.57165230031467,
+      "limit": 404.64666186209377,
+      "scale": 9.12680412371134,
+      "logratio": -0.50691665314832,
+      "agreement": true
+    },
+    {
+      "name": "Old R at Tracy Wildlife Association",
+      "cell": 707,
+      "average": -222.40784017158816,
+      "median": -231.34197897353795,
+      "noise": 25.837692143417712,
+      "limit": 416.8637139002271,
+      "scale": 9.169793814432989,
+      "logratio": -0.5467516716324237,
+      "agreement": true
+    },
+    {
+      "name": "Doughty Cut above Grant Line Canal",
+      "cell": 1560,
+      "average": 1.0241168358996016,
+      "median": 4.515567550386152,
+      "noise": 13.747969171618081,
+      "limit": 377.25082817998856,
+      "scale": 11.332886597938144,
+      "logratio": 0.002714685796125763,
+      "agreement": false
+    },
+    {
+      "name": "Grant Line Canal East",
+      "cell": 1566,
+      "average": -84.30580202254028,
+      "median": -76.14349112804672,
+      "noise": 4.46892767937058,
+      "limit": 340.1008176779367,
+      "scale": 8.938437500000001,
+      "logratio": -0.24916587823968664,
+      "agreement": true
+    },
+    {
+      "name": "Grant Line Canal",
+      "cell": 1613,
+      "average": -223.1245459197116,
+      "median": -236.09538966495285,
+      "noise": 8.11114117220103,
+      "limit": 389.10866471243304,
+      "scale": 8.32639175257732,
+      "logratio": -0.589960977555991,
+      "agreement": true
+    },
+    {
+      "name": "Middle R at Undine Road",
+      "cell": 1032,
+      "average": -63.08375972429891,
+      "median": -63.50814267107387,
+      "noise": 8.4159902967898,
+      "limit": 308.63466336730403,
+      "scale": 8.312783505154638,
+      "logratio": -0.20511231903816088,
+      "agreement": false
+    },
+    {
+      "name": "Middle R at Tracy Blvd",
+      "cell": 1103,
+      "average": -93.6037066172571,
+      "median": -92.04894627942002,
+      "noise": 9.967872952111009,
+      "limit": 434.0389667106905,
+      "scale": 11.617113402061856,
+      "logratio": -0.21649907828624954,
+      "agreement": true
+    },
+    {
+      "name": "Tom Paine Slough near Pescadero",
+      "cell": 1459,
+      "average": -153.21255808880213,
+      "median": -139.30443110798296,
+      "noise": 8.416883120123657,
+      "limit": 2536.3897841990406,
+      "scale": 73.79350515463916,
+      "logratio": -0.06042413989640951,
+      "agreement": false
+    },
+    {
+      "name": "San Joaquin R at Mossdale Bridge",
+      "cell": 93,
+      "average": -51.287149497682655,
+      "median": -54.790520339256204,
+      "noise": 3.423551284693019,
+      "limit": 294.96316237770736,
+      "scale": 8.07958762886598,
+      "logratio": -0.17431652155448552,
+      "agreement": false
+    },
+    {
+      "name": "San Joaquin R at Garwood Bridge",
+      "cell": 211,
+      "average": -28.372905238830946,
+      "median": -16.83825677943196,
+      "noise": 21.773546505979027,
+      "limit": 312.8462464338485,
+      "scale": 8.95979381443299,
+      "logratio": -0.09075505074264562,
+      "agreement": false
+    },
+    {
+      "name": "Rough and Ready Island",
+      "cell": 263,
+      "average": -109.55488882544847,
+      "median": -108.42927517067636,
+      "noise": 7.298767978286605,
+      "limit": 320.99393925808505,
+      "scale": 7.986494845360825,
+      "logratio": -0.34467106816875576,
+      "agreement": true
+    }
+  ]
+}

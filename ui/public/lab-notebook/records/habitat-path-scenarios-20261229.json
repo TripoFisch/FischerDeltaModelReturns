@@ -1,0 +1,172 @@
+{
+  "id": "habitat-path-scenarios-20261229",
+  "title": "Can preserving the weather and operating sequence narrow temperature uncertainty?",
+  "date": "2026-12-29",
+  "phase": "Temperature and flow exposure",
+  "status": "completed",
+  "summary": "Perturbing the forecast timing improved average interval loss slightly but missed almost half the final-day readings in 2026.",
+  "question": "Does keeping the paired flow and temperature errors of each past fortnight improve probability and coverage forecasts?",
+  "method": [
+    "Use only the completed 2023 temperature and flow residual trajectories, pairing by original issue and lead. Compare unchanged paths, centering, sign reflection, recent-condition weighting and timing perturbations with independently paired discharge. Report interval score, empirical coverage, width, CRPS, 50% alerts and event Brier score, including day 14."
+  ],
+  "measured": [
+    "Keep all starts, failures and common supports. Require lower point RMSE and mean absolute error than the earlier temperature forecast overall and on day 14, no station more than 5% worse, no extra primary misses or false calls, and no loss at paired high or low flows. For uncertainty require equal or better mean interval and probability scores, central 80% coverage at least as close to target, and complete-day event scoring. A missing crossing or unusable measurement is not a pass. Treat repeated starts and overlapping events as dependent. No model promotion from this study alone."
+  ],
+  "results": [
+    "On 2026 day 14 the selected central 80% range covered 52.6% versus 52.9% for the previous range. Centering past errors reached 72.0% and reflecting reached 95.4% with greater width.",
+    "Centering reduced day 14 interval loss from 4.14 to 2.40°C in 2026 but raised it from 2.64 to 2.96°C in 2024. Shuffling temperature and discharge pairings did not change temperature marginals."
+  ],
+  "limitations": [
+    "Offline water exposure research at Sacramento River and Feather River thermometers using previously studied May–July records. Compare a 14-day forecast of temperature and flow with the actual conditions at the same site. No fish location, health, growth or compliance outcome is measured. Warm, cold, duration and flow thresholds describe water only. Fit the residual library on 2023. Select a candidate on 2024 and lock it before rerunning 2026. All years are known development data. No 2025 observations and no production change.",
+    "The numerical tests are isolated research only. No production change. The forecasts overlap measured dates. These exposure screens describe water conditions, not fish health or location."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the earlier upstream, spawning-season and Gridley archives. Follow the offline instructions, then run python -B verify_habitat.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A single summer of historical forecast errors does not encompass the variability of managed releases across years.",
+  "prediction": "The range methods moved coverage, precision and event probabilities in different directions.",
+  "decision": "Retain full trajectory comparisons and reject operational use of the proposed ranges.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_habitat_path_20261229/scenarios-plan.md"
+    },
+    {
+      "label": "Reference hourly profile",
+      "path": "tools/validation/bay_spawn_exposure_20261229/hour_spawn.py"
+    },
+    {
+      "label": "Reference temperature forecast",
+      "path": "tools/validation/bay_spawn_exposure_20261229/predict_spawn.py"
+    },
+    {
+      "label": "Earlier spawning-season screen",
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md"
+    },
+    {
+      "label": "Gridley flow study",
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/bounds-2024.json",
+      "label": "bounds-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/bounds-2026.json",
+      "label": "bounds-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_sources.py",
+      "label": "hp_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_lock.py",
+      "label": "hp_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_tests.py",
+      "label": "hp_tests.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_eval.py",
+      "label": "hp_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_models.py",
+      "label": "hp_models.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_measures.py",
+      "label": "hp_measures.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_risk.py",
+      "label": "hp_risk.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_tables.py",
+      "label": "hp_tables.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/selection.json",
+      "label": "selection.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/comparison.md",
+      "label": "comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/seasonal.json",
+      "label": "seasonal.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/support-2024.json",
+      "label": "support-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/support-2026.json",
+      "label": "support-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/gate-2024.json",
+      "label": "gate-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/gate-2026.json",
+      "label": "gate-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/verify_habitat.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

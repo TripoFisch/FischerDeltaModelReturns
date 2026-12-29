@@ -1,0 +1,113 @@
+{
+  "id": "montezuma-sill-acoustic-20261229",
+  "title": "Do unequal wave steps generate a false current?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Dividing the remaining time evenly removed nearly all of the false shift in the Dutch branch split. All three candidate solvers still missed the physical stability checks.",
+  "results": [
+    "The simple wave calculation predicted growth at 101 of 191 host intervals for the original step rule, 88 with a halved Courant limit and none with either equal-step option. In the main case, 12 of 2,049 modes grew with a peak cycle multiplier of 1.089.",
+    "Across six host intervals, the range of A1 branch fractions narrowed from 18.12 to 0.023 percentage points with equal steps. The sudden-expansion range fell from 23.54 to 0.041 points.",
+    "At 0.1 s, A1 rose from 3.23% to 21.34%, still short of the semi-implicit reference of 22.50%. The sudden expansion rose from 7.37% to 30.90% against 32.91%. The unmodified weighted per-face expansion even reversed direction at −3.31%.",
+    "All 64 harness cases ran. The still-water, full-width and semi-implicit controls held. Both smaller-step controls also moved toward the reference. All changed A1, D1 and expansion solutions missed steadiness."
+  ],
+  "physics": "Step timing can alter branch currents under unchanged geometry. The linear stability test isolates one possible cause. Open-boundary and momentum effects remain unresolved.",
+  "prediction": "None of the controls establishes accuracy against the measured flume or the Bay.",
+  "decision": "Keep the equal-step patch solely as a numerical test. Check the predicted growing wave in a closed native basin before proposing a solver change.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed all isolated direct and weighted runs with no candidate meeting every criterion."
+    }
+  ],
+  "question": "Can equal acoustic substeps, a tighter time limit or both restore consistent branch flow on the reduced Dutch fixtures?",
+  "method": [
+    "Compare the explicit and semi-implicit grid harness under matched forcing. Check wave growth with the linear staggered update and isolate time stepping in a private copy of the same grid kernel."
+  ],
+  "measured": [
+    "Stability of the linear modes, branch split, water volume, reverse exchange, time variation and network-interval dependence."
+  ],
+  "limitations": [
+    "No field data enter this numerical experiment. The simplified wave calculation has no advection, friction, shoreline or boundary effects."
+  ],
+  "reproduction": [
+    "Generate the original isolated solver as in the grid study. Run python -Bu sill_modes.py and python -Bu sill_acoustic.py build. Run python -Bu sill_acoustic.py 1200 original equal half both as often as needed to complete the 64 cases, reusing only verified same-build files. Finish with python -Bu sill_acoustic_score.py."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/sill-acoustic-plan.md"
+    },
+    {
+      "label": "Isolated grid study",
+      "path": "tools/validation/bay_montezuma_20261229/sill-block-plan.md"
+    },
+    {
+      "label": "Unchanged build",
+      "path": "tools/validation/bay_montezuma_20261229/sill-block-build.json"
+    },
+    {
+      "label": "Driver",
+      "path": "tools/validation/bay_montezuma_20261229/sill_block.rs"
+    },
+    {
+      "label": "Reference model runner",
+      "path": "tools/validation/bay_montezuma_20261229/sill_block.py"
+    },
+    {
+      "label": "Unchanged output windows",
+      "path": "tools/validation/bay_montezuma_20261229/sill-block-windows.json"
+    },
+    {
+      "label": "Summary helper",
+      "path": "tools/validation/bay_montezuma_20261229/sill_block_score.py"
+    },
+    {
+      "label": "Linear mode and host sweep",
+      "path": "tools/validation/bay_montezuma_20261229/sill_modes.py"
+    },
+    {
+      "label": "Full stability table",
+      "path": "tools/validation/bay_montezuma_20261229/sill-modes.json"
+    },
+    {
+      "label": "Isolated build and trials",
+      "path": "tools/validation/bay_montezuma_20261229/sill_acoustic.py"
+    },
+    {
+      "label": "Kernel and binary receipts",
+      "path": "tools/validation/bay_montezuma_20261229/sill-acoustic-build.json"
+    },
+    {
+      "label": "Equal steps patch",
+      "path": "tools/validation/bay_montezuma_20261229/sill-acoustic-equal.txt"
+    },
+    {
+      "label": "Smaller limit patch",
+      "path": "tools/validation/bay_montezuma_20261229/sill-acoustic-half.txt"
+    },
+    {
+      "label": "Both changes patch",
+      "path": "tools/validation/bay_montezuma_20261229/sill-acoustic-both.txt"
+    },
+    {
+      "label": "All 64 run windows",
+      "path": "tools/validation/bay_montezuma_20261229/sill-acoustic-windows.json"
+    },
+    {
+      "label": "Comparison script",
+      "path": "tools/validation/bay_montezuma_20261229/sill_acoustic_score.py"
+    },
+    {
+      "label": "Checks and joint decision",
+      "path": "tools/validation/bay_montezuma_20261229/sill-acoustic-summary.json"
+    }
+  ]
+}

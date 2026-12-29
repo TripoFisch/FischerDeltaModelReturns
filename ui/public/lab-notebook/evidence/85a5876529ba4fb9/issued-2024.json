@@ -1,0 +1,9122 @@
+{
+ "held": {
+  "all": {
+   "n": 42,
+   "rmse": 1.799389320015898,
+   "mae": 1.3198110766045554,
+   "bias": -0.9926889233954436,
+   "p90": 3.01550925925926
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 28.49703267709815,
+   "mae": 15.643272061019037,
+   "bias": -5.978963407306732,
+   "p90": 32.817455397216
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.776090095592977,
+   "mae": 1.4830246913580265,
+   "bias": -0.8302469135802456,
+   "p90": 2.4754629629629648
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.9301220507789933,
+    "mae": 2.723875661375661,
+    "bias": -2.723875661375661,
+    "p90": 4.029398148148148
+   },
+   {
+    "n": 14,
+    "rmse": 0.9139112351709279,
+    "mae": 0.7733566252587991,
+    "bias": -0.6416566022544293,
+    "p90": 1.4842592592592612
+   },
+   {
+    "n": 14,
+    "rmse": 0.5408851973652841,
+    "mae": 0.4622009431792069,
+    "bias": 0.3874654934437591,
+    "p90": 0.8293981481481528
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 9,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.747220320809971,
+     "mae": 1.5874999999999986,
+     "bias": -1.5874999999999986,
+     "p90": 2.467592592592591
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 28.49703267709815,
+     "mae": 15.643272061019037,
+     "bias": -5.978963407306732,
+     "p90": 32.817455397216
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 0,
+      "miss": 5,
+      "false": 0,
+      "brier": 0.11904761904761904
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": -1.6666666666666667,
+      "p90": 4.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": -1.6666666666666667,
+      "p90": 4.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 0,
+      "miss": 5,
+      "false": 0,
+      "brier": 0.1282051282051282
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 0,
+      "miss": 5,
+      "false": 0,
+      "brier": 0.12195121951219512
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 0,
+       "miss": 6,
+       "false": 0,
+       "brier": 0.14285714285714285
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 0,
+       "miss": 5,
+       "false": 0,
+       "brier": 0.11904761904761904
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 0,
+       "miss": 6,
+       "false": 0,
+       "brier": 0.14285714285714285
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 0,
+       "miss": 5,
+       "false": 0,
+       "brier": 0.11904761904761904
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 13,
+     "miss": 8,
+     "false": 1,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.6413626511051073,
+     "mae": 0.5235507246376827,
+     "bias": 0.112836438923398,
+     "p90": 0.9791666666666714
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 28.49703267709815,
+     "mae": 15.643272061019037,
+     "bias": -5.978963407306732,
+     "p90": 32.817455397216
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 13,
+      "miss": 8,
+      "false": 1,
+      "brier": 0.21428571428571427
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 4.654746681256314,
+      "mae": 3.0,
+      "bias": -2.3333333333333335,
+      "p90": 6.6000000000000005
+     },
+     "run": {
+      "n": 3,
+      "rmse": 4.932882862316247,
+      "mae": 3.6666666666666665,
+      "bias": -1.6666666666666667,
+      "p90": 7.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 12,
+      "miss": 6,
+      "false": 1,
+      "brier": 0.1794871794871795
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 13,
+      "miss": 7,
+      "false": 1,
+      "brier": 0.1951219512195122
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 28,
+     "miss": 14,
+     "false": 0,
+     "brier": 0.3333333333333333
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 2,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 8.082903768654761,
+     "mae": 4.666666666666667,
+     "bias": -4.666666666666667,
+     "p90": 11.200000000000001
+    },
+    "run": {
+     "n": 3,
+     "rmse": 8.082903768654761,
+     "mae": 4.666666666666667,
+     "bias": -4.666666666666667,
+     "p90": 11.200000000000001
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 2,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "local": {
+  "all": {
+   "n": 42,
+   "rmse": 1.4197963444470045,
+   "mae": 1.0523020341314673,
+   "bias": -0.6407456282130237,
+   "p90": 2.5032467794040345
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 25.13142276805622,
+   "mae": 16.628876055432816,
+   "bias": -8.109480408657962,
+   "p90": 28.418022924544413
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.1733213690007493,
+   "mae": 0.9808620985874109,
+   "bias": -0.4859574015005255,
+   "p90": 1.637417967442144
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.325436120750036,
+    "mae": 2.1896392839411303,
+    "bias": -2.1896392839411303,
+    "p90": 3.1324833243447894
+   },
+   {
+    "n": 14,
+    "rmse": 0.6016328236753525,
+    "mae": 0.5113926056930287,
+    "bias": -0.173757839291486,
+    "p90": 0.9916733244277838
+   },
+   {
+    "n": 14,
+    "rmse": 0.5271145728422574,
+    "mae": 0.4558742127602426,
+    "bias": 0.4411602385935449,
+    "p90": 0.7441840459432303
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 7,
+     "brier": 0.16666666666666666
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5545115655205337,
+     "mae": 1.4527311641457552,
+     "bias": -1.4527311641457552,
+     "p90": 2.1319722240076473
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 25.13142276805622,
+     "mae": 16.628876055432816,
+     "bias": -8.109480408657962,
+     "p90": 28.418022924544413
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.2619047619047619
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.7320508075688772,
+      "mae": 1.0,
+      "bias": 1.0,
+      "p90": 2.4000000000000004
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.7320508075688772,
+      "mae": 1.0,
+      "bias": 1.0,
+      "p90": 2.4000000000000004
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.28205128205128205
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.2682926829268293
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 7,
+       "brier": 0.2857142857142857
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 7,
+       "brier": 0.2619047619047619
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 7,
+       "brier": 0.2857142857142857
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 7,
+       "brier": 0.2619047619047619
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 17,
+     "miss": 4,
+     "false": 1,
+     "brier": 0.11904761904761904
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.5668246301813281,
+     "mae": 0.492412598597693,
+     "bias": 0.28658315687547287,
+     "p90": 0.846245943958067
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 25.13142276805622,
+     "mae": 16.628876055432816,
+     "bias": -8.109480408657962,
+     "p90": 28.418022924544413
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 17,
+      "miss": 4,
+      "false": 1,
+      "brier": 0.11904761904761904
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 2,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.3804761428476167,
+      "mae": 1.6666666666666667,
+      "bias": -1.0,
+      "p90": 3.4000000000000004
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 2.3333333333333335,
+      "bias": -0.3333333333333333,
+      "p90": 3.8
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 2,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 14,
+      "miss": 4,
+      "false": 1,
+      "brier": 0.1282051282051282
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 17,
+      "miss": 3,
+      "false": 1,
+      "brier": 0.0975609756097561
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 17,
+       "miss": 3,
+       "false": 1,
+       "brier": 0.09523809523809523
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 17,
+       "miss": 4,
+       "false": 1,
+       "brier": 0.11904761904761904
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 17,
+       "miss": 3,
+       "false": 1,
+       "brier": 0.09523809523809523
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 17,
+       "miss": 4,
+       "false": 1,
+       "brier": 0.11904761904761904
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "official_q": {
+  "all": {
+   "n": 42,
+   "rmse": 1.4197963444470045,
+   "mae": 1.0523020341314673,
+   "bias": -0.6407456282130237,
+   "p90": 2.5032467794040345
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 27.59849535570729,
+   "mae": 14.588312217321848,
+   "bias": -6.546181196645534,
+   "p90": 31.517466286951862
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.1733213690007493,
+   "mae": 0.9808620985874109,
+   "bias": -0.4859574015005255,
+   "p90": 1.637417967442144
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.325436120750036,
+    "mae": 2.1896392839411303,
+    "bias": -2.1896392839411303,
+    "p90": 3.1324833243447894
+   },
+   {
+    "n": 14,
+    "rmse": 0.6016328236753525,
+    "mae": 0.5113926056930287,
+    "bias": -0.173757839291486,
+    "p90": 0.9916733244277838
+   },
+   {
+    "n": 14,
+    "rmse": 0.5271145728422574,
+    "mae": 0.4558742127602426,
+    "bias": 0.4411602385935449,
+    "p90": 0.7441840459432303
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 9,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5545115655205337,
+     "mae": 1.4527311641457552,
+     "bias": -1.4527311641457552,
+     "p90": 2.1319722240076473
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.30952380952380953
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 1,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3333333333333333
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3170731707317073
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 13,
+     "miss": 8,
+     "false": 1,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.5668246301813281,
+     "mae": 0.492412598597693,
+     "bias": 0.28658315687547287,
+     "p90": 0.846245943958067
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 13,
+      "miss": 8,
+      "false": 1,
+      "brier": 0.21428571428571427
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 4.654746681256314,
+      "mae": 3.0,
+      "bias": -2.3333333333333335,
+      "p90": 6.6000000000000005
+     },
+     "run": {
+      "n": 3,
+      "rmse": 4.932882862316247,
+      "mae": 3.6666666666666665,
+      "bias": -1.6666666666666667,
+      "p90": 7.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 12,
+      "miss": 6,
+      "false": 1,
+      "brier": 0.1794871794871795
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 13,
+      "miss": 7,
+      "false": 1,
+      "brier": 0.1951219512195122
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "local_sqrt": {
+  "all": {
+   "n": 42,
+   "rmse": 1.446335567092354,
+   "mae": 1.0729210211857476,
+   "bias": -0.6596017473080963,
+   "p90": 2.5400488182127776
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 25.13142276805622,
+   "mae": 16.628876055432816,
+   "bias": -8.109480408657962,
+   "p90": 28.418022924544413
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.2204738138255797,
+   "mae": 1.0284497914607016,
+   "bias": -0.51301831882139,
+   "p90": 1.6986123563083895
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.369937501378425,
+    "mae": 2.231357531058315,
+    "bias": -2.231357531058315,
+    "p90": 3.1969232301929367
+   },
+   {
+    "n": 14,
+    "rmse": 0.6054347540448178,
+    "mae": 0.5176195899527691,
+    "bias": -0.20350771609912247,
+    "p90": 1.0032137917967212
+   },
+   {
+    "n": 14,
+    "rmse": 0.5408370513046984,
+    "mae": 0.46978594254615863,
+    "bias": 0.45606000523314855,
+    "p90": 0.7668693823983578
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 7,
+     "brier": 0.16666666666666666
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5744770543025934,
+     "mae": 1.4709511901476127,
+     "bias": -1.4709511901476127,
+     "p90": 2.1599767642351324
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 25.13142276805622,
+     "mae": 16.628876055432816,
+     "bias": -8.109480408657962,
+     "p90": 28.418022924544413
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.2619047619047619
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.7320508075688772,
+      "mae": 1.0,
+      "bias": 1.0,
+      "p90": 2.4000000000000004
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.7320508075688772,
+      "mae": 1.0,
+      "bias": 1.0,
+      "p90": 2.4000000000000004
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.28205128205128205
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.2682926829268293
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 7,
+       "brier": 0.2857142857142857
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 7,
+       "brier": 0.2619047619047619
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 7,
+       "brier": 0.2857142857142857
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 7,
+       "brier": 0.2619047619047619
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 17,
+     "miss": 4,
+     "false": 1,
+     "brier": 0.11904761904761904
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.573549884816761,
+     "mae": 0.5004977337352022,
+     "bias": 0.2815380666566161,
+     "p90": 0.8126561518864897
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 25.13142276805622,
+     "mae": 16.628876055432816,
+     "bias": -8.109480408657962,
+     "p90": 28.418022924544413
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 17,
+      "miss": 4,
+      "false": 1,
+      "brier": 0.11904761904761904
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 2,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.3804761428476167,
+      "mae": 1.6666666666666667,
+      "bias": -1.0,
+      "p90": 3.4000000000000004
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 2.3333333333333335,
+      "bias": -0.3333333333333333,
+      "p90": 3.8
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 2,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 14,
+      "miss": 4,
+      "false": 1,
+      "brier": 0.1282051282051282
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 17,
+      "miss": 3,
+      "false": 1,
+      "brier": 0.0975609756097561
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 17,
+       "miss": 3,
+       "false": 1,
+       "brier": 0.09523809523809523
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 17,
+       "miss": 4,
+       "false": 1,
+       "brier": 0.11904761904761904
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 17,
+       "miss": 3,
+       "false": 1,
+       "brier": 0.09523809523809523
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 17,
+       "miss": 4,
+       "false": 1,
+       "brier": 0.11904761904761904
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "local_exchange": {
+  "all": {
+   "n": 42,
+   "rmse": 1.4520644965384217,
+   "mae": 1.076985371244268,
+   "bias": -0.6637623611526468,
+   "p90": 2.5476303437462264
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 25.13142276805622,
+   "mae": 16.628876055432816,
+   "bias": -8.109480408657962,
+   "p90": 28.418022924544413
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.230734398373082,
+   "mae": 1.0379951691775287,
+   "bias": -0.5197660914763501,
+   "p90": 1.7123564892749827
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.3797641867953794,
+    "mae": 2.240472862757896,
+    "bias": -2.240472862757896,
+    "p90": 3.211577103785724
+   },
+   {
+    "n": 14,
+    "rmse": 0.6062301899039221,
+    "mae": 0.5186812858063161,
+    "bias": -0.20904640804800398,
+    "p90": 1.0052958831351713
+   },
+   {
+    "n": 14,
+    "rmse": 0.5428455382678602,
+    "mae": 0.4718019651685924,
+    "bias": 0.4582321873479595,
+    "p90": 0.7705136893037082
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 7,
+     "brier": 0.16666666666666666
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5783570227913148,
+     "mae": 1.474445698006941,
+     "bias": -1.474445698006941,
+     "p90": 2.165524236668309
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 25.13142276805622,
+     "mae": 16.628876055432816,
+     "bias": -8.109480408657962,
+     "p90": 28.418022924544413
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.2619047619047619
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.7320508075688772,
+      "mae": 1.0,
+      "bias": 1.0,
+      "p90": 2.4000000000000004
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.7320508075688772,
+      "mae": 1.0,
+      "bias": 1.0,
+      "p90": 2.4000000000000004
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.28205128205128205
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 7,
+      "brier": 0.2682926829268293
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 7,
+       "brier": 0.2857142857142857
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 7,
+       "brier": 0.2619047619047619
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 7,
+       "brier": 0.2857142857142857
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 7,
+       "brier": 0.2619047619047619
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 17,
+     "miss": 4,
+     "false": 1,
+     "brier": 0.11904761904761904
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.5745620632528317,
+     "mae": 0.5016054462580619,
+     "bias": 0.28016026356637475,
+     "p90": 0.8048089845763293
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 25.13142276805622,
+     "mae": 16.628876055432816,
+     "bias": -8.109480408657962,
+     "p90": 28.418022924544413
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 17,
+      "miss": 4,
+      "false": 1,
+      "brier": 0.11904761904761904
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 2,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.3804761428476167,
+      "mae": 1.6666666666666667,
+      "bias": -1.0,
+      "p90": 3.4000000000000004
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 2.3333333333333335,
+      "bias": -0.3333333333333333,
+      "p90": 3.8
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 2,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 14,
+      "miss": 4,
+      "false": 1,
+      "brier": 0.1282051282051282
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 17,
+      "miss": 3,
+      "false": 1,
+      "brier": 0.0975609756097561
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 17,
+       "miss": 3,
+       "false": 1,
+       "brier": 0.09523809523809523
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 17,
+       "miss": 4,
+       "false": 1,
+       "brier": 0.11904761904761904
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 17,
+       "miss": 3,
+       "false": 1,
+       "brier": 0.09523809523809523
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 17,
+       "miss": 4,
+       "false": 1,
+       "brier": 0.11904761904761904
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "local_inverse": {
+  "all": {
+   "n": 42,
+   "rmse": 1.4706386326849585,
+   "mae": 1.0922421094731587,
+   "bias": -0.6764924981540115,
+   "p90": 2.5740335689674625
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 25.13142276805622,
+   "mae": 16.628876055432816,
+   "bias": -8.109480408657962,
+   "p90": 28.418022924544413
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.2630160591173136,
+   "mae": 1.0726735926670752,
+   "bias": -0.5357671727292631,
+   "p90": 1.7526333523036102
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.4097670186354363,
+    "mae": 2.268805379586247,
+    "bias": -2.268805379586247,
+    "p90": 3.2536218145385094
+   },
+   {
+    "n": 14,
+    "rmse": 0.6108179874058971,
+    "mae": 0.523778283203532,
+    "bias": -0.23208683592580165,
+    "p90": 1.014422898797432
+   },
+   {
+    "n": 14,
+    "rmse": 0.5552101097735359,
+    "mae": 0.4841426656296977,
+    "bias": 0.471414721050014,
+    "p90": 0.794223592072876
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 7,
+     "brier": 0.16666666666666666
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5933628153209507,
+     "mae": 1.4882644248712231,
+     "bias": -1.4882644248712231,
+     "p90": 2.186262164047606
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 25.13142276805622,
+     "mae": 16.628876055432816,
+     "bias": -8.109480408657962,
+     "p90": 28.418022924544413
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 0,
+      "miss": 5,
+      "false": 7,
+      "brier": 0.2857142857142857
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": 0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": 0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 0,
+      "miss": 5,
+      "false": 7,
+      "brier": 0.3076923076923077
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 0,
+      "miss": 5,
+      "false": 7,
+      "brier": 0.2926829268292683
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 0,
+       "miss": 6,
+       "false": 7,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 0,
+       "miss": 5,
+       "false": 7,
+       "brier": 0.2857142857142857
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 0,
+       "miss": 6,
+       "false": 7,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 0,
+       "miss": 5,
+       "false": 7,
+       "brier": 0.2857142857142857
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 17,
+     "miss": 4,
+     "false": 1,
+     "brier": 0.11904761904761904
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.5818658359759525,
+     "mae": 0.5089538647811636,
+     "bias": 0.27745338360398364,
+     "p90": 0.805359629906718
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 25.13142276805622,
+     "mae": 16.628876055432816,
+     "bias": -8.109480408657962,
+     "p90": 28.418022924544413
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 17,
+      "miss": 4,
+      "false": 1,
+      "brier": 0.11904761904761904
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 2,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.3804761428476167,
+      "mae": 1.6666666666666667,
+      "bias": -1.0,
+      "p90": 3.4000000000000004
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 2.3333333333333335,
+      "bias": -0.3333333333333333,
+      "p90": 3.8
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 2,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 14,
+      "miss": 4,
+      "false": 1,
+      "brier": 0.1282051282051282
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 17,
+      "miss": 3,
+      "false": 1,
+      "brier": 0.0975609756097561
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 17,
+       "miss": 3,
+       "false": 1,
+       "brier": 0.09523809523809523
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 17,
+       "miss": 4,
+       "false": 1,
+       "brier": 0.11904761904761904
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 17,
+       "miss": 3,
+       "false": 1,
+       "brier": 0.09523809523809523
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 17,
+       "miss": 4,
+       "false": 1,
+       "brier": 0.11904761904761904
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 37,
+     "miss": 5,
+     "false": 0,
+     "brier": 0.11904761904761904
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.886751345948129,
+     "mae": 1.6666666666666667,
+     "bias": -1.6666666666666667,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.886751345948129,
+     "mae": 1.6666666666666667,
+     "bias": -1.6666666666666667,
+     "p90": 4.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "official_sqrt": {
+  "all": {
+   "n": 42,
+   "rmse": 1.419275172865664,
+   "mae": 1.0475579035384295,
+   "bias": -0.6497255073099141,
+   "p90": 2.5059163387560153
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 27.59849535570729,
+   "mae": 14.588312217321848,
+   "bias": -6.546181196645534,
+   "p90": 31.517466286951862
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.1716600345178483,
+   "mae": 0.9773643055903278,
+   "bias": -0.4960080742632063,
+   "p90": 1.6363378350941304
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.3282726089946406,
+    "mae": 2.192471960334953,
+    "bias": -2.192471960334953,
+    "p90": 3.1361230168628333
+   },
+   {
+    "n": 14,
+    "rmse": 0.6017672988784022,
+    "mae": 0.5119273327721974,
+    "bias": -0.1772844285038919,
+    "p90": 0.9927339784637108
+   },
+   {
+    "n": 14,
+    "rmse": 0.5099498261049431,
+    "mae": 0.4382744175081376,
+    "bias": 0.42057986690910276,
+    "p90": 0.7234641316928926
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 9,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5565486040249945,
+     "mae": 1.4548044114252767,
+     "bias": -1.4548044114252767,
+     "p90": 2.1343654492019226
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.30952380952380953
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 1,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3333333333333333
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3170731707317073
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 13,
+     "miss": 8,
+     "false": 1,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.556741507792759,
+     "mae": 0.48152635234414526,
+     "bias": 0.2720487176451488,
+     "p90": 0.8255645029952667
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 13,
+      "miss": 8,
+      "false": 1,
+      "brier": 0.21428571428571427
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 4.654746681256314,
+      "mae": 3.0,
+      "bias": -2.3333333333333335,
+      "p90": 6.6000000000000005
+     },
+     "run": {
+      "n": 3,
+      "rmse": 4.932882862316247,
+      "mae": 3.6666666666666665,
+      "bias": -1.6666666666666667,
+      "p90": 7.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 12,
+      "miss": 6,
+      "false": 1,
+      "brier": 0.1794871794871795
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 13,
+      "miss": 7,
+      "false": 1,
+      "brier": 0.1951219512195122
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "official_exchange": {
+  "all": {
+   "n": 42,
+   "rmse": 1.4191700748798637,
+   "mae": 1.0466816139171558,
+   "bias": -0.6513234277477571,
+   "p90": 2.5063626061591506
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 27.59849535570729,
+   "mae": 14.588312217321848,
+   "bias": -6.546181196645534,
+   "p90": 31.517466286951862
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.1713387768380898,
+   "mae": 0.9766869008460913,
+   "bias": -0.49778731215579697,
+   "p90": 1.6361028454876612
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.328747968816354,
+    "mae": 2.192946375717928,
+    "bias": -2.192946375717928,
+    "p90": 3.1367340398556123
+   },
+   {
+    "n": 14,
+    "rmse": 0.6017903172938887,
+    "mae": 0.5120147524809838,
+    "bias": -0.177872776223878,
+    "p90": 0.9929087691545386
+   },
+   {
+    "n": 14,
+    "rmse": 0.5068652839252055,
+    "mae": 0.43508371355255526,
+    "bias": 0.4168488686985347,
+    "p90": 0.719708036823328
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 9,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.556888503666986,
+     "mae": 1.455150205502609,
+     "bias": -1.455150205502609,
+     "p90": 2.1347650547578274
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.30952380952380953
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 1,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3333333333333333
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3170731707317073
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 13,
+     "miss": 8,
+     "false": 1,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.5549500940821992,
+     "mae": 0.47955472416994094,
+     "bias": 0.269439413778556,
+     "p90": 0.8218150157404622
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 13,
+      "miss": 8,
+      "false": 1,
+      "brier": 0.21428571428571427
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 4.654746681256314,
+      "mae": 3.0,
+      "bias": -2.3333333333333335,
+      "p90": 6.6000000000000005
+     },
+     "run": {
+      "n": 3,
+      "rmse": 4.932882862316247,
+      "mae": 3.6666666666666665,
+      "bias": -1.6666666666666667,
+      "p90": 7.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 12,
+      "miss": 6,
+      "false": 1,
+      "brier": 0.1794871794871795
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 13,
+      "miss": 7,
+      "false": 1,
+      "brier": 0.1951219512195122
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "official_inverse": {
+  "all": {
+   "n": 42,
+   "rmse": 1.4189087296029397,
+   "mae": 1.0429867168623954,
+   "bias": -0.6584850622529398,
+   "p90": 2.5085710931922645
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 27.59849535570729,
+   "mae": 14.588312217321848,
+   "bias": -6.546181196645534,
+   "p90": 31.517466286951862
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.1702335034696887,
+   "mae": 0.9740493358538901,
+   "bias": -0.5058284982660588,
+   "p90": 1.6353596947788915
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.331091542251909,
+    "mae": 2.1952874018503876,
+    "bias": -2.1952874018503876,
+    "p90": 3.139738054818972
+   },
+   {
+    "n": 14,
+    "rmse": 0.6019295529917085,
+    "mae": 0.5124624982015649,
+    "bias": -0.1807935095968331,
+    "p90": 0.9937931066436682
+   },
+   {
+    "n": 14,
+    "rmse": 0.49355747761238683,
+    "mae": 0.42121025053523453,
+    "bias": 0.40062572468840124,
+    "p90": 0.7033743323340055
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 9,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.558575619547175,
+     "mae": 1.4568675250965988,
+     "bias": -1.4568675250965988,
+     "p90": 2.1367462108834103
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.30952380952380953
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 1,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3333333333333333
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3170731707317073
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 13,
+     "miss": 8,
+     "false": 1,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.5472521343583482,
+     "mae": 0.4709679463599629,
+     "bias": 0.25791136741141835,
+     "p90": 0.805512665382782
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 13,
+      "miss": 8,
+      "false": 1,
+      "brier": 0.21428571428571427
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 4.654746681256314,
+      "mae": 3.0,
+      "bias": -2.3333333333333335,
+      "p90": 6.6000000000000005
+     },
+     "run": {
+      "n": 3,
+      "rmse": 4.932882862316247,
+      "mae": 3.6666666666666665,
+      "bias": -1.6666666666666667,
+      "p90": 7.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 12,
+      "miss": 6,
+      "false": 1,
+      "brier": 0.1794871794871795
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 13,
+      "miss": 7,
+      "false": 1,
+      "brier": 0.1951219512195122
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "traces_sqrt": {
+  "all": {
+   "n": 42,
+   "rmse": 1.419275172553385,
+   "mae": 1.047557903379134,
+   "bias": -0.6497255070921016,
+   "p90": 2.5059163387375234
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 27.59849535570729,
+   "mae": 14.588312217321848,
+   "bias": -6.546181196645534,
+   "p90": 31.517466286951862
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.1716600325449675,
+   "mae": 0.9773643043484009,
+   "bias": -0.49600807302126054,
+   "p90": 1.6363378321206767
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.3282726084059764,
+    "mae": 2.1924719597735938,
+    "bias": -2.1924719597735938,
+    "p90": 3.136123015849221
+   },
+   {
+    "n": 14,
+    "rmse": 0.6017672989450269,
+    "mae": 0.5119273328539838,
+    "bias": -0.17728442841355196,
+    "p90": 0.992733978475656
+   },
+   {
+    "n": 14,
+    "rmse": 0.5099498261066083,
+    "mae": 0.43827441750982465,
+    "bias": 0.42057986691084054,
+    "p90": 0.7234641316928986
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 9,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5565486040200887,
+     "mae": 1.4548044114204217,
+     "bias": -1.4548044114204217,
+     "p90": 2.134365449194866
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.30952380952380953
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 1,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3333333333333333
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3170731707317073
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 13,
+     "miss": 8,
+     "false": 1,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.5567415078433754,
+     "mae": 0.4815263524012651,
+     "bias": 0.2720487177050293,
+     "p90": 0.8255645029961407
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 13,
+      "miss": 8,
+      "false": 1,
+      "brier": 0.21428571428571427
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 4.654746681256314,
+      "mae": 3.0,
+      "bias": -2.3333333333333335,
+      "p90": 6.6000000000000005
+     },
+     "run": {
+      "n": 3,
+      "rmse": 4.932882862316247,
+      "mae": 3.6666666666666665,
+      "bias": -1.6666666666666667,
+      "p90": 7.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 12,
+      "miss": 6,
+      "false": 1,
+      "brier": 0.1794871794871795
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 13,
+      "miss": 7,
+      "false": 1,
+      "brier": 0.1951219512195122
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "traces_exchange": {
+  "all": {
+   "n": 42,
+   "rmse": 1.4191700746322438,
+   "mae": 1.046681613790808,
+   "bias": -0.6513234275751965,
+   "p90": 2.5063626061445627
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 27.59849535570729,
+   "mae": 14.588312217321848,
+   "bias": -6.546181196645534,
+   "p90": 31.517466286951862
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.1713387752720328,
+   "mae": 0.9766868998608634,
+   "bias": -0.49778731117055247,
+   "p90": 1.6361028431288005
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.3287479683497803,
+    "mae": 2.192946375272944,
+    "bias": -2.192946375272944,
+    "p90": 3.136734039052751
+   },
+   {
+    "n": 14,
+    "rmse": 0.6017903173463569,
+    "mae": 0.5120147525454944,
+    "bias": -0.1778727761526532,
+    "p90": 0.9929087691640147
+   },
+   {
+    "n": 14,
+    "rmse": 0.5068652839266149,
+    "mae": 0.43508371355398523,
+    "bias": 0.4168488687000078,
+    "p90": 0.719708036823338
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 9,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5568885036631188,
+     "mae": 1.4551502054987822,
+     "bias": -1.4551502054987822,
+     "p90": 2.1347650547522647
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.30952380952380953
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 1,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3333333333333333
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3170731707317073
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 13,
+     "miss": 8,
+     "false": 1,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.5549500941222348,
+     "mae": 0.47955472421504974,
+     "bias": 0.2694394138258438,
+     "p90": 0.8218150157412047
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 13,
+      "miss": 8,
+      "false": 1,
+      "brier": 0.21428571428571427
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 4.654746681256314,
+      "mae": 3.0,
+      "bias": -2.3333333333333335,
+      "p90": 6.6000000000000005
+     },
+     "run": {
+      "n": 3,
+      "rmse": 4.932882862316247,
+      "mae": 3.6666666666666665,
+      "bias": -1.6666666666666667,
+      "p90": 7.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 12,
+      "miss": 6,
+      "false": 1,
+      "brier": 0.1794871794871795
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 13,
+      "miss": 7,
+      "false": 1,
+      "brier": 0.1951219512195122
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ },
+ "traces_inverse": {
+  "all": {
+   "n": 42,
+   "rmse": 1.418908728774358,
+   "mae": 1.042986716440745,
+   "bias": -0.658485061676165,
+   "p90": 2.5085710931432468
+  },
+  "flow": {
+   "n": 42,
+   "rmse": 27.59849535570729,
+   "mae": 14.588312217321848,
+   "bias": -6.546181196645534,
+   "p90": 31.517466286951862
+  },
+  "day14": {
+   "n": 3,
+   "rmse": 1.170233498231072,
+   "mae": 0.9740493325667477,
+   "bias": -0.5058284949788691,
+   "p90": 1.6353596869087383
+  },
+  "issues": [
+   {
+    "n": 14,
+    "rmse": 2.3310915406928405,
+    "mae": 2.195287400364181,
+    "bias": -2.195287400364181,
+    "p90": 3.1397380521347107
+   },
+   {
+    "n": 14,
+    "rmse": 0.6019295531664438,
+    "mae": 0.5124624984184573,
+    "bias": -0.1807935093572084,
+    "p90": 0.9937931066752728
+   },
+   {
+    "n": 14,
+    "rmse": 0.4935574776166579,
+    "mae": 0.4212102505395962,
+    "bias": 0.4006257246928944,
+    "p90": 0.7033743323340268
+   }
+  ],
+  "both": {
+   "low": {
+    "cut": 81.17496023040002,
+    "flow_event": {
+     "n": 42,
+     "observed": 5,
+     "hit": 5,
+     "miss": 0,
+     "false": 9,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 5,
+     "rmse": 1.5585756195341474,
+     "mae": 1.4568675250837075,
+     "bias": -1.4568675250837075,
+     "p90": 2.136746210864677
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.30952380952380953
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 1,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 2.886751345948129,
+      "mae": 1.6666666666666667,
+      "bias": 1.6666666666666667,
+      "p90": 4.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 1,
+      "hit": 1,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3333333333333333
+     },
+     "far": {
+      "n": 41,
+      "observed": 5,
+      "hit": 1,
+      "miss": 4,
+      "false": 9,
+      "brier": 0.3170731707317073
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      },
+      {
+       "n": 42,
+       "observed": 6,
+       "hit": 1,
+       "miss": 5,
+       "false": 9,
+       "brier": 0.3333333333333333
+      },
+      {
+       "n": 42,
+       "observed": 5,
+       "hit": 1,
+       "miss": 4,
+       "false": 9,
+       "brier": 0.30952380952380953
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   },
+   "high": {
+    "cut": 109.003931152992,
+    "flow_event": {
+     "n": 42,
+     "observed": 21,
+     "hit": 13,
+     "miss": 8,
+     "false": 1,
+     "brier": 0.21428571428571427
+    },
+    "temperature_rmse_when_observed": {
+     "n": 21,
+     "rmse": 0.54725213449337,
+     "mae": 0.47096794651138163,
+     "bias": 0.2579113675701597,
+     "p90": 0.8055126653850344
+    },
+    "flow_rmse": {
+     "n": 42,
+     "rmse": 27.59849535570729,
+     "mae": 14.588312217321848,
+     "bias": -6.546181196645534,
+     "p90": 31.517466286951862
+    },
+    "warm": {
+     "daily": {
+      "n": 42,
+      "observed": 21,
+      "hit": 13,
+      "miss": 8,
+      "false": 1,
+      "brier": 0.21428571428571427
+     },
+     "day14": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 4.654746681256314,
+      "mae": 3.0,
+      "bias": -2.3333333333333335,
+      "p90": 6.6000000000000005
+     },
+     "run": {
+      "n": 3,
+      "rmse": 4.932882862316247,
+      "mae": 3.6666666666666665,
+      "bias": -1.6666666666666667,
+      "p90": 7.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 2,
+      "hit": 1,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.3333333333333333
+     },
+     "clean": {
+      "n": 39,
+      "observed": 18,
+      "hit": 12,
+      "miss": 6,
+      "false": 1,
+      "brier": 0.1794871794871795
+     },
+     "far": {
+      "n": 41,
+      "observed": 20,
+      "hit": 13,
+      "miss": 7,
+      "false": 1,
+      "brier": 0.1951219512195122
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      },
+      {
+       "n": 42,
+       "observed": 20,
+       "hit": 13,
+       "miss": 7,
+       "false": 1,
+       "brier": 0.19047619047619047
+      },
+      {
+       "n": 42,
+       "observed": 21,
+       "hit": 13,
+       "miss": 8,
+       "false": 1,
+       "brier": 0.21428571428571427
+      }
+     ]
+    },
+    "hot": {
+     "daily": {
+      "n": 42,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.047619047619047616
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "run": {
+      "n": 3,
+      "rmse": 1.1547005383792515,
+      "mae": 0.6666666666666666,
+      "bias": -0.6666666666666666,
+      "p90": 1.6
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 2,
+      "hit": 0,
+      "miss": 2,
+      "false": 0,
+      "brier": 0.05128205128205128
+     },
+     "far": {
+      "n": 40,
+      "observed": 1,
+      "hit": 0,
+      "miss": 1,
+      "false": 0,
+      "brier": 0.025
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 1,
+       "hit": 0,
+       "miss": 1,
+       "false": 0,
+       "brier": 0.023809523809523808
+      },
+      {
+       "n": 42,
+       "observed": 2,
+       "hit": 0,
+       "miss": 2,
+       "false": 0,
+       "brier": 0.047619047619047616
+      }
+     ]
+    },
+    "cold": {
+     "daily": {
+      "n": 42,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "day14": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "duration": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "run": {
+      "n": 3,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "bias": 0.0,
+      "p90": 0.0
+     },
+     "three_days": {
+      "n": 3,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "clean": {
+      "n": 39,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "far": {
+      "n": 41,
+      "observed": 0,
+      "hit": 0,
+      "miss": 0,
+      "false": 0,
+      "brier": 0.0
+     },
+     "stress": [
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      },
+      {
+       "n": 42,
+       "observed": 0,
+       "hit": 0,
+       "miss": 0,
+       "false": 0,
+       "brier": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "temperature": {
+   "warm": {
+    "daily": {
+     "n": 42,
+     "observed": 42,
+     "hit": 38,
+     "miss": 4,
+     "false": 0,
+     "brier": 0.09523809523809523
+    },
+    "day14": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.309401076758503,
+     "mae": 1.3333333333333333,
+     "bias": -1.3333333333333333,
+     "p90": 3.2
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 3,
+     "hit": 3,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   },
+   "hot": {
+    "daily": {
+     "n": 42,
+     "observed": 8,
+     "hit": 0,
+     "miss": 8,
+     "false": 0,
+     "brier": 0.19047619047619047
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 3.265986323710904,
+     "mae": 2.6666666666666665,
+     "bias": -2.6666666666666665,
+     "p90": 4.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 2.581988897471611,
+     "mae": 2.0,
+     "bias": -2.0,
+     "p90": 3.6
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 1,
+     "hit": 0,
+     "miss": 1,
+     "false": 0,
+     "brier": 0.3333333333333333
+    }
+   },
+   "cold": {
+    "daily": {
+     "n": 42,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "day14": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    },
+    "duration": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "run": {
+     "n": 3,
+     "rmse": 0.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "p90": 0.0
+    },
+    "three_days": {
+     "n": 3,
+     "observed": 0,
+     "hit": 0,
+     "miss": 0,
+     "false": 0,
+     "brier": 0.0
+    }
+   }
+  }
+ }
+}

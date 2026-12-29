@@ -1,0 +1,15 @@
+# Independent geography and temporal separation
+
+Six fixed station windows are new to this study. The five direct references with stable, large differences after the earlier 100 m coordinate stress test and no original imagery are Bend Bridge 11377100, Colusa 11389500, Freeport 11447650, Fair Oaks 11446500 and Ripon 11303000. The sixth, Keswick 11370500, has the largest remaining in-extent direct displacement among stations outside the earlier image panel. The old field survey years remain development evidence. Preserve the earlier [path calculation and tests](../bay_river_axis_20261229/design.md).
+
+## Acquisition and comparison
+
+Fix the square bounds around the union of the original and projected neighborhoods before any photograph is requested. Use the 10 m label spacing, 400 m scoring distance and 150 m endpoint buffers. Extend the image at least 299 m on every side of the resulting box. Resample each export to 950 square pixels and retain all original survey identities. Use the same 2020 service and footprint index as the earlier study. Record 2022 primary image names as acquisition-date clues. Respect a cumulative 65,000,000 byte response limit.
+
+Hash the numerical procedures before collecting these images. Collect 2020 only, calculate all alternative paths with the original implementation and hash those fits before requesting 2022. The center-seeking alternative remains the chosen method regardless of the other results. Apply all original criteria for 5, 15 and 30 m support, median and 90th percentile distance, individual losses and endpoint and path integrity. A tie does not pass the strict improvement requirement. Check both six equally weighted windows and three equally weighted river groups, averaging windows within a river. Report both resampling intervals from 4,000 paired draws with seed 271229 and the effects of dropping each geographic unit.
+
+## Physical checks
+
+Use the same local 20 m tangent half-span, 256 m transect half-width and original 1 m measurements. Interpolate the path over the original distance labels. Preserve unsupported offsets and inspect both the registered and projected origins. For a contemporaneous width comparison require the field survey to lie within the calendar tolerance of every plausible image date. Use local Pacific time for survey dates, keeping original UTC times for earlier and later fit cutoffs.
+
+The hydraulic comparison uses the earlier single-channel law through 2022 and the registered partial, fixed-area and full area responses at known discharge. Predict from the 2020 mask and prior measurement-location probabilities only. Carry sites outside support unchanged. Distinguish effects restricted to the six windows from effects across the entire field network. Resample paired stations and separately whole visits within stations, with 4,000 draws and seed 281229 plus the score year. For timing sensitivity preserve all measured local velocities, also using the earlier fitted, kinematic and long-wave calculations, resampling whole visits with seed 281230. These estimates do not establish travel time or validate an issued forecast.

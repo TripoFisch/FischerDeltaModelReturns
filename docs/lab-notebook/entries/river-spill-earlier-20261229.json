@@ -1,0 +1,188 @@
+{
+  "id": "river-spill-earlier-20261229",
+  "title": "Which pulse and bypass methods still work on the earlier winter?",
+  "date": "2026-12-29",
+  "phase": "River ensemble and spill",
+  "status": "completed",
+  "summary": "An earlier winter confirmed a large gain over direct NOAA for two-week flow. The shorter comparison was level.",
+  "question": "Does the jointly frozen option improve the previous route and direct NOAA across another wet winter?",
+  "method": [
+    "Freeze one 14-day candidate by minimax pooled error ratio against direct NOAA across the two 2024 windows, then compare all alternatives in January and February 2023 using CDEC gauges and the same NOAA source, masks and lead times. Include matched nine-day deterministic and 14-day ensemble checks, persistence, every issue and leave-one-issue-out effects."
+  ],
+  "measured": [
+    "Require lower matched hourly RMSE and mean absolute error than direct NOAA and the prior Bend cascade at both sites in both development periods and the reverse check. Require no loss in individual pulse timing, no increase in high-flow misses or false alarms and no loss at day 14 for ensemble guidance. For an uncertainty claim require lower continuous ranked probability score and threshold Brier score, and at least as close to 80% empirical coverage as direct NOAA. No chronological breach, negative flow or unaccounted volume. These tests alone cannot authorize production."
+  ],
+  "results": [
+    "All eight weekly 2023 launches were available. Combined hourly 14-day RMSE was 130.92 m³/s with separate-trace routing, 164.88 direct and 317.04 held. Day 14 alone improved from 257.00 to 195.66.",
+    "The pooled gain over direct NOAA remained above 11.9 m³/s when omitting each issue. In the nine-day deterministic test the route scored 100.51 against 100.39 direct."
+  ],
+  "limitations": [
+    "Offline Sacramento River comparisons at Colusa and below Wilkins Slough. Retain 2024 winter and fall as development. Lock the numerical alternatives, forecasts, score definitions and candidate before opening the CDEC-only January and February 2023 reverse check. These are previously studied forecast calendars. No continuous USGS data or protected 2025 observations. Only archived guidance with a documented nominal cycle, valid timestamps and an early source modification proxy is eligible. Original operational delivery and rating revisions are uncertain. No production change.",
+    "The numerical tests are isolated research only. No production change. Forecasts share NOAA guidance. A single storm may be counted by several launches."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the earlier tributary-rain and tributary-route input archives. Follow the offline instructions, then run python -B verify_spill.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Previously measured channel geometry and a pre-existing response to winter flow transferred without re-estimating the parameters on this calendar.",
+  "prediction": "This is a reverse-time check in an earlier studied period. Shared weather, missed high water and timing losses block any broad superiority claim.",
+  "decision": "Retain research status and pursue independent storm sequences and better intervals.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_river_spill_20261229/earlier-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Sacramento travel trials",
+      "path": "tools/validation/bay_river_pulse_20261229/README.md"
+    },
+    {
+      "label": "Earlier station crosswalk",
+      "path": "tools/validation/bay_tributary_route_20261229/methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/scores-early-hefs.json",
+      "label": "scores-early-hefs.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/scores-early-det.json",
+      "label": "scores-early-det.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/scores-late-hefs.json",
+      "label": "scores-late-hefs.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/scores-late-det.json",
+      "label": "scores-late-det.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/scores-reverse-hefs.json",
+      "label": "scores-reverse-hefs.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/scores-reverse-det.json",
+      "label": "scores-reverse-det.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/hx_sources.py",
+      "label": "hx_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/hx_lock.py",
+      "label": "hx_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/hx_issue.py",
+      "label": "hx_issue.py"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/hx_eval.py",
+      "label": "hx_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/hx_model.py",
+      "label": "hx_model.py"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/hx_scores.py",
+      "label": "hx_scores.py"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/hx_self.py",
+      "label": "hx_self.py"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/hx_tables.py",
+      "label": "hx_tables.py"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/stations.json",
+      "label": "stations.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/selection.json",
+      "label": "selection.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/comparison.md",
+      "label": "comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/audit-early.json",
+      "label": "audit-early.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/audit-late.json",
+      "label": "audit-late.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/audit-reverse.json",
+      "label": "audit-reverse.json"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_river_spill_20261229/verify_spill.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

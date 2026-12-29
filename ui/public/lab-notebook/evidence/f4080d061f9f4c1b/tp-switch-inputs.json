@@ -1,0 +1,194 @@
+{
+ "aug19": {
+  "rules": [
+   [
+    "dicu_div_151_off",
+    "SET ext_flow(name=dicu_div_151) TO 0.0",
+    "chan_stage(channel=185, dist=0) <= 2.0"
+   ],
+   [
+    "dicu_div_151_on",
+    "SET ext_flow(name=dicu_div_151) TO -1*ts(name=dicu_div_151_flow)",
+    "chan_stage(channel=185, dist=0) >2.2"
+   ],
+   [
+    "dicu_div_152_off",
+    "SET ext_flow(name=dicu_div_152) TO 0.0",
+    "chan_stage(channel=185, dist=0) <= 2.0"
+   ],
+   [
+    "dicu_div_152_on",
+    "SET ext_flow(name=dicu_div_152) TO -1*ts(name=dicu_div_152_flow)",
+    "chan_stage(channel=185, dist=0) >2.2"
+   ],
+   [
+    "dicu_seep_151_off",
+    "SET ext_flow(name=dicu_seep_151) TO 0.0",
+    "chan_stage(channel=185, dist=0) <= 2.0"
+   ],
+   [
+    "dicu_seep_151_on",
+    "SET ext_flow(name=dicu_seep_151) TO -1*ts(name=dicu_seep_151_flow)",
+    "chan_stage(channel=185, dist=0) >2.2"
+   ],
+   [
+    "dicu_seep_152_off",
+    "SET ext_flow(name=dicu_seep_152) TO 0.0",
+    "chan_stage(channel=185, dist=0) <= 2.0"
+   ],
+   [
+    "dicu_seep_152_on",
+    "SET ext_flow(name=dicu_seep_152) TO -1*ts(name=dicu_seep_152_flow)",
+    "chan_stage(channel=185, dist=0) >2.2"
+   ],
+   [
+    "tom_paine_sl_pipe_op",
+    "SET gate_op(gate=tom_paine_sl,device=pipes,direction=from_node) TO ts(name=tom_paine_pipeop)",
+    "TRUE"
+   ]
+  ],
+  "gates": [
+   {
+    "name": "tom_paine_sl",
+    "reservoir": false,
+    "obj": "194",
+    "node": 149,
+    "devices": [
+     {
+      "name": "pipes",
+      "pipe": true,
+      "count": 6.0,
+      "width": 1.88,
+      "elev": -1.161,
+      "height": 0.0,
+      "cf_to": 0.6,
+      "cf_from": 0.6,
+      "op": [
+       0.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "forcing": [
+   [
+    "dicu_div_151_flow",
+    "last"
+   ],
+   [
+    "dicu_div_152_flow",
+    "last"
+   ],
+   [
+    "dicu_seep_151_flow",
+    "last"
+   ],
+   [
+    "dicu_seep_152_flow",
+    "last"
+   ],
+   [
+    "tom_paine_pipeop",
+    "last"
+   ]
+  ],
+  "source": "52bcd690f6da336b8dd16200f39612389a8e9441e6dcfd333dea387e080d8214"
+ },
+ "nov19": {
+  "rules": [
+   [
+    "dicu_div_151_off",
+    "SET ext_flow(name=dicu_div_151) TO 0.0",
+    "chan_stage(channel=185, dist=0) <= 2.0"
+   ],
+   [
+    "dicu_div_151_on",
+    "SET ext_flow(name=dicu_div_151) TO -1*ts(name=dicu_div_151_flow)",
+    "chan_stage(channel=185, dist=0) >2.2"
+   ],
+   [
+    "dicu_div_152_off",
+    "SET ext_flow(name=dicu_div_152) TO 0.0",
+    "chan_stage(channel=185, dist=0) <= 2.0"
+   ],
+   [
+    "dicu_div_152_on",
+    "SET ext_flow(name=dicu_div_152) TO -1*ts(name=dicu_div_152_flow)",
+    "chan_stage(channel=185, dist=0) >2.2"
+   ],
+   [
+    "dicu_seep_151_off",
+    "SET ext_flow(name=dicu_seep_151) TO 0.0",
+    "chan_stage(channel=185, dist=0) <= 2.0"
+   ],
+   [
+    "dicu_seep_151_on",
+    "SET ext_flow(name=dicu_seep_151) TO -1*ts(name=dicu_seep_151_flow)",
+    "chan_stage(channel=185, dist=0) >2.2"
+   ],
+   [
+    "dicu_seep_152_off",
+    "SET ext_flow(name=dicu_seep_152) TO 0.0",
+    "chan_stage(channel=185, dist=0) <= 2.0"
+   ],
+   [
+    "dicu_seep_152_on",
+    "SET ext_flow(name=dicu_seep_152) TO -1*ts(name=dicu_seep_152_flow)",
+    "chan_stage(channel=185, dist=0) >2.2"
+   ],
+   [
+    "tom_paine_sl_pipe_op",
+    "SET gate_op(gate=tom_paine_sl,device=pipes,direction=from_node) TO ts(name=tom_paine_pipeop)",
+    "TRUE"
+   ]
+  ],
+  "gates": [
+   {
+    "name": "tom_paine_sl",
+    "reservoir": false,
+    "obj": "194",
+    "node": 149,
+    "devices": [
+     {
+      "name": "pipes",
+      "pipe": true,
+      "count": 6.0,
+      "width": 1.88,
+      "elev": -1.161,
+      "height": 0.0,
+      "cf_to": 0.6,
+      "cf_from": 0.6,
+      "op": [
+       0.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  ],
+  "forcing": [
+   [
+    "dicu_div_151_flow",
+    "last"
+   ],
+   [
+    "dicu_div_152_flow",
+    "last"
+   ],
+   [
+    "dicu_seep_151_flow",
+    "last"
+   ],
+   [
+    "dicu_seep_152_flow",
+    "last"
+   ],
+   [
+    "tom_paine_pipeop",
+    "last"
+   ]
+  ],
+  "source": "78c681ee951ea398a52c0d51974a0e0352a4b97874d0c0b6a090b3c0d4c5cee3"
+ }
+}

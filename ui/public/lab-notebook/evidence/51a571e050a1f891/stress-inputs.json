@@ -1,0 +1,527 @@
+{
+ "steps": {
+  "2022": {
+   "first": 1640995200,
+   "last": 1672268400,
+   "terms": {
+    "normal": [
+     "M2"
+    ],
+    "amplitude": [
+     "M2"
+    ],
+    "ellipse": [
+     "M2"
+    ],
+    "compound": [
+     "M2",
+     "N2",
+     "S2",
+     "K2",
+     "K1",
+     "O1",
+     "P1",
+     "Q1"
+    ]
+   },
+   "references": {
+    "parts": "dcc12245256d2472d479d63c6d85e9041711629c205d603648f64b557df83151",
+    "light": "23bf438ebb779941020becd823bdfc987def5ef554da27c05a8a774ec22fe00f",
+    "heavy": "45e66806f7362c58d158d2da406e0dbb3cfb611c2b3d72385c81a3fef4a9ca5d",
+    "fine": "72af5493009948ceb59001f9990fb9ed9b5937a84c570bd1349cb9117e7a50e3"
+   }
+  },
+  "2020": {
+   "first": 1577836800,
+   "last": 1609110000,
+   "terms": {
+    "normal": [
+     "M2"
+    ],
+    "amplitude": [
+     "M2"
+    ],
+    "ellipse": [
+     "M2"
+    ],
+    "compound": [
+     "M2",
+     "N2",
+     "S2",
+     "K2",
+     "K1",
+     "O1",
+     "P1",
+     "Q1"
+    ]
+   },
+   "references": {
+    "parts": "c1e91879d4c8f1b2a4599982608c438a36411b7b1c263a593afcf0398419d4c2",
+    "light": "2d8876ef4ca68bcebd02564cade37b853337aa8d7de956a10322582ccae893cf",
+    "heavy": "7aea767b8a7cc34fa2331b526fc0c515ea5692618250bce1bde55a9d647c4989",
+    "fine": "5d6416a6f60f780be77f78c908632bdb0a2f4dbf994a9891395a0aeaf80ee0fe"
+   }
+  }
+ },
+ "analytic": {
+  "cases": [
+   "normal",
+   "circular",
+   "aligned",
+   "closed"
+  ],
+  "expected": [
+   0.8488263631567752,
+   1.0,
+   1.2004217548761416,
+   0.0
+  ],
+  "computed": [
+   0.8488263631567754,
+   1.0,
+   1.2004217548761418,
+   0.0
+  ],
+  "amplitude_approximation": [
+   0.8488263631567752,
+   1.2004217548761416,
+   1.2004217548761416,
+   0.8488263631567752
+  ],
+  "max_power_error": 0.0
+ },
+ "geometry": {
+  "parts": {
+   "patches": 4067,
+   "interfaces": 7121,
+   "sf": 1685,
+   "checksum": "742deef02fb87fbe01ef0a4459e84baf689718ee7452f740541dda03c8ab0800",
+   "stations": {
+    "9414290": {
+     "place": "San Francisco",
+     "lon": -122.46589,
+     "lat": 37.806305,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.46619486222151,
+      37.806046372014585
+     ],
+     "offset_m": 39.28921022799829,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      810,
+      216
+     ],
+     "patch": 1685,
+     "depth_m": 1.4689999999999999
+    },
+    "9414750": {
+     "place": "Alameda",
+     "lon": -122.30026,
+     "lat": 37.771954,
+     "wet_at_probe": false,
+     "nearest": [
+      -122.3002111602997,
+      37.77164873543087
+     ],
+     "offset_m": 34.142053812735895,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": false,
+     "pixel": [
+      748,
+      460
+     ],
+     "patch": 1555,
+     "depth_m": 11.5705625
+    },
+    "9414863": {
+     "place": "Richmond",
+     "lon": -122.4,
+     "lat": 37.9283,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.39976959908785,
+      37.92848345039805
+     ],
+     "offset_m": 28.711167240771974,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1037,
+      312
+     ],
+     "patch": 2305,
+     "depth_m": 2.5705625
+    },
+    "9414523": {
+     "place": "Redwood City",
+     "lon": -122.21191,
+     "lat": 37.506813,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.21172599462513,
+      37.50664171031508
+     ],
+     "offset_m": 25.01360678398819,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      259,
+      594
+     ],
+     "patch": 181,
+     "depth_m": 8.0705625
+    },
+    "9415102": {
+     "place": "Martinez-Amorco Pier",
+     "lon": -122.1252,
+     "lat": 38.0346,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.12542746923695,
+      38.03437560545769
+     ],
+     "offset_m": 31.913831426956992,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1236,
+      712
+     ],
+     "patch": 2747,
+     "depth_m": 9.172125
+    },
+    "9415144": {
+     "place": "Port Chicago",
+     "lon": -122.0395,
+     "lat": 38.056,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.03968538422046,
+      38.05587729583534
+     ],
+     "offset_m": 21.211890952976667,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1277,
+      837
+     ],
+     "patch": 3002,
+     "depth_m": 1.9689999999999999
+    },
+    "s06010": {
+     "place": "Martinez-AMORCO Pier",
+     "lon": -122.12525177001953,
+     "lat": 38.034629821777344,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.12542746923695,
+      38.03437560545769
+     ],
+     "offset_m": 32.14753839909845,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1236,
+      712
+     ],
+     "patch": 2747,
+     "depth_m": 9.172125
+    },
+    "s08010": {
+     "place": "Southampton Shoal Channel LB6",
+     "lon": -122.42233,
+     "lat": 37.91625,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.42239578922585,
+      37.91615887425508
+     ],
+     "offset_m": 11.647711554250172,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1014,
+      279
+     ],
+     "patch": 2259,
+     "depth_m": 13.76978125
+    },
+    "s09010": {
+     "place": "Oakland Outer Harbor LB3",
+     "lon": -122.34434,
+     "lat": 37.8082,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.34417149961926,
+      37.80813415704328
+     ],
+     "offset_m": 16.53439555755055,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      815,
+      395
+     ],
+     "patch": 1707,
+     "depth_m": 16.26978125
+    },
+    "s10010": {
+     "place": "Oakland Inner Harbor LB4",
+     "lon": -122.34775,
+     "lat": 37.80097,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.34764121918379,
+      37.801123241465795
+     ],
+     "offset_m": 19.514163680603115,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      802,
+      390
+     ],
+     "patch": 1677,
+     "depth_m": 13.672125
+    }
+   }
+  },
+  "fine": {
+   "patches": 14250,
+   "interfaces": 26431,
+   "sf": 6013,
+   "checksum": "18cd5757700038653f48d0387aad57066fe57de815db117bdbd74978fedaed57",
+   "stations": {
+    "9414290": {
+     "place": "San Francisco",
+     "lon": -122.46589,
+     "lat": 37.806305,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.46619486222151,
+      37.806046372014585
+     ],
+     "offset_m": 39.28921022799829,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      810,
+      216
+     ],
+     "patch": 6013,
+     "depth_m": 1.4689999999999999
+    },
+    "9414750": {
+     "place": "Alameda",
+     "lon": -122.30026,
+     "lat": 37.771954,
+     "wet_at_probe": false,
+     "nearest": [
+      -122.3002111602997,
+      37.77164873543087
+     ],
+     "offset_m": 34.142053812735895,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": false,
+     "pixel": [
+      748,
+      460
+     ],
+     "patch": 5621,
+     "depth_m": 11.5705625
+    },
+    "9414863": {
+     "place": "Richmond",
+     "lon": -122.4,
+     "lat": 37.9283,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.39976959908785,
+      37.92848345039805
+     ],
+     "offset_m": 28.711167240771974,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1037,
+      312
+     ],
+     "patch": 8272,
+     "depth_m": 2.5705625
+    },
+    "9414523": {
+     "place": "Redwood City",
+     "lon": -122.21191,
+     "lat": 37.506813,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.21172599462513,
+      37.50664171031508
+     ],
+     "offset_m": 25.01360678398819,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      259,
+      594
+     ],
+     "patch": 581,
+     "depth_m": 8.0705625
+    },
+    "9415102": {
+     "place": "Martinez-Amorco Pier",
+     "lon": -122.1252,
+     "lat": 38.0346,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.12542746923695,
+      38.03437560545769
+     ],
+     "offset_m": 31.913831426956992,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1236,
+      712
+     ],
+     "patch": 9891,
+     "depth_m": 9.172125
+    },
+    "9415144": {
+     "place": "Port Chicago",
+     "lon": -122.0395,
+     "lat": 38.056,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.03968538422046,
+      38.05587729583534
+     ],
+     "offset_m": 21.211890952976667,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1277,
+      837
+     ],
+     "patch": 10832,
+     "depth_m": 1.9689999999999999
+    },
+    "s06010": {
+     "place": "Martinez-AMORCO Pier",
+     "lon": -122.12525177001953,
+     "lat": 38.034629821777344,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.12542746923695,
+      38.03437560545769
+     ],
+     "offset_m": 32.14753839909845,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1236,
+      712
+     ],
+     "patch": 9891,
+     "depth_m": 9.172125
+    },
+    "s08010": {
+     "place": "Southampton Shoal Channel LB6",
+     "lon": -122.42233,
+     "lat": 37.91625,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.42239578922585,
+      37.91615887425508
+     ],
+     "offset_m": 11.647711554250172,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      1014,
+      279
+     ],
+     "patch": 8085,
+     "depth_m": 13.76978125
+    },
+    "s09010": {
+     "place": "Oakland Outer Harbor LB3",
+     "lon": -122.34434,
+     "lat": 37.8082,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.34417149961926,
+      37.80813415704328
+     ],
+     "offset_m": 16.53439555755055,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      815,
+      395
+     ],
+     "patch": 6100,
+     "depth_m": 16.26978125
+    },
+    "s10010": {
+     "place": "Oakland Inner Harbor LB4",
+     "lon": -122.34775,
+     "lat": 37.80097,
+     "wet_at_probe": true,
+     "nearest": [
+      -122.34764121918379,
+      37.801123241465795
+     ],
+     "offset_m": 19.514163680603115,
+     "mapped_land_m": 0.0,
+     "accepted": true,
+     "close_and_wet": true,
+     "pixel": [
+      802,
+      390
+     ],
+     "patch": 5965,
+     "depth_m": 13.672125
+    }
+   }
+  }
+ },
+ "donor": {
+  "prism_balance.py": "fb0456582c4496b06d5b93fedc3e5bcbbb52a3d89e87e4e9799b4605a246b53c",
+  "prism_mesh.py": "5ab3aa1870013caada1caa2033fe542f96cd935c2e764a7997152484b21f098b",
+  "prism_modes.py": "68063b526ea240a2e769fdd973b41cbb885692170e62b56612e3bbfab584ed01",
+  "prism_levels.py": "01cc581ede0fb1c194eddefd3a313c325bf8af7d8e24c6496572a725f488061d",
+  "prism_meter.py": "965b6bcd56bf4e9b7f581336e4ab489968bb846a9556b5b72bb8c37cd4041c94",
+  "prism_sums.py": "f9e361b51c338025efd620ef5b0e54f7bf8edffd0ba2e18f9636606119ba04e8",
+  "geometry.json": "df535c2ec7395a20cda75adc6b77b042b948b2f5aa84625f904c9008c3a5ec95",
+  "harbor.json": "c108a7e13d6135de5f95207bdb6cbe427b164c07bcb0f74a523e67bba9f4b0d8",
+  "budget-2022.json": "c6ecc7d47aa5f1d0113b803d854bde074d1940ab94fe5e1a8dfdc282dcbb7849",
+  "budget-2020.json": "efd80768064bac8cc0aafb057b2b30e7e9cb59524b71916b2f361b4d3957b065"
+ },
+ "antecedents": {
+  "2022": "57b8f1119da9841a36c7b13ff7e3211e667df094a965f71dcc54316023f6bd79",
+  "2020": "cada9d73a97b849e43d9e9080a9feb8ac1257e4e242d893e884e0036f9212eac"
+ }
+}

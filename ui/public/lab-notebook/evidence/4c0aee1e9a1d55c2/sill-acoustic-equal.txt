@@ -1,0 +1,17 @@
+--- a/crates/fdmr-math/src/shallow2d.rs
++++ b/crates/fdmr-math/src/shallow2d.rs
+@@ -482,6 +482,14 @@
+                 }
+             }
+             .min(dt - t);
++            // Unequal acoustic steps can amplify short surface waves even
++            // when each step separately satisfies the Courant limit.
++            // Divide the time left as evenly as the current bound allows.
++            // Check the bound again after the water has moved.
++            let step = match self.scheme {
++                Scheme::Explicit => (dt - t) / ((dt - t) / step).ceil(),
++                Scheme::SemiImplicit => step,
++            };
+             let frac = (t + 0.5 * step) / dt;
+             // 1-3. Every face's flow over the step (m³/s, east and north),
+             // the velocities set to match.

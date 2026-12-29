@@ -1,0 +1,11 @@
+# Does the previous spatial optimizer improve six different river windows?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+The earlier 2020 path fitted at six river sites improved proximity to an already seen 2022 image. Will the same rule transfer to new locations selected before viewing any photographs?
+
+Call the original local, smoothed and dynamic optimizers unchanged on each new 2020 water mask. Preserve the earlier center rule and comparison thresholds. Score exactly the same relative labels at fixed 10 m spacing in the 2022 imagery. Weight the three rivers equally and show all six windows separately. Use the prior segment construction, hydraulic station offsets, 400 m test neighborhoods, 150 m fitting buffer and 80 m image buffer. Keep the primary and two sensitivity masks without re-selection. Preserve paths and hashes before later image access.
+
+Compare identical registered stations and distances. Require improved 2022 support at 5, 15 and 30 m under all three indicator thresholds, lower typical and 90th percentile distances, no river with a loss above 5 percentage points at 15 m, no path crossing itself, no endpoint change and modeled length changes under 10% for each corrected route. Preserve every adverse site, off-axis record and missing comparison. Any geometric pass still needs independent field or transport evidence. Existing data are diagnostic only. The original center-seeking path is locked as the primary candidate. Apply the criteria on the mean of the three river groups, then require the same on all six equally weighted windows. Report repeated Sacramento windows separately. No alternate selection or tie exception.
+
+Sturgeon 2.1.3 offline research. Use previously studied 2017–24 USGS field snapshots and predefined new local 2020 and 2022 NAIP subsets via the same official California Department of Fish and Wildlife service. No new continuous flow series, 2025 or protected case. Only the new photographic windows test spatial transfer. The field record is already development evidence. Separate the image alignment, time sensitivity and actual field errors. Publish no raw photographs or individual survey histories. No production change.

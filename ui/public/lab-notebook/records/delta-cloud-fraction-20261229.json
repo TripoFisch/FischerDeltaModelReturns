@@ -1,0 +1,202 @@
+{
+  "id": "delta-cloud-fraction-20261229",
+  "title": "Can a fractional discrepancy keep the fresh end from acquiring marine salt?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A bounded fractional update improves the typical case and leaves 37 station intervals beyond tolerance.",
+  "question": "At the fresh end, adding a coastal conductivity residual in absolute units can overwhelm the local concentration.",
+  "method": [
+    "Use the same earlier paths with a signed fractional concentration update reconstructed from a log ratio of paired 25-hour means. Limit the ratio to the same earlier amplitude scale as the additive residual. Propagate log corrections on the paths before exponentiating with the local nonnegative starting concentration. Retain a second control with a hard requirement that adjacent phases agree on the sign of the error."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "The log-ratio version averages 421.12 µS/cm across 233 launches and stations. It improves 203 and beats the last reading on 104 of 231. The equal directional additive alternative averages 421.49 with 40 failures.",
+    "Against DSM2 at the five better aligned sites the fractional version wins 13 of 15 at 589.71 versus 616.17. It increases error on at least one recovered station by 8.87%.",
+    "Restricting the additive signal to a consistent sign across earlier phases gives 422.31 with 36 failures. Its largest increase on recovered support is 22.28%."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "A trial on previously studied historical starts. Corrections estimate the initial inventory only. Conductivity is a tracer surrogate. Hydraulics and forecast forcing remain identical. No automatic change to a public run."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Multiplying by the local concentration protects a fresh cell from a large direct dose. The surrounding water can still deliver an incorrect initial condition.",
+  "prediction": "Neither a relative scale nor a sign rule clears the full screen.",
+  "decision": "Reject both versions. Require support from actual movement as well as concentration.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-fraction-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Reconstruction",
+      "path": "tools/validation/bay_reaches_20261229/restart-atlas.md"
+    },
+    {
+      "label": "Candidate field",
+      "path": "tools/validation/bay_reaches_20261229/regional.py"
+    },
+    {
+      "label": "Replay with blind sites",
+      "path": "tools/validation/bay_reaches_20261229/carry_run.py"
+    },
+    {
+      "label": "Salt reconciliation",
+      "path": "tools/validation/bay_reaches_20261229/seed_cloud.py"
+    },
+    {
+      "label": "Launch histories",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "Shifted station targets",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-verification.csv"
+    },
+    {
+      "label": "aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-regional-predictors.json"
+    },
+    {
+      "label": "sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-regional-predictors.json"
+    },
+    {
+      "label": "oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-regional-predictors.json"
+    },
+    {
+      "label": "oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-regional-predictors.json"
+    },
+    {
+      "label": "nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-regional-predictors.json"
+    },
+    {
+      "label": "nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-regional-predictors.json"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/priorflow-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

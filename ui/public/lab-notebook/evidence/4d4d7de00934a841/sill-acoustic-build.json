@@ -1,0 +1,68 @@
+{
+ "original": {
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "kernel": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+  "harness": "4b2d1d78c3502d0e238c76083434abdf8ae962c78cc758ce9cbd47773188ff2c",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "-C",
+   "codegen-units=1",
+   "sill_block.rs",
+   "-o",
+   "model"
+  ],
+  "binary": "0ee5a1c881ec28651b8343312aa0ecc0bb381e6f88125b3097e12d66747acb48",
+  "generator": "e15dd1b560724d6ef3273dd82aaac464c5f27a3c728869ac62b9e4b60c43a724"
+ },
+ "equal": {
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "-C",
+   "codegen-units=1",
+   "sill_block.rs",
+   "-o",
+   "model"
+  ],
+  "binary": "96fad9726c106c24d80a5fc582be9d53fb216844ba09774d6d26a89f7a7994f4",
+  "source": "f79c7b119c79608fbacfa3a02ecdcb79663ac3817a6464cbfe002ec506ba51e8",
+  "patch": "4c0aee1e9a1d55c2f2a87dadbf063937d850b9973e5f4d9751667c43a2b7ee34"
+ },
+ "half": {
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "-C",
+   "codegen-units=1",
+   "sill_block.rs",
+   "-o",
+   "model"
+  ],
+  "binary": "a0197270a3c591b6e17a8039bba163051f455f16bff42e0b714483287675388a",
+  "source": "f5fc21d0e90d441479ff37c345b2652fb0d22920154f47608ef3bb8dfc0aa8e4",
+  "patch": "becd3a46f0c84363d6421f748fafb5f53caf06907c8e698221b0534628bb8dc7"
+ },
+ "both": {
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "-C",
+   "codegen-units=1",
+   "sill_block.rs",
+   "-o",
+   "model"
+  ],
+  "binary": "9ee4a796f9cd8016147fb520bc6ac4a469149e1eb119dc9921408d6cac88f5a9",
+  "source": "87cf57648ef9c1896b1f7eb09289bc8ea0bb81f1fc08b7d4b88d99f3fcdaac81",
+  "patch": "17e0f610a6d37d6ad404bffa6ceec1ef2c2da9bb363bd920c3ba3e62400724dc"
+ }
+}

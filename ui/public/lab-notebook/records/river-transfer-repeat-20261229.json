@@ -1,0 +1,148 @@
+{
+  "id": "river-transfer-repeat-20261229",
+  "title": "Does the previous spatial optimizer improve six different river windows?",
+  "date": "2026-12-29",
+  "phase": "Independent river geometry",
+  "status": "completed",
+  "summary": "The locked path method passes the independent spatial gate, with all primary 15 m gain at Ripon.",
+  "question": "The earlier 2020 path fitted at six river sites improved proximity to an already seen 2022 image. Will the same rule transfer to new locations selected before viewing any photographs?",
+  "method": [
+    "Call the original local, smoothed and dynamic optimizers unchanged on each new 2020 water mask. Preserve the earlier center rule and comparison thresholds. Score exactly the same relative labels at fixed 10 m spacing in the 2022 imagery. Weight the three rivers equally and show all six windows separately. Use the prior segment construction, hydraulic station offsets, 400 m test neighborhoods, 150 m fitting buffer and 80 m image buffer. Keep the primary and two sensitivity masks without re-selection. Preserve paths and hashes before later image access."
+  ],
+  "measured": [
+    "Compare identical registered stations and distances. Require improved 2022 support at 5, 15 and 30 m under all three indicator thresholds, lower typical and 90th percentile distances, no river with a loss above 5 percentage points at 15 m, no path crossing itself, no endpoint change and modeled length changes under 10% for each corrected route. Preserve every adverse site, off-axis record and missing comparison. Any geometric pass still needs independent field or transport evidence. Existing data are diagnostic only. The original center-seeking path is locked as the primary candidate. Apply the criteria on the mean of the three river groups, then require the same on all six equally weighted windows. Report repeated Sacramento windows separately. No alternate selection or tie exception."
+  ],
+  "results": [
+    "At Ripon 141 of 160 labels lie within 15 m of the 2022 primary water indicator compared with 90 before. The other five windows already had every tested label within 15 m.",
+    "Across 761 fixed positions, mean window support rose from 92.71% to 98.02%. Equal-river support rose from 85.42% to 96.04%. All three thresholds and geometric checks pass in this independent sample."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 offline research. Use previously studied 2017–24 USGS field snapshots and predefined new local 2020 and 2022 NAIP subsets via the same official California Department of Fish and Wildlife service. No new continuous flow series, 2025 or protected case. Only the new photographic windows test spatial transfer. The field record is already development evidence. Separate the image alignment, time sensitivity and actual field errors. Publish no raw photographs or individual survey histories. No production change.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast. The derived spatial evidence comes from USDA NAIP via CDFW under Creative Commons Attribution."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses and the original and new image subsets. Follow the offline instructions, then run python -B verify_transfer.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A coherent path can follow sharp meanders more closely while retaining reasonable length. A wet-looking pixel and a surveyed hydraulic section remain different observations.",
+  "prediction": "The independent image comparison succeeds at one difficult location. It does not establish wider hydraulic skill or remove the earlier study's strict tie.",
+  "decision": "Retain the candidate for further narrow-channel checks. Leave the public map and routing unchanged.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_river_transfer_20261229/repeat-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier frozen river path method",
+      "path": "tools/validation/bay_river_axis_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_score.py",
+      "label": "gp_score.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_render.py",
+      "label": "gp_render.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/paths.json",
+      "label": "paths.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/transfer.json",
+      "label": "transfer.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/topology.json",
+      "label": "topology.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/effects.json",
+      "label": "effects.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_sources.py",
+      "label": "gp_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_lock.py",
+      "label": "gp_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/registry.json",
+      "label": "registry.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_panel.py",
+      "label": "gp_panel.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/observations-2020.json",
+      "label": "observations-2020.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/observations-2022.json",
+      "label": "observations-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/verify_transfer.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

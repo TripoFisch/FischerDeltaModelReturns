@@ -1,0 +1,1302 @@
+{
+ "start": "2024-01-01T08:00:00+00:00",
+ "hours": 1560,
+ "raw": {
+  "BND": {
+   "flag  ": 1562,
+   "excluded": 23,
+   "repeated": 2,
+   "hours": 1537
+  },
+  "COL": {
+   "flag  ": 1562,
+   "excluded": 22,
+   "repeated": 2,
+   "hours": 1538
+  },
+  "WLK": {
+   "flag  ": 1562,
+   "excluded": 26,
+   "repeated": 2,
+   "hours": 1534
+  },
+  "MLW": {
+   "flag  ": 1562,
+   "excluded": 1469,
+   "hours": 93
+  },
+  "CLW": {
+   "flag  ": 1562,
+   "excluded": 959,
+   "repeated": 1,
+   "hours": 602
+  },
+  "TIS": {
+   "flag  ": 1562,
+   "excluded": 676,
+   "repeated": 1,
+   "hours": 885
+  }
+ },
+ "det": {
+  "timing": {
+   "20240116": {
+    "cycle": "2024-01-16T12:00:00+00:00",
+    "hours": 216,
+    "used": true,
+    "source_modified": "2024-01-16T15:12:46+00:00",
+    "first_scored": "2024-01-17T08:00:00+00:00",
+    "columns": {
+     "BDBC1": 1,
+     "CLUC1": 1,
+     "WLKC1": 1,
+     "CLSC1": 1,
+     "CLAC1": 1,
+     "TISC1": 1,
+     "BTCC1": 1
+    },
+    "members": 1,
+    "first_hour": -120,
+    "last_hour": 240,
+    "covered": [
+     236,
+     236,
+     236,
+     236,
+     236,
+     236,
+     236
+    ],
+    "last_age_hours": [
+     2,
+     2,
+     2
+    ],
+    "same_after_cutoff": true
+   },
+   "20240130": {
+    "cycle": "2024-01-30T12:00:00+00:00",
+    "hours": 216,
+    "used": true,
+    "source_modified": "2024-01-30T15:09:26+00:00",
+    "first_scored": "2024-01-31T08:00:00+00:00",
+    "columns": {
+     "BDBC1": 1,
+     "CLUC1": 1,
+     "WLKC1": 1,
+     "CLSC1": 1,
+     "CLAC1": 1,
+     "TISC1": 1,
+     "BTCC1": 1
+    },
+    "members": 1,
+    "first_hour": -120,
+    "last_hour": 240,
+    "covered": [
+     236,
+     236,
+     236,
+     236,
+     236,
+     236,
+     236
+    ],
+    "last_age_hours": [
+     2,
+     2,
+     2
+    ],
+    "same_after_cutoff": true
+   },
+   "20240206": {
+    "cycle": "2024-02-06T12:00:00+00:00",
+    "hours": 216,
+    "used": true,
+    "source_modified": "2024-02-06T16:16:48+00:00",
+    "first_scored": "2024-02-07T08:00:00+00:00",
+    "columns": {
+     "BDBC1": 1,
+     "CLUC1": 1,
+     "WLKC1": 1,
+     "CLSC1": 1,
+     "CLAC1": 1,
+     "TISC1": 1,
+     "BTCC1": 1
+    },
+    "members": 1,
+    "first_hour": -120,
+    "last_hour": 240,
+    "covered": [
+     236,
+     236,
+     236,
+     236,
+     236,
+     236,
+     236
+    ],
+    "last_age_hours": [
+     2,
+     2,
+     2
+    ],
+    "same_after_cutoff": true
+   },
+   "20240220": {
+    "cycle": "2024-02-20T12:00:00+00:00",
+    "hours": 216,
+    "used": true,
+    "source_modified": "2024-02-20T16:04:01+00:00",
+    "first_scored": "2024-02-21T08:00:00+00:00",
+    "columns": {
+     "BDBC1": 1,
+     "CLUC1": 1,
+     "WLKC1": 1,
+     "CLSC1": 1,
+     "CLAC1": 1,
+     "TISC1": 1,
+     "BTCC1": 1
+    },
+    "members": 1,
+    "first_hour": -120,
+    "last_hour": 240,
+    "covered": [
+     236,
+     236,
+     236,
+     236,
+     236,
+     236,
+     236
+    ],
+    "last_age_hours": [
+     2,
+     2,
+     2
+    ],
+    "same_after_cutoff": true
+   }
+  },
+  "ordered_issues": [
+   "20240116",
+   "20240130",
+   "20240206",
+   "20240220"
+  ],
+  "gates": {
+   "member": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": true,
+       "timing": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": true,
+       "false": true,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "front": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": true,
+       "timing": true
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "wide": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": true,
+       "timing": true
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "parallel": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "distributed": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "no_exports": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "explicit": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "spread": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "advance": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "retard": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "fast": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   },
+   "slow": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null
+      }
+     }
+    },
+    "spread": null
+   }
+  }
+ },
+ "hefs": {
+  "timing": {
+   "20240116": {
+    "cycle": "2024-01-16T12:00:00+00:00",
+    "hours": 336,
+    "used": true,
+    "source_modified": "2024-01-16T15:43:46+00:00",
+    "first_scored": "2024-01-17T08:00:00+00:00",
+    "columns": {
+     "BDBC1": 43,
+     "CLUC1": 43,
+     "WLKC1": 43,
+     "CLSC1": 43,
+     "CLAC1": 43,
+     "TISC1": 43,
+     "BTCC1": 43
+    },
+    "members": 43,
+    "first_hour": 0,
+    "last_hour": 720,
+    "covered": [
+     356,
+     356,
+     356,
+     356,
+     356,
+     356,
+     356
+    ],
+    "last_age_hours": [
+     2,
+     2,
+     2
+    ],
+    "same_after_cutoff": true
+   },
+   "20240130": {
+    "cycle": "2024-01-30T12:00:00+00:00",
+    "hours": 336,
+    "used": true,
+    "source_modified": "2024-01-30T15:43:23+00:00",
+    "first_scored": "2024-01-31T08:00:00+00:00",
+    "columns": {
+     "BDBC1": 43,
+     "CLUC1": 43,
+     "WLKC1": 43,
+     "CLSC1": 43,
+     "CLAC1": 43,
+     "TISC1": 43,
+     "BTCC1": 43
+    },
+    "members": 43,
+    "first_hour": 0,
+    "last_hour": 720,
+    "covered": [
+     356,
+     356,
+     356,
+     356,
+     356,
+     356,
+     356
+    ],
+    "last_age_hours": [
+     2,
+     2,
+     2
+    ],
+    "same_after_cutoff": true
+   },
+   "20240206": {
+    "cycle": "2024-02-06T12:00:00+00:00",
+    "hours": 336,
+    "used": true,
+    "source_modified": "2024-02-06T17:12:52+00:00",
+    "first_scored": "2024-02-07T08:00:00+00:00",
+    "columns": {
+     "BDBC1": 43,
+     "CLUC1": 43,
+     "WLKC1": 43,
+     "CLSC1": 43,
+     "CLAC1": 43,
+     "TISC1": 43,
+     "BTCC1": 43
+    },
+    "members": 43,
+    "first_hour": 0,
+    "last_hour": 720,
+    "covered": [
+     356,
+     356,
+     356,
+     356,
+     356,
+     356,
+     356
+    ],
+    "last_age_hours": [
+     2,
+     2,
+     2
+    ],
+    "same_after_cutoff": true
+   },
+   "20240220": {
+    "cycle": "2024-02-20T12:00:00+00:00",
+    "hours": 336,
+    "used": true,
+    "source_modified": "2024-02-20T16:39:57+00:00",
+    "first_scored": "2024-02-21T08:00:00+00:00",
+    "columns": {
+     "BDBC1": 43,
+     "CLUC1": 43,
+     "WLKC1": 43,
+     "CLSC1": 43,
+     "CLAC1": 43,
+     "TISC1": 43,
+     "BTCC1": 43
+    },
+    "members": 43,
+    "first_hour": 0,
+    "last_hour": 720,
+    "covered": [
+     356,
+     356,
+     356,
+     356,
+     356,
+     356,
+     356
+    ],
+    "last_age_hours": [
+     2,
+     2,
+     2
+    ],
+    "same_after_cutoff": true
+   }
+  },
+  "ordered_issues": [
+   "20240116",
+   "20240130",
+   "20240206",
+   "20240220"
+  ],
+  "gates": {
+   "member": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": true,
+       "final": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": true,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": {
+     "all": [
+      [
+       false,
+       true,
+       false
+      ],
+      [
+       true,
+       false,
+       false
+      ]
+     ],
+     "day14": [
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ]
+     ]
+    }
+   },
+   "front": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": true,
+       "final": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": true,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": {
+     "all": [
+      [
+       false,
+       true,
+       false
+      ],
+      [
+       true,
+       false,
+       true
+      ]
+     ],
+     "day14": [
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ]
+     ]
+    }
+   },
+   "wide": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": true,
+       "final": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": true,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": {
+     "all": [
+      [
+       false,
+       true,
+       false
+      ],
+      [
+       true,
+       false,
+       true
+      ]
+     ],
+     "day14": [
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ]
+     ]
+    }
+   },
+   "parallel": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": true,
+       "misses": false,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": {
+     "all": [
+      [
+       false,
+       true,
+       false
+      ],
+      [
+       true,
+       false,
+       false
+      ]
+     ],
+     "day14": [
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ]
+     ]
+    }
+   },
+   "distributed": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": true,
+       "misses": true,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": {
+     "all": [
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       true,
+       false,
+       true
+      ]
+     ],
+     "day14": [
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       false,
+       false,
+       false
+      ]
+     ]
+    }
+   },
+   "no_exports": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": true,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": true,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": null
+   },
+   "explicit": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": null
+   },
+   "spread": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": null
+   },
+   "advance": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": null
+   },
+   "retard": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": null
+   },
+   "fast": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": false,
+       "final": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": null
+   },
+   "slow": {
+    "point": {
+     "direct": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": true,
+       "final": false
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": false,
+       "timing": null,
+       "final": false
+      }
+     },
+     "prior": {
+      "COL": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": false,
+       "final": true
+      },
+      "WLK": {
+       "level": false,
+       "misses": false,
+       "false": true,
+       "timing": null,
+       "final": false
+      }
+     }
+    },
+    "spread": null
+   }
+  }
+ }
+}

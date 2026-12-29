@@ -1,0 +1,136 @@
+{
+  "id": "river-transfer-extremes-20261229",
+  "title": "Can the apparent gain survive geographic clustering and broad rivers?",
+  "date": "2026-12-29",
+  "phase": "Independent river geometry",
+  "status": "completed",
+  "summary": "The 15 m gain disappears when the Stanislaus window is omitted.",
+  "question": "Four Sacramento windows may exceed the effective replication in a six-site sample, and a river already aligned with visible water can have little possible gain. How does that affect interpretation?",
+  "method": [
+    "Show each candidate's 5, 15 and 30 m effects by window, by river and with paired resampling over both six windows and three river groups. Show leave-one-group-out changes. Record every ceiling or floor in the original metric. Compare median and 90th percentile distances and preserve quantization effects. Differentiate already saturated thresholds from regressions without changing the gate."
+  ],
+  "measured": [
+    "Compare identical registered stations and distances. Require improved 2022 support at 5, 15 and 30 m under all three indicator thresholds, lower typical and 90th percentile distances, no river with a loss above 5 percentage points at 15 m, no path crossing itself, no endpoint change and modeled length changes under 10% for each corrected route. Preserve every adverse site, off-axis record and missing comparison. Any geometric pass still needs independent field or transport evidence. Existing data are diagnostic only. The original center-seeking path is locked as the primary candidate. Apply the criteria on the mean of the three river groups, then require the same on all six equally weighted windows. Report repeated Sacramento windows separately. No alternate selection or tie exception."
+  ],
+  "results": [
+    "Four Sacramento windows and one American window already had 100% within 15 m on the main threshold. Mean gains of 5.31 points across windows and 10.63 across rivers both depend on Ripon.",
+    "The respective paired 95% intervals span 0 to 15.94 and 0 to 31.88 points. Equal-river 5 m coverage rose from 78.33% to 94.58% and 30 m from 95.42% to 96.88%."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 offline research. Use previously studied 2017–24 USGS field snapshots and predefined new local 2020 and 2022 NAIP subsets via the same official California Department of Fish and Wildlife service. No new continuous flow series, 2025 or protected case. Only the new photographic windows test spatial transfer. The field record is already development evidence. Separate the image alignment, time sensitivity and actual field errors. Publish no raw photographs or individual survey histories. No production change.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast. The derived spatial evidence comes from USDA NAIP via CDFW under Creative Commons Attribution."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses and the original and new image subsets. Follow the offline instructions, then run python -B verify_transfer.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "There are only three river groups. Independent pixels cannot be inferred from 761 neighboring positions.",
+  "prediction": "The geographic spread is too small to infer a general gain outside these windows, despite a formal spatial pass.",
+  "decision": "Require additional narrow, curved channels for portability and retain both levels of uncertainty.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_river_transfer_20261229/extremes-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier frozen river path method",
+      "path": "tools/validation/bay_river_axis_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_score.py",
+      "label": "gp_score.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/transfer.json",
+      "label": "transfer.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/effects.json",
+      "label": "effects.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_sources.py",
+      "label": "gp_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_lock.py",
+      "label": "gp_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/registry.json",
+      "label": "registry.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/gp_panel.py",
+      "label": "gp_panel.py"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/observations-2020.json",
+      "label": "observations-2020.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/observations-2022.json",
+      "label": "observations-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_river_transfer_20261229/verify_transfer.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

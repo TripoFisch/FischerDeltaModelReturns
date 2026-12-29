@@ -1,0 +1,103 @@
+{
+  "id": "montezuma-delft-grid-20261229",
+  "title": "Will equal wave steps improve a measured Dutch bend?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "In a measured Dutch U-bend the new explicit time step removed the spurious level swing. The bend pressure still missed the 1 mm accuracy target.",
+  "results": [
+    "All 32 runs passed volume and depth checks. Paired still-water, semi-implicit, repeat and undivided runs matched exactly. Relative volume imbalance stayed below 1.1 × 10⁻¹⁴.",
+    "At 0.10 s on the 10 cm mesh, the largest late level swing fell from 6.848 to 0.033 mm. Bank-to-bank differences versus 0.0125 s fell from 0.1316 to 0.000043 mm RMS. All four tested coarser clocks improved against that time reference.",
+    "Median CPU was 7.25 s versus 7.75 s per 240 s of flow, a 6.9% increase. Median elapsed time was 7.93 versus 10.68 s on the shared guest.",
+    "On the 10 cm mesh, the original and candidate transverse RMSE against seven measured pairs were 1.70 and 1.79 mm. The original still oscillated. The candidate missed the 21 absolute levels by 20.17 mm RMS. Even the 8.5 cm mesh missed transverse levels by 1.47 mm. Dropping the partly obscured first section brings that to 0.96 mm but all seven were required.",
+    "The independent finite-response analytical calculation previously achieved 0.49 mm on the same transverse pairs. A smaller time-step error does not replace that physical test."
+  ],
+  "physics": "The change improves integration of the same water equations for this unsteady numerical case. The remaining error depends strongly on horizontal mesh size and appears in both integration modes. Stair-step walls, outlet treatment and depth-averaging remain potential causes.",
+  "prediction": "The seven-section pressure criterion failed, even after the time dependence disappeared. No Bay field prediction was tested here.",
+  "decision": "Retain the isolated time-step correction for the Bay cost test. Reject this Cartesian bend as a replacement for the analytical pressure model. Test wall geometry and numerical diffusion as separate mechanisms.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed 32 controlled Dutch flume runs. The same explicit timing fix transfers numerically, but the measured transverse pressure test still fails on every grid."
+    }
+  ],
+  "question": "Under unchanged forcing, do time sensitivity, cost and measured surface pressure agree better on a second physical flume?",
+  "method": [
+    "Reconstruct the Delft bend on rectangular grids. Check every measured surface at the original seven sections using an unaltered outlet and inflow."
+  ],
+  "measured": [
+    "Signed outer-to-inner differences, absolute levels, timing sensitivity, dissipation, stability and compute cost."
+  ],
+  "limitations": [
+    "All observations were already read. A stepped shoreline and scalar friction can misrepresent a smooth physical bend."
+  ],
+  "reproduction": [
+    "Using the previously frozen Delft measurements and isolated acoustic kernels, run delft_grid.py build, delft_grid.py 1200 0 32 and delft_grid_score.py. The first six cases were retained for the subsequent complete sweep of all 32.",
+    "Compare common physical times. The original mode below the steady-state criterion remains in all tables for visibility. CPU figures use three paired runs of the 0.1 s case."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/delft-grid-plan.md"
+    },
+    {
+      "label": "Published apparatus and reading limits",
+      "path": "tools/validation/bay_montezuma_20261229/delft-evidence.md"
+    },
+    {
+      "label": "Preserved level readings",
+      "path": "tools/validation/bay_montezuma_20261229/delft-observations.json"
+    },
+    {
+      "label": "Analytical baseline",
+      "path": "tools/validation/bay_montezuma_20261229/delft_pressure.py"
+    },
+    {
+      "label": "Numerical diagnosis",
+      "path": "tools/validation/bay_montezuma_20261229/wave-remote-checks.json"
+    },
+    {
+      "label": "Kernel and test diffs",
+      "path": "tools/validation/bay_montezuma_20261229/wave-remote-test.txt"
+    },
+    {
+      "label": "Equal-step candidate",
+      "path": "tools/validation/bay_montezuma_20261229/sill-acoustic-equal.txt"
+    },
+    {
+      "label": "Mesh, measurement and run definitions",
+      "path": "tools/validation/bay_montezuma_20261229/delft_grid.py"
+    },
+    {
+      "label": "Isolated laboratory replay",
+      "path": "tools/validation/bay_montezuma_20261229/delft_grid.rs"
+    },
+    {
+      "label": "Build receipt",
+      "path": "tools/validation/bay_montezuma_20261229/delft-grid-build.json"
+    },
+    {
+      "label": "All 32 cases",
+      "path": "tools/validation/bay_montezuma_20261229/delft-grid-cases.json"
+    },
+    {
+      "label": "Assessment code",
+      "path": "tools/validation/bay_montezuma_20261229/delft_grid_score.py"
+    },
+    {
+      "label": "Paired timing and physical tests",
+      "path": "tools/validation/bay_montezuma_20261229/delft-grid-review.json"
+    },
+    {
+      "label": "Pressure comparator",
+      "path": "tools/validation/bay_montezuma_20261229/delft-pressure.json"
+    }
+  ]
+}

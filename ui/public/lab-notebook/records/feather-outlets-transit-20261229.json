@@ -1,0 +1,136 @@
+{
+  "id": "feather-outlets-transit-20261229",
+  "title": "How much of the Gridley temperature error is inherited upstream?",
+  "date": "2026-12-29",
+  "phase": "Feather River outlet temperatures",
+  "status": "completed",
+  "summary": "A large part of Gridley error coincided with error just below the Afterbay junction.",
+  "question": "Does a better below-junction estimate remain useful at the downstream gauges?",
+  "method": [
+    "Compare the original forecasts, propagation of the predicted outlet difference, partial influence and uptake toward local equilibrium at FOW and Gridley. Separately give a diagnostic using later measured FTA temperature at concurrent and delayed arrival times. Do not select an operational option from the later measurement."
+  ],
+  "measured": [
+    "Preserve every trial and denominator. Require lower hourly and daily temperature RMSE and mean absolute error in both development and transfer at matched locations and on day 14. Require no extra joint or separate warm misses or false alarms, no loss on clean observations or at the other downstream sites, and a causal cutoff check. Empty support remains unknown. A date-matched independent issued water-temperature forecast is required to claim a competitor result."
+  ],
+  "results": [
+    "Replacing the FTA forecast with the later measurement lowered the apparent Gridley RMSE from 0.823 to 0.314°C in 2024 and from 0.791 to 0.150°C in 2026. Using the previous day gave 0.478 and 0.357°C on smaller paired samples.",
+    "The selected half-transfer correction instead raised Gridley error to 0.924°C and 0.814°C. Full transfer and delayed uptake also worsened that gauge in both years."
+  ],
+  "limitations": [
+    "Historical Feather River investigation. Dates ending June 16–17, 2024 and June 15–17, 2026 were known failures and are explicit diagnostics. The broader 39 starts per year in May, June and July were studied previously. Use no 2025 observations. Only documented station matches and issue-eligible predictors may support forecasts. Measured future inputs diagnose the process only. Temperature screens are water conditions and cannot establish fish exposure or operational cause. No production change.",
+    "The later measurements were already known for the downstream stations. The new branch records were locked separately. Reconstructed issue-hour inputs cannot establish original reporting delays."
+  ],
+  "reproduction": [
+    "Follow the isolated offline replay with matching Feather River archives and run python -B verify_outlets.py all. The public check requires no provider data."
+  ],
+  "physics": "Concurrent errors can share forcing and model structure. A large diagnostic gain does not establish a travel time.",
+  "prediction": "Later upstream observations are unavailable to an issue-time forecast. The issue-time correction regressed at Gridley.",
+  "decision": "Reject the correction and prioritize direct evidence about the mixed outlet.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_outlets_20261229/transit-plan.md"
+    },
+    {
+      "label": "Previously measured event days",
+      "path": "tools/validation/bay_habitat_path_20261229/distinct.json"
+    },
+    {
+      "label": "Previous hourly and daily forecast controls",
+      "path": "tools/validation/bay_habitat_path_20261229/hp_models.py"
+    },
+    {
+      "label": "Earlier exposure and source clocks",
+      "path": "tools/validation/bay_habitat_path_20261229/README.md"
+    },
+    {
+      "label": "Earlier satellite and station location checks",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/of_models.py",
+      "label": "of_models.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/of_eval.py",
+      "label": "of_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/diagnostics-2024.json",
+      "label": "diagnostics-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/diagnostics-2026.json",
+      "label": "diagnostics-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/scores-2024.json",
+      "label": "scores-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/scores-2026.json",
+      "label": "scores-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/of_sources.py",
+      "label": "of_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/of_lock.py",
+      "label": "of_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json",
+      "label": "identity.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_outlets_20261229/verify_outlets.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

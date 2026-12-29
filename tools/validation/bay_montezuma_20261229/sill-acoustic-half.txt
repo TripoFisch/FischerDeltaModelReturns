@@ -1,0 +1,11 @@
+--- a/crates/fdmr-math/src/shallow2d.rs
++++ b/crates/fdmr-math/src/shallow2d.rs
+@@ -472,7 +472,7 @@
+             let umax = w.u.iter().chain(&w.v).fold(0.0_f64, |m, x| m.max(x.abs()));
+             let wave = (G * hmax).sqrt();
+             let step = match self.scheme {
+-                Scheme::Explicit => COURANT * dx / (wave + umax),
++                Scheme::Explicit => (0.5 * COURANT) * dx / (wave + umax),
+                 // The free surface is implicit: no gravity wave holds the
+                 // step, only the flow's own speed (its momentum is carried
+                 // explicitly) and, for accuracy, a few cells' travel of the

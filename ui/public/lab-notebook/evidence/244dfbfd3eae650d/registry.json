@@ -1,0 +1,174 @@
+{
+ "sources": {
+  "2020": "https://catalog.data.gov/dataset/naip-2020-4-band-60cm-california",
+  "2022": "https://catalog.data.gov/dataset/naip-2022-4-band-60cm-california-c05ed"
+ },
+ "credit": "USDA NAIP via California Department of Fish and Wildlife, CC BY",
+ "grids": {
+  "keswick": {
+   "key": "11370500",
+   "route": "river",
+   "anchors": [
+    0.0,
+    178.68135557220702
+   ],
+   "range": [
+    0.0,
+    730.0
+   ],
+   "n": 74,
+   "pixels": 950,
+   "width_m": 1200,
+   "epsg": 32610,
+   "bounds": [
+    546598,
+    4493902,
+    547798,
+    4495102
+   ]
+  },
+  "bend": {
+   "key": "11377100",
+   "route": "river",
+   "anchors": [
+    65190.3,
+    65980.27610337018
+   ],
+   "range": [
+    64640.0,
+    66540.0
+   ],
+   "n": 191,
+   "pixels": 950,
+   "width_m": 2080,
+   "epsg": 32610,
+   "bounds": [
+    568313,
+    4459354,
+    570393,
+    4461434
+   ]
+  },
+  "colusa": {
+   "key": "11389500",
+   "route": "river",
+   "anchors": [
+    252447.9,
+    251037.42328116862
+   ],
+   "range": [
+    250480.0,
+    253000.0
+   ],
+   "n": 253,
+   "pixels": 950,
+   "width_m": 2580,
+   "epsg": 32610,
+   "bounds": [
+    585509,
+    4339356,
+    588089,
+    4341936
+   ]
+  },
+  "freeport": {
+   "key": "11447650",
+   "route": "river",
+   "anchors": [
+    409243.1,
+    408392.7036043639
+   ],
+   "range": [
+    407840.0,
+    409240.0
+   ],
+   "n": 141,
+   "pixels": 950,
+   "width_m": 2000,
+   "epsg": 32610,
+   "bounds": [
+    629697,
+    4256284,
+    631697,
+    4258284
+   ]
+  },
+  "fair": {
+   "key": "11446500",
+   "route": "american",
+   "anchors": [
+    127.3,
+    633.9787207821952
+   ],
+   "range": [
+    0.0,
+    1190.0
+   ],
+   "n": 120,
+   "pixels": 950,
+   "width_m": 1720,
+   "epsg": 32610,
+   "bounds": [
+    653459,
+    4276899,
+    655179,
+    4278619
+   ]
+  },
+  "ripon": {
+   "key": "11303000",
+   "route": "stanislaus",
+   "anchors": [
+    66705.5,
+    64369.39711420231
+   ],
+   "range": [
+    63810.0,
+    67260.0
+   ],
+   "n": 346,
+   "pixels": 950,
+   "width_m": 2420,
+   "epsg": 32610,
+   "bounds": [
+    664565,
+    4176099,
+    666985,
+    4178519
+   ]
+  }
+ },
+ "requests": {
+  "names-keswick-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=546598%2C4493902%2C547798%2C4495102&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "index-keswick-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometryType=esriGeometryEnvelope&geometry=546598%2C4493902%2C547798%2C4495102&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=date&returnGeometry=false&f=json",
+  "tile-keswick-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=546598%2C4493902%2C547798%2C4495102&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-bend-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=568313%2C4459354%2C570393%2C4461434&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "index-bend-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometryType=esriGeometryEnvelope&geometry=568313%2C4459354%2C570393%2C4461434&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=date&returnGeometry=false&f=json",
+  "tile-bend-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=568313%2C4459354%2C570393%2C4461434&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-colusa-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=585509%2C4339356%2C588089%2C4341936&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "index-colusa-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometryType=esriGeometryEnvelope&geometry=585509%2C4339356%2C588089%2C4341936&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=date&returnGeometry=false&f=json",
+  "tile-colusa-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=585509%2C4339356%2C588089%2C4341936&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-freeport-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=629697%2C4256284%2C631697%2C4258284&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "index-freeport-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometryType=esriGeometryEnvelope&geometry=629697%2C4256284%2C631697%2C4258284&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=date&returnGeometry=false&f=json",
+  "tile-freeport-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=629697%2C4256284%2C631697%2C4258284&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-fair-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=653459%2C4276899%2C655179%2C4278619&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "index-fair-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometryType=esriGeometryEnvelope&geometry=653459%2C4276899%2C655179%2C4278619&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=date&returnGeometry=false&f=json",
+  "tile-fair-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=653459%2C4276899%2C655179%2C4278619&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-ripon-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=664565%2C4176099%2C666985%2C4178519&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "index-ripon-2020": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2020_CONUS_AcquisitionDates/MapServer/15/query?where=1%3D1&geometryType=esriGeometryEnvelope&geometry=664565%2C4176099%2C666985%2C4178519&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=date&returnGeometry=false&f=json",
+  "tile-ripon-2020": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2020_4Band/ImageServer/exportImage?bbox=664565%2C4176099%2C666985%2C4178519&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-keswick-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=546598%2C4493902%2C547798%2C4495102&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "tile-keswick-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=546598%2C4493902%2C547798%2C4495102&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-bend-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=568313%2C4459354%2C570393%2C4461434&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "tile-bend-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=568313%2C4459354%2C570393%2C4461434&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-colusa-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=585509%2C4339356%2C588089%2C4341936&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "tile-colusa-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=585509%2C4339356%2C588089%2C4341936&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-freeport-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=629697%2C4256284%2C631697%2C4258284&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "tile-freeport-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=629697%2C4256284%2C631697%2C4258284&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-fair-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=653459%2C4276899%2C655179%2C4278619&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "tile-fair-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=653459%2C4276899%2C655179%2C4278619&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+  "names-ripon-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=664565%2C4176099%2C666985%2C4178519&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+  "tile-ripon-2022": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=664565%2C4176099%2C666985%2C4178519&bboxSR=32610&size=950%2C950&imageSR=32610&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image"
+ },
+ "budget_bytes": 65000000
+}

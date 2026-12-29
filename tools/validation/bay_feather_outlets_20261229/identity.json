@@ -1,0 +1,394 @@
+{
+ "receipts": {
+  "search": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staSearch",
+   "retrieved": "2026-12-29T08:04:04.502172+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 155567,
+   "sha256": "e227fc29203117c9d1ffd80be8ac6d6fa21fb48136b8d9ff9e4674856eb03b42"
+  },
+  "bbox": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staSearch?loc_chk=on&lon1=121.40&lon2=121.72&lat1=39.35&lat2=39.60",
+   "retrieved": "2026-12-29T08:04:36.773975+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 128574,
+   "sha256": "738ca2f0a08c46d15dc32c5e9a55f7483d5f97726aa2c04baad12fec558852ee"
+  },
+  "sensor-25": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staSearch?loc_chk=on&lon1=121.40&lon2=121.72&lat1=39.35&lat2=39.60&sensor_chk=on&sensor=25",
+   "retrieved": "2026-12-29T08:05:08.170918+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 89642,
+   "sha256": "02b86b644d0e56d2698b90e6c3714d4b2262087561ddd08d15e5a813b155ff2a"
+  },
+  "sensor-20": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staSearch?loc_chk=on&lon1=121.40&lon2=121.72&lat1=39.35&lat2=39.60&sensor_chk=on&sensor=20",
+   "retrieved": "2026-12-29T08:05:09.341179+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 86416,
+   "sha256": "b9d0f165b7f6b184fddd1aeaf2b0e4fd9113eaaaec1f3ebe179b4016044334d0"
+  },
+  "sensor-85": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staSearch?loc_chk=on&lon1=121.40&lon2=121.72&lat1=39.35&lat2=39.60&sensor_chk=on&sensor=85",
+   "retrieved": "2026-12-29T08:05:10.489486+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 78551,
+   "sha256": "2325cace0eb79689643b93c5d2bfbe02d349782808abec0d6e3184f42e6539ae"
+  },
+  "station-tfb": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=TFB",
+   "retrieved": "2026-12-29T08:05:21.400335+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 73440,
+   "sha256": "7b603bbda06960e81b8ea3d6e8704f8fd54ae69b610c861559dad23f07380f91"
+  },
+  "station-orf": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=ORF",
+   "retrieved": "2026-12-29T08:05:22.539452+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 74052,
+   "sha256": "75a5b8e5c2cdc62f2052e2551119157b743ef127a779829dddd37acfa29cdd00"
+  },
+  "station-wq4": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=WQ4",
+   "retrieved": "2026-12-29T08:05:23.631910+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 74452,
+   "sha256": "e7eb90c18bd9ec1bfba7af105e40e197f1b64e9952a56fb0c392e6b1e809194c"
+  },
+  "station-wq5": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=WQ5",
+   "retrieved": "2026-12-29T08:05:24.729722+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 74452,
+   "sha256": "7c48f2be5e63605e6e0fd47347caca50fd0e134db0b361e3059e37889f5955f6"
+  },
+  "station-tab": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=TAB",
+   "retrieved": "2026-12-29T08:05:25.851180+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 75139,
+   "sha256": "82b53d37f6fd8f1d0d17cc76f9c03df34b47ddb1b6bed6f6a05ac6baaf3c5654"
+  },
+  "station-tmt": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=TMT",
+   "retrieved": "2026-12-29T08:05:26.957558+00:00",
+   "status": 200,
+   "modified": null,
+   "bytes": 72779,
+   "sha256": "9a8ecbe783eb604ddf7d0288ddfbebf79b409099ae846a7147d47a2a0a3002fc"
+  }
+ },
+ "stations": {
+  "TFB": {
+   "name": "THERMALITO DIVERSION DAM FISH BARRIER",
+   "position": [
+    "Latitude",
+    "39.520428\u00b0",
+    "Longitude",
+    "-121.547896\u00b0"
+   ],
+   "operator": [
+    "Operator",
+    "CA Dept of Water Resources/Operations and Maintenance",
+    "Maintenance",
+    "CA Dept of Water Resources/O&M Oroville Field Division"
+   ],
+   "sensors": [
+    [
+     "FLOW VOLUME, AF",
+     "46",
+     "(hourly)",
+     "(FLOWVOL)",
+     "DATA XCHG-DWR O&M",
+     "08/27/2021 to present"
+    ],
+    [
+     "FLOW, RIVER DISCHARGE, CFS",
+     "20",
+     "(hourly)",
+     "(FLOW)",
+     "DATA XCHG-DWR O&M",
+     "08/27/2021 to present"
+    ]
+   ],
+   "notes": []
+  },
+  "ORF": {
+   "name": "OROVILLE FISH HATCHERY",
+   "position": [
+    "Latitude",
+    "39.517000\u00b0",
+    "Longitude",
+    "-121.550000\u00b0"
+   ],
+   "operator": [
+    "Operator",
+    "CA Dept of Water Resources/Operations and Maintenance",
+    "Maintenance",
+    "CA Dept of Water Resources/O&M Oroville Field Division"
+   ],
+   "sensors": [
+    [
+     "FLOW VOLUME, AF",
+     "46",
+     "(event)",
+     "(FLOWVOL)",
+     "DATA XCHG-DWR O&M",
+     "12/26/2019 to present"
+    ],
+    [
+     "FLOW, RIVER DISCHARGE, CFS",
+     "20",
+     "(event)",
+     "(FLOW)",
+     "DATA XCHG-DWR O&M",
+     "12/26/2019 to present"
+    ],
+    [
+     "TEMPERATURE, WATER, DEG F",
+     "25",
+     "(event)",
+     "(TEMP W)",
+     "DATA XCHG-DWR O&M",
+     "06/20/2019 to present"
+    ]
+   ],
+   "notes": [
+    [
+     "09/10/2021",
+     "Real-time FLOW (cfs) and FLOWVOL (AF) are displayed as if the flow at this time has occurred for 24 hours."
+    ]
+   ]
+  },
+  "WQ4": {
+   "name": "OR4",
+   "position": [
+    "Latitude",
+    "39.528590\u00b0",
+    "Longitude",
+    "-121.545940\u00b0"
+   ],
+   "operator": [
+    "Operator",
+    "CA Dept of Water Resources/O&M Oroville Field Division",
+    "Maintenance",
+    "CA Dept of Water Resources/O&M Oroville Field Division"
+   ],
+   "sensors": [
+    [
+     "TEMPERATURE, WATER, DEG F",
+     "25",
+     "(event)",
+     "(TEMP W)",
+     "DATA XCHG-DWR O&M",
+     "08/15/2017 to present"
+    ],
+    [
+     "WATER, DISSOLVED OXYGEN,  MG/L",
+     "61",
+     "(event)",
+     "(DIS OXY)",
+     "DATA XCHG-DWR O&M",
+     "08/15/2017 to present"
+    ]
+   ],
+   "notes": []
+  },
+  "WQ5": {
+   "name": "OR5",
+   "position": [
+    "Latitude",
+    "39.537130\u00b0",
+    "Longitude",
+    "-121.517070\u00b0"
+   ],
+   "operator": [
+    "Operator",
+    "CA Dept of Water Resources/O&M Oroville Field Division",
+    "Maintenance",
+    "CA Dept of Water Resources/O&M Oroville Field Division"
+   ],
+   "sensors": [
+    [
+     "TEMPERATURE, WATER, DEG F",
+     "25",
+     "(event)",
+     "(TEMP W)",
+     "DATA XCHG-DWR O&M",
+     "08/15/2017 to present"
+    ],
+    [
+     "WATER, DISSOLVED OXYGEN,  MG/L",
+     "61",
+     "(event)",
+     "(DIS OXY)",
+     "DATA XCHG-DWR O&M",
+     "08/15/2017 to present"
+    ]
+   ],
+   "notes": []
+  },
+  "TAB": {
+   "name": "THERMALITO AFTERBAY",
+   "position": [
+    "Latitude",
+    "39.450000\u00b0",
+    "Longitude",
+    "-121.633000\u00b0"
+   ],
+   "operator": [
+    "Operator",
+    "CA Dept of Water Resources/Operations and Maintenance",
+    "Maintenance",
+    ".None Specified"
+   ],
+   "sensors": [
+    [
+     "RESERVOIR STORAGE, AF",
+     "15",
+     "(daily)",
+     "(STORAGE)",
+     "DATA XCHG-DWR O&M",
+     "01/01/1985 to present"
+    ],
+    [
+     "OUTFLOW, VOLUME, AF",
+     "272",
+     "(hourly)",
+     "(OUTFLWV)",
+     "DATA XCHG-DWR O&M",
+     "08/27/2021 to present"
+    ],
+    [
+     "RESERVOIR STORAGE, AF",
+     "15",
+     "(hourly)",
+     "(STORAGE)",
+     "DATA XCHG-DWR O&M",
+     "07/14/2008 to present"
+    ],
+    [
+     "RESERVOIR STORAGE, AF",
+     "15",
+     "(monthly)",
+     "(STORAGE)",
+     "COMPUTED",
+     "10/01/1967 to present"
+    ]
+   ],
+   "notes": []
+  },
+  "TMT": {
+   "name": "THERMALITO  TOTAL",
+   "position": [
+    "Latitude",
+    "39.458000\u00b0",
+    "Longitude",
+    "-121.638000\u00b0"
+   ],
+   "operator": [
+    "Operator",
+    "CA Dept of Water Resources",
+    "Maintenance",
+    "CA Dept of Water Resources"
+   ],
+   "sensors": [
+    [
+     "RESERVOIR STORAGE, AF",
+     "15",
+     "(daily)",
+     "(STORAGE)",
+     "COMPUTED",
+     "10/01/2020 to present"
+    ],
+    [
+     "RESERVOIR STORAGE, AF",
+     "15",
+     "(monthly)",
+     "(STORAGE)",
+     "COMPUTED",
+     "10/01/1969 to present"
+    ]
+   ],
+   "notes": []
+  }
+ },
+ "search": {
+  "bbox": [
+   "B10",
+   "B11",
+   "B12",
+   "BNG",
+   "FOW",
+   "FRA",
+   "FTA",
+   "FTO",
+   "GRL",
+   "HPP",
+   "KLL",
+   "KLY",
+   "KRG",
+   "MR2",
+   "ORF",
+   "ORO",
+   "ORT",
+   "OWS",
+   "PLC",
+   "RBT",
+   "RCO",
+   "SBC",
+   "TAB",
+   "TDV",
+   "TFB",
+   "TFR",
+   "THA",
+   "THD",
+   "TMT",
+   "TPC",
+   "TWS",
+   "WCP",
+   "WQ1",
+   "WQ4",
+   "WQ5",
+   "WRL",
+   "WRR",
+   "WRW"
+  ],
+  "sensor-25": [
+   "FOW",
+   "FRA",
+   "FTA",
+   "GRL",
+   "KRG",
+   "ORF",
+   "WQ1",
+   "WQ4",
+   "WQ5"
+  ],
+  "sensor-20": [
+   "BNG",
+   "GRL",
+   "ORF",
+   "TFB",
+   "WCP",
+   "WRL",
+   "WRR",
+   "WRW"
+  ],
+  "sensor-85": [
+   "ORO",
+   "THA"
+  ]
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "original": {
+  "sha": "bad5d10635794d26f2523ad411b51bf21b0c48bcb79190113aea1e3095baf81c",
+  "kernel": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+  "harness": "4a5a52fd446db08bc7ad22a8d32293ea5350a85d8af0c36289cae1922bdcabc8",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_growth.rs",
+   "-o",
+   "model"
+  ],
+  "test_command": [
+   "rustc",
+   "--test",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_growth.rs",
+   "-o",
+   "existing"
+  ],
+  "status": 0,
+  "tests": [
+   "",
+   "running 12 tests",
+   "test shallow2d::tests::a_breach_given_a_flow_fills_the_basin_by_exactly_that ... ok",
+   "test shallow2d::tests::a_breach_given_a_level_fills_the_basin_to_it ... ok",
+   "test shallow2d::tests::a_flow_given_over_a_bank_reaches_dry_ground_whole ... ok",
+   "test shallow2d::tests::a_seiche_keeps_its_period_on_long_semi_implicit_steps ... ok",
+   "test shallow2d::tests::a_seiche_sloshes_at_its_textbook_period ... ok",
+   "test shallow2d::tests::a_steady_wind_tilts_the_water_as_the_stress_balance_says ... ok",
+   "test shallow2d::tests::an_overtopped_bank_floods_the_ground_by_the_water_it_passes ... ok",
+   "test shallow2d::tests::each_cell_changes_by_exactly_the_water_its_faces_passed ... ok",
+   "test shallow2d::tests::ground_behind_a_bank_starts_dry_and_stays_dry_below_its_crest ... ok",
+   "test shallow2d::tests::still_water_over_an_uneven_bed_stays_still ... ok",
+   "test shallow2d::tests::the_semi_implicit_step_floods_ground_as_the_explicit_one_does_in_a_tenth_of_the_steps ... ok",
+   "test shallow2d::tests::the_weir_is_critical_until_drowned_and_continuous_between ... ok",
+   "",
+   "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+   ""
+  ],
+  "errors": []
+ },
+ "equal": {
+  "sha": "debc7e357e67ff71b47dec3725f54044a4fea561d57618847befab807e29b005",
+  "kernel": "f79c7b119c79608fbacfa3a02ecdcb79663ac3817a6464cbfe002ec506ba51e8",
+  "harness": "4a5a52fd446db08bc7ad22a8d32293ea5350a85d8af0c36289cae1922bdcabc8",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_growth.rs",
+   "-o",
+   "model"
+  ],
+  "test_command": [
+   "rustc",
+   "--test",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_growth.rs",
+   "-o",
+   "existing"
+  ],
+  "status": 0,
+  "tests": [
+   "",
+   "running 12 tests",
+   "test shallow2d::tests::a_breach_given_a_flow_fills_the_basin_by_exactly_that ... ok",
+   "test shallow2d::tests::a_breach_given_a_level_fills_the_basin_to_it ... ok",
+   "test shallow2d::tests::a_flow_given_over_a_bank_reaches_dry_ground_whole ... ok",
+   "test shallow2d::tests::a_seiche_keeps_its_period_on_long_semi_implicit_steps ... ok",
+   "test shallow2d::tests::a_seiche_sloshes_at_its_textbook_period ... ok",
+   "test shallow2d::tests::a_steady_wind_tilts_the_water_as_the_stress_balance_says ... ok",
+   "test shallow2d::tests::an_overtopped_bank_floods_the_ground_by_the_water_it_passes ... ok",
+   "test shallow2d::tests::each_cell_changes_by_exactly_the_water_its_faces_passed ... ok",
+   "test shallow2d::tests::ground_behind_a_bank_starts_dry_and_stays_dry_below_its_crest ... ok",
+   "test shallow2d::tests::still_water_over_an_uneven_bed_stays_still ... ok",
+   "test shallow2d::tests::the_semi_implicit_step_floods_ground_as_the_explicit_one_does_in_a_tenth_of_the_steps ... ok",
+   "test shallow2d::tests::the_weir_is_critical_until_drowned_and_continuous_between ... ok",
+   "",
+   "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+   ""
+  ],
+  "errors": []
+ },
+ "half": {
+  "sha": "e2927df4fc520585fe47836e79d036b36ce55162563ebe4508eebadc7b14da5b",
+  "kernel": "f5fc21d0e90d441479ff37c345b2652fb0d22920154f47608ef3bb8dfc0aa8e4",
+  "harness": "4a5a52fd446db08bc7ad22a8d32293ea5350a85d8af0c36289cae1922bdcabc8",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_growth.rs",
+   "-o",
+   "model"
+  ]
+ },
+ "both": {
+  "sha": "86215a998684824a97e9e7e626f9f520aa100d7e5d33e8d66d6087cb2f647e49",
+  "kernel": "87cf57648ef9c1896b1f7eb09289bc8ea0bb81f1fc08b7d4b88d99f3fcdaac81",
+  "harness": "4a5a52fd446db08bc7ad22a8d32293ea5350a85d8af0c36289cae1922bdcabc8",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_growth.rs",
+   "-o",
+   "model"
+  ]
+ }
+}

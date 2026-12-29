@@ -1,0 +1,275 @@
+{
+  "id": "delta-mud-washout-20261229",
+  "title": "Can the observed salinity after several tides be consistent with computed flushing?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Local water turns over in hours, yet 85% of day-14 water at Cygnus and 87% at Sunrise was already somewhere in the modeled network at launch.",
+  "question": "Nearly half of water traced back from Cygnus after a day heads toward 470. The salt needed by the station might be stored elsewhere.",
+  "method": [
+    "Separate the horizontal transport operator from each concentration boundary by forecasting the contribution of an inert, bounded tag for initial water and later entering water. Keep every hydraulic balance unchanged. Compare the duration of renewal and peak-contribution location at both stations to the earlier residuals. Examine a fresh-water bound and homogeneous controls. Do not infer a field age from a modeled tag."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. At the two marsh stations require lower mean and non-increasing median relative errors across starts, week two and day 14 separately and no >5% station-window loss over matched support. Report both map alternatives and held values. Original point and release corrections stay in scope even if their global contribution is small. No calibration on verification time."
+  ],
+  "results": [
+    "The median first time with at most half of the local channel label is three hours at Cygnus and 3.63 hours at Sunrise. Both location alternatives agree. The network-wide original label never drops to half at Cygnus and does so on just one Sunrise date.",
+    "On the matched day-one clock only 19.8% and 17.4% of water retain the local channel label. By day 14 that falls to 1.9% and 0.3%. Channel 470 alone supplies 4,189 µS/cm of equivalent passive launch tracer at Cygnus on day one. By day 14 that falls to 182. The earlier inverse attribution identifies 522 as the largest individual initial reach by day 14 at both sensors.",
+    "At Cygnus, day-one arrivals account for about 0.1% of the volume under the passive map. The guarded forecast already trails the observed value by 4,629 µS/cm. A later exterior concentration correction alone has very little leverage on that first day.",
+    "Across six launches, relative ledger discrepancy remains below 4e-14. The full cohort and unreplenished-label checks agree within 7e-14. All 336 station-location-days have at least 80 measured times."
+  ],
+  "limitations": [
+    "First-order water paths exclude unresolved mixing outside the channel graph. Entry day is the first represented arrival for each cohort and particles can cross an exit more than once. No trial changed the six archived forecasts.",
+    "Development screen on the same earlier salt starts and field evidence. Do not choose a source by looking at a scored salinity. Preserve laboratory, archive and map limitations. No changes to the live model."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Turning over the water at one station is different from renewing the full network. A branch can inherit a persistent salt error from an adjacent storage reach.",
+  "prediction": "This is a process bound using an advective surrogate. The standard forecast uses a guarded initial adjustment and its own transport equations. A passive tracer estimate cannot establish real water age or observed salt mass.",
+  "decision": "Test joint initial inventories along physical paths. Do not increase salinity at an exterior boundary from this calculation.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-mud-washout-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Measurements, clocks and signs",
+      "path": "tools/validation/bay_reaches_20261229/fresh.md"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Blind point histories",
+      "path": "tools/validation/bay_reaches_20261229/mud_past.py"
+    },
+    {
+      "label": "Earlier gauge checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_history.py"
+    },
+    {
+      "label": "Forecast station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Time alignment",
+      "path": "tools/validation/bay_reaches_20261229/fresh.py"
+    },
+    {
+      "label": "Paired statistics",
+      "path": "tools/validation/bay_reaches_20261229/fresh_stats.py"
+    },
+    {
+      "label": "Current errors",
+      "path": "tools/validation/bay_reaches_20261229/slough-flow.csv"
+    },
+    {
+      "label": "Discharge and concentration",
+      "path": "tools/validation/bay_reaches_20261229/slough-link.csv"
+    },
+    {
+      "label": "Mean figures by channel",
+      "path": "tools/validation/bay_reaches_20261229/slough-fingerprint.csv"
+    },
+    {
+      "label": "Western directions",
+      "path": "tools/validation/bay_reaches_20261229/slough-sign.csv"
+    },
+    {
+      "label": "Western associations",
+      "path": "tools/validation/bay_reaches_20261229/slough-portal.csv"
+    },
+    {
+      "label": "Moving windows",
+      "path": "tools/validation/bay_reaches_20261229/wash-rolling.csv"
+    },
+    {
+      "label": "Age and rolling summary",
+      "path": "tools/validation/bay_reaches_20261229/wash_stats.py"
+    },
+    {
+      "label": "Endpoint history",
+      "path": "tools/validation/bay_reaches_20261229/wet-exchange.csv"
+    },
+    {
+      "label": "Measurement archive",
+      "path": "tools/validation/bay_reaches_20261229/mud-inputs.json"
+    },
+    {
+      "label": "Point support",
+      "path": "tools/validation/bay_reaches_20261229/blind-windows.json"
+    },
+    {
+      "label": "aug19 · channel signs",
+      "path": "tools/validation/bay_reaches_20261229/aug19-slough-endpoints.csv"
+    },
+    {
+      "label": "sep03 · channel signs",
+      "path": "tools/validation/bay_reaches_20261229/sep03-slough-endpoints.csv"
+    },
+    {
+      "label": "oct03 · channel signs",
+      "path": "tools/validation/bay_reaches_20261229/oct03-slough-endpoints.csv"
+    },
+    {
+      "label": "oct18 · channel signs",
+      "path": "tools/validation/bay_reaches_20261229/oct18-slough-endpoints.csv"
+    },
+    {
+      "label": "nov02 · channel signs",
+      "path": "tools/validation/bay_reaches_20261229/nov02-slough-endpoints.csv"
+    },
+    {
+      "label": "nov19 · channel signs",
+      "path": "tools/validation/bay_reaches_20261229/nov19-slough-endpoints.csv"
+    },
+    {
+      "label": "Methods and scope",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "Discharge collection",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "Frozen receipts",
+      "path": "tools/validation/bay_reaches_20261229/flow-frozen.sha256"
+    },
+    {
+      "label": "Checks and predictions",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "Matched aggregation",
+      "path": "tools/validation/bay_reaches_20261229/meter_pair.py"
+    },
+    {
+      "label": "Sources and checksums",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Meter clock and availability",
+      "path": "tools/validation/bay_reaches_20261229/meter-support-2026.json"
+    },
+    {
+      "label": "Absolute and relative changes",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-2026.csv"
+    },
+    {
+      "label": "Station and issue errors",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-2026.csv"
+    },
+    {
+      "label": "Scale, phase and integrated discharge",
+      "path": "tools/validation/bay_reaches_20261229/current.py"
+    },
+    {
+      "label": "Comparison by gauge",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-prism.csv"
+    },
+    {
+      "label": "Point comparisons",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-prism.csv"
+    },
+    {
+      "label": "Calibration and volume · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-current-check.json"
+    },
+    {
+      "label": "Calibration and volume · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-current-check.json"
+    },
+    {
+      "label": "Marker and flow ledger",
+      "path": "tools/validation/bay_reaches_20261229/washout.py"
+    },
+    {
+      "label": "Passive transfer maps",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Earlier reverse test",
+      "path": "tools/validation/bay_reaches_20261229/mud_trace.py"
+    },
+    {
+      "label": "Source location by day",
+      "path": "tools/validation/bay_reaches_20261229/mud-origin-origin-mean.csv"
+    },
+    {
+      "label": "Arrival cohorts",
+      "path": "tools/validation/bay_reaches_20261229/wash-ages.csv"
+    },
+    {
+      "label": "First loss of half the label",
+      "path": "tools/validation/bay_reaches_20261229/wash-half.csv"
+    },
+    {
+      "label": "aug19 · inventories",
+      "path": "tools/validation/bay_reaches_20261229/aug19-wash-check.json"
+    },
+    {
+      "label": "sep03 · inventories",
+      "path": "tools/validation/bay_reaches_20261229/sep03-wash-check.json"
+    },
+    {
+      "label": "oct03 · inventories",
+      "path": "tools/validation/bay_reaches_20261229/oct03-wash-check.json"
+    },
+    {
+      "label": "oct18 · inventories",
+      "path": "tools/validation/bay_reaches_20261229/oct18-wash-check.json"
+    },
+    {
+      "label": "nov02 · inventories",
+      "path": "tools/validation/bay_reaches_20261229/nov02-wash-check.json"
+    },
+    {
+      "label": "nov19 · inventories",
+      "path": "tools/validation/bay_reaches_20261229/nov19-wash-check.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "original": {
+  "sha": "3e42efd236bac367001a01ce45153e84f72bf8e790b99debc4f989b57f1ca6fd",
+  "kernel": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+  "harness": "f090434b1fa5afb220508fb07b88826f1348460b4cdf8698c15466ea14cd3bf4",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "delft_grid.rs",
+   "-o",
+   "model"
+  ]
+ },
+ "equal": {
+  "sha": "c0bfff00fd126167b877bed42128a719b147f56d713cc8eae8baddad0c941389",
+  "kernel": "f79c7b119c79608fbacfa3a02ecdcb79663ac3817a6464cbfe002ec506ba51e8",
+  "harness": "f090434b1fa5afb220508fb07b88826f1348460b4cdf8698c15466ea14cd3bf4",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "delft_grid.rs",
+   "-o",
+   "model"
+  ]
+ }
+}

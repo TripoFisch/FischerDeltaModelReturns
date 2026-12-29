@@ -1,0 +1,170 @@
+{
+  "id": "delta-mud-substeps-20261229",
+  "title": "Is September’s historical water mismatch exactly the revised substep rule?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A single divided interval accounts for the historical hash change. The effect on the original free trace is small.",
+  "question": "The direct September 18 reconstruction stops at a channel flow hash mismatch. Version 2.1.3 integrates intermediate discharges on divided steps.",
+  "method": [
+    "Reconstruct both clocks from the same hydraulic solve. Require the endpoint-only result to reproduce the public September 18 water, starting-state and free trajectory checksums. Compare every unchanged interval and every changed field. Establish revised warm state independently, verify salt, water budgets and compare both protocols. Keep revised water as the primary paired comparison only after identifying the entire discrepancy. Abort on any unaccounted difference."
+  ],
+  "measured": [
+    "Require exact SHA-256 identities for historical controls and unchanged hydraulic quantities. No relaxation of the 43-station, two-marsh or inventory thresholds. Report the size and time of every affected interval."
+  ],
+  "results": [
+    "Hydraulic step 677 consists of two 150-second parts. There are 1,070 differing channel-flow array entries and nineteen opening-flow entries. Stored channel volume, pool volume and external flows are unchanged.",
+    "Taking the earlier endpoint convention restores the archived checksums and every original free prediction. Integrating the actual parts produces a maximum absolute difference of 0.02893 µS/cm across the 1,344 samples at eight locations.",
+    "The corrected control is common to every September candidate. Neither fitting targets nor a changed error threshold was required to explain the mismatch."
+  ],
+  "limitations": [
+    "The test uses one additional historical launch. Scores are station RMS errors in µS/cm. Future external conditions are reconstructed. There is no prospective forecast, unobserved year or direct DSM2 QUAL match on this date.",
+    "The previous September 18 salinity results were public before this test. The failed water hash has been seen. No candidate score has been read."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A constant final rate need not transfer the same volume as integrating unequal intermediate rates. A different digest requires an explanation even when the effect looks negligible.",
+  "prediction": "The size of this discrepancy is specific to this issue. It does not validate a general assumption about divided steps.",
+  "decision": "Use integrated substep discharges and retain the endpoint-only comparison as a regression check.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-mud-substeps-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Reproduction and scope",
+      "path": "tools/validation/bay_reaches_20261229/september.md"
+    },
+    {
+      "label": "Earlier dynamics",
+      "path": "tools/validation/bay_reaches_20261229/september_control.py"
+    },
+    {
+      "label": "First attempt",
+      "path": "tools/validation/bay_reaches_20261229/september-control.json"
+    },
+    {
+      "label": "Time integration check",
+      "path": "tools/validation/bay_reaches_20261229/september.py"
+    },
+    {
+      "label": "Free launch and comparison",
+      "path": "tools/validation/bay_reaches_20261229/september-launch.json"
+    },
+    {
+      "label": "Public station retrieval",
+      "path": "tools/validation/bay_reaches_20261229/september_sensors.py"
+    },
+    {
+      "label": "Source and checksums",
+      "path": "tools/validation/bay_reaches_20261229/september-sensors.json"
+    },
+    {
+      "label": "Derive updates",
+      "path": "tools/validation/bay_reaches_20261229/stability.py"
+    },
+    {
+      "label": "Known launch test",
+      "path": "tools/validation/bay_reaches_20261229/september-rehearsal.json"
+    },
+    {
+      "label": "Predictions before scoring",
+      "path": "tools/validation/bay_reaches_20261229/september_predict.py"
+    },
+    {
+      "label": "Time and support",
+      "path": "tools/validation/bay_reaches_20261229/september_scores.py"
+    },
+    {
+      "label": "Data coverage and sealed forecast hashes",
+      "path": "tools/validation/bay_reaches_20261229/september-quality.json"
+    },
+    {
+      "label": "Prelaunch site support",
+      "path": "tools/validation/bay_reaches_20261229/sep18-meter-innovation.csv"
+    },
+    {
+      "label": "stability",
+      "path": "tools/validation/bay_reaches_20261229/sep18-stability-predictors.json"
+    },
+    {
+      "label": "regional",
+      "path": "tools/validation/bay_reaches_20261229/sep18-regional-predictors.json"
+    },
+    {
+      "label": "checkflow",
+      "path": "tools/validation/bay_reaches_20261229/sep18-checkflow-predictors.json"
+    },
+    {
+      "label": "passage",
+      "path": "tools/validation/bay_reaches_20261229/sep18-passage-predictors.json"
+    },
+    {
+      "label": "Summary",
+      "path": "tools/validation/bay_reaches_20261229/september-summary.csv"
+    },
+    {
+      "label": "Station and target perturbations",
+      "path": "tools/validation/bay_reaches_20261229/september-stress.csv"
+    },
+    {
+      "label": "Forecast receipt · cloudzero",
+      "path": "tools/validation/bay_reaches_20261229/september-cloudzero-forecast.json"
+    },
+    {
+      "label": "Forecast receipt · inverse",
+      "path": "tools/validation/bay_reaches_20261229/september-inverse-forecast.json"
+    },
+    {
+      "label": "Forecast receipt · leastref",
+      "path": "tools/validation/bay_reaches_20261229/september-leastref-forecast.json"
+    },
+    {
+      "label": "Earlier trials",
+      "path": "tools/validation/bay_reaches_20261229/restart-atlas.md"
+    },
+    {
+      "label": "Tidal paths",
+      "path": "tools/validation/bay_reaches_20261229/passage.py"
+    },
+    {
+      "label": "Other sources",
+      "path": "tools/validation/bay_reaches_20261229/regional.py"
+    },
+    {
+      "label": "Measurement support",
+      "path": "tools/validation/bay_reaches_20261229/admit.py"
+    },
+    {
+      "label": "Perturbation timing",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

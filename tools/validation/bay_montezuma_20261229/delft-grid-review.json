@@ -1,0 +1,273 @@
+{
+ "cases": "6200e053901b9c82c103e6e3ccd0028b8b1866245bd021fecd82964a65d140e0",
+ "n": 32,
+ "analytical": {
+  "none": 9.43996896264344,
+  "local": 3.6515240212760323,
+  "outside": 3.753666590202541,
+  "half": 0.4971088030317329,
+  "radial": 3.737841359672405,
+  "vortex": 3.960039680216212,
+  "gravity": 0.4914185880792018,
+  "causal": 3.5301573568086466
+ },
+ "integrity": {
+  "semi": true,
+  "still": true,
+  "still_semi": true,
+  "whole_80": true,
+  "no_division": true,
+  "original_repeats": true,
+  "original_rest": true,
+  "equal_repeats": true,
+  "equal_rest": true
+ },
+ "failures": {
+  "original": [],
+  "equal": []
+ },
+ "summary": {
+  "original": {
+   "steady": 3,
+   "delta": {
+    "5": {
+     "level_mm": 2.194807630984341,
+     "peak_mm": 0.2054372370085269,
+     "rms_mm": 0.0777373072269053
+    },
+    "10": {
+     "level_mm": 0.25969420539548316,
+     "peak_mm": 0.3477294174879244,
+     "rms_mm": 0.13161741692950482
+    },
+    "20": {
+     "level_mm": 0.00010826965510246644,
+     "peak_mm": 0.00010191410826365654,
+     "rms_mm": 3.923021923968095e-05
+    },
+    "40": {
+     "level_mm": 0.00010365314181970398,
+     "peak_mm": 9.503922659970243e-05,
+     "rms_mm": 3.654324327098055e-05
+    }
+   },
+   "checks": {
+    "85": {
+     "at_host": {
+      "level_mm": 8.479818158768637e-05,
+      "peak_mm": 2.2727153464963123e-05,
+      "rms_mm": 1.3202923384422896e-05
+     },
+     "error_100": 1.4684221665241102,
+     "error_025": 1.468412240082562
+    },
+    "100": {
+     "at_host": {
+      "level_mm": 0.25979785853730286,
+      "peak_mm": 0.3478244567145241,
+      "rms_mm": 0.13165323802283543
+     },
+     "error_100": 1.701254972719867,
+     "error_025": 1.7902406192769633
+    },
+    "170": {
+     "at_host": {
+      "level_mm": 0.00036780452733475855,
+      "peak_mm": 0.0004388602378169182,
+      "rms_mm": 0.00023141635116565257
+     },
+     "error_100": 2.2719736137445894,
+     "error_025": 2.2721466318477264
+    }
+   },
+   "timing": {
+    "cpu": [
+     7.859171,
+     6.617111000000008,
+     7.247384999999994
+    ],
+    "cpu_median": 7.247384999999994,
+    "runtime": [
+     12.2741408990114,
+     6.987850659992546,
+     7.930978521995712
+    ],
+    "runtime_median": 7.930978521995712
+   },
+   "status": {
+    "5": {
+     "pressure_rmse_mm": 1.7371175895311186,
+     "absolute_rmse_mm": 20.002312749463727,
+     "gauge_swing_mm": 1.0444232693606892,
+     "pressure_guard": false,
+     "error": null,
+     "steady": false
+    },
+    "10": {
+     "pressure_rmse_mm": 1.701254972719867,
+     "absolute_rmse_mm": 20.147531012728997,
+     "gauge_swing_mm": 6.848179628022033,
+     "pressure_guard": false,
+     "error": null,
+     "steady": false
+    },
+    "20": {
+     "pressure_rmse_mm": 1.790243183325439,
+     "absolute_rmse_mm": 20.172041375378353,
+     "gauge_swing_mm": 0.03344128283452874,
+     "pressure_guard": false,
+     "error": null,
+     "steady": true
+    },
+    "40": {
+     "pressure_rmse_mm": 1.7902406192769633,
+     "absolute_rmse_mm": 20.172040600355434,
+     "gauge_swing_mm": 0.0336998005932565,
+     "pressure_guard": false,
+     "error": null,
+     "steady": true
+    },
+    "80": {
+     "pressure_rmse_mm": 1.7902150328742865,
+     "absolute_rmse_mm": 20.17202172820288,
+     "gauge_swing_mm": 0.03500325850341879,
+     "pressure_guard": false,
+     "error": null,
+     "steady": true
+    }
+   },
+   "roughness": {
+    "9": 1.7799086522062981,
+    "11": 1.701254972719867,
+    "13": 1.6862041347022332
+   },
+   "converged": true,
+   "accepted": false
+  },
+  "equal": {
+   "steady": 5,
+   "delta": {
+    "5": {
+     "level_mm": 0.00012424583295533864,
+     "peak_mm": 0.00013640016530125365,
+     "rms_mm": 5.34037474293299e-05
+    },
+    "10": {
+     "level_mm": 0.00011213253264807932,
+     "peak_mm": 0.00011081241058086277,
+     "rms_mm": 4.288893448030709e-05
+    },
+    "20": {
+     "level_mm": 9.031849881879772e-05,
+     "peak_mm": 8.024797937267181e-05,
+     "rms_mm": 3.076442249099783e-05
+    },
+    "40": {
+     "level_mm": 5.2541173273246145e-05,
+     "peak_mm": 3.525544292592997e-05,
+     "rms_mm": 1.3654743417943772e-05
+    }
+   },
+   "checks": {
+    "85": {
+     "at_host": {
+      "level_mm": 9.041565765532944e-05,
+      "peak_mm": 6.004780936352816e-05,
+      "rms_mm": 2.5014921423454075e-05
+     },
+     "error_100": 1.4684205900578957,
+     "error_025": 1.4683972174825022
+    },
+    "100": {
+     "at_host": {
+      "level_mm": 5.9591359374833175e-05,
+      "peak_mm": 7.55569676549328e-05,
+      "rms_mm": 3.053728990452925e-05
+     },
+     "error_100": 1.7902470728705304,
+     "error_025": 1.7902245804840766
+    },
+    "170": {
+     "at_host": {
+      "level_mm": 0.0003577730116610667,
+      "peak_mm": 0.000417479519898567,
+      "rms_mm": 0.00022303492252610249
+     },
+     "error_100": 2.271979164580877,
+     "error_025": 2.2721466318477264
+    }
+   },
+   "timing": {
+    "cpu": [
+     7.748275,
+     7.575045999999986,
+     7.898693000000009
+    ],
+    "cpu_median": 7.748275,
+    "runtime": [
+     10.684245405020192,
+     7.597465900995303,
+     11.203533184016123
+    ],
+    "runtime_median": 10.684245405020192
+   },
+   "status": {
+    "5": {
+     "pressure_rmse_mm": 1.7902563383109509,
+     "absolute_rmse_mm": 20.17204248518219,
+     "gauge_swing_mm": 0.032208266087435655,
+     "pressure_guard": false,
+     "error": null,
+     "steady": true
+    },
+    "10": {
+     "pressure_rmse_mm": 1.7902470728705304,
+     "absolute_rmse_mm": 20.17204180527839,
+     "gauge_swing_mm": 0.033022375603264376,
+     "pressure_guard": false,
+     "error": null,
+     "steady": true
+    },
+    "20": {
+     "pressure_rmse_mm": 1.790237607723872,
+     "absolute_rmse_mm": 20.172038752409467,
+     "gauge_swing_mm": 0.03385539562494877,
+     "pressure_guard": false,
+     "error": null,
+     "steady": true
+    },
+    "40": {
+     "pressure_rmse_mm": 1.7902245804840766,
+     "absolute_rmse_mm": 20.172032995301706,
+     "gauge_swing_mm": 0.03475792200210992,
+     "pressure_guard": false,
+     "error": null,
+     "steady": true
+    },
+    "80": {
+     "pressure_rmse_mm": 1.7902150328742865,
+     "absolute_rmse_mm": 20.17202172820288,
+     "gauge_swing_mm": 0.03500325850341879,
+     "pressure_guard": false,
+     "error": null,
+     "steady": true
+    }
+   },
+   "roughness": {
+    "9": 1.7799058069146623,
+    "11": 1.7902470728705304,
+    "13": 1.800891319701607
+   },
+   "converged": true,
+   "accepted": false
+  }
+ },
+ "cpu_ratio": 1.0691132042798894,
+ "times_improved": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "clock_case": true
+}

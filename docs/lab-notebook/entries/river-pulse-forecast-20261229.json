@@ -1,0 +1,216 @@
+{
+  "id": "river-pulse-forecast-20261229",
+  "title": "Can a locally routed pulse improve issued two-week flow forecasts?",
+  "date": "2026-12-29",
+  "phase": "River pulse travel",
+  "status": "completed",
+  "summary": "Routing NOAA at Bend through both reaches improved November two-week error over direct NOAA, but failed the winter comparison.",
+  "question": "At the same forecast hours can routing the upstream NOAA forecast improve on holding the last reading and on direct NOAA predictions at each downstream gauge?",
+  "method": [
+    "Test all four January and February issues and eight November issues. Score from 20 hours after nominal issue through 14 complete days for the ensemble mean and through nine for deterministic guidance. Compare a local one-reach route and a two-reach cascade driven from Bend. Report each day and issue, peak timing and magnitude at both sites. Withhold later readings until every prediction is formed and verify removal does not change scores."
+  ],
+  "measured": [
+    "Keep every variant and all issue or station losses. Compare hourly flow RMSE and absolute error at both gauges, plus bias, changes over six hours and high-flow timing. Freeze one nontrivial candidate by the smallest pooled development RMSE with no gauge regression, otherwise follow the least-error contender for diagnosis only. Require better shared-sample RMSE and absolute error at both gauges on transfer, no high-flow timing loss, physically closed balances, no chronology breach and a positive improvement under 7-day block resampling and timing and rating stresses before considering further validation. A corresponding gain over both persistence and direct NOAA is additionally required for any forecast claim. Overlapping forecast issues are not independent replications."
+  ],
+  "results": [
+    "Fourteen-day pooled hourly RMSE was 250.6 m³/s for the chain, 294.7 direct and 499.0 for holding in fall. Corresponding winter errors were 98.5, 91.0 and 265.8. The deterministic nine-day comparison improved averaged RMSE in both windows.",
+    "Day 14 alone rose from 128.4 to 179.5 in winter and fell from 329.8 to 293.0 in fall. The November chain reduced missed high gauge-hours from 1,028 to 773 but increased false calls from 68 to 97."
+  ],
+  "limitations": [
+    "These are offline Sacramento River research experiments on the Bend Bridge to Colusa and Colusa to Wilkins Slough reaches. Use the previously studied 2024 CDEC and CNRFC archives, not independent new storms. January to early March is for development, October to early December for chronological transfer. Use no 2025 data. Measured upstream inputs diagnose travel only. Forecast replays use archived NOAA guidance, actual observation delivery times are unknown and no operational changes follow.",
+    "The numerical tests are isolated research only. No production change. The archive transfer compares shared NOAA boundary input. The timing test can select different storms within a window."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the earlier survey, tributary-rain and tributary-route input archives. Follow the offline instructions, then run python -B verify_pulse.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Upstream guidance and the historical downstream relation already captured most of the difference. The added spread reduced sharp spikes but did not correct the clock.",
+  "prediction": "The two-week winter loss and fall timing errors block promotion. The shared seasonal benefit is not an independent forecast win.",
+  "decision": "Retain the existing forecasts. Preserve the full hourly, daily, station and launch comparisons for a targeted follow-up.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_river_pulse_20261229/forecast-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier projected station controls",
+      "path": "tools/validation/bay_river_axis_20261229/README.md"
+    },
+    {
+      "label": "Earlier downstream flow trials",
+      "path": "tools/validation/bay_tributary_route_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/audit-early.json",
+      "label": "audit-early.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/audit-late.json",
+      "label": "audit-late.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/issues-early-hefs-local.json",
+      "label": "issues-early-hefs-local.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/issues-early-hefs-chain.json",
+      "label": "issues-early-hefs-chain.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/issues-early-det-local.json",
+      "label": "issues-early-det-local.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/issues-early-det-chain.json",
+      "label": "issues-early-det-chain.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/issues-late-hefs-local.json",
+      "label": "issues-late-hefs-local.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/issues-late-hefs-chain.json",
+      "label": "issues-late-hefs-chain.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/issues-late-det-local.json",
+      "label": "issues-late-det-local.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/issues-late-det-chain.json",
+      "label": "issues-late-det-chain.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/water-early-hefs.json",
+      "label": "water-early-hefs.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/water-early-det.json",
+      "label": "water-early-det.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/water-late-hefs.json",
+      "label": "water-late-hefs.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/water-late-det.json",
+      "label": "water-late-det.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_sources.py",
+      "label": "ph_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_lock.py",
+      "label": "ph_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_issues.py",
+      "label": "ph_issues.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_eval.py",
+      "label": "ph_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_metrics.py",
+      "label": "ph_metrics.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_model.py",
+      "label": "ph_model.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_self.py",
+      "label": "ph_self.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_tables.py",
+      "label": "ph_tables.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/controls.json",
+      "label": "controls.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ranking.json",
+      "label": "ranking.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/comparison.md",
+      "label": "comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/gate-early.json",
+      "label": "gate-early.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/gate-late.json",
+      "label": "gate-late.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/verify_pulse.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

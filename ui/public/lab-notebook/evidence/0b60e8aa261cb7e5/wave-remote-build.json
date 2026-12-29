@@ -1,0 +1,58 @@
+{
+ "original": {
+  "sha": "ce9d37eda71ce39d4c255968d59bfbb53752eaf241693d525f6d2ccdc9450973",
+  "kernel": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+  "harness": "4b51eac167f42358946d2f45364befe257c78ad7f3e8f1b01cf7ba0a1a6b9091",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_remote.rs",
+   "-o",
+   "model"
+  ]
+ },
+ "equal": {
+  "sha": "472c36a74c2a5fe328828edfc7f093b1b3d927a1c32c918aac1263ff9d4e8fcf",
+  "kernel": "f79c7b119c79608fbacfa3a02ecdcb79663ac3817a6464cbfe002ec506ba51e8",
+  "harness": "4b51eac167f42358946d2f45364befe257c78ad7f3e8f1b01cf7ba0a1a6b9091",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_remote.rs",
+   "-o",
+   "model"
+  ]
+ },
+ "half": {
+  "sha": "c46d0a9bd990dfbbc620b2c62550027184490e0ab0408e1b04bf1265aa1d01a2",
+  "kernel": "f5fc21d0e90d441479ff37c345b2652fb0d22920154f47608ef3bb8dfc0aa8e4",
+  "harness": "4b51eac167f42358946d2f45364befe257c78ad7f3e8f1b01cf7ba0a1a6b9091",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_remote.rs",
+   "-o",
+   "model"
+  ]
+ },
+ "both": {
+  "sha": "5f84f23715a2f99bfb10595e0bef5f15d0930adaedd06647113012076d103156",
+  "kernel": "87cf57648ef9c1896b1f7eb09289bc8ea0bb81f1fc08b7d4b88d99f3fcdaac81",
+  "harness": "4b51eac167f42358946d2f45364befe257c78ad7f3e8f1b01cf7ba0a1a6b9091",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "wave_remote.rs",
+   "-o",
+   "model"
+  ]
+ }
+}

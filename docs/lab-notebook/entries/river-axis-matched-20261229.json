@@ -1,0 +1,124 @@
+{
+  "id": "river-axis-matched-20261229",
+  "title": "Does a closer station projection help on the same survey paths?",
+  "date": "2026-12-29",
+  "phase": "River line and bank geometry",
+  "status": "completed",
+  "summary": "Wheatland improves at the same 61 survey offsets, but the alternate projection fails at another gauge.",
+  "question": "At Wheatland 61 survey rows can be drawn from the registered chainage and 71 from a projection. Does the apparent gain survive when the exact same offsets and neighborhood distances are compared?",
+  "method": [
+    "Use all seven gauge positions where the previous two-date study has a local model axis. Keep one row per original signed survey identity and identical positions relative to each origin every 10 m out to 400 m. Report matched counts, full support and loss at each stage. Contrast registered origin, exact nearest-segment projection and a conservative projection used only when more than 100 m of along-river displacement has less than 100 m of transverse miss. Give each gauge equal influence. Separately exclude extrapolated positions for both methods."
+  ],
+  "measured": [
+    "Require improved 5, 15 and 30 m proximity on common positions in both years and all three thresholds. No individual gauge may lose more than 5 percentage points at 15 m. Preserve all exclusions and the difference between transverse and along-axis error."
+  ],
+  "results": [
+    "The closest projection improves Wheatland proximity within 15 m from 0 to 59 of 61 in both image years. Newman above the Merced falls from 51 to 44 of 52 in 2020. A displacement gate does not prevent that loss.",
+    "Among 366 matched survey rows at six stations, equal-station proximity rises from 80.67% to 95.14% in 2020 and 64.50% to 87.50% in 2022. Restricting the comparison to 302 rows inside both drawn axes still improves average proximity."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 internal research using the earlier 2017–24 field record and the two archived USDA NAIP seasons via CDFW. Inputs have been inspected previously. No new holdout claim. The 2020 image is the only one allowed for fitting a path. The 2022 image is for transfer diagnostics only. Keep all 2025 and other reserved periods closed. Aerial contrast on summer imagery establishes neither flood connectivity nor water depth. Do not move a production gauge or change a live file.",
+    "The numerical tests are isolated research only. No production change. Shape comparisons condition on observed discharge and cannot measure an issued forecast. Spatial evidence derives from USDA NAIP via CDFW under Creative Commons Attribution."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the separately archived 2017–24 survey responses and both USDA NAIP image archives. Follow the offline instructions, then run python -B verify_axis.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Moving a station changes which river section is represented. A marker can be on a bank, and the nearest vertex can be a poor origin.",
+  "prediction": "The average improves, but the 2020 local loss exceeds five percentage points. No predictive or hydraulic benefit was established.",
+  "decision": "Reject unguarded marker projection as a global repair. Continue independent checks at Wheatland.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_river_axis_20261229/matched-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier dated imagery comparison",
+      "path": "tools/validation/bay_survey_aerial_20261229/README.md"
+    },
+    {
+      "label": "Earlier station audit",
+      "path": "tools/validation/bay_channel_surveys_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/ax_match.py",
+      "label": "ax_match.py"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/matched-2020.json",
+      "label": "matched-2020.json"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/matched-2022.json",
+      "label": "matched-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/ax_sources.py",
+      "label": "ax_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/ax_lock.py",
+      "label": "ax_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/inputs.json",
+      "label": "inputs.json"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_river_axis_20261229/verify_axis.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

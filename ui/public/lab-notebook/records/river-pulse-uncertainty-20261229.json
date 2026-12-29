@@ -1,0 +1,200 @@
+{
+  "id": "river-pulse-uncertainty-20261229",
+  "title": "Are the travel differences larger than uncertainty in the gauges?",
+  "date": "2026-12-29",
+  "phase": "River pulse travel",
+  "status": "completed",
+  "summary": "Spreading the flow improved measured-input RMSE through plausible timing and rating stresses. Forecast gains varied more.",
+  "question": "Which effects survive a one-hour clock shift, a five percent discharge difference and strong correlation between adjacent hours?",
+  "method": [
+    "Freeze flow masks and perturb the downstream clocks by plus or minus one hour and ratings by five percent in either direction. Evaluate a seven-day moving-block paired bootstrap for measured-input diagnostics and leave each launch out for forecasts. Report all variants against the original distance and compare forecast improvements against the direct NOAA curve as well. Do not infer a quoted agency uncertainty from these tests."
+  ],
+  "measured": [
+    "Keep every variant and all issue or station losses. Compare hourly flow RMSE and absolute error at both gauges, plus bias, changes over six hours and high-flow timing. Freeze one nontrivial candidate by the smallest pooled development RMSE with no gauge regression, otherwise follow the least-error contender for diagnosis only. Require better shared-sample RMSE and absolute error at both gauges on transfer, no high-flow timing loss, physically closed balances, no chronology breach and a positive improvement under 7-day block resampling and timing and rating stresses before considering further validation. A corresponding gain over both persistence and direct NOAA is additionally required for any forecast claim. Overlapping forecast issues are not independent replications."
+  ],
+  "results": [
+    "The paired seven-day block range for pooled error reduction was 2.11 to 14.60 m³/s in winter and 0.10 to 9.44 in fall. Gains remained positive under one-hour clock shifts and five percent rating shifts.",
+    "Omitting any single fall launch still improved the chain over direct NOAA by at least 36.9 m³/s at 14 days. A deterministic nine-day comparison flipped direction when one launch was omitted. Winter 14-day error was worse."
+  ],
+  "limitations": [
+    "These are offline Sacramento River research experiments on the Bend Bridge to Colusa and Colusa to Wilkins Slough reaches. Use the previously studied 2024 CDEC and CNRFC archives, not independent new storms. January to early March is for development, October to early December for chronological transfer. Use no 2025 data. Measured upstream inputs diagnose travel only. Forecast replays use archived NOAA guidance, actual observation delivery times are unknown and no operational changes follow.",
+    "The numerical tests are isolated research only. No production change. The archive transfer compares shared NOAA boundary input. The timing test can select different storms within a window."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the earlier survey, tributary-rain and tributary-route input archives. Follow the offline instructions, then run python -B verify_pulse.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Overlapping launches share one large storm. These ranges estimate sensitivity to sampling or an illustrative sensor error, not instrument precision.",
+  "prediction": "The selected distribution of travel times helped hourly discharge more reliably than it helped the time of the largest peak.",
+  "decision": "Require new storm sequences and individual arrivals before changing live transport.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_river_pulse_20261229/uncertainty-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "label": "Earlier projected station controls",
+      "path": "tools/validation/bay_river_axis_20261229/README.md"
+    },
+    {
+      "label": "Earlier downstream flow trials",
+      "path": "tools/validation/bay_tributary_route_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/measured-risk-early.json",
+      "label": "measured-risk-early.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/measured-risk-late.json",
+      "label": "measured-risk-late.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/risk-early-hefs-local.json",
+      "label": "risk-early-hefs-local.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/risk-early-hefs-chain.json",
+      "label": "risk-early-hefs-chain.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/risk-early-det-local.json",
+      "label": "risk-early-det-local.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/risk-early-det-chain.json",
+      "label": "risk-early-det-chain.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/risk-late-hefs-local.json",
+      "label": "risk-late-hefs-local.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/risk-late-hefs-chain.json",
+      "label": "risk-late-hefs-chain.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/risk-late-det-local.json",
+      "label": "risk-late-det-local.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/risk-late-det-chain.json",
+      "label": "risk-late-det-chain.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_sources.py",
+      "label": "ph_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_lock.py",
+      "label": "ph_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_issues.py",
+      "label": "ph_issues.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_eval.py",
+      "label": "ph_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_metrics.py",
+      "label": "ph_metrics.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_model.py",
+      "label": "ph_model.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_self.py",
+      "label": "ph_self.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ph_tables.py",
+      "label": "ph_tables.py"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/controls.json",
+      "label": "controls.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/ranking.json",
+      "label": "ranking.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/comparison.md",
+      "label": "comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/gate-early.json",
+      "label": "gate-early.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/gate-late.json",
+      "label": "gate-late.json"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_river_pulse_20261229/verify_pulse.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

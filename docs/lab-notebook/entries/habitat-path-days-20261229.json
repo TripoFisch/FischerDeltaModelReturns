@@ -1,0 +1,188 @@
+{
+  "id": "habitat-path-days-20261229",
+  "title": "How many actual hot dates sit behind repeated Gridley misses?",
+  "date": "2026-12-29",
+  "phase": "Temperature and flow exposure",
+  "status": "completed",
+  "summary": "The 43 hot, high-flow Gridley predictions represent five measured days in two spells. Only one day was detected.",
+  "question": "After the forecast-day scoring revealed repeated high-flow exposure misses, how often did separate measured dates really cross the screen?",
+  "method": [
+    "Post-score diagnostic. Keep 17.5°C at Robinson Riffle and 20.5°C on upper-quartile discharge at Gridley. Group all eligible forecast pairs by the measured day ending at 08 UTC. Count unique dates, earliest available and closest warnings, complete unflagged far cases, whether any forecast detected the day and longest consecutive runs. Do not reselect any rule."
+  ],
+  "measured": [
+    "Require identical observed values for every duplicate target date. Report all jointly missed dates, repeated support, sensor margins and actual lead differences. No candidate change or forecast claim follows from this audit."
+  ],
+  "results": [
+    "Measured dates ending June 16–17 in 2024 and June 15–17 in 2026 accounted for all Gridley cases. Only the last date of the second spell was detected, at one day of lead.",
+    "At Robinson Riffle 121 forecast pairs represented 11 distinct warm dates. Three were detected, none by their earliest available forecast. All five complete, unflagged dates more than 0.3°C above the screen were missed."
+  ],
+  "limitations": [
+    "Offline water exposure research at Sacramento River and Feather River thermometers using previously studied May–July records. Compare a 14-day forecast of temperature and flow with the actual conditions at the same site. No fish location, health, growth or compliance outcome is measured. Warm, cold, duration and flow thresholds describe water only. Fit the residual library on 2023. Select a candidate on 2024 and lock it before rerunning 2026. All years are known development data. No 2025 observations and no production change.",
+    "The numerical tests are isolated research only. No production change. The forecasts overlap measured dates. These exposure screens describe water conditions, not fish health or location."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the earlier upstream, spawning-season and Gridley archives. Follow the offline instructions, then run python -B verify_habitat.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Grouping exact end dates separates repeated predictions of one event from new evidence.",
+  "prediction": "The Gridley spells and warm riffle dates need tests of release-water temperature. This diagnostic followed the original score and did not change selection.",
+  "decision": "Report distinct dates and lead-specific counts together when examining exposure.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_habitat_path_20261229/days-plan.md"
+    },
+    {
+      "label": "Reference hourly profile",
+      "path": "tools/validation/bay_spawn_exposure_20261229/hour_spawn.py"
+    },
+    {
+      "label": "Reference temperature forecast",
+      "path": "tools/validation/bay_spawn_exposure_20261229/predict_spawn.py"
+    },
+    {
+      "label": "Earlier spawning-season screen",
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md"
+    },
+    {
+      "label": "Gridley flow study",
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/distinct.json",
+      "label": "distinct.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_days.py",
+      "label": "hp_days.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/sensors-2024.json",
+      "label": "sensors-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/sensors-2026.json",
+      "label": "sensors-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/joint-2024.json",
+      "label": "joint-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/joint-2026.json",
+      "label": "joint-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/chosen.json",
+      "label": "chosen.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/evaluated.json",
+      "label": "evaluated.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/pre.json",
+      "label": "pre.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_sources.py",
+      "label": "hp_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_lock.py",
+      "label": "hp_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_tests.py",
+      "label": "hp_tests.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_eval.py",
+      "label": "hp_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_models.py",
+      "label": "hp_models.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_measures.py",
+      "label": "hp_measures.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_risk.py",
+      "label": "hp_risk.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/hp_tables.py",
+      "label": "hp_tables.py"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/selection.json",
+      "label": "selection.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/comparison.md",
+      "label": "comparison.md"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/seasonal.json",
+      "label": "seasonal.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/support-2024.json",
+      "label": "support-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/support-2026.json",
+      "label": "support-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/gate-2024.json",
+      "label": "gate-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/gate-2026.json",
+      "label": "gate-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_habitat_path_20261229/verify_habitat.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

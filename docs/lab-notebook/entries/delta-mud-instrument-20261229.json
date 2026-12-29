@@ -1,0 +1,170 @@
+{
+  "id": "delta-mud-instrument-20261229",
+  "title": "Does a persistent western salt bias show up outside the six original scoring intervals?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The two marsh records provide complete quarter-hour timestamps and consistent hourly measurements in the extra fortnight.",
+  "question": "The smallest daily discrepancy during a week reduced both western errors on the known calendar. Can an additional measured interval falsify that improvement?",
+  "method": [
+    "Obtain only public CDEC sensor 100 quarter-hour and hourly series for SNC and CYG. Separate the seven-day earlier readings and the subsequent evaluation. Apply the registered prior screening and reject future samples. Freeze source clocks, locations, received checksums and all prediction identities before scoring. Inspect telemetry agreement, spikes and held reading. No calibration or location choice from the later series."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "Each CDEC series has 1,344 target quarter-hours and 336 target hourly timestamps plus its own issue reading. The preissue and verification requests agree on 3,939 µS/cm at Sunrise and 10,917 at Cygnus at the issue.",
+    "Screening removed thirteen quarter-hour points and fifteen hourly points at Sunrise, one quarter-hour point and two hourly points at Cygnus. The 315 common screened hours at Sunrise and 334 at Cygnus agree exactly.",
+    "Before scoring, the seven-day minimum discrepancies from earlier data at the agency positions were +1,321 and +6,408 µS/cm respectively. The new issue clock and hashes were frozen separately."
+  ],
+  "limitations": [
+    "The test uses one additional historical launch. Scores are station RMS errors in µS/cm. Future external conditions are reconstructed. There is no prospective forecast, unobserved year or direct DSM2 QUAL match on this date.",
+    "The September 18 verification interval is separate from the original six scored intervals. Published earlier model results exist. Its initialization overlaps the September 3 verification period. This tests transfer to a different launch. It is neither a prospective test nor a new independent validation year. All other holdouts remain closed."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Both feeds can repeat measurements from the same sonde. Timestamp agreement does not establish the meter calibration or depth.",
+  "prediction": "Record availability is high. The flagged details remain in the raw sensitivity analysis.",
+  "decision": "Accept both as eligible for paired tests. Keep the instrument, position and raw-data sensitivity checks.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-mud-instrument-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Reproduction and scope",
+      "path": "tools/validation/bay_reaches_20261229/september.md"
+    },
+    {
+      "label": "Earlier dynamics",
+      "path": "tools/validation/bay_reaches_20261229/september_control.py"
+    },
+    {
+      "label": "First attempt",
+      "path": "tools/validation/bay_reaches_20261229/september-control.json"
+    },
+    {
+      "label": "Time integration check",
+      "path": "tools/validation/bay_reaches_20261229/september.py"
+    },
+    {
+      "label": "Free launch and comparison",
+      "path": "tools/validation/bay_reaches_20261229/september-launch.json"
+    },
+    {
+      "label": "Public station retrieval",
+      "path": "tools/validation/bay_reaches_20261229/september_sensors.py"
+    },
+    {
+      "label": "Source and checksums",
+      "path": "tools/validation/bay_reaches_20261229/september-sensors.json"
+    },
+    {
+      "label": "Derive updates",
+      "path": "tools/validation/bay_reaches_20261229/stability.py"
+    },
+    {
+      "label": "Known launch test",
+      "path": "tools/validation/bay_reaches_20261229/september-rehearsal.json"
+    },
+    {
+      "label": "Predictions before scoring",
+      "path": "tools/validation/bay_reaches_20261229/september_predict.py"
+    },
+    {
+      "label": "Time and support",
+      "path": "tools/validation/bay_reaches_20261229/september_scores.py"
+    },
+    {
+      "label": "Data coverage and sealed forecast hashes",
+      "path": "tools/validation/bay_reaches_20261229/september-quality.json"
+    },
+    {
+      "label": "Prelaunch site support",
+      "path": "tools/validation/bay_reaches_20261229/sep18-meter-innovation.csv"
+    },
+    {
+      "label": "stability",
+      "path": "tools/validation/bay_reaches_20261229/sep18-stability-predictors.json"
+    },
+    {
+      "label": "regional",
+      "path": "tools/validation/bay_reaches_20261229/sep18-regional-predictors.json"
+    },
+    {
+      "label": "checkflow",
+      "path": "tools/validation/bay_reaches_20261229/sep18-checkflow-predictors.json"
+    },
+    {
+      "label": "passage",
+      "path": "tools/validation/bay_reaches_20261229/sep18-passage-predictors.json"
+    },
+    {
+      "label": "Summary",
+      "path": "tools/validation/bay_reaches_20261229/september-summary.csv"
+    },
+    {
+      "label": "Station and target perturbations",
+      "path": "tools/validation/bay_reaches_20261229/september-stress.csv"
+    },
+    {
+      "label": "Forecast receipt · cloudzero",
+      "path": "tools/validation/bay_reaches_20261229/september-cloudzero-forecast.json"
+    },
+    {
+      "label": "Forecast receipt · inverse",
+      "path": "tools/validation/bay_reaches_20261229/september-inverse-forecast.json"
+    },
+    {
+      "label": "Forecast receipt · leastref",
+      "path": "tools/validation/bay_reaches_20261229/september-leastref-forecast.json"
+    },
+    {
+      "label": "Earlier trials",
+      "path": "tools/validation/bay_reaches_20261229/restart-atlas.md"
+    },
+    {
+      "label": "Tidal paths",
+      "path": "tools/validation/bay_reaches_20261229/passage.py"
+    },
+    {
+      "label": "Other sources",
+      "path": "tools/validation/bay_reaches_20261229/regional.py"
+    },
+    {
+      "label": "Measurement support",
+      "path": "tools/validation/bay_reaches_20261229/admit.py"
+    },
+    {
+      "label": "Perturbation timing",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

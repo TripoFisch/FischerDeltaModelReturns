@@ -1,0 +1,163 @@
+{
+  "clock": [
+    "2021-09-01",
+    "2021-09-03T00:00:00",
+    "2021-09-17"
+  ],
+  "diagnostic": true,
+  "input": {
+    "marollegat": {
+      "adapter_count": 0,
+      "failure": "AssertionError",
+      "file": "summer-marollegat.json",
+      "grades": {
+        "99": 2305
+      },
+      "message": "",
+      "n": 2305,
+      "sha256": "32af3095949c2e15d0d853a9ade72ba84537fc536575af2338c6a7702a7fe934"
+    },
+    "oosterschelde.roompotsluis.binnen": {
+      "adapter_count": 2305,
+      "data": {
+        "from": "2021-09-01T00:00:00+00:00",
+        "largest_internal_gap_s": 600,
+        "missing_including_endpoints": 0,
+        "native_count": 2305,
+        "offset_from_development_degrees": {
+          "Lat": 0.0,
+          "Lon": 0.0
+        },
+        "qualifiers": {
+          "Gecontroleerd:00": 2305
+        },
+        "raw_unit": "cm NAP",
+        "repeated_identical": 0,
+        "strict_00": 2305,
+        "to": "2021-09-17T00:00:00+00:00",
+        "usable": 2305,
+        "zone": "+01:00"
+      },
+      "file": "summer-oosterschelde.roompotsluis.binnen.json",
+      "grades": {
+        "00": 2305
+      },
+      "n": 2305,
+      "sha256": "a42c9db6f49bba55c19eb7067a12a0c627fcf07961a15e9605f2794498d3f159"
+    },
+    "oosterschelde.roompotsluis.buiten": {
+      "adapter_count": 2305,
+      "data": {
+        "from": "2021-09-01T00:00:00+00:00",
+        "largest_internal_gap_s": 600,
+        "missing_including_endpoints": 0,
+        "native_count": 2305,
+        "offset_from_development_degrees": {
+          "Lat": 0.0,
+          "Lon": 0.0
+        },
+        "qualifiers": {
+          "Gecontroleerd:00": 2305
+        },
+        "raw_unit": "cm NAP",
+        "repeated_identical": 0,
+        "strict_00": 2305,
+        "to": "2021-09-17T00:00:00+00:00",
+        "usable": 2305,
+        "zone": "+01:00"
+      },
+      "file": "summer-oosterschelde.roompotsluis.buiten.json",
+      "grades": {
+        "00": 2305
+      },
+      "n": 2305,
+      "sha256": "5866720c862183b4b460f480ab364e59453363566ecf343187bdf8e23cae2b45"
+    },
+    "stavenisse": {
+      "adapter_count": 2305,
+      "data": {
+        "from": "2021-09-01T00:00:00+00:00",
+        "largest_internal_gap_s": 600,
+        "missing_including_endpoints": 0,
+        "native_count": 2305,
+        "offset_from_development_degrees": {
+          "Lat": 0.0,
+          "Lon": 0.0
+        },
+        "qualifiers": {
+          "Gecontroleerd:00": 2303,
+          "Gecontroleerd:25": 2
+        },
+        "raw_unit": "cm NAP",
+        "repeated_identical": 0,
+        "strict_00": 2303,
+        "to": "2021-09-17T00:00:00+00:00",
+        "usable": 2305,
+        "zone": "+01:00"
+      },
+      "file": "summer-stavenisse.json",
+      "grades": {
+        "00": 2303,
+        "25": 2
+      },
+      "n": 2305,
+      "sha256": "0885737b9624f66dd4598ecfb26e75f701f131e00048c5e0ae68dd28beb955e3"
+    }
+  },
+  "manifest": "6d99c725fe25ced28dc054a3804084f51ac7aac5e4c81a3a8d182e761f891c2e",
+  "moments": "moments-summer.npz",
+  "period": "summer",
+  "post_hoc": true,
+  "sha256": "b535148a3241ea09a26ca94d9c3ee6d2d843e88efd70be96dafac9cfbc4e1856",
+  "site_checks": {
+    "marollegat": {
+      "expected": 2017,
+      "no_data": true,
+      "usable": false
+    },
+    "oosterschelde.roompotsluis.binnen": {
+      "both_00": 2017,
+      "expected": 2017,
+      "paired": 2017,
+      "usable": true
+    },
+    "stavenisse": {
+      "both_00": 2015,
+      "expected": 2017,
+      "paired": 2017,
+      "usable": true
+    }
+  },
+  "sites": [
+    "oosterschelde.roompotsluis.binnen",
+    "stavenisse"
+  ],
+  "steps": {
+    "300": {
+      "file": "stages-summer-300.json",
+      "means": {
+        "candidate": [
+          0.11396308565099184,
+          0.1139637515326409
+        ],
+        "current": [
+          0.2618026334926792,
+          0.26179201892019327
+        ],
+        "exterior": [
+          0.4795236691078716,
+          0.4794901429747115
+        ],
+        "span": [
+          0.22970376257970754,
+          0.22970038321044056
+        ],
+        "surface": [
+          0.1180050497081997,
+          0.11802211585609346
+        ]
+      },
+      "sha256": "95db8ed8dfd8e061e13d979bd4b4b7b0438e61c8b72513369013f40b0a11faa3"
+    }
+  }
+}
