@@ -1,0 +1,90 @@
+{
+  "id": "supply-origin-memory-20261229",
+  "title": "Did water from the previous week arrive after the forecast started?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "River water from the week before launch became more evident through week two at Bacon Island and Middle River. At Hood the signal almost disappeared.",
+  "results": [
+    "Bacon Island averaged 1.28%, 1.10%, 0.78%, 0.73% for the earlier drain pulse, and 6.23%, 9.97%, 18.06%, 17.78% for the two rivers together. The four numbers give day one, days one through five, week two and the final day in that order.",
+    "Middle River averaged 2.16%, 1.94%, 1.41%, 1.34% for the earlier drain pulse, and 1.16%, 3.10%, 13.09%, 15.09% for the two rivers together. The four numbers give day one, days one through five, week two and the final day in that order.",
+    "Hood averaged 0.10%, 0.02%, under 0.01%, under 0.01% for the earlier drain pulse, and 96.40%, 28.59%, 0.12%, 0.06% for the two rivers together. The four numbers give day one, days one through five, week two and the final day in that order.",
+    "In the October 3 replay at Middle River, the week before launch supplied a 25.50% river signal on the final day. All new water entering after launch gave only 7.62%. On November 2 those signals were 4.69% and 4.48%. The size of the delay changes substantially between dates."
+  ],
+  "physics": "Turning off every input label at launch separates arrival from continued supply. The concentrations describe only the preceding seven days of entry. Older stored water remains unassigned. These two-launch averages cannot be added to the six-launch averages in the other water experiment.",
+  "prediction": "No measured concentrations entered these four label runs. Two replays cannot establish how a change to the restart will score over a season.",
+  "decision": "Keep the existing restart. Test a longer history of observed drainage and stored salt before changing a starting concentration.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the first two registered dates for both pulses. No later cases entered this extension."
+    }
+  ],
+  "question": "Could the seven days of river and drainage input before launch remain important after two more weeks?",
+  "method": [
+    "Pulse one label into the named Delta drains and separately pulse another into the two main rivers. Shut off both labels at issue. Observe the tagged water through the following forecast period."
+  ],
+  "measured": [
+    "Paired October 3 and November 2 development replays of 2026. Percentages average the two launches equally, with separate labels for named island drains and combined Sacramento and Vernalis inputs. Results for all 43 model stations are retained."
+  ],
+  "limitations": [
+    "Seven days is the available simulation history, and older stored salt cannot be assigned to its original source."
+  ],
+  "reproduction": [
+    "Use the preceding-week directions in the study guide."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_supply_origin_20261229/memory-plan.md"
+    },
+    {
+      "label": "Earlier registration",
+      "path": "tools/validation/bay_supply_origin_20261229/water-plan.md"
+    },
+    {
+      "label": "Source removal test",
+      "path": "tools/validation/bay_supply_origin_20261229/loading-plan.md"
+    },
+    {
+      "label": "source tag.py",
+      "path": "tools/validation/bay_supply_origin_20261229/source_tag.py"
+    },
+    {
+      "label": "summarize.py",
+      "path": "tools/validation/bay_supply_origin_20261229/summarize.py"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_supply_origin_20261229/verify.py"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_supply_origin_20261229/receipts.json"
+    },
+    {
+      "label": "pulse.py",
+      "path": "tools/validation/bay_supply_origin_20261229/pulse.py"
+    },
+    {
+      "label": "memory records.json",
+      "path": "tools/validation/bay_supply_origin_20261229/memory-records.json"
+    },
+    {
+      "label": "water summary.json",
+      "path": "tools/validation/bay_supply_origin_20261229/water-summary.json"
+    }
+  ],
+  "source_commit": "c7528f391d6f34355248e2d72a330c2e25ad8f4c"
+}

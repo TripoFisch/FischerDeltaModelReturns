@@ -1,0 +1,127 @@
+{
+  "id": "bed-density-response-20261229",
+  "title": "Can a measured local salt slope improve the layer calculation?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A shorter pressure length reduced layer error relative to spreading the same measured contrast across 30 km.",
+  "question": "Does a shorter, axis-aware lower-sensor contrast improve on the same contrast spread over 30 km and on bed friction alone?",
+  "method": [
+    "Reuse the earlier layer-motion-head momentum solver without calibration or changes to pressure, mixing or drag. Condition on the sampled two-layer mean. Use adjacent pairs CM24–CM31 and CM31–TOL with one result per endpoint. Compare projected lower, unprojected lower, two-sensor average where available, same lower difference over 30 km and zero pressure. Use the same available forcing rows within each comparison.",
+    "Compare first and second halves separately. Keep incomplete records but label coverage below 80% in either fortnight. Report half-shear RMS error and mean inland half-shear near slack. Earlier Martinez–Mallard published values supply context only where paired input rows differ."
+  ],
+  "measured": [
+    "Look for a lower second-fortnight RMS error than both controls across every well-supported site pair. A mean improvement alone cannot justify promotion."
+  ],
+  "results": [
+    "Five endpoint comparisons passed the paired coverage check. Across their second halves, mean RMS error was 5.541 cm/s with friction, 5.466 with the same contrast over 30 km, 5.267 with a projected local gradient and 5.242 with an unprojected local gradient.",
+    "Each local axis projection beat both controls. The two-sensor average gave 5.308 cm/s. These five comparisons count CM31 twice in August 2022 using the two distinct neighboring reaches.",
+    "CM24 in January 2022 had 7.58 cm/s mean inland departure at depth near slack. The projected calculation supplied only 0.67 cm/s."
+  ],
+  "limitations": [
+    "The observed section proxy drives all solutions. These calculations cannot establish independent forecast gains or competition with another model.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Length changes the pressure scale. The local forcing leaves most of the observed departure at slack unresolved.",
+  "prediction": "The first control uses a local difference divided by 30 km. A comparison to the actual regional conductance follows separately.",
+  "decision": "Carry both local orientations into the paired regional check. Retain the present solver.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Carry both local orientations into the paired regional check. Retain the present solver."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_bed_density_20261229/bed-density-response-plan.md"
+    },
+    {
+      "label": "Earlier profile selection",
+      "path": "tools/validation/bay_bed_observed_20261229/support.json"
+    },
+    {
+      "label": "Earlier regional contrast",
+      "path": "tools/validation/bay_layer_motion_20261229/head-average.csv"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_bed_density_20261229/README.md"
+    },
+    {
+      "label": "Original questions and source-freeze hashes",
+      "path": "tools/validation/bay_bed_density_20261229/request.sha256"
+    },
+    {
+      "label": "USGS conductance download",
+      "path": "tools/validation/bay_bed_density_20261229/fetch.py"
+    },
+    {
+      "label": "Find published sensor heights",
+      "path": "tools/validation/bay_bed_density_20261229/meta.py"
+    },
+    {
+      "label": "Sensor metadata reader hash",
+      "path": "tools/validation/bay_bed_density_20261229/meta.sha256"
+    },
+    {
+      "label": "Instrument names and measurement heights",
+      "path": "tools/validation/bay_bed_density_20261229/sensors.json"
+    },
+    {
+      "label": "USGS request receipts",
+      "path": "tools/validation/bay_bed_density_20261229/water.json"
+    },
+    {
+      "label": "Reconstruct the current axes",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.py"
+    },
+    {
+      "label": "Rotation checks and profile coverage",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.json"
+    },
+    {
+      "label": "bearing.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.sha256"
+    },
+    {
+      "label": "Reconstruct local pressure and flow",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.py"
+    },
+    {
+      "label": "Local gradients, supports and layer errors",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.json"
+    },
+    {
+      "label": "gradient.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.sha256"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_bed_density_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_bed_density_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "Aggregate numerical checks",
+      "path": "tools/validation/bay_bed_density_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "c7528f391d6f34355248e2d72a330c2e25ad8f4c"
+}

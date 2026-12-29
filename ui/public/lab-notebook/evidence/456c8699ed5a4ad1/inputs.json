@@ -1,0 +1,53 @@
+{
+  "base_commit": "c7528f391d6f34355248e2d72a330c2e25ad8f4c",
+  "date": "2026-12-29",
+  "scope": "Base c7528f391d6f34355248e2d72a330c2e25ad8f4c. Days 1–28 UTC of August 2021, January and August 2022 only. Allow two prior days for conductivity. No May, June or September 2022, no 2023, no gate or protected trials. August 2013 has no matching USGS campaign here. Keep raw data private.",
+  "adcp": {
+    "authors": "Paul Stumpner and Trevor Violette",
+    "year": 2025,
+    "name": "Up-looking acoustic Doppler current profiler data from Suisun Bay and lower Sacramento River, CA from June 2021 - August 2023",
+    "archive": "https://doi.org/10.5066/P14QSDXY",
+    "release": "https://www.usgs.gov/data/looking-acoustic-doppler-current-profiler-data-suisun-bay-and-lower-sacramento-river-ca-june",
+    "catalog": "https://www.sciencebase.gov/catalog/item/67883440d34e60ddd4de2c0c?format=json",
+    "download": "https://www.sciencebase.gov/catalog/file/get/67883440d34e60ddd4de2c0c?name=Suisun%20Bay%20UL%20ADCP%20Data.zip",
+    "metadata": "https://www.sciencebase.gov/catalog/file/get/67883440d34e60ddd4de2c0c?name=Suisun%20Bay%20ADCP%20Data%202021-2023_metadata.xml",
+    "use": "CC0 1.0 Universal. USGS requests citation and careful attention to the metadata.",
+    "md5_publisher": "9d23b6edc398268df756988d855a6755",
+    "sha256_local": "3f9c2c32137b812f49538d9fb173f50ed49cdfed63a8a2e4c6eea815aa8693c1",
+    "size": 309993759,
+    "contextual_only": {
+      "CM24": "https://waterdata.usgs.gov/monitoring-location/USGS-380318121571501/",
+      "CM31": "https://pubs.usgs.gov/of/2023/1087/ofr20231087.pdf",
+      "TOL": "https://waterdata.usgs.gov/monitoring-location/USGS-11455485/",
+      "limitation": "Related stations are geographic context only. No assumption of identical moorings or registration to a salinity sensor."
+    }
+  },
+  "conductance": {
+    "provider": "US Geological Survey, National Water Information System, USGS 00095 specific conductance at 25 °C in µS/cm",
+    "retrieval": "Public historical, approved instantaneous, exact quarter-hour UTC, no flag. See water.json for HTTP receipts and sensors.json for documented sublocations. Two archived series at each site. The simultaneous time does not prove colocation or availability at historical forecast time.",
+    "stations": {
+      "CM24": {
+        "id": "380318121571501",
+        "name": "Suisun Bay at Channel Marker 24A near Bay Point",
+        "lat": 38.05509444,
+        "lon": -121.95429444,
+        "source": "https://waterdata.usgs.gov/monitoring-location/USGS-380318121571501/"
+      },
+      "CM31": {
+        "id": "11455508",
+        "name": "Suisun Bay at Van Sickle Island near Pittsburg",
+        "lat": 38.04953056,
+        "lon": -121.88755,
+        "source": "https://waterdata.usgs.gov/monitoring-location/USGS-11455508/"
+      },
+      "TOL": {
+        "id": "11455485",
+        "name": "Sacramento River below Toland Landing near Rio Vista",
+        "lat": 38.07780833,
+        "lon": -121.76728611,
+        "source": "https://waterdata.usgs.gov/monitoring-location/USGS-11455485/"
+      }
+    }
+  },
+  "regional": "California DWR California Data Exchange Center, Martinez and Mallard Island, conductivity sensor 100. See regional.json subset of published layer-motion-head receipts. Local derivative calculations only, no agency endorsement."
+}

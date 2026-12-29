@@ -1,0 +1,143 @@
+{
+  "id": "bed-density-buoyancy-20261229",
+  "title": "Does measured layering explain why the bed and surface part company?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Cutting mixing whenever measured layering is strong made the Bay Point current errors larger.",
+  "question": "Can two real sensor heights diagnose weak mixing better than enforcing the same mixing everywhere?",
+  "method": [
+    "Limit this mechanism to CM24 and TOL with documented upper and lower identities. Omit CM31 because its second series has no designated height. Test instantaneous and trailing 25-hour lower-minus-upper density instead of inferred density. For stable water use the same bulk Richardson reduction 1/(1 + Ri/0.25) as the earlier critical case, calculated on previous half-shear, a half-depth separation and the measured contrast. Retain neutral mixing when reversed. Test a conservative contrast after the 5% opposing shifts and one-sample clock errors.",
+    "Use projected adjacent lower contrast with and without these mixing changes. Include friction alone and Martinez–Mallard. Hold all input clocks, observations and resets common. Include an independent upper bound with zero vertical mixing but unchanged bed drag. Use the same two 80% fortnight checks as above."
+  ],
+  "measured": [
+    "Report every error against the same mean and signed slack target. Require lower second-fortnight RMS error and smaller absolute slack bias than the unmodified local calculation across all eligible records. Verify no salinity contrast restores mixed behavior."
+  ],
+  "results": [
+    "Across three supported Bay Point months the projected local calculation had 5.797 cm/s RMS error. Direct measured Richardson suppression raised this to 7.842 and the 25-hour version to 8.357. Zero vertical mixing gave 39.408.",
+    "The conservative error bound helped in both summers and worsened January. Its overall error was 6.018 cm/s. In January the measured switch even moved the predicted average bed departure seaward at slack.",
+    "Toland had insufficient first-fortnight coverage in both available cases. CM31 has no identified second height."
+  ],
+  "limitations": [
+    "Both instruments are fixed supports. The vertical range and exact timing of the effective layer mean are uncertain. TOL upper height is unspecified. This is a mechanism test driven by measurements and cannot validate forecasts.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Low simulated shear can imply a very large bulk Richardson number even when drag and pressure still require momentum exchange.",
+  "prediction": "The measured jump alone failed the velocity and timing objectives.",
+  "decision": "Reject unconditional suppression. Test finite mixing energy and a limited stirring distance separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject unconditional suppression. Test finite mixing energy and a limited stirring distance separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_bed_density_20261229/bed-density-buoyancy-plan.md"
+    },
+    {
+      "label": "Earlier profile selection",
+      "path": "tools/validation/bay_bed_observed_20261229/support.json"
+    },
+    {
+      "label": "Earlier regional contrast",
+      "path": "tools/validation/bay_layer_motion_20261229/head-average.csv"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_bed_density_20261229/README.md"
+    },
+    {
+      "label": "Original questions and source-freeze hashes",
+      "path": "tools/validation/bay_bed_density_20261229/request.sha256"
+    },
+    {
+      "label": "USGS conductance download",
+      "path": "tools/validation/bay_bed_density_20261229/fetch.py"
+    },
+    {
+      "label": "Find published sensor heights",
+      "path": "tools/validation/bay_bed_density_20261229/meta.py"
+    },
+    {
+      "label": "Sensor metadata reader hash",
+      "path": "tools/validation/bay_bed_density_20261229/meta.sha256"
+    },
+    {
+      "label": "Instrument names and measurement heights",
+      "path": "tools/validation/bay_bed_density_20261229/sensors.json"
+    },
+    {
+      "label": "USGS request receipts",
+      "path": "tools/validation/bay_bed_density_20261229/water.json"
+    },
+    {
+      "label": "Reconstruct the current axes",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.py"
+    },
+    {
+      "label": "Rotation checks and profile coverage",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.json"
+    },
+    {
+      "label": "bearing.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.sha256"
+    },
+    {
+      "label": "Reconstruct local pressure and flow",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.py"
+    },
+    {
+      "label": "Local gradients, supports and layer errors",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.json"
+    },
+    {
+      "label": "gradient.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.sha256"
+    },
+    {
+      "label": "Compare regional and local pressure",
+      "path": "tools/validation/bay_bed_density_20261229/compare.py"
+    },
+    {
+      "label": "compare.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/compare.sha256"
+    },
+    {
+      "label": "Matched pressure and buoyancy trials",
+      "path": "tools/validation/bay_bed_density_20261229/compare.json"
+    },
+    {
+      "label": "California DWR conductance receipts",
+      "path": "tools/validation/bay_bed_density_20261229/regional.json"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_bed_density_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_bed_density_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "Aggregate numerical checks",
+      "path": "tools/validation/bay_bed_density_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "c7528f391d6f34355248e2d72a330c2e25ad8f4c"
+}

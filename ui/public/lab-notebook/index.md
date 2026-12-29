@@ -157,6 +157,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How often does the older salt discrepancy persist, reverse or overshoot?](https://tripofisch.com/sturgeon/lab-notebook/supply-transfer-direction-20261229.html) · 2026-12-29 · completed
 - [Does a November salt discrepancy last into December?](https://tripofisch.com/sturgeon/lab-notebook/supply-transfer-december-20261229.html) · 2026-12-29 · completed
 - [Is the old salt discrepancy still present just before issue?](https://tripofisch.com/sturgeon/lab-notebook/supply-transfer-confirmation-20261229.html) · 2026-12-29 · completed
+- [How much river or drain water reaches Bacon Island, Middle River and Hood in two weeks?](https://tripofisch.com/sturgeon/lab-notebook/supply-origin-water-20261229.html) · 2026-12-29 · completed
+- [Did water from the previous week arrive after the forecast started?](https://tripofisch.com/sturgeon/lab-notebook/supply-origin-memory-20261229.html) · 2026-12-29 · completed
+- [Could removing salt from incoming water account for the observed errors?](https://tripofisch.com/sturgeon/lab-notebook/supply-origin-loading-20261229.html) · 2026-12-29 · completed
 - [Do restored section budgets also recover the intermediate Bay currents?](https://tripofisch.com/sturgeon/lab-notebook/subframes-withheld-20261229.html) · 2026-12-29 · completed
 - [Can a shear penalty or the native pressure pattern remove the remaining current peaks?](https://tripofisch.com/sturgeon/lab-notebook/subframes-viscosity-20261229.html) · 2026-12-29 · completed
 - [Can one minimum-energy current replace guesses at every triangle edge?](https://tripofisch.com/sturgeon/lab-notebook/subframes-variational-20261229.html) · 2026-12-29 · completed
@@ -1383,6 +1386,15 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can one gate law cross between the Bay and a physical model without refitting?](https://tripofisch.com/sturgeon/lab-notebook/calcasieu-scale-20261229.html) · 2026-12-29 · completed
 - [Does the Calcasieu laboratory loss ratio use the measured barrel velocity?](https://tripofisch.com/sturgeon/lab-notebook/calcasieu-gauge-20261229.html) · 2026-12-29 · completed
 - [Which Calcasieu comparisons survive inconsistent opening angles?](https://tripofisch.com/sturgeon/lab-notebook/calcasieu-angles-20261229.html) · 2026-12-29 · completed
+- [Does taking fewer readings hide enough opposing flow to explain the apparent differences between instruments?](https://tripofisch.com/sturgeon/lab-notebook/cadence-turns-20261229.html) · 2026-12-29 · completed
+- [Does less frequent input change the forecast at the very same six-minute targets?](https://tripofisch.com/sturgeon/lab-notebook/cadence-training-20261229.html) · 2026-12-29 · completed
+- [Does the Bay Point mixing rule work when the network has to predict its own vertical density contrast?](https://tripofisch.com/sturgeon/lab-notebook/cadence-straining-20261229.html) · 2026-12-29 · completed
+- [Can the spread of earlier layer readings protect against false countercurrents?](https://tripofisch.com/sturgeon/lab-notebook/cadence-spread-20261229.html) · 2026-12-29 · completed
+- [Can drag supply the missing part of tidal shear while preserving the fitted tide?](https://tripofisch.com/sturgeon/lab-notebook/cadence-remainder-20261229.html) · 2026-12-29 · completed
+- [Can we borrow a layer contrast from earlier tides that approached slack the same way?](https://tripofisch.com/sturgeon/lab-notebook/cadence-paths-20261229.html) · 2026-12-29 · completed
+- [Should a vertical salt contrast travel with the water through Port Chicago?](https://tripofisch.com/sturgeon/lab-notebook/cadence-parcel-20261229.html) · 2026-12-29 · completed
+- [Can bed stress with a finite response time forecast a turn better than a tidal clock?](https://tripofisch.com/sturgeon/lab-notebook/cadence-drag-20261229.html) · 2026-12-29 · completed
+- [Does the distance water has travelled predict a velocity reversal better than elapsed time?](https://tripofisch.com/sturgeon/lab-notebook/cadence-distance-20261229.html) · 2026-12-29 · completed
 - [How should repeated forecasts of the same week count when readings are missing?](https://tripofisch.com/sturgeon/lab-notebook/bounded-heat-shared-20261229.html) · 2026-12-29 · completed
 - [Where do salmon temperature indices have enough evidence to judge forecasts?](https://tripofisch.com/sturgeon/lab-notebook/bounded-heat-matrix-20261229.html) · 2026-12-29 · completed
 - [Can existing thermometer readings prove that a missed week was warm?](https://tripofisch.com/sturgeon/lab-notebook/bounded-heat-limit-20261229.html) · 2026-12-29 · completed
@@ -1414,6 +1426,15 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can a conservative shear response predict the two layer reversals?](https://tripofisch.com/sturgeon/lab-notebook/bed-observed-exchange-20261229.html) · 2026-12-29 · completed
 - [Does a nonlinear bed stress law carry a tidal reversal across seasons?](https://tripofisch.com/sturgeon/lab-notebook/bed-observed-drag-20261229.html) · 2026-12-29 · completed
 - [What do the archived current profilers actually measure?](https://tripofisch.com/sturgeon/lab-notebook/bed-observed-archive-20261229.html) · 2026-12-29 · completed
+- [Can turbulence do enough work to mix a measured salt layer?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-work-20261229.html) · 2026-12-29 · completed
+- [Can three stations separate channel pressure from pressure across the channel?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-triangle-20261229.html) · 2026-12-29 · completed
+- [Does growing rather than persistent stratification delay the flood turn?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-strain-20261229.html) · 2026-12-29 · completed
+- [Can a measured local salt slope improve the layer calculation?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-response-20261229.html) · 2026-12-29 · completed
+- [Does a pressure gradient follow the waterway or the straight survey line?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-path-20261229.html) · 2026-12-29 · completed
+- [Does the direction of salt transport change the mixing length?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-overturn-20261229.html) · 2026-12-29 · completed
+- [Does the local salt difference support a landward current near the bed?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-gradient-20261229.html) · 2026-12-29 · completed
+- [Does measured layering explain why the bed and surface part company?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-buoyancy-20261229.html) · 2026-12-29 · completed
+- [Which direction do the current meters actually measure?](https://tripofisch.com/sturgeon/lab-notebook/bed-density-bearing-20261229.html) · 2026-12-29 · completed
 - [Can Sturgeon carry a coastal tide over its own Bay delivery mesh?](https://tripofisch.com/sturgeon/lab-notebook/bayfvcom-tidal-20261229.html) · 2026-12-29 · completed
 - [What happened to the last missed patch of native water?](https://tripofisch.com/sturgeon/lab-notebook/bayfvcom-pockets-20261229.html) · 2026-12-29 · completed
 - [What shoreline and river interfaces does the Bay adapter actually use?](https://tripofisch.com/sturgeon/lab-notebook/bayfvcom-grid-20261229.html) · 2026-12-29 · completed

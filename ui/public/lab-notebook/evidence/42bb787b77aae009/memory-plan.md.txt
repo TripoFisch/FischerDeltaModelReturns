@@ -1,0 +1,7 @@
+# Is the drainage signature already in the water at launch?
+
+Register December 29, 2026 UTC after the November 2 post-launch result and before any preceding-week label is run. The meter comparison there cannot be explained by removing salt from just the next fortnight of incoming river water. Ask whether the previous seven days left a distinct fingerprint.
+
+Start the passive solver seven days before each of the already registered issue times with zero tag. Tag only external water entering during those seven days. Then switch all input concentrations to zero at the launch boundary and carry the labels for the original reporting horizon. The previously calculated post-launch labels remain separate. Use one tag for named DICU drains and, as a competing source, one for the combination of Sacramento and Vernalis. Keep all physical and model limitations in the water plan. No observation is used in the tagging. No salt state is inferred from an arbitrary ratio of tags.
+
+Priority is November 2, then October 3 across both tags, then November 19 and the other dates as capacity permits. Record every completed comparison. Use identical water, sampling clock, station support and daily partitions for the two labels. Require mass residual under 1e-6 and nonnegative finite estimates. Report the day one, early, late and final-day contribution. A positive tag indicates opportunity for delayed transport, not a measurement or proof that a water-quality boundary is wrong. No model change or protected interval.

@@ -1,0 +1,99 @@
+{
+  "id": "bed-density-bearing-20261229",
+  "title": "Which direction do the current meters actually measure?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The three instruments use very different downstream directions. The bends are large enough to affect any projection of a salt gradient.",
+  "question": "Are straight lines between salinity stations a good guide to the lower and upper currents?",
+  "method": [
+    "Regress the released downstream component on east and north speed without intercept using wet bins below 85% of pressure height, absolute speeds below 6 m/s. Check stability across fortnights and depth halves. Estimate the principal axis independently from the velocity covariance and point it downstream.",
+    "Check whether angles change the sign of the gradient along the station chord. Retain weak months. Use a fixed contiguous bin set with at least 90% wet support, minimum five bins, complete profiles only."
+  ],
+  "measured": [
+    "Report clockwise bearings, norm, reconstruction RMS, principal axis and projection. Flag rotation error above 2 cm/s or norm farther than 0.02 from one. No adjustment to the provider headings."
+  ],
+  "results": [
+    "The east and north readings reproduce 278° downstream at CM24, 234° at CM31 and 224° at Toland. Both depth groups and both sampled fortnights agree at each available site.",
+    "Seven site-months had profiles. Every fit passed the norm and 2 cm/s limits. The independently estimated principal axes range from 272.90° to 277.70° at CM24 and stay within 1° of the other two recorded axes.",
+    "There were no usable CM31 profiles in August 2021 or Toland profiles in August 2022. The partial August 2021 Toland record contributed 1,664 complete profiles."
+  ],
+  "limitations": [
+    "Chords use gauge metadata. A chord cannot establish the actual length, curvature or bed slope of a channel.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "The component identity establishes the chosen downstream axes. The covariance check uses the same instrument and cannot independently validate compass alignment.",
+  "prediction": "No forecast was made.",
+  "decision": "Use the documented rotations in research. Test the projected and unprojected pressure differences separately.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Use the documented rotations in research. Test the projected and unprojected pressure differences separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_bed_density_20261229/bed-density-bearing-plan.md"
+    },
+    {
+      "label": "Earlier profile selection",
+      "path": "tools/validation/bay_bed_observed_20261229/support.json"
+    },
+    {
+      "label": "Earlier regional contrast",
+      "path": "tools/validation/bay_layer_motion_20261229/head-average.csv"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_bed_density_20261229/README.md"
+    },
+    {
+      "label": "Original questions and source-freeze hashes",
+      "path": "tools/validation/bay_bed_density_20261229/request.sha256"
+    },
+    {
+      "label": "USGS conductance download",
+      "path": "tools/validation/bay_bed_density_20261229/fetch.py"
+    },
+    {
+      "label": "Reconstruct the current axes",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.py"
+    },
+    {
+      "label": "bearing.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.sha256"
+    },
+    {
+      "label": "Rotation checks and profile coverage",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.json"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_bed_density_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_bed_density_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "Aggregate numerical checks",
+      "path": "tools/validation/bay_bed_density_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "c7528f391d6f34355248e2d72a330c2e25ad8f4c"
+}

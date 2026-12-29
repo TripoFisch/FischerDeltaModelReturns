@@ -1,0 +1,155 @@
+{
+  "id": "bed-density-work-20261229",
+  "title": "Can turbulence do enough work to mix a measured salt layer?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Limiting turbulence by the energy needed to lift saltier water helped the flood turn and badly delayed the ebb turn.",
+  "question": "Can the cost of lifting denser water limit mixing without the near-zero velocity instability of a Richardson switch?",
+  "method": [
+    "At the two named upper and lower pairs, compare unmodified mixing, measured Richardson mixing, and a finite-energy cap. Fractional reduction of the density jump cannot cost more than the turbulent energy estimated from friction velocity squared. Cost to homogenize two equal layers is g H Δρ / (8ρ). Carry a nonnegative turbulence reservoir forward with production from bed stirring and implicit dissipation, following the earlier energy study. Deplete only the fraction allowed each step. Test a second bound which replenishes the reservoir each step with the original lagged friction speed squared.",
+    "Use adjacent unprojected lower gradients with a 25-hour mean and the regional comparator, the same wet-bin and 80% coverage rules, no calibration, fixed 15-minute steps. Retain the measured density jump at every step as an external diagnostic. Include a conservative sensitivity using the signed opposing 5% offsets. Verify the zero-jump limit of the instantaneous reservoir and nonnegative energy. Check all tide turns on common support."
+  ],
+  "measured": [
+    "Require improved RMS and both tide directions, no loss of matches, across eligible second halves. Treat the saturated and unstratified limits as diagnostics. No scheme enters the release."
+  ],
+  "results": [
+    "Across three adequately supported CM24 second halves, the ordinary local error was 5.798 cm/s. Carrying a turbulence reservoir raised this to 8.059. Replenishing it each step gave 16.411.",
+    "The carried reservoir improved flood timing from 10.23 to 4.60 minutes but worsened ebb timing from 6.47 to 20.34. The common set covered 152 flood and 153 ebb turns. The replenished alternative missed one ebb and produced one extra.",
+    "The conservative sensor offset reduced the carried result to 6.422 cm/s. It still lost to ordinary mixing in two of three months."
+  ],
+  "limitations": [
+    "An external density record is not a prognostic salt budget. Potential energy from temperature and a complete turbulent kinetic energy budget are unavailable.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "An externally measured density difference repeatedly imposes an energy cost without representing the history of that water. A cap on work can leave too much shear through the opposite reversal.",
+  "prediction": "Both energy alternatives fail the joint test.",
+  "decision": "Reject these externally imposed energy limits. Check the direction and growth of the salt difference.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject these externally imposed energy limits. Check the direction and growth of the salt difference."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_bed_density_20261229/bed-density-work-plan.md"
+    },
+    {
+      "label": "Earlier profile selection",
+      "path": "tools/validation/bay_bed_observed_20261229/support.json"
+    },
+    {
+      "label": "Earlier regional contrast",
+      "path": "tools/validation/bay_layer_motion_20261229/head-average.csv"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_bed_density_20261229/README.md"
+    },
+    {
+      "label": "Original questions and source-freeze hashes",
+      "path": "tools/validation/bay_bed_density_20261229/request.sha256"
+    },
+    {
+      "label": "USGS conductance download",
+      "path": "tools/validation/bay_bed_density_20261229/fetch.py"
+    },
+    {
+      "label": "Find published sensor heights",
+      "path": "tools/validation/bay_bed_density_20261229/meta.py"
+    },
+    {
+      "label": "Sensor metadata reader hash",
+      "path": "tools/validation/bay_bed_density_20261229/meta.sha256"
+    },
+    {
+      "label": "Instrument names and measurement heights",
+      "path": "tools/validation/bay_bed_density_20261229/sensors.json"
+    },
+    {
+      "label": "USGS request receipts",
+      "path": "tools/validation/bay_bed_density_20261229/water.json"
+    },
+    {
+      "label": "Reconstruct the current axes",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.py"
+    },
+    {
+      "label": "Rotation checks and profile coverage",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.json"
+    },
+    {
+      "label": "bearing.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.sha256"
+    },
+    {
+      "label": "Reconstruct local pressure and flow",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.py"
+    },
+    {
+      "label": "Local gradients, supports and layer errors",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.json"
+    },
+    {
+      "label": "gradient.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.sha256"
+    },
+    {
+      "label": "Compare regional and local pressure",
+      "path": "tools/validation/bay_bed_density_20261229/compare.py"
+    },
+    {
+      "label": "compare.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/compare.sha256"
+    },
+    {
+      "label": "Matched pressure and buoyancy trials",
+      "path": "tools/validation/bay_bed_density_20261229/compare.json"
+    },
+    {
+      "label": "California DWR conductance receipts",
+      "path": "tools/validation/bay_bed_density_20261229/regional.json"
+    },
+    {
+      "label": "Check reach length, mixing energy and turn timing",
+      "path": "tools/validation/bay_bed_density_20261229/alternatives.py"
+    },
+    {
+      "label": "alternatives.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/alternatives.sha256"
+    },
+    {
+      "label": "Velocity and timing by reach and energy assumption",
+      "path": "tools/validation/bay_bed_density_20261229/alternatives.json"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_bed_density_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_bed_density_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "Aggregate numerical checks",
+      "path": "tools/validation/bay_bed_density_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "c7528f391d6f34355248e2d72a330c2e25ad8f4c"
+}

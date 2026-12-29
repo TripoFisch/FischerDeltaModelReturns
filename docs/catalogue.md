@@ -298,6 +298,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_arrivals_20261227/sacramento-wave-against-provider-plan.md`](../tools/validation/bay_arrivals_20261227/sacramento-wave-against-provider-plan.md)
 - [`tools/validation/bay_arrivals_20261227/sacramento-wave-relay-plan.md`](../tools/validation/bay_arrivals_20261227/sacramento-wave-relay-plan.md)
 
+## Validation archive / bay_bed_density_20261229
+
+- [`tools/validation/bay_bed_density_20261229/README.md`](../tools/validation/bay_bed_density_20261229/README.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-bearing-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-bearing-plan.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-buoyancy-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-buoyancy-plan.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-gradient-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-gradient-plan.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-overturn-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-overturn-plan.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-path-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-path-plan.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-response-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-response-plan.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-strain-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-strain-plan.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-triangle-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-triangle-plan.md)
+- [`tools/validation/bay_bed_density_20261229/bed-density-work-plan.md`](../tools/validation/bay_bed_density_20261229/bed-density-work-plan.md)
+- [`tools/validation/bay_bed_density_20261229/reproduce.md`](../tools/validation/bay_bed_density_20261229/reproduce.md)
+
 ## Validation archive / bay_bed_observed_20261229
 
 - [`tools/validation/bay_bed_observed_20261229/README.md`](../tools/validation/bay_bed_observed_20261229/README.md)
@@ -355,6 +369,19 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_cadence_20261227/salt-clock-portability-plan.md`](../tools/validation/bay_cadence_20261227/salt-clock-portability-plan.md)
 - [`tools/validation/bay_cadence_20261227/salt-hourly-reporting-plan.md`](../tools/validation/bay_cadence_20261227/salt-hourly-reporting-plan.md)
 - [`tools/validation/bay_cadence_20261227/salt-independent-hours-plan.md`](../tools/validation/bay_cadence_20261227/salt-independent-hours-plan.md)
+
+## Validation archive / bay_cadence_20261229
+
+- [`tools/validation/bay_cadence_20261229/cadence-distance-plan.md`](../tools/validation/bay_cadence_20261229/cadence-distance-plan.md)
+- [`tools/validation/bay_cadence_20261229/cadence-drag-plan.md`](../tools/validation/bay_cadence_20261229/cadence-drag-plan.md)
+- [`tools/validation/bay_cadence_20261229/cadence-parcel-plan.md`](../tools/validation/bay_cadence_20261229/cadence-parcel-plan.md)
+- [`tools/validation/bay_cadence_20261229/cadence-paths-plan.md`](../tools/validation/bay_cadence_20261229/cadence-paths-plan.md)
+- [`tools/validation/bay_cadence_20261229/cadence-remainder-plan.md`](../tools/validation/bay_cadence_20261229/cadence-remainder-plan.md)
+- [`tools/validation/bay_cadence_20261229/cadence-spread-plan.md`](../tools/validation/bay_cadence_20261229/cadence-spread-plan.md)
+- [`tools/validation/bay_cadence_20261229/cadence-straining-plan.md`](../tools/validation/bay_cadence_20261229/cadence-straining-plan.md)
+- [`tools/validation/bay_cadence_20261229/cadence-training-plan.md`](../tools/validation/bay_cadence_20261229/cadence-training-plan.md)
+- [`tools/validation/bay_cadence_20261229/cadence-turns-plan.md`](../tools/validation/bay_cadence_20261229/cadence-turns-plan.md)
+- [`tools/validation/bay_cadence_20261229/reproduce.md`](../tools/validation/bay_cadence_20261229/reproduce.md)
 
 ## Validation archive / bay_calcasieu_20261229
 
@@ -2779,6 +2806,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_subframes_20261229/subframes-variational-plan.md`](../tools/validation/bay_subframes_20261229/subframes-variational-plan.md)
 - [`tools/validation/bay_subframes_20261229/subframes-viscosity-plan.md`](../tools/validation/bay_subframes_20261229/subframes-viscosity-plan.md)
 - [`tools/validation/bay_subframes_20261229/subframes-withheld-plan.md`](../tools/validation/bay_subframes_20261229/subframes-withheld-plan.md)
+
+## Validation archive / bay_supply_origin_20261229
+
+- [`tools/validation/bay_supply_origin_20261229/loading-plan.md`](../tools/validation/bay_supply_origin_20261229/loading-plan.md)
+- [`tools/validation/bay_supply_origin_20261229/memory-plan.md`](../tools/validation/bay_supply_origin_20261229/memory-plan.md)
+- [`tools/validation/bay_supply_origin_20261229/paired-support.md`](../tools/validation/bay_supply_origin_20261229/paired-support.md)
+- [`tools/validation/bay_supply_origin_20261229/reproduce.md`](../tools/validation/bay_supply_origin_20261229/reproduce.md)
+- [`tools/validation/bay_supply_origin_20261229/water-plan.md`](../tools/validation/bay_supply_origin_20261229/water-plan.md)
 
 ## Validation archive / bay_supply_transfer_20261229
 

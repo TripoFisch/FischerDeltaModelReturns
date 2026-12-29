@@ -1,0 +1,7 @@
+# Independent checks of the source runs
+
+Added before regional scoring on December 29, 2026 UTC. A November 2 spot check on three gauges had already been inspected. The original loading and water questions and all stop rules stand. This is the routine accounting check for those tests.
+
+Compare every accepted station and clock in the published regional archive, including withheld gauges. Require the native unchanged control to be byte-identical in concentration to the archived baseline and reproduce every regional count, mean error and root mean square error. In the three released QUAL development windows use the existing aligned masks only. The published paired comparison originally verified matching times and identical measured observations. It then removed nonfinite QUAL values. Thus require identical counts as well as matching earlier errors. If a clock loses support, report it unsupported. No fallback score. Do not use the displaced Emmaton comparison.
+
+Report the whole window, first five days and second week against QUAL. The first-five-day square error is the sum of the days 1–2 and 3–5 square errors, each weighted by its observed count. Report wins, losses, magnitudes and the exact supported denominator, separate from the held-reading screen. This is a diagnostic against a paired model. Keep gains and harms visible at the original seven regional periods. Do not reuse QUAL, later observed concentrations or earlier scores to choose a forcing.

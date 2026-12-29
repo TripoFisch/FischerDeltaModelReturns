@@ -1,0 +1,128 @@
+{
+  "id": "bed-density-gradient-20261229",
+  "title": "Does the local salt difference support a landward current near the bed?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The measured seaward salt difference persists across both reaches. In January the vertical difference nearly disappears at Toland while remaining large at Bay Point.",
+  "question": "Does the measured longitudinal contrast still point inland after projecting along the recorded channel, and is deeper water saltier?",
+  "method": [
+    "Retrieve USGS 00095 at Bay Point 24A, Van Sickle and Toland. Separate sensors by series and documented height only. Keep approved readings, explicit UTC clocks, no interpolation. Compare adjacent pairs with the same endpoint contrast spread over 30 km. Compare to the previous regional pressure study separately.",
+    "Use a trailing 25-hour mean requiring 90% coverage. Lower sensor difference divided by chord, then projected onto the provider axis. Compare instantaneous differences, ±15 minute clock perturbation and worst-case opposing 5% conductivity shifts. Report upper or secondary instrument as a distinct check wherever documented.",
+    "Diagnostic baroclinic forcing is 9.81 times sampled thickness times 0.00075/1500 times projected conductivity gradient divided by four. Test direction of lower-minus-upper half shear near observed slack, |mean| < 0.05 m/s. Report first and second fortnight separately, no fitting."
+  ],
+  "measured": [
+    "Report supports, gradients and signed shear in the same data. Require stable salt sign under shifts and independent depth support before interpreting stratification. No promotion."
+  ],
+  "results": [
+    "The 18 public USGS queries returned 49,960 readings. Every eligible 25-hour lower-sensor contrast was positive under opposing 5% errors and one 15-minute shift. Both station pairs retained that sign in all three months.",
+    "January lower minus upper averaged 1,734 µS/cm at Bay Point and 18 at Toland using trailing means. Only 97 of 1,431 Toland comparisons retained a reliably positive sign under the stress scenario, versus 2,686 of 2,686 at Bay Point.",
+    "Toland averaged −347 µS/cm in August 2021. Preserve this unexpected sign for review. CM31 has a separate series without a height label. It cannot document vertical layering."
+  ],
+  "limitations": [
+    "Specific conductance is a density proxy. The barotropic head, temperature and lateral pressure are unmeasured. Sensitivities are scenarios, not instrument tolerances.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "Winter Toland water may be too weakly stratified for a persistent bottom return. Uncertain heights, missing observations and lateral separation prevent a firm physical attribution.",
+  "prediction": "The gradients are measured retrospectively, with no forecast claim.",
+  "decision": "Keep the local lower-sensor gradient for testing. Do not infer a CM31 upper sensor or a verified reversed density gradient at Toland.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the local lower-sensor gradient for testing. Do not infer a CM31 upper sensor or a verified reversed density gradient at Toland."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_bed_density_20261229/bed-density-gradient-plan.md"
+    },
+    {
+      "label": "Earlier profile selection",
+      "path": "tools/validation/bay_bed_observed_20261229/support.json"
+    },
+    {
+      "label": "Earlier regional contrast",
+      "path": "tools/validation/bay_layer_motion_20261229/head-average.csv"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_bed_density_20261229/README.md"
+    },
+    {
+      "label": "Original questions and source-freeze hashes",
+      "path": "tools/validation/bay_bed_density_20261229/request.sha256"
+    },
+    {
+      "label": "USGS conductance download",
+      "path": "tools/validation/bay_bed_density_20261229/fetch.py"
+    },
+    {
+      "label": "Find published sensor heights",
+      "path": "tools/validation/bay_bed_density_20261229/meta.py"
+    },
+    {
+      "label": "Sensor metadata reader hash",
+      "path": "tools/validation/bay_bed_density_20261229/meta.sha256"
+    },
+    {
+      "label": "Instrument names and measurement heights",
+      "path": "tools/validation/bay_bed_density_20261229/sensors.json"
+    },
+    {
+      "label": "USGS request receipts",
+      "path": "tools/validation/bay_bed_density_20261229/water.json"
+    },
+    {
+      "label": "Reconstruct the current axes",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.py"
+    },
+    {
+      "label": "Rotation checks and profile coverage",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.json"
+    },
+    {
+      "label": "bearing.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/bearing.sha256"
+    },
+    {
+      "label": "Reconstruct local pressure and flow",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.py"
+    },
+    {
+      "label": "Local gradients, supports and layer errors",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.json"
+    },
+    {
+      "label": "gradient.sha256",
+      "path": "tools/validation/bay_bed_density_20261229/gradient.sha256"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_bed_density_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_bed_density_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_bed_density_20261229/inputs.json"
+    },
+    {
+      "label": "Aggregate numerical checks",
+      "path": "tools/validation/bay_bed_density_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "c7528f391d6f34355248e2d72a330c2e25ad8f4c"
+}
