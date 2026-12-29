@@ -1,0 +1,121 @@
+{
+  "id": "grant-followup-direction-20261229",
+  "title": "Can a seasonal structure explain the asymmetry of the tide?",
+  "date": "2026-12-29",
+  "phase": "Grant Line Canal operations and flow direction",
+  "status": "completed",
+  "summary": "Brief reversals involved little of the total volume but many changes in direction.",
+  "question": "If one direction is impeded by a barrier, does Grant Line have a different signed flow pattern in the proposed operating period?",
+  "method": [
+    "Compare raw quarter-hourly USGS 00060 discharge at 11313240 with the registered concurrent Old River at Bacon Island and Middle River at Middle River. Use 2026 for development, and earlier archived matching years as separate retrospective checks where available. Use documented physical windows if supported. Also compare fixed July and November 1–30 as two seasonal regimes. Retain full data signs, ±15 minute timing, high and low flow conditions, USGS flags and missing intervals. A change at all gauges suggests a broader hydrologic change."
+  ],
+  "measured": [
+    "Require at least ten paired complete-enough 24-hour days per regime, at least 90% measured support per day and unbroken 15-minute pairs for turns. Compare the two signs separately, using both unmodified and daily mean removed flows, asymmetry in volume and counts of short turns. Check the contrast after subtracting nearby station changes. Cross-year agreement in direction and resistance to sign uncertainty justify a follow-up only. These are simultaneous physical diagnostics."
+  ],
+  "results": [
+    "July 2026 had 204 turns in 2,852 paired samples. The 47 excursions lasting at most an hour carried 1.71% of the unsigned volume. November had 125 turns, 11 such excursions and 0.089%.",
+    "The negative share fell from 43.71% to 32.68%. The July excess was +1.49 percentage points after subtracting the Bacon Island change and −1.87 after subtracting the Middle River change. Moving the canal clock 15 minutes either way put the July share between 43.66% and 43.78%.",
+    "The seven complete days after documented removal were insufficient for the required ten. An approved-only comparison also had no eligible days across all three gauges."
+  ],
+  "limitations": [
+    "The previous Grant Line Canal trial on channel 213 missed 210 of 515 observed reversals. Keep every original signed turn. No production changes, no 2025 or protected periods, no new gauge requests by this study. Use prior public agency documents and existing local archived discharge only. Public references are checked at study time for provenance. Historical dates of actual operations cannot drive a forecast unless the instruction was recorded before issue.",
+    "The source time may precede the original delivery time. Revisions and incomplete observations limit interpretation. Exact gate records were unavailable. These are archived diagnostics with no date-matched issued competitor."
+  ],
+  "reproduction": [
+    "See reproduce.md and the source hashes. The numerical checks used preserved USGS responses. Run report.py on the saved tables for the monthly contrasts."
+  ],
+  "physics": "A sign change near zero can involve very little water. The difference between controls prevents a unique attribution to operations.",
+  "prediction": "These paired samples describe observations only. Reference choice affects the result.",
+  "decision": "Retain all measured turns and report the associated volume alongside the counts.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the question and criteria before inspecting the new results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the historical evidence, comparisons and decision. No production setting changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/direction-plan.md",
+      "label": "Frozen plan"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-events-sites.csv",
+      "label": "Earlier comparison"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-locations.json",
+      "label": "Gauge and model locations"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json",
+      "label": "Prior station receipts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/README.md",
+      "label": "Results across all comparisons"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md",
+      "label": "Gauge identity, timing and operating records"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/methods.md",
+      "label": "Methods and matching criteria"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/reproduce.md",
+      "label": "Offline reproduction"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/protocol.json",
+      "label": "Original plans, inputs and code"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/evaluated.json",
+      "label": "Result hashes"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_inputs.py",
+      "label": "Station support and clocks"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_run.py",
+      "label": "Historical evaluation"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/report.py",
+      "label": "Summary calculations"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/checks.json",
+      "label": "Measurement support"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_direction.py",
+      "label": "Directional volume and turn counts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_mechanism.py",
+      "label": "Signed and delayed responses"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_pumps.py",
+      "label": "Daily operations regressions"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/term91.csv",
+      "label": "Daily operations fields"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/patterns.json",
+      "label": "Signed volumes by month"
+    }
+  ]
+}

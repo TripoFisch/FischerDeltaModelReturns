@@ -1,0 +1,82 @@
+{
+  "id": "channels-port-source-20261229",
+  "title": "How much of Port Chicago’s salt error is the water supply and how much is the tide?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Both Sturgeon and DSM2 put too little salt at Port Chicago on the three shared starts. The average error within each 25-hour block accounted for 76–86% of squared error.",
+  "question": "Are both models missing the slowly varying background, a displacement of the fast tidal signal, or a different quantity at the gauge?",
+  "method": [
+    "Use the six archived Sturgeon margin fields and matching observations, the earlier measured km 66 survey scores and the three historical QUAL dates. Partition squared error by the mean of each sequential 25-hour block and departures around that mean, including partial blocks. Report sign, apparent clock lag within three hours and change after a quarter-hour clock stress. Compare neighboring sites and preserve mismatched support."
+  ],
+  "measured": [
+    "Report original means, paired RMSE and count of readings, map mismatch and timing sensitivity. At least 24 matched samples per window. Clock search and contemporaneous decomposition are diagnostic only. No changing a clock, dropping a gauge or moving the comparison point."
+  ],
+  "results": [
+    "On October 3, October 18 and November 2, Sturgeon’s mean conductivity errors were −2,536, −2,907 and −2,179 µS/cm. The slow part accounted for 79.70%, 85.81% and 75.67% of squared error. DSM2 QUAL gave 79.61%, 85.76% and 75.61%.",
+    "Within the three-hour search the best shift was 15 minutes on each shared date. This reduced Sturgeon’s error by just 13, 18 and 21 µS/cm on the same readings.",
+    "The slow shares were 42.07%, 55.01% and 49.87% on August 19, September 3 and November 19. Moving the sample to the surveyed km 66 location increased the earlier field error on all six starts."
+  ],
+  "limitations": [
+    "The 25-hour means and best clock shifts use verification data after the start. They diagnose an error and cannot be used to correct a forecast.",
+    "Previously seen 2026 historical inputs. No held-out calibration period. Use archive identifiers and original clocks. Port Chicago km 64 is a reporting position, the measured series is at km 66. DSM2 comparison here is nominal."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Possible sources include the initial salt inventory, exchange with the west and the location represented by each cross section. A block average alone cannot distinguish them.",
+  "prediction": "A common clock adjustment would leave nearly all the error on the three paired dates. The fast component remains important on the other dates.",
+  "decision": "Preserve the gauge clock and both sampling positions. Test salt supply and the estimate of the background separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "ff65dbf725efdc0de619ea33758be256a3dae82b",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_channels_20261229/channels-port-source-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_channels_20261229/reproduce.md"
+    },
+    {
+      "label": "port source",
+      "path": "tools/validation/bay_channels_20261229/port_source.py"
+    },
+    {
+      "label": "source errors",
+      "path": "tools/validation/bay_channels_20261229/source-errors.csv"
+    },
+    {
+      "label": "source geometry",
+      "path": "tools/validation/bay_channels_20261229/source-geometry.csv"
+    },
+    {
+      "label": "source receipts",
+      "path": "tools/validation/bay_channels_20261229/source-receipts.json"
+    },
+    {
+      "label": "case inputs",
+      "path": "tools/validation/bay_channels_20261229/case-inputs.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

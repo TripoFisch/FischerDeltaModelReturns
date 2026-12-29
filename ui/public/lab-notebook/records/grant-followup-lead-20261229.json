@@ -1,0 +1,140 @@
+{
+  "id": "grant-followup-lead-20261229",
+  "title": "Can the same instruments give advance notice?",
+  "date": "2026-12-29",
+  "phase": "Grant Line Canal operations and flow direction",
+  "status": "completed",
+  "summary": "Short-lead flow magnitudes improved on five older periods. Timing remained unreliable.",
+  "question": "How quickly does the near-intake advantage decay when every observation after the forecast cutoff is removed?",
+  "method": [
+    "Use the same archive and monthly chronological split as the intake test. For a 15 or 60 minute lead, allow only reports timestamped at least 15 minutes before issue. Compare holding the last admissible Grant Line reading, a local linear autoregression on the last reading plus changes over 15, 60 minutes and three hours, adding the two nearby stations and Bacon Island, and the same extension with time-harmonic tides. Repeat without the 15-minute embargo and with an hour withheld. No recent target or adjacent sample after cutoff may enter the predictors."
+  ],
+  "measured": [
+    "On each shared run require at least 80% training and verification coverage, lower root mean squared error than persistence and local autoregression, and no added false or missed turns at both leads in both 2026 months plus an earlier year. Score all supported calendar blocks. Use the earlier 90-minute matching rule and a stricter 15-minute check. These are historical short-lead estimates on potentially revised observations. They cannot establish an issued forecast or improve the full fortnight by themselves."
+  ],
+  "results": [
+    "With 15 minutes allowed for delivery, average error at 15 minutes fell from 29.16 m³/s using the last admissible report to 18.76 with local history and 13.73 with the expanded network. At an hour these values were 63.97, 41.78 and 22.37 m³/s.",
+    "Adding fixed tidal periods gave 14.02 and 23.29 m³/s. The unaugmented expanded fit beat both baselines on error in five supported periods at each lead but passed the joint turn and error tests in only one period at each lead. Neither July nor November 2026 had enough paired records."
+  ],
+  "limitations": [
+    "The previous Grant Line Canal trial on channel 213 missed 210 of 515 observed reversals. Keep every original signed turn. No production changes, no 2025 or protected periods, no new gauge requests by this study. Use prior public agency documents and existing local archived discharge only. Public references are checked at study time for provenance. Historical dates of actual operations cannot drive a forecast unless the instruction was recorded before issue.",
+    "The source time may precede the original delivery time. Revisions and incomplete observations limit interpretation. Exact gate records were unavailable. These are archived diagnostics with no date-matched issued competitor."
+  ],
+  "reproduction": [
+    "See reproduce.md and the source hashes. The numerical checks used preserved USGS responses. Run report.py on the saved tables for the monthly contrasts."
+  ],
+  "physics": "A neighboring gauge can lead one component of the tide. The remaining local pulses can shift or reverse independently.",
+  "prediction": "These short-lead reconstructions use only records before their issue cutoff but may include later agency corrections.",
+  "decision": "Keep the candidate experimental and retain both turn tolerances.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the question and criteria before inspecting the new results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the historical evidence, comparisons and decision. No production setting changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/lead-plan.md",
+      "label": "Frozen plan"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-events-sites.csv",
+      "label": "Earlier comparison"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-locations.json",
+      "label": "Gauge and model locations"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json",
+      "label": "Prior station receipts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/README.md",
+      "label": "Results across all comparisons"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md",
+      "label": "Gauge identity, timing and operating records"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/methods.md",
+      "label": "Methods and matching criteria"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/reproduce.md",
+      "label": "Offline reproduction"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/protocol.json",
+      "label": "Original plans, inputs and code"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/evaluated.json",
+      "label": "Result hashes"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_inputs.py",
+      "label": "Station support and clocks"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_run.py",
+      "label": "Historical evaluation"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/report.py",
+      "label": "Summary calculations"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/checks.json",
+      "label": "Measurement support"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_direction.py",
+      "label": "Directional volume and turn counts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_mechanism.py",
+      "label": "Signed and delayed responses"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_pumps.py",
+      "label": "Daily operations regressions"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/term91.csv",
+      "label": "Daily operations fields"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/extra.json",
+      "label": "Two additional station receipts and plans"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/intake.py",
+      "label": "Near-intake measurements and short leads"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/intake-seal.json",
+      "label": "Near-intake checksums"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/intake.json",
+      "label": "Intake comparisons"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/notice.json",
+      "label": "Prospective cutoffs with historical reports"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/responses.json",
+      "label": "Neighbor timing and error"
+    }
+  ]
+}

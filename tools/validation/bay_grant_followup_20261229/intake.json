@@ -1,0 +1,1755 @@
+{
+ "2026-07": {
+  "spikes": {
+   "byron": {
+    "r": 0.36752066796909305,
+    "threshold": 36.755266876415966,
+    "brief": 79,
+    "brief_hits": 1,
+    "other": 1237,
+    "other_hits": 111
+   },
+   "old": {
+    "r": 0.28802802762906893,
+    "threshold": 62.29706250240002,
+    "brief": 79,
+    "brief_hits": 1,
+    "other": 1251,
+    "other_hits": 93
+   }
+  },
+  "main": {
+   "train": 0,
+   "verify": 0
+  },
+  "clean": {
+   "train": 0,
+   "verify": 0
+  },
+  "advance": {
+   "train": 0,
+   "verify": 0
+  },
+  "delay": {
+   "train": 0,
+   "verify": 0
+  }
+ },
+ "2026-11": {
+  "spikes": {
+   "byron": {
+    "r": 0.5616048344496335,
+    "threshold": 41.0594275584,
+    "brief": 20,
+    "brief_hits": 0,
+    "other": 1323,
+    "other_hits": 100
+   },
+   "old": {
+    "r": 0.35455348286707494,
+    "threshold": 62.84640932628479,
+    "brief": 20,
+    "brief_hits": 0,
+    "other": 1323,
+    "other_hits": 119
+   }
+  },
+  "main": {
+   "train": 0,
+   "verify": 1339
+  },
+  "clean": {
+   "train": 0,
+   "verify": 1339
+  },
+  "advance": {
+   "train": 0,
+   "verify": 1338
+  },
+  "delay": {
+   "train": 0,
+   "verify": 1338
+  }
+ },
+ "2024-02": {
+  "spikes": {
+   "odm": {
+    "r": 0.9226400979180034,
+    "threshold": 12.091293494784,
+    "brief": 6,
+    "brief_hits": 0,
+    "other": 1337,
+    "other_hits": 139
+   },
+   "byron": {
+    "r": 0.7774109122108098,
+    "threshold": 40.776259092480004,
+    "brief": 6,
+    "brief_hits": 0,
+    "other": 1337,
+    "other_hits": 113
+   },
+   "old": {
+    "r": 0.48891510869376226,
+    "threshold": 66.487955798016,
+    "brief": 6,
+    "brief_hits": 1,
+    "other": 1337,
+    "other_hits": 112
+   }
+  },
+  "main": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 32.14521024773561,
+     "miss": 2,
+     "false": 16,
+     "observed": 36,
+     "timing_min": 36.17647058823529,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 22.889039020139062,
+     "miss": 1,
+     "false": 17,
+     "observed": 36,
+     "timing_min": 27.857142857142858,
+     "strict": {
+      "miss": 20,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "north": {
+     "rmse": 31.930224553812998,
+     "miss": 1,
+     "false": 25,
+     "observed": 36,
+     "timing_min": 38.57142857142858,
+     "strict": {
+      "miss": 21,
+      "false": 45
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 23.286349520788228,
+     "miss": 1,
+     "false": 17,
+     "observed": 36,
+     "timing_min": 29.142857142857142,
+     "strict": {
+      "miss": 22,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 23.276409856348014,
+     "miss": 1,
+     "false": 15,
+     "observed": 36,
+     "timing_min": 28.714285714285715,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "clean": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 32.14521024773561,
+     "miss": 2,
+     "false": 16,
+     "observed": 36,
+     "timing_min": 36.17647058823529,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 22.889039020139062,
+     "miss": 1,
+     "false": 17,
+     "observed": 36,
+     "timing_min": 27.857142857142858,
+     "strict": {
+      "miss": 20,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "north": {
+     "rmse": 31.930224553812998,
+     "miss": 1,
+     "false": 25,
+     "observed": 36,
+     "timing_min": 38.57142857142858,
+     "strict": {
+      "miss": 21,
+      "false": 45
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 23.286349520788228,
+     "miss": 1,
+     "false": 17,
+     "observed": 36,
+     "timing_min": 29.142857142857142,
+     "strict": {
+      "miss": 22,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 23.276409856348014,
+     "miss": 1,
+     "false": 15,
+     "observed": 36,
+     "timing_min": 28.714285714285715,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "advance": {
+   "train": 1338,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 32.14849761234763,
+     "miss": 2,
+     "false": 16,
+     "observed": 36,
+     "timing_min": 36.17647058823529,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 25.576946707492564,
+     "miss": 2,
+     "false": 18,
+     "observed": 36,
+     "timing_min": 27.794117647058826,
+     "strict": {
+      "miss": 18,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "north": {
+     "rmse": 31.683091942869428,
+     "miss": 0,
+     "false": 26,
+     "observed": 36,
+     "timing_min": 37.5,
+     "strict": {
+      "miss": 19,
+      "false": 45
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 24.267043129092396,
+     "miss": 2,
+     "false": 16,
+     "observed": 36,
+     "timing_min": 29.558823529411768,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 23.262772551021417,
+     "miss": 1,
+     "false": 13,
+     "observed": 36,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 23,
+      "false": 35
+     },
+     "pass": true,
+     "strict_pass": false
+    }
+   }
+  },
+  "delay": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 32.14521024773561,
+     "miss": 2,
+     "false": 16,
+     "observed": 36,
+     "timing_min": 36.17647058823529,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 25.611837369582783,
+     "miss": 0,
+     "false": 18,
+     "observed": 36,
+     "timing_min": 27.5,
+     "strict": {
+      "miss": 19,
+      "false": 37
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "north": {
+     "rmse": 32.258862313005224,
+     "miss": 1,
+     "false": 21,
+     "observed": 36,
+     "timing_min": 39.857142857142854,
+     "strict": {
+      "miss": 22,
+      "false": 42
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 25.685182991427954,
+     "miss": 0,
+     "false": 18,
+     "observed": 36,
+     "timing_min": 27.916666666666668,
+     "strict": {
+      "miss": 20,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 24.413754704466573,
+     "miss": 1,
+     "false": 13,
+     "observed": 36,
+     "timing_min": 27.428571428571427,
+     "strict": {
+      "miss": 20,
+      "false": 32
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ },
+ "2024-07": {
+  "spikes": {
+   "byron": {
+    "r": 0.44295074238571264,
+    "threshold": 30.695461705728,
+    "brief": 50,
+    "brief_hits": 2,
+    "other": 1291,
+    "other_hits": 154
+   },
+   "old": {
+    "r": 0.2822713040019036,
+    "threshold": 56.91686164992001,
+    "brief": 50,
+    "brief_hits": 0,
+    "other": 1288,
+    "other_hits": 168
+   }
+  },
+  "main": {
+   "train": 0,
+   "verify": 0
+  },
+  "clean": {
+   "train": 0,
+   "verify": 0
+  },
+  "advance": {
+   "train": 0,
+   "verify": 0
+  },
+  "delay": {
+   "train": 0,
+   "verify": 0
+  }
+ },
+ "2023-02": {
+  "spikes": {
+   "odm": {
+    "r": 0.9318347146498386,
+    "threshold": 9.778656633615363,
+    "brief": 10,
+    "brief_hits": 1,
+    "other": 1333,
+    "other_hits": 183
+   },
+   "byron": {
+    "r": 0.7457943035223279,
+    "threshold": 35.11288977408002,
+    "brief": 10,
+    "brief_hits": 0,
+    "other": 1333,
+    "other_hits": 180
+   },
+   "old": {
+    "r": 0.35015190293662307,
+    "threshold": 67.13924326963205,
+    "brief": 10,
+    "brief_hits": 0,
+    "other": 1333,
+    "other_hits": 178
+   }
+  },
+  "main": {
+   "train": 1323,
+   "verify": 1337,
+   "scores": {
+    "lag": {
+     "rmse": 47.875501477762185,
+     "miss": 41,
+     "false": 7,
+     "observed": 52,
+     "timing_min": 58.63636363636364,
+     "strict": {
+      "miss": 50,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 26.324670369322625,
+     "miss": 13,
+     "false": 15,
+     "observed": 52,
+     "timing_min": 23.846153846153843,
+     "strict": {
+      "miss": 25,
+      "false": 27
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "north": {
+     "rmse": 48.04986331189254,
+     "miss": 38,
+     "false": 14,
+     "observed": 52,
+     "timing_min": 58.92857142857142,
+     "strict": {
+      "miss": 49,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 26.143012415420763,
+     "miss": 13,
+     "false": 15,
+     "observed": 52,
+     "timing_min": 22.692307692307693,
+     "strict": {
+      "miss": 25,
+      "false": 27
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 24.283798913484844,
+     "miss": 10,
+     "false": 18,
+     "observed": 52,
+     "timing_min": 25.71428571428571,
+     "strict": {
+      "miss": 25,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "clean": {
+   "train": 1323,
+   "verify": 1337,
+   "scores": {
+    "lag": {
+     "rmse": 47.875501477762185,
+     "miss": 41,
+     "false": 7,
+     "observed": 52,
+     "timing_min": 58.63636363636364,
+     "strict": {
+      "miss": 50,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 26.324670369322625,
+     "miss": 13,
+     "false": 15,
+     "observed": 52,
+     "timing_min": 23.846153846153843,
+     "strict": {
+      "miss": 25,
+      "false": 27
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "north": {
+     "rmse": 48.04986331189254,
+     "miss": 38,
+     "false": 14,
+     "observed": 52,
+     "timing_min": 58.92857142857142,
+     "strict": {
+      "miss": 49,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 26.143012415420763,
+     "miss": 13,
+     "false": 15,
+     "observed": 52,
+     "timing_min": 22.692307692307693,
+     "strict": {
+      "miss": 25,
+      "false": 27
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 24.283798913484844,
+     "miss": 10,
+     "false": 18,
+     "observed": 52,
+     "timing_min": 25.71428571428571,
+     "strict": {
+      "miss": 25,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "advance": {
+   "train": 1322,
+   "verify": 1336,
+   "scores": {
+    "lag": {
+     "rmse": 47.93196702303802,
+     "miss": 41,
+     "false": 7,
+     "observed": 52,
+     "timing_min": 58.63636363636364,
+     "strict": {
+      "miss": 50,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 31.181363263150278,
+     "miss": 14,
+     "false": 6,
+     "observed": 52,
+     "timing_min": 35.13157894736842,
+     "strict": {
+      "miss": 41,
+      "false": 33
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "north": {
+     "rmse": 48.336427537344555,
+     "miss": 40,
+     "false": 12,
+     "observed": 52,
+     "timing_min": 52.5,
+     "strict": {
+      "miss": 50,
+      "false": 22
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 25.98590779168095,
+     "miss": 11,
+     "false": 7,
+     "observed": 52,
+     "timing_min": 26.341463414634145,
+     "strict": {
+      "miss": 25,
+      "false": 21
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 24.440804751440695,
+     "miss": 13,
+     "false": 11,
+     "observed": 52,
+     "timing_min": 27.307692307692307,
+     "strict": {
+      "miss": 28,
+      "false": 26
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "delay": {
+   "train": 1323,
+   "verify": 1337,
+   "scores": {
+    "lag": {
+     "rmse": 47.80342632628842,
+     "miss": 40,
+     "false": 12,
+     "observed": 52,
+     "timing_min": 63.75,
+     "strict": {
+      "miss": 50,
+      "false": 22
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 31.337599654012383,
+     "miss": 18,
+     "false": 16,
+     "observed": 52,
+     "timing_min": 19.852941176470587,
+     "strict": {
+      "miss": 32,
+      "false": 30
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "north": {
+     "rmse": 47.803039279068656,
+     "miss": 39,
+     "false": 17,
+     "observed": 52,
+     "timing_min": 58.84615384615385,
+     "strict": {
+      "miss": 49,
+      "false": 27
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 30.453976736047395,
+     "miss": 22,
+     "false": 18,
+     "observed": 52,
+     "timing_min": 19.5,
+     "strict": {
+      "miss": 29,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 26.17063388636291,
+     "miss": 12,
+     "false": 22,
+     "observed": 52,
+     "timing_min": 25.125,
+     "strict": {
+      "miss": 26,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  }
+ },
+ "2023-07": {
+  "spikes": {
+   "odm": {
+    "r": 0.8952172146454284,
+    "threshold": 11.1228573413376,
+    "brief": 17,
+    "brief_hits": 1,
+    "other": 1311,
+    "other_hits": 112
+   },
+   "byron": {
+    "r": 0.5109987070395822,
+    "threshold": 34.121800143360005,
+    "brief": 17,
+    "brief_hits": 0,
+    "other": 1326,
+    "other_hits": 98
+   },
+   "old": {
+    "r": 0.35046716052117516,
+    "threshold": 62.80676574105601,
+    "brief": 17,
+    "brief_hits": 0,
+    "other": 1326,
+    "other_hits": 75
+   }
+  },
+  "main": {
+   "train": 1334,
+   "verify": 1320,
+   "scores": {
+    "lag": {
+     "rmse": 42.235050001670814,
+     "miss": 31,
+     "false": 17,
+     "observed": 59,
+     "timing_min": 48.75,
+     "strict": {
+      "miss": 53,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 29.064828729067024,
+     "miss": 28,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 18.387096774193548,
+     "strict": {
+      "miss": 37,
+      "false": 10
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 42.4667614739077,
+     "miss": 31,
+     "false": 23,
+     "observed": 59,
+     "timing_min": 40.714285714285715,
+     "strict": {
+      "miss": 46,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 27.2476725704575,
+     "miss": 28,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 17.903225806451612,
+     "strict": {
+      "miss": 37,
+      "false": 10
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 27.477878603746785,
+     "miss": 28,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 18.387096774193548,
+     "strict": {
+      "miss": 37,
+      "false": 10
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "clean": {
+   "train": 1334,
+   "verify": 1293,
+   "scores": {
+    "lag": {
+     "rmse": 42.14767507249679,
+     "miss": 29,
+     "false": 17,
+     "observed": 57,
+     "timing_min": 48.75,
+     "strict": {
+      "miss": 51,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 28.794838815311135,
+     "miss": 26,
+     "false": 1,
+     "observed": 57,
+     "timing_min": 18.387096774193548,
+     "strict": {
+      "miss": 35,
+      "false": 10
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 42.28429408416888,
+     "miss": 29,
+     "false": 23,
+     "observed": 57,
+     "timing_min": 40.714285714285715,
+     "strict": {
+      "miss": 44,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 27.13602586695868,
+     "miss": 26,
+     "false": 1,
+     "observed": 57,
+     "timing_min": 17.903225806451612,
+     "strict": {
+      "miss": 35,
+      "false": 10
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 27.345531566003228,
+     "miss": 26,
+     "false": 1,
+     "observed": 57,
+     "timing_min": 18.387096774193548,
+     "strict": {
+      "miss": 35,
+      "false": 10
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "advance": {
+   "train": 1333,
+   "verify": 1319,
+   "scores": {
+    "lag": {
+     "rmse": 42.2300921917775,
+     "miss": 31,
+     "false": 17,
+     "observed": 59,
+     "timing_min": 48.75,
+     "strict": {
+      "miss": 53,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 30.13366502570997,
+     "miss": 28,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 20.806451612903228,
+     "strict": {
+      "miss": 38,
+      "false": 11
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 42.31276441519001,
+     "miss": 32,
+     "false": 19,
+     "observed": 59,
+     "timing_min": 37.22222222222222,
+     "strict": {
+      "miss": 45,
+      "false": 32
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 30.797906873572217,
+     "miss": 28,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 18.387096774193548,
+     "strict": {
+      "miss": 36,
+      "false": 9
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 29.11782348333749,
+     "miss": 28,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 18.870967741935484,
+     "strict": {
+      "miss": 37,
+      "false": 10
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "delay": {
+   "train": 1334,
+   "verify": 1320,
+   "scores": {
+    "lag": {
+     "rmse": 42.261250542548176,
+     "miss": 31,
+     "false": 17,
+     "observed": 59,
+     "timing_min": 48.75,
+     "strict": {
+      "miss": 53,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 35.03526050746546,
+     "miss": 30,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 27.413793103448278,
+     "strict": {
+      "miss": 45,
+      "false": 16
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 42.47242394175975,
+     "miss": 32,
+     "false": 22,
+     "observed": 59,
+     "timing_min": 45.0,
+     "strict": {
+      "miss": 50,
+      "false": 40
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 31.703563633882638,
+     "miss": 28,
+     "false": 3,
+     "observed": 59,
+     "timing_min": 25.64516129032258,
+     "strict": {
+      "miss": 43,
+      "false": 18
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 30.575648819552978,
+     "miss": 26,
+     "false": 3,
+     "observed": 59,
+     "timing_min": 26.363636363636363,
+     "strict": {
+      "miss": 40,
+      "false": 17
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ },
+ "2022-02": {
+  "spikes": {
+   "odm": {
+    "r": 0.932223520296663,
+    "threshold": 11.144944481679364,
+    "brief": 0,
+    "brief_hits": 0,
+    "other": 1283,
+    "other_hits": 119
+   },
+   "byron": {
+    "r": 0.7948534709447677,
+    "threshold": 37.94457443328,
+    "brief": 0,
+    "brief_hits": 0,
+    "other": 1343,
+    "other_hits": 148
+   },
+   "old": {
+    "r": 0.38617605330889043,
+    "threshold": 59.86181369548805,
+    "brief": 0,
+    "brief_hits": 0,
+    "other": 1343,
+    "other_hits": 155
+   }
+  },
+  "main": {
+   "train": 1246,
+   "verify": 1269,
+   "scores": {
+    "lag": {
+     "rmse": 22.58681927900884,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 21.764705882352942,
+     "strict": {
+      "miss": 24,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 13.419399020956993,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 8.529411764705882,
+     "strict": {
+      "miss": 3,
+      "false": 3
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 22.661646429313144,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 22.058823529411768,
+     "strict": {
+      "miss": 24,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 13.20145636511643,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 8.529411764705882,
+     "strict": {
+      "miss": 3,
+      "false": 3
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 12.252264221341289,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 7.647058823529411,
+     "strict": {
+      "miss": 2,
+      "false": 2
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "clean": {
+   "train": 0,
+   "verify": 0
+  },
+  "advance": {
+   "train": 1245,
+   "verify": 1268,
+   "scores": {
+    "lag": {
+     "rmse": 22.628538779297273,
+     "miss": 0,
+     "false": 1,
+     "observed": 50,
+     "timing_min": 21.599999999999998,
+     "strict": {
+      "miss": 23,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 18.604888071945233,
+     "miss": 0,
+     "false": 1,
+     "observed": 50,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 14,
+      "false": 15
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 22.629298116857978,
+     "miss": 0,
+     "false": 1,
+     "observed": 50,
+     "timing_min": 21.599999999999998,
+     "strict": {
+      "miss": 23,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 15.135685313043034,
+     "miss": 0,
+     "false": 1,
+     "observed": 50,
+     "timing_min": 10.5,
+     "strict": {
+      "miss": 4,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 12.68379571118246,
+     "miss": 0,
+     "false": 1,
+     "observed": 50,
+     "timing_min": 7.5,
+     "strict": {
+      "miss": 3,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "delay": {
+   "train": 1246,
+   "verify": 1269,
+   "scores": {
+    "lag": {
+     "rmse": 22.566113996167655,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 21.764705882352942,
+     "strict": {
+      "miss": 24,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 15.231431582140674,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 11.470588235294116,
+     "strict": {
+      "miss": 5,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 22.4821789953151,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 20.58823529411765,
+     "strict": {
+      "miss": 21,
+      "false": 21
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "both": {
+     "rmse": 13.189759612640641,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 10.0,
+     "strict": {
+      "miss": 3,
+      "false": 3
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 12.547987955344555,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 8.529411764705882,
+     "strict": {
+      "miss": 2,
+      "false": 2
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ },
+ "2022-07": {
+  "spikes": {
+   "byron": {
+    "r": 0.7144232536584514,
+    "threshold": 33.7423543990272,
+    "brief": 0,
+    "brief_hits": 0,
+    "other": 1341,
+    "other_hits": 148
+   },
+   "old": {
+    "r": 0.46435211135997534,
+    "threshold": 58.615872445440004,
+    "brief": 0,
+    "brief_hits": 0,
+    "other": 1341,
+    "other_hits": 156
+   }
+  },
+  "main": {
+   "train": 0,
+   "verify": 0
+  },
+  "clean": {
+   "train": 0,
+   "verify": 0
+  },
+  "advance": {
+   "train": 0,
+   "verify": 0
+  },
+  "delay": {
+   "train": 0,
+   "verify": 0
+  }
+ },
+ "2020-11": {
+  "spikes": {
+   "odm": {
+    "r": 0.9216110288108187,
+    "threshold": 12.9521256311808,
+    "brief": 5,
+    "brief_hits": 1,
+    "other": 1338,
+    "other_hits": 71
+   },
+   "byron": {
+    "r": 0.6408620019832824,
+    "threshold": 35.12704819737601,
+    "brief": 5,
+    "brief_hits": 0,
+    "other": 1338,
+    "other_hits": 144
+   },
+   "old": {
+    "r": 0.32993578645168065,
+    "threshold": 64.50294485191681,
+    "brief": 5,
+    "brief_hits": 0,
+    "other": 1338,
+    "other_hits": 118
+   }
+  },
+  "main": {
+   "train": 304,
+   "verify": 1339
+  },
+  "clean": {
+   "train": 304,
+   "verify": 1339
+  },
+  "advance": {
+   "train": 304,
+   "verify": 1338
+  },
+  "delay": {
+   "train": 303,
+   "verify": 1339
+  }
+ },
+ "2016-11": {
+  "spikes": {
+   "odm": {
+    "r": 0.8793484289210635,
+    "threshold": 11.117193972019201,
+    "brief": 55,
+    "brief_hits": 22,
+    "other": 1288,
+    "other_hits": 134
+   },
+   "byron": {
+    "r": 0.5415076317528161,
+    "threshold": 33.697047444480006,
+    "brief": 55,
+    "brief_hits": 0,
+    "other": 1288,
+    "other_hits": 140
+   },
+   "old": {
+    "r": 0.2973936565099761,
+    "threshold": 59.929774127308804,
+    "brief": 55,
+    "brief_hits": 0,
+    "other": 1288,
+    "other_hits": 158
+   }
+  },
+  "main": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 35.50326430746747,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 16.270824674379995,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 7.777777777777778,
+     "strict": {
+      "miss": 31,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 32.38604991164053,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 45,
+      "false": 19
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 16.457881681899202,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 8.61111111111111,
+     "strict": {
+      "miss": 31,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 17.159833111451245,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 7.222222222222221,
+     "strict": {
+      "miss": 31,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "clean": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 35.50326430746747,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 16.270824674379995,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 7.777777777777778,
+     "strict": {
+      "miss": 31,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 32.38604991164053,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 45,
+      "false": 19
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 16.457881681899202,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 8.61111111111111,
+     "strict": {
+      "miss": 31,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 17.159833111451245,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 7.222222222222221,
+     "strict": {
+      "miss": 31,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "advance": {
+   "train": 1338,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 35.51201034503321,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 19.090341261552613,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 34,
+      "false": 8
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 30.81466480495527,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 19.166666666666664,
+     "strict": {
+      "miss": 42,
+      "false": 16
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "both": {
+     "rmse": 17.27748109662303,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 10.0,
+     "strict": {
+      "miss": 32,
+      "false": 6
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 17.292583687312217,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 8.88888888888889,
+     "strict": {
+      "miss": 31,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "delay": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 35.50326430746747,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "inlet": {
+     "rmse": 23.813523101714704,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 14.722222222222223,
+     "strict": {
+      "miss": 33,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "north": {
+     "rmse": 34.16720456296467,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 19.72222222222222,
+     "strict": {
+      "miss": 46,
+      "false": 20
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "both": {
+     "rmse": 23.724433968349203,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 14.166666666666666,
+     "strict": {
+      "miss": 33,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 22.3305638339552,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 9.722222222222221,
+     "strict": {
+      "miss": 32,
+      "false": 6
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ },
+ "2021-07": {
+  "spikes": {
+   "byron": {
+    "r": 0.7570626820802581,
+    "threshold": 35.690553444556805,
+    "brief": 0,
+    "brief_hits": 0,
+    "other": 1343,
+    "other_hits": 150
+   },
+   "old": {
+    "r": 0.45090294019148147,
+    "threshold": 59.80518000230403,
+    "brief": 0,
+    "brief_hits": 0,
+    "other": 1326,
+    "other_hits": 141
+   }
+  },
+  "main": {
+   "train": 0,
+   "verify": 0
+  },
+  "clean": {
+   "train": 0,
+   "verify": 0
+  },
+  "advance": {
+   "train": 0,
+   "verify": 0
+  },
+  "delay": {
+   "train": 0,
+   "verify": 0
+  }
+ },
+ "2019-07": {
+  "spikes": {
+   "byron": {
+    "r": 0.34283196083744927,
+    "threshold": 33.41387897856001,
+    "brief": 81,
+    "brief_hits": 6,
+    "other": 1236,
+    "other_hits": 98
+   },
+   "old": {
+    "r": 0.26589507258296435,
+    "threshold": 65.8366683264,
+    "brief": 81,
+    "brief_hits": 1,
+    "other": 1256,
+    "other_hits": 104
+   }
+  },
+  "main": {
+   "train": 783,
+   "verify": 0
+  },
+  "clean": {
+   "train": 774,
+   "verify": 0
+  },
+  "advance": {
+   "train": 782,
+   "verify": 0
+  },
+  "delay": {
+   "train": 783,
+   "verify": 0
+  }
+ }
+}

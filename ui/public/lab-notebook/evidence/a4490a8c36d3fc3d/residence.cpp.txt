@@ -1,0 +1,213 @@
+// Last-entry tracer on fixed reach volumes and signed endpoint fluxes.
+// Units are metres, seconds, and cubic metres. A tag contains six volumes
+// and their six entry-time moments, avoiding a clock update on buried layers.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <vector>
+using std::array;
+using std::max;
+using std::min;
+using std::vector;
+
+using Tag = array<double,12>;
+using Reach = array<double,10>;
+using Ends = array<double,20>;
+struct Layer {
+    double water;
+    Tag density;
+};
+struct Cell {
+    int reach;
+    Tag mobile{}, side{}, density{};
+    vector<Layer> bed;
+    double loss{};
+};
+struct Passage {
+    int from, to;
+    double volume;
+};
+void mix(Tag& a, const Tag& b, double scale) {
+    for (int k=0; k<12; ++k) a[k] += scale*b[k];
+}
+void read_values(double* a, int n) {
+    if (std::fread(a,sizeof(double),n,stdin)!=size_t(n)) std::abort();
+}
+void send(const Tag& a) {
+    if (std::fwrite(a.data(),sizeof(double),12,stdout)!=12) std::abort();
+}
+void remove_layer(Cell& cell, double amount, Tag& packet) {
+    while (amount>0 && !cell.bed.empty()) {
+        Layer& top = cell.bed.back();
+        const double take = min(amount, top.water);
+        mix(packet,top.density,take);
+        amount -= take;
+        top.water -= take;
+        if (top.water==0) cell.bed.pop_back();
+    }
+    assert(amount<1e-7);
+}
+void check(const Tag& contents, double expected, double ref, double& err, double& deficit) {
+    double total=0;
+    for (int i=0; i<6; ++i) {
+        assert(std::isfinite(contents[i]) && std::isfinite(contents[i+6]));
+        total+=contents[i];
+        deficit=max(deficit, -contents[i]/ref);
+    }
+    err=max(err, std::abs(total-expected)/ref);
+}
+int main(int argc,char** argv) {
+    if (argc!=4) return 1;
+    const int steps = std::atoi(argv[1]);
+    const double tau = std::atof(argv[2]); // zero = passive store
+    const bool ordered = std::atoi(argv[3])!=0;
+    assert(steps>0 && tau>=0 && (!ordered || tau==0));
+
+    Reach n;
+    Ends vertex;
+    read_values(n.data(),10);
+    read_values(vertex.data(),20);
+    vector<Reach> v(steps+1), s(steps+1);
+    vector<Ends> face(steps);
+    for (auto& a:v) read_values(a.data(),10);
+    for (auto& a:s) read_values(a.data(),10);
+    for (auto& a:face) read_values(a.data(),20);
+    assert(std::getc(stdin)==EOF);
+
+    vector<Cell> cells;
+    array<int,20> edge;
+    Tag retained{}, supplied{};
+    Tag out[5]{};
+    for (int k=0; k<10; ++k) {
+        edge[k]=int(cells.size());
+        supplied[0]+=v[0][k];
+        assert(n[k]>=1 && n[k]<=100);
+        for (int j=0; j<n[k]; ++j) {
+            Cell cell{};
+            cell.reach=k;
+            cell.mobile[0]=(v[0][k]-s[0][k])/n[k];
+            cell.side[0]=s[0][k]/n[k];
+            if (ordered && cell.side[0]>0)
+                cell.bed.push_back(Layer{cell.side[0],Tag{1}});
+            cells.push_back(cell);
+        }
+        edge[k+10]=int(cells.size())-1;
+    }
+
+    vector<Passage> interior;
+    double partition=0, deficit=0, total_steps=0;
+    for (int t=0; t<steps; ++t) {
+        Reach m{}, z{}, dm{}, dz{};
+        const Ends& x=face[t];
+        interior.clear();
+        double rate=0;
+        for (int k=0; k<10; ++k) {
+            m[k]=(v[t][k]-s[t][k])/n[k];
+            z[k]=s[t][k]/n[k];
+            dm[k]=(v[t+1][k]-s[t+1][k])/n[k]-m[k];
+            dz[k]=s[t+1][k]/n[k]-z[k];
+            assert(m[k]>0 && m[k]+dm[k]>0);
+            const int a=edge[k], b=edge[k+10];
+            for (int j=a; j<=b; ++j) cells[j].loss=max(0.,dz[k]);
+            cells[a].loss+=max(0.,-x[k]);
+            cells[b].loss+=max(0.,-x[k+10]);
+            for (int j=a; j<b; ++j) {
+                // Signed face interpolation gives every cell equal dV.
+                const double u=(j+1-a)/n[k];
+                const double q=(1-u)*x[k]-u*x[k+10];
+                const int from=(q>=0)?j:j+1;
+                interior.push_back({from,2*j+1-from,std::abs(q)});
+                cells[from].loss+=std::abs(q);
+            }
+            for (int j=a; j<=b; ++j)
+                rate=max(rate,cells[j].loss/min(m[k],m[k]+dm[k]));
+        }
+        const int count=max(1,int(std::ceil(1.5*rate)));
+        total_steps+=count;
+        const double f=1./count;
+        const double relax=tau>0 ? -std::expm1(-300*f/tau) : 0;
+        for (int sub=0; sub<count; ++sub) {
+            const double a=sub*f, b=(sub+1)*f;
+            const double time=t+.5*(a+b); // step units, exact midpoint
+            for (Cell& c:cells) {
+                const int k=c.reach;
+                const double inv=1./(m[k]+a*dm[k]);
+                for (int i=0; i<12; ++i) c.density[i]=c.mobile[i]*inv;
+            }
+            for (const auto& e:interior) {
+                const Tag& donor=cells[e.from].density;
+                mix(cells[e.from].mobile,donor,-e.volume*f);
+                mix(cells[e.to].mobile,donor,e.volume*f);
+            }
+            // Complete instantaneous mixing at five storage-free junctions.
+            Tag node[10]{};
+            Reach incoming{};
+            for (int j=0; j<20; ++j) if (x[j]<0) {
+                const int p=int(vertex[j]);
+                Cell& c=cells[edge[j]];
+                mix(c.mobile,c.density,x[j]*f);
+                if (p>=5) {
+                    mix(node[p],c.density,-x[j]);
+                    incoming[p]-=x[j];
+                } else {
+                    // Convert the entry time moment into age on exit.
+                    for (int i=0; i<6; ++i) {
+                        out[p][i]-=x[j]*f*c.density[i];
+                        out[p][i+6]-=x[j]*f*(time*c.density[i]-c.density[i+6]);
+                    }
+                }
+            }
+            for (int j=0; j<20; ++j) if (x[j]>0) {
+                const int p=int(vertex[j]);
+                Cell& c=cells[edge[j]];
+                if (p>=5) {
+                    assert(incoming[p]>0);
+                    mix(c.mobile,node[p],x[j]*f/incoming[p]);
+                } else {
+                    supplied[p+1]+=x[j]*f;
+                    c.mobile[p+1]+=x[j]*f;
+                    c.mobile[p+7]+=time*x[j]*f;
+                }
+            }
+            for (Cell& c:cells) {
+                const int k=c.reach;
+                const double delta=dz[k]*f;
+                if (delta>0) {
+                    mix(c.mobile,c.density,-delta);
+                    mix(c.side,c.density,delta);
+                    if (ordered) c.bed.push_back({delta,c.density});
+                } else if (delta<0) {
+                    Tag packet{};
+                    if (ordered) remove_layer(c,-delta,packet);
+                    else mix(packet,c.side,-delta/(z[k]+a*dz[k]));
+                    mix(c.mobile,packet,1);
+                    mix(c.side,packet,-1);
+                }
+                const double wet=z[k]+b*dz[k], mobile=m[k]+b*dm[k];
+                const double total=mobile+wet;
+                if (relax>0 && wet>0) {
+                    // Exact two-reservoir concentration relaxation after advection.
+                    for (int i=0; i<12; ++i) {
+                        const double xfer=relax*(c.side[i]*mobile-c.mobile[i]*wet)/total;
+                        c.mobile[i]+=xfer;
+                        c.side[i]-=xfer;
+                    }
+                }
+                check(c.mobile,mobile,total,partition,deficit);
+                check(c.side,wet,total,partition,deficit);
+            }
+        }
+    }
+    for (const auto& c:cells) {
+        mix(retained,c.mobile,1);
+        mix(retained,c.side,1);
+    }
+    for (int i=0; i<6; ++i) retained[i+6]=steps*retained[i]-retained[i+6];
+    send(supplied);
+    send(retained);
+    for (auto& a:out) send(a);
+    send(Tag{partition,deficit,total_steps,double(cells.size())});
+}

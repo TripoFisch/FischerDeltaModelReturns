@@ -399,6 +399,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_channel_surveys_20261229/transport-plan.md`](../tools/validation/bay_channel_surveys_20261229/transport-plan.md)
 - [`tools/validation/bay_channel_surveys_20261229/trapezoid-plan.md`](../tools/validation/bay_channel_surveys_20261229/trapezoid-plan.md)
 
+## Validation archive / bay_channels_20261229
+
+- [`tools/validation/bay_channels_20261229/README.md`](../tools/validation/bay_channels_20261229/README.md)
+- [`tools/validation/bay_channels_20261229/channels-delft-reversal-plan.md`](../tools/validation/bay_channels_20261229/channels-delft-reversal-plan.md)
+- [`tools/validation/bay_channels_20261229/channels-delft-shear-plan.md`](../tools/validation/bay_channels_20261229/channels-delft-shear-plan.md)
+- [`tools/validation/bay_channels_20261229/channels-grant-storage-plan.md`](../tools/validation/bay_channels_20261229/channels-grant-storage-plan.md)
+- [`tools/validation/bay_channels_20261229/channels-port-background-plan.md`](../tools/validation/bay_channels_20261229/channels-port-background-plan.md)
+- [`tools/validation/bay_channels_20261229/channels-port-confidence-plan.md`](../tools/validation/bay_channels_20261229/channels-port-confidence-plan.md)
+- [`tools/validation/bay_channels_20261229/channels-port-exchange-plan.md`](../tools/validation/bay_channels_20261229/channels-port-exchange-plan.md)
+- [`tools/validation/bay_channels_20261229/channels-port-front-plan.md`](../tools/validation/bay_channels_20261229/channels-port-front-plan.md)
+- [`tools/validation/bay_channels_20261229/channels-port-source-plan.md`](../tools/validation/bay_channels_20261229/channels-port-source-plan.md)
+- [`tools/validation/bay_channels_20261229/channels-port-throat-plan.md`](../tools/validation/bay_channels_20261229/channels-port-throat-plan.md)
+- [`tools/validation/bay_channels_20261229/reproduce.md`](../tools/validation/bay_channels_20261229/reproduce.md)
+
 ## Validation archive / bay_clock_20261227
 
 - [`tools/validation/bay_clock_20261227/README.md`](../tools/validation/bay_clock_20261227/README.md)
@@ -493,6 +507,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_delta_signal_20261228/delta-cycle-repeat-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-cycle-repeat-plan.md)
 - [`tools/validation/bay_delta_signal_20261228/delta-daily-change-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-daily-change-plan.md)
 - [`tools/validation/bay_delta_signal_20261228/delta-tidal-change-plan.md`](../tools/validation/bay_delta_signal_20261228/delta-tidal-change-plan.md)
+
+## Validation archive / bay_discovery_followup_20261229
+
+- [`tools/validation/bay_discovery_followup_20261229/distance-plan.md`](../tools/validation/bay_discovery_followup_20261229/distance-plan.md)
+- [`tools/validation/bay_discovery_followup_20261229/limits-plan.md`](../tools/validation/bay_discovery_followup_20261229/limits-plan.md)
+- [`tools/validation/bay_discovery_followup_20261229/memory-plan.md`](../tools/validation/bay_discovery_followup_20261229/memory-plan.md)
+- [`tools/validation/bay_discovery_followup_20261229/pressure-plan.md`](../tools/validation/bay_discovery_followup_20261229/pressure-plan.md)
+- [`tools/validation/bay_discovery_followup_20261229/reporting-plan.md`](../tools/validation/bay_discovery_followup_20261229/reporting-plan.md)
+- [`tools/validation/bay_discovery_followup_20261229/salt-plan.md`](../tools/validation/bay_discovery_followup_20261229/salt-plan.md)
+- [`tools/validation/bay_discovery_followup_20261229/wave-plan.md`](../tools/validation/bay_discovery_followup_20261229/wave-plan.md)
 
 ## Validation archive / bay_dutch_20261229
 
@@ -770,6 +794,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_gate_wave_20261227/cross-channel-neighbors-plan.md`](../tools/validation/bay_gate_wave_20261227/cross-channel-neighbors-plan.md)
 - [`tools/validation/bay_gate_wave_20261227/cross-channel-water-budget-plan.md`](../tools/validation/bay_gate_wave_20261227/cross-channel-water-budget-plan.md)
 - [`tools/validation/bay_gate_wave_20261227/cross-channel-wave-plan.md`](../tools/validation/bay_gate_wave_20261227/cross-channel-wave-plan.md)
+
+## Validation archive / bay_grant_followup_20261229
+
+- [`tools/validation/bay_grant_followup_20261229/README.md`](../tools/validation/bay_grant_followup_20261229/README.md)
+- [`tools/validation/bay_grant_followup_20261229/bypass-plan.md`](../tools/validation/bay_grant_followup_20261229/bypass-plan.md)
+- [`tools/validation/bay_grant_followup_20261229/direction-plan.md`](../tools/validation/bay_grant_followup_20261229/direction-plan.md)
+- [`tools/validation/bay_grant_followup_20261229/intake-plan.md`](../tools/validation/bay_grant_followup_20261229/intake-plan.md)
+- [`tools/validation/bay_grant_followup_20261229/lead-plan.md`](../tools/validation/bay_grant_followup_20261229/lead-plan.md)
+- [`tools/validation/bay_grant_followup_20261229/mechanism-plan.md`](../tools/validation/bay_grant_followup_20261229/mechanism-plan.md)
+- [`tools/validation/bay_grant_followup_20261229/methods.md`](../tools/validation/bay_grant_followup_20261229/methods.md)
+- [`tools/validation/bay_grant_followup_20261229/operations-plan.md`](../tools/validation/bay_grant_followup_20261229/operations-plan.md)
+- [`tools/validation/bay_grant_followup_20261229/operations.md`](../tools/validation/bay_grant_followup_20261229/operations.md)
+- [`tools/validation/bay_grant_followup_20261229/pumps-plan.md`](../tools/validation/bay_grant_followup_20261229/pumps-plan.md)
+- [`tools/validation/bay_grant_followup_20261229/reproduce.md`](../tools/validation/bay_grant_followup_20261229/reproduce.md)
+- [`tools/validation/bay_grant_followup_20261229/season-plan.md`](../tools/validation/bay_grant_followup_20261229/season-plan.md)
+- [`tools/validation/bay_grant_followup_20261229/transfer-plan.md`](../tools/validation/bay_grant_followup_20261229/transfer-plan.md)
 
 ## Validation archive / bay_green_dye_20261229
 
@@ -2518,6 +2558,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_shelf_20261229/shelf-sfbofs-plan.md`](../tools/validation/bay_shelf_20261229/shelf-sfbofs-plan.md)
 - [`tools/validation/bay_shelf_20261229/shore.md`](../tools/validation/bay_shelf_20261229/shore.md)
 - [`tools/validation/bay_shelf_20261229/weather.md`](../tools/validation/bay_shelf_20261229/weather.md)
+
+## Validation archive / bay_sherman_followup_20261229
+
+- [`tools/validation/bay_sherman_followup_20261229/README.md`](../tools/validation/bay_sherman_followup_20261229/README.md)
+- [`tools/validation/bay_sherman_followup_20261229/reproduce.md`](../tools/validation/bay_sherman_followup_20261229/reproduce.md)
+- [`tools/validation/bay_sherman_followup_20261229/sherman-followup-geometry-plan.md`](../tools/validation/bay_sherman_followup_20261229/sherman-followup-geometry-plan.md)
+- [`tools/validation/bay_sherman_followup_20261229/sherman-followup-moving-plan.md`](../tools/validation/bay_sherman_followup_20261229/sherman-followup-moving-plan.md)
+- [`tools/validation/bay_sherman_followup_20261229/sherman-followup-pulse-plan.md`](../tools/validation/bay_sherman_followup_20261229/sherman-followup-pulse-plan.md)
+- [`tools/validation/bay_sherman_followup_20261229/sherman-followup-residence-plan.md`](../tools/validation/bay_sherman_followup_20261229/sherman-followup-residence-plan.md)
+- [`tools/validation/bay_sherman_followup_20261229/sherman-followup-shoal-plan.md`](../tools/validation/bay_sherman_followup_20261229/sherman-followup-shoal-plan.md)
 
 ## Validation archive / bay_shoal_20261229
 

@@ -1,0 +1,141 @@
+{
+  "id": "grant-followup-intake-20261229",
+  "title": "Do the short turns appear elsewhere near the intake?",
+  "date": "2026-12-29",
+  "phase": "Grant Line Canal operations and flow direction",
+  "status": "completed",
+  "summary": "The near-intake gauges helped on five older blocks but could not support either 2026 test.",
+  "question": "A pulse caused by changing intake or head should often appear at more than one meter. A daily export average may miss it.",
+  "method": [
+    "On the same monthly blocks and signed flows use Old River at the Delta-Mendota Canal (11312968) and near Byron (11313315). Fit the first 14 days, compare the last 14. Ask whether the nearby gauges improve on the previously successful lagged Bacon Island control. Compare the matched lagged control, adding just one of the two simultaneous readings, adding both, or adding both and their previous-hour change. Report the coherence of first differences and the count of threshold-crossing pulses during short Grant Line excursions versus other times."
+  ],
+  "measured": [
+    "Keep all turns. Require ≥80% common training and verification support per month, lower flow error and no more missed or false turns than the lagged baseline in July and November 2026 and one other year. Check all months, shifted clocks and unflagged observations. A simultaneous response is evidence for shared water movements only. Require exact gate records for an operations attribution."
+  ],
+  "results": [
+    "The prior Delta-Mendota archive contained zero readings from June 20 through November 2, 2026, followed by 1,600. Neither month met the joint 80% requirement. Five older blocks did.",
+    "Across those five, adding both stations and their latest hour of change lowered mean monthly error from 36.07 to 20.89 m³/s. Four passed the joint error and turn requirements. Removing one block at a time gave gains of 13.08–16.76 m³/s.",
+    "In the final July 2026 fortnight, one of 79 supported samples within brief excursions coincided with a large Byron movement. The comparison was 111 of 1,237 elsewhere. This is a within-time check only."
+  ],
+  "limitations": [
+    "The previous Grant Line Canal trial on channel 213 missed 210 of 515 observed reversals. Keep every original signed turn. No production changes, no 2025 or protected periods, no new gauge requests by this study. Use prior public agency documents and existing local archived discharge only. Public references are checked at study time for provenance. Historical dates of actual operations cannot drive a forecast unless the instruction was recorded before issue.",
+    "The source time may precede the original delivery time. Revisions and incomplete observations limit interpretation. Exact gate records were unavailable. These are archived diagnostics with no date-matched issued competitor."
+  ],
+  "reproduction": [
+    "See reproduce.md and the source hashes. The numerical checks used preserved USGS responses. Run report.py on the saved tables for the monthly contrasts."
+  ],
+  "physics": "A shared signal on nearby channels may capture changing heads. These instruments cannot identify a particular gate as the cause.",
+  "prediction": "Support failed in both core periods. This was simultaneous reconstruction.",
+  "decision": "Preserve the failed coverage checks and test a fixed smaller network separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the question and criteria before inspecting the new results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the historical evidence, comparisons and decision. No production setting changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/intake-plan.md",
+      "label": "Frozen plan"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-events-sites.csv",
+      "label": "Earlier comparison"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-locations.json",
+      "label": "Gauge and model locations"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json",
+      "label": "Prior station receipts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/README.md",
+      "label": "Results across all comparisons"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md",
+      "label": "Gauge identity, timing and operating records"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/methods.md",
+      "label": "Methods and matching criteria"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/reproduce.md",
+      "label": "Offline reproduction"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/protocol.json",
+      "label": "Original plans, inputs and code"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/evaluated.json",
+      "label": "Result hashes"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_inputs.py",
+      "label": "Station support and clocks"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_run.py",
+      "label": "Historical evaluation"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/report.py",
+      "label": "Summary calculations"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/checks.json",
+      "label": "Measurement support"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_direction.py",
+      "label": "Directional volume and turn counts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_mechanism.py",
+      "label": "Signed and delayed responses"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_pumps.py",
+      "label": "Daily operations regressions"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/term91.csv",
+      "label": "Daily operations fields"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/extra.json",
+      "label": "Two additional station receipts and plans"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/intake.py",
+      "label": "Near-intake measurements and short leads"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/intake-seal.json",
+      "label": "Near-intake checksums"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/intake.json",
+      "label": "Intake comparisons"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/notice.json",
+      "label": "Prospective cutoffs with historical reports"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/responses.json",
+      "label": "Neighbor timing and error"
+    }
+  ]
+}

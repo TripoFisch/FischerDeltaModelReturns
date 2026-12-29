@@ -1,0 +1,7226 @@
+{
+ "2026-07": {
+  "now-+0": {
+   "train": 1307,
+   "verify": 1309,
+   "scores": {
+    "lag": {
+     "rmse": 38.56116822560024,
+     "miss": 52,
+     "false": 2,
+     "observed": 103,
+     "timing_min": 25.588235294117645,
+     "strict": {
+      "miss": 67,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 38.246376597404534,
+     "miss": 52,
+     "false": 2,
+     "observed": 103,
+     "timing_min": 27.352941176470587,
+     "strict": {
+      "miss": 74,
+      "false": 24
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 37.042968774248344,
+     "miss": 49,
+     "false": 1,
+     "observed": 103,
+     "timing_min": 28.333333333333332,
+     "strict": {
+      "miss": 72,
+      "false": 24
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 35.34852981940913,
+     "miss": 51,
+     "false": 1,
+     "observed": 103,
+     "timing_min": 27.98076923076923,
+     "strict": {
+      "miss": 74,
+      "false": 24
+     },
+     "pass": true,
+     "strict_pass": false
+    }
+   }
+  },
+  "now--1": {
+   "train": 1306,
+   "verify": 1309,
+   "scores": {
+    "lag": {
+     "rmse": 38.564962170319575,
+     "miss": 52,
+     "false": 2,
+     "observed": 103,
+     "timing_min": 25.588235294117645,
+     "strict": {
+      "miss": 67,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 38.44875251991999,
+     "miss": 52,
+     "false": 2,
+     "observed": 103,
+     "timing_min": 27.352941176470587,
+     "strict": {
+      "miss": 75,
+      "false": 25
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 38.20640191825579,
+     "miss": 51,
+     "false": 1,
+     "observed": 103,
+     "timing_min": 25.961538461538463,
+     "strict": {
+      "miss": 70,
+      "false": 20
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 37.79092902731191,
+     "miss": 50,
+     "false": 2,
+     "observed": 103,
+     "timing_min": 27.452830188679247,
+     "strict": {
+      "miss": 72,
+      "false": 24
+     },
+     "pass": true,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1306,
+   "verify": 1308,
+   "scores": {
+    "lag": {
+     "rmse": 38.532519523003195,
+     "miss": 52,
+     "false": 2,
+     "observed": 103,
+     "timing_min": 25.588235294117645,
+     "strict": {
+      "miss": 67,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 37.95275605199793,
+     "miss": 52,
+     "false": 2,
+     "observed": 103,
+     "timing_min": 27.058823529411764,
+     "strict": {
+      "miss": 73,
+      "false": 23
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 35.26870440150327,
+     "miss": 51,
+     "false": 3,
+     "observed": 103,
+     "timing_min": 27.692307692307693,
+     "strict": {
+      "miss": 72,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 31.27799075504403,
+     "miss": 49,
+     "false": 1,
+     "observed": 103,
+     "timing_min": 26.11111111111111,
+     "strict": {
+      "miss": 74,
+      "false": 26
+     },
+     "pass": true,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1253,
+   "verify": 1271,
+   "scores": {
+    "hold": {
+     "rmse": 36.32223117601137,
+     "miss": 2,
+     "false": 0,
+     "observed": 101,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 101,
+      "false": 99
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 29.370849530358473,
+     "miss": 2,
+     "false": 34,
+     "observed": 101,
+     "timing_min": 19.393939393939394,
+     "strict": {
+      "miss": 23,
+      "false": 55
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 24.646127746678804,
+     "miss": 12,
+     "false": 10,
+     "observed": 101,
+     "timing_min": 18.370786516853933,
+     "strict": {
+      "miss": 35,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 24.735102904159397,
+     "miss": 13,
+     "false": 11,
+     "observed": 101,
+     "timing_min": 18.75,
+     "strict": {
+      "miss": 35,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 24.63782832404191,
+     "miss": 12,
+     "false": 6,
+     "observed": 101,
+     "timing_min": 17.528089887640448,
+     "strict": {
+      "miss": 34,
+      "false": 28
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1256,
+   "verify": 1273,
+   "scores": {
+    "hold": {
+     "rmse": 20.40879548872637,
+     "miss": 0,
+     "false": 0,
+     "observed": 100,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 15.56343613594463,
+     "miss": 0,
+     "false": 12,
+     "observed": 100,
+     "timing_min": 7.800000000000001,
+     "strict": {
+      "miss": 0,
+      "false": 12
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 14.248820165423247,
+     "miss": 2,
+     "false": 10,
+     "observed": 100,
+     "timing_min": 10.408163265306122,
+     "strict": {
+      "miss": 7,
+      "false": 15
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 14.260110102059576,
+     "miss": 2,
+     "false": 10,
+     "observed": 100,
+     "timing_min": 10.10204081632653,
+     "strict": {
+      "miss": 7,
+      "false": 15
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 14.209760726581063,
+     "miss": 2,
+     "false": 6,
+     "observed": 100,
+     "timing_min": 9.948979591836734,
+     "strict": {
+      "miss": 7,
+      "false": 11
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1247,
+   "verify": 1266,
+   "scores": {
+    "hold": {
+     "rmse": 65.17326412736082,
+     "miss": 1,
+     "false": 1,
+     "observed": 99,
+     "timing_min": 74.6938775510204,
+     "strict": {
+      "miss": 96,
+      "false": 96
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 54.46204096513197,
+     "miss": 3,
+     "false": 44,
+     "observed": 99,
+     "timing_min": 58.4375,
+     "strict": {
+      "miss": 89,
+      "false": 130
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 36.648127856098306,
+     "miss": 46,
+     "false": 15,
+     "observed": 99,
+     "timing_min": 33.67924528301887,
+     "strict": {
+      "miss": 70,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 36.94232652372116,
+     "miss": 45,
+     "false": 13,
+     "observed": 99,
+     "timing_min": 29.166666666666668,
+     "strict": {
+      "miss": 69,
+      "false": 37
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 37.60723375049816,
+     "miss": 40,
+     "false": 8,
+     "observed": 99,
+     "timing_min": 30.76271186440678,
+     "strict": {
+      "miss": 67,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1247,
+   "verify": 1266,
+   "scores": {
+    "hold": {
+     "rmse": 65.17326412736082,
+     "miss": 1,
+     "false": 1,
+     "observed": 99,
+     "timing_min": 74.6938775510204,
+     "strict": {
+      "miss": 96,
+      "false": 96
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 54.46204096513197,
+     "miss": 3,
+     "false": 44,
+     "observed": 99,
+     "timing_min": 58.4375,
+     "strict": {
+      "miss": 89,
+      "false": 130
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 36.648127856098306,
+     "miss": 46,
+     "false": 15,
+     "observed": 99,
+     "timing_min": 33.67924528301887,
+     "strict": {
+      "miss": 70,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 36.94232652372116,
+     "miss": 45,
+     "false": 13,
+     "observed": 99,
+     "timing_min": 29.166666666666668,
+     "strict": {
+      "miss": 69,
+      "false": 37
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 37.60723375049816,
+     "miss": 40,
+     "false": 8,
+     "observed": 99,
+     "timing_min": 30.76271186440678,
+     "strict": {
+      "miss": 67,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1247,
+   "verify": 1267,
+   "scores": {
+    "hold": {
+     "rmse": 58.50934751022754,
+     "miss": 2,
+     "false": 0,
+     "observed": 101,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 100,
+      "false": 98
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 49.70369068456376,
+     "miss": 4,
+     "false": 43,
+     "observed": 101,
+     "timing_min": 45.618556701030926,
+     "strict": {
+      "miss": 93,
+      "false": 132
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 35.52546403235819,
+     "miss": 41,
+     "false": 12,
+     "observed": 101,
+     "timing_min": 30.5,
+     "strict": {
+      "miss": 65,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 36.06459984310914,
+     "miss": 44,
+     "false": 9,
+     "observed": 101,
+     "timing_min": 30.263157894736842,
+     "strict": {
+      "miss": 69,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 36.31058530011216,
+     "miss": 43,
+     "false": 10,
+     "observed": 101,
+     "timing_min": 28.448275862068964,
+     "strict": {
+      "miss": 66,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1247,
+   "verify": 1263,
+   "scores": {
+    "hold": {
+     "rmse": 78.64491475683424,
+     "miss": 64,
+     "false": 64,
+     "observed": 99,
+     "timing_min": 31.714285714285715,
+     "strict": {
+      "miss": 85,
+      "false": 85
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 59.429593703911664,
+     "miss": 29,
+     "false": 87,
+     "observed": 99,
+     "timing_min": 48.214285714285715,
+     "strict": {
+      "miss": 79,
+      "false": 137
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 39.31209156989722,
+     "miss": 46,
+     "false": 7,
+     "observed": 99,
+     "timing_min": 34.52830188679245,
+     "strict": {
+      "miss": 81,
+      "false": 42
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 39.67297700994051,
+     "miss": 46,
+     "false": 7,
+     "observed": 99,
+     "timing_min": 39.62264150943396,
+     "strict": {
+      "miss": 83,
+      "false": 44
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 41.03466770156377,
+     "miss": 43,
+     "false": 7,
+     "observed": 99,
+     "timing_min": 39.375,
+     "strict": {
+      "miss": 81,
+      "false": 45
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  }
+ },
+ "2026-11": {
+  "now-+0": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 57.52651708812349,
+     "miss": 18,
+     "false": 12,
+     "observed": 59,
+     "timing_min": 19.024390243902438,
+     "strict": {
+      "miss": 31,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 56.20428477321391,
+     "miss": 15,
+     "false": 9,
+     "observed": 59,
+     "timing_min": 23.18181818181818,
+     "strict": {
+      "miss": 29,
+      "false": 23
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 57.591034519432355,
+     "miss": 18,
+     "false": 12,
+     "observed": 59,
+     "timing_min": 19.024390243902438,
+     "strict": {
+      "miss": 31,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 82.25751334318386,
+     "miss": 19,
+     "false": 9,
+     "observed": 59,
+     "timing_min": 17.25,
+     "strict": {
+      "miss": 29,
+      "false": 19
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now--1": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 57.52651708812349,
+     "miss": 18,
+     "false": 12,
+     "observed": 59,
+     "timing_min": 19.024390243902438,
+     "strict": {
+      "miss": 31,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 56.44459967605099,
+     "miss": 16,
+     "false": 10,
+     "observed": 59,
+     "timing_min": 21.627906976744185,
+     "strict": {
+      "miss": 29,
+      "false": 23
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 62.85177029932647,
+     "miss": 18,
+     "false": 12,
+     "observed": 59,
+     "timing_min": 21.21951219512195,
+     "strict": {
+      "miss": 33,
+      "false": 27
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 82.6892292457315,
+     "miss": 19,
+     "false": 9,
+     "observed": 59,
+     "timing_min": 19.125,
+     "strict": {
+      "miss": 30,
+      "false": 20
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1338,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 57.55003879842593,
+     "miss": 18,
+     "false": 12,
+     "observed": 59,
+     "timing_min": 19.024390243902438,
+     "strict": {
+      "miss": 31,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 56.02145315952039,
+     "miss": 15,
+     "false": 9,
+     "observed": 59,
+     "timing_min": 22.5,
+     "strict": {
+      "miss": 29,
+      "false": 23
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 55.24306069651901,
+     "miss": 15,
+     "false": 9,
+     "observed": 59,
+     "timing_min": 23.18181818181818,
+     "strict": {
+      "miss": 30,
+      "false": 24
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 80.0263413429388,
+     "miss": 19,
+     "false": 9,
+     "observed": 59,
+     "timing_min": 16.875,
+     "strict": {
+      "miss": 28,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1330,
+   "verify": 1330,
+   "scores": {
+    "hold": {
+     "rmse": 31.22734491488763,
+     "miss": 0,
+     "false": 0,
+     "observed": 59,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 59,
+      "false": 59
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 24.249085028352045,
+     "miss": 0,
+     "false": 24,
+     "observed": 59,
+     "timing_min": 12.203389830508476,
+     "strict": {
+      "miss": 10,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 31.15740619268825,
+     "miss": 9,
+     "false": 21,
+     "observed": 59,
+     "timing_min": 14.399999999999999,
+     "strict": {
+      "miss": 22,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 28.41854194910997,
+     "miss": 7,
+     "false": 21,
+     "observed": 59,
+     "timing_min": 16.442307692307693,
+     "strict": {
+      "miss": 20,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 31.70255352697989,
+     "miss": 9,
+     "false": 21,
+     "observed": 59,
+     "timing_min": 15.3,
+     "strict": {
+      "miss": 22,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1331,
+   "verify": 1331,
+   "scores": {
+    "hold": {
+     "rmse": 17.085235836563015,
+     "miss": 0,
+     "false": 0,
+     "observed": 59,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 12.394315044854508,
+     "miss": 0,
+     "false": 20,
+     "observed": 59,
+     "timing_min": 6.610169491525424,
+     "strict": {
+      "miss": 1,
+      "false": 21
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 15.440388618552126,
+     "miss": 4,
+     "false": 24,
+     "observed": 59,
+     "timing_min": 12.545454545454545,
+     "strict": {
+      "miss": 12,
+      "false": 32
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 14.065413395207488,
+     "miss": 2,
+     "false": 22,
+     "observed": 59,
+     "timing_min": 13.157894736842104,
+     "strict": {
+      "miss": 12,
+      "false": 32
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 15.571813150975542,
+     "miss": 4,
+     "false": 22,
+     "observed": 59,
+     "timing_min": 12.818181818181817,
+     "strict": {
+      "miss": 12,
+      "false": 30
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1327,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 65.10832114186276,
+     "miss": 0,
+     "false": 0,
+     "observed": 59,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 57,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 48.9882017067225,
+     "miss": 2,
+     "false": 44,
+     "observed": 59,
+     "timing_min": 39.473684210526315,
+     "strict": {
+      "miss": 46,
+      "false": 88
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 56.97758971622242,
+     "miss": 17,
+     "false": 15,
+     "observed": 59,
+     "timing_min": 17.5,
+     "strict": {
+      "miss": 28,
+      "false": 26
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 56.91140079306527,
+     "miss": 15,
+     "false": 13,
+     "observed": 59,
+     "timing_min": 20.454545454545453,
+     "strict": {
+      "miss": 29,
+      "false": 27
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 59.73079250599349,
+     "miss": 16,
+     "false": 12,
+     "observed": 59,
+     "timing_min": 19.186046511627907,
+     "strict": {
+      "miss": 29,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1327,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 65.10832114186276,
+     "miss": 0,
+     "false": 0,
+     "observed": 59,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 57,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 48.9882017067225,
+     "miss": 2,
+     "false": 44,
+     "observed": 59,
+     "timing_min": 39.473684210526315,
+     "strict": {
+      "miss": 46,
+      "false": 88
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 56.97758971622242,
+     "miss": 17,
+     "false": 15,
+     "observed": 59,
+     "timing_min": 17.5,
+     "strict": {
+      "miss": 28,
+      "false": 26
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 56.91140079306527,
+     "miss": 15,
+     "false": 13,
+     "observed": 59,
+     "timing_min": 20.454545454545453,
+     "strict": {
+      "miss": 29,
+      "false": 27
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 59.73079250599349,
+     "miss": 16,
+     "false": 12,
+     "observed": 59,
+     "timing_min": 19.186046511627907,
+     "strict": {
+      "miss": 29,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1328,
+   "verify": 1328,
+   "scores": {
+    "hold": {
+     "rmse": 54.70845346220458,
+     "miss": 0,
+     "false": 0,
+     "observed": 59,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 57,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 42.11843477213,
+     "miss": 2,
+     "false": 36,
+     "observed": 59,
+     "timing_min": 30.526315789473685,
+     "strict": {
+      "miss": 35,
+      "false": 69
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 53.14285976583414,
+     "miss": 17,
+     "false": 13,
+     "observed": 59,
+     "timing_min": 18.21428571428571,
+     "strict": {
+      "miss": 28,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 50.89254188938887,
+     "miss": 15,
+     "false": 11,
+     "observed": 59,
+     "timing_min": 18.06818181818182,
+     "strict": {
+      "miss": 26,
+      "false": 22
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 55.187787733643745,
+     "miss": 15,
+     "false": 11,
+     "observed": 59,
+     "timing_min": 20.454545454545453,
+     "strict": {
+      "miss": 29,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1324,
+   "verify": 1324,
+   "scores": {
+    "hold": {
+     "rmse": 93.18492202007918,
+     "miss": 54,
+     "false": 54,
+     "observed": 59,
+     "timing_min": 57.0,
+     "strict": {
+      "miss": 58,
+      "false": 58
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 66.38655396159938,
+     "miss": 6,
+     "false": 78,
+     "observed": 59,
+     "timing_min": 45.84905660377359,
+     "strict": {
+      "miss": 44,
+      "false": 116
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 63.21923523014714,
+     "miss": 17,
+     "false": 29,
+     "observed": 59,
+     "timing_min": 20.357142857142858,
+     "strict": {
+      "miss": 29,
+      "false": 41
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 62.93342460999454,
+     "miss": 15,
+     "false": 13,
+     "observed": 59,
+     "timing_min": 20.795454545454547,
+     "strict": {
+      "miss": 28,
+      "false": 26
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 65.75707634321245,
+     "miss": 16,
+     "false": 16,
+     "observed": 59,
+     "timing_min": 23.02325581395349,
+     "strict": {
+      "miss": 30,
+      "false": 30
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  }
+ },
+ "2024-02": {
+  "now-+0": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 32.14521024773561,
+     "miss": 2,
+     "false": 16,
+     "observed": 36,
+     "timing_min": 36.17647058823529,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 31.92203431198649,
+     "miss": 2,
+     "false": 18,
+     "observed": 36,
+     "timing_min": 32.647058823529406,
+     "strict": {
+      "miss": 19,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 31.930224553812998,
+     "miss": 1,
+     "false": 25,
+     "observed": 36,
+     "timing_min": 38.57142857142858,
+     "strict": {
+      "miss": 21,
+      "false": 45
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 31.302124143325493,
+     "miss": 0,
+     "false": 18,
+     "observed": 36,
+     "timing_min": 38.33333333333333,
+     "strict": {
+      "miss": 21,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now--1": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 32.14521024773561,
+     "miss": 2,
+     "false": 16,
+     "observed": 36,
+     "timing_min": 36.17647058823529,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 32.114450890017444,
+     "miss": 2,
+     "false": 22,
+     "observed": 36,
+     "timing_min": 34.41176470588235,
+     "strict": {
+      "miss": 20,
+      "false": 40
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 32.258862313005224,
+     "miss": 1,
+     "false": 21,
+     "observed": 36,
+     "timing_min": 39.857142857142854,
+     "strict": {
+      "miss": 22,
+      "false": 42
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 31.448805583866726,
+     "miss": 0,
+     "false": 20,
+     "observed": 36,
+     "timing_min": 38.33333333333333,
+     "strict": {
+      "miss": 21,
+      "false": 41
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1338,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 32.14849761234763,
+     "miss": 2,
+     "false": 16,
+     "observed": 36,
+     "timing_min": 36.17647058823529,
+     "strict": {
+      "miss": 21,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 31.786609483718266,
+     "miss": 2,
+     "false": 18,
+     "observed": 36,
+     "timing_min": 33.08823529411765,
+     "strict": {
+      "miss": 20,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 31.683091942869428,
+     "miss": 0,
+     "false": 26,
+     "observed": 36,
+     "timing_min": 37.5,
+     "strict": {
+      "miss": 19,
+      "false": 45
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 30.820923955768706,
+     "miss": 1,
+     "false": 21,
+     "observed": 36,
+     "timing_min": 38.14285714285714,
+     "strict": {
+      "miss": 22,
+      "false": 42
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1330,
+   "verify": 1330,
+   "scores": {
+    "hold": {
+     "rmse": 25.460273802210136,
+     "miss": 0,
+     "false": 0,
+     "observed": 36,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 36,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 14.459348692585106,
+     "miss": 0,
+     "false": 6,
+     "observed": 36,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 6,
+      "false": 12
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 10.144121839307536,
+     "miss": 0,
+     "false": 2,
+     "observed": 36,
+     "timing_min": 12.916666666666668,
+     "strict": {
+      "miss": 4,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 11.030792305786566,
+     "miss": 0,
+     "false": 2,
+     "observed": 36,
+     "timing_min": 14.583333333333334,
+     "strict": {
+      "miss": 4,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 10.076749968501586,
+     "miss": 0,
+     "false": 10,
+     "observed": 36,
+     "timing_min": 15.833333333333334,
+     "strict": {
+      "miss": 5,
+      "false": 15
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1331,
+   "verify": 1331,
+   "scores": {
+    "hold": {
+     "rmse": 13.391644690185146,
+     "miss": 0,
+     "false": 0,
+     "observed": 36,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 7.523138368483723,
+     "miss": 0,
+     "false": 6,
+     "observed": 36,
+     "timing_min": 10.0,
+     "strict": {
+      "miss": 0,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 6.14969871901665,
+     "miss": 0,
+     "false": 0,
+     "observed": 36,
+     "timing_min": 7.5,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 6.551883980877922,
+     "miss": 0,
+     "false": 2,
+     "observed": 36,
+     "timing_min": 7.5,
+     "strict": {
+      "miss": 0,
+      "false": 2
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 6.156472390611712,
+     "miss": 0,
+     "false": 2,
+     "observed": 36,
+     "timing_min": 8.75,
+     "strict": {
+      "miss": 0,
+      "false": 2
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1327,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 58.121426546094526,
+     "miss": 0,
+     "false": 0,
+     "observed": 36,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 36,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 34.02086996450019,
+     "miss": 0,
+     "false": 38,
+     "observed": 36,
+     "timing_min": 42.08333333333333,
+     "strict": {
+      "miss": 19,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 17.763488118559167,
+     "miss": 8,
+     "false": 14,
+     "observed": 36,
+     "timing_min": 28.392857142857142,
+     "strict": {
+      "miss": 17,
+      "false": 23
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 17.6901668224981,
+     "miss": 6,
+     "false": 8,
+     "observed": 36,
+     "timing_min": 34.0,
+     "strict": {
+      "miss": 19,
+      "false": 21
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 16.800315055774703,
+     "miss": 8,
+     "false": 12,
+     "observed": 36,
+     "timing_min": 31.607142857142858,
+     "strict": {
+      "miss": 19,
+      "false": 23
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1327,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 58.121426546094526,
+     "miss": 0,
+     "false": 0,
+     "observed": 36,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 36,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 34.02086996450019,
+     "miss": 0,
+     "false": 38,
+     "observed": 36,
+     "timing_min": 42.08333333333333,
+     "strict": {
+      "miss": 19,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 17.763488118559167,
+     "miss": 8,
+     "false": 14,
+     "observed": 36,
+     "timing_min": 28.392857142857142,
+     "strict": {
+      "miss": 17,
+      "false": 23
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 17.6901668224981,
+     "miss": 6,
+     "false": 8,
+     "observed": 36,
+     "timing_min": 34.0,
+     "strict": {
+      "miss": 19,
+      "false": 21
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 16.800315055774703,
+     "miss": 8,
+     "false": 12,
+     "observed": 36,
+     "timing_min": 31.607142857142858,
+     "strict": {
+      "miss": 19,
+      "false": 23
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1328,
+   "verify": 1328,
+   "scores": {
+    "hold": {
+     "rmse": 47.77353713766688,
+     "miss": 0,
+     "false": 0,
+     "observed": 36,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 36,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 27.9080229252908,
+     "miss": 0,
+     "false": 36,
+     "observed": 36,
+     "timing_min": 33.333333333333336,
+     "strict": {
+      "miss": 14,
+      "false": 50
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 15.388982024997013,
+     "miss": 4,
+     "false": 8,
+     "observed": 36,
+     "timing_min": 27.1875,
+     "strict": {
+      "miss": 18,
+      "false": 22
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 16.12437836417991,
+     "miss": 8,
+     "false": 2,
+     "observed": 36,
+     "timing_min": 24.642857142857142,
+     "strict": {
+      "miss": 17,
+      "false": 11
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 14.850200253983152,
+     "miss": 6,
+     "false": 10,
+     "observed": 36,
+     "timing_min": 24.5,
+     "strict": {
+      "miss": 17,
+      "false": 21
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1324,
+   "verify": 1324,
+   "scores": {
+    "hold": {
+     "rmse": 86.22879632914152,
+     "miss": 36,
+     "false": 36,
+     "observed": 36,
+     "timing_min": null,
+     "strict": {
+      "miss": 36,
+      "false": 36
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 49.49553507718152,
+     "miss": 4,
+     "false": 52,
+     "observed": 36,
+     "timing_min": 44.53125,
+     "strict": {
+      "miss": 23,
+      "false": 71
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 26.25156128958305,
+     "miss": 1,
+     "false": 117,
+     "observed": 36,
+     "timing_min": 52.714285714285715,
+     "strict": {
+      "miss": 13,
+      "false": 129
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 24.768767647470817,
+     "miss": 1,
+     "false": 93,
+     "observed": 36,
+     "timing_min": 45.42857142857143,
+     "strict": {
+      "miss": 17,
+      "false": 109
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 23.320071864615798,
+     "miss": 2,
+     "false": 70,
+     "observed": 36,
+     "timing_min": 48.529411764705884,
+     "strict": {
+      "miss": 19,
+      "false": 87
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  }
+ },
+ "2024-07": {
+  "now-+0": {
+   "train": 1334,
+   "verify": 1332,
+   "scores": {
+    "lag": {
+     "rmse": 52.09910030829518,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 26.60377358490566,
+     "strict": {
+      "miss": 70,
+      "false": 30
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 51.92404003165981,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 26.037735849056606,
+     "strict": {
+      "miss": 69,
+      "false": 29
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 56.4576605646022,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 33.113207547169814,
+     "strict": {
+      "miss": 81,
+      "false": 41
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 57.73082723335326,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 28.0188679245283,
+     "strict": {
+      "miss": 72,
+      "false": 32
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now--1": {
+   "train": 1334,
+   "verify": 1332,
+   "scores": {
+    "lag": {
+     "rmse": 52.07116662777698,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 26.60377358490566,
+     "strict": {
+      "miss": 70,
+      "false": 30
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 51.628345557023174,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 24.90566037735849,
+     "strict": {
+      "miss": 68,
+      "false": 28
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 55.783893840287625,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 31.69811320754717,
+     "strict": {
+      "miss": 80,
+      "false": 40
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 55.96005436575947,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 26.60377358490566,
+     "strict": {
+      "miss": 72,
+      "false": 32
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1333,
+   "verify": 1331,
+   "scores": {
+    "lag": {
+     "rmse": 52.09772051396667,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 26.32075471698113,
+     "strict": {
+      "miss": 69,
+      "false": 29
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 52.19093844570482,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 27.735849056603776,
+     "strict": {
+      "miss": 71,
+      "false": 31
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 56.503750600023096,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 33.9622641509434,
+     "strict": {
+      "miss": 83,
+      "false": 43
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 58.62723481925371,
+     "miss": 40,
+     "false": 0,
+     "observed": 93,
+     "timing_min": 25.754716981132077,
+     "strict": {
+      "miss": 70,
+      "false": 30
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1318,
+   "verify": 1314,
+   "scores": {
+    "hold": {
+     "rmse": 34.770761131282356,
+     "miss": 0,
+     "false": 1,
+     "observed": 92,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 92,
+      "false": 93
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 29.442915648540158,
+     "miss": 0,
+     "false": 22,
+     "observed": 92,
+     "timing_min": 22.01086956521739,
+     "strict": {
+      "miss": 36,
+      "false": 58
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 24.793782182161376,
+     "miss": 10,
+     "false": 6,
+     "observed": 92,
+     "timing_min": 16.463414634146343,
+     "strict": {
+      "miss": 30,
+      "false": 26
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 25.796567446137956,
+     "miss": 12,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 15.374999999999998,
+     "strict": {
+      "miss": 31,
+      "false": 21
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 24.884509411026954,
+     "miss": 10,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 14.451219512195122,
+     "strict": {
+      "miss": 28,
+      "false": 20
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1319,
+   "verify": 1315,
+   "scores": {
+    "hold": {
+     "rmse": 19.306373438412958,
+     "miss": 0,
+     "false": 1,
+     "observed": 92,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 1
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 14.694202399172294,
+     "miss": 0,
+     "false": 13,
+     "observed": 92,
+     "timing_min": 8.804347826086957,
+     "strict": {
+      "miss": 0,
+      "false": 13
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 13.29706104969512,
+     "miss": 2,
+     "false": 4,
+     "observed": 92,
+     "timing_min": 6.333333333333333,
+     "strict": {
+      "miss": 5,
+      "false": 7
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 13.712671526346499,
+     "miss": 6,
+     "false": 4,
+     "observed": 92,
+     "timing_min": 6.8023255813953485,
+     "strict": {
+      "miss": 7,
+      "false": 5
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 13.317624782642124,
+     "miss": 4,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 6.306818181818182,
+     "strict": {
+      "miss": 5,
+      "false": 3
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1315,
+   "verify": 1311,
+   "scores": {
+    "hold": {
+     "rmse": 64.54133383924008,
+     "miss": 1,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 89,
+      "false": 90
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 58.398594603066854,
+     "miss": 1,
+     "false": 55,
+     "observed": 92,
+     "timing_min": 54.395604395604394,
+     "strict": {
+      "miss": 83,
+      "false": 137
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 42.627070041916,
+     "miss": 16,
+     "false": 0,
+     "observed": 92,
+     "timing_min": 30.19736842105263,
+     "strict": {
+      "miss": 55,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 43.65845174195751,
+     "miss": 22,
+     "false": 0,
+     "observed": 92,
+     "timing_min": 27.0,
+     "strict": {
+      "miss": 57,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 43.61677479194624,
+     "miss": 17,
+     "false": 1,
+     "observed": 92,
+     "timing_min": 30.6,
+     "strict": {
+      "miss": 57,
+      "false": 41
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1315,
+   "verify": 1311,
+   "scores": {
+    "hold": {
+     "rmse": 64.54133383924008,
+     "miss": 1,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 89,
+      "false": 90
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 58.398594603066854,
+     "miss": 1,
+     "false": 55,
+     "observed": 92,
+     "timing_min": 54.395604395604394,
+     "strict": {
+      "miss": 83,
+      "false": 137
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 42.627070041916,
+     "miss": 16,
+     "false": 0,
+     "observed": 92,
+     "timing_min": 30.19736842105263,
+     "strict": {
+      "miss": 55,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 43.65845174195751,
+     "miss": 22,
+     "false": 0,
+     "observed": 92,
+     "timing_min": 27.0,
+     "strict": {
+      "miss": 57,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 43.61677479194624,
+     "miss": 17,
+     "false": 1,
+     "observed": 92,
+     "timing_min": 30.6,
+     "strict": {
+      "miss": 57,
+      "false": 41
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1316,
+   "verify": 1312,
+   "scores": {
+    "hold": {
+     "rmse": 57.035619856684015,
+     "miss": 1,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 60.32967032967033,
+     "strict": {
+      "miss": 90,
+      "false": 91
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 52.27083088478985,
+     "miss": 1,
+     "false": 43,
+     "observed": 92,
+     "timing_min": 45.49450549450549,
+     "strict": {
+      "miss": 84,
+      "false": 126
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 39.01479242672648,
+     "miss": 17,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 24.8,
+     "strict": {
+      "miss": 54,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 40.38751144330702,
+     "miss": 21,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 24.929577464788732,
+     "strict": {
+      "miss": 54,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 39.56463609762704,
+     "miss": 17,
+     "false": 2,
+     "observed": 92,
+     "timing_min": 26.2,
+     "strict": {
+      "miss": 54,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1312,
+   "verify": 1308,
+   "scores": {
+    "hold": {
+     "rmse": 81.37134011760682,
+     "miss": 66,
+     "false": 65,
+     "observed": 93,
+     "timing_min": 35.0,
+     "strict": {
+      "miss": 84,
+      "false": 83
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 65.8787135084556,
+     "miss": 15,
+     "false": 98,
+     "observed": 93,
+     "timing_min": 49.61538461538461,
+     "strict": {
+      "miss": 70,
+      "false": 153
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 56.73316986356323,
+     "miss": 27,
+     "false": 6,
+     "observed": 93,
+     "timing_min": 39.54545454545455,
+     "strict": {
+      "miss": 77,
+      "false": 56
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 53.17735703031411,
+     "miss": 33,
+     "false": 4,
+     "observed": 93,
+     "timing_min": 38.25,
+     "strict": {
+      "miss": 74,
+      "false": 45
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 57.566462417923496,
+     "miss": 31,
+     "false": 8,
+     "observed": 93,
+     "timing_min": 39.435483870967744,
+     "strict": {
+      "miss": 75,
+      "false": 52
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  }
+ },
+ "2023-02": {
+  "now-+0": {
+   "train": 1335,
+   "verify": 1333,
+   "scores": {
+    "lag": {
+     "rmse": 47.7089646237054,
+     "miss": 41,
+     "false": 7,
+     "observed": 52,
+     "timing_min": 58.63636363636364,
+     "strict": {
+      "miss": 50,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 47.55339100045182,
+     "miss": 41,
+     "false": 11,
+     "observed": 52,
+     "timing_min": 61.36363636363636,
+     "strict": {
+      "miss": 50,
+      "false": 20
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 47.85101711896662,
+     "miss": 38,
+     "false": 14,
+     "observed": 52,
+     "timing_min": 58.92857142857142,
+     "strict": {
+      "miss": 49,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 46.366773604460114,
+     "miss": 43,
+     "false": 15,
+     "observed": 52,
+     "timing_min": 71.66666666666667,
+     "strict": {
+      "miss": 52,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now--1": {
+   "train": 1335,
+   "verify": 1333,
+   "scores": {
+    "lag": {
+     "rmse": 47.7031701004053,
+     "miss": 40,
+     "false": 7,
+     "observed": 51,
+     "timing_min": 58.63636363636364,
+     "strict": {
+      "miss": 49,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 47.29344511492474,
+     "miss": 40,
+     "false": 9,
+     "observed": 51,
+     "timing_min": 61.36363636363636,
+     "strict": {
+      "miss": 49,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 47.69705184354778,
+     "miss": 38,
+     "false": 13,
+     "observed": 51,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 48,
+      "false": 23
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 47.58509840719148,
+     "miss": 39,
+     "false": 14,
+     "observed": 51,
+     "timing_min": 78.75,
+     "strict": {
+      "miss": 51,
+      "false": 26
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1334,
+   "verify": 1332,
+   "scores": {
+    "lag": {
+     "rmse": 47.779923612306376,
+     "miss": 41,
+     "false": 7,
+     "observed": 52,
+     "timing_min": 58.63636363636364,
+     "strict": {
+      "miss": 50,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 47.859894132320704,
+     "miss": 40,
+     "false": 8,
+     "observed": 52,
+     "timing_min": 61.24999999999999,
+     "strict": {
+      "miss": 50,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 48.12961817163783,
+     "miss": 40,
+     "false": 10,
+     "observed": 52,
+     "timing_min": 52.5,
+     "strict": {
+      "miss": 50,
+      "false": 20
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 44.65210283638932,
+     "miss": 39,
+     "false": 21,
+     "observed": 52,
+     "timing_min": 49.61538461538461,
+     "strict": {
+      "miss": 49,
+      "false": 31
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1323,
+   "verify": 1322,
+   "scores": {
+    "hold": {
+     "rmse": 27.03644713268821,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 51,
+      "false": 51
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 16.530678945898842,
+     "miss": 2,
+     "false": 12,
+     "observed": 51,
+     "timing_min": 18.367346938775512,
+     "strict": {
+      "miss": 10,
+      "false": 20
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 12.05527683764561,
+     "miss": 0,
+     "false": 6,
+     "observed": 51,
+     "timing_min": 13.529411764705882,
+     "strict": {
+      "miss": 6,
+      "false": 12
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 13.065534841649285,
+     "miss": 0,
+     "false": 12,
+     "observed": 51,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 6,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 12.163945617370947,
+     "miss": 0,
+     "false": 6,
+     "observed": 51,
+     "timing_min": 13.235294117647058,
+     "strict": {
+      "miss": 6,
+      "false": 12
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1324,
+   "verify": 1323,
+   "scores": {
+    "hold": {
+     "rmse": 14.26539084644855,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 8.416060286442644,
+     "miss": 0,
+     "false": 8,
+     "observed": 51,
+     "timing_min": 7.9411764705882355,
+     "strict": {
+      "miss": 0,
+      "false": 8
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 7.162490158190575,
+     "miss": 0,
+     "false": 6,
+     "observed": 51,
+     "timing_min": 7.647058823529411,
+     "strict": {
+      "miss": 0,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 7.4843707408604745,
+     "miss": 0,
+     "false": 6,
+     "observed": 51,
+     "timing_min": 7.352941176470588,
+     "strict": {
+      "miss": 0,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 7.2092943445250075,
+     "miss": 0,
+     "false": 6,
+     "observed": 51,
+     "timing_min": 7.9411764705882355,
+     "strict": {
+      "miss": 0,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1320,
+   "verify": 1319,
+   "scores": {
+    "hold": {
+     "rmse": 61.144704995632914,
+     "miss": 1,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 51,
+      "false": 50
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 39.843805013976315,
+     "miss": 5,
+     "false": 46,
+     "observed": 52,
+     "timing_min": 37.97872340425532,
+     "strict": {
+      "miss": 33,
+      "false": 74
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 22.879423709304742,
+     "miss": 0,
+     "false": 28,
+     "observed": 52,
+     "timing_min": 20.192307692307693,
+     "strict": {
+      "miss": 19,
+      "false": 47
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 24.40031409269209,
+     "miss": 1,
+     "false": 30,
+     "observed": 52,
+     "timing_min": 29.41176470588235,
+     "strict": {
+      "miss": 28,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 22.693721392905314,
+     "miss": 2,
+     "false": 28,
+     "observed": 52,
+     "timing_min": 27.0,
+     "strict": {
+      "miss": 27,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1320,
+   "verify": 1319,
+   "scores": {
+    "hold": {
+     "rmse": 61.144704995632914,
+     "miss": 1,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 51,
+      "false": 50
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 39.843805013976315,
+     "miss": 5,
+     "false": 46,
+     "observed": 52,
+     "timing_min": 37.97872340425532,
+     "strict": {
+      "miss": 33,
+      "false": 74
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 22.879423709304742,
+     "miss": 0,
+     "false": 28,
+     "observed": 52,
+     "timing_min": 20.192307692307693,
+     "strict": {
+      "miss": 19,
+      "false": 47
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 24.40031409269209,
+     "miss": 1,
+     "false": 30,
+     "observed": 52,
+     "timing_min": 29.41176470588235,
+     "strict": {
+      "miss": 28,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 22.693721392905314,
+     "miss": 2,
+     "false": 28,
+     "observed": 52,
+     "timing_min": 27.0,
+     "strict": {
+      "miss": 27,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1321,
+   "verify": 1320,
+   "scores": {
+    "hold": {
+     "rmse": 50.41749514312608,
+     "miss": 1,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 52,
+      "false": 51
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 32.50117662122946,
+     "miss": 4,
+     "false": 35,
+     "observed": 52,
+     "timing_min": 30.9375,
+     "strict": {
+      "miss": 31,
+      "false": 62
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 19.316647572322587,
+     "miss": 2,
+     "false": 26,
+     "observed": 52,
+     "timing_min": 19.8,
+     "strict": {
+      "miss": 18,
+      "false": 42
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 21.165043728851504,
+     "miss": 1,
+     "false": 24,
+     "observed": 52,
+     "timing_min": 25.0,
+     "strict": {
+      "miss": 21,
+      "false": 44
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 19.315602234478554,
+     "miss": 3,
+     "false": 22,
+     "observed": 52,
+     "timing_min": 20.816326530612244,
+     "strict": {
+      "miss": 19,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1317,
+   "verify": 1316,
+   "scores": {
+    "hold": {
+     "rmse": 89.846500995674,
+     "miss": 51,
+     "false": 50,
+     "observed": 52,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 52,
+      "false": 51
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 57.903730939835995,
+     "miss": 17,
+     "false": 26,
+     "observed": 52,
+     "timing_min": 57.85714285714286,
+     "strict": {
+      "miss": 44,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 34.95829661418524,
+     "miss": 3,
+     "false": 41,
+     "observed": 52,
+     "timing_min": 39.795918367346935,
+     "strict": {
+      "miss": 30,
+      "false": 68
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 35.0923604754549,
+     "miss": 3,
+     "false": 49,
+     "observed": 52,
+     "timing_min": 35.204081632653065,
+     "strict": {
+      "miss": 26,
+      "false": 72
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 34.30788772053705,
+     "miss": 1,
+     "false": 51,
+     "observed": 52,
+     "timing_min": 36.470588235294116,
+     "strict": {
+      "miss": 26,
+      "false": 76
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  }
+ },
+ "2023-07": {
+  "now-+0": {
+   "train": 1330,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 42.89824698341282,
+     "miss": 31,
+     "false": 17,
+     "observed": 60,
+     "timing_min": 48.10344827586207,
+     "strict": {
+      "miss": 54,
+      "false": 40
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 42.900033604182276,
+     "miss": 31,
+     "false": 17,
+     "observed": 60,
+     "timing_min": 48.10344827586207,
+     "strict": {
+      "miss": 54,
+      "false": 40
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 43.07498419414005,
+     "miss": 31,
+     "false": 23,
+     "observed": 60,
+     "timing_min": 39.827586206896555,
+     "strict": {
+      "miss": 46,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 43.943467206181786,
+     "miss": 34,
+     "false": 10,
+     "observed": 60,
+     "timing_min": 40.96153846153846,
+     "strict": {
+      "miss": 53,
+      "false": 29
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now--1": {
+   "train": 1330,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 42.902394084288,
+     "miss": 31,
+     "false": 17,
+     "observed": 60,
+     "timing_min": 48.10344827586207,
+     "strict": {
+      "miss": 54,
+      "false": 40
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 42.934744805219566,
+     "miss": 32,
+     "false": 16,
+     "observed": 60,
+     "timing_min": 48.75,
+     "strict": {
+      "miss": 54,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 43.09024624145677,
+     "miss": 32,
+     "false": 22,
+     "observed": 60,
+     "timing_min": 44.464285714285715,
+     "strict": {
+      "miss": 51,
+      "false": 41
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 44.518210389416986,
+     "miss": 35,
+     "false": 9,
+     "observed": 60,
+     "timing_min": 45.0,
+     "strict": {
+      "miss": 55,
+      "false": 29
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1329,
+   "verify": 1337,
+   "scores": {
+    "lag": {
+     "rmse": 42.88990015219964,
+     "miss": 31,
+     "false": 17,
+     "observed": 60,
+     "timing_min": 48.10344827586207,
+     "strict": {
+      "miss": 54,
+      "false": 40
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 42.86458531366338,
+     "miss": 31,
+     "false": 17,
+     "observed": 60,
+     "timing_min": 47.58620689655173,
+     "strict": {
+      "miss": 52,
+      "false": 38
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 42.89150610134327,
+     "miss": 31,
+     "false": 19,
+     "observed": 60,
+     "timing_min": 38.27586206896552,
+     "strict": {
+      "miss": 46,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 43.14182041786092,
+     "miss": 31,
+     "false": 7,
+     "observed": 60,
+     "timing_min": 38.793103448275865,
+     "strict": {
+      "miss": 50,
+      "false": 26
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1311,
+   "verify": 1330,
+   "scores": {
+    "hold": {
+     "rmse": 31.29359652728488,
+     "miss": 0,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 58,
+      "false": 59
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 24.57533937156493,
+     "miss": 7,
+     "false": 24,
+     "observed": 59,
+     "timing_min": 27.692307692307693,
+     "strict": {
+      "miss": 41,
+      "false": 58
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 20.97730373398371,
+     "miss": 4,
+     "false": 16,
+     "observed": 59,
+     "timing_min": 22.636363636363637,
+     "strict": {
+      "miss": 26,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 23.051584634892393,
+     "miss": 16,
+     "false": 7,
+     "observed": 59,
+     "timing_min": 21.27906976744186,
+     "strict": {
+      "miss": 33,
+      "false": 24
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 22.224304479747786,
+     "miss": 10,
+     "false": 10,
+     "observed": 59,
+     "timing_min": 23.877551020408163,
+     "strict": {
+      "miss": 33,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1312,
+   "verify": 1331,
+   "scores": {
+    "hold": {
+     "rmse": 17.218895289295535,
+     "miss": 0,
+     "false": 0,
+     "observed": 60,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 12.76965408140565,
+     "miss": 6,
+     "false": 16,
+     "observed": 60,
+     "timing_min": 15.277777777777779,
+     "strict": {
+      "miss": 9,
+      "false": 19
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 11.67597452057334,
+     "miss": 4,
+     "false": 6,
+     "observed": 60,
+     "timing_min": 11.517857142857144,
+     "strict": {
+      "miss": 5,
+      "false": 7
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 12.470508122400778,
+     "miss": 6,
+     "false": 8,
+     "observed": 60,
+     "timing_min": 12.222222222222221,
+     "strict": {
+      "miss": 10,
+      "false": 12
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 12.080051940490485,
+     "miss": 6,
+     "false": 8,
+     "observed": 60,
+     "timing_min": 13.88888888888889,
+     "strict": {
+      "miss": 9,
+      "false": 11
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1308,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 64.88305075506348,
+     "miss": 0,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 57,
+      "false": 58
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 51.17789438644937,
+     "miss": 24,
+     "false": 37,
+     "observed": 59,
+     "timing_min": 50.57142857142857,
+     "strict": {
+      "miss": 54,
+      "false": 67
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 37.7206468002713,
+     "miss": 22,
+     "false": 42,
+     "observed": 59,
+     "timing_min": 40.13513513513514,
+     "strict": {
+      "miss": 37,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 39.51576152399622,
+     "miss": 19,
+     "false": 23,
+     "observed": 59,
+     "timing_min": 48.375,
+     "strict": {
+      "miss": 42,
+      "false": 46
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 38.90013716781045,
+     "miss": 22,
+     "false": 36,
+     "observed": 59,
+     "timing_min": 39.32432432432432,
+     "strict": {
+      "miss": 36,
+      "false": 50
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1308,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 64.88305075506348,
+     "miss": 0,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 57,
+      "false": 58
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 51.17789438644937,
+     "miss": 24,
+     "false": 37,
+     "observed": 59,
+     "timing_min": 50.57142857142857,
+     "strict": {
+      "miss": 54,
+      "false": 67
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 37.7206468002713,
+     "miss": 22,
+     "false": 42,
+     "observed": 59,
+     "timing_min": 40.13513513513514,
+     "strict": {
+      "miss": 37,
+      "false": 57
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 39.51576152399622,
+     "miss": 19,
+     "false": 23,
+     "observed": 59,
+     "timing_min": 48.375,
+     "strict": {
+      "miss": 42,
+      "false": 46
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 38.90013716781045,
+     "miss": 22,
+     "false": 36,
+     "observed": 59,
+     "timing_min": 39.32432432432432,
+     "strict": {
+      "miss": 36,
+      "false": 50
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1308,
+   "verify": 1328,
+   "scores": {
+    "hold": {
+     "rmse": 54.54560413258329,
+     "miss": 0,
+     "false": 1,
+     "observed": 59,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 57,
+      "false": 58
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 43.12551630514724,
+     "miss": 14,
+     "false": 37,
+     "observed": 59,
+     "timing_min": 48.333333333333336,
+     "strict": {
+      "miss": 51,
+      "false": 74
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 32.946088950037705,
+     "miss": 15,
+     "false": 37,
+     "observed": 59,
+     "timing_min": 40.22727272727273,
+     "strict": {
+      "miss": 36,
+      "false": 58
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 35.795623268589814,
+     "miss": 22,
+     "false": 26,
+     "observed": 59,
+     "timing_min": 38.513513513513516,
+     "strict": {
+      "miss": 43,
+      "false": 47
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 34.79552260478001,
+     "miss": 20,
+     "false": 38,
+     "observed": 59,
+     "timing_min": 37.30769230769231,
+     "strict": {
+      "miss": 38,
+      "false": 56
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1305,
+   "verify": 1324,
+   "scores": {
+    "hold": {
+     "rmse": 91.50281488948745,
+     "miss": 50,
+     "false": 51,
+     "observed": 59,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 58,
+      "false": 59
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 70.36257456587958,
+     "miss": 37,
+     "false": 36,
+     "observed": 59,
+     "timing_min": 47.72727272727273,
+     "strict": {
+      "miss": 54,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 50.52511378748916,
+     "miss": 33,
+     "false": 45,
+     "observed": 59,
+     "timing_min": 46.15384615384615,
+     "strict": {
+      "miss": 51,
+      "false": 63
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 48.287112027675846,
+     "miss": 30,
+     "false": 38,
+     "observed": 59,
+     "timing_min": 42.931034482758626,
+     "strict": {
+      "miss": 47,
+      "false": 55
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 47.56064335917741,
+     "miss": 27,
+     "false": 43,
+     "observed": 59,
+     "timing_min": 44.53125,
+     "strict": {
+      "miss": 48,
+      "false": 64
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  }
+ },
+ "2022-02": {
+  "now-+0": {
+   "train": 1327,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 22.452149850230157,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 21.666666666666668,
+     "strict": {
+      "miss": 25,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 22.472038498311633,
+     "miss": 0,
+     "false": 2,
+     "observed": 54,
+     "timing_min": 21.666666666666668,
+     "strict": {
+      "miss": 24,
+      "false": 26
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 22.462165918680096,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 21.944444444444446,
+     "strict": {
+      "miss": 25,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 19.962179688236617,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 15.277777777777779,
+     "strict": {
+      "miss": 7,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "now--1": {
+   "train": 1328,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 22.461183752414428,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 21.666666666666668,
+     "strict": {
+      "miss": 25,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 22.451912135222013,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 21.944444444444446,
+     "strict": {
+      "miss": 25,
+      "false": 25
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 22.234837881976446,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 21,
+      "false": 21
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 20.38737070748561,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 17.22222222222222,
+     "strict": {
+      "miss": 11,
+      "false": 11
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1326,
+   "verify": 1337,
+   "scores": {
+    "lag": {
+     "rmse": 22.48170148361193,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 21.666666666666668,
+     "strict": {
+      "miss": 25,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 22.486156802044544,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 21.944444444444446,
+     "strict": {
+      "miss": 25,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 22.48290124330808,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 21.666666666666668,
+     "strict": {
+      "miss": 25,
+      "false": 25
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 18.8428894061346,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 14.166666666666666,
+     "strict": {
+      "miss": 6,
+      "false": 6
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1293,
+   "verify": 1330,
+   "scores": {
+    "hold": {
+     "rmse": 29.693156975909417,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 53,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 12.335386226875006,
+     "miss": 0,
+     "false": 2,
+     "observed": 53,
+     "timing_min": 9.056603773584905,
+     "strict": {
+      "miss": 0,
+      "false": 2
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 7.277228477189426,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 5.660377358490567,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 8.245187688290155,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 5.660377358490567,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 6.860429374685686,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 4.811320754716981,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1294,
+   "verify": 1331,
+   "scores": {
+    "hold": {
+     "rmse": 15.164303945412962,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 5.830073430171451,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 2.2641509433962264,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 4.285597906925863,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 2.5471698113207544,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 4.675540800946823,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 3.1132075471698113,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 4.1709487521332305,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 3.1132075471698113,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1290,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 70.04583027081063,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 53,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 35.85830352870365,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 38,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 14.48128755300625,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 13.30188679245283,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 16.52402943585661,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 15.283018867924529,
+     "strict": {
+      "miss": 8,
+      "false": 8
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 13.916329851576856,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 11.60377358490566,
+     "strict": {
+      "miss": 3,
+      "false": 3
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1290,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 70.04583027081063,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 53,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 35.85830352870365,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 38,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 14.48128755300625,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 13.30188679245283,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 16.52402943585661,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 15.283018867924529,
+     "strict": {
+      "miss": 8,
+      "false": 8
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 13.916329851576856,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 11.60377358490566,
+     "strict": {
+      "miss": 3,
+      "false": 3
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1291,
+   "verify": 1328,
+   "scores": {
+    "hold": {
+     "rmse": 57.24136286933172,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 53,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 28.14265199925272,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 24.622641509433965,
+     "strict": {
+      "miss": 31,
+      "false": 31
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 12.285234102575165,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 9.056603773584905,
+     "strict": {
+      "miss": 1,
+      "false": 1
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 14.29198075659918,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 12.452830188679245,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 11.625985048665958,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 7.0754716981132075,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1287,
+   "verify": 1324,
+   "scores": {
+    "hold": {
+     "rmse": 104.32628603418802,
+     "miss": 53,
+     "false": 53,
+     "observed": 53,
+     "timing_min": null,
+     "strict": {
+      "miss": 53,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 54.12897843458485,
+     "miss": 2,
+     "false": 22,
+     "observed": 53,
+     "timing_min": 43.23529411764706,
+     "strict": {
+      "miss": 32,
+      "false": 52
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 23.875626459341873,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 16.41509433962264,
+     "strict": {
+      "miss": 13,
+      "false": 13
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 24.26167356775115,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 16.69811320754717,
+     "strict": {
+      "miss": 14,
+      "false": 14
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 23.183344951288078,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 15.283018867924529,
+     "strict": {
+      "miss": 12,
+      "false": 12
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ },
+ "2022-07": {
+  "now-+0": {
+   "train": 1323,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 20.32730952668474,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 6,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 20.27608700704282,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 10.833333333333334,
+     "strict": {
+      "miss": 6,
+      "false": 6
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 19.482469186317164,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 11.38888888888889,
+     "strict": {
+      "miss": 7,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 17.30261317935562,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 6.111111111111111,
+     "strict": {
+      "miss": 1,
+      "false": 1
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "now--1": {
+   "train": 1322,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 20.31453799682419,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 6,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 20.08660203925166,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 12.777777777777779,
+     "strict": {
+      "miss": 8,
+      "false": 8
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 17.83648483753414,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 10.0,
+     "strict": {
+      "miss": 7,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 16.654409038986696,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 6.111111111111111,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1322,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 20.339163532462386,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 6,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 20.3412885370569,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 6,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 20.158539768235425,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 12.5,
+     "strict": {
+      "miss": 7,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 16.94379281981347,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 5.555555555555555,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1294,
+   "verify": 1325,
+   "scores": {
+    "hold": {
+     "rmse": 21.793060044812414,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 54,
+      "false": 54
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 14.196424600137068,
+     "miss": 0,
+     "false": 8,
+     "observed": 54,
+     "timing_min": 13.333333333333332,
+     "strict": {
+      "miss": 2,
+      "false": 10
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 9.25367980271966,
+     "miss": 0,
+     "false": 2,
+     "observed": 54,
+     "timing_min": 4.722222222222222,
+     "strict": {
+      "miss": 0,
+      "false": 2
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 10.137523136355163,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 4.722222222222222,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 9.179106993594022,
+     "miss": 0,
+     "false": 2,
+     "observed": 54,
+     "timing_min": 4.722222222222222,
+     "strict": {
+      "miss": 0,
+      "false": 2
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1296,
+   "verify": 1326,
+   "scores": {
+    "hold": {
+     "rmse": 11.618007954760953,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 7.3213490517315885,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 5.555555555555555,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 5.741859309432376,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 2.5,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 6.115922934769976,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 2.7777777777777777,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 5.728768956269836,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 2.5,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1289,
+   "verify": 1322,
+   "scores": {
+    "hold": {
+     "rmse": 47.48248580287007,
+     "miss": 1,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 54,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 33.6181593370266,
+     "miss": 0,
+     "false": 40,
+     "observed": 54,
+     "timing_min": 37.22222222222222,
+     "strict": {
+      "miss": 46,
+      "false": 86
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 16.963344752808045,
+     "miss": 0,
+     "false": 2,
+     "observed": 54,
+     "timing_min": 12.5,
+     "strict": {
+      "miss": 7,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 16.972725376988834,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 9.166666666666668,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 15.514152173770727,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 9.166666666666668,
+     "strict": {
+      "miss": 5,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1289,
+   "verify": 1322,
+   "scores": {
+    "hold": {
+     "rmse": 47.48248580287007,
+     "miss": 1,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 54,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 33.6181593370266,
+     "miss": 0,
+     "false": 40,
+     "observed": 54,
+     "timing_min": 37.22222222222222,
+     "strict": {
+      "miss": 46,
+      "false": 86
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 16.963344752808045,
+     "miss": 0,
+     "false": 2,
+     "observed": 54,
+     "timing_min": 12.5,
+     "strict": {
+      "miss": 7,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 16.972725376988834,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 9.166666666666668,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 15.514152173770727,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 9.166666666666668,
+     "strict": {
+      "miss": 5,
+      "false": 5
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1291,
+   "verify": 1323,
+   "scores": {
+    "hold": {
+     "rmse": 39.75634515523628,
+     "miss": 1,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 54,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 27.987494794572168,
+     "miss": 0,
+     "false": 22,
+     "observed": 54,
+     "timing_min": 29.72222222222222,
+     "strict": {
+      "miss": 40,
+      "false": 62
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 14.536490402450054,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 7.5,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 15.345774575986065,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 6.944444444444445,
+     "strict": {
+      "miss": 1,
+      "false": 1
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 13.771379527089497,
+     "miss": 0,
+     "false": 0,
+     "observed": 54,
+     "timing_min": 8.055555555555557,
+     "strict": {
+      "miss": 1,
+      "false": 1
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1284,
+   "verify": 1319,
+   "scores": {
+    "hold": {
+     "rmse": 66.49074522417759,
+     "miss": 53,
+     "false": 53,
+     "observed": 53,
+     "timing_min": null,
+     "strict": {
+      "miss": 53,
+      "false": 53
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 44.3093601014159,
+     "miss": 1,
+     "false": 97,
+     "observed": 53,
+     "timing_min": 59.13461538461539,
+     "strict": {
+      "miss": 46,
+      "false": 142
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 24.988491409886407,
+     "miss": 0,
+     "false": 13,
+     "observed": 53,
+     "timing_min": 21.50943396226415,
+     "strict": {
+      "miss": 21,
+      "false": 34
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 24.635799278453316,
+     "miss": 0,
+     "false": 5,
+     "observed": 53,
+     "timing_min": 22.358490566037734,
+     "strict": {
+      "miss": 25,
+      "false": 30
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 23.001304365428894,
+     "miss": 0,
+     "false": 1,
+     "observed": 53,
+     "timing_min": 21.50943396226415,
+     "strict": {
+      "miss": 22,
+      "false": 23
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ },
+ "2020-11": {
+  "now-+0": {
+   "train": 1322,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 37.87998870703562,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 11,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 38.835476466217436,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 17.22222222222222,
+     "strict": {
+      "miss": 17,
+      "false": 15
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 40.18507121245126,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 18.055555555555557,
+     "strict": {
+      "miss": 18,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 44.558006000077846,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 13.88888888888889,
+     "strict": {
+      "miss": 14,
+      "false": 12
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now--1": {
+   "train": 1321,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 37.911396409897776,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 11,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 38.85795712045201,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 17.22222222222222,
+     "strict": {
+      "miss": 17,
+      "false": 15
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 41.94699719784176,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 16.38888888888889,
+     "strict": {
+      "miss": 15,
+      "false": 13
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 44.42333229009305,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 12,
+      "false": 10
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1321,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 37.89004406553386,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 11,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 38.72826338823583,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 15.833333333333334,
+     "strict": {
+      "miss": 15,
+      "false": 13
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 39.47799726909021,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 17.22222222222222,
+     "strict": {
+      "miss": 17,
+      "false": 15
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 43.20322353948449,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 12.777777777777779,
+     "strict": {
+      "miss": 13,
+      "false": 11
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1292,
+   "verify": 1330,
+   "scores": {
+    "hold": {
+     "rmse": 30.72738759731341,
+     "miss": 0,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 56,
+      "false": 56
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 21.08935267538751,
+     "miss": 0,
+     "false": 10,
+     "observed": 56,
+     "timing_min": 12.589285714285715,
+     "strict": {
+      "miss": 6,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 18.827942097616027,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 8.333333333333334,
+     "strict": {
+      "miss": 5,
+      "false": 3
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 17.68594422176993,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 6.944444444444445,
+     "strict": {
+      "miss": 4,
+      "false": 2
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 18.623265378160077,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 8.333333333333334,
+     "strict": {
+      "miss": 4,
+      "false": 2
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1294,
+   "verify": 1331,
+   "scores": {
+    "hold": {
+     "rmse": 16.49763910934878,
+     "miss": 0,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 11.000945615142713,
+     "miss": 0,
+     "false": 2,
+     "observed": 56,
+     "timing_min": 5.357142857142858,
+     "strict": {
+      "miss": 0,
+      "false": 2
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 10.499000566993152,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 4.166666666666667,
+     "strict": {
+      "miss": 2,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 9.933601710933006,
+     "miss": 0,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 4.285714285714286,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 10.403221406396572,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 4.166666666666667,
+     "strict": {
+      "miss": 2,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1289,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 67.46462633471275,
+     "miss": 0,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 55,
+      "false": 55
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 46.648013708793556,
+     "miss": 0,
+     "false": 28,
+     "observed": 56,
+     "timing_min": 39.10714285714286,
+     "strict": {
+      "miss": 49,
+      "false": 77
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 32.51837494713478,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 11,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 32.61326313445849,
+     "miss": 2,
+     "false": 10,
+     "observed": 56,
+     "timing_min": 11.11111111111111,
+     "strict": {
+      "miss": 9,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 31.776743848124113,
+     "miss": 2,
+     "false": 6,
+     "observed": 56,
+     "timing_min": 12.222222222222221,
+     "strict": {
+      "miss": 10,
+      "false": 14
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1289,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 67.46462633471275,
+     "miss": 0,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 55,
+      "false": 55
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 46.648013708793556,
+     "miss": 0,
+     "false": 28,
+     "observed": 56,
+     "timing_min": 39.10714285714286,
+     "strict": {
+      "miss": 49,
+      "false": 77
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 32.51837494713478,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 11.666666666666666,
+     "strict": {
+      "miss": 11,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 32.61326313445849,
+     "miss": 2,
+     "false": 10,
+     "observed": 56,
+     "timing_min": 11.11111111111111,
+     "strict": {
+      "miss": 9,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 31.776743848124113,
+     "miss": 2,
+     "false": 6,
+     "observed": 56,
+     "timing_min": 12.222222222222221,
+     "strict": {
+      "miss": 10,
+      "false": 14
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1290,
+   "verify": 1328,
+   "scores": {
+    "hold": {
+     "rmse": 56.04160442522938,
+     "miss": 0,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 55,
+      "false": 55
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 39.03934382224084,
+     "miss": 0,
+     "false": 18,
+     "observed": 56,
+     "timing_min": 32.14285714285714,
+     "strict": {
+      "miss": 45,
+      "false": 63
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 29.767214119044095,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 11.38888888888889,
+     "strict": {
+      "miss": 9,
+      "false": 7
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 28.911361377534615,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 9.722222222222221,
+     "strict": {
+      "miss": 6,
+      "false": 4
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 29.248609347727793,
+     "miss": 2,
+     "false": 0,
+     "observed": 56,
+     "timing_min": 11.38888888888889,
+     "strict": {
+      "miss": 8,
+      "false": 6
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1286,
+   "verify": 1324,
+   "scores": {
+    "hold": {
+     "rmse": 97.27849374463149,
+     "miss": 54,
+     "false": 55,
+     "observed": 55,
+     "timing_min": 45.0,
+     "strict": {
+      "miss": 55,
+      "false": 56
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 64.5577069597499,
+     "miss": 3,
+     "false": 59,
+     "observed": 55,
+     "timing_min": 47.01923076923077,
+     "strict": {
+      "miss": 36,
+      "false": 92
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 42.323799149175734,
+     "miss": 2,
+     "false": 4,
+     "observed": 55,
+     "timing_min": 21.22641509433962,
+     "strict": {
+      "miss": 22,
+      "false": 24
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 41.56405781820525,
+     "miss": 2,
+     "false": 4,
+     "observed": 55,
+     "timing_min": 15.849056603773585,
+     "strict": {
+      "miss": 16,
+      "false": 18
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 41.586978914363556,
+     "miss": 2,
+     "false": 2,
+     "observed": 55,
+     "timing_min": 20.943396226415093,
+     "strict": {
+      "miss": 20,
+      "false": 20
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ },
+ "2016-11": {
+  "now-+0": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 35.50326430746747,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 35.475706057505676,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 19.72222222222222,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 32.38604991164053,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 45,
+      "false": 19
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 28.236536406567616,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 17.77777777777778,
+     "strict": {
+      "miss": 42,
+      "false": 16
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "now--1": {
+   "train": 1339,
+   "verify": 1339,
+   "scores": {
+    "lag": {
+     "rmse": 35.50326430746747,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 35.56410872529436,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.555555555555557,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 34.16720456296467,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 19.72222222222222,
+     "strict": {
+      "miss": 46,
+      "false": 20
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 30.934848281568552,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 21.666666666666668,
+     "strict": {
+      "miss": 49,
+      "false": 23
+     },
+     "pass": true,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1338,
+   "verify": 1338,
+   "scores": {
+    "lag": {
+     "rmse": 35.51201034503321,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 35.36347265531004,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 20.0,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "byron": {
+     "rmse": 30.81466480495527,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 19.166666666666664,
+     "strict": {
+      "miss": 42,
+      "false": 16
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 24.697863596648013,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 13.88888888888889,
+     "strict": {
+      "miss": 33,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1330,
+   "verify": 1330,
+   "scores": {
+    "hold": {
+     "rmse": 32.48081665944095,
+     "miss": 0,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 79,
+      "false": 79
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 25.867861880386087,
+     "miss": 8,
+     "false": 6,
+     "observed": 80,
+     "timing_min": 18.541666666666668,
+     "strict": {
+      "miss": 30,
+      "false": 28
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 21.186041668109212,
+     "miss": 18,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 12.096774193548386,
+     "strict": {
+      "miss": 31,
+      "false": 13
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 20.876878903599096,
+     "miss": 16,
+     "false": 2,
+     "observed": 80,
+     "timing_min": 12.890625,
+     "strict": {
+      "miss": 31,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 20.689212226981034,
+     "miss": 16,
+     "false": 2,
+     "observed": 80,
+     "timing_min": 11.25,
+     "strict": {
+      "miss": 30,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1331,
+   "verify": 1331,
+   "scores": {
+    "hold": {
+     "rmse": 18.495279632179564,
+     "miss": 0,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 14.875031650336698,
+     "miss": 0,
+     "false": 4,
+     "observed": 80,
+     "timing_min": 8.625,
+     "strict": {
+      "miss": 0,
+      "false": 4
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 13.413127239218865,
+     "miss": 10,
+     "false": 4,
+     "observed": 80,
+     "timing_min": 5.785714285714286,
+     "strict": {
+      "miss": 10,
+      "false": 4
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 13.293491701086182,
+     "miss": 10,
+     "false": 4,
+     "observed": 80,
+     "timing_min": 5.785714285714286,
+     "strict": {
+      "miss": 10,
+      "false": 4
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 13.277786552785713,
+     "miss": 10,
+     "false": 4,
+     "observed": 80,
+     "timing_min": 6.0,
+     "strict": {
+      "miss": 10,
+      "false": 4
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1327,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 65.88919197850909,
+     "miss": 0,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 65,
+      "false": 65
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 47.767398763792414,
+     "miss": 20,
+     "false": 22,
+     "observed": 80,
+     "timing_min": 45.75,
+     "strict": {
+      "miss": 66,
+      "false": 68
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 30.825603241530533,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 19.72222222222222,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 30.034001443787208,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 18.055555555555557,
+     "strict": {
+      "miss": 43,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 29.723691350020054,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 18.055555555555557,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1327,
+   "verify": 1327,
+   "scores": {
+    "hold": {
+     "rmse": 65.88919197850909,
+     "miss": 0,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 65,
+      "false": 65
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 47.767398763792414,
+     "miss": 20,
+     "false": 22,
+     "observed": 80,
+     "timing_min": 45.75,
+     "strict": {
+      "miss": 66,
+      "false": 68
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 30.825603241530533,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 19.72222222222222,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 30.034001443787208,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 18.055555555555557,
+     "strict": {
+      "miss": 43,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 29.723691350020054,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 18.055555555555557,
+     "strict": {
+      "miss": 44,
+      "false": 18
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1328,
+   "verify": 1328,
+   "scores": {
+    "hold": {
+     "rmse": 55.57237299243595,
+     "miss": 0,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 70,
+      "false": 70
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 41.807007744356525,
+     "miss": 11,
+     "false": 13,
+     "observed": 80,
+     "timing_min": 41.73913043478261,
+     "strict": {
+      "miss": 67,
+      "false": 69
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 28.756799749816228,
+     "miss": 26,
+     "false": 2,
+     "observed": 80,
+     "timing_min": 18.055555555555557,
+     "strict": {
+      "miss": 39,
+      "false": 15
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 28.056539866327572,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 18.333333333333336,
+     "strict": {
+      "miss": 41,
+      "false": 15
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 27.597724265323883,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 16.666666666666668,
+     "strict": {
+      "miss": 42,
+      "false": 16
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1324,
+   "verify": 1324,
+   "scores": {
+    "hold": {
+     "rmse": 94.18865106676508,
+     "miss": 62,
+     "false": 62,
+     "observed": 80,
+     "timing_min": 51.66666666666667,
+     "strict": {
+      "miss": 80,
+      "false": 80
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 61.83025162160221,
+     "miss": 24,
+     "false": 42,
+     "observed": 80,
+     "timing_min": 48.214285714285715,
+     "strict": {
+      "miss": 61,
+      "false": 79
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 38.6096636617443,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 25.555555555555557,
+     "strict": {
+      "miss": 60,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 37.7422958532716,
+     "miss": 26,
+     "false": 0,
+     "observed": 80,
+     "timing_min": 25.0,
+     "strict": {
+      "miss": 59,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 38.613305061165775,
+     "miss": 26,
+     "false": 2,
+     "observed": 80,
+     "timing_min": 25.0,
+     "strict": {
+      "miss": 59,
+      "false": 35
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  }
+ },
+ "2021-07": {
+  "now-+0": {
+   "train": 1276,
+   "verify": 1315,
+   "scores": {
+    "lag": {
+     "rmse": 22.53595399642174,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 13.018867924528303,
+     "strict": {
+      "miss": 10,
+      "false": 10
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 22.597007926421163,
+     "miss": 1,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 13.269230769230768,
+     "strict": {
+      "miss": 10,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 21.55593490038014,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 15.566037735849056,
+     "strict": {
+      "miss": 14,
+      "false": 14
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 16.856413217587573,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 6.7924528301886795,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "now--1": {
+   "train": 1275,
+   "verify": 1314,
+   "scores": {
+    "lag": {
+     "rmse": 22.546269832203695,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 13.018867924528303,
+     "strict": {
+      "miss": 10,
+      "false": 10
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 22.579608468257327,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 13.30188679245283,
+     "strict": {
+      "miss": 9,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 18.683629666701208,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 13.018867924528303,
+     "strict": {
+      "miss": 6,
+      "false": 6
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 15.960800314488676,
+     "miss": 0,
+     "false": 0,
+     "observed": 53,
+     "timing_min": 4.245283018867925,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1275,
+   "verify": 1314,
+   "scores": {
+    "lag": {
+     "rmse": 22.56783917445462,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 13.557692307692308,
+     "strict": {
+      "miss": 10,
+      "false": 10
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 22.568489428476457,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 13.557692307692308,
+     "strict": {
+      "miss": 9,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 22.41545697836391,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 13.846153846153847,
+     "strict": {
+      "miss": 11,
+      "false": 11
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 17.336311916888715,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 7.5,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1266,
+   "verify": 1285,
+   "scores": {
+    "hold": {
+     "rmse": 27.622270406549635,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 52,
+      "false": 52
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 15.728812928746043,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 10.096153846153847,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 9.542800911753956,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 3.173076923076923,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 10.488035876491413,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 3.75,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 9.453116906301588,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 3.4615384615384617,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1267,
+   "verify": 1286,
+   "scores": {
+    "hold": {
+     "rmse": 14.40870753343285,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 7.329192005385458,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 4.615384615384616,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 5.5870194582143515,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 1.4423076923076923,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 5.9324458528557535,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 2.307692307692308,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 5.585766281814981,
+     "miss": 0,
+     "false": 0,
+     "observed": 52,
+     "timing_min": 1.4423076923076923,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1263,
+   "verify": 1282,
+   "scores": {
+    "hold": {
+     "rmse": 60.08714117365876,
+     "miss": 0,
+     "false": 1,
+     "observed": 51,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 51,
+      "false": 52
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 41.14230238200124,
+     "miss": 0,
+     "false": 15,
+     "observed": 51,
+     "timing_min": 35.294117647058826,
+     "strict": {
+      "miss": 45,
+      "false": 60
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 20.01595053622763,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 11.76470588235294,
+     "strict": {
+      "miss": 7,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 18.750962261097882,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 9.411764705882353,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 17.62059646545668,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 8.823529411764707,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1263,
+   "verify": 1282,
+   "scores": {
+    "hold": {
+     "rmse": 60.08714117365876,
+     "miss": 0,
+     "false": 1,
+     "observed": 51,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 51,
+      "false": 52
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 41.14230238200124,
+     "miss": 0,
+     "false": 15,
+     "observed": 51,
+     "timing_min": 35.294117647058826,
+     "strict": {
+      "miss": 45,
+      "false": 60
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 20.01595053622763,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 11.76470588235294,
+     "strict": {
+      "miss": 7,
+      "false": 7
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 18.750962261097882,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 9.411764705882353,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 17.62059646545668,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 8.823529411764707,
+     "strict": {
+      "miss": 4,
+      "false": 4
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1264,
+   "verify": 1283,
+   "scores": {
+    "hold": {
+     "rmse": 50.51680815111392,
+     "miss": 0,
+     "false": 1,
+     "observed": 51,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 51,
+      "false": 52
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 33.99429786950627,
+     "miss": 0,
+     "false": 1,
+     "observed": 51,
+     "timing_min": 27.64705882352941,
+     "strict": {
+      "miss": 38,
+      "false": 39
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 16.278604586239265,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 8.23529411764706,
+     "strict": {
+      "miss": 1,
+      "false": 1
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 16.915260258650697,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 7.647058823529411,
+     "strict": {
+      "miss": 1,
+      "false": 1
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 15.090750061081476,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 5.88235294117647,
+     "strict": {
+      "miss": 0,
+      "false": 0
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1260,
+   "verify": 1279,
+   "scores": {
+    "hold": {
+     "rmse": 83.45277054063925,
+     "miss": 51,
+     "false": 52,
+     "observed": 51,
+     "timing_min": null,
+     "strict": {
+      "miss": 51,
+      "false": 52
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 53.001264625609934,
+     "miss": 0,
+     "false": 70,
+     "observed": 51,
+     "timing_min": 44.705882352941174,
+     "strict": {
+      "miss": 37,
+      "false": 107
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 30.56611894267664,
+     "miss": 0,
+     "false": 0,
+     "observed": 51,
+     "timing_min": 24.11764705882353,
+     "strict": {
+      "miss": 24,
+      "false": 24
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "bacon_middle": {
+     "rmse": 28.245742485577942,
+     "miss": 0,
+     "false": 2,
+     "observed": 51,
+     "timing_min": 21.176470588235297,
+     "strict": {
+      "miss": 24,
+      "false": 26
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 27.646408023279815,
+     "miss": 0,
+     "false": 2,
+     "observed": 51,
+     "timing_min": 18.529411764705884,
+     "strict": {
+      "miss": 20,
+      "false": 22
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ },
+ "2019-07": {
+  "now-+0": {
+   "train": 1214,
+   "verify": 1309,
+   "scores": {
+    "lag": {
+     "rmse": 48.49115103119571,
+     "miss": 54,
+     "false": 9,
+     "observed": 95,
+     "timing_min": 34.390243902439025,
+     "strict": {
+      "miss": 78,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 48.52583302998119,
+     "miss": 54,
+     "false": 9,
+     "observed": 95,
+     "timing_min": 35.12195121951219,
+     "strict": {
+      "miss": 78,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 48.66242194975801,
+     "miss": 51,
+     "false": 12,
+     "observed": 95,
+     "timing_min": 33.40909090909091,
+     "strict": {
+      "miss": 77,
+      "false": 38
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 47.5274001302659,
+     "miss": 39,
+     "false": 11,
+     "observed": 95,
+     "timing_min": 29.732142857142858,
+     "strict": {
+      "miss": 68,
+      "false": 40
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "now--1": {
+   "train": 1214,
+   "verify": 1309,
+   "scores": {
+    "lag": {
+     "rmse": 48.42381538103814,
+     "miss": 56,
+     "false": 9,
+     "observed": 98,
+     "timing_min": 33.92857142857143,
+     "strict": {
+      "miss": 80,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 48.273798562367176,
+     "miss": 57,
+     "false": 9,
+     "observed": 98,
+     "timing_min": 34.02439024390244,
+     "strict": {
+      "miss": 82,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 48.39316895151037,
+     "miss": 56,
+     "false": 9,
+     "observed": 98,
+     "timing_min": 34.285714285714285,
+     "strict": {
+      "miss": 80,
+      "false": 33
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "surge": {
+     "rmse": 48.150991305070555,
+     "miss": 44,
+     "false": 7,
+     "observed": 98,
+     "timing_min": 34.44444444444444,
+     "strict": {
+      "miss": 81,
+      "false": 44
+     },
+     "pass": true,
+     "strict_pass": false
+    }
+   }
+  },
+  "now-+1": {
+   "train": 1213,
+   "verify": 1308,
+   "scores": {
+    "lag": {
+     "rmse": 48.569563229681805,
+     "miss": 53,
+     "false": 9,
+     "observed": 93,
+     "timing_min": 34.875,
+     "strict": {
+      "miss": 77,
+      "false": 33
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "middle": {
+     "rmse": 48.67595743985953,
+     "miss": 53,
+     "false": 9,
+     "observed": 93,
+     "timing_min": 37.125,
+     "strict": {
+      "miss": 78,
+      "false": 34
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "byron": {
+     "rmse": 48.406644600672465,
+     "miss": 49,
+     "false": 8,
+     "observed": 93,
+     "timing_min": 33.06818181818182,
+     "strict": {
+      "miss": 76,
+      "false": 35
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "surge": {
+     "rmse": 45.3710167249907,
+     "miss": 33,
+     "false": 9,
+     "observed": 93,
+     "timing_min": 24.0,
+     "strict": {
+      "miss": 54,
+      "false": 30
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  },
+  "15min-15min": {
+   "train": 1143,
+   "verify": 1268,
+   "scores": {
+    "hold": {
+     "rmse": 41.331877474253886,
+     "miss": 1,
+     "false": 1,
+     "observed": 94,
+     "timing_min": 30.0,
+     "strict": {
+      "miss": 92,
+      "false": 92
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 36.78612467007223,
+     "miss": 4,
+     "false": 20,
+     "observed": 94,
+     "timing_min": 26.666666666666664,
+     "strict": {
+      "miss": 58,
+      "false": 74
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 31.70677928379659,
+     "miss": 6,
+     "false": 15,
+     "observed": 94,
+     "timing_min": 25.90909090909091,
+     "strict": {
+      "miss": 45,
+      "false": 54
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 32.314647430746675,
+     "miss": 6,
+     "false": 11,
+     "observed": 94,
+     "timing_min": 25.227272727272727,
+     "strict": {
+      "miss": 46,
+      "false": 51
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 31.24457993853603,
+     "miss": 5,
+     "false": 16,
+     "observed": 94,
+     "timing_min": 24.9438202247191,
+     "strict": {
+      "miss": 44,
+      "false": 55
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-0min": {
+   "train": 1144,
+   "verify": 1269,
+   "scores": {
+    "hold": {
+     "rmse": 23.788820273449158,
+     "miss": 3,
+     "false": 0,
+     "observed": 97,
+     "timing_min": 15.0,
+     "strict": {
+      "miss": 3,
+      "false": 0
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 19.786577959792282,
+     "miss": 2,
+     "false": 8,
+     "observed": 97,
+     "timing_min": 10.894736842105264,
+     "strict": {
+      "miss": 3,
+      "false": 9
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 18.29239195667416,
+     "miss": 7,
+     "false": 12,
+     "observed": 97,
+     "timing_min": 13.5,
+     "strict": {
+      "miss": 12,
+      "false": 17
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 18.436102761726136,
+     "miss": 6,
+     "false": 10,
+     "observed": 97,
+     "timing_min": 13.68131868131868,
+     "strict": {
+      "miss": 10,
+      "false": 14
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 18.130094501102306,
+     "miss": 7,
+     "false": 16,
+     "observed": 97,
+     "timing_min": 13.5,
+     "strict": {
+      "miss": 10,
+      "false": 19
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "15min-60min": {
+   "train": 1140,
+   "verify": 1265,
+   "scores": {
+    "hold": {
+     "rmse": 70.15176475927954,
+     "miss": 7,
+     "false": 8,
+     "observed": 93,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 86,
+      "false": 87
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 61.07914724333364,
+     "miss": 14,
+     "false": 36,
+     "observed": 93,
+     "timing_min": 59.24050632911393,
+     "strict": {
+      "miss": 85,
+      "false": 107
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 46.40098038223396,
+     "miss": 25,
+     "false": 35,
+     "observed": 93,
+     "timing_min": 39.92647058823529,
+     "strict": {
+      "miss": 69,
+      "false": 79
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 47.24872628451554,
+     "miss": 29,
+     "false": 26,
+     "observed": 93,
+     "timing_min": 44.296875,
+     "strict": {
+      "miss": 76,
+      "false": 73
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 44.238341340292074,
+     "miss": 27,
+     "false": 22,
+     "observed": 93,
+     "timing_min": 41.59090909090909,
+     "strict": {
+      "miss": 70,
+      "false": 65
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-15min": {
+   "train": 1140,
+   "verify": 1265,
+   "scores": {
+    "hold": {
+     "rmse": 70.15176475927954,
+     "miss": 7,
+     "false": 8,
+     "observed": 93,
+     "timing_min": 75.0,
+     "strict": {
+      "miss": 86,
+      "false": 87
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 61.07914724333364,
+     "miss": 14,
+     "false": 36,
+     "observed": 93,
+     "timing_min": 59.24050632911393,
+     "strict": {
+      "miss": 85,
+      "false": 107
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 46.40098038223396,
+     "miss": 25,
+     "false": 35,
+     "observed": 93,
+     "timing_min": 39.92647058823529,
+     "strict": {
+      "miss": 69,
+      "false": 79
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 47.24872628451554,
+     "miss": 29,
+     "false": 26,
+     "observed": 93,
+     "timing_min": 44.296875,
+     "strict": {
+      "miss": 76,
+      "false": 73
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 44.238341340292074,
+     "miss": 27,
+     "false": 22,
+     "observed": 93,
+     "timing_min": 41.59090909090909,
+     "strict": {
+      "miss": 70,
+      "false": 65
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-0min": {
+   "train": 1141,
+   "verify": 1266,
+   "scores": {
+    "hold": {
+     "rmse": 63.33964160814014,
+     "miss": 2,
+     "false": 6,
+     "observed": 90,
+     "timing_min": 60.0,
+     "strict": {
+      "miss": 87,
+      "false": 91
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 56.87522555360428,
+     "miss": 6,
+     "false": 33,
+     "observed": 90,
+     "timing_min": 51.78571428571429,
+     "strict": {
+      "miss": 83,
+      "false": 110
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 43.690282357106696,
+     "miss": 23,
+     "false": 28,
+     "observed": 90,
+     "timing_min": 38.95522388059702,
+     "strict": {
+      "miss": 68,
+      "false": 73
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 44.87477728063764,
+     "miss": 17,
+     "false": 15,
+     "observed": 90,
+     "timing_min": 40.68493150684932,
+     "strict": {
+      "miss": 70,
+      "false": 68
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "three": {
+     "rmse": 42.23426676941386,
+     "miss": 21,
+     "false": 27,
+     "observed": 90,
+     "timing_min": 39.34782608695652,
+     "strict": {
+      "miss": 68,
+      "false": 74
+     },
+     "pass": false,
+     "strict_pass": false
+    }
+   }
+  },
+  "60min-60min": {
+   "train": 1137,
+   "verify": 1262,
+   "scores": {
+    "hold": {
+     "rmse": 87.08704156360616,
+     "miss": 63,
+     "false": 64,
+     "observed": 93,
+     "timing_min": 41.5,
+     "strict": {
+      "miss": 82,
+      "false": 83
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "local": {
+     "rmse": 67.09237182547733,
+     "miss": 42,
+     "false": 58,
+     "observed": 93,
+     "timing_min": 47.35294117647059,
+     "strict": {
+      "miss": 74,
+      "false": 90
+     },
+     "pass": false,
+     "strict_pass": false
+    },
+    "bacon_byron": {
+     "rmse": 54.97700663049231,
+     "miss": 30,
+     "false": 30,
+     "observed": 93,
+     "timing_min": 45.476190476190474,
+     "strict": {
+      "miss": 77,
+      "false": 77
+     },
+     "pass": true,
+     "strict_pass": false
+    },
+    "bacon_middle": {
+     "rmse": 53.219865459236395,
+     "miss": 35,
+     "false": 29,
+     "observed": 93,
+     "timing_min": 41.37931034482759,
+     "strict": {
+      "miss": 74,
+      "false": 68
+     },
+     "pass": true,
+     "strict_pass": true
+    },
+    "three": {
+     "rmse": 50.96910067491895,
+     "miss": 30,
+     "false": 29,
+     "observed": 93,
+     "timing_min": 41.42857142857143,
+     "strict": {
+      "miss": 72,
+      "false": 71
+     },
+     "pass": true,
+     "strict_pass": true
+    }
+   }
+  }
+ }
+}

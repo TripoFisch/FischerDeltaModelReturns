@@ -1,0 +1,124 @@
+{
+  "id": "grant-followup-season-20261229",
+  "title": "Does a fresh season reproduce the signal?",
+  "date": "2026-12-29",
+  "phase": "Grant Line Canal operations and flow direction",
+  "status": "completed",
+  "summary": "The seasonal contrast did not repeat across the earlier years.",
+  "question": "The earlier archive has July but no November in 2022 through 2024. Can an earlier winter serve as a second, explicitly different test?",
+  "method": [
+    "Keep the exact month, day, support and alternative rules of the July versus November trial. Compare the complete calendar months February and July separately in 2022, 2023 and 2024. These are additional diagnostics chosen from archive spans. February generally precedes agricultural installation but flow supply, tide, operations and inflow conditions also change. Compare month by month rather than pooling years."
+  ],
+  "measured": [
+    "For the same follow-up interpretation, require at least two years, at least ten days per regime and consistent direction at both controls in all supported years. No November comparison can be declared replicated using February. Check the aggregate sign and daily-mean-removed signal separately."
+  ],
+  "results": [
+    "In 2022, 2023 and 2024 the July minus February differences in the negative share were +19.05, −0.40 and +29.18 percentage points. After the Bacon Island adjustment they were +11.18, −15.23 and +11.78 points.",
+    "After removing each day's mean, the July change in flow skewness was +0.138, −0.099 and −0.037. July 2022 had zero brief excursions after documented release of six tidal flaps, compared to 14 in 2023 and 40 in 2024."
+  ],
+  "limitations": [
+    "The previous Grant Line Canal trial on channel 213 missed 210 of 515 observed reversals. Keep every original signed turn. No production changes, no 2025 or protected periods, no new gauge requests by this study. Use prior public agency documents and existing local archived discharge only. Public references are checked at study time for provenance. Historical dates of actual operations cannot drive a forecast unless the instruction was recorded before issue.",
+    "The source time may precede the original delivery time. Revisions and incomplete observations limit interpretation. Exact gate records were unavailable. These are archived diagnostics with no date-matched issued competitor."
+  ],
+  "reproduction": [
+    "See reproduce.md and the source hashes. The numerical checks used preserved USGS responses. Run report.py on the saved tables for the monthly contrasts."
+  ],
+  "physics": "February and July differ in freshwater supply, head and demands alongside the likely barrier state.",
+  "prediction": "The historical seasons contradict a universal change in directional volume.",
+  "decision": "Reject a calendar-only correction for this station.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the question and criteria before inspecting the new results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the historical evidence, comparisons and decision. No production setting changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/season-plan.md",
+      "label": "Frozen plan"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-events-sites.csv",
+      "label": "Earlier comparison"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-locations.json",
+      "label": "Gauge and model locations"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json",
+      "label": "Prior station receipts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/README.md",
+      "label": "Results across all comparisons"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md",
+      "label": "Gauge identity, timing and operating records"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/methods.md",
+      "label": "Methods and matching criteria"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/reproduce.md",
+      "label": "Offline reproduction"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/protocol.json",
+      "label": "Original plans, inputs and code"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/evaluated.json",
+      "label": "Result hashes"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_inputs.py",
+      "label": "Station support and clocks"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_run.py",
+      "label": "Historical evaluation"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/report.py",
+      "label": "Summary calculations"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/checks.json",
+      "label": "Measurement support"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_direction.py",
+      "label": "Directional volume and turn counts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_mechanism.py",
+      "label": "Signed and delayed responses"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_pumps.py",
+      "label": "Daily operations regressions"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/term91.csv",
+      "label": "Daily operations fields"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/patterns.json",
+      "label": "Signed volumes by month"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/responses.json",
+      "label": "Neighbor timing and error"
+    }
+  ]
+}

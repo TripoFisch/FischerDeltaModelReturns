@@ -1,0 +1,101 @@
+{
+  "id": "discovery-followup-pressure-20261229",
+  "title": "Can channel shape explain the eastern Discovery Bay tide error?",
+  "date": "2026-12-29",
+  "phase": "Discovery Bay",
+  "status": "completed",
+  "summary": "The eastern tide verdict changes with the assumed pressure drop. The mapped section record leaves the inner 232 m without a supported cross section.",
+  "results": [
+    "Of 44 sampled positions at the nominal 1 m level, 23 had supported sections. The first was at 92 m and the last at 382 m along the 614 m approach. DBI projects to 305 m but lies 58 m off this axis. All 864 omitted-position error checks agreed within 0.000001 ft.",
+    "Distance alone assigns DBI 49.6% of the total level difference. Weighting by acceleration assigns 13.9%. Friction alone assigns 2.8%. Allowing discharge to decline along a blind arm assigns 61.4%. These estimates use extrapolation at both ends.",
+    "With linear distance, six-date mean centered error at DBI was 0.255 ft in the original model and 0.282 with two basins and inertia. Weighting by friction gave 0.295 and 0.293 ft. That small matched gain came from a substantially worse original-model comparison. With blind storage the same pair gave 0.246 and 0.280 ft.",
+    "At western DBD the same split improved mean error from 0.321 to 0.285 ft. The friction interpretation gave four or more full-period improvements in both stations and their difference in only 26 of 45 trace, level and location combinations for that split. No other gradient achieved this consistently. The earlier nearby conductivity losses remain."
+  ],
+  "physics": "A narrow section can concentrate head loss. Projected distance is therefore a weak surrogate for hydraulic support. The inner gap and unknown continuity dominate a positive interpretation here.",
+  "prediction": "No robust combined gauge improvement. The western signal persists but the east depends on the section assumptions.",
+  "decision": "Retain the original operational geometry. Test a finite wave and bound the effect of any static pressure distribution before attributing the discrepancy to the survey gap.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the four paired pressure operators and retained all alternate survey interpretations."
+    }
+  ],
+  "question": "Does using surveyed sections in place of a straight distance fraction preserve the western tide improvement without worsening Indian Slough?",
+  "method": [
+    "Use the same measured gauge positions and endpoint solutions. Integrate three candidate pressure gradients over the earlier survey and check exact stage-error propagation against omitted positions."
+  ],
+  "measured": [
+    "Paired centered stage error in feet for DBI, DBD and their difference. Preserve hourly, early and late checks across six dates."
+  ],
+  "limitations": [
+    "The axis misses the gauge laterally. Incomplete underwater coverage requires explicit assumptions for unsupported sections."
+  ],
+  "reproduction": [
+    "From this directory run python inlet_pressure.py with NumPy and the original sibling study. Set DISCOVERY_RECORDS only when the sixteen input files sit in another read-only directory. sources.json gives the frozen byte digests. Results contain all four original configurations and preserve matching support."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_discovery_followup_20261229/pressure-plan.md"
+    },
+    {
+      "label": "Earlier discovery-route.md",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-route.md"
+    },
+    {
+      "label": "Earlier discovery-gauge-support.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-gauge-support.json"
+    },
+    {
+      "label": "Earlier node-197-geometry.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-geometry.json"
+    },
+    {
+      "label": "Earlier discovery-complete-gauges.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-complete-gauges.json"
+    },
+    {
+      "label": "Earlier discovery-complete-screen.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-complete-screen.json"
+    },
+    {
+      "label": "Earlier discovery-inertia-full-gauges.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-full-gauges.json"
+    },
+    {
+      "label": "Earlier discovery-inertia-full-screen.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-inertia-full-screen.json"
+    },
+    {
+      "label": "inlet inputs.py",
+      "path": "tools/validation/bay_discovery_followup_20261229/inlet_inputs.py"
+    },
+    {
+      "label": "inlet pressure.py",
+      "path": "tools/validation/bay_discovery_followup_20261229/inlet_pressure.py"
+    },
+    {
+      "label": "sources.json",
+      "path": "tools/validation/bay_discovery_followup_20261229/sources.json"
+    },
+    {
+      "label": "section audit.json",
+      "path": "tools/validation/bay_discovery_followup_20261229/section-audit.json"
+    },
+    {
+      "label": "pressure by case.json",
+      "path": "tools/validation/bay_discovery_followup_20261229/pressure-by-case.json"
+    },
+    {
+      "label": "pressure summary.json",
+      "path": "tools/validation/bay_discovery_followup_20261229/pressure-summary.json"
+    }
+  ]
+}

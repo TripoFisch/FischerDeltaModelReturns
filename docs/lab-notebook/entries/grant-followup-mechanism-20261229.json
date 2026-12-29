@@ -1,0 +1,125 @@
+{
+  "id": "grant-followup-mechanism-20261229",
+  "title": "Can local hydraulics predict the weak half-cycle?",
+  "date": "2026-12-29",
+  "phase": "Grant Line Canal operations and flow direction",
+  "status": "completed",
+  "summary": "The timing of the nearby tide mattered more than its flow direction.",
+  "question": "Does the tide at the canal look like the nearby tide passed through a one-way opening or like a smooth attenuated wave?",
+  "method": [
+    "Compare constant plus linear neighbor discharge with separate slopes on each side of the reference mean, smooth quadratic response and a delayed signed response. Anchor time shifts to training data only. Use the same signed canals, exact overlapping dates and masked gaps. Freeze the fit before the test segment in each available regime. Concurrent reference discharge is withheld from model fitting in the test period but supplied in reconstruction. This cannot establish forecast skill."
+  ],
+  "measured": [
+    "Use first 14 and last 14 full days within fixed July and November regimes, as available. Require at least 80% paired training and scoring coverage, lower root mean squared error and no additional false or missed turns than the linear response in both regimes and at both reference gauges, plus a second matching year for a transfer claim. Also show an alternative ±15-minute clock and a pure time-harmonic rival. With no verified pump log these mechanisms remain hypotheses."
+  ],
+  "results": [
+    "Across 12 month scores the mean Bacon Island reconstruction error fell from 62.74 to 38.14 m³/s with a training-only lag. Split slopes alone gave 62.01. Middle River gave 53.25, 38.00 and 52.40 respectively. Each delayed reference reduced error in all 12 months but passed the combined error and turn criteria in nine.",
+    "At Bacon Island the selected delay was 60 minutes in July and 75 minutes in November 2026. July error fell from 48.9 to 38.2 m³/s, misses from 57 to 52 and false turns from seven to two. November error fell from 79.6 to 57.5, misses from 26 to 18 and false turns from 21 to 12. Pure tidal harmonics gave 45.0 and 59.0 m³/s.",
+    "Leaving one month out gave average gains of 21.86–26.49 m³/s for the Bacon Island delay. Shifting its clock by 15 minutes either way retained the direction. No second year has both July and November."
+  ],
+  "limitations": [
+    "The previous Grant Line Canal trial on channel 213 missed 210 of 515 observed reversals. Keep every original signed turn. No production changes, no 2025 or protected periods, no new gauge requests by this study. Use prior public agency documents and existing local archived discharge only. Public references are checked at study time for provenance. Historical dates of actual operations cannot drive a forecast unless the instruction was recorded before issue.",
+    "The source time may precede the original delivery time. Revisions and incomplete observations limit interpretation. Exact gate records were unavailable. These are archived diagnostics with no date-matched issued competitor."
+  ],
+  "reproduction": [
+    "See reproduce.md and the source hashes. The numerical checks used preserved USGS responses. Run report.py on the saved tables for the monthly contrasts."
+  ],
+  "physics": "The observed phase difference is consistent with propagation or common forcing. An empirical delay cannot identify the physical travel time.",
+  "prediction": "The point reconstruction improved. Its reference was measured during the test, so this cannot establish forecast accuracy.",
+  "decision": "Retain lagged reference flows for a separate comparison with true advance notice.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the question and criteria before inspecting the new results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the historical evidence, comparisons and decision. No production setting changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/mechanism-plan.md",
+      "label": "Frozen plan"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-events-sites.csv",
+      "label": "Earlier comparison"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/others-locations.json",
+      "label": "Gauge and model locations"
+    },
+    {
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json",
+      "label": "Prior station receipts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/README.md",
+      "label": "Results across all comparisons"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/operations.md",
+      "label": "Gauge identity, timing and operating records"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/methods.md",
+      "label": "Methods and matching criteria"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/reproduce.md",
+      "label": "Offline reproduction"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/protocol.json",
+      "label": "Original plans, inputs and code"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/evaluated.json",
+      "label": "Result hashes"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_inputs.py",
+      "label": "Station support and clocks"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_run.py",
+      "label": "Historical evaluation"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/report.py",
+      "label": "Summary calculations"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/checks.json",
+      "label": "Measurement support"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_direction.py",
+      "label": "Directional volume and turn counts"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_mechanism.py",
+      "label": "Signed and delayed responses"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/grant_pumps.py",
+      "label": "Daily operations regressions"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/term91.csv",
+      "label": "Daily operations fields"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/patterns.json",
+      "label": "Signed volumes by month"
+    },
+    {
+      "path": "tools/validation/bay_grant_followup_20261229/responses.json",
+      "label": "Neighbor timing and error"
+    }
+  ]
+}

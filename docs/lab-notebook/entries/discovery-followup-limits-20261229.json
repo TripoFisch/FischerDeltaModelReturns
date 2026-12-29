@@ -1,0 +1,76 @@
+{
+  "id": "discovery-followup-limits-20261229",
+  "title": "Could the missing inner survey alone explain the east-side conflict?",
+  "date": "2026-12-29",
+  "phase": "Discovery Bay",
+  "status": "completed",
+  "summary": "No static division of the available pressure drop rescues eastern DBI in either divided-basin proposal against the previous projected-stage score. This holds separately on every date.",
+  "results": [
+    "Compared to the existing fixed station score, the smallest possible excess squared DBI error for the split without inertia was 0.00574 to 0.00922 ft² across six periods. With inertia it was 0.00657 to 0.01053 ft². Every excess stayed positive even allowing the most favorable static fraction separately by date.",
+    "When the original model also uses the same alternative interpretation, the split without inertia can pass the joint checks in just 2.57% of the possible unit interval by length. This fraction is a measure of the feasible set, not a probability. The split with inertia and the single volume with inertia never pass the joint test.",
+    "Analytical boundaries, each intervening interval and 1,001 independent grid points were checked in all six comparisons. The single volume with inertia can match DBI by itself on each date but cannot meet all three gauge tests together."
+  ],
+  "physics": "Missing positive resistance alone cannot close the gap with existing endpoint stages. This result does not cover changing stage gradients during a tide or moving water between different nodes.",
+  "prediction": "None of the static alternatives simultaneously recovers the original fixed-site score and passes all paired level tests.",
+  "decision": "Keep the earlier instrument and model. Seek direct entrance pressure or flow observations before changing connectivity.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the global static feasibility bound and retained the opposing matched-support result."
+    }
+  ],
+  "question": "Can any passive pressure profile recover the earlier eastern tide fit while keeping the western improvement?",
+  "method": [
+    "Use a model-independent bound over the full interval of static endpoint head fractions. Test both common operators and a fixed existing score."
+  ],
+  "measured": [
+    "Feasibility across six dates, the hourly check, three bands, both gauges and their difference."
+  ],
+  "limitations": [
+    "This bound applies to time-independent profiles between the archived endpoint states. The procedure cannot identify a physical pressure law."
+  ],
+  "reproduction": [
+    "Run python inlet_limits.py using the same input records as inlet_pressure.py. The fixed comparison uses the archived profile fraction. Shared fractions apply equally to both models."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_discovery_followup_20261229/limits-plan.md"
+    },
+    {
+      "label": "Earlier pressure trial",
+      "path": "tools/validation/bay_discovery_followup_20261229/pressure-plan.md"
+    },
+    {
+      "label": "Omitted-gauge validation",
+      "path": "tools/validation/bay_discovery_followup_20261229/section-audit.json"
+    },
+    {
+      "label": "inlet limits.py",
+      "path": "tools/validation/bay_discovery_followup_20261229/inlet_limits.py"
+    },
+    {
+      "label": "inlet pressure.py",
+      "path": "tools/validation/bay_discovery_followup_20261229/inlet_pressure.py"
+    },
+    {
+      "label": "inlet inputs.py",
+      "path": "tools/validation/bay_discovery_followup_20261229/inlet_inputs.py"
+    },
+    {
+      "label": "sources.json",
+      "path": "tools/validation/bay_discovery_followup_20261229/sources.json"
+    },
+    {
+      "label": "support bounds.json",
+      "path": "tools/validation/bay_discovery_followup_20261229/support-bounds.json"
+    }
+  ]
+}
