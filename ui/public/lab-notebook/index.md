@@ -73,6 +73,16 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can contrary physical hypotheses improve peak forecasts and uncertainty?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-consensus-20261229.html) · 2026-12-29 · completed
 - [Where does forecast rainfall actually land?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-basins-20261229.html) · 2026-12-29 · completed
 - [Can historical flood shapes replace a single storm rule?](https://tripofisch.com/sturgeon/lab-notebook/tributary-rain-analog-20261229.html) · 2026-12-29 · completed
+- [Can local changes in daily salt level warn of unreliable forecasts?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-width-20261229.html) · 2026-12-29 · completed
+- [Do older forecast errors give more honest ranges as new data arrive?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-sequential-20261229.html) · 2026-12-29 · completed
+- [What happens if we start the tide forecast a week earlier?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-replay-20261229.html) · 2026-12-29 · completed
+- [Which salt observations need the widest error ranges?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-regime-20261229.html) · 2026-12-29 · completed
+- [What caused a 5,937 µS/cm step when replaying a Port Chicago tide?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-pulse-20261229.html) · 2026-12-29 · completed
+- [Can simulated water supply complement the measured tide shape?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-mix-20261229.html) · 2026-12-29 · completed
+- [Can a local timing check correct early or late salt peaks?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-lag-20261229.html) · 2026-12-29 · completed
+- [Can two tidal clues work together without inventing a pulse?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-join-20261229.html) · 2026-12-29 · completed
+- [Can we prevent jumps when an earlier tidal trace loses a reading?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-gaps-20261229.html) · 2026-12-29 · completed
+- [Does a salt pulse return on the next spring and neap cycle?](https://tripofisch.com/sturgeon/lab-notebook/tide-window-echo-20261229.html) · 2026-12-29 · completed
 - [Can individual water parcels remember the salt front's shape?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-translation-20261229.html) · 2026-12-29 · completed
 - [Can a short archive tell two nearby tide components apart?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-resolve-20261229.html) · 2026-12-29 · completed
 - [Does a receding salt supply set the low-frequency error?](https://tripofisch.com/sturgeon/lab-notebook/tide-supply-reservoir-20261229.html) · 2026-12-29 · completed
@@ -164,6 +174,21 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can probabilities improve thermal timing and duration estimates without changing the water forecast?](https://tripofisch.com/sturgeon/lab-notebook/thermal-bands-exposure-20261229.html) · 2026-12-29 · completed
 - [Can weather-conditioned forecast paths anticipate changing thermal uncertainty?](https://tripofisch.com/sturgeon/lab-notebook/thermal-bands-analog-20261229.html) · 2026-12-29 · completed
 - [Are weekly warnings sensitive to a thermometer being 0.3°C warmer or colder?](https://tripofisch.com/sturgeon/lab-notebook/thermal-bands-alarm-20261229.html) · 2026-12-29 · completed
+- [Does carrying recent speed improve vertical shear throughout the Delta and on other coasts?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-transfer-20261229.html) · 2026-12-29 · completed
+- [Which additional survey sites can support a 14-day velocity test?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-scope-20261229.html) · 2026-12-29 · completed
+- [Would a change in instrument direction or sampled depth alter the conclusion?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-orientation-20261229.html) · 2026-12-29 · completed
+- [Do paired error estimates survive another set of instruments?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-odds-20261229.html) · 2026-12-29 · completed
+- [Why did the fixed warning budget work here but fail elsewhere?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-margin-20261229.html) · 2026-12-29 · completed
+- [Do sideways currents improve speed estimates at new coastal instruments?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-interaction-20261229.html) · 2026-12-29 · completed
+- [Do more correct six-minute calls actually find more distinct turns?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-episodes-20261229.html) · 2026-12-29 · completed
+- [Does retaining turbulent energy through slack improve the current at the next turn?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-energy-20261229.html) · 2026-12-29 · completed
+- [Is the previous stretch of moving water more informative than a fixed time delay?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-distance-20261229.html) · 2026-12-29 · completed
+- [Which part of the prior tide matters to stress, speed or direction?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-direction-20261229.html) · 2026-12-29 · completed
+- [Can a spectrum of vertical mixing times improve a two-depth forecast?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-diffusion-20261229.html) · 2026-12-29 · completed
+- [Can an hour of predicted current help rank short reversals?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-clock-20261229.html) · 2026-12-29 · completed
+- [Does a delay in bottom friction reveal a missing current near slack water?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-carry-20261229.html) · 2026-12-29 · completed
+- [Can we retime a predicted reversal without replacing it?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-anchor-20261229.html) · 2026-12-29 · completed
+- [Can we locate more opposing currents with the same number of calls at new gauges?](https://tripofisch.com/sturgeon/lab-notebook/sweep-trial-allowance-20261229.html) · 2026-12-29 · completed
 - [Which whole-river field readings accompany the channel surveys?](https://tripofisch.com/sturgeon/lab-notebook/survey-visits-source-20261229.html) · 2026-12-29 · completed
 - [Can measured stage locate the river cross-section during flow reversal?](https://tripofisch.com/sturgeon/lab-notebook/survey-visits-reverse-20261229.html) · 2026-12-29 · completed
 - [How should a numerical adapter preserve the distinct survey facts?](https://tripofisch.com/sturgeon/lab-notebook/survey-visits-record-20261229.html) · 2026-12-29 · completed
@@ -835,6 +860,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does the exchange advantage survive a summer transfer?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-summer-20261229.html) · 2026-12-29 · completed
 - [Can a tidal excursion from the Golden Gate separate ocean-influenced gauges from inland water?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-gate-20261229.html) · 2026-12-29 · completed
 - [Can the daily temperature swing indicate the effective mixed depth?](https://tripofisch.com/sturgeon/lab-notebook/marineheat-admittance-20261229.html) · 2026-12-29 · completed
+- [Does Grant Line remember the starting salt or replace it?](https://tripofisch.com/sturgeon/lab-notebook/margin-supply-memory-20261229.html) · 2026-12-29 · completed
+- [Is the starting conductivity near Grant Line or farther upriver?](https://tripofisch.com/sturgeon/lab-notebook/margin-supply-distance-20261229.html) · 2026-12-29 · completed
+- [Can historical chemistry at connected outlets explain Grant Line levels?](https://tripofisch.com/sturgeon/lab-notebook/margin-supply-corridor-20261229.html) · 2026-12-29 · completed
 - [Does a mixed throat isolate the blind fingers at Discovery Bay?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-tongue-20261229.html) · 2026-12-29 · completed
 - [Can turbulent exchange reach the quiet water at Doughty Cut?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-shear-20261229.html) · 2026-12-29 · completed
 - [Does a depth-derived margin transfer from Grant Line to Sherman Lake?](https://tripofisch.com/sturgeon/lab-notebook/margin-path-reach-20261229.html) · 2026-12-29 · completed

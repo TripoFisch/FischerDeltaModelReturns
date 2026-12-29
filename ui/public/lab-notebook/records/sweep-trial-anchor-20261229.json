@@ -1,0 +1,85 @@
+{
+  "id": "sweep-trial-anchor-20261229",
+  "title": "Can we retime a predicted reversal without replacing it?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Moving the original forecast times closer to slack reduced timing error on some matched events. It lost seven to ten matches across the full record.",
+  "question": "Selecting the strongest predicted margin over a fortnight lost distinct episodes. Can a local correction improve the estimated time while retaining every episode the original tide predicted?",
+  "method": [
+    "Use the joint episode sign and midpoint as the anchor. Search the interaction forecast at every minute within 30 minutes, clipped to the forecast horizon and to half the distance to either neighboring anchor. Choose the maximum same-sign margin, breaking ties by smallest shift and then earlier time. Compare two alternatives using the closest approach to zero mean flow and the midpoint between anchor and maximum margin. Never inspect observations to place or remove an alert. Retain the reference counts and signs."
+  ],
+  "measured": [
+    "At 2 cm/s and 30 minutes, require at least the original joint hits, no greater missed-event penalty and no greater absolute error on matches per group and per campaign omission. Report changes at 15 and 60 minutes and cutoffs 1 and 4 cm/s. Repeat the unshifted episode counts and penalties against the first episode study exactly."
+  ],
+  "results": [
+    "The original 711 site, threshold and timing-window comparisons reproduced exactly. At 2 cm/s and a 30-minute allowance the joint tide matched 633 of 1,337 measured episodes. Moving the time to maximum same-sign margin matched 623, moving it to minimum absolute column speed also matched 623 and the halfway correction matched 626. All retained 877 calls.",
+    "Inland the two full shifts each lost seven of the 92 earlier matches. Their mean absolute time differences on matched events fell by 1.61 and 1.58 minutes, but the penalties including misses rose by 0.65 and 0.66 minutes per observed episode. At the eight additional Bay sites both kept all 42 matches in aggregate and increased mean timing error by about half a minute.",
+    "At a 15-minute allowance the two full shifts lost seven matches and the half shift lost 14. At 60 minutes all three lost one. No combined threshold and timing window improved the total count. At 4 cm/s and 60 minutes all three tied the original."
+  ],
+  "limitations": [
+    "Separate follow-up using only the 27 opened USGS starts, the earlier 30 and later nine NOAA coastal starts from modal-return, and the 14 opened sweep-trial stations. Keep the five earlier groups and the two additional groups separate. The original observations, masks, orientation, fitted interaction tide, history and issue cutoffs do not change. Recompute and check scores against the published or sealed controls. No newly held-out instruments or dates here. Exclude all reserved USGS and laboratory cases. Keep the limitations on delivery time and sensor accuracy. Historical fits of velocity at two depths do not establish a change in discharge, salt transport or the operational model. Phase and event tests are follow-ups after the point rankings. Keep the same eligible launch list. Score six-minute instruments and fifteen-minute instruments separately and retain the seven survey groups. These are development comparisons. This timing question follows the distinct-episode result."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A time of minimum mean flow is often close to maximum opposition. Its exact timing can still be on the wrong side of the permitted window.",
+  "prediction": "Better errors on the events that remain matched can be a consequence of losing harder cases. Charging for missed episodes changes the decision.",
+  "decision": "Keep the original midpoint timing for the reference. Reject all three automatic shifts and retain the full match and penalty counts.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "a175fc13f535c891673f08b5001414119d88f102",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_sweep_trial_20261229/sweep-trial-anchor-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_sweep_trial_20261229/reproduce.md"
+    },
+    {
+      "label": "Local timing trials",
+      "path": "tools/validation/bay_sweep_trial_20261229/anchor.py"
+    },
+    {
+      "label": "Individual matches",
+      "path": "tools/validation/bay_sweep_trial_20261229/anchor.csv"
+    },
+    {
+      "label": "Timing and omission checks",
+      "path": "tools/validation/bay_sweep_trial_20261229/anchor-check.csv"
+    },
+    {
+      "label": "Reference episodes",
+      "path": "tools/validation/bay_sweep_trial_20261229/clock-episodes.csv"
+    },
+    {
+      "label": "Episode definitions and matching",
+      "path": "tools/validation/bay_sweep_trial_20261229/episodes.py"
+    },
+    {
+      "label": "Result digests",
+      "path": "tools/validation/bay_sweep_trial_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_modal_return_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_modal_return_20261229/reproduce.md"
+    }
+  ]
+}

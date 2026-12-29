@@ -1,0 +1,81 @@
+{
+  "id": "sweep-trial-margin-20261229",
+  "title": "Why did the fixed warning budget work here but fail elsewhere?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Averaging the current margin with a neighboring one found 135 additional sustained readings in the pooled comparison. One forecast lacked a corresponding observation and the gain did not hold across groups.",
+  "question": "Does a ranking that uses the adjacent tidal motion improve the chance of finding an opposition that lasts for more than one sample?",
+  "method": [
+    "For every scheduled slot form both signed margins of opposing velocity. For each direction take the smaller of the local margin and the better neighboring margin. Rank the strongest direction per slot subject to the previous joint forecast count. Compare a second variant ranking on the mean of the local and better adjacent margins. Use actual six- or fifteen-minute spacing and unique slots. Retain all calls and score both every reading and strictly adjacent pairs, with no interpolation across an irregular interval. Keep results separate from rankings frozen before the last set of observations."
+  ],
+  "measured": [
+    "Require exactly matched counts and no losses in sustained signed hits at any group or campaign omission at 2 cm/s against both the original joint and single-slot margin. Require no losses in isolated-plus-sustained hits either. Report station, 1 and 4 cm/s losses. An individual profile is not an independent event."
+  ],
+  "results": [
+    "The joint tide made 3,870 scheduled calls at 2 cm/s. It found 1,705 sustained opposing profiles. A single-slot margin found 1,763. The paired minimum and average found 1,824 and 1,840, each with 3,869 comparable calls. The missing call prevents a strict equal-count claim.",
+    "The inland count rose from 240 to 288 with the minimum and 284 with the average. In the later external group the joint method found 20, the single margin 18, the minimum 17 and the average 16. At the six additional external instruments the same counts were 110, 116, 115 and 113.",
+    "Counting isolated readings too, the average reached 1,969 correct versus 1,869 for the joint model. At the 1 and 4 cm/s cutoffs it gained 169 and 87 sustained hits overall. Some campaign omissions still lost up to four sustained or five total correct calls at the primary cutoff."
+  ],
+  "limitations": [
+    "Separate follow-up using only the 27 opened USGS starts, the earlier 30 and later nine NOAA coastal starts from modal-return, and the 14 opened sweep-trial stations. Keep the five earlier groups and the two additional groups separate. The original observations, masks, orientation, fitted interaction tide, history and issue cutoffs do not change. Recompute and check scores against the published or sealed controls. No newly held-out instruments or dates here. Exclude all reserved USGS and laboratory cases. Keep the limitations on delivery time and sensor accuracy. Historical fits of velocity at two depths do not establish a change in discharge, salt transport or the operational model."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Giving weight to nearby predicted motion favors a lasting opposition. It also rewards many readings in a single long episode.",
+  "prediction": "Both alternatives failed the strict matched-count and group checks. Totals combine different instrument cadences and can overweight longer events.",
+  "decision": "Check complete-count launches separately and count one match per distinct episode before judging the gain.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "a175fc13f535c891673f08b5001414119d88f102",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_sweep_trial_20261229/sweep-trial-margin-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_sweep_trial_20261229/reproduce.md"
+    },
+    {
+      "label": "Forecast and ranking code",
+      "path": "tools/validation/bay_sweep_trial_20261229/distance.py"
+    },
+    {
+      "label": "Scheduled alerts",
+      "path": "tools/validation/bay_sweep_trial_20261229/carry-warnings.csv"
+    },
+    {
+      "label": "Equal-count comparison",
+      "path": "tools/validation/bay_sweep_trial_20261229/carry-ranking.csv"
+    },
+    {
+      "label": "Control at the new instruments",
+      "path": "tools/validation/bay_sweep_trial_20261229/alarm.csv"
+    },
+    {
+      "label": "Results by digest",
+      "path": "tools/validation/bay_sweep_trial_20261229/scores.sha256"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_modal_return_20261229/scores.sha256"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_modal_return_20261229/reproduce.md"
+    }
+  ]
+}

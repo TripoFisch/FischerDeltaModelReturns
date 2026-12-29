@@ -1,0 +1,128 @@
+{
+  "id": "margin-supply-distance-20261229",
+  "title": "Is the starting conductivity near Grant Line or farther upriver?",
+  "date": "2026-12-29",
+  "phase": "Delta water sources",
+  "status": "completed",
+  "summary": "Nearby channel cells carried most of the initial conductivity in the first supported blocks. In week two their signal at Doughty Cut and Grant Line East was just 0.1 µS/cm. The western comparison retained more of its initial inventory.",
+  "results": [
+    "At Doughty Cut and Grant Line East the first two supported blocks of each contributing launch averaged 191.1 µS/cm from within 25 travel hours, 137.5 from 25–120 hours and 0.1 from the rest of the inventory. In week two the corresponding levels were 0.1 µS/cm from within 25 travel hours, 13.2 from 25–120 hours and 3.5 from the rest of the inventory.",
+    "Across 56 blocks the largest discrepancy between their sum and a single inherited-only run was 0.199 µS/cm. The largest change in the paired mean from clearing an existing warm state instead of constructing an empty one was 1.50e-10 µS/cm.",
+    "At Old River and Doughty Cut the corresponding week-two breakdown was 0.0 µS/cm from within 25 travel hours, 10.9 from 25–120 hours and 3.8 from the rest of the inventory. At Grant Line East and the western canal it was 0.5 µS/cm from within 25 travel hours, 21.1 from 25–120 hours and 76.1 from the rest of the inventory.",
+    "All six initial partitions closed to within one part per trillion. All 24 follow-up simulations passed the tracer budget test, with relative discrepancies at most 2.25 × 10⁻⁸. Four of six warm zero-field runs reproduced all station outputs byte for byte. The largest paired change across all three station pairs was under 0.0013 µS/cm. The step counter can retain a maximum reached before launch.",
+    "The October 3 launch has only four qualifying blocks, all in week two. First supported blocks therefore occur at different times in different starts. November 19 has no paired Doughty Cut and Grant Line East score."
+  ],
+  "physics": "The screening times come only from the prelaunch currents. A channel can carry water in either direction. Travel hours indicate possible delivery, not the measured age or true source of the water.",
+  "prediction": "The three isolated conductivity fields are diagnostics. They make no forecast claim.",
+  "decision": "Retain the underlying model unchanged. Use the spatial breakdown to choose where to verify the prelaunch inventory independently.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Registered after seeing the different substep counters in the earlier tests. Replayed the warm-state and spatial controls, then checked the public reconstruction."
+    }
+  ],
+  "source_commit": "a175fc13f535c891673f08b5001414119d88f102",
+  "reproduction": [
+    "Use the linked reproduction guide and compact ledgers. Full transport requires the frozen research histories."
+  ],
+  "question": "How much of the inherited conductivity reaches Grant Line from channel cells within a tide, from the next four days of travel or from elsewhere?",
+  "method": [
+    "Trace three nonoverlapping pieces of the warm conductivity field through the same six water histories.",
+    "Verify that zeroing a copy of the existing state and constructing a new zero state produce the same arriving conductivity at paired gauges."
+  ],
+  "measured": [
+    "Conductivity in µS/cm, fraction of initial tracer mass retained, paired differences and independent superposition errors."
+  ],
+  "limitations": [
+    "Residence times, tidal sequencing and return paths can differ from a prelaunch directional travel screen."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_margin_supply_20261229/distance-plan.md"
+    },
+    {
+      "label": "Earlier time decomposition",
+      "path": "tools/validation/bay_margin_path_20261229/reproduce.md"
+    },
+    {
+      "label": "Earlier source tests",
+      "path": "tools/validation/bay_supply_origin_20261229/reproduce.md"
+    },
+    {
+      "label": "Historical return chemistry",
+      "path": "tools/validation/bay_drain_history_20261229/reproduce.md"
+    },
+    {
+      "label": "Initial inventory test",
+      "path": "tools/validation/bay_margin_supply_20261229/memory-plan.md"
+    },
+    {
+      "label": "Directional travel metric",
+      "path": "tools/validation/bay_margin_supply_20261229/corridor-plan.md"
+    },
+    {
+      "label": "water supply.py",
+      "path": "tools/validation/bay_margin_supply_20261229/water_supply.py"
+    },
+    {
+      "label": "corridor.py",
+      "path": "tools/validation/bay_margin_supply_20261229/corridor.py"
+    },
+    {
+      "label": "distance.py",
+      "path": "tools/validation/bay_margin_supply_20261229/distance.py"
+    },
+    {
+      "label": "distance check.py",
+      "path": "tools/validation/bay_margin_supply_20261229/distance_check.py"
+    },
+    {
+      "label": "bench supply.py",
+      "path": "tools/validation/bay_margin_supply_20261229/bench_supply.py"
+    },
+    {
+      "label": "verify supply.py",
+      "path": "tools/validation/bay_margin_supply_20261229/verify_supply.py"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_margin_supply_20261229/reproduce.md"
+    },
+    {
+      "label": "receipts.json",
+      "path": "tools/validation/bay_margin_supply_20261229/receipts.json"
+    },
+    {
+      "label": "load summary.json",
+      "path": "tools/validation/bay_margin_supply_20261229/load-summary.json"
+    },
+    {
+      "label": "load records.json",
+      "path": "tools/validation/bay_margin_supply_20261229/load-records.json"
+    },
+    {
+      "label": "sources.json",
+      "path": "tools/validation/bay_margin_supply_20261229/sources.json"
+    },
+    {
+      "label": "distance summary.json",
+      "path": "tools/validation/bay_margin_supply_20261229/distance-summary.json"
+    },
+    {
+      "label": "distance.json",
+      "path": "tools/validation/bay_margin_supply_20261229/distance.json"
+    },
+    {
+      "label": "summary.json",
+      "path": "tools/validation/bay_margin_supply_20261229/summary.json"
+    }
+  ]
+}

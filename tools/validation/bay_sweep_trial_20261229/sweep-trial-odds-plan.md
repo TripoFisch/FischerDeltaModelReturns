@@ -1,0 +1,11 @@
+# Do paired error estimates survive another set of instruments?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Are the earlier probability improvements still visible across new surveys, including when individual sites have few opposing flows?
+
+Use the signed spin forecast and its prelaunch week of paired error profiles. Compare three-way probabilities with earlier local rates, direct signs, no opposition, independent marginal errors and reflected errors. Preserve 90% speed ranges and measure their actual coverage and width.
+
+At 2 cm/s require a lower average probability error than local rates and direct signs in both groups, no site loss above 5% against local rates, and at least 80% coverage per station. Assess alerts separately with no lost hits or added false calls. Retain day 14, days 1–5, each station and 1 and 4 cm/s.
+
+Use the NOAA CO-OPS historical current survey catalogue already archived by projected-tide. Exclude all stations used in the 39-deployment comparison and every station with earlier profiles in current-transfer, projected-tide, turn-transfer and paired-survey. Select in ascending ID order. Check up to eight sufficiently long deployments each for SFB12, SFB13, PUG17, CLR22, CAB14 and NYH19, seeking four eligible per Bay campaign and two per other campaign. Apply the 43-day catalogue, 42-day data, six-minute cadence, upward-looking direction, flood-axis and 6–60 quality-bin tests in paired-survey. Use only the 28-day history before each launch and known tidal clocks. Require 80% of both the first 21 and the final seven training days for each view, and 80% of the verification period. Skip unsupported cases. Freeze predictions for all 20,160 future minutes and copy the seal digest off the compute host before requesting the two target weeks. Use the actual minute of each observation. Preserve gaps, exclusions and revised archival status. Survey dates can overlap earlier campaigns. These are new instrument locations within this comparison and retrospective launches. Operational receipt delays are unknown. No measured velocity result establishes flow across the entire channel, fishing success, a salinity forecast or a head-to-head with DSM2. Leave earlier USGS and laboratory reservations closed.

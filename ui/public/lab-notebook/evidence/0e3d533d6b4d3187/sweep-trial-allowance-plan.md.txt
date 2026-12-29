@@ -1,0 +1,11 @@
+# Can we locate more opposing currents with the same number of calls at new gauges?
+
+Registered December 29, 2026 UTC before evaluation.
+
+Does ranking by the slower depth advance the detection of opposite currents without increasing how often we call them?
+
+Use the saved interaction and joint forecasts on a six-minute grid. Repeat the weaker-layer ranking from modal-return and compare it with ranking by paired probability and by expected excess. Define the count from the joint forecast for all scheduled minutes without target data. Match a unique observation per slot, report dropped matches and evaluate adjacent pairs on regular six-minute readings as well as single profiles.
+
+At 2 cm/s require identical retained counts, no lost hits and no additional false alerts for each group and campaign omission, on single and adjacent readings. Repeat at 1 and 4 cm/s. Reject if the allowance changes. Report both groups and any site losses.
+
+Use the NOAA CO-OPS historical current survey catalogue already archived by projected-tide. Exclude all stations used in the 39-deployment comparison and every station with earlier profiles in current-transfer, projected-tide, turn-transfer and paired-survey. Select in ascending ID order. Check up to eight sufficiently long deployments each for SFB12, SFB13, PUG17, CLR22, CAB14 and NYH19, seeking four eligible per Bay campaign and two per other campaign. Apply the 43-day catalogue, 42-day data, six-minute cadence, upward-looking direction, flood-axis and 6–60 quality-bin tests in paired-survey. Use only the 28-day history before each launch and known tidal clocks. Require 80% of both the first 21 and the final seven training days for each view, and 80% of the verification period. Skip unsupported cases. Freeze predictions for all 20,160 future minutes and copy the seal digest off the compute host before requesting the two target weeks. Use the actual minute of each observation. Preserve gaps, exclusions and revised archival status. Survey dates can overlap earlier campaigns. These are new instrument locations within this comparison and retrospective launches. Operational receipt delays are unknown. No measured velocity result establishes flow across the entire channel, fishing success, a salinity forecast or a head-to-head with DSM2. Leave earlier USGS and laboratory reservations closed.

@@ -1577,6 +1577,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_margin_path_20261229/shear-plan.md`](../tools/validation/bay_margin_path_20261229/shear-plan.md)
 - [`tools/validation/bay_margin_path_20261229/tongue-plan.md`](../tools/validation/bay_margin_path_20261229/tongue-plan.md)
 
+## Validation archive / bay_margin_supply_20261229
+
+- [`tools/validation/bay_margin_supply_20261229/corridor-plan.md`](../tools/validation/bay_margin_supply_20261229/corridor-plan.md)
+- [`tools/validation/bay_margin_supply_20261229/distance-plan.md`](../tools/validation/bay_margin_supply_20261229/distance-plan.md)
+- [`tools/validation/bay_margin_supply_20261229/memory-plan.md`](../tools/validation/bay_margin_supply_20261229/memory-plan.md)
+- [`tools/validation/bay_margin_supply_20261229/reproduce.md`](../tools/validation/bay_margin_supply_20261229/reproduce.md)
+
 ## Validation archive / bay_marineheat_20261229
 
 - [`tools/validation/bay_marineheat_20261229/README.md`](../tools/validation/bay_marineheat_20261229/README.md)
@@ -3151,6 +3158,25 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_sutter_publication_20261227/sutter-published-clock-plan.md`](../tools/validation/bay_sutter_publication_20261227/sutter-published-clock-plan.md)
 - [`tools/validation/bay_sutter_publication_20261227/sutter-published-stage-plan.md`](../tools/validation/bay_sutter_publication_20261227/sutter-published-stage-plan.md)
 
+## Validation archive / bay_sweep_trial_20261229
+
+- [`tools/validation/bay_sweep_trial_20261229/reproduce.md`](../tools/validation/bay_sweep_trial_20261229/reproduce.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-allowance-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-allowance-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-anchor-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-anchor-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-carry-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-carry-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-clock-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-clock-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-diffusion-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-diffusion-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-direction-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-direction-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-distance-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-distance-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-energy-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-energy-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-episodes-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-episodes-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-interaction-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-interaction-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-margin-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-margin-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-odds-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-odds-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-orientation-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-orientation-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-scope-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-scope-plan.md)
+- [`tools/validation/bay_sweep_trial_20261229/sweep-trial-transfer-plan.md`](../tools/validation/bay_sweep_trial_20261229/sweep-trial-transfer-plan.md)
+
 ## Validation archive / bay_temperature_pair_20261227
 
 - [`tools/validation/bay_temperature_pair_20261227/README.md`](../tools/validation/bay_temperature_pair_20261227/README.md)
@@ -3369,6 +3395,21 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_tide_supply_20261229/tide-supply-reservoir-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-reservoir-plan.md)
 - [`tools/validation/bay_tide_supply_20261229/tide-supply-resolve-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-resolve-plan.md)
 - [`tools/validation/bay_tide_supply_20261229/tide-supply-translation-plan.md`](../tools/validation/bay_tide_supply_20261229/tide-supply-translation-plan.md)
+
+## Validation archive / bay_tide_window_20261229
+
+- [`tools/validation/bay_tide_window_20261229/README.md`](../tools/validation/bay_tide_window_20261229/README.md)
+- [`tools/validation/bay_tide_window_20261229/echo-plan.md`](../tools/validation/bay_tide_window_20261229/echo-plan.md)
+- [`tools/validation/bay_tide_window_20261229/gaps-plan.md`](../tools/validation/bay_tide_window_20261229/gaps-plan.md)
+- [`tools/validation/bay_tide_window_20261229/join-plan.md`](../tools/validation/bay_tide_window_20261229/join-plan.md)
+- [`tools/validation/bay_tide_window_20261229/lag-plan.md`](../tools/validation/bay_tide_window_20261229/lag-plan.md)
+- [`tools/validation/bay_tide_window_20261229/mix-plan.md`](../tools/validation/bay_tide_window_20261229/mix-plan.md)
+- [`tools/validation/bay_tide_window_20261229/pulse-plan.md`](../tools/validation/bay_tide_window_20261229/pulse-plan.md)
+- [`tools/validation/bay_tide_window_20261229/regime-plan.md`](../tools/validation/bay_tide_window_20261229/regime-plan.md)
+- [`tools/validation/bay_tide_window_20261229/replay-plan.md`](../tools/validation/bay_tide_window_20261229/replay-plan.md)
+- [`tools/validation/bay_tide_window_20261229/reproduce.md`](../tools/validation/bay_tide_window_20261229/reproduce.md)
+- [`tools/validation/bay_tide_window_20261229/sequential-plan.md`](../tools/validation/bay_tide_window_20261229/sequential-plan.md)
+- [`tools/validation/bay_tide_window_20261229/width-plan.md`](../tools/validation/bay_tide_window_20261229/width-plan.md)
 
 ## Validation archive / bay_tributary_rain_20261229
 
