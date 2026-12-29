@@ -1,0 +1,177 @@
+{
+  "id": "delta-dutch-grid-20261229",
+  "title": "Can a connected west marsh be represented without borrowing the whole pond?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A 20 m grid improves the terrain representation, yet still misses connected storage.",
+  "question": "Open water and flooded terrain beyond the represented channel are connected through a small number of narrow paths. A cell-mean bed can erase exactly those paths.",
+  "method": [
+    "At the western parcel, bound active surface with a 20 m and a 40 m grid after overlap removal. Test connected tidal networks with median height and lower quartile height. Pin openings to a measured channel outside the width mask. No cuts across high levees. Measure the equivalent tidal storage at fixed stages against the fine connected surface. Track empty cells, coalescence and disconnected areas. No hydraulic use without a physically supported connection. Prioritize a grid by agreement with mapped water surfaces only, before flow and salinity outcomes."
+  ],
+  "measured": [
+    "This is a diagnostic only. No deployment or validation claim from a surface survey. Keep acquisition dates, datum, alignment and uncertainty explicit. Preserve known stations and flow controls."
+  ],
+  "results": [
+    "With median cell elevation the combined discrepancy in area and volume relative to the fine connected map falls from about 0.327 at 40 m to 0.203 at 20 m. The coarser lower-quartile run gives about 0.330.",
+    "The comparison keeps previously represented water out of the mask. It does not count the whole borrow pond as newly available storage."
+  ],
+  "limitations": [
+    "The reference is the fine topographic connectivity calculation. It is not a measured water volume or proof of tide transfer.",
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Coarsening can disconnect a narrow creek or create excess wet surface. Simply choosing a lower bed for every cell changes both.",
+  "prediction": "No station score was used to rank the grids.",
+  "decision": "Keep the 20 m median scenario as a conditional pilot. Test additional grid scales and cell shifts.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-dutch-grid-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Sources and procedures",
+      "path": "tools/validation/bay_reaches_20261229/slough-study.md"
+    },
+    {
+      "label": "Connectivity test",
+      "path": "tools/validation/bay_reaches_20261229/tide_gate.py"
+    },
+    {
+      "label": "Connected parcels",
+      "path": "tools/validation/bay_reaches_20261229/dutch-lidar-connected.json"
+    },
+    {
+      "label": "Path search",
+      "path": "tools/validation/bay_reaches_20261229/dutch_cut.py"
+    },
+    {
+      "label": "Mapped connections",
+      "path": "tools/validation/bay_reaches_20261229/dutch-access.json"
+    },
+    {
+      "label": "Parcel mask",
+      "path": "tools/validation/bay_reaches_20261229/dutch_storage.py"
+    },
+    {
+      "label": "State crop",
+      "path": "tools/validation/bay_reaches_20261229/dwr_parcel.py"
+    },
+    {
+      "label": "Elevation provenance",
+      "path": "tools/validation/bay_reaches_20261229/dutch-dwr-parcel.json"
+    },
+    {
+      "label": "Water levels",
+      "path": "tools/validation/bay_reaches_20261229/stage274.py"
+    },
+    {
+      "label": "Prism analysis",
+      "path": "tools/validation/bay_reaches_20261229/west_wet.py"
+    },
+    {
+      "label": "Opening tests",
+      "path": "tools/validation/bay_reaches_20261229/dutch-openings.csv"
+    },
+    {
+      "label": "Possible exchange",
+      "path": "tools/validation/bay_reaches_20261229/dutch-prism.csv"
+    },
+    {
+      "label": "Aerial locations",
+      "path": "tools/validation/bay_reaches_20261229/dutch-mouth.json"
+    },
+    {
+      "label": "Stage check · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-dutch-stage.json"
+    },
+    {
+      "label": "Resolution experiment",
+      "path": "tools/validation/bay_reaches_20261229/west_grid.py"
+    },
+    {
+      "label": "Refined meshes",
+      "path": "tools/validation/bay_reaches_20261229/finer.py"
+    },
+    {
+      "label": "Mesh · grid",
+      "path": "tools/validation/bay_reaches_20261229/dutch-grid.csv"
+    },
+    {
+      "label": "Storage · grid",
+      "path": "tools/validation/bay_reaches_20261229/dutch-grid-curves.csv"
+    },
+    {
+      "label": "Mesh · fine",
+      "path": "tools/validation/bay_reaches_20261229/dutch-fine.csv"
+    },
+    {
+      "label": "Storage · fine",
+      "path": "tools/validation/bay_reaches_20261229/dutch-fine-curves.csv"
+    },
+    {
+      "label": "Mesh · shift",
+      "path": "tools/validation/bay_reaches_20261229/dutch-shift.csv"
+    },
+    {
+      "label": "Storage · shift",
+      "path": "tools/validation/bay_reaches_20261229/dutch-shift-curves.csv"
+    },
+    {
+      "label": "Mesh · phase",
+      "path": "tools/validation/bay_reaches_20261229/dutch-phase.csv"
+    },
+    {
+      "label": "Storage · phase",
+      "path": "tools/validation/bay_reaches_20261229/dutch-phase-curves.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

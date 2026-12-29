@@ -1,0 +1,120 @@
+{
+  "id": "gridley-boundary-release-20261229",
+  "title": "Does an independently routed release beat the shared provider input?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "The release control looked stronger with later observations than at the provider cutoff.",
+  "question": "Can launch-time discharge and storage conditions alone predict the downstream departure from steady flow?",
+  "method": [
+    "Build provider-free controls using measured total release and the recent loss or gain between THA and GRL. Compare preserved station offset, trailing discharge ratio, an exponentially relaxing estimate of missing water and a response conditioned on release regime. Test propagation through the fixed three-hour delay and selected dispersed path. Fit only on pre-2023 records. Compare at provider issue as well as the later application launch. Select using 2023 hourly RMSE."
+  ],
+  "measured": [
+    "Require smaller hourly RMSE and MAE than the fixed transition and holding steady on matched points. Show day 1, week 2, day 14, 90th-percentile absolute error, bias, availability and losses. Require no higher day-14 error or tail, no increase over 5% at an individual station or season, clock and instrument sensitivity and no new false or missed major changes. Separate gains from shared input, later observations and independent predictors."
+  ],
+  "results": [
+    "Summer 2023 selected the latest release alone at 83.24 m³/s. At the later launch the control beat the agency mean by root mean square error in both later summers, but had larger mean absolute errors.",
+    "Through 336 hours from bulletin time the release control lost both summers at the earlier cutoff. It beat winter NOAA 63.73 to 77.64 but lost to holding steady at 60.33."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The last release describes an upstream state. Future withdrawals and commands remain unknown.",
+  "prediction": "The summer wins depend on timing and the choice of error statistic.",
+  "decision": "Retain the independent control. No competitor or replacement claim.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/release-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_release.py",
+      "label": "gridley_release.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_bench.py",
+      "label": "gridley_bench.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/choices.json",
+      "label": "choices.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/independent-2023.json",
+      "label": "independent-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/independent-winter.json",
+      "label": "independent-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/products-2024.json",
+      "label": "products-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/products-2026.json",
+      "label": "products-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/products-winter.json",
+      "label": "products-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

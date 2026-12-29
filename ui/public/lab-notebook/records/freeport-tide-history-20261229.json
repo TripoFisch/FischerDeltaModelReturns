@@ -1,0 +1,157 @@
+{
+  "id": "freeport-tide-history-20261229",
+  "title": "Can an ensemble of lunar windows follow a changing tidal response?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Averaging several months of tidal estimates did not protect weak weeks.",
+  "question": "The riverine tide is modulated both by small astronomical companions and by local flow. A single fixed observation window favors one timescale.",
+  "method": [
+    "Use fixed 21, 28, 35, 42 and 56 day histories ending at issue. Compare uniform, median and doubled-recent weights with the operational reference and the same last-day level. Test a robust regression of 28-day currents with a Huber influence bound and no clipping of scored observations. Include a causal one-day embargo."
+  ],
+  "measured": [
+    "Require 80% of a full 14 days per site and ≥90% of 21-day fit readings with no gaps longer than 12 h. Show exception counts. Score raw RMSE and bias by station and start, day 14, both weeks and the full window. Compare against persistence, a 25-hour level alone and available paired solver or issued references with exact support. Require lower mean and median, no individual weekly loss over 5% against the reference and gains in both periods before follow-up. Check 15-minute clock offsets, ±3% observation scale, and the original USGS quality flags. A gauge-output win cannot establish a change to hydraulic transport."
+  ],
+  "results": [
+    "For 43 paired 2024 cases the arithmetic mean, median and recent-weighted alternatives average 170.22, 170.17 and 169.49 m³/s. The original clock averages 200.63 on that subset.",
+    "In 2026 the three averages give 179.53, 178.70 and 179.13 versus 211.96 m³/s. All three have weeks more than 15% worse. The robust single-window fit gives 171.36 on 45 cases and 173.59 on 72, with a largest ordinary weekly loss of about 15.8%."
+  ],
+  "limitations": [
+    "The robust fit downweights large training residuals. Verification retains reported values and flags. No reading is labeled an instrument failure.",
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications. The 2024 and 2026 windows are development data. The two earlier windows are independent only of this method choice. Keep missing scores out of the paired denominator. Keep the station-only method separate from a model of the physical network."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Nearby window lengths share most of their data. Their errors can move together during rapid changes.",
+  "prediction": "The alternatives often beat a short fit over the full horizon. The largest individual losses persist even with robust weighting.",
+  "decision": "Keep individual comparisons for uncertainty work. Reject a straight multi-window replacement.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-tide-history-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Methods and scope",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "Discharge collection",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "Frozen receipts",
+      "path": "tools/validation/bay_reaches_20261229/flow-frozen.sha256"
+    },
+    {
+      "label": "Checks and predictions",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "Matched aggregation",
+      "path": "tools/validation/bay_reaches_20261229/meter_pair.py"
+    },
+    {
+      "label": "Sources and checksums · 2024",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2024.json"
+    },
+    {
+      "label": "Meter clock and availability · 2024",
+      "path": "tools/validation/bay_reaches_20261229/meter-support-2024.json"
+    },
+    {
+      "label": "Absolute and relative changes · 2024",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-2024.csv"
+    },
+    {
+      "label": "Station and issue errors · 2024",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-2024.csv"
+    },
+    {
+      "label": "Sources and checksums · 2026",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Meter clock and availability · 2026",
+      "path": "tools/validation/bay_reaches_20261229/meter-support-2026.json"
+    },
+    {
+      "label": "Absolute and relative changes · 2026",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-2026.csv"
+    },
+    {
+      "label": "Station and issue errors · 2026",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-2026.csv"
+    },
+    {
+      "label": "Earlier years · frozen decision order",
+      "path": "tools/validation/bay_reaches_20261229/lunar-freeze.md"
+    },
+    {
+      "label": "Methods pinned before earlier years",
+      "path": "tools/validation/bay_reaches_20261229/lunar-freeze.sha256"
+    },
+    {
+      "label": "Earlier window collection",
+      "path": "tools/validation/bay_reaches_20261229/lunar_older.py"
+    },
+    {
+      "label": "Causal alternatives",
+      "path": "tools/validation/bay_reaches_20261229/lunar.py"
+    },
+    {
+      "label": "Detrending",
+      "path": "tools/validation/bay_reaches_20261229/freeport.py"
+    },
+    {
+      "label": "Individual RMS errors · 2024",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2024.csv"
+    },
+    {
+      "label": "Paired RMS errors · 2024",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2024-pair.csv"
+    },
+    {
+      "label": "Windows and prediction hashes · 2024",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2024.json"
+    },
+    {
+      "label": "Individual RMS errors · 2026",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2026.csv"
+    },
+    {
+      "label": "Paired RMS errors · 2026",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2026-pair.csv"
+    },
+    {
+      "label": "Windows and prediction hashes · 2026",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2026.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

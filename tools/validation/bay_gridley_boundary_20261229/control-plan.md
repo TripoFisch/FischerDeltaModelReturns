@@ -1,0 +1,11 @@
+# Does the existing one-day transition improve the agency forecast?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+How much of the Gridley error is already present in the supplied GRIC1 values, and what does Sturgeon add?
+
+Read production forecast functions without editing them. Apply the fixed 24-hour join to a single eligible provider issue, report its anchor, last measured value, day-one and later errors. Compare raw GRIC1, holding a recent measurement, holding the preceding 24-hour mean and the existing transition. Separate measurements known before the NOAA cycle from those available by a later 08 UTC launch. Preserve unsupported agency tails. Fixed cycles begin at 12 UTC the day before the 08 UTC launch. Analyze May 26, June 9, July 1 and August 3 in 2023 for development, then the same dates in 2024 and 2026. Add February 1, February 15, March 1 and March 15 of 2026 after locking, provided the archives are supported and outside any protected date. Preserve unsupported starts. For the initial six hours also retain event-triggered starts when the previously defined pulse threshold is crossed using only earlier measurements. Use all raw eligible hours, including unfavorable ones.
+
+Require smaller hourly RMSE and MAE than the fixed transition and holding steady on matched points. Show day 1, week 2, day 14, 90th-percentile absolute error, bias, availability and losses. Require no higher day-14 error or tail, no increase over 5% at an individual station or season, clock and instrument sensitivity and no new false or missed major changes. Separate gains from shared input, later observations and independent predictors.
+
+Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.

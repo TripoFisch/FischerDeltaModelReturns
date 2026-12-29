@@ -1,0 +1,189 @@
+{
+  "id": "delta-dutch-volume-20261229",
+  "title": "Can an unresolved connecting creek preserve measured storage without moving a levee?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The connecting creek can limit exchange to roughly half the volume suggested by the floodable area alone.",
+  "question": "The 20 m solver fails to connect nearly 70% of the low western tidal footprint. Can a compartment represent the connected part without inventing bathymetry?",
+  "method": [
+    "Use the mapped contact to identify the 2 m four-connected pixels in the masked west parcel, sweeping up to +2.6 m. For each connected cell record its actual surface and its first stage of connection. Compare storage based on the full connected curve, the continuous rise above first connection alone, and a single contact through a narrow connector in the already represented reach. Check static volume errors against all earlier grids. Avoid an unexplained sudden drainage term. If support exists test a passive semi-implicit reservoir on all six original stage histories for aperture widths constrained by erosion and the measured distance from contact to the first unmapped water. Contrast a friction-controlled connector with a free opening and a restricted high-water contact. Report tidal volume and timing, not a conductivity skill score."
+  ],
+  "measured": [
+    "Evaluate only geometry and continuity, on exactly the dated DWR survey and masks before interpreting station errors. Do not add a fine connected surface atop the coarse one. Horizontal uncertainty exceeds a pixel and unobserved beds remain unknown. Retain baseline if no supported width."
+  ],
+  "results": [
+    "Averaging exchange as a share of the static capacity estimate across six starts gives 49.5% for a 10 m opening, 53.6% for 16 m and 54.7% for 20 m. Raising the 10 m contact to 1.50 m reduces that mean to 5.9%.",
+    "The 10 m, low-contact example on August 19 exchanges 1.90 million m³ by the half-exchange convention. The static curve would exchange 4.47 million. The cumulative numerical volume discrepancy is below 0.001 m³ in that case."
+  ],
+  "limitations": [
+    "A static capacity and an independent dynamic reservoir are distinct idealizations. The comparison excludes temperature, salinity and marsh subsurface storage.",
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A connected cell can be wet for only part of the tide. A narrow opening has a limited time to fill a large area and then drain it.",
+  "prediction": "No available data constrain the unique inlet width or sill. The lag of the largest event is not a phase estimate across all tides.",
+  "decision": "Keep this compartment as an alternative diagnostic. Do not overlay it on the explicit grid or infer a conductivity improvement.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-dutch-volume-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Sources and procedures",
+      "path": "tools/validation/bay_reaches_20261229/slough-study.md"
+    },
+    {
+      "label": "Connectivity test",
+      "path": "tools/validation/bay_reaches_20261229/tide_gate.py"
+    },
+    {
+      "label": "Connected parcels",
+      "path": "tools/validation/bay_reaches_20261229/dutch-lidar-connected.json"
+    },
+    {
+      "label": "Path search",
+      "path": "tools/validation/bay_reaches_20261229/dutch_cut.py"
+    },
+    {
+      "label": "Mapped connections",
+      "path": "tools/validation/bay_reaches_20261229/dutch-access.json"
+    },
+    {
+      "label": "Parcel mask",
+      "path": "tools/validation/bay_reaches_20261229/dutch_storage.py"
+    },
+    {
+      "label": "State crop",
+      "path": "tools/validation/bay_reaches_20261229/dwr_parcel.py"
+    },
+    {
+      "label": "Elevation provenance",
+      "path": "tools/validation/bay_reaches_20261229/dutch-dwr-parcel.json"
+    },
+    {
+      "label": "Water levels",
+      "path": "tools/validation/bay_reaches_20261229/stage274.py"
+    },
+    {
+      "label": "Prism analysis",
+      "path": "tools/validation/bay_reaches_20261229/west_wet.py"
+    },
+    {
+      "label": "Opening tests",
+      "path": "tools/validation/bay_reaches_20261229/dutch-openings.csv"
+    },
+    {
+      "label": "Possible exchange",
+      "path": "tools/validation/bay_reaches_20261229/dutch-prism.csv"
+    },
+    {
+      "label": "Aerial locations",
+      "path": "tools/validation/bay_reaches_20261229/dutch-mouth.json"
+    },
+    {
+      "label": "Stage check · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-dutch-stage.json"
+    },
+    {
+      "label": "Stage check · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-dutch-stage.json"
+    },
+    {
+      "label": "Resolution experiment",
+      "path": "tools/validation/bay_reaches_20261229/west_grid.py"
+    },
+    {
+      "label": "Refined meshes",
+      "path": "tools/validation/bay_reaches_20261229/finer.py"
+    },
+    {
+      "label": "Mesh · grid",
+      "path": "tools/validation/bay_reaches_20261229/dutch-grid.csv"
+    },
+    {
+      "label": "Storage · grid",
+      "path": "tools/validation/bay_reaches_20261229/dutch-grid-curves.csv"
+    },
+    {
+      "label": "Mesh · fine",
+      "path": "tools/validation/bay_reaches_20261229/dutch-fine.csv"
+    },
+    {
+      "label": "Storage · fine",
+      "path": "tools/validation/bay_reaches_20261229/dutch-fine-curves.csv"
+    },
+    {
+      "label": "Mesh · shift",
+      "path": "tools/validation/bay_reaches_20261229/dutch-shift.csv"
+    },
+    {
+      "label": "Storage · shift",
+      "path": "tools/validation/bay_reaches_20261229/dutch-shift-curves.csv"
+    },
+    {
+      "label": "Mesh · phase",
+      "path": "tools/validation/bay_reaches_20261229/dutch-phase.csv"
+    },
+    {
+      "label": "Storage · phase",
+      "path": "tools/validation/bay_reaches_20261229/dutch-phase-curves.csv"
+    },
+    {
+      "label": "Conservative compartment",
+      "path": "tools/validation/bay_reaches_20261229/storage_curve.py"
+    },
+    {
+      "label": "Stage storage",
+      "path": "tools/validation/bay_reaches_20261229/capacity.csv"
+    },
+    {
+      "label": "Hydraulic response",
+      "path": "tools/validation/bay_reaches_20261229/capacity-check.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Sealed Gridley transfer design
+
+The study uses 2021 and 2022 to fit release timing. Four summer issues from 2023 determine the selected timing and release-only candidates. There is no 2023 Gridley forecast field at the chosen launches, even in the alternate group, so the two proposed agency-based selections remain missing. The other summers of 2024 and 2026 have already been examined and influenced additional candidate ideas. Treat all three summers as development. No 2025 dates are used.
+
+## Unopened Gridley panel
+
+Lock the scripts, plans, inputs, selections and development results with seal_gridley.py before acquiring the separate 2026 winter Gridley data. The 08 UTC launches are February 1 and 15 and March 1 and 15. The agency equivalents are 12 UTC the preceding day. The four forecast windows cover leads +1 through +336 after the application launch. The first measured target is 21 hours past the agency nominal time and the last is 356 hours past it. Include a separate through-336-hours comparison at agency time. No omitted or late issue may be replaced. A 14-day product label at application time does not mean 14 days from agency issue. This tests transfer to newly collected Gridley measurements and files, not that these months have never been used at any other station.
+
+## Scores that count
+
+Use raw measured discharge at the registered gauge in m³/s. Keep official deterministic QINE, ensemble mean, ensemble median and eventual carry separate. Use the agency nominal time minus one hour for provider-free comparison. Use the later 08 UTC launch minus one hour for application studies. Never call a correction using the agency hydrograph an independent competitor. Require both time fields by the cutoff, no future measurement, no substitution of the reservoir inflow point and no filling of observations. Keep a second 2-hour exclusion, civil-clock interpretation, data-quality screen and ±5% input and target scenarios.
+
+Keep raw point errors and absolute errors, bias, upper tail, event misses, false alarms, per-issue results and day-14 support. The 2023 release and dispersion selections are recorded before opening winter. The seven-day relaxation and six-hour gate are fixed fallback studies only. The separate two-day change transition and previous-day loss correction are the primary exploratory transitions. Do not replace these with post hoc alternatives. The nearest-twelve historical range is the primary analogue comparison. No claim of adequate uncertainty unless the middle 80% interval meets the coverage and interval-score rules and the event probability check. Keep the individual plan restrictions even when the average looks better.
+
+The 2024 Oroville volume discontinuity is known. The guarded storage experiment retains original readings, rejects the differenced proxy across either possible boundary, and uses gross capacity only as a diagnostic. No operating rule or flood classification is evaluated. No model, deployed code or scorecard change follows automatically from this panel.

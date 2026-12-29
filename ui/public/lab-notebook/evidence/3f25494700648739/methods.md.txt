@@ -1,0 +1,39 @@
+# Measurement and model guide
+
+## What came from the laboratory
+
+[Chen et al., Water Resources Research](https://doi.org/10.1029/2024WR039242) give a 0.8 m wide, 18 m long laboratory channel with a 0.5% grade and a gravel reach. The scanned bed and flow measurements cover the central 10 m. The [public dataset](https://doi.org/10.5281/zenodo.13980276) was deposited in 2024 under Apache 2.0. All measurements here are SI. No proprietary observation or simulation has been substituted for a measured flow.
+
+The paper reports 176 new laboratory measurements. The combined total in the text is 793. Adding its tabulated counts gives 732. The workbook contains 722 numeric records. We do not invent the missing observations or a one-to-one assignment.
+
+| Excel rows | Count | Treatment |
+|---|---:|---|
+| 2–176 | 175 | Match the flume width, hydraulic radius, discharge and depth. Each descending discharge run has one distinct full-bed relief. There are 44 setups and setup 11 contains three flows. |
+| 177–443 | 267 | No D84 column values. Excluded from this study, reserved for a separate vegetation analysis. |
+| 444–467 | 24 | Reported slope of 2–6%, radius and relief, without stated width or discharge. Separate velocity test. |
+| 468–634 | 167 | Missing slope. Only a sensitivity using a slope inferred from reported shear speed. |
+| 635–693 | 59 | Reported slope, radius and relief. Separate anonymous velocity test. |
+| 694–723 | 30 | No direct roughness measures. Excluded. |
+
+The first two arrangements are a small reference, the first eleven supply calibration, and 12–44 constitute the primary test. Ranks 12–20, 21–26 and 27–44 define blocks A, B and C. Paper names cannot be assigned from row order alone. The [identity amendment](identity-plan.md) superseded the initial named-family plan before scoring. Measured discharge and depth imply the reported velocity exactly at the published width. Speed and depth errors therefore do not give two independent validations. The initial fits and comparison code were [frozen](prior.json) before opening the held scores. The later effective-crest, transition, two-reference and transect studies are development work on the same measurements.
+
+## Definitions matter
+
+In the laboratory rows the workbook's submergence columns use hydraulic radius R, even where headings refer to depth. We verified R = width times depth divided by width plus twice depth. Rows 444–467 have a separate peculiarity. The dimensionless velocity agrees with velocity divided by the square root of 9.81 R S, where S is slope. But their shear-speed column agrees with the square root of 9.8 h S for rectangular depth h at 1.5 m width. Holding gravity at 9.81 failed the registered precision target. The second study recovered 9.8 and 1.5 m from the first twelve rows and matched the last twelve. This identifies a consistent convention. We leave source fields intact and do not infer the identity of those experiments.
+
+## What each calculation knows
+
+* Sturgeon's [wide_channel](../../../python/fdmr_plugins/river_routing/channel.py) gives the actual Manning and Chezy controls. The fixed n of 0.035 is a scenario. The two reference setups gave n = 0.05955 and C = 11.27. The first 11 gave n = 0.05787. These values were fitted on reported slopes and then kept fixed. We report both the independent bed grade and the workbook slope, which varies between runs and might contain outcome information.
+* In the velocity test the model knows measured depth, width, slope and the specified roughness. In the depth test it knows slope, bed geometry and prescribed discharge. The nonlinear inversion does not use the observed target depth. The registered wide and finite-width alternatives isolate the role of side walls. The 3D bed spread, denoted by sigma, is taken from the supplied full-bed column. The line spread comes from the separate 2D column. All roughness entries are treated as laboratory descriptors. Their availability from field imagery is unverified.
+* The variable-power models follow equations 7–12 in [Chen et al.](https://doi.org/10.1029/2024WR039242). If z = R/k, dimensionless speed is ab z divided by the square root of a² + b² z^(5/3). Multiply by the square root of gRS. The fixed grain variant takes k = D84 with a = 6.5 and b = 2.5. The line variant takes a = 5.5 and b = 1. The paper's bed comparison uses 5 and 1 and was developed on the wider compilation. It cannot count as independent validation. Our laboratory fit to the first 11 setups used 4.170 and 1.593. Published forms may also overlap historical source studies.
+* Three alternatives either add resistance proportional to protrusion divided by R, add its square, or remove effective flowing depth. Each uses one fitted coefficient. The protrusion estimate is the square root of positive variance in excess of the reference bed. See [the implementation](rp_physics.py) for the full equations. The independent capacity sweep checks positive, monotone discharge from 0.5 mm to 2 m on each bed. The largest relative round-trip error was below 2.1 × 10⁻¹⁵.
+* The one-point comparison sets a reference level at the lowest or highest observed flow of each setup. Manning implies depth proportional to flow to the power 0.6. At low relative submergence a variable-power speed approaches a depth exponent of 1.5 in a wide channel, giving a flow-to-depth exponent of 0.4. The reference is supplied to every candidate in this comparison. It cannot be used in the ungauged comparison.
+* A competing control predicts critical depth as the cube root of squared unit discharge divided by g. The required energy over the effective sill is 1.5 times critical depth. We infer sill elevation once at the reference and solve the upstream subcritical branch at the other discharges. It is an effective head offset, not a claim of a measured crest. An alternative omits velocity head in the change. A second alternative averages the full solution with Manning.
+* The two-level fits use the geometric mean of reference flows and depths. For a local exponent we divide their change in log depth by change in log discharge. The uncertainty-weighted estimate assumes independent depth noise of 2 mm, illustrative prior slope spread of 0.15 and mean of 0.5. We clip this estimate to 0.2–0.8. Opposite 2 mm shifts show when a thinly constrained curve can become physically unreasonable. The oracle result is an unattainable retrospective comparison that uses target error to identify a method.
+* The exploratory two-survey rule compares centerline and whole-bed variation at the reference. It weights a crest estimate near equality and a shallow law when the centerline looks smoother, retaining ordinary Manning for the remainder. It came from patterns in this archive. It cannot demonstrate transfer, and a 10% change to the line survey nearly erased the hard rule's gain at higher flow.
+
+## Limits and evidence
+
+No later Bay data entered these fits. A case with a known flow, a measured slope or an archived radius is not a forecast. Anonymous rows with neither width nor depth test only conditional velocity at a given R. The mixed set is distinct from the main laboratory. Repeated flows over the same setup are dependent, so the paired [resampling](resampling.json) uses whole setups. Its interval is descriptive. No claim of a field gauge's accuracy follows from the 2 mm perturbation.
+
+The detailed tables retain [fixed grade](predictions-grade.json), [reported slope](predictions-slope.json), [sensitivity](uncertainty.json), [transfer](transfer.json), [one-point fits](reference.json), [energy controls](sills.json), [two-point fits](powers.json), [transects](transects.json) and [cross-stream transfer](cross-stream.json). The measurement checks are in [schema](schema.json), [shear](shear.json) and [alternative constants](constants.json).

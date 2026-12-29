@@ -1,0 +1,112 @@
+{
+  "id": "gridley-boundary-clock-check-20261229",
+  "title": "Could a future reading change a forecast already made?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "Later observations did not change the cropped historical inputs.",
+  "question": "Are time guards applied before estimating the starting water state?",
+  "method": [
+    "For every source, keep raw measurements only when both time stamps precede the launch cutoff by one hour or more. Preserve nominal-hour and later launch views. Pass only the cropped arrays to prediction functions. Verify that changing all future readings fails to change historical inputs. Repeat the later application with 2-hour omission and civil-clock parsing. Preserve issue labels and forbid future GRL, THA, FSB, ORO or provider updates."
+  ],
+  "measured": [
+    "The input arrays must end at or before the declared cutoff. No future observation may enter any estimate, including data quality flags used to reject predictors. Treat absent archival evidence of availability as a limitation."
+  ],
+  "results": [
+    "The reconstruction requires both recorded times before a strict cutoff. We retained separate application, earlier nominal and extra-hour exclusions.",
+    "Changing future observations in the cutoff checks preserved historical values. Winter used all four originally selected launches after the development lock."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "An archive can still incorporate a later revision. Neither timestamp is a guaranteed public arrival log.",
+  "prediction": "This check prevents direct use of subsequent measurements through this input window. It does not certify live availability.",
+  "decision": "Keep the cutoff tests and preserve original source timestamps.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/clock-check-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_history.py",
+      "label": "gridley_history.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_data.py",
+      "label": "gridley_data.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/history-2023.json",
+      "label": "history-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/history-2024.json",
+      "label": "history-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/history-2026.json",
+      "label": "history-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/history-winter.json",
+      "label": "history-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

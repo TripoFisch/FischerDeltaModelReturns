@@ -1,0 +1,113 @@
+{
+  "id": "freeport-flow-listener-20261229",
+  "title": "Can the model switch tidal movement on only where an instrument sees it?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Suppressing a tidal pattern when earlier cycles disagree is too blunt to improve both years.",
+  "question": "Verona and Freeport had very different skill. A gauge with little tidal velocity may be best left alone. Can a causal prior-window check identify the difference without using any verification readings?",
+  "method": [
+    "Use two independent 21-day fits immediately before launch. Require positive phase agreement (positive vector dot product) and gain over a 25-hour mean in predicting tide anomalies on the last 14 pre-issue days from the older fit. Apply the four-component fit only then. Alternate reliability weights are a bounded amplitude correlation and the minimum amplitude ratio across the two fits. Test across both years without selecting thresholds from scores."
+  ],
+  "measured": [
+    "Require 80% of a full 14 days per site and ≥90% of 21-day fit readings with no gaps longer than 12 h. Show exception counts. Score raw RMSE and bias by station and start, day 14, both weeks and the full window. Compare against persistence, a 25-hour level alone and available paired solver or issued references with exact support. Require lower mean and median, no individual weekly loss over 5% against the reference and gains in both periods before follow-up. Check 15-minute clock offsets, ±3% observation scale, and the original USGS quality flags. A gauge-output win cannot establish a change to hydraulic transport."
+  ],
+  "results": [
+    "On 43 earlier comparisons, the all-or-nothing check changes 200.63 to 200.69 m³/s. A continuous agreement weight gives 200.03 and improves 31 comparisons. In 2026 the continuous rule changes 211.96 to 212.21 and improves only 31 of 72.",
+    "Weighting by the ratio of the two amplitudes creates three full-window losses above 5% in 2024 and six in 2026. The continuous phase agreement alternative stays inside the weekly limit but misses the average error test."
+  ],
+  "limitations": [
+    "The indicator uses only earlier anomalies. The comparison does not classify an instrument as healthy or faulty.",
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Amplitude changes can be a real response to river and spring-neap conditions. A changing signal is not evidence of a failed gauge.",
+  "prediction": "The selective rules need longer histories than the plain 21-day fit, so only common starts count.",
+  "decision": "Reject a general amplitude switch. Keep the ordinary four-component solution as the control.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-flow-listener-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Methods and scope",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "Discharge collection",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "Frozen receipts",
+      "path": "tools/validation/bay_reaches_20261229/flow-frozen.sha256"
+    },
+    {
+      "label": "Checks and predictions",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "Matched aggregation",
+      "path": "tools/validation/bay_reaches_20261229/meter_pair.py"
+    },
+    {
+      "label": "Sources and checksums · 2024",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2024.json"
+    },
+    {
+      "label": "Meter clock and availability · 2024",
+      "path": "tools/validation/bay_reaches_20261229/meter-support-2024.json"
+    },
+    {
+      "label": "Absolute and relative changes · 2024",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-2024.csv"
+    },
+    {
+      "label": "Station and issue errors · 2024",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-2024.csv"
+    },
+    {
+      "label": "Sources and checksums · 2026",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Meter clock and availability · 2026",
+      "path": "tools/validation/bay_reaches_20261229/meter-support-2026.json"
+    },
+    {
+      "label": "Absolute and relative changes · 2026",
+      "path": "tools/validation/bay_reaches_20261229/meter-comparison-2026.csv"
+    },
+    {
+      "label": "Station and issue errors · 2026",
+      "path": "tools/validation/bay_reaches_20261229/meter-score-2026.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

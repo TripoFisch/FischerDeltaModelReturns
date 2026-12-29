@@ -1,0 +1,108 @@
+{
+  "id": "gridley-boundary-instrument-20261229",
+  "title": "How much ensemble undercoverage could a measurement tolerance explain?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "Gauge uncertainty could explain some close misses but cannot close the full ensemble gap.",
+  "question": "The raw daily ranges missed all complete summer days. Is the gap larger than reporting precision and modest gauge error?",
+  "method": [
+    "Retain the 24-hour-complete day requirement and the original unrounded interval hits. Separately compare central 80% and full range overlap with half a cubic foot per second, plus or minus 2%, 5% and 10% of each measured daily mean. These are sensitivity cases, not confidence bounds. Compare station flags, missing hourly support, zero-range counts and daily errors. Repeat the sealed transfer."
+  ],
+  "measured": [
+    "A tolerance overlap is not a hit. Keep absences, errors in physical units and all raw scores. Do not infer instrument reliability from the model residual."
+  ],
+  "results": [
+    "Allowing overlap with a hypothetical 5% tolerance increased summer central-range hits from zero to 54 of 93 days.",
+    "Winter increased from 2 to 15 of 52. Even a 10% tolerance reached just 18 winter days."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "These percentages are observation-error scenarios. No independent calibration demonstrates a 5% or 10% sensor error.",
+  "prediction": "Tolerance overlap does not equal empirical forecast coverage, and most winter days still missed.",
+  "decision": "Retain measured scores and show sensitivities separately. Seek instrument and rating uncertainty metadata.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/instrument-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_analogues.py",
+      "label": "gridley_analogues.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/analogues-2024.json",
+      "label": "analogues-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/analogues-2026.json",
+      "label": "analogues-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/analogues-winter.json",
+      "label": "analogues-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gauge-winter.json",
+      "label": "gauge-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

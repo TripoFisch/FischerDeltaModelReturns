@@ -1,0 +1,162 @@
+{
+  "id": "delta-dutch-agency-20261229",
+  "title": "Do recent field listings change the Dutch Slough sample point?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A newer Reclamation listing shifts the projected DSJ point upstream. Interpolating to that position leaves a substantial error.",
+  "question": "Reclamation publishes a different position for DSJ than the older DWR listing. USGS also links those station identifiers in a bed survey.",
+  "method": [
+    "Project the Reclamation listing to 274 and compare actual distance, location along reach, modeled velocity and sample bias to the agency and existing projections. Preserve exact flow and EC time labels and report end-point interpolation separately from a model observation. Do not choose by minimum error. Treat the field records as potentially shared."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "The projection puts the point at 55.95% along 274, about 316 m up the modeled line from the current sample and 79 m off its axis.",
+    "Using neighboring profile samples gives mean RMS errors of 192.68 µS/cm and 58.03 m³/s for conductivity and native discharge. Interpolating the two endpoints instead gives 187.82 and 58.45. Their corresponding controls are 199.80 and 58.94.",
+    "For the flow reconstructed from both faces the projected Reclamation result is 58.90 m³/s versus 59.76 at the original sample."
+  ],
+  "limitations": [
+    "No local point velocity was reconstructed from discharge. The archived hydraulic profile lacks that cross-sectional information. These are interpolated estimates, not a separate solver run.",
+    "Evidence identified in a targeted literature survey before registration. Test settings remain independent of any laboratory or field score. External inputs stay in private study scratch. Preserve existing regional and protected comparisons."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The station listing justifies a sensitivity test. There is insufficient evidence that it locates a submerged sensor or selects the correct velocity profile.",
+  "prediction": "An apparent conductivity improvement depends partly on the interpolation operator.",
+  "decision": "Keep the original observations and sample position. Require a surveyed position and installation history before any migration.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-dutch-agency-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Sources and procedures",
+      "path": "tools/validation/bay_reaches_20261229/slough-study.md"
+    },
+    {
+      "label": "Flow and stage",
+      "path": "tools/validation/bay_reaches_20261229/stage274.py"
+    },
+    {
+      "label": "Conductivity and flow",
+      "path": "tools/validation/bay_reaches_20261229/profile274.py"
+    },
+    {
+      "label": "Observation analysis",
+      "path": "tools/validation/bay_reaches_20261229/dsj_receipt.py"
+    },
+    {
+      "label": "Meter checks",
+      "path": "tools/validation/bay_reaches_20261229/slough-meter.json"
+    },
+    {
+      "label": "Observation locations",
+      "path": "tools/validation/bay_reaches_20261229/slough-sample.csv"
+    },
+    {
+      "label": "Alternatives",
+      "path": "tools/validation/bay_reaches_20261229/slough-late.csv"
+    },
+    {
+      "label": "Sign of discharge",
+      "path": "tools/validation/bay_reaches_20261229/slough-direction.csv"
+    },
+    {
+      "label": "Projected locations",
+      "path": "tools/validation/bay_reaches_20261229/dutch-paths.json"
+    },
+    {
+      "label": "Original discharge",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Hydraulics · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-dutch-prof.json"
+    },
+    {
+      "label": "Reclamation projection",
+      "path": "tools/validation/bay_reaches_20261229/agency274.py"
+    },
+    {
+      "label": "Distance and weights",
+      "path": "tools/validation/bay_reaches_20261229/dsj-agency.json"
+    },
+    {
+      "label": "Station results",
+      "path": "tools/validation/bay_reaches_20261229/dsj-agency.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

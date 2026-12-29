@@ -1,0 +1,346 @@
+{
+ "base": {
+  "phase": 22.33491666277156,
+  "flow": 78.52102620657735,
+  "worst_salt_ppm": 0.044597098214133796,
+  "worst_continuity_ppm": 0.47780019915604516,
+  "detail": {
+   "river_side": {
+    "phase_error_min": 19.578787425882457,
+    "raw_level_rmse_ft": 0.4208789237336819,
+    "demeaned_rmse_ft": 0.38468817115394177,
+    "head_rmse_ft": 0.4901677479053988,
+    "head_demeaned_rmse_ft": 0.33397585364303045
+   },
+   "marsh_side": {
+    "phase_error_min": 22.040698946148325,
+    "raw_level_rmse_ft": 0.48227968456774795,
+    "demeaned_rmse_ft": 0.44733639181983625,
+    "head_rmse_ft": 0.487418200424561,
+    "head_demeaned_rmse_ft": 0.3756475957120989
+   },
+   "NSL": {
+    "phase_error_min": 22.629134379394788,
+    "raw_level_rmse_ft": 0.5588603725638281,
+    "demeaned_rmse_ft": 0.47797148185736366,
+    "head_rmse_ft": 0.47068636605449915,
+    "head_demeaned_rmse_ft": 0.41631265153763114
+   }
+  }
+ },
+ "bend": {
+  "phase": 21.021880380541635,
+  "flow": 72.14960301109866,
+  "worst_salt_ppm": 0.02519649704108096,
+  "worst_continuity_ppm": 0.4779384027860784,
+  "detail": {
+   "river_side": {
+    "phase_error_min": 19.11969315408916,
+    "raw_level_rmse_ft": 0.4174839538235274,
+    "demeaned_rmse_ft": 0.38111808521985907,
+    "head_rmse_ft": 0.48737677204660246,
+    "head_demeaned_rmse_ft": 0.33094399361325105
+   },
+   "marsh_side": {
+    "phase_error_min": 20.915636400040597,
+    "raw_level_rmse_ft": 0.4659620113186668,
+    "demeaned_rmse_ft": 0.4302577368431668,
+    "head_rmse_ft": 0.47325705932670825,
+    "head_demeaned_rmse_ft": 0.35985258410750975
+   },
+   "NSL": {
+    "phase_error_min": 21.12812436104267,
+    "raw_level_rmse_ft": 0.5426728126417203,
+    "demeaned_rmse_ft": 0.4600377846577806,
+    "head_rmse_ft": 0.45570901440668127,
+    "head_demeaned_rmse_ft": 0.39970800330210277
+   }
+  },
+  "both_wins": 6,
+  "pressure_ok": true,
+  "network_ec": 427.60808966683595,
+  "marsh_ec": 1331.302895785336,
+  "conditional_checks": {
+   "salt": false,
+   "regional_hydraulics": true,
+   "marsh": true,
+   "regional": true,
+   "local_flow": true,
+   "competitor": true,
+   "passed": false
+  },
+  "broad_clear": false,
+  "gross_marsh_m3": 430863318.6510075,
+  "gross_river_m3": 229309591.06676114
+ },
+ "rim": {
+  "phase": 16.808998764262686,
+  "flow": 68.27706154550135,
+  "worst_salt_ppm": 0.06245191197624603,
+  "worst_continuity_ppm": 0.47790151398804404,
+  "detail": {
+   "river_side": {
+    "phase_error_min": 18.670326648079524,
+    "raw_level_rmse_ft": 0.4095652354895973,
+    "demeaned_rmse_ft": 0.37277321313697276,
+    "head_rmse_ft": 0.48284123595661593,
+    "head_demeaned_rmse_ft": 0.32401374473391087
+   },
+   "marsh_side": {
+    "phase_error_min": 16.807778640208074,
+    "raw_level_rmse_ft": 0.4347205840914869,
+    "demeaned_rmse_ft": 0.3976752875875049,
+    "head_rmse_ft": 0.44740084343312964,
+    "head_demeaned_rmse_ft": 0.3261779783930137
+   },
+   "NSL": {
+    "phase_error_min": 16.810218888317294,
+    "raw_level_rmse_ft": 0.5105595863221305,
+    "demeaned_rmse_ft": 0.42390807345792253,
+    "head_rmse_ft": 0.4230279307870388,
+    "head_demeaned_rmse_ft": 0.364151013341969
+   }
+  },
+  "both_wins": 6,
+  "ever_wet": [
+   393,
+   390,
+   392,
+   393,
+   393,
+   393
+  ],
+  "max_residual_ppm": 0.088664313497083,
+  "ranges_m3": [
+   [
+    369685.6519177407,
+    2507268.749858856
+   ],
+   [
+    369202.3185310364,
+    2359118.7438087463
+   ],
+   [
+    378648.30487060547,
+    2453454.1918563843
+   ],
+   [
+    379040.648347456,
+    2696604.8944091797
+   ],
+   [
+    376535.8432190418,
+    2696604.8764038086
+   ],
+   [
+    9852.252106666565,
+    3135891.146484375
+   ]
+  ],
+  "pressure_ok": true,
+  "network_ec": 426.127485599643,
+  "marsh_ec": 1290.880774843283,
+  "conditional_checks": {
+   "salt": false,
+   "regional_hydraulics": true,
+   "marsh": true,
+   "regional": true,
+   "local_flow": true,
+   "competitor": false,
+   "passed": false
+  },
+  "broad_clear": false,
+  "gross_marsh_m3": 462835391.0662426,
+  "gross_river_m3": 240024911.33252266
+ },
+ "spread": {
+  "phase": 21.159831452991533,
+  "flow": 73.02708564150795,
+  "worst_salt_ppm": 0.09003210949899282,
+  "worst_continuity_ppm": 0.47779255221670064,
+  "detail": {
+   "river_side": {
+    "phase_error_min": 19.17850621469701,
+    "raw_level_rmse_ft": 0.4177783639223593,
+    "demeaned_rmse_ft": 0.3814452462175166,
+    "head_rmse_ft": 0.487764112843785,
+    "head_demeaned_rmse_ft": 0.33112369073356407
+   },
+   "marsh_side": {
+    "phase_error_min": 21.01707779380244,
+    "raw_level_rmse_ft": 0.4678199908962058,
+    "demeaned_rmse_ft": 0.43216025349431647,
+    "head_rmse_ft": 0.47503348757741093,
+    "head_demeaned_rmse_ft": 0.36153302435598844
+   },
+   "NSL": {
+    "phase_error_min": 21.302585112180623,
+    "raw_level_rmse_ft": 0.5445430998896331,
+    "demeaned_rmse_ft": 0.4621195025264771,
+    "head_rmse_ft": 0.45746285005112913,
+    "head_demeaned_rmse_ft": 0.4016502709552466
+   }
+  },
+  "both_wins": 6,
+  "pressure_ok": true,
+  "network_ec": 428.5714630120968,
+  "marsh_ec": 1342.035210863883,
+  "conditional_checks": {
+   "salt": false,
+   "regional_hydraulics": true,
+   "marsh": true,
+   "regional": true,
+   "local_flow": true,
+   "competitor": true,
+   "passed": false
+  },
+  "broad_clear": false,
+  "gross_marsh_m3": 437726966.9661521,
+  "gross_river_m3": 232001668.0992337
+ },
+ "sharp": {
+  "phase": 21.89506723594168,
+  "flow": 75.36171379351534,
+  "worst_salt_ppm": 0.040194238225463766,
+  "worst_continuity_ppm": 0.4748249593227831,
+  "detail": {
+   "river_side": {
+    "phase_error_min": 19.478324330379525,
+    "raw_level_rmse_ft": 0.4206378785070985,
+    "demeaned_rmse_ft": 0.38471023755899414,
+    "head_rmse_ft": 0.4891593130465209,
+    "head_demeaned_rmse_ft": 0.3347792459960363
+   },
+   "marsh_side": {
+    "phase_error_min": 21.70568066598587,
+    "raw_level_rmse_ft": 0.4755204540021792,
+    "demeaned_rmse_ft": 0.4401540854342804,
+    "head_rmse_ft": 0.48056102631014097,
+    "head_demeaned_rmse_ft": 0.36939769553638113
+   },
+   "NSL": {
+    "phase_error_min": 22.084453805897486,
+    "raw_level_rmse_ft": 0.5523986804455335,
+    "demeaned_rmse_ft": 0.47067879199648405,
+    "head_rmse_ft": 0.46447504325984285,
+    "head_demeaned_rmse_ft": 0.4096700548078034
+   }
+  },
+  "both_wins": 6,
+  "pressure_ok": true,
+  "network_ec": 430.86737180450547,
+  "marsh_ec": 1368.5266232372187,
+  "conditional_checks": {
+   "salt": false,
+   "regional_hydraulics": true,
+   "marsh": true,
+   "regional": true,
+   "local_flow": true,
+   "competitor": true,
+   "passed": false
+  },
+  "broad_clear": false,
+  "gross_marsh_m3": 450803192.6916305,
+  "gross_river_m3": 237322315.19834474
+ },
+ "spatial": {
+  "phase": 21.20512093103547,
+  "flow": 73.14559797118893,
+  "worst_salt_ppm": 0.059135555962504076,
+  "worst_continuity_ppm": 0.4736955817163437,
+  "detail": {
+   "river_side": {
+    "phase_error_min": 19.19174713616172,
+    "raw_level_rmse_ft": 0.4179165422470008,
+    "demeaned_rmse_ft": 0.38160161347296456,
+    "head_rmse_ft": 0.4878189356759893,
+    "head_demeaned_rmse_ft": 0.33128192918067273
+   },
+   "marsh_side": {
+    "phase_error_min": 21.06031863235821,
+    "raw_level_rmse_ft": 0.4683076371386116,
+    "demeaned_rmse_ft": 0.43267478787323316,
+    "head_rmse_ft": 0.47542677968277375,
+    "head_demeaned_rmse_ft": 0.3620454412340129
+   },
+   "NSL": {
+    "phase_error_min": 21.349923229712726,
+    "raw_level_rmse_ft": 0.5450221732991684,
+    "demeaned_rmse_ft": 0.4626546706134845,
+    "head_rmse_ft": 0.45791266117058077,
+    "head_demeaned_rmse_ft": 0.4021509664456322
+   }
+  },
+  "both_wins": 6,
+  "pressure_ok": true,
+  "network_ec": 428.69630536086987,
+  "marsh_ec": 1343.458613212167,
+  "conditional_checks": {
+   "salt": false,
+   "regional_hydraulics": true,
+   "marsh": true,
+   "regional": true,
+   "local_flow": true,
+   "competitor": true,
+   "passed": false
+  },
+  "broad_clear": false,
+  "gross_marsh_m3": 438299952.8760541,
+  "gross_river_m3": 232256844.13572437
+ },
+ "steep": {
+  "phase": 21.9185609863432,
+  "flow": 75.76620405602259,
+  "worst_salt_ppm": 0.03518095134926605,
+  "worst_continuity_ppm": 0.47361527731627184,
+  "detail": {
+   "river_side": {
+    "phase_error_min": 19.48020329131135,
+    "raw_level_rmse_ft": 0.4205319153787291,
+    "demeaned_rmse_ft": 0.38454962288217126,
+    "head_rmse_ft": 0.4892214893364583,
+    "head_demeaned_rmse_ft": 0.3345050462552354
+   },
+   "marsh_side": {
+    "phase_error_min": 21.716314452584257,
+    "raw_level_rmse_ft": 0.47610615752640784,
+    "demeaned_rmse_ft": 0.4407956939056596,
+    "head_rmse_ft": 0.48136179605340246,
+    "head_demeaned_rmse_ft": 0.3698859064703117
+   },
+   "NSL": {
+    "phase_error_min": 22.120807520102144,
+    "raw_level_rmse_ft": 0.5529038290621083,
+    "demeaned_rmse_ft": 0.47123420870273197,
+    "head_rmse_ft": 0.4649631861082935,
+    "head_demeaned_rmse_ft": 0.4101597765696265
+   }
+  },
+  "both_wins": 6,
+  "pressure_ok": true,
+  "network_ec": 431.2681989121495,
+  "marsh_ec": 1372.4855626542153,
+  "conditional_checks": {
+   "salt": false,
+   "regional_hydraulics": true,
+   "marsh": true,
+   "regional": true,
+   "local_flow": true,
+   "competitor": true,
+   "passed": false
+  },
+  "broad_clear": false,
+  "gross_marsh_m3": 454156387.77687943,
+  "gross_river_m3": 238589444.06585768
+ },
+ "decision": {
+  "spread": {
+   "sensitivity": "spatial",
+   "met_both": false
+  },
+  "sharp": {
+   "sensitivity": "steep",
+   "met_both": false
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "delta-dutch-condition-20261229",
+  "title": "Why did the narrow new opening increase late Dutch Slough error?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "More exchange through the new cut makes Dutch Slough too fresh during the last four days of the November 19 trial.",
+  "question": "Can a common source, the tidal phase, or a measurement outage explain the November loss?",
+  "method": [
+    "Use the six prior cases, control and positive minimum and median transfers only. Separate 25-hour mean and anomaly contributions, examine the signed model-minus-observation error at DSJ, near stations and the late period with and without recovered observations. Relate phase and direction to the 274 flow and terminal traces where available. Do not change time labels or discard single anomalies from the primary score. Keep sensor hypotheses conditional on measured evidence."
+  ],
+  "measured": [
+    "Attribution only. Do not remove any gauge, choose a coefficient or declare a station bad using its residual. Recheck independent verification masks and inspect support."
+  ],
+  "results": [
+    "At 346 observations the original bias was −112.3 µS/cm and RMS error was 145.2. A narrow cut changed them to −122.7 and 154.0. The wider case reached −140.7 and 169.7.",
+    "On 365 observations including recovered readings the three errors are 148.0, 157.0 and 173.0 µS/cm. The original conclusion holds.",
+    "Of the 2,637 additional units of mean squared error for the narrow cut on the first screen, 2,458 come from successive 25-hour means. This is roughly 93%."
+  ],
+  "limitations": [
+    "The 25-hour averages separate sustained and faster errors algebraically. They do not isolate a particular constituent or measure discharge through the new opening.",
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The extra error comes mostly from the amount of salt remaining through a tidal day. A missed oscillation or a single gap is a weak explanation.",
+  "prediction": "Adding the recovered observations worsens all three scores without reversing their order.",
+  "decision": "Reject this late salt response as evidence for opening the cut. Trace the freshwater source and the local storage separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-dutch-condition-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Sources and procedures",
+      "path": "tools/validation/bay_reaches_20261229/slough-study.md"
+    },
+    {
+      "label": "Flow and stage",
+      "path": "tools/validation/bay_reaches_20261229/stage274.py"
+    },
+    {
+      "label": "Conductivity and flow",
+      "path": "tools/validation/bay_reaches_20261229/profile274.py"
+    },
+    {
+      "label": "Observation analysis",
+      "path": "tools/validation/bay_reaches_20261229/dsj_receipt.py"
+    },
+    {
+      "label": "Meter checks",
+      "path": "tools/validation/bay_reaches_20261229/slough-meter.json"
+    },
+    {
+      "label": "Observation locations",
+      "path": "tools/validation/bay_reaches_20261229/slough-sample.csv"
+    },
+    {
+      "label": "Alternatives",
+      "path": "tools/validation/bay_reaches_20261229/slough-late.csv"
+    },
+    {
+      "label": "Sign of discharge",
+      "path": "tools/validation/bay_reaches_20261229/slough-direction.csv"
+    },
+    {
+      "label": "Projected locations",
+      "path": "tools/validation/bay_reaches_20261229/dutch-paths.json"
+    },
+    {
+      "label": "Original discharge",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2026.json"
+    },
+    {
+      "label": "Hydraulics · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-dutch-prof.json"
+    },
+    {
+      "label": "Hydraulics · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-dutch-stage.json"
+    },
+    {
+      "label": "Profiles · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-dutch-prof.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

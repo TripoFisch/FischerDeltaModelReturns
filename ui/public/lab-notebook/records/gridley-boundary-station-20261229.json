@@ -1,0 +1,120 @@
+{
+  "id": "gridley-boundary-station-20261229",
+  "title": "Is the downstream instrument consistent with the upstream release?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "Large Gridley flow changes generally had corroborating stage and upstream signals.",
+  "question": "How often do Gridley stage, lower-river flow and Thermalito release agree on abrupt discharge changes?",
+  "method": [
+    "Use archived CDEC GRL discharge and stage, THA release and FSB discharge. Check sensor identifiers, units, exact timestamps, missing and revised observations, repeated values, flags and quarter-hour versus whole-hour alignment. Search for drop-and-recovery sequences, allowing a one-hour offset. Retain all valid measurements in primary scores. Show screened results separately and never substitute the upstream release as truth."
+  ],
+  "measured": [
+    "Use independent quantities as diagnostics. A shared gauge, a correlated release and a second date field do not give independent proof of a bad reading."
+  ],
+  "results": [
+    "All 18 summer 2024, one summer 2026 and 14 winter threshold changes had a stage response in the same direction within an hour. The 2023 summer had no changes this large.",
+    "Thirteen of 14 winter changes also had a matching upstream release signal. Summer 2026 still lacks two starting flow readings at the release triggers."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Stage and discharge may share a rating or instrument. Agreement is useful but cannot certify gauge precision.",
+  "prediction": "The primary comparison keeps available flow readings. It does not silently repair a mismatch.",
+  "decision": "Keep the raw series and an explicit mask. Obtain independent field checks for the missing periods.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/station-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_data.py",
+      "label": "gridley_data.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_quality.py",
+      "label": "gridley_quality.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gauge-2026.json",
+      "label": "gauge-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gauge-winter.json",
+      "label": "gauge-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/signal-2023.json",
+      "label": "signal-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/signal-2024.json",
+      "label": "signal-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/signal-2026.json",
+      "label": "signal-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/signal-winter.json",
+      "label": "signal-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

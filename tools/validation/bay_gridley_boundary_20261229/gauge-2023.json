@@ -1,0 +1,222 @@
+{
+ "first": 1684483200,
+ "last": 1692431100,
+ "standard": {
+  "THA85": {
+   "n": 2209,
+   "obs_minus_time_s_0": 2209,
+   "flag_empty": 2209,
+   "invalid": 8,
+   "duplicate": 1,
+   "valid": 2200,
+   "full_hours": 2200,
+   "flagged": 0
+  },
+  "GRL20": {
+   "n": 8833,
+   "obs_minus_time_s_0": 8833,
+   "flag_empty": 8833,
+   "invalid": 56,
+   "duplicate": 1,
+   "valid": 8776,
+   "full_hours": 2194,
+   "flagged": 0
+  },
+  "GRL1": {
+   "n": 8834,
+   "obs_minus_time_s_0": 8834,
+   "flag_empty": 8834,
+   "invalid": 56,
+   "duplicate": 2,
+   "valid": 8776,
+   "full_hours": 2194,
+   "flagged": 0
+  },
+  "FSB20": {
+   "n": 8834,
+   "obs_minus_time_s_0": 8834,
+   "flag_empty": 8834,
+   "invalid": 24,
+   "duplicate": 2,
+   "valid": 8808,
+   "full_hours": 2202,
+   "flagged": 0
+  },
+  "ORO15": {
+   "n": 2209,
+   "obs_minus_time_s_0": 2209,
+   "flag_empty": 2209,
+   "invalid": 11,
+   "duplicate": 1,
+   "valid": 2197,
+   "full_hours": 2197,
+   "flagged": 0
+  }
+ },
+ "civil": {
+  "THA85": {
+   "n": 2209,
+   "obs_minus_time_s_0": 2209,
+   "flag_empty": 2209,
+   "invalid": 8,
+   "duplicate": 1,
+   "valid": 2200,
+   "full_hours": 2200,
+   "flagged": 0
+  },
+  "GRL20": {
+   "n": 8833,
+   "obs_minus_time_s_0": 8833,
+   "flag_empty": 8833,
+   "invalid": 56,
+   "duplicate": 1,
+   "valid": 8776,
+   "full_hours": 2194,
+   "flagged": 0
+  },
+  "GRL1": {
+   "n": 8834,
+   "obs_minus_time_s_0": 8834,
+   "flag_empty": 8834,
+   "invalid": 56,
+   "duplicate": 2,
+   "valid": 8776,
+   "full_hours": 2194,
+   "flagged": 0
+  },
+  "FSB20": {
+   "n": 8834,
+   "obs_minus_time_s_0": 8834,
+   "flag_empty": 8834,
+   "invalid": 24,
+   "duplicate": 2,
+   "valid": 8808,
+   "full_hours": 2202,
+   "flagged": 0
+  },
+  "ORO15": {
+   "n": 2209,
+   "obs_minus_time_s_0": 2209,
+   "flag_empty": 2209,
+   "invalid": 11,
+   "duplicate": 1,
+   "valid": 2197,
+   "full_hours": 2197,
+   "flagged": 0
+  }
+ },
+ "differences": {
+  "extreme_drop_recovery": [],
+  "flow_stage_corr": {
+   "n": 2194,
+   "r": 0.9898892727828826
+  },
+  "changes": {
+   "n": 2182,
+   "r": 0.9750340510728498
+  },
+  "same_flow": 720,
+  "same_level": 720,
+  "hour_to_following_quarters": {
+   "n": 2183,
+   "r": 0.9999537853527324,
+   "rmse": 0.7746078192186016
+  },
+  "release_lags_h_2_3_4": [
+   {
+    "n": 2184,
+    "r": 0.9569112736402108,
+    "rmse": 23.87098654757647
+   },
+   {
+    "n": 2183,
+    "r": 0.9569666809944939,
+    "rmse": 23.82862102933972
+   },
+   {
+    "n": 2182,
+    "r": 0.9566899206804884,
+    "rmse": 23.871851841733008
+   }
+  ],
+  "lower_lags_h_6_12_18_24": [
+   {
+    "n": 2183,
+    "r": 0.87049776472838,
+    "rmse": 131.7157782664964
+   },
+   {
+    "n": 2177,
+    "r": 0.8744813191779954,
+    "rmse": 129.64945466340822
+   },
+   {
+    "n": 2171,
+    "r": 0.8752053437369568,
+    "rmse": 127.79213668589964
+   },
+   {
+    "n": 2165,
+    "r": 0.874200119702347,
+    "rmse": 126.07657238301053
+   }
+  ]
+ },
+ "civil_differences": {
+  "extreme_drop_recovery": [],
+  "flow_stage_corr": {
+   "n": 2194,
+   "r": 0.9899235970975221
+  },
+  "changes": {
+   "n": 2182,
+   "r": 0.9750340510728498
+  },
+  "same_flow": 720,
+  "same_level": 720,
+  "hour_to_following_quarters": {
+   "n": 2183,
+   "r": 0.9999535922853965,
+   "rmse": 0.7739768869915609
+  },
+  "release_lags_h_2_3_4": [
+   {
+    "n": 2184,
+    "r": 0.9566847618307658,
+    "rmse": 23.870997621440065
+   },
+   {
+    "n": 2183,
+    "r": 0.9567393813821207,
+    "rmse": 23.828647388586752
+   },
+   {
+    "n": 2182,
+    "r": 0.9564599676232175,
+    "rmse": 23.871876572035255
+   }
+  ],
+  "lower_lags_h_6_12_18_24": [
+   {
+    "n": 2182,
+    "r": 0.8699953033310693,
+    "rmse": 131.64562854013403
+   },
+   {
+    "n": 2177,
+    "r": 0.8739875594439908,
+    "rmse": 129.55131836384476
+   },
+   {
+    "n": 2171,
+    "r": 0.8746885965841203,
+    "rmse": 127.68859289283657
+   },
+   {
+    "n": 2165,
+    "r": 0.8737062663701222,
+    "rmse": 125.98526324950831
+   }
+  ]
+ }
+}

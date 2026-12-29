@@ -1,0 +1,108 @@
+{
+  "id": "gridley-boundary-reservoir-20261229",
+  "title": "Does the revised Oroville volume alter an apparent water-budget error?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "A change in the official storage basis created a large apparent flow at Oroville.",
+  "question": "DWR changed the storage survey on July 1, 2024, a forecast launch date. How large is the recorded discontinuity compared with plausible inflow and release?",
+  "method": [
+    "Check CDEC ORO storage increments across the DWR transition. Bound by actual timestamps. Use 3,537,577 acre-feet before the transition, 3,424,753 afterwards, with the effective date based on the reported storage stamp. Check both clocks and both fixed conventions. Compare a storage-change rate diagnostic against issued ORDC1 reservoir inflow and THA release at matching timestamps. Split the clock ambiguity and any gap in storage. Do not treat gross capacity as available flood storage or correct a series by a constant difference."
+  ],
+  "measured": [
+    "Use DWR's June 2024 survey announcement and archived CDEC measurements. Distinguish topographic revision from release, measurement resolution and omitted withdrawals. No inferred operating rule from a diagnostic."
+  ],
+  "results": [
+    "A one-hour difference across the July 2024 survey transition removed 136.26 million m³ from the reported series, equivalent to −37,849 m³/s.",
+    "DWR replaced the reported gross capacity of 3,537,577 acre-feet with 3,424,753. The size of the capacity revision does not specify a correction at every water level."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The storage discontinuity is consistent with a measurement-basis change. It cannot be used as a measured physical release.",
+  "prediction": "The evidence identifies an invalid differencing interval, not a forecast improvement.",
+  "decision": "Keep both original readings and guard the inferred water balance across the survey change.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/reservoir-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_history.py",
+      "label": "gridley_history.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_storage.py",
+      "label": "gridley_storage.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/water-2024.json",
+      "label": "water-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/history-2024.json",
+      "label": "history-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/storage-2024.json",
+      "label": "storage-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

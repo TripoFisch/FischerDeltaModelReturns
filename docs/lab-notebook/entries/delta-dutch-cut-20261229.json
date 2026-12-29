@@ -1,0 +1,113 @@
+{
+  "id": "delta-dutch-cut-20261229",
+  "title": "Do the digital banks actually include the five 2021 breaches?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The 10 m water classification cannot establish the five openings reported for November 2021.",
+  "question": "None of the tightly cropped flood fills reached any separate wetland pixels. Is the cropped path excluding the water, or does the terrain or optical mask still seal a real opening?",
+  "method": [
+    "Trace unrestricted four- and eight-neighbor connected paths within the aerial crop, compare with a ten-meter denoise closing and the conservative first mask. Mark opening centerlines at the Gilbert entry, Marsh Creek and deep borrow pool from the high resolution 2022 image. Trace the minimum flood elevation to each interior area, plot registered mask and terrain at the openings and record which are unresolved. Include visibly dry land as a negative control and the Dutch Slough channel as an open-water control. Identify conflicts with source acquisition date, line buffers and widths."
+  ],
+  "measured": [
+    "A bridging filter and diagonal contact alone do not verify a connection. Require evidence independent of the 10 m grid and a comparison with named model water. Do not cut through a real berm, represent the same pond twice or interpret optical silence as dry land. Survey only."
+  ],
+  "results": [
+    "A seed on open Dutch Slough connects to the western river and the deep mouth but finds no connected area in the separate western, eastern or borrow masks in the strict positive-water test.",
+    "The aerial marks, neighbor rules and gap tests identify places to check against higher resolution elevation. They do not supply a sill depth."
+  ],
+  "limitations": [
+    "The public restoration description gives the number of breaches. A complete as-built survey and water-level history are missing.",
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A vegetation-covered path or narrow cut may be smaller than a pixel. A diagonal touch need not pass water.",
+  "prediction": "A failed path search cannot justify treating the restoration as sealed.",
+  "decision": "Do not erode a digital levee simply to obtain a connection. Check a newer elevation surface.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-dutch-cut-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Sources and procedures",
+      "path": "tools/validation/bay_reaches_20261229/slough-study.md"
+    },
+    {
+      "label": "Scene collection",
+      "path": "tools/validation/bay_reaches_20261229/satellite.py"
+    },
+    {
+      "label": "Crop acquisition",
+      "path": "tools/validation/bay_reaches_20261229/marsh_scenes.py"
+    },
+    {
+      "label": "Sentinel scenes",
+      "path": "tools/validation/bay_reaches_20261229/dutch-imagery.json"
+    },
+    {
+      "label": "Water masks",
+      "path": "tools/validation/bay_reaches_20261229/habitat.py"
+    },
+    {
+      "label": "Route test",
+      "path": "tools/validation/bay_reaches_20261229/dutch_map.py"
+    },
+    {
+      "label": "Routes and instruments",
+      "path": "tools/validation/bay_reaches_20261229/dutch-paths.json"
+    },
+    {
+      "label": "Aerial source",
+      "path": "tools/validation/bay_reaches_20261229/dutch_air.py"
+    },
+    {
+      "label": "Aerial receipt",
+      "path": "tools/validation/bay_reaches_20261229/dutch-aerial.json"
+    },
+    {
+      "label": "Parcel masks",
+      "path": "tools/validation/bay_reaches_20261229/dutch_storage.py"
+    },
+    {
+      "label": "Area accounting",
+      "path": "tools/validation/bay_reaches_20261229/dutch-storage.json"
+    },
+    {
+      "label": "Path search",
+      "path": "tools/validation/bay_reaches_20261229/dutch_cut.py"
+    },
+    {
+      "label": "Mapped connections",
+      "path": "tools/validation/bay_reaches_20261229/dutch-access.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

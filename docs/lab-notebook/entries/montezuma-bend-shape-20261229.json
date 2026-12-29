@@ -1,0 +1,129 @@
+{
+  "id": "montezuma-bend-shape-20261229",
+  "title": "Where does turning water lose momentum along a winding tidal channel?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Both gentler turns and a sharp-corner threshold improved water timing and flow on all six dates. Neither reached the earlier all-turn result, and both lost a day-14 comparison against holding the last reading.",
+  "results": [
+    "The unmodified timing error was 22.33 min and National Steel flow error 78.52 m³/s. Spreading the turns gave 21.16 min and 73.03 m³/s. Charging only sharp turns gave 21.90 min and 75.36 m³/s. The earlier full bend case reached 21.02 min and 72.15 m³/s.",
+    "Across 233 station starts, mean conductivity RMSE fell from 433.93 to 428.57 µS/cm for spread and 430.87 for sharp. The earlier full bend gave 427.61. Averaging four sampling origins gave 428.70 and 431.27. The wide improvement did not depend on the initial cut location.",
+    "Across the 21 matched DSM2 QUAL pairs, spread won 16 and sharp won 15, up from 14. Mean errors were 851.76 and 852.16 µS/cm versus 853.08 before and 859.41 for DSM2. The two offset averages won 16 and 14.",
+    "Every arm dropped from 113 to 112 wins against holding the last reading on day 14. The two spread variants also dropped from 96 to 95 of 231 over the whole window. Sharp raised the largest early error at Tom Paine Slough by 6.53%. The four-offset spread raised early error at Roaring River by 7.27%. Regional hydraulic checks passed."
+  ],
+  "physics": "Resistance in the twisting slough affects the tide reaching National Steel. Excluding gentle bends or smoothing their effect weakened this response. That does not settle the magnitude of the physical bend loss.",
+  "prediction": "These matched historical replays improved the average hydraulic and conductivity scores. All four failed a registered local or persistence safeguard.",
+  "decision": "Reject these variants for transfer. Retain the original full-turn control solely for separate registered combinations.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed all six trajectories for each of four turn calculations. All missed a salinity safeguard."
+    }
+  ],
+  "question": "Should consecutive turns share the cost of changing direction, or should only the sharpest segments contribute extra drag?",
+  "method": [
+    "Apply two alternative physical closures on the same mapped sloughs. Hold the cross-sections, boundary measurements, operating rules, restart and verification support constant. Require the result to hold when the centerline sampling origin changes."
+  ],
+  "measured": [
+    "Error in the relative tide, National Steel discharge, all-channel conductivity and individual stations and time bands. Use the previous DSM2, last-reading and river-flow safeguards."
+  ],
+  "limitations": [
+    "The width and curvature represent a simplified centerline. An empirical bend proxy cannot resolve flow separation, bank erosion or the complete cross-section. Historical failure dates are known."
+  ],
+  "reproduction": [
+    "Follow joint-guide.md. Calculate turning_costs.py and freeze the case inputs. Run combination_cases.py with spread, sharp, spatial and steep on every date. Run combination_scores.py turning."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/bend-shape-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Original curvature test",
+      "path": "tools/validation/bay_montezuma_20261229/marsh-delay-plan.md"
+    },
+    {
+      "label": "Baseline coefficients",
+      "path": "tools/validation/bay_montezuma_20261229/pressure-coefficients.json"
+    },
+    {
+      "label": "Original gate safeguards",
+      "path": "tools/validation/bay_montezuma_20261229/gate-replay-plan.md"
+    },
+    {
+      "label": "turning comparison",
+      "path": "tools/validation/bay_montezuma_20261229/turning-summary.json"
+    },
+    {
+      "label": "turning water verification",
+      "path": "tools/validation/bay_montezuma_20261229/turning-water.json"
+    },
+    {
+      "label": "turning regional safeguards",
+      "path": "tools/validation/bay_montezuma_20261229/turning-checks.json"
+    },
+    {
+      "label": "turning regional stations",
+      "path": "tools/validation/bay_montezuma_20261229/turning-regional.json"
+    },
+    {
+      "label": "turning matched DSM2",
+      "path": "tools/validation/bay_montezuma_20261229/turning-competitor.json"
+    },
+    {
+      "label": "Methods shared across trials",
+      "path": "tools/validation/bay_montezuma_20261229/joint-guide.md"
+    },
+    {
+      "label": "Fixed inputs before replay",
+      "path": "tools/validation/bay_montezuma_20261229/combination-inputs.json"
+    },
+    {
+      "label": "Four-offset angular calculation",
+      "path": "tools/validation/bay_montezuma_20261229/turning_costs.py"
+    },
+    {
+      "label": "All loss alternatives",
+      "path": "tools/validation/bay_montezuma_20261229/turning-costs.json"
+    },
+    {
+      "label": "Build controls and arm combinations",
+      "path": "tools/validation/bay_montezuma_20261229/combination_cases.py"
+    },
+    {
+      "label": "Guarded comparisons",
+      "path": "tools/validation/bay_montezuma_20261229/combination_scores.py"
+    },
+    {
+      "label": "Supplementary comparison code",
+      "path": "tools/validation/bay_montezuma_20261229/additional_checks.py"
+    },
+    {
+      "label": "Physical comparison",
+      "path": "tools/validation/bay_montezuma_20261229/turning-physical.json"
+    },
+    {
+      "label": "Flow, tide and replay receipts",
+      "path": "tools/validation/bay_montezuma_20261229/turning-pressure.json"
+    }
+  ]
+}

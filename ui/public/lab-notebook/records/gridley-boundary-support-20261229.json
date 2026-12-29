@@ -1,0 +1,116 @@
+{
+  "id": "gridley-boundary-support-20261229",
+  "title": "Which comparisons are supported at each lead?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "Deterministic and ensemble products cover different times and cannot share an unqualified fortnight score.",
+  "question": "Can the software keep a short issued hydrograph separate from an extrapolation or a later forecast?",
+  "method": [
+    "Freeze 08 UTC launches with targets +1 to +336 hours. Raw provider products require an unbroken time trace at each supported target and an archive modification stamp no later than launch. Report raw and common-support panels, day one, week two, day fourteen and full event scores. Put the provider-free tests at nominal 12 UTC on the same later targets, marking hours 337–356 beyond fourteen days. Forecast errors use paired measured targets only. Exclude the last hour twice as a stress and use a fixed three-hour reference delay. Pulses are known only at the next launch hour. Avoid duplicate scores when two products exist."
+  ],
+  "measured": [
+    "Do not add a held agency tail to a raw comparison. Do not rank a model as independent if it used those agency predictions. Count unsupported observations, issues and tests separately."
+  ],
+  "results": [
+    "The eligible deterministic winter product reached 220 hours past launch with 877 measurements. Carrying its final value later leaves 462 hours outside original support.",
+    "The ensemble covered 1,339 winter measurements. Of these 1,259 are within 336 hours from the nominal bulletin and 80 are later. The last 20 hours per start remain labeled separately."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A forecast launch occurs 20 hours after nominal bulletin time. The two lead clocks answer different questions.",
+  "prediction": "On the first 877 hours deterministic and ensemble-mean errors were 58.73 and 58.80 m³/s. The later deterministic carry cannot count as an issued prediction.",
+  "decision": "Keep comparison horizons separate and score only common observed targets.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/support-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_issued.py",
+      "label": "gridley_issued.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_metrics.py",
+      "label": "gridley_metrics.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_bench.py",
+      "label": "gridley_bench.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/clock-winter.json",
+      "label": "clock-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/products-2024.json",
+      "label": "products-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/products-2026.json",
+      "label": "products-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/products-winter.json",
+      "label": "products-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

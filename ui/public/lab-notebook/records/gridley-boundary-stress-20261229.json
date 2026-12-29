@@ -1,0 +1,108 @@
+{
+  "id": "gridley-boundary-stress-20261229",
+  "title": "Could timestamps, instrument error or access to later measurements explain the outcome?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "The winter reversal survived clock and instrument uncertainty tests.",
+  "question": "Do the leading discharge comparisons survive an earlier operational cutoff and reasonable measurement sensitivities?",
+  "method": [
+    "Test both daylight-hour interpretations, withhold the latest hour and perturb the preceding measurements and field verification separately by 5%. Repeat with all measurements later than the cutoff excluded. Record the number of matched and excluded pairs separately, including the exact start and end of each provider issue."
+  ],
+  "measured": [
+    "Require smaller hourly RMSE and MAE than the fixed transition and holding steady on matched points. Show day 1, week 2, day 14, 90th-percentile absolute error, bias, availability and losses. Require no higher day-14 error or tail, no increase over 5% at an individual station or season, clock and instrument sensitivity and no new false or missed major changes. Separate gains from shared input, later observations and independent predictors."
+  ],
+  "results": [
+    "Interpreting JSON as civil time gave 80.82 m³/s against 62.83 for persistence. Leaving another hour out gave 80.70 against 63.04.",
+    "Changing the starting gauge by 5% in either direction gave 80.72–80.73 for the usual transition and 57.23–69.83 for persistence. Target perturbations also preserved the ordering."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "CDEC time fields are useful safeguards but they do not establish exact publication time. A 5% perturbation is a sensitivity case.",
+  "prediction": "The large winter loss to holding steady did not depend on a single clock assumption.",
+  "decision": "Keep both clock variants and separate measurement perturbations in future tests.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/stress-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_history.py",
+      "label": "gridley_history.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_bench.py",
+      "label": "gridley_bench.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/stress-2024.json",
+      "label": "stress-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/stress-2026.json",
+      "label": "stress-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/stress-winter.json",
+      "label": "stress-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

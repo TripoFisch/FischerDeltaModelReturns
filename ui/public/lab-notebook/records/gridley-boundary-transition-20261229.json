@@ -1,0 +1,104 @@
+{
+  "id": "gridley-boundary-transition-20261229",
+  "title": "Can the provider preserve short-term accuracy while later flow moves toward recent release?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "Moving toward the latest release while retaining forecast changes failed the winter transfer.",
+  "question": "The 2023-selected release-only alternative lost badly during the first day of retrospective summers but was competitive later. Can that weakness be addressed without throwing away actual issued changes?",
+  "method": [
+    "Preserve the full provider plus production correction for the first day. Over the next two days linearly transition toward the latest THA release as a candidate for managed baseflow. Alternate one- and six-day ramps. Compare transitions to raw release, the release plus the agency's net changes, and a process-based branch that retains a change only when the six-hour median crosses the original threshold. Include a second branch retaining all forecast changes when launch-time release and prior Gridley disagree by over 20%. Never extend beyond issue support or relabel a later-input blend as operational agency skill. Repeat with nominal-cutoff anchors. All summer outcomes are development."
+  ],
+  "measured": [
+    "Require reductions of both absolute and squared error across the full horizon with no damage to day one or false and missed event counts, and no lost issue above 5%. Only the two-day ramp with release plus forecast change is primary. Require a sealed winter transfer and retain all failures."
+  ],
+  "results": [
+    "Keeping the normal first day and then changing the base over two days reduced development error from 24.78 to 24.13 and from 50.75 to 43.31 m³/s.",
+    "In winter the fixed version rose from 80.71 to 82.54. An alternative moving only toward latest release over six days gave 58.34. That was not the primary choice."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A scheduled hydrograph can capture first-day activity but contain the wrong changes later. A shifted base cannot fix that error.",
+  "prediction": "The apparent summer improvement was unstable across individual dates and later issue cutoffs.",
+  "decision": "Reject the registered change-preserving transition. Reserve any simpler alternative for a new independent panel.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/transition-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_transition.py",
+      "label": "gridley_transition.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/transition-2024.json",
+      "label": "transition-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/transition-2026.json",
+      "label": "transition-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/transition-winter.json",
+      "label": "transition-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

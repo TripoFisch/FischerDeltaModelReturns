@@ -1,0 +1,76 @@
+{
+  "id": "montezuma-vegetation-source-20261229",
+  "title": "Recover the Dutch flume records for flow through vegetation",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The geometry isolates 48 large Dutch trials. Two archived velocities conflict with the earlier table and the driving slope may include information from the same velocity profiles.",
+  "results": [
+    "All 48 widths reconstruct to 3 m. The archived depth ratio actually uses hydraulic radius. The reported discharges equal width times depth times velocity, so they cannot count as independent targets.",
+    "A standard deviation of the bed alone permits two different stem arrangements in 16 cases. Plan coverage separates them, with eight records for each of six known geometries.",
+    "Velocity at matching dimensions agrees with 46 earlier records. Rows 246 and 260 differ by 0.010 and 0.100 m/s respectively. Keep both flagged and preserve the archived values."
+  ],
+  "physics": "The measured conditions resolve resistance through submerged cylinders. They do not establish drag for flexible reeds. The original research describes slope corrections using velocities deep among the stems.",
+  "prediction": "No model has been scored on these records. Even perfect reproduction could partly reflect a shared input and outcome.",
+  "decision": "Retain the six physical groups for a transparent diagnostic. Require separate flumes before considering a transferable friction change. No settings were changed.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retained the first ambiguous reconstruction and checked the plan-area column separately. Verified the two disputed digits in an alternate copy of the published table."
+    }
+  ],
+  "question": "Can the physical flume cases be distinguished from other records without matching any predicted velocities?",
+  "method": [
+    "Match dimensions, radius, height and documentation independently of the order of records. Check the shape and count of possible stem geometries."
+  ],
+  "measured": [
+    "Discharge, velocity, depth and bed geometry as reported for rigid cylinders in a 3 m flume."
+  ],
+  "limitations": [
+    "The archive combines multiple studies and the preprint count differs from the candidate rows."
+  ],
+  "reproduction": [
+    "Follow the source note to stage the hash-checked workbook and the numerical check table. Run vegetation_source.py, then vegetation_coverage.py."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-source-plan.md"
+    },
+    {
+      "label": "Dutch laboratory inventory",
+      "path": "tools/validation/bay_montezuma_20261229/dutch-water.md"
+    },
+    {
+      "label": "Sources, discrepancies and units",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-source.md"
+    },
+    {
+      "label": "Workbook receipt",
+      "path": "tools/validation/bay_rapid_bed_20261229/sources.json"
+    },
+    {
+      "label": "Selection and first geometry check",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation_source.py"
+    },
+    {
+      "label": "Original 48 rows with uncertainties",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-source.json"
+    },
+    {
+      "label": "Plan fraction check",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation_coverage.py"
+    },
+    {
+      "label": "Resolved geometry and matched records",
+      "path": "tools/validation/bay_montezuma_20261229/vegetation-coverage.json"
+    }
+  ]
+}

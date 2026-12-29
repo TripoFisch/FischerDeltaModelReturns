@@ -1,0 +1,116 @@
+{
+  "id": "rapid-bed-shear-constants-20261229",
+  "title": "Could gravity rounding or a different constant width explain the shear column?",
+  "date": "2026-12-29",
+  "phase": "Steep streams",
+  "status": "completed",
+  "summary": "Two different conventions can explain the workbook columns without changing a reading.",
+  "question": "The 1.5 m channel hypothesis missed its one-part-per-million test. Are a conventional gravity constant or a single alternative channel width sufficient?",
+  "method": [
+    "Apply the same rows 444–467. Test a fixed 1.5 m width with conventional g choices 9.8, 9.80665, 9.81 and 9.806 m/s squared. In a separate alternative recover a single median width at g = 9.81 from the first twelve rows only, and check rows 13–24. A third diagnostic fits the linear identity 1/R = g S over U star squared plus 2/W on the first twelve rows. Test both coefficients on the remaining twelve. Retain every alternative. This recovers a convention only and does not forecast measured velocity."
+  ],
+  "measured": [
+    "Keep the same relative tolerance of one part per million on implied width. A visually close trend cannot be promoted into an instrument correction. No refitting on the last twelve rows."
+  ],
+  "results": [
+    "Using 9.8 m/s² with rectangular depth and a 1.5 m width matched 24 of 24 implied widths within one part per million. The other three gravity choices did not.",
+    "Fitting gravity and width together on the first twelve rows independently recovered 9.8 and 1.5. All remaining twelve matched. Width alone at 9.81 matched none."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research against measured stream hydraulics in Chen et al. (2025), DOI 10.1029/2024WR039242 and their open data DOI 10.5281/zenodo.13980275. The year is the paper date. No Bay observations or reserved forecasts are used. The experimental forcing is contemporaneous discharge or velocity, not a forecast. Keep raw data separate and record all candidate losses. No production change.",
+    "Retrospective physical-model study. No production change. A measured discharge supplied to reconstruct water depth is not an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the original document and archived inputs. Follow the offline instructions, then run python -B verify_rapids.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "The recorded dimensionless speed uses hydraulic radius. The separate shear column is consistent with depth and a rounded gravity constant.",
+  "prediction": "The result resolves a dimensional inconsistency. It does not identify a laboratory or prove instrument calibration.",
+  "decision": "Preserve the raw fields and document the convention.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_rapid_bed_20261229/shear-constants-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_constants.py",
+      "label": "rp_constants.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_shear.py",
+      "label": "rp_shear.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/constants.json",
+      "label": "constants.json"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/shear.json",
+      "label": "shear.json"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_sources.py",
+      "label": "rp_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_data.py",
+      "label": "rp_data.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/prior.json",
+      "label": "prior.json"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_lock.py",
+      "label": "rp_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/identity-plan.md",
+      "label": "identity-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/verify_rapids.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

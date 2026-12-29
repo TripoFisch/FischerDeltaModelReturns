@@ -1,0 +1,222 @@
+{
+ "first": 1779177600,
+ "last": 1787125500,
+ "standard": {
+  "THA85": {
+   "n": 2209,
+   "obs_minus_time_s_0": 2209,
+   "flag_empty": 2209,
+   "invalid": 18,
+   "duplicate": 1,
+   "valid": 2190,
+   "full_hours": 2190,
+   "flagged": 0
+  },
+  "GRL20": {
+   "n": 8635,
+   "obs_minus_time_s_0": 8635,
+   "flag_empty": 8635,
+   "invalid": 674,
+   "duplicate": 1,
+   "valid": 7960,
+   "full_hours": 1990,
+   "flagged": 0
+  },
+  "GRL1": {
+   "n": 8636,
+   "obs_minus_time_s_0": 8636,
+   "flag_empty": 8636,
+   "invalid": 670,
+   "duplicate": 2,
+   "valid": 7964,
+   "full_hours": 1991,
+   "flagged": 0
+  },
+  "FSB20": {
+   "n": 8806,
+   "obs_minus_time_s_0": 8806,
+   "flag_empty": 8806,
+   "invalid": 64,
+   "duplicate": 2,
+   "valid": 8740,
+   "full_hours": 2185,
+   "flagged": 0
+  },
+  "ORO15": {
+   "n": 2209,
+   "obs_minus_time_s_0": 2209,
+   "flag_empty": 2209,
+   "invalid": 25,
+   "duplicate": 1,
+   "valid": 2183,
+   "full_hours": 2183,
+   "flagged": 0
+  }
+ },
+ "civil": {
+  "THA85": {
+   "n": 2209,
+   "obs_minus_time_s_0": 2209,
+   "flag_empty": 2209,
+   "invalid": 18,
+   "duplicate": 1,
+   "valid": 2190,
+   "full_hours": 2190,
+   "flagged": 0
+  },
+  "GRL20": {
+   "n": 8635,
+   "obs_minus_time_s_0": 8635,
+   "flag_empty": 8635,
+   "invalid": 674,
+   "duplicate": 1,
+   "valid": 7960,
+   "full_hours": 1990,
+   "flagged": 0
+  },
+  "GRL1": {
+   "n": 8636,
+   "obs_minus_time_s_0": 8636,
+   "flag_empty": 8636,
+   "invalid": 670,
+   "duplicate": 2,
+   "valid": 7964,
+   "full_hours": 1991,
+   "flagged": 0
+  },
+  "FSB20": {
+   "n": 8806,
+   "obs_minus_time_s_0": 8806,
+   "flag_empty": 8806,
+   "invalid": 64,
+   "duplicate": 2,
+   "valid": 8740,
+   "full_hours": 2185,
+   "flagged": 0
+  },
+  "ORO15": {
+   "n": 2209,
+   "obs_minus_time_s_0": 2209,
+   "flag_empty": 2209,
+   "invalid": 25,
+   "duplicate": 1,
+   "valid": 2183,
+   "full_hours": 2183,
+   "flagged": 0
+  }
+ },
+ "differences": {
+  "extreme_drop_recovery": [],
+  "flow_stage_corr": {
+   "n": 1990,
+   "r": 0.9934307540047462
+  },
+  "changes": {
+   "n": 1975,
+   "r": 0.9897116884182439
+  },
+  "same_flow": 708,
+  "same_level": 710,
+  "hour_to_following_quarters": {
+   "n": 1976,
+   "r": 0.9998791607286058,
+   "rmse": 1.1002532668737994
+  },
+  "release_lags_h_2_3_4": [
+   {
+    "n": 1980,
+    "r": 0.9649316008344575,
+    "rmse": 22.64596501126234
+   },
+   {
+    "n": 1978,
+    "r": 0.9650845726223408,
+    "rmse": 22.644783833200382
+   },
+   {
+    "n": 1977,
+    "r": 0.9652146178173929,
+    "rmse": 22.660683504313354
+   }
+  ],
+  "lower_lags_h_6_12_18_24": [
+   {
+    "n": 1974,
+    "r": 0.9464030050677267,
+    "rmse": 25.337001493839008
+   },
+   {
+    "n": 1963,
+    "r": 0.9517364766745131,
+    "rmse": 24.6024522082403
+   },
+   {
+    "n": 1957,
+    "r": 0.9556984190256478,
+    "rmse": 24.123348192458092
+   },
+   {
+    "n": 1951,
+    "r": 0.9567670238568201,
+    "rmse": 24.221200546714158
+   }
+  ]
+ },
+ "civil_differences": {
+  "extreme_drop_recovery": [],
+  "flow_stage_corr": {
+   "n": 1990,
+   "r": 0.9934298159333654
+  },
+  "changes": {
+   "n": 1975,
+   "r": 0.9897116884182442
+  },
+  "same_flow": 708,
+  "same_level": 710,
+  "hour_to_following_quarters": {
+   "n": 1976,
+   "r": 0.9998788332462774,
+   "rmse": 1.100275580036898
+  },
+  "release_lags_h_2_3_4": [
+   {
+    "n": 1980,
+    "r": 0.9648434609716587,
+    "rmse": 22.64596501126234
+   },
+   {
+    "n": 1979,
+    "r": 0.9650729777021788,
+    "rmse": 22.63933903141764
+   },
+   {
+    "n": 1977,
+    "r": 0.9651261603230157,
+    "rmse": 22.66075383530173
+   }
+  ],
+  "lower_lags_h_6_12_18_24": [
+   {
+    "n": 1974,
+    "r": 0.9463112418101111,
+    "rmse": 25.329404398409334
+   },
+   {
+    "n": 1963,
+    "r": 0.9516517584504304,
+    "rmse": 24.593560324750644
+   },
+   {
+    "n": 1957,
+    "r": 0.9556147049902912,
+    "rmse": 24.11416518096253
+   },
+   {
+    "n": 1951,
+    "r": 0.9566770541508365,
+    "rmse": 24.21335508705352
+   }
+  ]
+ }
+}

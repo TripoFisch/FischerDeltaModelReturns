@@ -1,0 +1,108 @@
+{
+  "id": "gridley-boundary-storage-20261229",
+  "title": "Does the upcoming inflow fit in the physical reservoir?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "A simple reservoir headroom calculation introduced spurious downstream changes.",
+  "question": "Can a finite-volume limit around archived reservoir inflow identify a release increase without access to the future gates?",
+  "method": [
+    "Use the dated gross capacity and the initial ORO storage. Test the uncorrected ORDC1 issued inflow forcing with held release, and a recent residual-loss estimate inferred from the 24-hour launch storage change, measured release and issued near-launch inflow. Never estimate that residual across the survey change. Preserve a minimum field-based lower-route delay of three hours and total released water. Compare an immediate overflow cap, a 24-hour rolling advance that preserves headroom, and a routed pulse only. Keep dated, old and new surveyed capacities separate. Omit new survey knowledge before the DWR publication except as a labeled retrospective sensitivity. Diagnose any starting excess rather than dumping it as flow. This is an experimental signal of storage stress, not an operating policy."
+  ],
+  "measured": [
+    "Use matched Gridley discharge, flow-change errors and signed volume balance. Retain cases with no new release response. No operational deployment or claim that high flow is safe, required or authorized. Compare the full and common valid tails separately. Never use the future measured storage to drive a prediction."
+  ],
+  "results": [
+    "In summer 2024 the simple pulse control gave 25.49 m³/s. The immediate storage cap gave 32.59 and starting excess release earlier gave 31.28.",
+    "The residual correction returned to 25.49. No advance response occurred in summer 2026 or winter, leaving their pulse scores unchanged."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Gross capacity is not the reservoir operating target, and a volume bound cannot supply the actual release schedule.",
+  "prediction": "The active cases worsened and the inactive ones supply no evidence for the rule.",
+  "decision": "Reject the rule for predicting operations. Retain a diagnostic of storage pressure only.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/storage-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_storage.py",
+      "label": "gridley_storage.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/storage-2023.json",
+      "label": "storage-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/storage-2024.json",
+      "label": "storage-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/storage-2026.json",
+      "label": "storage-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/storage-winter.json",
+      "label": "storage-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

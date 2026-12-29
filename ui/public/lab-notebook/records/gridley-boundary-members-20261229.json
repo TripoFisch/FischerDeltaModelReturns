@@ -1,0 +1,104 @@
+{
+  "id": "gridley-boundary-members-20261229",
+  "title": "Do dozens of ensemble members contain distinct release information?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "Several Gridley ensembles represented a single release trajectory despite many distinct inflow trajectories.",
+  "question": "The issued mean and median gave nearly identical scores. Does a single repeated control flow make part of the uncertainty estimate misleading?",
+  "method": [
+    "Count distinct complete finite hourly GRIC1 trajectories and values over the first day, week and fortnight, including any near-ties at original agency output precision. Compare the corresponding ORDC1 inflow ensemble from the same bulletin without assuming member identities agree. Report hours of zero spread, unique trajectories, extrema, last values different from the start and departures by the fixed release threshold. Repeat after the sealed winter collection."
+  ],
+  "measured": [
+    "A member count alone cannot establish informative spread. Do not characterize a repeated or rounded value as an independent sample or claim an omitted scheduled operation is verified."
+  ],
+  "results": [
+    "The summer 2026 July and August bulletins had 45 Gridley members and only one distinct fortnight trajectory in each. The corresponding inflow traces remained diverse.",
+    "All four winter ensembles had 45 members, with 35, 45, 45 and 36 distinct Gridley trajectories. That diversity still covered just two daily means in the central range."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Reservoir operation can suppress the variety in upstream meteorological and runoff scenarios.",
+  "prediction": "Counting forecast members alone overstates the diversity of outcomes at this station.",
+  "decision": "Track distinct trajectories and raw spread separately. Require observed coverage before using a confidence band.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/members-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_spread.py",
+      "label": "gridley_spread.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/spread-2024.json",
+      "label": "spread-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/spread-2026.json",
+      "label": "spread-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/spread-winter.json",
+      "label": "spread-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "gridley-boundary-wave-20261229",
+  "title": "Does a conservative flood wave handle the large release events differently?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "The conservative wave preserved water but did not improve pulse timing reliably.",
+  "question": "The first shift and packet controls were sensitive to a paired August 2024 release. Can a change in channel storage preserve volume across repeated gate movements?",
+  "method": [
+    "Use the 104 historical measured area and discharge pairs at Gridley and the mapped 11.3356 km length. Route hourly releases as piecewise constant with an explicit finite-volume upwind balance using the measured power relation for area. Enforce nonnegative flow, a bounded Courant number and an independently checked mass residual. Use a 12-cell physical profile, repeat with half and twice the cell count, and vary area by 15%. Compare constant pulse preservation, step, impulse and repeated changes through a fixed quiet tail. Use upstream information through the preceding hour only and hold subsequent releases. Score the actual routed flow, changes restored to the observed Gridley level, and the local prior offset as distinct hypotheses. Compare all eligible starts and after excluding the largest 24-hour pulse group. Keep season and clock sensitivity. No boundary forcing from future input values."
+  ],
+  "measured": [
+    "Exact water budget on the simulated channel is required, with any observation-based adjustment explicitly labeled outside that budget. Require three- and six-hour improvement in absolute and squared error for more than one independent release group. Keep adverse quiet results and unsupported starts."
+  ],
+  "results": [
+    "On the original 12 winter triggers with complete upstream history the nominal wave mass residual stayed below 0.00001 m³. Positivity and Courant checks passed.",
+    "At lead three on the winter endpoint comparison the routed flow gave 19.74 m³/s against 18.96 for a simple translation. The higher-resolution and area variants were retained separately."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "Conservation constrains a physical simulation. It cannot establish whether an old section curve applies over all eleven kilometres.",
+  "prediction": "The summer 2024 improvement weakened when the strongest operation was omitted. The winter comparison favors the simpler lag.",
+  "decision": "Reject a general wave replacement. Preserve the method and physical tests for surveyed reaches.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/wave-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_wave.py",
+      "label": "gridley_wave.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_endpoints.py",
+      "label": "gridley_endpoints.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/wave-controls.json",
+      "label": "wave-controls.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/wave-2024.json",
+      "label": "wave-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/wave-winter.json",
+      "label": "wave-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/endpoints-2024.json",
+      "label": "endpoints-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/endpoints-winter.json",
+      "label": "endpoints-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

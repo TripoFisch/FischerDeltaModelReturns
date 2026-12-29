@@ -1,0 +1,112 @@
+{
+  "id": "rapid-bed-crest-20261229",
+  "title": "Can a localized flow control explain different sensitivities to discharge?",
+  "date": "2026-12-29",
+  "phase": "Steep streams",
+  "status": "completed",
+  "summary": "The effective-crest hypothesis explained one block especially well and failed another.",
+  "question": "A raised control would require upstream head even at low discharge. This could flatten the depth response compared with a uniform bed. How much can one depth at a known flow identify?",
+  "method": [
+    "Treat all Tsinghua comparisons as development now. At the minimum flow infer nonnegative effective sill height from specific energy relative to a critical control over the full width, using head = depth plus velocity squared over twice gravity. For each higher flow solve the subcritical upstream energy branch by bisection. Reverse the reference direction separately. Contrast a critical-flow solution, a direct hydrostatic offset on critical depth and a partial branch using a half-weight with the original Manning prediction. Report unsolved or physically inadmissible cases. No claim of an actual sill in unlabeled setups."
+  ],
+  "measured": [
+    "Require smaller matched depth RMSE and absolute bias than the original one-point control in all test blocks and both directions. Require Froude number under one and normalized energy residual below one in a million for the critical solution. Report failures."
+  ],
+  "results": [
+    "With the lowest reference, the energy solution cut error from 23.06 to 3.07 mm in block B but increased block A from 3.50 to 8.81. Overall it gave 6.45 against 12.04.",
+    "The simpler hydrostatic change gave 5.13 mm and a half-weight blend gave 6.00. The held subcritical predictions stayed below Froude number 0.40, with energy residual below 10⁻¹⁵ for the full solution."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research against measured stream hydraulics in Chen et al. (2025), DOI 10.1029/2024WR039242 and their open data DOI 10.5281/zenodo.13980275. The year is the paper date. No Bay observations or reserved forecasts are used. The experimental forcing is contemporaneous discharge or velocity, not a forecast. Keep raw data separate and record all candidate losses. No production change.",
+    "Retrospective physical-model study. No production change. A measured discharge supplied to reconstruct water depth is not an issued forecast."
+  ],
+  "reproduction": [
+    "Use an isolated workspace and restore the original document and archived inputs. Follow the offline instructions, then run python -B verify_rapids.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "A flow control can flatten depth response, but an effective head offset is not an observed sill.",
+  "prediction": "Both directions show benefits on some beds and a large loss on the first block.",
+  "decision": "Reject a universal crest interpretation. Seek independent structure maps.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_rapid_bed_20261229/crest-plan.md"
+    },
+    {
+      "label": "River geometry implementation",
+      "path": "python/fdmr_plugins/river_routing/channel.py"
+    },
+    {
+      "label": "River flow implementation",
+      "path": "python/fdmr_plugins/river_routing/model.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_sills.py",
+      "label": "rp_sills.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/sills.json",
+      "label": "sills.json"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/reference.json",
+      "label": "reference.json"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/sources.json",
+      "label": "sources.json"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_sources.py",
+      "label": "rp_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_data.py",
+      "label": "rp_data.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/prior.json",
+      "label": "prior.json"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/rp_lock.py",
+      "label": "rp_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/identity-plan.md",
+      "label": "identity-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_rapid_bed_20261229/verify_rapids.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

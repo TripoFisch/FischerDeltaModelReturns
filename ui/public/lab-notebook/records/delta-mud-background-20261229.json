@@ -1,0 +1,194 @@
+{
+  "id": "delta-mud-background-20261229",
+  "title": "Can marsh and network backgrounds be updated independently?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A full week of earlier marsh readings reduces the largest absolute errors. The best unmodified week average narrowly fails the instrument check.",
+  "question": "The broad inverse test and the western update improve different areas. Does a separation by influence overlap avoid competing corrections?",
+  "method": [
+    "Apply the existing unmodified inverse as a common background on all 43 locations. Add only the unsupported fraction of the isolated western graph estimate in the remaining locations. Also compare its week-mean and its tide-detrended versions and a Cygnus-only alternative. Check the unit penalty, the lower half-day prior and a no-west identity. Preserve finite concentration, in-domain initial inventory and the operational control."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. At the two marsh stations require lower mean and non-increasing median relative errors across starts, week two and day 14 separately and no >5% station-window loss over matched support. Report both map alternatives and held values. Original point and release corrections stay in scope even if their global contribution is small. No calibration on verification time."
+  ],
+  "results": [
+    "With no western change the broad inverse reproduces its saved predictions exactly and averages 4,031.34 µS/cm in the marshes. Giving priority to existing station information and spreading the western update only in the remaining support brings that to 3,228.77 over 25 hours, 3,170.03 over one week or 3,171.74 after separating the daily and tidal oscillations.",
+    "The full week gives mean relative reductions of 15.89% overall, 10.56% in week two and 8.49% on the last day. Five of twelve beat holding. Under the original check the largest loss is 4.96%. With perturbations it reaches 5.17%. The tide-separated version also misses the limit.",
+    "Using only Cygnus gives a 20% short-window loss despite its strong mean result. Combining the week with a stronger network correction brings back losses above 7%. All 14 alternatives pass the extra November station test."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The discrepancy lasts through many tides. An average over the prior week explains more than a single tidal day. The earlier salt content and continued delivery remain difficult to separate.",
+  "prediction": "The minimum mean error does not satisfy the local non-regression test. Holding steady still wins most of the comparisons.",
+  "decision": "Do not adopt the unbounded weekly update. Test partial trust and consistent multi-day residuals.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-mud-background-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Sequence and interpretation",
+      "path": "tools/validation/bay_reaches_20261229/compound-replay.md"
+    },
+    {
+      "label": "Western support",
+      "path": "tools/validation/bay_reaches_20261229/western-replay.md"
+    },
+    {
+      "label": "Earlier background",
+      "path": "tools/validation/bay_reaches_20261229/check-cloud.md"
+    },
+    {
+      "label": "Preissue weighting",
+      "path": "tools/validation/bay_reaches_20261229/stress_map.py"
+    },
+    {
+      "label": "Grounded field",
+      "path": "tools/validation/bay_reaches_20261229/mud_ground.py"
+    },
+    {
+      "label": "Advection and transpose",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Clock and scale sensitivity",
+      "path": "tools/validation/bay_reaches_20261229/compound_audit.py"
+    },
+    {
+      "label": "Station checks",
+      "path": "tools/validation/bay_reaches_20261229/mud_error.py"
+    },
+    {
+      "label": "Alternative readings",
+      "path": "tools/validation/bay_reaches_20261229/western_scores.py"
+    },
+    {
+      "label": "Western margins by lead",
+      "path": "tools/validation/bay_reaches_20261229/carry-western.csv"
+    },
+    {
+      "label": "Western comparisons",
+      "path": "tools/validation/bay_reaches_20261229/carry-slough.csv"
+    },
+    {
+      "label": "Weekly decomposition",
+      "path": "tools/validation/bay_reaches_20261229/carry-background.csv"
+    },
+    {
+      "label": "Replay and measurement conventions",
+      "path": "tools/validation/bay_reaches_20261229/directions.md"
+    },
+    {
+      "label": "Verification method",
+      "path": "tools/validation/bay_reaches_20261229/verification.md"
+    },
+    {
+      "label": "Equal-station screen",
+      "path": "tools/validation/bay_reaches_20261229/carry-review.json"
+    },
+    {
+      "label": "Conductivity by site and lead",
+      "path": "tools/validation/bay_reaches_20261229/carry-ec.csv"
+    },
+    {
+      "label": "Matched QUAL pairs",
+      "path": "tools/validation/bay_reaches_20261229/carry-qual.json"
+    },
+    {
+      "label": "Budgets and array hashes",
+      "path": "tools/validation/bay_reaches_20261229/carry-receipts.json"
+    },
+    {
+      "label": "Restored gauges",
+      "path": "tools/validation/bay_reaches_20261229/carry-extended.json"
+    },
+    {
+      "label": "Supplemental readings by station",
+      "path": "tools/validation/bay_reaches_20261229/carry-extended.csv"
+    },
+    {
+      "label": "Scoring implementation",
+      "path": "tools/validation/bay_reaches_20261229/region_review.py"
+    },
+    {
+      "label": "Additional checks",
+      "path": "tools/validation/bay_reaches_20261229/new_stations.py"
+    },
+    {
+      "label": "Receipts implementation",
+      "path": "tools/validation/bay_reaches_20261229/execution.py"
+    },
+    {
+      "label": "Weights on earlier water",
+      "path": "tools/validation/bay_reaches_20261229/carry.py"
+    },
+    {
+      "label": "Western sampler",
+      "path": "tools/validation/bay_reaches_20261229/carry_run.py"
+    },
+    {
+      "label": "Launch corrections",
+      "path": "tools/validation/bay_reaches_20261229/seed_cloud.py"
+    },
+    {
+      "label": "Vetoes and clock shifts",
+      "path": "tools/validation/bay_reaches_20261229/carry-verification.csv"
+    },
+    {
+      "label": "Launch proof · aug19",
+      "path": "tools/validation/bay_reaches_20261229/aug19-carry-predictors.json"
+    },
+    {
+      "label": "Launch proof · sep03",
+      "path": "tools/validation/bay_reaches_20261229/sep03-carry-predictors.json"
+    },
+    {
+      "label": "Launch proof · oct03",
+      "path": "tools/validation/bay_reaches_20261229/oct03-carry-predictors.json"
+    },
+    {
+      "label": "Launch proof · oct18",
+      "path": "tools/validation/bay_reaches_20261229/oct18-carry-predictors.json"
+    },
+    {
+      "label": "Launch proof · nov02",
+      "path": "tools/validation/bay_reaches_20261229/nov02-carry-predictors.json"
+    },
+    {
+      "label": "Launch proof · nov19",
+      "path": "tools/validation/bay_reaches_20261229/nov19-carry-predictors.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

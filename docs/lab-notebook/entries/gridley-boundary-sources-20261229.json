@@ -1,0 +1,120 @@
+{
+  "id": "gridley-boundary-sources-20261229",
+  "title": "What did NOAA actually issue for Gridley?",
+  "date": "2026-12-29",
+  "phase": "Gridley flow",
+  "status": "completed",
+  "summary": "Gridley forecasts exist at the later dates, with genuine gaps in the earlier record.",
+  "question": "Which archived Feather and Yuba River forecasts supplied Gridley discharge and reservoir inflow before the intended launch?",
+  "method": [
+    "Read only NOAA FeatherYuba dated CSV and hourly ensemble archives for the fixed cycles. Preserve URL, issue, modification evidence, hash, target times, station and variable labels. Check provider units, member counts, gaps, forecast horizon and publication before the launch. Compare the deterministic product, ensemble mean and median on genuinely supported targets. Record any unavailable or incompatible provider explicitly. Bound downloads to selected ZIP files totaling at most 80 MB and a separate small set of CDEC station queries. Fixed cycles begin at 12 UTC the day before the 08 UTC launch. Analyze May 26, June 9, July 1 and August 3 in 2023 for development, then the same dates in 2024 and 2026. Add February 1, February 15, March 1 and March 15 of 2026 after locking, provided the archives are supported and outside any protected date. Preserve unsupported starts. For the initial six hours also retain event-triggered starts when the previously defined pulse threshold is crossed using only earlier measurements. Use all raw eligible hours, including unfavorable ones."
+  ],
+  "measured": [
+    "No replacement cycles, uncontrolled time shifts, imputation of verification readings or unreported short horizons. Exclude products without adequate time evidence from fair paired comparisons."
+  ],
+  "results": [
+    "None of the four summer 2023 FeatherYuba cycles contained a GRIC1 forecast. The 2024 and 2026 ensembles covered all twelve later starts.",
+    "Two summer 2026 deterministic archives missed the launch cutoff. Eligible deterministic traces stop at hour 220 after launch. The ensemble continues to hour 336."
+  ],
+  "limitations": [
+    "Sturgeon 2.1.3 research. Compare common dates and units. Keep raw effective and observed CDEC timestamps and quality flags, and archived product availability times. Use 2021–22 for fits and 2023 for development. Previously seen weather and water observations in 2024 and 2026 remain retrospective. Make no use of 2025 or reserved dates. Preserve the separate late-winter transfer until code, methods, selection and thresholds are locked. Never treat the agency forecast as an independent challenger when that same product supplied the input. No deployment or forecast change.",
+    "Retrospective analysis. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B verify_gridley.py all with the separate acquisition cache. Without that cache the source links, results and original public-file checksums remain available."
+  ],
+  "physics": "GRIC1 measures downstream flow. ORDC1 is a reservoir inflow and cannot replace it.",
+  "prediction": "Only the eligible Gridley hours can support a comparison.",
+  "decision": "Keep exact dated support, separated by product.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_boundary_20261229/sources-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/watershed_20261227/receipts.json"
+    },
+    {
+      "label": "Earlier station registration",
+      "path": "tools/validation/watershed_20261227/gridley.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_sources.py",
+      "label": "gridley_sources.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_issued.py",
+      "label": "gridley_issued.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/issued-2023.json",
+      "label": "issued-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/clock-2023.json",
+      "label": "clock-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/clock-2024.json",
+      "label": "clock-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/clock-2026.json",
+      "label": "clock-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/clock-winter.json",
+      "label": "clock-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/products-winter.json",
+      "label": "products-winter.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/before.json",
+      "label": "before.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/design.md",
+      "label": "design.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/seal_gridley.py",
+      "label": "seal_gridley.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md",
+      "label": "methods.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_boundary_20261229/verify_gridley.py",
+      "label": "Receipt verification"
+    }
+  ]
+}
