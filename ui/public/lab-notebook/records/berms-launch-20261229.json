@@ -1,0 +1,91 @@
+{
+  "id": "berms-launch-20261229",
+  "title": "Can the remaining island entrances get a trustworthy reciprocal face?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Moving the launch one metre inside the wet passage preserved the same three supported branches. Two additional routes still failed.",
+  "question": "Do launch points one metre inside the true shoreline restore the omitted approach on branches 463 and 543, or do competing mouths need distinct edges?",
+  "method": [
+    "The neutral-node implementation retained three of five two-intersection passages. A branch on 463 returns through a different edge than its physical crossing. At one end of 543 there is no assigned face. Their other ends and neighboring branches stay visible. Use all five originally screened passages and the unchanged old assignments. Test the entire original, full and sleeve grids.",
+    "First place each launch one metre into water on its compiled axis using the exact intersection and a strict triangle lookup. Never project onto a nearest triangle across land. Second, project the midpoint of a crossed face a metre inward toward its wet triangle centroid. Test each with the runner’s own supplemental and nearest-contact rules, then independently fix the supplementary face to the exact intersection and check parcel return assignment with the complete continuous nearest-contact calculation. Keep existing contact checks exact. Quantify all launch displacements. Do not permit admission on the strength of a distant midpoint.",
+    "Test all subsets of the five candidates for compatibility of previously defined and new faces. Keep the three earlier supported paths available and prefer the compatible group with greatest eligible mapped length, subject to the same decision across the three grids. This is a deterministic selection on a geometry audit, not independent skill. Keep all attempted failures and names."
+  ],
+  "measured": [
+    "Require unique supported faces, the same old mouth and nearest-return assignments at all points, old junctions and single cuts preserved, strict launch containment and no more than 25 m moved along the relevant passage or shore. Require positive physical length and separate chainage support under the earlier rule. No new route inside a locked edge or through an unmatched cut."
+  ],
+  "results": [
+    "The study tested every nonempty subset of five candidates on three meshes, with and without forcing the geometric face.",
+    "Seven combinations using the channel-axis placement passed across all grids. The largest compatible group was 442, 464 and 528, restoring 3,810 m on the original grid and 3,717 m on the other grids.",
+    "Forcing the geometric face added no accepted branches. The inward edge-midpoint alternative supported no subset under the distance and return guards."
+  ],
+  "limitations": [
+    "A new subface would also need a production scheme for normal velocities, tracer return and support from depth data. A matched line cannot establish hydraulic head or subgrid wetting.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Competing mouths require agreement across the entire face. Moving a launch alone cannot enforce that agreement.",
+  "prediction": "Geometry screening only, with no empirical water-quality or flow score.",
+  "decision": "Keep 463 and 543 out. Test the continuous branch and the three supported pairs in a future coupled Bay experiment.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep 463 and 543 out. Test the continuous branch and the three supported pairs in a future coupled Bay experiment."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_berms_20261229/berms-launch-plan.md"
+    },
+    {
+      "label": "Aerial evidence from the three registration windows",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Mapped and modeled connected patches",
+      "path": "tools/validation/bay_rims_20261229/channels.json"
+    },
+    {
+      "label": "Region data",
+      "path": "regions/sf-bay-delta/bay.toml"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "methods.md",
+      "path": "tools/validation/bay_berms_20261229/methods.md"
+    },
+    {
+      "label": "repair_mouths.py",
+      "path": "tools/validation/bay_berms_20261229/repair_mouths.py"
+    },
+    {
+      "label": "launch.json",
+      "path": "tools/validation/bay_berms_20261229/launch.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_berms_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_berms_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_berms_20261229/checks.txt"
+    }
+  ]
+}

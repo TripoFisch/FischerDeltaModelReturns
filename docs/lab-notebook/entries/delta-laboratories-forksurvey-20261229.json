@@ -1,0 +1,185 @@
+{
+  "id": "delta-laboratories-forksurvey-20261229",
+  "title": "Which branch and bank does the Hunter Cut instrument sample?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The Hunter Cut instrument lies close to the edge of a narrow opening into a wider channel. The model samples a mixed node.",
+  "question": "Possible confluence contrasts are largest at Hunter Cut, but which of the adjoining streams is being compared?",
+  "method": [
+    "Verify the registered coordinates with the DWR gauge record. Compare their perpendicular distance and along-axis position to all nearby official grid lines, junctions and 2022 USDA aerial imagery. Check whether the metre really lies at the modeled endpoint. Verify flow signs from oriented endpoints, compute entry and exit turns on one to three local scales, show unadjusted gaps and do not assume a bank from a schematic."
+  ],
+  "measured": [
+    "Use only archived controls and public geometry. Include both displacement directions and leave-one-start-out signs. No changes to water, salt budget or released maps. No geography-specific calibration. Require physical location evidence, reproducible improvements against measurements and no worsening beyond five percent in protected site windows before any later transfer. Report the unaltered comparisons including missing competitor support."
+  ],
+  "results": [
+    "The DWR coordinate projected 37.1 m beyond the nearest mapped axis endpoint on 528, 48.3 m from 522 and 86.4 m from 523. It lay 80.4 m from the modeled junction. Projecting directly onto 528 still lands at its downstream end.",
+    "The 2022 aerial shows the registered point close to the northern lip of the opening. The two incoming turns measured over 100 m near node 376 are about 59° and −90°. Near node 428 they are −95° and 93°."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "This exercise tests representativeness in a known development set. It does not supply an independent 14-day forecast or prove where in the water column a probe lies."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The surveyed grid includes gaps to the idealized junction. A photo can orient a pair of branches without identifying probe depth.",
+  "prediction": "A pure nearest-axis adjustment would still use the junction sampler.",
+  "decision": "Retain all candidate representations. Do not move the station to the best scoring side.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-forksurvey-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "representativeness",
+      "path": "tools/validation/bay_reaches_20261229/representativeness.md"
+    },
+    {
+      "label": "admittance",
+      "path": "tools/validation/bay_reaches_20261229/admittance.py"
+    },
+    {
+      "label": "analogue",
+      "path": "tools/validation/bay_reaches_20261229/analogue.py"
+    },
+    {
+      "label": "coupled",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "analogue shape",
+      "path": "tools/validation/bay_reaches_20261229/analogue-shape.csv"
+    },
+    {
+      "label": "analogue storage",
+      "path": "tools/validation/bay_reaches_20261229/analogue-storage.csv"
+    },
+    {
+      "label": "analogue points",
+      "path": "tools/validation/bay_reaches_20261229/analogue-points.csv"
+    },
+    {
+      "label": "analogue pairs",
+      "path": "tools/validation/bay_reaches_20261229/analogue-pairs.csv"
+    },
+    {
+      "label": "aug19 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/aug19-admittance-net.json"
+    },
+    {
+      "label": "sep03 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/sep03-admittance-net.json"
+    },
+    {
+      "label": "oct03 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/oct03-admittance-net.json"
+    },
+    {
+      "label": "oct18 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/oct18-admittance-net.json"
+    },
+    {
+      "label": "nov02 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/nov02-admittance-net.json"
+    },
+    {
+      "label": "nov19 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/nov19-admittance-net.json"
+    },
+    {
+      "label": "hunter source",
+      "path": "tools/validation/bay_reaches_20261229/hunter_source.py"
+    },
+    {
+      "label": "hunter survey",
+      "path": "tools/validation/bay_reaches_20261229/hunter_survey.py"
+    },
+    {
+      "label": "hunter",
+      "path": "tools/validation/bay_reaches_20261229/hunter.py"
+    },
+    {
+      "label": "hunter bank",
+      "path": "tools/validation/bay_reaches_20261229/hunter_bank.py"
+    },
+    {
+      "label": "hunter sources",
+      "path": "tools/validation/bay_reaches_20261229/hunter-sources.json"
+    },
+    {
+      "label": "hunter survey",
+      "path": "tools/validation/bay_reaches_20261229/hunter-survey.csv"
+    },
+    {
+      "label": "hunter turns",
+      "path": "tools/validation/bay_reaches_20261229/hunter-turns.csv"
+    },
+    {
+      "label": "hunter feed",
+      "path": "tools/validation/bay_reaches_20261229/hunter-feed.csv"
+    },
+    {
+      "label": "hunter freeze",
+      "path": "tools/validation/bay_reaches_20261229/hunter-freeze.json"
+    },
+    {
+      "label": "hunter rms",
+      "path": "tools/validation/bay_reaches_20261229/hunter-rms.csv"
+    },
+    {
+      "label": "hunter rollup",
+      "path": "tools/validation/bay_reaches_20261229/hunter-rollup.csv"
+    },
+    {
+      "label": "aug19 hunter",
+      "path": "tools/validation/bay_reaches_20261229/aug19-hunter.json"
+    },
+    {
+      "label": "sep03 hunter",
+      "path": "tools/validation/bay_reaches_20261229/sep03-hunter.json"
+    },
+    {
+      "label": "oct03 hunter",
+      "path": "tools/validation/bay_reaches_20261229/oct03-hunter.json"
+    },
+    {
+      "label": "oct18 hunter",
+      "path": "tools/validation/bay_reaches_20261229/oct18-hunter.json"
+    },
+    {
+      "label": "nov02 hunter",
+      "path": "tools/validation/bay_reaches_20261229/nov02-hunter.json"
+    },
+    {
+      "label": "nov19 hunter",
+      "path": "tools/validation/bay_reaches_20261229/nov19-hunter.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

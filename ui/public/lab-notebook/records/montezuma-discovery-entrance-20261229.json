@@ -1,0 +1,201 @@
+{
+  "id": "montezuma-discovery-entrance-20261229",
+  "title": "Can water flow both ways at Discovery Bay’s two entrances?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Aerial photographs and emergency planning maps show two water routes into Discovery Bay. Simply letting both flow in both directions made the nearest conductivity comparisons worse.",
+  "results": [
+    "The eastern route is broad with docks and the western route follows a narrow bend. The two entrances are visible in 2022 aerial photographs. A July 22, 2024 satellite view confirms the connected residential waterways. Neither image establishes one-way devices, operating status or submerged area. Only 23 of 44 eastern and 22 of 42 western cross sections had usable elevation coverage. Neither reached the 70% minimum for a survey-derived opening.",
+    "The archived model permits return flow only through the western entrance. Two eastern violations occurred in the September 3 control, reaching −0.162 m³/s. Giving both openings the same capacity in both directions produced 3,227 outward eastern and 3,017 outward western five-minute steps on October 3, including warm-up. Splitting the original return capacity equally gave 3,257 and 3,089. Both alternatives had one retry in six runs against five originally.",
+    "OH4, Middle River at Middle River, Old River at Bacon Island, Victoria Island and West Canal at Clifton Court Intake supplied 26 station and issue pairs. Mean conductivity error rose from 75.77 to 76.08 µS/cm for two unrestricted openings and 76.06 for shared return capacity. Across all 233 pairs it rose from 433.93 to 434.08 and 433.96.",
+    "Both alternatives beat DSM2 QUAL in 15 of 21 paired comparisons, against 14 before. Only 14 wins were stable. Holding the last reading was beaten in 95 and 96 of 231 cases respectively, against 96 originally. The full-opening treatment worsened September 3 Tom Paine by 30.2% in days one and two. Shared capacity hurt Victoria Island by 7.7% in the same lead band on November 2. Both failed the regional and local checks."
+  ],
+  "physics": "Two visible openings support testing exchange at both ends. They do not establish the pressure loss, tide delay or effective area. Preserving the total directional capacity did not preserve the simulated water movement.",
+  "prediction": "The extra win over DSM2 coincided with higher errors at nearby gauges and across the wider system. Neither candidate qualifies for a changed forecast.",
+  "decision": "Reject both static replacements. Withhold the terrain-weighted arm. Test the water-level difference across the entrance, the western route and the travel time into the residential basins.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed two physical alternatives and all field comparisons. Terrain coverage and the station-level veto prevented further promotion tests."
+    }
+  ],
+  "question": "Do aerial and bed measurements support two tidal entrances where the model allows return flow through only one?",
+  "method": [
+    "Check the mouths against official maps, independent imagery and the 10 m bed grid. Compare symmetric flow, geometry-weighted conductance and conserved directional totals on the original storage curve."
+  ],
+  "measured": [
+    "Cross sections and sensitivity, hydraulic balance, timing, salt and regional skill on matched observations."
+  ],
+  "limitations": [
+    "A modeled loss coefficient is not throat area. Unknown submerged controls and circulation within the neighborhood limit inferences."
+  ],
+  "reproduction": [
+    "Recreate the aerial and terrain check with node197_photos.py and node197_geometry.py. Use the archived sources, positions and digests. After the undivided and minimum controls run discovery_open.py CASE oopen and ototal separately for all six dates. Use node_recheck.py network inlet-metrics vmin oopen ototal. The trace records contain signs, peaks and retry times."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-entrance-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Study of the current opening rule",
+      "path": "tools/validation/bay_montezuma_20261229/node-valve-plan.md"
+    },
+    {
+      "label": "Image provenance",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-sources.json"
+    },
+    {
+      "label": "Dated satellite context",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-sentinel.png"
+    },
+    {
+      "label": "Original aerial and satellite retrieval",
+      "path": "tools/validation/bay_montezuma_20261229/node197_photos.py"
+    },
+    {
+      "label": "discovery geometry.md",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-geometry.md"
+    },
+    {
+      "label": "node197 geometry.py",
+      "path": "tools/validation/bay_montezuma_20261229/node197_geometry.py"
+    },
+    {
+      "label": "node 197 geometry.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-geometry.json"
+    },
+    {
+      "label": "discovery open.py",
+      "path": "tools/validation/bay_montezuma_20261229/discovery_open.py"
+    },
+    {
+      "label": "inlet metrics checks.json",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-metrics-checks.json"
+    },
+    {
+      "label": "inlet metrics competitor.json",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-metrics-competitor.json"
+    },
+    {
+      "label": "inlet metrics regional.json",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-metrics-regional.json"
+    },
+    {
+      "label": "inlet metrics summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-metrics-summary.json"
+    },
+    {
+      "label": "node recheck.py",
+      "path": "tools/validation/bay_montezuma_20261229/node_recheck.py"
+    },
+    {
+      "label": "oopen flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/oopen-flow.json"
+    },
+    {
+      "label": "ototal flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/ototal-flow.json"
+    },
+    {
+      "label": "discovery main summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-main-summary.json"
+    },
+    {
+      "label": "node197 cases.py",
+      "path": "tools/validation/bay_montezuma_20261229/node197_cases.py"
+    },
+    {
+      "label": "aug19 oopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-oopen-trace.json"
+    },
+    {
+      "label": "aug19 ototal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-ototal-trace.json"
+    },
+    {
+      "label": "aug19 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-nbase-trace.json"
+    },
+    {
+      "label": "sep03 oopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-oopen-trace.json"
+    },
+    {
+      "label": "sep03 ototal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-ototal-trace.json"
+    },
+    {
+      "label": "sep03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-nbase-trace.json"
+    },
+    {
+      "label": "oct03 oopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-oopen-trace.json"
+    },
+    {
+      "label": "oct03 ototal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-ototal-trace.json"
+    },
+    {
+      "label": "oct03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-nbase-trace.json"
+    },
+    {
+      "label": "oct18 oopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-oopen-trace.json"
+    },
+    {
+      "label": "oct18 ototal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-ototal-trace.json"
+    },
+    {
+      "label": "oct18 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-nbase-trace.json"
+    },
+    {
+      "label": "nov02 oopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-oopen-trace.json"
+    },
+    {
+      "label": "nov02 ototal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-ototal-trace.json"
+    },
+    {
+      "label": "nov02 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-nbase-trace.json"
+    },
+    {
+      "label": "nov19 oopen trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-oopen-trace.json"
+    },
+    {
+      "label": "nov19 ototal trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-ototal-trace.json"
+    },
+    {
+      "label": "nov19 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-nbase-trace.json"
+    }
+  ]
+}

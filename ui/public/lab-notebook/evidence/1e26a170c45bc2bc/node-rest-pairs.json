@@ -1,0 +1,214 @@
+{
+ "aug19": {
+  "nbaset": {
+   "pair": [
+    "nbase",
+    "nbaset"
+   ],
+   "records": [
+    "0ade7d3d0c9d29a03fc50bddc95893965b42d215ef153c9024d7ba467aa2cba1",
+    "b326eb2f31f031ad6ab8a29e25640f977b0e361cf469eab307eb6a0ac6572473"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": false
+   },
+   "passes": false,
+   "status": [
+    {
+     "arm": "nbase",
+     "duration": 282.8889199589612,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 3.2108420694757136e-08,
+     "closure": 3.4723502040809324e-07,
+     "continuity": 4.778001991560452e-07,
+     "readonly": true,
+     "slow": 791,
+     "n": 31949,
+     "median": 4.0,
+     "peak": 36,
+     "cpu": 202.324541767,
+     "violations": 5,
+     "max_residual": 0.00861490962540834,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    },
+    {
+     "arm": "nbaset",
+     "duration": 227.07325626700185,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 3.6058505003215856e-08,
+     "closure": 4.970062933626582e-07,
+     "continuity": 4.799910057956999e-07,
+     "readonly": true,
+     "slow": 873,
+     "n": 32544,
+     "median": 4.0,
+     "peak": 40,
+     "cpu": 165.89611393799998,
+     "violations": 2,
+     "max_residual": 0.0060555599022941164,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 1.2468767295104044e-05,
+   "largest_ec": 0.08501637686708818,
+   "flow": {
+    "reach_flow": 2.0158273355190724e-06,
+    "tp_flow": 3.3273563774774216e-07,
+    "185": 3.3273563774774216e-07,
+    "186": 7.715701279635441e-07
+   },
+   "worst_case": {
+    "site": "Montezuma Slough at Roaring River",
+    "peak_difference": 0.08501637686708818,
+    "peak_hour": 133.25,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.0037210627366827662,
+    "daily": [
+     7.986872060428141e-05,
+     0.0010898863638431067,
+     0.0015775561234931956,
+     0.0002322995046597498,
+     6.787808206354384e-05,
+     0.08501637686708818,
+     0.04963714028826871,
+     0.044598463543934486,
+     0.013533840031186628,
+     0.038236443642745144,
+     0.053527365926584025,
+     0.0014809673016316083,
+     0.005149634782810608,
+     0.0010395911585874273
+    ]
+   }
+  }
+ },
+ "nov02": {
+  "nbaset": {
+   "pair": [
+    "nbase",
+    "nbaset"
+   ],
+   "records": [
+    "a7bd21cb99b1c04c405129e4589e5047b7d0540d13ee6d4a6d45688e920676b1",
+    "0e25ceea55489279b46f615f188a6d1c160bd119baa17bfdbe088fd31953e22d"
+   ],
+   "check": {
+    "ec": false,
+    "stage": false,
+    "flow": false,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": false
+   },
+   "passes": false,
+   "status": [
+    {
+     "arm": "nbase",
+     "duration": 267.49856556602754,
+     "steps": 6048,
+     "extra": 1,
+     "retries": 1,
+     "transport": 6.851993572455093e-09,
+     "closure": 3.4739991384537785e-07,
+     "continuity": 4.487764230212206e-07,
+     "readonly": true,
+     "slow": 489,
+     "n": 25630,
+     "median": 3.0,
+     "peak": 37,
+     "cpu": 173.880925031,
+     "violations": 7,
+     "max_residual": 0.008557308570107391,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    },
+    {
+     "arm": "nbaset",
+     "duration": 218.5945498860092,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 3.166885659304419e-08,
+     "closure": 4.882411213519417e-07,
+     "continuity": 4.538058302513563e-07,
+     "readonly": true,
+     "slow": 509,
+     "n": 25897,
+     "median": 3.0,
+     "peak": 40,
+     "cpu": 139.495921209,
+     "violations": 12,
+     "max_residual": 0.025901798295758782,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 0.00022711868240854471,
+   "largest_ec": 0.6927552485540218,
+   "flow": {
+    "reach_flow": 0.0010396763449723964,
+    "tp_flow": 0.00011485391691560453,
+    "185": 0.00011485391691560453,
+    "186": 0.0001317502079742709
+   },
+   "worst_case": {
+    "site": "Montezuma Slough at Roaring River",
+    "peak_difference": 0.6927552485540218,
+    "peak_hour": 123.75,
+    "first_peak_hour": [
+     0.25,
+     11.75,
+     null,
+     null
+    ],
+    "rms": 0.025613201144981092,
+    "daily": [
+     0.1318708179269379,
+     0.019414702283938823,
+     0.005435889200271049,
+     0.08853333210799974,
+     0.0007884451470090426,
+     0.6927552485540218,
+     0.48107884190267214,
+     0.23464584217072115,
+     0.030733417369447125,
+     0.004628051927284105,
+     0.004653681257877906,
+     0.1662638142306605,
+     0.007573064688585873,
+     0.007180392930422386
+    ]
+   }
+  }
+ }
+}

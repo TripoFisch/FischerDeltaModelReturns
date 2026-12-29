@@ -1,0 +1,108 @@
+{
+  "id": "gridley-width-timing-20261229",
+  "title": "What other evidence is needed before correcting an apparent station jump?",
+  "date": "2026-12-29",
+  "phase": "Gridley shoreline and gauge context",
+  "status": "completed",
+  "summary": "The June 17 satellite pass came after the last disputed daily heat interval. The overpass cannot explain the timing of a full-day exposure.",
+  "question": "Could remote agreement, rating drift or tributary changes explain a disagreement without an instrument fault?",
+  "method": [
+    "Compare the position of each scene in the 2026 outage history. Carry release, temperature-screen dates and 15-minute stage comparisons as independent context fields. Keep station-derived discharge and stage in one evidence family. Explicitly distinguish coincident open-water shifts from uncertainty during unmatched temperature days."
+  ],
+  "measured": [
+    "Do not infer sensor accuracy, fish condition or a corrected ecological threshold. Require an actual independent level record for a gauge conclusion."
+  ],
+  "results": [
+    "June 12, 17 and 22 overpasses were near 19:04 UTC, each about four minutes from the nearest water-level reading. On those hours discharge estimates ranged from 163.70 to 198.47 m³/s.",
+    "The earlier temperature screen used days ending at 08 UTC, including June 17. The 19 UTC overpass came about eleven hours after the final interval ended."
+  ],
+  "limitations": [
+    "Imaging diagnosis only, without changing any reported level or model. Hold a fixed corridor from the two earlier 2022 Gridley crops. Select up to eight 2024 and ten 2026 optical dates using only scene identifiers, coverage, dates and cloud metadata before comparing levels. Use 1600 m squares with green, near-infrared and scene classification from public Copernicus Sentinel-2 imagery. No 2025. Keep actual scenes and raw California data private with hashes. Retain unsupported scenes, gaps and coverage limits.",
+    "The satellite comparison observes open-water extent at particular overpasses. Stage and computed discharge are dependent, and neither air imagery nor a later release independently measures water depth or the station datum."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public for the public evidence check. Follow reproduce.md for an offline rerun using the archived optical subsets, CDEC responses and 2022 reference crops."
+  ],
+  "physics": "A local level, its computed flow, an upstream release and one daylight image describe different aspects of a changing river.",
+  "prediction": "No overpass independently verifies a warm and high-flow daily average or fish behavior.",
+  "decision": "Keep the disputed dates in the measured screen and retain all timestamp and source distinctions.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_width_20261229/timing-plan.md"
+    },
+    {
+      "label": "Earlier location check",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Disputed level interval",
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md"
+    },
+    {
+      "label": "Discharge and stage checks",
+      "path": "tools/validation/bay_feather_ledger_20261229/stage.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/wv_obs.py",
+      "label": "wv_obs.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/timing.json",
+      "label": "Exact acquisition and meter timing"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/pairs.json",
+      "label": "Disputed dates and control matches"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/wv_common.py",
+      "label": "wv_common.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/rules.md",
+      "label": "rules.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

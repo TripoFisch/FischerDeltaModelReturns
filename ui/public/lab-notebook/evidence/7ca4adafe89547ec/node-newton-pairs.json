@@ -1,0 +1,524 @@
+{
+ "oct03": {
+  "nbaset": {
+   "pair": [
+    "nbase",
+    "nbaset"
+   ],
+   "records": [
+    "60e925c5389bb616dae15b7c39f1f97fccfa5a4bb69869444a70bcc420ec158e",
+    "4f6b9a9419ed1ba74802904454aa7abbf1fb7900c30fb38662e84abb3c4c1f4c"
+   ],
+   "check": {
+    "ec": false,
+    "stage": false,
+    "flow": false,
+    "strict_ec": false,
+    "withdrawals": false,
+    "equation": false
+   },
+   "passes": false,
+   "status": [
+    {
+     "arm": "nbase",
+     "duration": 287.80984486901434,
+     "steps": 6048,
+     "extra": 2,
+     "retries": 2,
+     "transport": 3.814889264273418e-08,
+     "closure": 3.3658243174437027e-07,
+     "continuity": 4.422128616926174e-07,
+     "readonly": true,
+     "slow": 637,
+     "n": 28041,
+     "median": 3.5,
+     "peak": 37,
+     "cpu": 159.656650235,
+     "violations": 4,
+     "max_residual": 0.006356467682384848,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    },
+    {
+     "arm": "nbaset",
+     "duration": 179.56556291203015,
+     "steps": 6048,
+     "extra": 3,
+     "retries": 3,
+     "transport": 1.188199359872644e-08,
+     "closure": 4.77752774678229e-07,
+     "continuity": 4.4971230911457045e-07,
+     "readonly": true,
+     "slow": 655,
+     "n": 28253,
+     "median": 3.0,
+     "peak": 40,
+     "cpu": 115.47290077,
+     "violations": 5,
+     "max_residual": 0.015468967424401847,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    }
+   ],
+   "changes": {
+    "steps": 484,
+    "identical": false,
+    "first_sec": -261000
+   },
+   "largest_stage": 0.0005919225816763962,
+   "largest_ec": 318.66378994837714,
+   "flow": {
+    "reach_flow": 0.002013630388757401,
+    "tp_flow": 0.9965698811748687,
+    "185": 0.9965698811748687,
+    "186": 0.06616038507271485
+   },
+   "worst_case": {
+    "site": "Tom Paine Slough near Pescadero",
+    "peak_difference": 318.66378994837714,
+    "peak_hour": 153.5,
+    "first_peak_hour": [
+     0.25,
+     0.25,
+     0.25,
+     0.5
+    ],
+    "rms": 52.07079576502099,
+    "daily": [
+     203.9713156193609,
+     266.20689454172634,
+     273.6554146149142,
+     302.53606735033054,
+     307.0876694369633,
+     0.5456476794245191,
+     318.66378994837714,
+     0.4519724930103166,
+     0.4270142660000147,
+     0.2312599776771549,
+     0.13087675502174534,
+     0.09293191096367082,
+     0.06976535488820446,
+     0.04874958800064633
+    ]
+   }
+  },
+  "nhalft": {
+   "pair": [
+    "nhalf",
+    "nhalft"
+   ],
+   "records": [
+    "87d9c3b70ec83864f1120829e2b1e3ee0dc60f9226bd64a90c14b69b5dc41beb",
+    "569db903ea3ebb34400c87b9ba7de1c0e1c943a57cbf3673130f5cd66afbdf2e"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": false
+   },
+   "passes": false,
+   "status": [
+    {
+     "arm": "nhalf",
+     "duration": 244.1287034630077,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.5891648838748348e-08,
+     "closure": 3.3783064058549987e-07,
+     "continuity": 4.3989288773297286e-07,
+     "readonly": true,
+     "slow": 668,
+     "n": 29512,
+     "median": 3.0,
+     "peak": 23,
+     "cpu": 174.199932154,
+     "violations": 4,
+     "max_residual": 0.004867778637533737,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    },
+    {
+     "arm": "nhalft",
+     "duration": 122.92484068998601,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.5401561413928905e-08,
+     "closure": 4.780602931426905e-07,
+     "continuity": 4.404050180677342e-07,
+     "readonly": true,
+     "slow": 702,
+     "n": 29914,
+     "median": 3.0,
+     "peak": 22,
+     "cpu": 112.936507238,
+     "violations": 6,
+     "max_residual": 0.005540588174612449,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 9.806932045108852e-06,
+   "largest_ec": 0.04617601533152538,
+   "flow": {
+    "reach_flow": 3.640300124543768e-06,
+    "tp_flow": 1.2042833347508752e-06,
+    "185": 1.2042833347508752e-06,
+    "186": 1.9459110323815164e-06
+   },
+   "worst_case": {
+    "site": "Grant Line Canal",
+    "peak_difference": 0.04617601533152538,
+    "peak_hour": 59.0,
+    "first_peak_hour": [
+     0.5,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.003651071362337061,
+    "daily": [
+     4.9118270567305444e-05,
+     9.5560829038277e-05,
+     0.04617601533152538,
+     0.0051924716797771,
+     0.0067012090111120415,
+     0.0007882795776481544,
+     0.0003270983308425457,
+     0.0001722103634733685,
+     0.00011448469706465403,
+     0.00014464209033349107,
+     0.006071935999500511,
+     0.002047375979145727,
+     0.003239195758851565,
+     0.0025798540995083385
+    ]
+   }
+  },
+  "nvectort": {
+   "pair": [
+    "nvector",
+    "nvectort"
+   ],
+   "records": [
+    "cd1737d573393a947f20db378c6cc04e03b440b1a606006c3d8798fa20aa71ca",
+    "5e1c22138df5264bc542c00c96cc07f91d3c6ce2ed4170a64a6b0ac6b8519dfd"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": false,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": false
+   },
+   "passes": false,
+   "status": [
+    {
+     "arm": "nvector",
+     "duration": 295.69730243401136,
+     "steps": 6048,
+     "extra": 1,
+     "retries": 1,
+     "transport": 4.4826302419387735e-08,
+     "closure": 3.377403784508386e-07,
+     "continuity": 4.409356220851778e-07,
+     "readonly": true,
+     "slow": 694,
+     "n": 28103,
+     "median": 3.0,
+     "peak": 38,
+     "cpu": 207.129589018,
+     "violations": 5,
+     "max_residual": 0.014151826840342663,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    },
+    {
+     "arm": "nvectort",
+     "duration": 267.64027910795994,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 5.1652082418638535e-08,
+     "closure": 4.780788561151704e-07,
+     "continuity": 4.410703543292127e-07,
+     "readonly": true,
+     "slow": 699,
+     "n": 28155,
+     "median": 3.0,
+     "peak": 37,
+     "cpu": 174.368790376,
+     "violations": 6,
+     "max_residual": 0.010334356351876961,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 1.964706047008491e-05,
+   "largest_ec": 0.08788779376578759,
+   "flow": {
+    "reach_flow": 0.00028985891625918055,
+    "tp_flow": 0.0007239248196021198,
+    "185": 0.0007239248196021198,
+    "186": 0.0006805731532642532
+   },
+   "worst_case": {
+    "site": "Old R at Clifton Court Intake",
+    "peak_difference": -0.08788779376578759,
+    "peak_hour": 156.0,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.003510499742758204,
+    "daily": [
+     0.0012085990242098887,
+     0.03787985829870877,
+     0.0031052389016394955,
+     0.000697423126268859,
+     0.00424825230118131,
+     0.0011221747230365509,
+     0.08788779376578759,
+     0.004907110004637616,
+     0.00878356261546287,
+     0.002614623452586784,
+     0.0007307903954369976,
+     0.0005733993718877173,
+     0.000367206695045752,
+     0.00017154783313344524
+    ]
+   }
+  },
+  "nlatet": {
+   "pair": [
+    "nlate",
+    "nlatet"
+   ],
+   "records": [
+    "3c9c34345df24d93637571e4ba7a0e002a3990c941b247b6c9cb10dc8d56df70",
+    "fa53d9a901d58a08a3785745eb82a75b1cc01cec78ac545b1b7f90a5a10c694f"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": false
+   },
+   "passes": false,
+   "status": [
+    {
+     "arm": "nlate",
+     "duration": 138.04314550501294,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 4.002836388909947e-08,
+     "closure": 3.368454406745001e-07,
+     "continuity": 4.397733189285542e-07,
+     "readonly": true,
+     "slow": 664,
+     "n": 28532,
+     "median": 3.0,
+     "peak": 31,
+     "cpu": 136.56335926999998,
+     "violations": 7,
+     "max_residual": 0.013056996624661976,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    },
+    {
+     "arm": "nlatet",
+     "duration": 83.38234116998501,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 5.292528352702058e-08,
+     "closure": 4.763400653255737e-07,
+     "continuity": 4.3898552074802797e-07,
+     "readonly": true,
+     "slow": 677,
+     "n": 28682,
+     "median": 4.0,
+     "peak": 31,
+     "cpu": 82.171801823,
+     "violations": 7,
+     "max_residual": 0.014151828673983013,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 1.9427897297141783e-05,
+   "largest_ec": 0.0875939742211358,
+   "flow": {
+    "reach_flow": 4.355359077579151e-06,
+    "tp_flow": 1.3548187515947345e-06,
+    "185": 1.3548187515947345e-06,
+    "186": 2.1581917777704972e-06
+   },
+   "worst_case": {
+    "site": "Old R at Clifton Court Intake",
+    "peak_difference": 0.0875939742211358,
+    "peak_hour": 156.0,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.003350441099935444,
+    "daily": [
+     0.000684743676117705,
+     0.0003511355320711118,
+     0.0001241058953951324,
+     0.0001685641699396001,
+     0.00013095853233835442,
+     0.00010920770131406243,
+     0.0875939742211358,
+     0.004624351424411088,
+     0.0025110840728075345,
+     0.0007952988167403419,
+     0.0267139749727221,
+     0.002642351250528918,
+     0.0034007920463636765,
+     0.0031349237631275173
+    ]
+   }
+  },
+  "nquartert": {
+   "pair": [
+    "nquarter",
+    "nquartert"
+   ],
+   "records": [
+    "bc48c666d6cac220c8e7c777d2a02a6aa05ce0029de4e0497cfb3fe13e380f77",
+    "18b48dc311b32c7205d693ca0138cae7f0ded446a33702f7cb5764f7974630e2"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": false
+   },
+   "passes": false,
+   "status": [
+    {
+     "arm": "nquarter",
+     "duration": 110.1425508519751,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 1.505788979314141e-08,
+     "closure": 3.394852985329878e-07,
+     "continuity": 4.410766025836005e-07,
+     "readonly": true,
+     "slow": 705,
+     "n": 34147,
+     "median": 3.0,
+     "peak": 38,
+     "cpu": 108.680951249,
+     "violations": 7,
+     "max_residual": 0.008270018708754767,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    },
+    {
+     "arm": "nquartert",
+     "duration": 161.59614415600663,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 1.9821870726303583e-08,
+     "closure": 4.807587549780008e-07,
+     "continuity": 4.383768234064646e-07,
+     "readonly": true,
+     "slow": 672,
+     "n": 33320,
+     "median": 3.0,
+     "peak": 35,
+     "cpu": 159.672895361,
+     "violations": 2,
+     "max_residual": 0.006837750009216159,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": false
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 1.2865672170292441e-05,
+   "largest_ec": 0.06693373460802832,
+   "flow": {
+    "reach_flow": 3.2502664893494616e-06,
+    "tp_flow": 3.1236098995100825e-06,
+    "185": 3.1236098995100825e-06,
+    "186": 5.094747442755206e-06
+   },
+   "worst_case": {
+    "site": "Sacramento R at Port Chicago",
+    "peak_difference": 0.06693373460802832,
+    "peak_hour": 169.5,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.0030568503428866707,
+    "daily": [
+     0.0007123618652258301,
+     0.0010055562215711689,
+     0.0010496439281268977,
+     0.005172635857888963,
+     0.013112814431224251,
+     0.01108146087062778,
+     0.0018157426493417006,
+     0.06693373460802832,
+     0.0019339483242220012,
+     0.001978564734599786,
+     0.00147898812792846,
+     0.00106833630525216,
+     0.006333251258183736,
+     0.003286074852439924
+    ]
+   }
+  }
+ }
+}

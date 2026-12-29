@@ -1,0 +1,222 @@
+{
+  "id": "montezuma-tom-paine-hydraulics-20261229",
+  "title": "Do Tom Paine pumps share the same water-level cutoff?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The model repeatedly draws down upper Tom Paine below 2 ft when the station stays higher. The discrepancy varies strongly with date, so a fixed shift is inappropriate.",
+  "results": [
+    "TPP supplied 8,047 common quarter-hour water levels, TPI 8,026 and TPS 8,024. JSON and CSV agreed on each accepted reading after clock checks. No accepted series jumped by more than 1 ft between adjacent records or repeated for twelve hours.",
+    "Across six starts the TPP gauge reached 2 ft or lower 42 times, compared with 845 in the model at node 151. August 19 had 42 versus 337. September 3 had zero versus 360. October 3 had zero versus 30. November 19 had zero versus 118.",
+    "Raw root mean square stage errors in date order were 1.391, 1.796, 2.487, 0.381, 0.475 and 1.562 ft. October 3 bias was −2.312 ft. November 2 bias reversed to +0.437 ft. Removing a single extreme changed each RMSE by less than 0.002 ft, and hourly samples stayed within 0.006 ft.",
+    "In August the four modeled sources removed 0.866 million m³ against 3.142 million scheduled. In September the corresponding volumes were 1.210 and 2.633 million m³. Neither schedule nor delivery is an observed withdrawal. The alternative inlet equation changed 20 August and 307 September command steps with almost the same aggregate stage errors.",
+    "Observed TPS minus TPI head averaged −0.245 ft on October 3 and +0.005 ft on November 2. That suggests seasonal differences but cannot verify the gate state. The two assigned withdrawal nodes are 1.376 km apart along 185. The demonstrated survey uncertainty prevents inferring individual pump thresholds from the bed."
+  ],
+  "physics": "The persistence of low bias over many samples points to a hydraulic or demand mismatch. The separate high-water bias rules out a single constant datum offset as a complete explanation.",
+  "prediction": "These are historical, conditionally forced replays. TPP is a near-head proxy, not a co-located operating sensor. No gain claimed.",
+  "decision": "Retain the historical forcing for comparison. Test separate demand logic, return flow at the intake and revised shallow sections with independent checks.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Specified survey windows and transect support after reading layer descriptions, before asking for soundings."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Kept independent station and command support separate, including the extended November source clock."
+    }
+  ],
+  "question": "Can surveyed bed, vegetation, gauge timing and actual infrastructure justify the model’s paired diversion switch?",
+  "method": [
+    "Cross-check the archived geometry and thresholds against independent surveys, the DWR study and the earlier imagery. Compare public water levels and recorded model excursions on the original six dates."
+  ],
+  "measured": [
+    "Raw and relative stage where supported, coverage, local depths, modeled discharge, drawdown and the scale of threshold changes."
+  ],
+  "limitations": [
+    "Roughness and pumping assumptions in another solver do not establish actual activation levels. No direct controller history or protected data are available."
+  ],
+  "reproduction": [
+    "Run tp_hydro_sources.py, tp_hydro_gauges.py, tp_hydro_check.py, tp_hydro_shapes.py and tp_hydro_demand.py. Run tp_bathy.py with axes, small, more and pages in that order, then tp_sounding_check.py. Reproduce nbase and vmin, run tp_demand_clock.py for the longer November warm-up, then tp_hydro_stage.py without arguments. The original 168-hour demand table is retained for comparison."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-hydraulics-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "DWR gauge and imagery evidence",
+      "path": "tools/validation/bay_montezuma_20261229/tp-map.md"
+    },
+    {
+      "label": "Archived operating rules",
+      "path": "tools/validation/bay_montezuma_20261229/tp-switch-inputs.json"
+    },
+    {
+      "label": "Original withdrawal probe",
+      "path": "tools/validation/bay_montezuma_20261229/tp_switch.py"
+    },
+    {
+      "label": "Independent clock check",
+      "path": "tools/validation/bay_montezuma_20261229/cdec-clock-plan.md"
+    },
+    {
+      "label": "Predetermined sounding windows",
+      "path": "tools/validation/bay_montezuma_20261229/tp-depth-sampling.md"
+    },
+    {
+      "label": "Field evidence, limitations and clocks",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-evidence.md"
+    },
+    {
+      "label": "Observed stage comparisons",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-levels.json"
+    },
+    {
+      "label": "Source and datum receipts",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-sources.json"
+    },
+    {
+      "label": "Demand source receipt",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-demand.json"
+    },
+    {
+      "label": "Full November clock",
+      "path": "tools/validation/bay_montezuma_20261229/tp-demand-nov19.json"
+    },
+    {
+      "label": "Survey registration",
+      "path": "tools/validation/bay_montezuma_20261229/tp-bathy-sites.json"
+    },
+    {
+      "label": "Raw survey check",
+      "path": "tools/validation/bay_montezuma_20261229/tp-bathy-check.json"
+    },
+    {
+      "label": "Metadata",
+      "path": "tools/validation/bay_montezuma_20261229/tp_hydro_sources.py"
+    },
+    {
+      "label": "Requests",
+      "path": "tools/validation/bay_montezuma_20261229/tp_hydro_gauges.py"
+    },
+    {
+      "label": "Filtering",
+      "path": "tools/validation/bay_montezuma_20261229/tp_hydro_check.py"
+    },
+    {
+      "label": "Sections",
+      "path": "tools/validation/bay_montezuma_20261229/tp_hydro_shapes.py"
+    },
+    {
+      "label": "DSS demand",
+      "path": "tools/validation/bay_montezuma_20261229/tp_hydro_demand.py"
+    },
+    {
+      "label": "Timing reconciliation",
+      "path": "tools/validation/bay_montezuma_20261229/tp_demand_clock.py"
+    },
+    {
+      "label": "Original pressure evaluation",
+      "path": "tools/validation/bay_montezuma_20261229/tp_hydro_stage.py"
+    },
+    {
+      "label": "Survey coverage",
+      "path": "tools/validation/bay_montezuma_20261229/tp_bathy.py"
+    },
+    {
+      "label": "Spatial support",
+      "path": "tools/validation/bay_montezuma_20261229/tp_sounding_check.py"
+    },
+    {
+      "label": "Control capture",
+      "path": "tools/validation/bay_montezuma_20261229/node197_cases.py"
+    },
+    {
+      "label": "Extra starts",
+      "path": "tools/validation/bay_montezuma_20261229/node197_extra.py"
+    },
+    {
+      "label": "tp hydro gauges",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-gauges.json"
+    },
+    {
+      "label": "tp hydro screen",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-screen.json"
+    },
+    {
+      "label": "tp hydro shapes",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-shapes.json"
+    },
+    {
+      "label": "tp hydro totals",
+      "path": "tools/validation/bay_montezuma_20261229/tp-hydro-totals.json"
+    },
+    {
+      "label": "aug19 nbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-nbase-trace.json"
+    },
+    {
+      "label": "aug19 vmin trace",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-vmin-trace.json"
+    },
+    {
+      "label": "sep03 nbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-nbase-trace.json"
+    },
+    {
+      "label": "sep03 vmin trace",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-vmin-trace.json"
+    },
+    {
+      "label": "oct03 nbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-nbase-trace.json"
+    },
+    {
+      "label": "oct03 vmin trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-vmin-trace.json"
+    },
+    {
+      "label": "oct18 nbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-nbase-trace.json"
+    },
+    {
+      "label": "oct18 vmin trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-vmin-trace.json"
+    },
+    {
+      "label": "nov02 nbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-nbase-trace.json"
+    },
+    {
+      "label": "nov02 vmin trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-vmin-trace.json"
+    },
+    {
+      "label": "nov19 nbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-nbase-trace.json"
+    },
+    {
+      "label": "nov19 vmin trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-vmin-trace.json"
+    }
+  ]
+}

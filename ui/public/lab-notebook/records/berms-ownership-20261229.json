@@ -1,0 +1,103 @@
+{
+  "id": "berms-ownership-20261229",
+  "title": "Which model already carries the bend, the apparent pond and the island channels?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A large northern gap already belongs to Delta channels. The southern pond does not.",
+  "question": "Would opening the largest apparently missing channels in the 2021 Bay mesh duplicate the river network, bypass a gate or assign water to the wrong reach?",
+  "method": [
+    "Freeze the earlier 2021 SFBOFS mesh after Sturgeon’s mask, coarsening and configured East Bay cut. Keep a second comparison on its connected full-resolution counterpart and the earlier boundary-preserving alternative. Use the archived compiled Delta map lines and independently checked DWR centerlines. Keep network channel IDs distinct from zero-based element numbers. Validate the source geometry against the original hash and the compiled endpoints against the authorized historical input table. No calibration, future water data, or updates to a donor are allowed.",
+    "Intersect the two largest connected mapped patches outside the model and the largest opposite patch from the aerial study. Preserve their original area, names and coordinates. Compare network channel and reservoir support, marsh mouths and the independent 60 m Bay pressure grid. Separate crossing lines, represented flow, channel footprints, point proxies and missing bed. Project to UTM zone 10 with the baseline CRS for each source. Never count one piece of surface twice. Keep missing or incompatible source support explicit.",
+    "Run the unmodified network-to-mesh handoff on archived geometries. Measure channel length in each patch, assigned ownership, nearest nodes and gate evidence. Keep centerline length separate from area. Use the physical survey only to identify existing storage or depth support. Look for continuation at the northern and southern edges and channel overlap through the island. Check against the prior aerial receipts, including survey year and image date limits."
+  ],
+  "measured": [
+    "Require patch areas to reproduce within 0.1 m² and no duplicate channel IDs. Confirm every channel cited as a hydraulic route in the input channel list and identify relevant endpoints, cut side, nodes and separate attached control structures when available. A mapped but unrepresented patch needs a documented connection and hydraulic support before a test can add volume."
+  ],
+  "results": [
+    "Of 553 compiled network elements, 551 match DWR channel identifiers and endpoints. The two model additions remain visible without source verification.",
+    "All 14 lines intersecting the northern patch remain with the network there. It includes the Montezuma and Roaring River controls.",
+    "The 5.36 km² South Bay patch has no Delta channel inside. The previous grid represented 1,493 centers with bed estimates but no connected path to the adjacent open water and four without bed support."
+  ],
+  "limitations": [
+    "Static line contact cannot validate discharge or the vertical extent of flow. An inferred channel width, a marsh mouth or a disjoint mapped pool is insufficient to turn a whole polygon into connected open water.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Overlapping display geometry could count a channel twice. Controlled pond exchange requires explicit pathways.",
+  "prediction": "Geometry audit only. No station forecasts or hydraulic volumes rescored.",
+  "decision": "Preserve northern network ownership and investigate the southern control structures separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Preserve northern network ownership and investigate the southern control structures separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_berms_20261229/berms-ownership-plan.md"
+    },
+    {
+      "label": "Aerial evidence from the three registration windows",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Mapped and modeled connected patches",
+      "path": "tools/validation/bay_rims_20261229/channels.json"
+    },
+    {
+      "label": "Region data",
+      "path": "regions/sf-bay-delta/bay.toml"
+    },
+    {
+      "label": "Delta and Bay handoff implementation",
+      "path": "python/fdmr_runner/handoff.py"
+    },
+    {
+      "label": "DWR axes and synthetic ends",
+      "path": "tools/validation/bay_montezuma_20261229/axis_profile.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "methods.md",
+      "path": "tools/validation/bay_berms_20261229/methods.md"
+    },
+    {
+      "label": "ownership.json",
+      "path": "tools/validation/bay_berms_20261229/ownership.json"
+    },
+    {
+      "label": "region_inputs.py",
+      "path": "tools/validation/bay_berms_20261229/region_inputs.py"
+    },
+    {
+      "label": "grid_envelope.py",
+      "path": "tools/validation/bay_berms_20261229/grid_envelope.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_berms_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_berms_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_berms_20261229/checks.txt"
+    }
+  ]
+}

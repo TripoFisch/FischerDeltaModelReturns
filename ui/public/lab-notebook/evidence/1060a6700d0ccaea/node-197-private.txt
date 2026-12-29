@@ -1,0 +1,245 @@
+--- a/crates/fdmr-math/src/saint_venant/mod.rs
++++ b/crates/fdmr-math/src/saint_venant/mod.rs
+@@ -341,6 +341,18 @@
+                 })
+                 .fold(0.0, f64::max);
+             let dh = z(o.node) + head - zp;
++            if (o.coef_in > 0.) != (o.coef_out > 0.) {
++                if let Ok(method)=std::env::var("DELTA_RESEARCH_VALVE") {
++                    let s=if o.coef_in>0. {1.0} else {-1.0};
++                    let c=o.coef_in.max(o.coef_out);
++                    let (res, dq, dz)=valve_row(q,dh,s,c,&method);
++                    out.residual.push(res);
++                    out.d_own.push((e,e,dq));
++                    out.d_own.push((e,0,dz));
++                    out.d_node.push((e,o.node,-dz));
++                    continue;
++                }
++            }
+             let into = if q == 0.0 { dh > 0.0 } else { q > 0.0 };
+             let c = if into { o.coef_in } else { o.coef_out };
+             if c <= 0.0 {
+@@ -1459,6 +1471,15 @@
+         let n_chan = self.channels.len();
+         let mut change = f64::INFINITY;
+         let mut worst = Place::Nowhere;
++
++        // Private trace. Node and element indices refer to the
++        // monitored free one-way opening, never to the damping law.
++        let mz_node = std::env::var("MZ_NODE").ok().and_then(|s|s.parse::<usize>().ok());
++        let mz_pool = std::env::var("MZ_POOL").ok().and_then(|s|s.parse::<usize>().ok());
++        let mz_policy = std::env::var("MZ_POLICY").unwrap_or_default();
++        let mut mz_prev = vec![0.0; if mz_policy=="aitken" {self.nodes} else {0}];
++        let mut mz_huge = usize::MAX;
++        let mut mz_alpha = 1.0;
+ 
+         for iteration in 1..=set.max_iterations {
+             if threads > 1 && n_chan >= 16 {
+@@ -1617,8 +1638,52 @@
+                     }
+                 }
+             }
+-            let damped = max_dz > 0.0 && raw_dz > max_dz;
+-            let alpha = if damped { max_dz / raw_dz } else { 1.0 };
++            let mut damped = max_dz > 0.0 && raw_dz > max_dz;
++            let mut alpha = if damped { max_dz / raw_dz } else { 1.0 };
++            // No change to the residual, the old state or the convergence
++            // thresholds. Only full, unmodified steps can be accepted.
++            if iteration >= 8 && !mz_policy.is_empty() {
++                let mut j = 0;
++                for n in 1..self.nodes {
++                    if ws.node_rhs[at(n)].abs() > ws.node_rhs[at(j)].abs() {j=n;}
++                }
++                let cj = ws.node_rhs[at(j)];
++                if iteration > 8 && cj.abs() > set.tolerance {
++                    let mut relax: f64 = match mz_policy.as_str() {
++                        "half" => 0.5,
++                        "late" if iteration > 16 => 0.5,
++                        "quarter" => 0.25,
++                        _ => 1.0,
++                    };
++                    if mz_policy=="aitken" && mz_huge==j && cj*mz_prev[j]<0.0
++                        && cj.abs() >= mz_prev[j].abs() {
++                        let mut dot = 0.0;
++                        let mut sq = 0.0;
++                        for n in 0..self.nodes {
++                            let dif = ws.node_rhs[at(n)]-mz_prev[n];
++                            dot += dif*mz_prev[n];
++                            sq += dif*dif;
++                        }
++                        if sq>0.0 {relax=(-mz_alpha*dot/sq).clamp(0.1,1.0);}
++                    }
++                    if relax < 1.0 { alpha=alpha.min(relax); damped=true; }
++                }
++                if mz_policy=="aitken" {
++                    for n in 0..self.nodes { mz_prev[n]=ws.node_rhs[at(n)]; }
++                    mz_huge=j;
++                    mz_alpha=alpha;
++                }
++            }
++            if let (Some(n),Some(p)) = (mz_node,mz_pool) {
++                if iteration >= 8 {
++                    let h = state.node_z[n] - state.elements[p][0];
++                    let q = state.elements[p][1];
++                    let dh = ws.node_rhs[at(n)] - ws.node_rhs[at(self.offset[p])];
++                    let dq = ws.node_rhs[at(self.offset[p]+1)];
++                    eprintln!("N197_ROW {} {} {} {} {} {} {} {} {}", iteration, dt,
++                        alpha, state.node_z[n], h, q, ws.node_rhs[at(n)], dh, dq);
++                }
++            }
+ 
+             let mut dz_max: f64 = 0.0;
+             let mut dq_max: f64 = 0.0;
+@@ -1673,6 +1738,9 @@
+             } else {
+                 big_q.1
+             };
++            if mz_node.is_some() && iteration >= 8 {
++                eprintln!("N197_RES {} {} {} {:?} {:?}", dz_max, dq_max, q_max, big_z.1, big_q.1);
++            }
+             if !damped && dz_max < set.tolerance && dq_max < set.tolerance * q_max {
+                 for (e, el) in self.elements.iter().enumerate() {
+                     let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
+@@ -1753,7 +1821,8 @@
+                 Ok((1, iters))
+             }
+             Err(e) if halvings == 0 => Err(e),
+-            Err(_) => {
++            Err(retry) => {
++                eprintln!("MZ_CAUSE {dt} {retry:?}");
+                 let saved = ws.old.clone();
+                 state.copy_from(&saved);
+                 let mid = Forcing::between(before, after, 0.5);
+@@ -1789,3 +1858,69 @@
+ 
+ #[cfg(test)]
+ mod tests;
++
++/// Normalize by a one-metre driving head. Only the derivative uses the
++/// near-zero floor. The two inequalities enforce the original exact law.
++fn valve_row(q: f64, dh: f64, s: f64, coef: f64, method: &str) -> (f64, f64, f64) {
++    let q0 = (2.0 * G).sqrt() * coef;
++    let a = s * q / q0;
++    let b = a * a.abs() - s * dh;
++    let (f, fa, fb) = match method {
++        "norm" => {
++            let r = a.hypot(b);
++            if r == 0.0 {
++                (0.0, 1.0, 0.0)
++            } else {
++                let f = if a + b > 0.0 {
++                    2.0 * a * b / (a + b + r)
++                } else {
++                    a + b - r
++                };
++                (f, 1.0 - a / r, 1.0 - b / r)
++            }
++        }
++        "minimum" | "head" => {
++            let shut = if method == "head" {
++                s * dh <= 0.0
++            } else {
++                a <= b
++            };
++            if shut {
++                (a, 1.0, 0.0)
++            } else {
++                (b, 0.0, 1.0)
++            }
++        }
++        _ => panic!("unknown method"),
++    };
++    let dq = s * (fa + fb * 2.0 * q.abs().max(OPENING_Q_FLOOR) / q0) / q0;
++    (f, dq, s * fb)
++}
++
++#[cfg(test)]
++mod valve_tests {
++    use super::*;
++    #[test]
++    fn valve_sign_roots_and_gradient() {
++        let coef = 104.51592;
++        for name in ["head", "norm", "minimum"] {
++            for s in [-1.0, 1.0] {
++                let law = |q, h| valve_row(q, h, s, coef, name);
++                for h in [-2.0_f64, -0.1, 0.0, 1e-10, 0.01, 3.0] {
++                    let q = s * coef * (2.0 * G * h.max(0.0)).sqrt();
++                    assert!(law(q, h * s).0.abs() < 1e-12);
++                    assert!(law(-s, h * s).0 < 0.0);
++                }
++                for q in [-17.0, 1.5, 65.0] {
++                    for h in [-0.007, 0.2] {
++                        let (_, dq, dz) = law(q, h);
++                        let eps = 1e-6;
++                        let u = (law(q + eps, h).0 - law(q - eps, h).0) / (2.0 * eps);
++                        let v = (law(q, h - eps).0 - law(q, h + eps).0) / (2.0 * eps);
++                        assert!((dq - u).abs() < 1e-8 && (dz - v).abs() < 1e-8);
++                    }
++                }
++            }
++        }
++    }
++}
+--- a/crates/fdmr-py/src/lib.rs
++++ b/crates/fdmr-py/src/lib.rs
+@@ -710,7 +710,11 @@
+             set: Settings {
+                 theta,
+                 tolerance,
+-                max_iterations: 40,
++                max_iterations: match std::env::var("MZ_ITERS").as_deref() {
++                    Ok("80") => 80,
++                    Ok("160") => 160,
++                    _ => 40,
++                },
+             },
+             dt,
+             steps,
+@@ -767,15 +771,29 @@
+         parts.clear();
+         let dt = self.dt;
+         let net = &self.net;
+-        let (taken, _) = net
++        // Research-only counterfactual. Preserve original forcing at all
++        // decision times, just as when a rejected step needs halving.
++        let forced = std::env::var("MZ_HALVE").unwrap_or_default()
++            .split(',').any(|v| v.parse::<usize>().ok() == Some(i + 1));
++        let mid;
++        let intervals: Vec<(&Forcing, &Forcing, f64, u32)> = if forced {
++            mid = Forcing::between(&before, f, 0.5);
++            vec![(&before, &mid, dt / 2.0, HALVINGS - 1), (&mid, f, dt / 2.0, HALVINGS - 1)]
++        } else {
++            vec![(&before, f, dt, HALVINGS)]
++        };
++        let mut taken = 0;
++        let mut cost = 0;
++        for (a, b, step, remaining) in intervals {
++        let (count, iterations) = net
+             .step_adaptive_fast_observed(
+                 &mut self.state,
+                 &mut self.ws,
+-                self.dt,
+-                &before,
+-                f,
++                step,
++                a,
++                b,
+                 &self.set,
+-                HALVINGS,
++                remaining,
+                 self.max_dz,
+                 self.threads,
+                 &mut |seconds, end| {
+@@ -786,7 +804,12 @@
+                 },
+             )
+             .map_err(|e| err(format!("step {i}: {e}")))?;
++        taken += count;
++        cost += iterations;
++        }
++        eprintln!("N197_END {} {} {}", i+1, taken, cost);
+         if taken > 1 {
++            eprintln!("MZ_HALVED {} {} {}", i + 1, taken, forced);
+             self.in_parts += 1;
+         }
+         self.before = Some(f.clone());

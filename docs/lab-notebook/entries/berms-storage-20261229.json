@@ -1,0 +1,85 @@
+{
+  "id": "berms-storage-20261229",
+  "title": "What happens when the passage goes through Sturgeon’s field files?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Separate floating point copies of the neutral flow introduce measurable roundoff in nearly balanced exchange.",
+  "question": "Can the exact neutral join preserve signed changes in exchange after the runner reads its ordinary floating point field format?",
+  "method": [
+    "Previous geometry and coordinate tests support a return on three passages. Add a second measurement check to the exact water and tracer identities. Use the existing Rust field writer, reader and Python crossing flow function on synthetic endpoints, the corresponding child views and all accepted coordinates. Run the same reversal, gradient, pulse and slack cases. Include a near cancellation to expose artificial exchange. Keep original and readback checks separate.",
+    "Compare analytic parent and child flux, the serialized parent interpolation at two fractions separately, and the actual runner’s signed result on the split. Distinguish endpoint rounding from child midpoint rounding. Require the synthetic transport identities already registered for the exact test. Record whether the emitted float format reproduces that tolerance. Also compute a direct absolute bound from the maximum discrepancy at all stored endpoints. For a precision failure evaluate two alternatives. Keep a single stored parent and generate neutral values in double precision on read, or store exact binary synthetic cases with a dyadic node and known linearly compatible values. Neither control hides the unmodified writer result."
+  ],
+  "measured": [
+    "Require the balance plan’s original tolerance for exact identities. A separate machine-resolution diagnostic must never be mistaken for exact conservation. Current deployment is excluded."
+  ],
+  "results": [
+    "Four of seven synthetic fields passed the original absolute threshold after storage. Reversing flow, unequal end flows and nearly balanced exchange showed failures.",
+    "The gradient case reached 5.19 × 10⁻⁸ m³/s net error. Keeping the rounded parent field and calculating the neutral value in double precision recovered the parent within 3.34 × 10⁻¹⁶ m³/s. The dyadic cases were exact."
+  ],
+  "limitations": [
+    "This tests crossing flow in the production interface, with synthetic channel records. Even perfect bookkeeping does not validate the local current or guarantee the performance of split hydraulic elements.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Absolute errors are small, but differencing nearly equal quantities can erase their sign or magnitude.",
+  "prediction": "The failures characterize numerical serialization rather than observed station performance.",
+  "decision": "Avoid a separate rounded midpoint for conservation-sensitive work. Preserve parent references and report both errors.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Avoid a separate rounded midpoint for conservation-sensitive work. Preserve parent references and report both errors."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_berms_20261229/berms-storage-plan.md"
+    },
+    {
+      "label": "Aerial evidence from the three registration windows",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Mapped and modeled connected patches",
+      "path": "tools/validation/bay_rims_20261229/channels.json"
+    },
+    {
+      "label": "Region data",
+      "path": "regions/sf-bay-delta/bay.toml"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "port_balance.py",
+      "path": "tools/validation/bay_berms_20261229/port_balance.py"
+    },
+    {
+      "label": "balance.json",
+      "path": "tools/validation/bay_berms_20261229/balance.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_berms_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_berms_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_berms_20261229/checks.txt"
+    }
+  ]
+}

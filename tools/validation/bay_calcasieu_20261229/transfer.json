@@ -1,0 +1,2664 @@
+{
+  "identity": "64bc092d89842fb640cbd3b4cb8764deb593a20cef437ccf3e160fd5bf2836b8",
+  "units": "System head at measured discharge in prototype feet. Diagnostic only.",
+  "by_inserts": {
+    "0": {
+      "opening_ft": 0.012,
+      "equivalent_loading_ft": 0.06898178358830484,
+      "low": {
+        "n": 4,
+        "whole_loss_ratio_range": [
+          0.6211339704382917,
+          4.438253938239396
+        ],
+        "mean_head_above_one_velocity_ft": 0.0034956442928258252,
+        "reported_loss_ft_range": [
+          0.02861055955183872,
+          0.07264187070643754
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.0637340576442255,
+            "mae": 0.07041051517870346,
+            "rmse": 0.09796231043023848,
+            "worst": 0.18194341661849842,
+            "single_deletion_rmse_range": [
+              0.04196446992599477,
+              0.11285411928456265
+            ],
+            "same_sign_shift_rmse_range": [
+              0.09295824544060334,
+              0.10320872719093954
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.366863905325444
+            ],
+            "excess_above_one_velocity_head_mean": 0.06722970193705133,
+            "nonnegative_rms_excess_demand": 0.08421695955342856
+          },
+          "calibrated": {
+            "bias": 0.14591883856414717,
+            "mae": 0.14720962658175474,
+            "rmse": 0.19953712854437675,
+            "worst": 0.35608992769912484,
+            "single_deletion_rmse_range": [
+              0.10401959120308789,
+              0.23040080883546896
+            ],
+            "same_sign_shift_rmse_range": [
+              0.1925890764755494,
+              0.20661578600598735
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409362,
+              4.037783266409362
+            ],
+            "excess_above_one_velocity_head_mean": 0.14941448285697298,
+            "nonnegative_rms_excess_demand": 0.1871677710432823
+          },
+          "series_height": {
+            "bias": 0.37686461392111625,
+            "mae": 0.37686461392111625,
+            "rmse": 0.3992123329163304,
+            "worst": 0.5563885436504672,
+            "single_deletion_rmse_range": [
+              0.3306124294419415,
+              0.4464764215847052
+            ],
+            "same_sign_shift_rmse_range": [
+              0.3914360213657488,
+              0.40700702133279887
+            ],
+            "predicted_loss_ratio_range": [
+              5.959629608978113,
+              35.25276786183321
+            ],
+            "excess_above_one_velocity_head_mean": 0.38036025821394215,
+            "nonnegative_rms_excess_demand": 0.3961795699589029
+          },
+          "series_absolute": {
+            "bias": 0.1962525607568022,
+            "mae": 0.1962525607568022,
+            "rmse": 0.2113711313155777,
+            "worst": 0.31028712061729175,
+            "single_deletion_rmse_range": [
+              0.16576381128334278,
+              0.23768844325609803
+            ],
+            "same_sign_shift_rmse_range": [
+              0.20470849448732217,
+              0.21806931263867074
+            ],
+            "predicted_loss_ratio_range": [
+              3.5983096492227773,
+              19.336556489643677
+            ],
+            "excess_above_one_velocity_head_mean": 0.19974820504962798,
+            "nonnegative_rms_excess_demand": 0.20769255165027428
+          },
+          "series_equivalent_weight": {
+            "bias": 0.02946667304740703,
+            "mae": 0.02946667304740703,
+            "rmse": 0.03972297672514796,
+            "worst": 0.07432129231022847,
+            "single_deletion_rmse_range": [
+              0.016207046090761082,
+              0.04577543074948489
+            ],
+            "same_sign_shift_rmse_range": [
+              0.035354462313739496,
+              0.044464726526059976
+            ],
+            "predicted_loss_ratio_range": [
+              1.3342397656180927,
+              5.221440234450669
+            ],
+            "excess_above_one_velocity_head_mean": 0.03296231734023285,
+            "nonnegative_rms_excess_demand": 0.03312952502990915
+          },
+          "series_opening_measurement": {
+            "bias": 0.0024308952602157523,
+            "mae": 0.021629709079477977,
+            "rmse": 0.026656522699093334,
+            "worst": 0.04812120867938746,
+            "single_deletion_rmse_range": [
+              0.013249277777347685,
+              0.030423505390703317
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02622094778263012,
+              0.028177802278501078
+            ],
+            "predicted_loss_ratio_range": [
+              1.0754825464671032,
+              1.9341801104433605
+            ],
+            "excess_above_one_velocity_head_mean": 0.005926539553041578,
+            "nonnegative_rms_excess_demand": 0.006159787687183658
+          },
+          "opening_height": {
+            "bias": 0.4699694626511367,
+            "mae": 0.4699694626511367,
+            "rmse": 0.47079862670762934,
+            "worst": 0.517771794757401,
+            "single_deletion_rmse_range": [
+              0.4540623144433147,
+              0.47791450341624586
+            ],
+            "same_sign_shift_rmse_range": [
+              0.46487935340978037,
+              0.47672757885439837
+            ],
+            "predicted_loss_ratio_range": [
+              5.589105542850447,
+              74.05504272254157
+            ],
+            "excess_above_one_velocity_head_mean": 0.47346510694396254,
+            "nonnegative_rms_excess_demand": 0.4734741165549702
+          },
+          "opening_absolute": {
+            "bias": 0.19189919832965918,
+            "mae": 0.19189919832965918,
+            "rmse": 0.19474385751521833,
+            "worst": 0.2484728508892768,
+            "single_deletion_rmse_range": [
+              0.17316843681859376,
+              0.20335181614392345
+            ],
+            "same_sign_shift_rmse_range": [
+              0.18870274945503687,
+              0.20080019577361424
+            ],
+            "predicted_loss_ratio_range": [
+              3.005207556973659,
+              30.230697939664118
+            ],
+            "excess_above_one_velocity_head_mean": 0.19539484262248502,
+            "nonnegative_rms_excess_demand": 0.19556662850223908
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.0680389738669913,
+            "mae": 0.0680389738669913,
+            "rmse": 0.07354830419570958,
+            "worst": 0.11584130597325548,
+            "single_deletion_rmse_range": [
+              0.05233929062909027,
+              0.08050475954481569
+            ],
+            "same_sign_shift_rmse_range": [
+              0.06796717840356624,
+              0.0791884475860565
+            ],
+            "predicted_loss_ratio_range": [
+              1.7326203835903968,
+              11.705001245283057
+            ],
+            "excess_above_one_velocity_head_mean": 0.07153461815981713,
+            "nonnegative_rms_excess_demand": 0.07159422567024781
+          },
+          "opening_opening_measurement": {
+            "bias": 0.011057190278686459,
+            "mae": 0.019247417978038632,
+            "rmse": 0.030038517640698977,
+            "worst": 0.058859522384950624,
+            "single_deletion_rmse_range": [
+              0.006947584539915793,
+              0.034670778948364324
+            ],
+            "same_sign_shift_rmse_range": [
+              0.028030764158640007,
+              0.03300691622847625
+            ],
+            "predicted_loss_ratio_range": [
+              1.1858855404059059,
+              2.8656206326642524
+            ],
+            "excess_above_one_velocity_head_mean": 0.014552834571512284,
+            "nonnegative_rms_excess_demand": 0.014843063973362613
+          },
+          "product_height": {
+            "bias": 0.34682662466349085,
+            "mae": 0.34682662466349085,
+            "rmse": 0.37022974765422534,
+            "worst": 0.5258341083339908,
+            "single_deletion_rmse_range": [
+              0.30098657484182595,
+              0.41551809998412975
+            ],
+            "same_sign_shift_rmse_range": [
+              0.3625258917390001,
+              0.3779569540858008
+            ],
+            "predicted_loss_ratio_range": [
+              5.666462681771344,
+              31.44736010154106
+            ],
+            "excess_above_one_velocity_head_mean": 0.3503222689563167,
+            "nonnegative_rms_excess_demand": 0.366718146310696
+          },
+          "product_absolute": {
+            "bias": 0.1864803559792073,
+            "mae": 0.1864803559792073,
+            "rmse": 0.20359799765426415,
+            "worst": 0.3065313998008686,
+            "single_deletion_rmse_range": [
+              0.15475473017156652,
+              0.230013486680286
+            ],
+            "same_sign_shift_rmse_range": [
+              0.19692099731575863,
+              0.21031780502958006
+            ],
+            "predicted_loss_ratio_range": [
+              3.5622738619535057,
+              17.500199967213845
+            ],
+            "excess_above_one_velocity_head_mean": 0.18997600027203312,
+            "nonnegative_rms_excess_demand": 0.1991610738651038
+          },
+          "product_equivalent_weight": {
+            "bias": 0.0302084808598292,
+            "mae": 0.0302084808598292,
+            "rmse": 0.04050041326065086,
+            "worst": 0.07555188503880592,
+            "single_deletion_rmse_range": [
+              0.016862646729947934,
+              0.04666732882913147
+            ],
+            "same_sign_shift_rmse_range": [
+              0.036098297129113416,
+              0.045264416419183516
+            ],
+            "predicted_loss_ratio_range": [
+              1.3460471868694845,
+              5.253445271466699
+            ],
+            "excess_above_one_velocity_head_mean": 0.03370412515265503,
+            "nonnegative_rms_excess_demand": 0.03390085193358028
+          },
+          "product_opening_measurement": {
+            "bias": 0.0023434131194237234,
+            "mae": 0.021541266322973006,
+            "rmse": 0.02649402268931663,
+            "worst": 0.04776935888479346,
+            "single_deletion_rmse_range": [
+              0.01323909997927732,
+              0.030228673204879958
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02606559887933761,
+              0.027998001600264222
+            ],
+            "predicted_loss_ratio_range": [
+              1.0745561562405497,
+              1.9374894591393856
+            ],
+            "excess_above_one_velocity_head_mean": 0.005839057412249548,
+            "nonnegative_rms_excess_demand": 0.006039543394937789
+          }
+        }
+      },
+      "high": {
+        "n": 4,
+        "whole_loss_ratio_range": [
+          0.9717132990857276,
+          1.4300570974558968
+        ],
+        "mean_head_above_one_velocity_ft": 0.002298208451527565,
+        "reported_loss_ft_range": [
+          0.008587585947308522,
+          0.1006779507758553
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.06377885287220131,
+            "mae": 0.06377885287220131,
+            "rmse": 0.08340258078012734,
+            "worst": 0.14350341308779396,
+            "single_deletion_rmse_range": [
+              0.04909423712038117,
+              0.0962369086079222
+            ],
+            "same_sign_shift_rmse_range": [
+              0.07765978255853959,
+              0.08933665244402465
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.366863905325444
+            ],
+            "excess_above_one_velocity_head_mean": 0.06607706132372887,
+            "nonnegative_rms_excess_demand": 0.08296882543497155
+          },
+          "calibrated": {
+            "bias": 0.14455459115834768,
+            "mae": 0.14455459115834768,
+            "rmse": 0.18471600502199126,
+            "worst": 0.3158865262772056,
+            "single_deletion_rmse_range": [
+              0.11059793934436199,
+              0.21307201586789154
+            ],
+            "same_sign_shift_rmse_range": [
+              0.1773911242609248,
+              0.19215509584408907
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409362,
+              4.037783266409362
+            ],
+            "excess_above_one_velocity_head_mean": 0.14685279960987524,
+            "nonnegative_rms_excess_demand": 0.18439385849462922
+          },
+          "series_height": {
+            "bias": 0.3758462371319403,
+            "mae": 0.3758462371319403,
+            "rmse": 0.3926155278814862,
+            "worst": 0.5178904933849988,
+            "single_deletion_rmse_range": [
+              0.34077228359324974,
+              0.43576079293309455
+            ],
+            "same_sign_shift_rmse_range": [
+              0.38467717320270295,
+              0.40056739015532666
+            ],
+            "predicted_loss_ratio_range": [
+              5.995819256195068,
+              35.872669262204
+            ],
+            "excess_above_one_velocity_head_mean": 0.3781444455834679,
+            "nonnegative_rms_excess_demand": 0.3940112395282991
+          },
+          "series_absolute": {
+            "bias": 0.19628781979837082,
+            "mae": 0.19628781979837082,
+            "rmse": 0.20516686330871858,
+            "worst": 0.2723952550353257,
+            "single_deletion_rmse_range": [
+              0.17717655246861677,
+              0.22742592505237844
+            ],
+            "same_sign_shift_rmse_range": [
+              0.19829411235247266,
+              0.21206306177608036
+            ],
+            "predicted_loss_ratio_range": [
+              3.616219890440161,
+              19.672588533526724
+            ],
+            "excess_above_one_velocity_head_mean": 0.19858602824989835,
+            "nonnegative_rms_excess_demand": 0.20654679758535613
+          },
+          "series_equivalent_weight": {
+            "bias": 0.030612858436526984,
+            "mae": 0.030612858436526984,
+            "rmse": 0.03128970392551209,
+            "worst": 0.037299357281336695,
+            "single_deletion_rmse_range": [
+              0.029011148623612627,
+              0.03346775435908521
+            ],
+            "same_sign_shift_rmse_range": [
+              0.025464199094102996,
+              0.03715539181278444
+            ],
+            "predicted_loss_ratio_range": [
+              1.3374219269939687,
+              5.307308776653646
+            ],
+            "excess_above_one_velocity_head_mean": 0.03291106688805455,
+            "nonnegative_rms_excess_demand": 0.03308576305928823
+          },
+          "series_opening_measurement": {
+            "bias": 0.0035800421755467003,
+            "mae": 0.006818477805940882,
+            "rmse": 0.0073072507096469935,
+            "worst": 0.010983184623740178,
+            "single_deletion_rmse_range": [
+              0.005566366476598035,
+              0.008160720101081797
+            ],
+            "same_sign_shift_rmse_range": [
+              0.006504729056572035,
+              0.011569572561090055
+            ],
+            "predicted_loss_ratio_range": [
+              1.0763527306927416,
+              1.9594133490587957
+            ],
+            "excess_above_one_velocity_head_mean": 0.005878250627074265,
+            "nonnegative_rms_excess_demand": 0.006101182854845744
+          },
+          "opening_height": {
+            "bias": 0.47109034460560306,
+            "mae": 0.47109034460560306,
+            "rmse": 0.4711505093007549,
+            "worst": 0.4806205650803348,
+            "single_deletion_rmse_range": [
+              0.46795123751636863,
+              0.4747075512116299
+            ],
+            "same_sign_shift_rmse_range": [
+              0.4652522231557534,
+              0.4770589541085662
+            ],
+            "predicted_loss_ratio_range": [
+              5.634559712622224,
+              76.01335109122829
+            ],
+            "excess_above_one_velocity_head_mean": 0.4733885530571306,
+            "nonnegative_rms_excess_demand": 0.4733972086117491
+          },
+          "opening_absolute": {
+            "bias": 0.19287882462943484,
+            "mae": 0.19287882462943484,
+            "rmse": 0.1932627577064191,
+            "worst": 0.21101944257655197,
+            "single_deletion_rmse_range": [
+              0.18696948852673037,
+              0.19796054034701802
+            ],
+            "same_sign_shift_rmse_range": [
+              0.18721592259878006,
+              0.1993236911109053
+            ],
+            "predicted_loss_ratio_range": [
+              3.0213006350550002,
+              31.013792101924754
+            ],
+            "excess_above_one_velocity_head_mean": 0.1951770330809624,
+            "nonnegative_rms_excess_demand": 0.195341841059923
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.06915985582145762,
+            "mae": 0.06915985582145762,
+            "rmse": 0.06956849352242474,
+            "worst": 0.07869007629618933,
+            "single_deletion_rmse_range": [
+              0.06624946051709532,
+              0.07291641163876218
+            ],
+            "same_sign_shift_rmse_range": [
+              0.06367450629023813,
+              0.07547486593740717
+            ],
+            "predicted_loss_ratio_range": [
+              1.7386245302623593,
+              11.991773066799327
+            ],
+            "excess_above_one_velocity_head_mean": 0.07145806427298518,
+            "nonnegative_rms_excess_demand": 0.07151538229999353
+          },
+          "opening_opening_measurement": {
+            "bias": 0.012178072233152787,
+            "mae": 0.012178072233152787,
+            "rmse": 0.014317649145398641,
+            "worst": 0.021708292707884505,
+            "single_deletion_rmse_range": [
+              0.010781625355386609,
+              0.016512763614364493
+            ],
+            "same_sign_shift_rmse_range": [
+              0.009557567193372734,
+              0.019719715221168117
+            ],
+            "predicted_loss_ratio_range": [
+              1.1862968476651947,
+              2.915418309524478
+            ],
+            "excess_above_one_velocity_head_mean": 0.014476280684680352,
+            "nonnegative_rms_excess_demand": 0.014756614053833534
+          },
+          "product_height": {
+            "bias": 0.34582980361159443,
+            "mae": 0.34582980361159443,
+            "rmse": 0.36323427451486656,
+            "worst": 0.48724216016622035,
+            "single_deletion_rmse_range": [
+              0.3111010715110236,
+              0.4044748886034768
+            ],
+            "same_sign_shift_rmse_range": [
+              0.3553610098886057,
+              0.3711255029729709
+            ],
+            "predicted_loss_ratio_range": [
+              5.698743211954361,
+              31.989081049658218
+            ],
+            "excess_above_one_velocity_head_mean": 0.348128012063122,
+            "nonnegative_rms_excess_demand": 0.36455393997853847
+          },
+          "product_absolute": {
+            "bias": 0.18642957037040717,
+            "mae": 0.18642957037040717,
+            "rmse": 0.19665757636252607,
+            "worst": 0.26846422186407604,
+            "single_deletion_rmse_range": [
+              0.1659555873740996,
+              0.2191347274511506
+            ],
+            "same_sign_shift_rmse_range": [
+              0.18975066208906136,
+              0.20359373740148495
+            ],
+            "predicted_loss_ratio_range": [
+              3.5781161614067556,
+              17.795673145239377
+            ],
+            "excess_above_one_velocity_head_mean": 0.18872777882193473,
+            "nonnegative_rms_excess_demand": 0.1979120472008317
+          },
+          "product_equivalent_weight": {
+            "bias": 0.03134739321501562,
+            "mae": 0.03134739321501562,
+            "rmse": 0.03208227261579456,
+            "worst": 0.03852789199034197,
+            "single_deletion_rmse_range": [
+              0.029623697741038284,
+              0.0343267031135847
+            ],
+            "same_sign_shift_rmse_range": [
+              0.026256315481305213,
+              0.03794977951965939
+            ],
+            "predicted_loss_ratio_range": [
+              1.3493301840909673,
+              5.339569262470226
+            ],
+            "excess_above_one_velocity_head_mean": 0.03364560166654319,
+            "nonnegative_rms_excess_demand": 0.03385022295558105
+          },
+          "product_opening_measurement": {
+            "bias": 0.0034967836760133758,
+            "mae": 0.0067169837271971004,
+            "rmse": 0.00716379895047376,
+            "worst": 0.010640730632748244,
+            "single_deletion_rmse_range": [
+              0.005539401688886896,
+              0.007986079912325604
+            ],
+            "same_sign_shift_rmse_range": [
+              0.006430666040306608,
+              0.011426256956504495
+            ],
+            "predicted_loss_ratio_range": [
+              1.0755293219402042,
+              1.9627505318357246
+            ],
+            "excess_above_one_velocity_head_mean": 0.00579499212754094,
+            "nonnegative_rms_excess_demand": 0.005986602487964848
+          }
+        }
+      },
+      "all": {
+        "n": 8,
+        "whole_loss_ratio_range": [
+          0.6211339704382917,
+          4.438253938239396
+        ],
+        "mean_head_above_one_velocity_ft": 0.002896926372176695,
+        "reported_loss_ft_range": [
+          0.008587585947308522,
+          0.1006779507758553
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.0637564552582134,
+            "mae": 0.06709468402545238,
+            "rmse": 0.09097418520002276,
+            "worst": 0.18194341661849842,
+            "single_deletion_rmse_range": [
+              0.06877189223559686,
+              0.09722660188192939
+            ],
+            "same_sign_shift_rmse_range": [
+              0.08565126158567397,
+              0.09652222241089933
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.366863905325444
+            ],
+            "excess_above_one_velocity_head_mean": 0.0666533816303901,
+            "nonnegative_rms_excess_demand": 0.08359522196418466
+          },
+          "calibrated": {
+            "bias": 0.14523671486124742,
+            "mae": 0.1458821088700512,
+            "rmse": 0.19226943098035557,
+            "worst": 0.35608992769912484,
+            "single_deletion_rmse_range": [
+              0.15535224312478207,
+              0.20554235162517587
+            ],
+            "same_sign_shift_rmse_range": [
+              0.1851461089845799,
+              0.19951649541544555
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409362,
+              4.037783266409362
+            ],
+            "excess_above_one_velocity_head_mean": 0.1481336412334241,
+            "nonnegative_rms_excess_demand": 0.1857859918936946
+          },
+          "series_height": {
+            "bias": 0.3763554255265283,
+            "mae": 0.3763554255265283,
+            "rmse": 0.39592766983765926,
+            "worst": 0.5563885436504672,
+            "single_deletion_rmse_range": [
+              0.36732654729606545,
+              0.41655241413088573
+            ],
+            "same_sign_shift_rmse_range": [
+              0.38807131200712924,
+              0.4038000430101804
+            ],
+            "predicted_loss_ratio_range": [
+              5.959629608978113,
+              35.872669262204
+            ],
+            "excess_above_one_velocity_head_mean": 0.37925235189870504,
+            "nonnegative_rms_excess_demand": 0.39509689224761557
+          },
+          "series_absolute": {
+            "bias": 0.19627019027758646,
+            "mae": 0.19627019027758646,
+            "rmse": 0.208292098930283,
+            "worst": 0.31028712061729175,
+            "single_deletion_rmse_range": [
+              0.1892868913253457,
+              0.21969496885203477
+            ],
+            "same_sign_shift_rmse_range": [
+              0.20152682539667155,
+              0.21508715359656885
+            ],
+            "predicted_loss_ratio_range": [
+              3.5983096492227773,
+              19.672588533526724
+            ],
+            "excess_above_one_velocity_head_mean": 0.19916711664976317,
+            "nonnegative_rms_excess_demand": 0.2071204668831257
+          },
+          "series_equivalent_weight": {
+            "bias": 0.030039765741967005,
+            "mae": 0.030039765741967005,
+            "rmse": 0.03575584184194838,
+            "worst": 0.07432129231022847,
+            "single_deletion_rmse_range": [
+              0.025923478922036763,
+              0.038176942307941934
+            ],
+            "same_sign_shift_rmse_range": [
+              0.030808792908825086,
+              0.04097337578110224
+            ],
+            "predicted_loss_ratio_range": [
+              1.3342397656180927,
+              5.307308776653646
+            ],
+            "excess_above_one_velocity_head_mean": 0.0329366921141437,
+            "nonnegative_rms_excess_demand": 0.03310765127521687
+          },
+          "series_opening_measurement": {
+            "bias": 0.0030054687178812265,
+            "mae": 0.014224093442709428,
+            "rmse": 0.019544386858391268,
+            "worst": 0.04812120867938746,
+            "single_deletion_rmse_range": [
+              0.010283230013671383,
+              0.020846626542213746
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01913224134536534,
+              0.021538843405492187
+            ],
+            "predicted_loss_ratio_range": [
+              1.0754825464671032,
+              1.9594133490587957
+            ],
+            "excess_above_one_velocity_head_mean": 0.005902395090057921,
+            "nonnegative_rms_excess_demand": 0.006130555300274318
+          },
+          "opening_height": {
+            "bias": 0.4705299036283699,
+            "mae": 0.4705299036283699,
+            "rmse": 0.47097460086726034,
+            "worst": 0.517771794757401,
+            "single_deletion_rmse_range": [
+              0.46390407965599056,
+              0.4740611816127042
+            ],
+            "same_sign_shift_rmse_range": [
+              0.46506582565163096,
+              0.4768932952640117
+            ],
+            "predicted_loss_ratio_range": [
+              5.589105542850447,
+              76.01335109122829
+            ],
+            "excess_above_one_velocity_head_mean": 0.47342683000054664,
+            "nonnegative_rms_excess_demand": 0.47343566414503746
+          },
+          "opening_absolute": {
+            "bias": 0.192389011479547,
+            "mae": 0.192389011479547,
+            "rmse": 0.194004721020131,
+            "worst": 0.2484728508892768,
+            "single_deletion_rmse_range": [
+              0.18491847493103783,
+              0.1976497108711905
+            ],
+            "same_sign_shift_rmse_range": [
+              0.1879608061889537,
+              0.20006330555701288
+            ],
+            "predicted_loss_ratio_range": [
+              3.005207556973659,
+              31.013792101924754
+            ],
+            "excess_above_one_velocity_head_mean": 0.1952859378517237,
+            "nonnegative_rms_excess_demand": 0.19545426709644
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.06859941484422447,
+            "mae": 0.06859941484422447,
+            "rmse": 0.07158606128655313,
+            "worst": 0.11584130597325548,
+            "single_deletion_rmse_range": [
+              0.06276635267241715,
+              0.07445242977136896
+            ],
+            "same_sign_shift_rmse_range": [
+              0.06585582772787757,
+              0.077353945016913
+            ],
+            "predicted_loss_ratio_range": [
+              1.7326203835903968,
+              11.991773066799327
+            ],
+            "excess_above_one_velocity_head_mean": 0.07149634121640115,
+            "nonnegative_rms_excess_demand": 0.0715548148444135
+          },
+          "opening_opening_measurement": {
+            "bias": 0.011617631255919622,
+            "mae": 0.01571274510559571,
+            "rmse": 0.023529849331235825,
+            "worst": 0.058859522384950624,
+            "single_deletion_rmse_range": [
+              0.011739962892498965,
+              0.025148883118494756
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02094123718853702,
+              0.027187531032787975
+            ],
+            "predicted_loss_ratio_range": [
+              1.1858855404059059,
+              2.915418309524478
+            ],
+            "excess_above_one_velocity_head_mean": 0.014514557628096319,
+            "nonnegative_rms_excess_demand": 0.014799902135675298
+          },
+          "product_height": {
+            "bias": 0.34632821413754267,
+            "mae": 0.34632821413754267,
+            "rmse": 0.3667486906796348,
+            "worst": 0.5258341083339908,
+            "single_deletion_rmse_range": [
+              0.3379635034045642,
+              0.38650862621544047
+            ],
+            "same_sign_shift_rmse_range": [
+              0.3589613276734744,
+              0.3745568035016563
+            ],
+            "predicted_loss_ratio_range": [
+              5.666462681771344,
+              31.989081049658218
+            ],
+            "excess_above_one_velocity_head_mean": 0.3492251405097193,
+            "nonnegative_rms_excess_demand": 0.36563764438814894
+          },
+          "product_absolute": {
+            "bias": 0.18645496317480725,
+            "mae": 0.18645496317480725,
+            "rmse": 0.20015787142854077,
+            "worst": 0.3065313998008686,
+            "single_deletion_rmse_range": [
+              0.17989833990123985,
+              0.21159780633739952
+            ],
+            "same_sign_shift_rmse_range": [
+              0.19336906803709605,
+              0.20698307783677058
+            ],
+            "predicted_loss_ratio_range": [
+              3.5622738619535057,
+              17.795673145239377
+            ],
+            "excess_above_one_velocity_head_mean": 0.18935188954698393,
+            "nonnegative_rms_excess_demand": 0.19853754275995958
+          },
+          "product_equivalent_weight": {
+            "bias": 0.03077793703742241,
+            "mae": 0.03077793703742241,
+            "rmse": 0.03653461160651408,
+            "worst": 0.07555188503880592,
+            "single_deletion_rmse_range": [
+              0.02664618822644437,
+              0.039006606775401347
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03156327896682778,
+              0.04176753020804563
+            ],
+            "predicted_loss_ratio_range": [
+              1.3460471868694845,
+              5.339569262470226
+            ],
+            "excess_above_one_velocity_head_mean": 0.033674863409599104,
+            "nonnegative_rms_excess_demand": 0.03387554690307656
+          },
+          "product_opening_measurement": {
+            "bias": 0.0029200983977185494,
+            "mae": 0.014129125025085053,
+            "rmse": 0.01940687060894715,
+            "worst": 0.04776935888479346,
+            "single_deletion_rmse_range": [
+              0.010219738369555385,
+              0.020698741749702872
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0190027266031608,
+              0.02138279029552113
+            ],
+            "predicted_loss_ratio_range": [
+              1.0745561562405497,
+              1.9627505318357246
+            ],
+            "excess_above_one_velocity_head_mean": 0.0058170247698952435,
+            "nonnegative_rms_excess_demand": 0.006013131204632225
+          }
+        }
+      }
+    },
+    "2": {
+      "opening_ft": 0.008,
+      "equivalent_loading_ft": 0.04815505998581314,
+      "low": {
+        "n": 4,
+        "whole_loss_ratio_range": [
+          0.3361283815311115,
+          2.057633834501617
+        ],
+        "mean_head_above_one_velocity_ft": -0.026313804165477406,
+        "reported_loss_ft_range": [
+          0.008610577070083173,
+          0.052641888224682
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.0946071299504212,
+            "mae": 0.0946071299504212,
+            "rmse": 0.12054759508012457,
+            "worst": 0.19942647051170045,
+            "single_deletion_rmse_range": [
+              0.07822185026715694,
+              0.1391920510027455
+            ],
+            "same_sign_shift_rmse_range": [
+              0.11459942758016062,
+              0.1266198412290323
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.3668639053254434
+            ],
+            "excess_above_one_velocity_head_mean": 0.06829332578494379,
+            "nonnegative_rms_excess_demand": 0.08598769204055101
+          },
+          "calibrated": {
+            "bias": 0.1780921351819439,
+            "mae": 0.1780921351819439,
+            "rmse": 0.22557730887838012,
+            "worst": 0.37737751365431627,
+            "single_deletion_rmse_range": [
+              0.14274301070027304,
+              0.260379519012825
+            ],
+            "same_sign_shift_rmse_range": [
+              0.21812208331332897,
+              0.2331271404175988
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409362,
+              4.037783266409362
+            ],
+            "excess_above_one_velocity_head_mean": 0.1517783310164665,
+            "nonnegative_rms_excess_demand": 0.19110313102880133
+          },
+          "series_height": {
+            "bias": 0.4070189820938737,
+            "mae": 0.4070189820938737,
+            "rmse": 0.4293713862705226,
+            "worst": 0.5739590053765482,
+            "single_deletion_rmse_range": [
+              0.36878639234595995,
+              0.48060852224028583
+            ],
+            "same_sign_shift_rmse_range": [
+              0.4215173261315868,
+              0.437241247235651
+            ],
+            "predicted_loss_ratio_range": [
+              5.88363825409936,
+              36.386979179118214
+            ],
+            "excess_above_one_velocity_head_mean": 0.3807051779283963,
+            "nonnegative_rms_excess_demand": 0.3973082117026459
+          },
+          "series_absolute": {
+            "bias": 0.22630571617045972,
+            "mae": 0.22630571617045972,
+            "rmse": 0.2405329998162049,
+            "worst": 0.3265814581677371,
+            "single_deletion_rmse_range": [
+              0.20393548586367888,
+              0.27039370866544776
+            ],
+            "same_sign_shift_rmse_range": [
+              0.233757157407951,
+              0.24733645005799026
+            ],
+            "predicted_loss_ratio_range": [
+              3.5608199899918387,
+              19.951393960147765
+            ],
+            "excess_above_one_velocity_head_mean": 0.19999191200498231,
+            "nonnegative_rms_excess_demand": 0.20835249137988882
+          },
+          "series_equivalent_weight": {
+            "bias": 0.04917379659441071,
+            "mae": 0.04917379659441071,
+            "rmse": 0.054746257681829745,
+            "worst": 0.077262239106895,
+            "single_deletion_rmse_range": [
+              0.04479269780090722,
+              0.06270613968867676
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0493670185137884,
+              0.06023337318431154
+            ],
+            "predicted_loss_ratio_range": [
+              1.2197698738359413,
+              4.315477630647446
+            ],
+            "excess_above_one_velocity_head_mean": 0.022859992428933298,
+            "nonnegative_rms_excess_demand": 0.02291041572191349
+          },
+          "series_opening_measurement": {
+            "bias": 0.030860254479050414,
+            "mae": 0.03214881917025923,
+            "rmse": 0.03941940481380907,
+            "worst": 0.06212292112989532,
+            "single_deletion_rmse_range": [
+              0.028025586962563447,
+              0.04549328268234074
+            ],
+            "same_sign_shift_rmse_range": [
+              0.034684865574648185,
+              0.04444457580069927
+            ],
+            "predicted_loss_ratio_range": [
+              1.0563667882333352,
+              1.6381719216156851
+            ],
+            "excess_above_one_velocity_head_mean": 0.00454645031357301,
+            "nonnegative_rms_excess_demand": 0.005053200316033937
+          },
+          "opening_height": {
+            "bias": 0.49989129791917997,
+            "mae": 0.49989129791917997,
+            "rmse": 0.5005560632130308,
+            "worst": 0.5324802279425701,
+            "single_deletion_rmse_range": [
+              0.48945217557576187,
+              0.5120294748099178
+            ],
+            "same_sign_shift_rmse_range": [
+              0.4946307398850858,
+              0.5064914244043373
+            ],
+            "predicted_loss_ratio_range": [
+              5.494162075345076,
+              77.65111460835247
+            ],
+            "excess_above_one_velocity_head_mean": 0.4735774937537025,
+            "nonnegative_rms_excess_demand": 0.4735873891169411
+          },
+          "opening_absolute": {
+            "bias": 0.22203729781918252,
+            "mae": 0.22203729781918252,
+            "rmse": 0.22416224483465172,
+            "worst": 0.26384804158811487,
+            "single_deletion_rmse_range": [
+              0.20926781802860325,
+              0.23657084458250685
+            ],
+            "same_sign_shift_rmse_range": [
+              0.2180863571577669,
+              0.23025264392457498
+            ],
+            "predicted_loss_ratio_range": [
+              2.9717676388582435,
+              31.66871492970112
+            ],
+            "excess_above_one_velocity_head_mean": 0.19572349365370517,
+            "nonnegative_rms_excess_demand": 0.1959128794124266
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.07713408553254278,
+            "mae": 0.07713408553254278,
+            "rmse": 0.08133098938871333,
+            "worst": 0.10972301555593295,
+            "single_deletion_rmse_range": [
+              0.06932959732827075,
+              0.0907773939211475
+            ],
+            "same_sign_shift_rmse_range": [
+              0.07559836584984095,
+              0.08709955802303218
+            ],
+            "predicted_loss_ratio_range": [
+              1.5245690977497073,
+              8.841783496048459
+            ],
+            "excess_above_one_velocity_head_mean": 0.05082028136706537,
+            "nonnegative_rms_excess_demand": 0.05091241045944062
+          },
+          "opening_opening_measurement": {
+            "bias": 0.036979025546729646,
+            "mae": 0.036979025546729646,
+            "rmse": 0.04508337847135082,
+            "worst": 0.0695679555701198,
+            "single_deletion_rmse_range": [
+              0.03311768719459977,
+              0.05205034510836701
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04009420860630809,
+              0.05028583089242547
+            ],
+            "predicted_loss_ratio_range": [
+              1.1475223213393635,
+              2.3060160686881055
+            ],
+            "excess_above_one_velocity_head_mean": 0.010665221381252235,
+            "nonnegative_rms_excess_demand": 0.011095922119138473
+          },
+          "product_height": {
+            "bias": 0.3771270739240998,
+            "mae": 0.3771270739240998,
+            "rmse": 0.40032065452231097,
+            "worst": 0.5436107813002494,
+            "single_deletion_rmse_range": [
+              0.33936893601841744,
+              0.44951300491927126
+            ],
+            "same_sign_shift_rmse_range": [
+              0.39252830078854717,
+              0.4081331547733097
+            ],
+            "predicted_loss_ratio_range": [
+              5.598675411015824,
+              32.43846337767965
+            ],
+            "excess_above_one_velocity_head_mean": 0.35081326975862237,
+            "nonnegative_rms_excess_demand": 0.368019251547723
+          },
+          "product_absolute": {
+            "bias": 0.216698820369907,
+            "mae": 0.216698820369907,
+            "rmse": 0.2325830837279712,
+            "worst": 0.32320678987732276,
+            "single_deletion_rmse_range": [
+              0.19314669237209836,
+              0.26251131119203114
+            ],
+            "same_sign_shift_rmse_range": [
+              0.22576722097677174,
+              0.23943181302205416
+            ],
+            "predicted_loss_ratio_range": [
+              3.529132631018786,
+              18.040782727675673
+            ],
+            "excess_above_one_velocity_head_mean": 0.19038501620442963,
+            "nonnegative_rms_excess_demand": 0.2000514090287671
+          },
+          "product_equivalent_weight": {
+            "bias": 0.04957231794924092,
+            "mae": 0.04957231794924092,
+            "rmse": 0.05518196880734504,
+            "worst": 0.07781592300547666,
+            "single_deletion_rmse_range": [
+              0.045184366221902215,
+              0.06320412388106433
+            ],
+            "same_sign_shift_rmse_range": [
+              0.049801202757629344,
+              0.06066984567912259
+            ],
+            "predicted_loss_ratio_range": [
+              1.2249688382798813,
+              4.33582436849995
+            ],
+            "excess_above_one_velocity_head_mean": 0.02325851378376351,
+            "nonnegative_rms_excess_demand": 0.02331663636546484
+          },
+          "product_opening_measurement": {
+            "bias": 0.030733437330192175,
+            "mae": 0.03201601170253311,
+            "rmse": 0.039224546455907325,
+            "worst": 0.061702152567265,
+            "single_deletion_rmse_range": [
+              0.027970845221721375,
+              0.04526838554887279
+            ],
+            "same_sign_shift_rmse_range": [
+              0.034493322139793406,
+              0.04424697925152495
+            ],
+            "predicted_loss_ratio_range": [
+              1.0546347111325036,
+              1.6401219289597173
+            ],
+            "excess_above_one_velocity_head_mean": 0.004419633164714769,
+            "nonnegative_rms_excess_demand": 0.004867403447531335
+          }
+        }
+      },
+      "high": {
+        "n": 4,
+        "whole_loss_ratio_range": [
+          0.5744160452461169,
+          2.082509607034416
+        ],
+        "mean_head_above_one_velocity_ft": -0.012661504981999113,
+        "reported_loss_ft_range": [
+          0.01261770704596279,
+          0.06067796916686283
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.08006065315214739,
+            "mae": 0.08006065315214739,
+            "rmse": 0.10657229378904294,
+            "worst": 0.1893437637879735,
+            "single_deletion_rmse_range": [
+              0.056508271749766636,
+              0.12305506480572372
+            ],
+            "same_sign_shift_rmse_range": [
+              0.10090686092096093,
+              0.11239727480700377
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.3668639053254434
+            ],
+            "excess_above_one_velocity_head_mean": 0.06739914817014828,
+            "nonnegative_rms_excess_demand": 0.08494535599980804
+          },
+          "calibrated": {
+            "bias": 0.16245257319575304,
+            "mae": 0.16245257319575304,
+            "rmse": 0.2102163305246546,
+            "worst": 0.365849963973804,
+            "single_deletion_rmse_range": [
+              0.11960689269069413,
+              0.24264052688350635
+            ],
+            "same_sign_shift_rmse_range": [
+              0.20297598820562707,
+              0.2175623364989868
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409362,
+              4.037783266409362
+            ],
+            "excess_above_one_velocity_head_mean": 0.14979106821375393,
+            "nonnegative_rms_excess_demand": 0.18878659390304378
+          },
+          "series_height": {
+            "bias": 0.3918924568243089,
+            "mae": 0.3918924568243089,
+            "rmse": 0.41300820184172454,
+            "worst": 0.5638491007243116,
+            "single_deletion_rmse_range": [
+              0.3485098232793082,
+              0.4612494249030785
+            ],
+            "same_sign_shift_rmse_range": [
+              0.40520070649754597,
+              0.4208315288188837
+            ],
+            "predicted_loss_ratio_range": [
+              5.912168362944259,
+              36.72264222440827
+            ],
+            "excess_above_one_velocity_head_mean": 0.37923095184230976,
+            "nonnegative_rms_excess_demand": 0.3957645316575305
+          },
+          "series_absolute": {
+            "bias": 0.21187099527109404,
+            "mae": 0.21187099527109404,
+            "rmse": 0.22499218144106006,
+            "worst": 0.316951111064805,
+            "single_deletion_rmse_range": [
+              0.18441612369241941,
+              0.25200828069875997
+            ],
+            "same_sign_shift_rmse_range": [
+              0.21824973100997536,
+              0.2317626591085926
+            ],
+            "predicted_loss_ratio_range": [
+              3.5748757879501425,
+              20.13336110994826
+            ],
+            "excess_above_one_velocity_head_mean": 0.19920949028909493,
+            "nonnegative_rms_excess_demand": 0.20752900288000242
+          },
+          "series_equivalent_weight": {
+            "bias": 0.03550987086830611,
+            "mae": 0.03550987086830611,
+            "rmse": 0.040790277589940686,
+            "worst": 0.06831603264256758,
+            "single_deletion_rmse_range": [
+              0.025744298187089305,
+              0.046426697507757644
+            ],
+            "same_sign_shift_rmse_range": [
+              0.035620923714149204,
+              0.04613971683529711
+            ],
+            "predicted_loss_ratio_range": [
+              1.2211388317245881,
+              4.3519588826277165
+            ],
+            "excess_above_one_velocity_head_mean": 0.022848365886307002,
+            "nonnegative_rms_excess_demand": 0.022900439273710414
+          },
+          "series_opening_measurement": {
+            "bias": 0.01715281616097349,
+            "mae": 0.01846871892004696,
+            "rmse": 0.027370721864427527,
+            "worst": 0.05309775354142095,
+            "single_deletion_rmse_range": [
+              0.0076866600977261,
+              0.03156844025940072
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02377527669550627,
+              0.031666031905736455
+            ],
+            "predicted_loss_ratio_range": [
+              1.0561122423912432,
+              1.6481390628917822
+            ],
+            "excess_above_one_velocity_head_mean": 0.004491311178974375,
+            "nonnegative_rms_excess_demand": 0.004986049255479499
+          },
+          "opening_height": {
+            "bias": 0.4861734430920721,
+            "mae": 0.4861734430920721,
+            "rmse": 0.486685994944566,
+            "worst": 0.5234502831367228,
+            "single_deletion_rmse_range": [
+              0.4737977176618777,
+              0.49389850414060465
+            ],
+            "same_sign_shift_rmse_range": [
+              0.4807875676319067,
+              0.49259410759785094
+            ],
+            "predicted_loss_ratio_range": [
+              5.529727596552311,
+              78.72632382580805
+            ],
+            "excess_above_one_velocity_head_mean": 0.47351193811007297,
+            "nonnegative_rms_excess_demand": 0.4735215102916704
+          },
+          "opening_absolute": {
+            "bias": 0.20819757414433057,
+            "mae": 0.20819757414433057,
+            "rmse": 0.2100350361613475,
+            "worst": 0.2545624858322927,
+            "single_deletion_rmse_range": [
+              0.19292209694423118,
+              0.21861994771828153
+            ],
+            "same_sign_shift_rmse_range": [
+              0.20399302867958202,
+              0.21609108242527705
+            ],
+            "predicted_loss_ratio_range": [
+              2.9842655901063266,
+              32.0986829811603
+            ],
+            "excess_above_one_velocity_head_mean": 0.1955360691623315,
+            "nonnegative_rms_excess_demand": 0.19571909786759617
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.06341623070543495,
+            "mae": 0.06341623070543495,
+            "rmse": 0.06723287309097256,
+            "worst": 0.10069307075008574,
+            "single_deletion_rmse_range": [
+              0.05145205664559813,
+              0.07382150754353961
+            ],
+            "same_sign_shift_rmse_range": [
+              0.06156718891502073,
+              0.07294557308580374
+            ],
+            "predicted_loss_ratio_range": [
+              1.527640358421365,
+              8.951684659498055
+            ],
+            "excess_above_one_velocity_head_mean": 0.050754725723435826,
+            "nonnegative_rms_excess_demand": 0.05084395106016241
+          },
+          "opening_opening_measurement": {
+            "bias": 0.023261170719621804,
+            "mae": 0.023261170719621804,
+            "rmse": 0.032244735545965714,
+            "worst": 0.06053801076427262,
+            "single_deletion_rmse_range": [
+              0.01283278528381988,
+              0.03722341097507084
+            ],
+            "same_sign_shift_rmse_range": [
+              0.027976786833544407,
+              0.036973449534397636
+            ],
+            "predicted_loss_ratio_range": [
+              1.147507155705874,
+              2.3242286655616957
+            ],
+            "excess_above_one_velocity_head_mean": 0.010599665737622692,
+            "nonnegative_rms_excess_demand": 0.011018987698347105
+          },
+          "product_height": {
+            "bias": 0.36199396311737797,
+            "mae": 0.36199396311737797,
+            "rmse": 0.38396543692016577,
+            "worst": 0.5334219876125657,
+            "single_deletion_rmse_range": [
+              0.3189455596851575,
+              0.43020661932365417
+            ],
+            "same_sign_shift_rmse_range": [
+              0.37622346739931806,
+              0.3917276734210744
+            ],
+            "predicted_loss_ratio_range": [
+              5.624126059915926,
+              32.73172087315816
+            ],
+            "excess_above_one_velocity_head_mean": 0.34933245813537883,
+            "nonnegative_rms_excess_demand": 0.3664530875665178
+          },
+          "product_absolute": {
+            "bias": 0.20218533459937232,
+            "mae": 0.20218533459937232,
+            "rmse": 0.21701325347844888,
+            "worst": 0.31343128109342244,
+            "single_deletion_rmse_range": [
+              0.17333959037425353,
+              0.2441596458243076
+            ],
+            "same_sign_shift_rmse_range": [
+              0.21024062343988423,
+              0.22381968314089482
+            ],
+            "predicted_loss_ratio_range": [
+              3.5415548505512606,
+              18.200736483835172
+            ],
+            "excess_above_one_velocity_head_mean": 0.18952382961737319,
+            "nonnegative_rms_excess_demand": 0.19912901637436675
+          },
+          "product_equivalent_weight": {
+            "bias": 0.035907387581066846,
+            "mae": 0.035907387581066846,
+            "rmse": 0.04120225547065765,
+            "worst": 0.06887329820245525,
+            "single_deletion_rmse_range": [
+              0.0261213336706036,
+              0.04689709154880638
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03602615197248293,
+              0.04655575556284478
+            ],
+            "predicted_loss_ratio_range": [
+              1.2264142600795198,
+              4.372389646438421
+            ],
+            "excess_above_one_velocity_head_mean": 0.02324588259906773,
+            "nonnegative_rms_excess_demand": 0.023305865176371184
+          },
+          "product_opening_measurement": {
+            "bias": 0.017029884632243395,
+            "mae": 0.01833984897776461,
+            "rmse": 0.027161068521504742,
+            "worst": 0.052684941751352646,
+            "single_deletion_rmse_range": [
+              0.007641803573679053,
+              0.031326402850063266
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023573218548305512,
+              0.031453484353179434
+            ],
+            "predicted_loss_ratio_range": [
+              1.0544605773594553,
+              1.6500992927858622
+            ],
+            "excess_above_one_velocity_head_mean": 0.004368379650244281,
+            "nonnegative_rms_excess_demand": 0.004805445262702665
+          }
+        }
+      },
+      "all": {
+        "n": 8,
+        "whole_loss_ratio_range": [
+          0.3361283815311115,
+          2.082509607034416
+        ],
+        "mean_head_above_one_velocity_ft": -0.019487654573738262,
+        "reported_loss_ft_range": [
+          0.008610577070083173,
+          0.06067796916686283
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.08733389155128429,
+            "mae": 0.08733389155128429,
+            "rmse": 0.11377472584686758,
+            "worst": 0.19942647051170045,
+            "single_deletion_rmse_range": [
+              0.09545873363582288,
+              0.12162855494227924
+            ],
+            "same_sign_shift_rmse_range": [
+              0.10797042044611717,
+              0.1197199473289779
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.3668639053254434
+            ],
+            "excess_above_one_velocity_head_mean": 0.06784623697754603,
+            "nonnegative_rms_excess_demand": 0.08546811302583777
+          },
+          "calibrated": {
+            "bias": 0.17027235418884848,
+            "mae": 0.17027235418884848,
+            "rmse": 0.21803213971805047,
+            "worst": 0.37737751365431627,
+            "single_deletion_rmse_range": [
+              0.18434839833793673,
+              0.23304314897281672
+            ],
+            "same_sign_shift_rmse_range": [
+              0.21068518578319367,
+              0.2254790831343178
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409362,
+              4.037783266409362
+            ],
+            "excess_above_one_velocity_head_mean": 0.15078469961511023,
+            "nonnegative_rms_excess_demand": 0.18994839394757196
+          },
+          "series_height": {
+            "bias": 0.3994557194590913,
+            "mae": 0.3994557194590913,
+            "rmse": 0.4212692500862157,
+            "worst": 0.5739590053765482,
+            "single_deletion_rmse_range": [
+              0.39466320337595334,
+              0.44331418160934505
+            ],
+            "same_sign_shift_rmse_range": [
+              0.4134395172061041,
+              0.4291148354066931
+            ],
+            "predicted_loss_ratio_range": [
+              5.88363825409936,
+              36.72264222440827
+            ],
+            "excess_above_one_velocity_head_mean": 0.37996806488535306,
+            "nonnegative_rms_excess_demand": 0.3965371228551363
+          },
+          "series_absolute": {
+            "bias": 0.2190883557207769,
+            "mae": 0.2190883557207769,
+            "rmse": 0.23289225589335225,
+            "worst": 0.3265814581677371,
+            "single_deletion_rmse_range": [
+              0.21621912629215226,
+              0.24551666123985635
+            ],
+            "same_sign_shift_rmse_range": [
+              0.22613641206733182,
+              0.23967608316681746
+            ],
+            "predicted_loss_ratio_range": [
+              3.5608199899918387,
+              20.13336110994826
+            ],
+            "excess_above_one_velocity_head_mean": 0.1996007011470386,
+            "nonnegative_rms_excess_demand": 0.2079411547777095
+          },
+          "series_equivalent_weight": {
+            "bias": 0.042341833731358414,
+            "mae": 0.042341833731358414,
+            "rmse": 0.04827524974575336,
+            "worst": 0.077262239106895,
+            "single_deletion_rmse_range": [
+              0.04255172367216811,
+              0.05134606069893594
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04304621193084221,
+              0.05365134068596022
+            ],
+            "predicted_loss_ratio_range": [
+              1.2197698738359413,
+              4.3519588826277165
+            ],
+            "excess_above_one_velocity_head_mean": 0.022854179157620152,
+            "nonnegative_rms_excess_demand": 0.022905428040966614
+          },
+          "series_opening_measurement": {
+            "bias": 0.02400653532001195,
+            "mae": 0.0253087690451531,
+            "rmse": 0.03393409709462449,
+            "worst": 0.06212292112989532,
+            "single_deletion_rmse_range": [
+              0.02765327734466832,
+              0.03626399625201971
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02973469086672416,
+              0.03858793784823972
+            ],
+            "predicted_loss_ratio_range": [
+              1.0561122423912432,
+              1.6481390628917822
+            ],
+            "excess_above_one_velocity_head_mean": 0.0045188807462736924,
+            "nonnegative_rms_excess_demand": 0.005019737075387174
+          },
+          "opening_height": {
+            "bias": 0.493032370505626,
+            "mae": 0.493032370505626,
+            "rmse": 0.49366974289220406,
+            "worst": 0.5324802279425701,
+            "single_deletion_rmse_range": [
+              0.4878734214100251,
+              0.49771372822627535
+            ],
+            "same_sign_shift_rmse_range": [
+              0.4877582669871792,
+              0.4995910917116405
+            ],
+            "predicted_loss_ratio_range": [
+              5.494162075345076,
+              78.72632382580805
+            ],
+            "excess_above_one_velocity_head_mean": 0.47354471593188774,
+            "nonnegative_rms_excess_demand": 0.47355445084990255
+          },
+          "opening_absolute": {
+            "bias": 0.2151174359817566,
+            "mae": 0.2151174359817566,
+            "rmse": 0.2172135221672547,
+            "worst": 0.26384804158811487,
+            "single_deletion_rmse_range": [
+              0.20970657209149307,
+              0.221803932935076
+            ],
+            "same_sign_shift_rmse_range": [
+              0.21115730502188865,
+              0.22328416416976932
+            ],
+            "predicted_loss_ratio_range": [
+              2.9717676388582435,
+              32.0986829811603
+            ],
+            "excess_above_one_velocity_head_mean": 0.19562978140801832,
+            "nonnegative_rms_excess_demand": 0.19581601261103967
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.07027515811898886,
+            "mae": 0.07027515811898886,
+            "rmse": 0.07461564534001507,
+            "worst": 0.10972301555593295,
+            "single_deletion_rmse_range": [
+              0.06813936987985704,
+              0.07820099037351548
+            ],
+            "same_sign_shift_rmse_range": [
+              0.06894066894824945,
+              0.08033489167424042
+            ],
+            "predicted_loss_ratio_range": [
+              1.5245690977497073,
+              8.951684659498055
+            ],
+            "excess_above_one_velocity_head_mean": 0.050787503545250606,
+            "nonnegative_rms_excess_demand": 0.05087819227428757
+          },
+          "opening_opening_measurement": {
+            "bias": 0.030120098133175725,
+            "mae": 0.030120098133175725,
+            "rmse": 0.039193328417093665,
+            "worst": 0.0695679555701198,
+            "single_deletion_rmse_range": [
+              0.032621718219342184,
+              0.0418957737920141
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03457055224678753,
+              0.044134457960953034
+            ],
+            "predicted_loss_ratio_range": [
+              1.147507155705874,
+              2.3242286655616957
+            ],
+            "excess_above_one_velocity_head_mean": 0.010632443559437463,
+            "nonnegative_rms_excess_demand": 0.011057521819338889
+          },
+          "product_height": {
+            "bias": 0.3695605185207389,
+            "mae": 0.3695605185207389,
+            "rmse": 0.3922283028967092,
+            "worst": 0.5436107813002494,
+            "single_deletion_rmse_range": [
+              0.3655195228712128,
+              0.41339357097743834
+            ],
+            "same_sign_shift_rmse_range": [
+              0.384462328675977,
+              0.40001452607943017
+            ],
+            "predicted_loss_ratio_range": [
+              5.598675411015824,
+              32.73172087315816
+            ],
+            "excess_above_one_velocity_head_mean": 0.3500728639470006,
+            "nonnegative_rms_excess_demand": 0.36723700446495056
+          },
+          "product_absolute": {
+            "bias": 0.20944207748463967,
+            "mae": 0.20944207748463967,
+            "rmse": 0.2249329266933967,
+            "worst": 0.32320678987732276,
+            "single_deletion_rmse_range": [
+              0.20712175269083088,
+              0.2376135401663814
+            ],
+            "same_sign_shift_rmse_range": [
+              0.21814210713657015,
+              0.23175724761948488
+            ],
+            "predicted_loss_ratio_range": [
+              3.529132631018786,
+              18.200736483835172
+            ],
+            "excess_above_one_velocity_head_mean": 0.1899544229109014,
+            "nonnegative_rms_excess_demand": 0.1995907455477557
+          },
+          "product_equivalent_weight": {
+            "bias": 0.042739852765153886,
+            "mae": 0.042739852765153886,
+            "rmse": 0.04869638352754822,
+            "worst": 0.07781592300547666,
+            "single_deletion_rmse_range": [
+              0.04295410220905613,
+              0.05179383624805256
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04346287739008396,
+              0.05407526491269323
+            ],
+            "predicted_loss_ratio_range": [
+              1.2249688382798813,
+              4.372389646438421
+            ],
+            "excess_above_one_velocity_head_mean": 0.02325219819141562,
+            "nonnegative_rms_excess_demand": 0.023311251393034527
+          },
+          "product_opening_measurement": {
+            "bias": 0.023881660981217787,
+            "mae": 0.025177930340148865,
+            "rmse": 0.0337363949459742,
+            "worst": 0.061702152567265,
+            "single_deletion_rmse_range": [
+              0.027511034461965,
+              0.03605268914781667
+            ],
+            "same_sign_shift_rmse_range": [
+              0.029542223214965867,
+              0.03838695644903737
+            ],
+            "predicted_loss_ratio_range": [
+              1.0544605773594553,
+              1.6500992927858622
+            ],
+            "excess_above_one_velocity_head_mean": 0.004394006407479525,
+            "nonnegative_rms_excess_demand": 0.00483652357038976
+          }
+        }
+      }
+    },
+    "4": {
+      "opening_ft": 0.005,
+      "equivalent_loading_ft": 0.026164304633836028,
+      "low": {
+        "n": 4,
+        "whole_loss_ratio_range": [
+          0.3434751465828603,
+          3.8081889957205224
+        ],
+        "mean_head_above_one_velocity_ft": -0.023430000687166854,
+        "reported_loss_ft_range": [
+          0.016673189823874758,
+          0.04070449858962207
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.09059017180592255,
+            "mae": 0.09527118066949447,
+            "rmse": 0.12176435912189051,
+            "worst": 0.20597472538424572,
+            "single_deletion_rmse_range": [
+              0.07501255253254495,
+              0.14049743678982846
+            ],
+            "same_sign_shift_rmse_range": [
+              0.11623111449467805,
+              0.12743808926106706
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.366863905325444
+            ],
+            "excess_above_one_velocity_head_mean": 0.06716017111875569,
+            "nonnegative_rms_excess_demand": 0.08423246217314499
+          },
+          "calibrated": {
+            "bias": 0.17268995495098927,
+            "mae": 0.17268995495098927,
+            "rmse": 0.22447734775491435,
+            "worst": 0.38012123646487217,
+            "single_deletion_rmse_range": [
+              0.1379228820860166,
+              0.2592026842764607
+            ],
+            "same_sign_shift_rmse_range": [
+              0.21741721003106904,
+              0.23163524976490568
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409362,
+              4.037783266409362
+            ],
+            "excess_above_one_velocity_head_mean": 0.1492599542638224,
+            "nonnegative_rms_excess_demand": 0.18720222480168258
+          },
+          "series_height": {
+            "bias": 0.40354221558151077,
+            "mae": 0.40354221558151077,
+            "rmse": 0.4277003732746115,
+            "worst": 0.5804198524162145,
+            "single_deletion_rmse_range": [
+              0.3627778163550926,
+              0.4797425976996742
+            ],
+            "same_sign_shift_rmse_range": [
+              0.4201026929028096,
+              0.4353146240780012
+            ],
+            "predicted_loss_ratio_range": [
+              5.959629608978113,
+              35.07709310043234
+            ],
+            "excess_above_one_velocity_head_mean": 0.3801122148943439,
+            "nonnegative_rms_excess_demand": 0.3959593849299365
+          },
+          "series_absolute": {
+            "bias": 0.2230582007720665,
+            "mae": 0.2230582007720665,
+            "rmse": 0.23969895571970953,
+            "worst": 0.3343184293830391,
+            "single_deletion_rmse_range": [
+              0.19837132291684284,
+              0.2706617429801324
+            ],
+            "same_sign_shift_rmse_range": [
+              0.23315736398878575,
+              0.2462706172123066
+            ],
+            "predicted_loss_ratio_range": [
+              3.5983096492227773,
+              19.24133078839743
+            ],
+            "excess_above_one_velocity_head_mean": 0.19962820008489962,
+            "nonnegative_rms_excess_demand": 0.20758472019279148
+          },
+          "series_equivalent_weight": {
+            "bias": 0.03565229223239201,
+            "mae": 0.03854390527057805,
+            "rmse": 0.04713173083911326,
+            "worst": 0.07645627672305458,
+            "single_deletion_rmse_range": [
+              0.03183309576112144,
+              0.05432051332511519
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04266504139145398,
+              0.05186988594800315
+            ],
+            "predicted_loss_ratio_range": [
+              1.124146597108215,
+              2.9178351115215495
+            ],
+            "excess_above_one_velocity_head_mean": 0.012222291545225158,
+            "nonnegative_rms_excess_demand": 0.01224840717487604
+          },
+          "series_opening_measurement": {
+            "bias": 0.02690357968631947,
+            "mae": 0.034929313432095856,
+            "rmse": 0.0424657013288413,
+            "worst": 0.07111396168883241,
+            "single_deletion_rmse_range": [
+              0.026808876703564022,
+              0.04868110746394311
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03869463303444699,
+              0.04666566912762132
+            ],
+            "predicted_loss_ratio_range": [
+              1.0462678582905143,
+              1.3369927741882632
+            ],
+            "excess_above_one_velocity_head_mean": 0.0034735789991526206,
+            "nonnegative_rms_excess_demand": 0.00424319070437027
+          },
+          "opening_height": {
+            "bias": 0.49689618961573456,
+            "mae": 0.49689618961573456,
+            "rmse": 0.4980280205464318,
+            "worst": 0.5418031035231482,
+            "single_deletion_rmse_range": [
+              0.48255467186294837,
+              0.5122471660573737
+            ],
+            "same_sign_shift_rmse_range": [
+              0.49219885827175763,
+              0.5038660572949181
+            ],
+            "predicted_loss_ratio_range": [
+              5.5891055428504455,
+              73.50321499574497
+            ],
+            "excess_above_one_velocity_head_mean": 0.4734661889285678,
+            "nonnegative_rms_excess_demand": 0.47347521543621535
+          },
+          "opening_absolute": {
+            "bias": 0.2188284222253643,
+            "mae": 0.2188284222253643,
+            "rmse": 0.22217710796641973,
+            "worst": 0.2725041596550241,
+            "single_deletion_rmse_range": [
+              0.20264266759330957,
+              0.23698475375011097
+            ],
+            "same_sign_shift_rmse_range": [
+              0.21622959793238233,
+              0.228138316524404
+            ],
+            "predicted_loss_ratio_range": [
+              3.005207556973659,
+              30.010033692732183
+            ],
+            "excess_above_one_velocity_head_mean": 0.19539842153819748,
+            "nonnegative_rms_excess_demand": 0.19557048330068963
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.0521482218771204,
+            "mae": 0.0521482218771204,
+            "rmse": 0.06201228136189136,
+            "worst": 0.09705513578453395,
+            "single_deletion_rmse_range": [
+              0.04458098539613494,
+              0.07145832630898082
+            ],
+            "same_sign_shift_rmse_range": [
+              0.056968648245731855,
+              0.06719138871707259
+            ],
+            "predicted_loss_ratio_range": [
+              1.3217907084285356,
+              5.032248214159177
+            ],
+            "excess_above_one_velocity_head_mean": 0.028718221189953548,
+            "nonnegative_rms_excess_demand": 0.028866655541357044
+          },
+          "opening_opening_measurement": {
+            "bias": 0.030983917243284375,
+            "mae": 0.037590677686966015,
+            "rmse": 0.045673724640100194,
+            "worst": 0.07589083115069795,
+            "single_deletion_rmse_range": [
+              0.029353808595904758,
+              0.05218479777278052
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04161872790463855,
+              0.050087426336475435
+            ],
+            "predicted_loss_ratio_range": [
+              1.1187212001328346,
+              1.7739075253706151
+            ],
+            "excess_above_one_velocity_head_mean": 0.007553916556117527,
+            "nonnegative_rms_excess_demand": 0.008099952417455852
+          },
+          "product_height": {
+            "bias": 0.37351476490791524,
+            "mae": 0.37351476490791524,
+            "rmse": 0.39866421333357527,
+            "worst": 0.5498654170997381,
+            "single_deletion_rmse_range": [
+              0.3333569873520201,
+              0.44864958494664964
+            ],
+            "same_sign_shift_rmse_range": [
+              0.39113151389330153,
+              0.4062177268224932
+            ],
+            "predicted_loss_ratio_range": [
+              5.666462681771344,
+              31.293825384770912
+            ],
+            "excess_above_one_velocity_head_mean": 0.35008476422074836,
+            "nonnegative_rms_excess_demand": 0.36651649077504983
+          },
+          "product_absolute": {
+            "bias": 0.2132859302847609,
+            "mae": 0.2132859302847609,
+            "rmse": 0.23177031211181803,
+            "worst": 0.3305627085666159,
+            "single_deletion_rmse_range": [
+              0.18761503672035523,
+              0.26271458389891206
+            ],
+            "same_sign_shift_rmse_range": [
+              0.2252011939478397,
+              0.23837489645321347
+            ],
+            "predicted_loss_ratio_range": [
+              3.5622738619535057,
+              17.416457185875018
+            ],
+            "excess_above_one_velocity_head_mean": 0.189855929597594,
+            "nonnegative_rms_excess_demand": 0.19906144157131536
+          },
+          "product_equivalent_weight": {
+            "bias": 0.03572817373849685,
+            "mae": 0.03859025859330657,
+            "rmse": 0.04716352857956782,
+            "worst": 0.07638967948972228,
+            "single_deletion_rmse_range": [
+              0.031948972752189005,
+              0.054359383101228315
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0426948323964489,
+              0.051902528916890796
+            ],
+            "predicted_loss_ratio_range": [
+              1.1235076029309612,
+              2.926927107032451
+            ],
+            "excess_above_one_velocity_head_mean": 0.012298173051330005,
+            "nonnegative_rms_excess_demand": 0.012320515722169115
+          },
+          "product_opening_measurement": {
+            "bias": 0.02676581357586798,
+            "mae": 0.034788468882497564,
+            "rmse": 0.04225623717223841,
+            "worst": 0.07068980975993922,
+            "single_deletion_rmse_range": [
+              0.026741410558217615,
+              0.048438144646366345
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03849283946710562,
+              0.046450530241527725
+            ],
+            "predicted_loss_ratio_range": [
+              1.0442197557585573,
+              1.3379406535260017
+            ],
+            "excess_above_one_velocity_head_mean": 0.0033358128887011323,
+            "nonnegative_rms_excess_demand": 0.004033693934247476
+          }
+        }
+      },
+      "high": {
+        "n": 4,
+        "whole_loss_ratio_range": [
+          0.5930257878510399,
+          2.02693442616315
+        ],
+        "mean_head_above_one_velocity_ft": -0.005518377081874392,
+        "reported_loss_ft_range": [
+          0.012467054042588653,
+          0.06858755836079723
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.07126236672099612,
+            "mae": 0.07126236672099612,
+            "rmse": 0.09847535773196213,
+            "worst": 0.18149783163587113,
+            "single_deletion_rmse_range": [
+              0.044151713568968194,
+              0.11370314106983123
+            ],
+            "same_sign_shift_rmse_range": [
+              0.09313189752206114,
+              0.10400547909797889
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.366863905325444
+            ],
+            "excess_above_one_velocity_head_mean": 0.06574398963912173,
+            "nonnegative_rms_excess_demand": 0.0824727804828468
+          },
+          "calibrated": {
+            "bias": 0.15163094235966118,
+            "mae": 0.15163094235966118,
+            "rmse": 0.19863026077200274,
+            "worst": 0.35246509064760145,
+            "single_deletion_rmse_range": [
+              0.10580529579089024,
+              0.22924728400509853
+            ],
+            "same_sign_shift_rmse_range": [
+              0.19166525579157068,
+              0.2057065335181785
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409361,
+              4.037783266409363
+            ],
+            "excess_above_one_velocity_head_mean": 0.1461125652777868,
+            "nonnegative_rms_excess_demand": 0.18329142463191583
+          },
+          "series_height": {
+            "bias": 0.3829993315276146,
+            "mae": 0.3829993315276146,
+            "rmse": 0.40312884876255073,
+            "worst": 0.5558300584157418,
+            "single_deletion_rmse_range": [
+              0.33719649117393014,
+              0.4492425446729103
+            ],
+            "same_sign_shift_rmse_range": [
+              0.395460107929951,
+              0.4108127132181576
+            ],
+            "predicted_loss_ratio_range": [
+              6.025336111171753,
+              36.36045759155449
+            ],
+            "excess_above_one_velocity_head_mean": 0.3774809544457402,
+            "nonnegative_rms_excess_demand": 0.3934150556029058
+          },
+          "series_absolute": {
+            "bias": 0.20373662152994979,
+            "mae": 0.20373662152994979,
+            "rmse": 0.216316735149634,
+            "worst": 0.31082834385911495,
+            "single_deletion_rmse_range": [
+              0.17374066907989374,
+              0.24154821290947134
+            ],
+            "same_sign_shift_rmse_range": [
+              0.2096938602629872,
+              0.2229671416581697
+            ],
+            "predicted_loss_ratio_range": [
+              3.630853619507453,
+              19.937016457556606
+            ],
+            "excess_above_one_velocity_head_mean": 0.19821824444807543,
+            "nonnegative_rms_excess_demand": 0.2062054606580859
+          },
+          "series_equivalent_weight": {
+            "bias": 0.017674401520307796,
+            "mae": 0.017674401520307796,
+            "rmse": 0.027789265404907584,
+            "worst": 0.05439530505632287,
+            "single_deletion_rmse_range": [
+              0.006585941461607184,
+              0.0320863927588033
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02427628805166853,
+              0.0319775007112334
+            ],
+            "predicted_loss_ratio_range": [
+              1.1246490290263562,
+              3.0095732161678863
+            ],
+            "excess_above_one_velocity_head_mean": 0.012156024438433404,
+            "nonnegative_rms_excess_demand": 0.012178681644923948
+          },
+          "series_opening_measurement": {
+            "bias": 0.008896991847090668,
+            "mae": 0.015586144686177326,
+            "rmse": 0.024877653064441497,
+            "worst": 0.04896627306653599,
+            "single_deletion_rmse_range": [
+              0.005095572913562432,
+              0.028710617688568967
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023125863905049355,
+              0.02776166889123645
+            ],
+            "predicted_loss_ratio_range": [
+              1.0453658622502853,
+              1.361701569683256
+            ],
+            "excess_above_one_velocity_head_mean": 0.0033786147652162756,
+            "nonnegative_rms_excess_demand": 0.0041030934121951135
+          },
+          "opening_height": {
+            "bias": 0.47887613082788016,
+            "mae": 0.47887613082788016,
+            "rmse": 0.47945856375394197,
+            "worst": 0.5196510084634721,
+            "single_deletion_rmse_range": [
+              0.4652901914686747,
+              0.4848655475942771
+            ],
+            "same_sign_shift_rmse_range": [
+              0.47364405497081163,
+              0.4852820540670913
+            ],
+            "predicted_loss_ratio_range": [
+              5.67174633392252,
+              77.56637214465472
+            ],
+            "excess_above_one_velocity_head_mean": 0.47335775374600575,
+            "nonnegative_rms_excess_demand": 0.47336610801744683
+          },
+          "opening_absolute": {
+            "bias": 0.20060434969635968,
+            "mae": 0.20060434969635968,
+            "rmse": 0.20261193183743778,
+            "worst": 0.24981037810840126,
+            "single_deletion_rmse_range": [
+              0.18421106977317417,
+              0.20899972588357624
+            ],
+            "same_sign_shift_rmse_range": [
+              0.19667682302376843,
+              0.20856052088546487
+            ],
+            "predicted_loss_ratio_range": [
+              3.0345049330035203,
+              31.63482719762444
+            ],
+            "excess_above_one_velocity_head_mean": 0.19508597261448526,
+            "nonnegative_rms_excess_demand": 0.19524475755070297
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.03412816308926587,
+            "mae": 0.03412816308926587,
+            "rmse": 0.04150779681167634,
+            "worst": 0.07490304072485787,
+            "single_deletion_rmse_range": [
+              0.020664972576866364,
+              0.04677459030001203
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03668045703637853,
+              0.04657083269198208
+            ],
+            "predicted_loss_ratio_range": [
+              1.3250778876196574,
+              5.257792772497511
+            ],
+            "excess_above_one_velocity_head_mean": 0.028609786007391478,
+            "nonnegative_rms_excess_demand": 0.028747678923865486
+          },
+          "opening_opening_measurement": {
+            "bias": 0.012963858455429841,
+            "mae": 0.015136740817619893,
+            "rmse": 0.02694860490571449,
+            "worst": 0.05373873609102185,
+            "single_deletion_rmse_range": [
+              0.002384496368677011,
+              0.03110862276592021
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02438328244993775,
+              0.030430930497037968
+            ],
+            "predicted_loss_ratio_range": [
+              1.1182321641696,
+              1.8168308963734003
+            ],
+            "excess_above_one_velocity_head_mean": 0.007445481373555449,
+            "nonnegative_rms_excess_demand": 0.007958918331336735
+          },
+          "product_height": {
+            "bias": 0.35299320646546434,
+            "mae": 0.35299320646546434,
+            "rmse": 0.37396813315158484,
+            "worst": 0.5251071205828014,
+            "single_deletion_rmse_range": [
+              0.30750131184802293,
+              0.41812019784271504
+            ],
+            "same_sign_shift_rmse_range": [
+              0.36636746318821495,
+              0.38158826082287994
+            ],
+            "predicted_loss_ratio_range": [
+              5.7250707156148435,
+              32.41529133228033
+            ],
+            "excess_above_one_velocity_head_mean": 0.34747482938359,
+            "nonnegative_rms_excess_demand": 0.36394976488717146
+          },
+          "product_absolute": {
+            "bias": 0.1938539513816842,
+            "mae": 0.1938539513816842,
+            "rmse": 0.20812440794135267,
+            "worst": 0.30675715643424173,
+            "single_deletion_rmse_range": [
+              0.162442937365846,
+              0.23350722059363416
+            ],
+            "same_sign_shift_rmse_range": [
+              0.20148064038984495,
+              0.21480165817160773
+            ],
+            "predicted_loss_ratio_range": [
+              3.591064563227646,
+              18.02814382678118
+            ],
+            "excess_above_one_velocity_head_mean": 0.1883355742998098,
+            "nonnegative_rms_excess_demand": 0.19752917115367927
+          },
+          "product_equivalent_weight": {
+            "bias": 0.017754600642797966,
+            "mae": 0.017754600642797966,
+            "rmse": 0.027781201972435585,
+            "worst": 0.05434380501068736,
+            "single_deletion_rmse_range": [
+              0.006681606321173233,
+              0.0320758900363036
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02425313450196179,
+              0.0319801910726203
+            ],
+            "predicted_loss_ratio_range": [
+              1.124145702109574,
+              3.0188097681217236
+            ],
+            "excess_above_one_velocity_head_mean": 0.012236223560923576,
+            "nonnegative_rms_excess_demand": 0.012255739809556937
+          },
+          "product_opening_measurement": {
+            "bias": 0.00876572222164778,
+            "mae": 0.015513824168089392,
+            "rmse": 0.024686138270399786,
+            "worst": 0.048559092779474344,
+            "single_deletion_rmse_range": [
+              0.005152222797187975,
+              0.028489166185038977
+            ],
+            "same_sign_shift_rmse_range": [
+              0.022959847155112737,
+              0.027554851735364507
+            ],
+            "predicted_loss_ratio_range": [
+              1.0434076387272844,
+              1.3626811350995494
+            ],
+            "excess_above_one_velocity_head_mean": 0.0032473451397733886,
+            "nonnegative_rms_excess_demand": 0.003903604054358808
+          }
+        }
+      },
+      "all": {
+        "n": 8,
+        "whole_loss_ratio_range": [
+          0.3434751465828603,
+          3.8081889957205224
+        ],
+        "mean_head_above_one_velocity_ft": -0.014474188884520622,
+        "reported_loss_ft_range": [
+          0.012467054042588653,
+          0.06858755836079723
+        ],
+        "cases": {
+          "fixed": {
+            "bias": 0.08092626926345933,
+            "mae": 0.0832667736952453,
+            "rmse": 0.11073381424118524,
+            "worst": 0.20597472538424572,
+            "single_deletion_rmse_range": [
+              0.08917898009388207,
+              0.11837678915642731
+            ],
+            "same_sign_shift_rmse_range": [
+              0.10531671831370044,
+              0.11631338331617695
+            ],
+            "predicted_loss_ratio_range": [
+              2.3668639053254434,
+              2.366863905325444
+            ],
+            "excess_above_one_velocity_head_mean": 0.06645208037893871,
+            "nonnegative_rms_excess_demand": 0.08335726484333006
+          },
+          "calibrated": {
+            "bias": 0.16216044865532522,
+            "mae": 0.16216044865532522,
+            "rmse": 0.21194817780466355,
+            "worst": 0.38012123646487217,
+            "single_deletion_rmse_range": [
+              0.17520766706403615,
+              0.2265814317779381
+            ],
+            "same_sign_shift_rmse_range": [
+              0.20494610693465515,
+              0.21905486397899926
+            ],
+            "predicted_loss_ratio_range": [
+              4.037783266409361,
+              4.037783266409363
+            ],
+            "excess_above_one_velocity_head_mean": 0.1476862597708046,
+            "nonnegative_rms_excess_demand": 0.18525714468583523
+          },
+          "series_height": {
+            "bias": 0.39327077355456264,
+            "mae": 0.39327077355456264,
+            "rmse": 0.4155962451730414,
+            "worst": 0.5804198524162145,
+            "single_deletion_rmse_range": [
+              0.386351931891967,
+              0.43760881992962164
+            ],
+            "same_sign_shift_rmse_range": [
+              0.4079675045565277,
+              0.42324101129134195
+            ],
+            "predicted_loss_ratio_range": [
+              5.959629608978113,
+              36.36045759155449
+            ],
+            "excess_above_one_velocity_head_mean": 0.37879658467004207,
+            "nonnegative_rms_excess_demand": 0.39468927049587443
+          },
+          "series_absolute": {
+            "bias": 0.21339741115100816,
+            "mae": 0.21339741115100816,
+            "rmse": 0.2283073797306125,
+            "worst": 0.3343184293830391,
+            "single_deletion_rmse_range": [
+              0.20881477263372594,
+              0.24111202404167634
+            ],
+            "same_sign_shift_rmse_range": [
+              0.2217361849295152,
+              0.2349080279187418
+            ],
+            "predicted_loss_ratio_range": [
+              3.5983096492227773,
+              19.937016457556606
+            ],
+            "excess_above_one_velocity_head_mean": 0.1989232222664875,
+            "nonnegative_rms_excess_demand": 0.2068962397709694
+          },
+          "series_equivalent_weight": {
+            "bias": 0.0266633468763499,
+            "mae": 0.028109153395442923,
+            "rmse": 0.03868877953383263,
+            "worst": 0.07645627672305458,
+            "single_deletion_rmse_range": [
+              0.029590082904793234,
+              0.041359417667182326
+            ],
+            "same_sign_shift_rmse_range": [
+              0.034710545360899084,
+              0.04308738574104831
+            ],
+            "predicted_loss_ratio_range": [
+              1.124146597108215,
+              3.0095732161678863
+            ],
+            "excess_above_one_velocity_head_mean": 0.012189157991829281,
+            "nonnegative_rms_excess_demand": 0.012213594166541688
+          },
+          "series_opening_measurement": {
+            "bias": 0.01790028576670507,
+            "mae": 0.02525772905913659,
+            "rmse": 0.03480110207554546,
+            "worst": 0.07111396168883241,
+            "single_deletion_rmse_range": [
+              0.025723080515087038,
+              0.03719877467563169
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03187538397435693,
+              0.038395279232968704
+            ],
+            "predicted_loss_ratio_range": [
+              1.0453658622502853,
+              1.361701569683256
+            ],
+            "excess_above_one_velocity_head_mean": 0.003426096882184448,
+            "nonnegative_rms_excess_demand": 0.004173729920757524
+          },
+          "opening_height": {
+            "bias": 0.4878861602218074,
+            "mae": 0.4878861602218074,
+            "rmse": 0.4888314758719972,
+            "worst": 0.5418031035231482,
+            "single_deletion_rmse_range": [
+              0.48078790860690995,
+              0.4937774997520071
+            ],
+            "same_sign_shift_rmse_range": [
+              0.48301056245863555,
+              0.49466133651898697
+            ],
+            "predicted_loss_ratio_range": [
+              5.5891055428504455,
+              77.56637214465472
+            ],
+            "excess_above_one_velocity_head_mean": 0.47341197133728674,
+            "nonnegative_rms_excess_demand": 0.4734206648700264
+          },
+          "opening_absolute": {
+            "bias": 0.209716385960862,
+            "mae": 0.209716385960862,
+            "rmse": 0.21261968656173474,
+            "worst": 0.2725041596550241,
+            "single_deletion_rmse_range": [
+              0.20262510487512636,
+              0.2180077653340411
+            ],
+            "same_sign_shift_rmse_range": [
+              0.20668455643410136,
+              0.2185687332838409
+            ],
+            "predicted_loss_ratio_range": [
+              3.005207556973659,
+              31.63482719762444
+            ],
+            "excess_above_one_velocity_head_mean": 0.19524219707634138,
+            "nonnegative_rms_excess_demand": 0.19540768829488017
+          },
+          "opening_equivalent_weight": {
+            "bias": 0.04313819248319313,
+            "mae": 0.04313819248319313,
+            "rmse": 0.05276561492044694,
+            "worst": 0.09705513578453395,
+            "single_deletion_rmse_range": [
+              0.042851873706840106,
+              0.05632871125466501
+            ],
+            "same_sign_shift_rmse_range": [
+              0.047910765029080565,
+              0.05780798031134341
+            ],
+            "predicted_loss_ratio_range": [
+              1.3217907084285356,
+              5.257792772497511
+            ],
+            "excess_above_one_velocity_head_mean": 0.02866400359867251,
+            "nonnegative_rms_excess_demand": 0.028807228655782034
+          },
+          "opening_opening_measurement": {
+            "bias": 0.02197388784935711,
+            "mae": 0.026363709252292953,
+            "rmse": 0.037498776172456574,
+            "worst": 0.07589083115069795,
+            "single_deletion_rmse_range": [
+              0.028004712518513816,
+              0.04008490225433256
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03410764559034955,
+              0.04144147564896434
+            ],
+            "predicted_loss_ratio_range": [
+              1.1182321641696,
+              1.8168308963734003
+            ],
+            "excess_above_one_velocity_head_mean": 0.007499698964836488,
+            "nonnegative_rms_excess_demand": 0.008029745019922388
+          },
+          "product_height": {
+            "bias": 0.36325398568668976,
+            "mae": 0.36325398568668976,
+            "rmse": 0.3865134665220346,
+            "worst": 0.5498654170997381,
+            "single_deletion_rmse_range": [
+              0.35712928861383575,
+              0.40765321548554495
+            ],
+            "same_sign_shift_rmse_range": [
+              0.37895183021291373,
+              0.39409544680360364
+            ],
+            "predicted_loss_ratio_range": [
+              5.666462681771344,
+              32.41529133228033
+            ],
+            "excess_above_one_velocity_head_mean": 0.3487797968021692,
+            "nonnegative_rms_excess_demand": 0.3652353825764178
+          },
+          "product_absolute": {
+            "bias": 0.20356994083322255,
+            "mae": 0.20356994083322255,
+            "rmse": 0.22026489365914412,
+            "worst": 0.3305627085666159,
+            "single_deletion_rmse_range": [
+              0.19959290093820437,
+              0.23309101058332493
+            ],
+            "same_sign_shift_rmse_range": [
+              0.2136703374446656,
+              0.2268946270985195
+            ],
+            "predicted_loss_ratio_range": [
+              3.5622738619535057,
+              18.02814382678118
+            ],
+            "excess_above_one_velocity_head_mean": 0.1890957519487019,
+            "nonnegative_rms_excess_demand": 0.19829678637979703
+          },
+          "product_equivalent_weight": {
+            "bias": 0.026741387190647413,
+            "mae": 0.028172429618052275,
+            "rmse": 0.03870525552886177,
+            "worst": 0.07638967948972228,
+            "single_deletion_rmse_range": [
+              0.029639238740690115,
+              0.04137663570727181
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03472076645561783,
+              0.043108033642292175
+            ],
+            "predicted_loss_ratio_range": [
+              1.1235076029309612,
+              3.0188097681217236
+            ],
+            "excess_above_one_velocity_head_mean": 0.01226719830612679,
+            "nonnegative_rms_excess_demand": 0.012288170448438919
+          },
+          "product_opening_measurement": {
+            "bias": 0.017765767898757882,
+            "mae": 0.025151146525293475,
+            "rmse": 0.0346048768431688,
+            "worst": 0.07068980975993922,
+            "single_deletion_rmse_range": [
+              0.025587192127397993,
+              0.03698890970776079
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03169269057390444,
+              0.038189799776098605
+            ],
+            "predicted_loss_ratio_range": [
+              1.0434076387272844,
+              1.3626811350995494
+            ],
+            "excess_above_one_velocity_head_mean": 0.0032915790142372604,
+            "nonnegative_rms_excess_demand": 0.003969181991820947
+          }
+        }
+      }
+    }
+  }
+}

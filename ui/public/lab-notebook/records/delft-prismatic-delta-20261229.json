@@ -1,0 +1,117 @@
+{
+  "id": "delft-prismatic-delta-20261229",
+  "title": "Where in the San Francisco watershed should Delft transport physics apply?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Only a small part of the original network resembles an isolated uniform reversing flume.",
+  "question": "A prismatic, periodically forced tidal flume applies best to fairly uniform channels with observed tidal excursion and through-flow.",
+  "method": [
+    "Use shape and hydraulic drivers to screen physically similar Bay channels in the prelaunch archive. Include discharge reversals, width variation and network proximity. Before changing the solver distinguish prescribed DSM2 inputs from Sturgeon hydraulics, identify support and apply the full archived suite to a plausible candidate only if tests support it."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "Of 3,306 surveyed channel starts, 2,112 have only two sections. With three or more and 10% width variability, 329 passed the shape, coverage and reversal check, 127 when both ends were restricted to at most two incident reaches.",
+    "That last count falls to 52 at 5% variation and increases to 263 at 20%. A repeat date on one channel is not a separate river."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Delft appendix located before registration. Do not use measured salt limits to choose physical parameters. A sensitivity test on a known flume is a development experiment. Preserve untouched field and operational records."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A uniform-flume result cannot resolve a branching tidal channel or multiple returns through storage.",
+  "prediction": "The sampled flows come from the archived Sturgeon water histories. The survey and network are historical inputs. There was no forecast change.",
+  "decision": "Do not substitute a Delft diffusivity for local geometry. Keep the well-supported nearly prismatic reaches for mechanism tests.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delft-prismatic-delta-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "representativeness",
+      "path": "tools/validation/bay_reaches_20261229/representativeness.md"
+    },
+    {
+      "label": "admittance",
+      "path": "tools/validation/bay_reaches_20261229/admittance.py"
+    },
+    {
+      "label": "analogue",
+      "path": "tools/validation/bay_reaches_20261229/analogue.py"
+    },
+    {
+      "label": "coupled",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "analogue shape",
+      "path": "tools/validation/bay_reaches_20261229/analogue-shape.csv"
+    },
+    {
+      "label": "analogue storage",
+      "path": "tools/validation/bay_reaches_20261229/analogue-storage.csv"
+    },
+    {
+      "label": "analogue points",
+      "path": "tools/validation/bay_reaches_20261229/analogue-points.csv"
+    },
+    {
+      "label": "analogue pairs",
+      "path": "tools/validation/bay_reaches_20261229/analogue-pairs.csv"
+    },
+    {
+      "label": "aug19 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/aug19-admittance-net.json"
+    },
+    {
+      "label": "sep03 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/sep03-admittance-net.json"
+    },
+    {
+      "label": "oct03 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/oct03-admittance-net.json"
+    },
+    {
+      "label": "oct18 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/oct18-admittance-net.json"
+    },
+    {
+      "label": "nov02 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/nov02-admittance-net.json"
+    },
+    {
+      "label": "nov19 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/nov19-admittance-net.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

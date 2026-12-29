@@ -1,0 +1,154 @@
+{
+  "transit": {
+    "child": {
+      "trials": 72,
+      "wrong_or_missing": 0,
+      "failures": 0,
+      "examples": [],
+      "worst_abs_s_on_correct_path": 60.0,
+      "max_balance_error": 0.0
+    },
+    "junction": {
+      "trials": 72,
+      "wrong_or_missing": 0,
+      "failures": 0,
+      "examples": [],
+      "worst_abs_s_on_correct_path": 60.0,
+      "max_balance_error": 0.0
+    },
+    "endpoint": {
+      "trials": 72,
+      "wrong_or_missing": 0,
+      "failures": 0,
+      "examples": [],
+      "worst_abs_s_on_correct_path": 60.0,
+      "max_balance_error": 0.0
+    },
+    "overwrite": {
+      "trials": 72,
+      "wrong_or_missing": 36,
+      "failures": 36,
+      "examples": [
+        {
+          "id": "442",
+          "step": 60.0,
+          "speed": -0.5,
+          "reversal": false,
+          "node": 0.3333333333333333,
+          "time_s": -1.0,
+          "target_s": 5836.92,
+          "expected": "0",
+          "receiving": "-1",
+          "mass_received": 0.0,
+          "mass_remaining": 1.0,
+          "ok": false
+        },
+        {
+          "id": "442",
+          "step": 60.0,
+          "speed": 0.5,
+          "reversal": true,
+          "node": 0.3333333333333333,
+          "time_s": -1.0,
+          "target_s": 660.0,
+          "expected": "0",
+          "receiving": "-1",
+          "mass_received": 0.0,
+          "mass_remaining": 1.0,
+          "ok": false
+        }
+      ],
+      "worst_abs_s_on_correct_path": 60.0,
+      "max_balance_error": 0.0
+    }
+  },
+  "slack": {
+    "parent": {
+      "cases": 27,
+      "max_error": 0.0,
+      "penetration_ranges": [
+        [
+          0.406982421875,
+          0.4127513744212963,
+          0.424072265625
+        ],
+        [
+          0.470947265625,
+          0.4742024739583333,
+          0.47607421875
+        ]
+      ],
+      "ok": true
+    },
+    "child": {
+      "cases": 27,
+      "max_error": 0.47607421875,
+      "penetration_ranges": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "ok": false
+    },
+    "junction": {
+      "cases": 27,
+      "max_error": 0.0,
+      "penetration_ranges": [
+        [
+          0.406982421875,
+          0.4127513744212963,
+          0.424072265625
+        ],
+        [
+          0.470947265625,
+          0.4742024739583333,
+          0.47607421875
+        ]
+      ],
+      "ok": true
+    },
+    "endpoint": {
+      "cases": 27,
+      "max_error": 0.0,
+      "penetration_ranges": [
+        [
+          0.406982421875,
+          0.4127513744212963,
+          0.424072265625
+        ],
+        [
+          0.470947265625,
+          0.4742024739583333,
+          0.47607421875
+        ]
+      ],
+      "ok": true
+    }
+  },
+  "lock": "292440c3c6a48301753148394678b1d55cdb59abcf65dd47f79c313de9529982",
+  "parameters": [
+    "442 2918.46 0.3333333333333333",
+    "442 2918.46 0.5",
+    "442 2918.46 0.6666666666666666",
+    "464 379.2102406091296 0.3333333333333333",
+    "464 379.2102406091296 0.5",
+    "464 379.2102406091296 0.6666666666666666",
+    "528 340.81982232439026 0.3333333333333333",
+    "528 340.81982232439026 0.5",
+    "528 340.81982232439026 0.6666666666666666"
+  ],
+  "private": "1cfd62028d3dfb43289f6d33cef082cb2c256af54c76022f3281163a18b63cb4",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "crates": {
+    "fdmr-compute": "1703bf2b852e06e06f6cd2081d91bd8782f97e104b0f3417a7f78770bf927a2e",
+    "fdmr-format": "9e0f5ac32a4f4bf494c6bad4573b2ed83c61beefd78ff839242c73a1521e2f09",
+    "fdmr-math": "f4a975862e0d0a9a39de06264961e8e4382b6835c229c3b12cf872e95444c57d"
+  }
+}

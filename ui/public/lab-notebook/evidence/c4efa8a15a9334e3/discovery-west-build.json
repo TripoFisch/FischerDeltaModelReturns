@@ -1,0 +1,41 @@
+{
+ "source": "77682e644e44e4d0c384dac1ffecf597e672a09532bc52db90b99f4f81bdbded",
+ "original": "aac0ba339379276be79d78f5889713c56b1b586526a72e38b2b6712eab52b5da",
+ "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "binary": "4df0484c02a205038e92a214ca6d714b3dba06d00d8689adfb7c3af65660e2ee",
+ "commands": [
+  [
+   "rustc",
+   "--edition",
+   "2021",
+   "-O",
+   "-C",
+   "codegen-units=1",
+   "--test",
+   "western.rs",
+   "-o",
+   "test"
+  ],
+  [
+   "rustc",
+   "--edition",
+   "2021",
+   "-O",
+   "-C",
+   "codegen-units=1",
+   "western.rs",
+   "-o",
+   "western"
+  ]
+ ],
+ "tests": [
+  "",
+  "running 3 tests",
+  "test tests::exact_storage ... ok",
+  "test tests::signed_roots ... ok",
+  "test tests::still_and_symmetric ... ok",
+  "",
+  "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+  ""
+ ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "gridley-width-fraction-20261229",
+  "title": "Does a mixed shoreline pixel carry more information than a yes or no water label?",
+  "date": "2026-12-29",
+  "phase": "Gridley shoreline and gauge context",
+  "status": "completed",
+  "summary": "Estimating a partial water fraction at mixed bank pixels slightly improved control error. It could not recover missing comparison dates.",
+  "question": "Can a local pair of wet and dry spectral references reduce the day-to-day variation seen in the original map?",
+  "method": [
+    "The original 18-scene experiment had no eligible same-year controls at matched release. Keep that failure. Use the same 2022 reference water eroded 20 m for a wet endpoint and the 35–60 m outer corridor as a dry endpoint. Compare linear mixtures in the green and near-infrared plane with a near-infrared-only variant. Use separate central and southern zones. Include the effect of digital values near the sensor floor. Recheck 2024 control fit and the original 2026 criteria."
+  ],
+  "measured": [
+    "Require improved control error in both whole and stem regions over the fixed masks and the same original support criteria for any 2026 attribution. Do not turn a mixture fraction into an inferred depth."
+  ],
+  "results": [
+    "The near-infrared endpoint method lowered whole-corridor 2024 leave-one-date-out error from 0.279 to 0.262 m and stem error from 0.289 to 0.269. The two-band method gave 0.271 m in both.",
+    "Whole-corridor rank correlation reached 0.952 with two bands. On six dates more than 40% of apparently wet reference pixels had near-infrared values at one count or below."
+  ],
+  "limitations": [
+    "Imaging diagnosis only, without changing any reported level or model. Hold a fixed corridor from the two earlier 2022 Gridley crops. Select up to eight 2024 and ten 2026 optical dates using only scene identifiers, coverage, dates and cloud metadata before comparing levels. Use 1600 m squares with green, near-infrared and scene classification from public Copernicus Sentinel-2 imagery. No 2025. Keep actual scenes and raw California data private with hashes. Retain unsupported scenes, gaps and coverage limits.",
+    "The satellite comparison observes open-water extent at particular overpasses. Stage and computed discharge are dependent, and neither air imagery nor a later release independently measures water depth or the station datum."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public for the public evidence check. Follow reproduce.md for an offline rerun using the archived optical subsets, CDEC responses and 2022 reference crops."
+  ],
+  "physics": "Optical mixture at an edge can recover some area variation. A signal at the digital floor and uncertain vegetation or bank references limit the inference.",
+  "prediction": "The exploratory measurement method improved a small earlier sample. It met no complete 2026 attribution gate.",
+  "decision": "Keep fractional mapping for spatial tests only. It cannot replace stage readings or determine water depth.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_width_20261229/fraction-plan.md"
+    },
+    {
+      "label": "Earlier location check",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Disputed level interval",
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md"
+    },
+    {
+      "label": "Discharge and stage checks",
+      "path": "tools/validation/bay_feather_ledger_20261229/stage.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/wv_mix.py",
+      "label": "wv_mix.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/fraction.json",
+      "label": "Mixed shoreline tests"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/cloud.json",
+      "label": "Cloud, overlap and optical endpoints"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/wv_common.py",
+      "label": "wv_common.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/rules.md",
+      "label": "rules.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

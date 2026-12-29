@@ -1,0 +1,120 @@
+{
+  "id": "thermal-gaps-concurrent-20261229",
+  "title": "Can clustered gaps defeat the single-hour error check?",
+  "date": "2026-12-29",
+  "phase": "Missing temperature peaks",
+  "status": "completed",
+  "summary": "Removing the warmest reading every day defeated the narrow weekly screen on every tested week.",
+  "question": "Would repeat sensor outages and missing peak measurements at several sites cause larger weekly bias than single deletions suggest?",
+  "method": [
+    "Use only intact seven-day records. Delete one observation every day, at the peak, a common clock time, or a replayed single-gap pattern from 2021. Score both reconstructed weekly maxima and the retained-width brackets. Count unique windows, coverage, excluded cases and absolute bias by year and thermometer. Do not assume overlap means independent trials."
+  ],
+  "measured": [
+    "Reject unconditional recovery if simultaneous deletion systematically hides warm weeks. Report conditional and attempted counts together."
+  ],
+  "results": [
+    "In 2024 repeating earlier gap times retained 191 of 566 weeks under the narrow rule. In 2026 it retained 109 of 403. Every retained week was covered in both years.",
+    "Deleting the actual peak each day gave a mean weekly bias of −0.040°C in 2024 and −0.042°C in 2026. A quadratic reduced these to −0.017°C and −0.020°C, but no stress week met the narrow rule."
+  ],
+  "limitations": [
+    "Observed-hour sensitivity on previous Sacramento and Feather summer archives. Use 2021 to set physical change scales, 2022 for selecting the gap method, 2023 for comparing forecast rules and 2024 then 2026 as separate checks. May through July only, no 2025. Dates appeared in prior research. All original missing data and forecast trajectories remain intact. A station reading and experienced fish temperature are distinct quantities.",
+    "The narrow-gap evidence assumes temperature changes resemble those sampled earlier. Forecast dates are shared with previous studies. Real temperature can peak between readings, and forecast starts overlap."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the visible evidence and follow reproduce.md for an exact replay with the earlier summer observations and archived forecasts."
+  ],
+  "physics": "Repeated afternoon omissions can hide heat in ways that unrelated clock-hour gaps do not.",
+  "prediction": "Acceptance depends strongly on which hours disappear. Many overlapping weeks share the same observations.",
+  "decision": "Retain the empirical width screen for diagnosis only and seek subhourly readings.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_gaps_20261229/concurrent-plan.md"
+    },
+    {
+      "label": "Matched complete-week controls",
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md"
+    },
+    {
+      "label": "Original sensor locations",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_gap.py",
+      "label": "Daily high estimators and brackets"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_replay.py",
+      "label": "Deletion and repeated gap trials"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/repeated-2023.json",
+      "label": "repeated-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/repeated-2024.json",
+      "label": "repeated-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/repeated-2026.json",
+      "label": "repeated-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/gap-choice.json",
+      "label": "gap-choice.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_data.py",
+      "label": "tg_data.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

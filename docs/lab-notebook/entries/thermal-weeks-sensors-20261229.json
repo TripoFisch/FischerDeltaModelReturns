@@ -1,0 +1,128 @@
+{
+  "id": "thermal-weeks-sensors-20261229",
+  "title": "How dependent are the apparent gains on individual sensors and summer clocks?",
+  "date": "2026-12-29",
+  "phase": "Seven-day maximum temperature",
+  "status": "completed",
+  "summary": "A single delayed final reading invalidated the strict seven-day launch rule at every station.",
+  "question": "Do missing maxima, shifted hours, near-threshold temperature or flagged readings explain forecast differences?",
+  "method": [
+    "Hold forecasts fixed and rescore after excluding flagged target weeks, accepting 23-hour targets, moving the observation clock one hour and shifting observed temperatures by plus or minus 0.3°C. Report changes in measured event counts and misses. Test forecast masking against damage to every future observation and evaluate reduced launch availability if the final reading is delayed."
+  ],
+  "measured": [
+    "These are sensitivity choices, no instrument accuracy or causal diagnosis. No final-hour purge from an already frozen forecast. Mark the historical archive as retrospective."
+  ],
+  "results": [
+    "Erasing all later observations preserved the new calculations for 117 launches. Excluding flagged target weeks left 2,087 and 1,105 comparisons. The one-hour target shift changed selected errors by at most 0.002°C at reported precision.",
+    "Allowing one missing observation a day increased comparison counts to 2,466 and 1,212. In 2024 the selected method missed 43 of 64 adult-index comparisons versus 51 misses for the old blend."
+  ],
+  "limitations": [
+    "Study of previous research forecasts and new post-processing using archived air forecasts and observed histories. These dates are already studied. Use 39 launches from late May through mid-July per summer, 2023 development and 2024 then 2026 blocked checks. No 2025. Standard-time hourly days end at 08 UTC. Use antecedents only through the issue stamp. No fresh blind benchmark, live warning or inference of fish presence or survival. Station temperature can differ from actual exposure.",
+    "These are overlapping replays from already studied dates. The meter readings lack publication-time snapshots and may miss a peak between hours. The temperature indices do not directly measure a fish response."
+  ],
+  "reproduction": [
+    "Check the public evidence with python -B verify_final.py public. Use reproduce.md to replay from the earlier water archives and issued weather records."
+  ],
+  "physics": "Near-peak absences can lower measured maxima while nighttime gaps may have little effect. Completeness alone makes no distinction.",
+  "prediction": "A 0.3°C change to measured water could reverse the ranking in 2026. No calibration error was established by this stress test.",
+  "decision": "Preserve the strict comparison and test explicit limits on the importance of missing hours separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_weeks_20261229/sensors-plan.md"
+    },
+    {
+      "label": "Earlier hourly temperature study",
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md"
+    },
+    {
+      "label": "Earlier station and air support",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_bands.py",
+      "label": "Thresholds, duration and uncertainty"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/screens-2024.json",
+      "label": "screens-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/screens-2026.json",
+      "label": "screens-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_compare.py",
+      "label": "Fair forecast comparisons and masking"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_predict.py",
+      "label": "Launch-side heating calculations"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/forecast-2023.json",
+      "label": "forecast-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/forecast-2024.json",
+      "label": "forecast-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/forecast-2026.json",
+      "label": "forecast-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_data.py",
+      "label": "mt_data.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

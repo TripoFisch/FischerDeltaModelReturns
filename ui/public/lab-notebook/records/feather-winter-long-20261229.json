@@ -1,0 +1,116 @@
+{
+  "id": "feather-winter-long-20261229",
+  "title": "Can the two-path model improve 12-hour and two-week discharge?",
+  "date": "2026-12-29",
+  "phase": "Feather River seasonal transfer",
+  "status": "completed",
+  "summary": "The six-hour improvements provide little leverage over the last day of a two-week forecast.",
+  "question": "Are gains sustained when no new upstream releases can be observed?",
+  "method": [
+    "At 08 UTC daily launches and 12-hour rolling leads use the prior 3-hour, distributed 3–6 hour, simple two-path and earlier fallback controls. Score hours 1–336 and the last 24 hours separately, using only complete potential windows. Count each date and overlapping forecasts separately. No direct external forecast is assumed."
+  ],
+  "measured": [
+    "Require matched improvements at every registered horizon before claiming a general gain. Report complete two-week block counts and missing support. A discharge forecast at 14 days needs more than local hydraulic timing."
+  ],
+  "results": [
+    "Winter 2024 showed 19.72 to 19.58 m³/s at hour 12 and 158.46 to 158.45 on day 14. Holding scored 158.54 on that final day.",
+    "The 2022 winter day 14 result worsened from 48.21 to 48.24 m³/s. Only three full two-week blocks of daily starts were available per period."
+  ],
+  "limitations": [
+    "Use bounded public CDEC records on Jan 4 through day 63 after Jan 4 in each of 2022, 2023 and 2024. All dates precede the March clock change. Leave the first week for history. Also test the 63 days from May 12, 2022 separately because earlier summer GRL and THA training saw parts of that interval. The 2018–20 summers lack published TFB and TAB hourly records. Use fixed standard JSON observation time and both 1 and 2 hours withheld. Add a civil-time sensitivity in summer only. Data delivery times are unknown. Use neither 2025 nor externally reserved dates. No production changes.",
+    "These are reconstructed launches, with no claim that every gauge sample arrived by the stated cutoff. Weekly resampling cannot separate all storm and overlapping-lead dependence. No direct competitor product was included in this experiment."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the exact offline rerun. The 24 California archives, earlier Gridley inputs and protected plan hashes are listed in the receipts."
+  ],
+  "physics": "A local pulse changes water already in transit. It cannot supply an operating instruction that arrives days later.",
+  "prediction": "The candidate did not improve day 14 consistently. Complete future calendars also have missing individual observed hours.",
+  "decision": "Do not extend the short-lead interpretation to a two-week gain. Prioritize genuine release forecasts.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_winter_20261229/long-plan.md"
+    },
+    {
+      "label": "Earlier three-summer results",
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md"
+    },
+    {
+      "label": "Outlet station inventory",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Original survey and travel rules",
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_packet.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_score.py",
+      "label": "Matched scores and coverage"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2022.json",
+      "label": "Independent winter 2022"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2023.json",
+      "label": "Independent winter 2023"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2024.json",
+      "label": "Independent winter 2024"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/summer-2022.json",
+      "label": "Summer 2022 overlap check"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_source.py",
+      "label": "fw_source.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

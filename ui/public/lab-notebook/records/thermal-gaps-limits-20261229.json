@@ -1,0 +1,128 @@
+{
+  "id": "thermal-gaps-limits-20261229",
+  "title": "How narrowly can local rates bound an unseen peak?",
+  "date": "2026-12-29",
+  "phase": "Missing temperature peaks",
+  "status": "completed",
+  "summary": "The largest earlier hourly change was the only bracket passing the 2022 peak screen. Even that bracket failed on some narrow cases.",
+  "question": "Can one-sided hour-to-hour rates or a curvature constraint identify days whose measured maximum is reliable?",
+  "method": [
+    "Fit the 2021 absolute adjacent and second-hour differences at each gauge. Compare maximum versus 99th-percentile limits for slope-only, curvature-only and both. Omit impossible intersections. Test full peak deletion, interior and edge deletion, and all 24 single omissions. Select the 2022 candidate accepting the most narrow tests at 99% or higher observed peak coverage across gauges in aggregate, with station failures shown. Also check widths and 2021 sample counts."
+  ],
+  "measured": [
+    "A narrow case has estimated upper and lower daily maxima no more than 0.1°C apart. If no candidate meets 99% coverage on peak removals, retain the maximum slope as a diagnostic only. These empirical limits cannot be treated as a physical guarantee."
+  ],
+  "results": [
+    "It covered 676 of 679 deliberately removed 2022 highs. Only four of six narrow cases were covered. The 2023 score was 634 of 638, including failures at Red Bluff.",
+    "The bracket covered 701 of 702 peak deletions in 2024 and 655 of 656 in 2026. Keswick and Balls Ferry each had one failure in different years."
+  ],
+  "limitations": [
+    "Observed-hour sensitivity on previous Sacramento and Feather summer archives. Use 2021 to set physical change scales, 2022 for selecting the gap method, 2023 for comparing forecast rules and 2024 then 2026 as separate checks. May through July only, no 2025. Dates appeared in prior research. All original missing data and forecast trajectories remain intact. A station reading and experienced fish temperature are distinct quantities.",
+    "The narrow-gap evidence assumes temperature changes resemble those sampled earlier. Forecast dates are shared with previous studies. Real temperature can peak between readings, and forecast starts overlap."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the visible evidence and follow reproduce.md for an exact replay with the earlier summer observations and archived forecasts."
+  ],
+  "physics": "A rate limit can rule out a hidden maximum far from a warm pulse. The historical maximum rate need not persist.",
+  "prediction": "High overall coverage provides little assurance about a rare, narrow near-peak gap.",
+  "decision": "Use as a conditional sensitivity only. Keep the observed-data benchmark primary.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_gaps_20261229/limits-plan.md"
+    },
+    {
+      "label": "Matched complete-week controls",
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md"
+    },
+    {
+      "label": "Original sensor locations",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_replay.py",
+      "label": "Deletion and repeated gap trials"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_gap.py",
+      "label": "Daily high estimators and brackets"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/fits.json",
+      "label": "2021 thermal change scales"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/omissions-2022.json",
+      "label": "omissions-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/omissions-2023.json",
+      "label": "omissions-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/omissions-2024.json",
+      "label": "omissions-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/omissions-2026.json",
+      "label": "omissions-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/gap-choice.json",
+      "label": "gap-choice.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_data.py",
+      "label": "tg_data.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "case": "aug19",
+ "arm": "gcbase",
+ "storage": false,
+ "prescribed_equal": true,
+ "transfer": {
+  "common_mass": 8514067362491.141,
+  "river_mass": 163943531.25,
+  "ground_mass": 0.0,
+  "mass_start": 8514231306022.392,
+  "unaccounted": 0.0009765625,
+  "quantity": "EC * water volume",
+  "units": "uS/cm*m3",
+  "interval": {
+   "begin_record": 0,
+   "end_record": 0,
+   "begin_time": 1786521600,
+   "end_time": 1786521600,
+   "time_units": "unix_seconds_utc",
+   "record_zero_time": 1786521600,
+   "step_s": 300.0,
+   "flux_interval": "(begin,end]"
+  }
+ },
+ "monitor_sha256": "f40f229a817e658fd99397726d6bafcb3cd6e0f86400ffe35ea040ea61cb9180",
+ "gross_to_marsh_m3": 82498080.37554044,
+ "gross_to_river_m3": 31031818.110709637,
+ "elapsed_s": 120.16727916302625,
+ "response": {
+  "receiver": "base",
+  "donor": null,
+  "warm": false,
+  "transfer": 1.1469767086422068e-16,
+  "continuity": 4.778001991560452e-07,
+  "remainder": 3.2108420694757136e-08,
+  "minimum": 0.0,
+  "log": "383b3c782d3ce4f654e02cb60a200f4a70fb75d2f86a28fb9ba04fb9e6d29b90",
+  "requested": "f457e9aaede57f6ee7c5e4825f319fe928ec4e2e688ac224c54b18331b576f78",
+  "delivered": "f457e9aaede57f6ee7c5e4825f319fe928ec4e2e688ac224c54b18331b576f78",
+  "time": "ad4cbb6c793949d108a5ac3c7686dfe13bbd3f02d439b56b279156e187df021c",
+  "static_and_other": "d649e0d590a307148a2dc1c5015a9b3a0628e2f0427bf1eaf35181e4270cd947",
+  "launch": 1787126400,
+  "first": 1786521900,
+  "n": 6048,
+  "ec_exact": 1344,
+  "ec_max": 0.0,
+  "water_exact": 4032,
+  "post_vs_requested": 0,
+  "post_vs_delivered": 0
+ }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "feather-ledger-correction-20261229",
+  "title": "Can the slower river path correct only the moving part of the release?",
+  "date": "2026-12-29",
+  "phase": "Feather release accounting",
+  "status": "completed",
+  "summary": "Changing the timing of the low-flow contribution alone improved all three six-hour discharge comparisons.",
+  "question": "Is a fixed six-hour path for the low-flow channel worth retaining when its share changes?",
+  "method": [
+    "The first pass did better in 2023, worse in 2024 and 2026. Leave the current three-hour total in place, then correct the timing of the low-flow increment only. Contrast full, equal split, and a smooth three-to-six-hour range. Try a sensor gate only when the earlier branch and total disagree for three hours. Separate the six-hour local gauge fallback and retain the pre-existing four-way comparisons. Score all earlier clock, outage, support and lead conditions without tuning weights."
+  ],
+  "measured": [
+    "Keep the frozen forecast gate. Require effects that survive omitting each week, not gains only in previously identified failures."
+  ],
+  "results": [
+    "With a one-hour cutoff and fixed standard time, spreading the low-flow change over three to six hours reduced RMSE from 5.75 to 4.92, 5.11 to 5.07 and 4.90 to 4.89 m³/s. Error also fell with both cutoffs and clock interpretations across the three summers.",
+    "Correctly detected changes rose from 272 to 287 in 2023 and 262 to 267 in 2024. False calls dropped from 190 to 121 and 38 to 33. Both counts were unchanged in 2026. At 12 hours 2024 error rose 0.010 m³/s."
+  ],
+  "limitations": [
+    "Rerun earlier comparisons for the Feather River below Thermalito on archived CDEC records only. Use May 12 through July 31 of 2023, 2024 and 2026 for the release ledger. Restrict matched Gridley flow and stage to common dates from May 19. All dates have been studied before, so these are development and diagnostics. Do not use 2025. Compare observations at the same timestamp, then separate lead-time tests with 1–2 hours withheld. Do not infer a forecast from releases observed after issue.",
+    "All three summers are development history. Archived observations can reflect later revisions. Release summaries share an operator and the discharge is computed from the measured stage. A flagged discrepancy does not identify a failed instrument."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public from the study directory. The offline replay in reproduce.md needs the original California records, prior NOAA archives and initial forecast arrays. Source, script and output checksums are retained."
+  ],
+  "physics": "Only one path has the extra travel distance. Keeping the reported total preserves the other path's timing and avoids replacing the entire supply.",
+  "prediction": "This is a post-comparison improvement on previously inspected dates. It does not establish a long-lead or independent forecast gain.",
+  "decision": "Keep the distributed low-flow adjustment for independent short-lead testing. No operational change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_ledger_20261229/correction-plan.md"
+    },
+    {
+      "label": "Branch comparison",
+      "path": "tools/validation/bay_feather_outlets_20261229/methods.md"
+    },
+    {
+      "label": "Gridley hydraulic tests",
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md"
+    },
+    {
+      "label": "Earlier maps",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Current river routing",
+      "path": "python/fdmr_plugins/river_routing/fields.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/gl_uncert.py",
+      "label": "Alternate low-flow transfer and time-block sensitivity"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/correction-2023.json",
+      "label": "correction-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/correction-2024.json",
+      "label": "correction-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/correction-2026.json",
+      "label": "correction-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/gl_source.py",
+      "label": "gl_source.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

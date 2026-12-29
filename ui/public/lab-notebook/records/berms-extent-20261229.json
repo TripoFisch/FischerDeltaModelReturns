@@ -1,0 +1,89 @@
+{
+  "id": "berms-extent-20261229",
+  "title": "Check geographic support before allocating a Bay survey array",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A map patch outside the bed survey cannot support a gridded hydraulic test.",
+  "question": "Can any of the three disputed areas fall outside the smaller pressure survey even if it is inside the Bay shoreline audit?",
+  "method": [
+    "The first ownership attempt verified the 551 published channel IDs and reproduced their axes before stopping at a negative array dimension in the rectangular 60 m survey comparison. It produced no ownership report or changed model files. Keep the locked reader and original plans. Check each target polygon against the archived survey footprint before constructing pixel ranges. Retain all three targets and an explicit distinction between outside the survey and unmeasured elevations inside it.",
+    "Intersect each geographic polygon with the pressure survey rectangle in the same projected frame. An empty intersection has no supported pixels. Retain the original independent masks and exact full-area geometry in all other comparisons."
+  ],
+  "measured": [
+    "Require the inside and outside areas to sum to the source patch within 0.1 m². Verify all pixel classes partition the sampled part exactly. Use no extrapolated bed or station substitutions."
+  ],
+  "results": [
+    "The original allocation stopped on a negative array dimension before a full comparison. The registered replay detects an empty intersection.",
+    "All 2.12 km² of the Browns Island patch lie beyond this grid. About 0.309 km² of the northern patch is also outside. The southern patch is within the grid."
+  ],
+  "limitations": [
+    "Absence from the separate pressure survey gives no information about whether the network or the full Bay mesh represents a feature.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Missing survey area does not imply missing water or zero depth.",
+  "prediction": "The affected area is unsupported for a bed-based score.",
+  "decision": "Report the uncovered area explicitly. Retain the original geographic comparison where supported.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Report the uncovered area explicitly. Retain the original geographic comparison where supported."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_berms_20261229/berms-extent-plan.md"
+    },
+    {
+      "label": "Aerial evidence from the three registration windows",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Mapped and modeled connected patches",
+      "path": "tools/validation/bay_rims_20261229/channels.json"
+    },
+    {
+      "label": "Region data",
+      "path": "regions/sf-bay-delta/bay.toml"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "methods.md",
+      "path": "tools/validation/bay_berms_20261229/methods.md"
+    },
+    {
+      "label": "grid_envelope.py",
+      "path": "tools/validation/bay_berms_20261229/grid_envelope.py"
+    },
+    {
+      "label": "ownership.json",
+      "path": "tools/validation/bay_berms_20261229/ownership.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_berms_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_berms_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_berms_20261229/checks.txt"
+    }
+  ]
+}

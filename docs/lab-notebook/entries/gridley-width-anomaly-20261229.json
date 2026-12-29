@@ -1,0 +1,116 @@
+{
+  "id": "gridley-width-anomaly-20261229",
+  "title": "Is a temporary water-level difference visible in the river itself?",
+  "date": "2026-12-29",
+  "phase": "Gridley shoreline and gauge context",
+  "status": "completed",
+  "summary": "The satellite record could not confirm or dismiss a temporary level difference at Gridley.",
+  "question": "Does observed river area during the 2026 disagreement resemble control scenes with similar upstream releases or similar reported stage?",
+  "method": [
+    "Keep measured stage within 15 minutes and a three-hour lagged outlet total with standard and civil JSON clock alternatives. Compare each disputed scene to controls with releases within 5% and a 10% sensitivity. Score absolute stage errors under the raw stage and a separate earlier 0.285665 m offset scenario only where both are in 2024 support. Compare stable and disputed days as separate tests without editing data."
+  ],
+  "measured": [
+    "Support at least five usable 2024 control days over 0.5 m of reported stage, two usable disputed 2026 days, four usable 2026 control days and at least two matched control days with the same release regime before interpreting a shift. Require a reproducible control response across spectral and classification masks, unchanged direction under a one-pixel shift, and an anomaly exceeding held-control error. If a gate fails retain an unresolved result. No water-level correction, fish inference or instrument diagnosis from imagery alone."
+  ],
+  "results": [
+    "At the June 12, 17 and 22 overpasses the reported stage was 22.92, 23.01 and 23.11 m. The fitted optical levels averaged 0.099 m below those readings.",
+    "After applying the earlier 0.286 m offset scenario the average difference changed to +0.187 m. No usable same-year reference date matched within 5% or even 10% of the upstream release."
+  ],
+  "limitations": [
+    "Imaging diagnosis only, without changing any reported level or model. Hold a fixed corridor from the two earlier 2022 Gridley crops. Select up to eight 2024 and ten 2026 optical dates using only scene identifiers, coverage, dates and cloud metadata before comparing levels. Use 1600 m squares with green, near-infrared and scene classification from public Copernicus Sentinel-2 imagery. No 2025. Keep actual scenes and raw California data private with hashes. Retain unsupported scenes, gaps and coverage limits.",
+    "The satellite comparison observes open-water extent at particular overpasses. Stage and computed discharge are dependent, and neither air imagery nor a later release independently measures water depth or the station datum."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public for the public evidence check. Follow reproduce.md for an offline rerun using the archived optical subsets, CDEC responses and 2022 reference crops."
+  ],
+  "physics": "The receiving channel may respond to other inflows or backwater. A stage rating and its derived discharge do not independently confirm an anomaly.",
+  "prediction": "The primary control fit failed its rank requirement and lacked comparable releases. The apparent residual cannot choose a correction.",
+  "decision": "Leave the measurements unaltered and seek an independent level reference.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_width_20261229/anomaly-plan.md"
+    },
+    {
+      "label": "Earlier location check",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Disputed level interval",
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md"
+    },
+    {
+      "label": "Discharge and stage checks",
+      "path": "tools/validation/bay_feather_ledger_20261229/stage.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/wv_eval.py",
+      "label": "wv_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/pairs.json",
+      "label": "Disputed dates and control matches"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/timing.json",
+      "label": "Exact acquisition and meter timing"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/calibration.json",
+      "label": "2024 control fits and locked rules"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/sensitivity.json",
+      "label": "All 80 sensitivity panels"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/wv_common.py",
+      "label": "wv_common.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/rules.md",
+      "label": "rules.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

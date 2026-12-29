@@ -1,0 +1,265 @@
+{
+  "id": "delta-cloud-pathweek-20261229",
+  "title": "Can an instrument correction limited to one water replacement work with improved initial fields?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Limiting local memory to one channel replacement preserved the weekly field improvement.",
+  "question": "A one-replacement estimate survived the clock and scale challenges alone. It may count the same evidence twice after correcting the initial condition.",
+  "method": [
+    "Test the frozen single-volume path law and shared-sign laws on the median trajectory and weekly field. Apply all six prior uncertainty scenarios to paired fields as well as their protected readouts. Compare to each control and the earlier unedited model. Include earlier-clock shifts, damaged readings, spatial substitutions, each of seven bands, all paired competitor sites, the held-out subset and the independent September window where available."
+  ],
+  "measured": [
+    "Freeze all formulae and eligibility rules before computing paired results. Require at least 126 of 168 preceding hourly slots and a recent reading, then at least 24 paired target readings. Show week two, day 14 and seven original veto periods. For candidate transfer require improved mean and median, no loss in held-reading or standard DSM2 wins and no station-period more than 5% worse. Evaluate the eight omitted gauges separately and only use their own earlier history in a clearly identified point-product comparator."
+  ],
+  "results": [
+    "With the moving and weekly analysis, 432.856 µS/cm fell to 431.659. The local step helped 197 of 233 site and issue pairs and added one win over persistence to reach 98. The strict comparison stayed at 12 of 15 and the wider 16 of 21.",
+    "In the full set of launch stresses the largest loss was 4.58% versus the corresponding field estimate and 4.39% versus the original water model. On September 18 the result was 489.07."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "This predicts what the sensor may read. The water, temperature, salt mass and station-independent maps are untouched. The conditional model uses later field boundary values. The cadence and availability of earlier observations are reconstructed. Seeing the same six cases repeatedly is development, not blind validation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The point correction fades according to water turnover without feeding the sensor signal back into the network.",
+  "prediction": "The combination improves the short lead robustly. It still lacks true operational verification.",
+  "decision": "Keep as a research comparator. Do not transfer a readout method to salt routing.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-pathweek-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "representativeness",
+      "path": "tools/validation/bay_reaches_20261229/representativeness.md"
+    },
+    {
+      "label": "guardpoint",
+      "path": "tools/validation/bay_reaches_20261229/guardpoint.py"
+    },
+    {
+      "label": "guardsep",
+      "path": "tools/validation/bay_reaches_20261229/guardsep.py"
+    },
+    {
+      "label": "partition",
+      "path": "tools/validation/bay_reaches_20261229/partition.py"
+    },
+    {
+      "label": "guard freeze",
+      "path": "tools/validation/bay_reaches_20261229/guard-freeze.json"
+    },
+    {
+      "label": "guard skill",
+      "path": "tools/validation/bay_reaches_20261229/guard-skill.json"
+    },
+    {
+      "label": "guard competition",
+      "path": "tools/validation/bay_reaches_20261229/guard-competition.csv"
+    },
+    {
+      "label": "guard summary",
+      "path": "tools/validation/bay_reaches_20261229/guard-summary.csv"
+    },
+    {
+      "label": "september guard",
+      "path": "tools/validation/bay_reaches_20261229/september-guard.csv"
+    },
+    {
+      "label": "september guard freeze",
+      "path": "tools/validation/bay_reaches_20261229/september-guard-freeze.json"
+    },
+    {
+      "label": "aug19 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/aug19-guard-errors.csv"
+    },
+    {
+      "label": "sep03 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/sep03-guard-errors.csv"
+    },
+    {
+      "label": "oct03 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/oct03-guard-errors.csv"
+    },
+    {
+      "label": "oct18 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/oct18-guard-errors.csv"
+    },
+    {
+      "label": "nov02 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/nov02-guard-errors.csv"
+    },
+    {
+      "label": "nov19 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/nov19-guard-errors.csv"
+    },
+    {
+      "label": "displace",
+      "path": "tools/validation/bay_reaches_20261229/displace.py"
+    },
+    {
+      "label": "protect",
+      "path": "tools/validation/bay_reaches_20261229/protect.py"
+    },
+    {
+      "label": "point motion",
+      "path": "tools/validation/bay_reaches_20261229/point-motion.json"
+    },
+    {
+      "label": "protect freeze",
+      "path": "tools/validation/bay_reaches_20261229/protect-freeze.json"
+    },
+    {
+      "label": "protect skill",
+      "path": "tools/validation/bay_reaches_20261229/protect-skill.json"
+    },
+    {
+      "label": "protect summary",
+      "path": "tools/validation/bay_reaches_20261229/protect-summary.csv"
+    },
+    {
+      "label": "protect competition",
+      "path": "tools/validation/bay_reaches_20261229/protect-competition.csv"
+    },
+    {
+      "label": "protect extra",
+      "path": "tools/validation/bay_reaches_20261229/protect-extra.csv"
+    },
+    {
+      "label": "protect extra",
+      "path": "tools/validation/bay_reaches_20261229/protect-extra.json"
+    },
+    {
+      "label": "aug19 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/aug19-protect-errors.csv"
+    },
+    {
+      "label": "sep03 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/sep03-protect-errors.csv"
+    },
+    {
+      "label": "oct03 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/oct03-protect-errors.csv"
+    },
+    {
+      "label": "oct18 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/oct18-protect-errors.csv"
+    },
+    {
+      "label": "nov02 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/nov02-protect-errors.csv"
+    },
+    {
+      "label": "nov19 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/nov19-protect-errors.csv"
+    },
+    {
+      "label": "renewal",
+      "path": "tools/validation/bay_reaches_20261229/renewal.py"
+    },
+    {
+      "label": "renewal score",
+      "path": "tools/validation/bay_reaches_20261229/renewal_score.py"
+    },
+    {
+      "label": "displace extra",
+      "path": "tools/validation/bay_reaches_20261229/displace_extra.py"
+    },
+    {
+      "label": "sep18 point motion",
+      "path": "tools/validation/bay_reaches_20261229/sep18-point-motion.json"
+    },
+    {
+      "label": "renewal derivative",
+      "path": "tools/validation/bay_reaches_20261229/renewal-derivative.csv"
+    },
+    {
+      "label": "renewal lock",
+      "path": "tools/validation/bay_reaches_20261229/renewal-lock.json"
+    },
+    {
+      "label": "renewal lead",
+      "path": "tools/validation/bay_reaches_20261229/renewal-lead.csv"
+    },
+    {
+      "label": "renewal removal",
+      "path": "tools/validation/bay_reaches_20261229/renewal-removal.csv"
+    },
+    {
+      "label": "renewal skill",
+      "path": "tools/validation/bay_reaches_20261229/renewal-skill.json"
+    },
+    {
+      "label": "renewal qual",
+      "path": "tools/validation/bay_reaches_20261229/renewal-qual.json"
+    },
+    {
+      "label": "aug19 renewal comparison",
+      "path": "tools/validation/bay_reaches_20261229/aug19-renewal-comparison.csv"
+    },
+    {
+      "label": "sep03 renewal comparison",
+      "path": "tools/validation/bay_reaches_20261229/sep03-renewal-comparison.csv"
+    },
+    {
+      "label": "oct03 renewal comparison",
+      "path": "tools/validation/bay_reaches_20261229/oct03-renewal-comparison.csv"
+    },
+    {
+      "label": "oct18 renewal comparison",
+      "path": "tools/validation/bay_reaches_20261229/oct18-renewal-comparison.csv"
+    },
+    {
+      "label": "nov02 renewal comparison",
+      "path": "tools/validation/bay_reaches_20261229/nov02-renewal-comparison.csv"
+    },
+    {
+      "label": "nov19 renewal comparison",
+      "path": "tools/validation/bay_reaches_20261229/nov19-renewal-comparison.csv"
+    },
+    {
+      "label": "sep18 renewal comparison",
+      "path": "tools/validation/bay_reaches_20261229/sep18-renewal-comparison.csv"
+    },
+    {
+      "label": "twotides",
+      "path": "tools/validation/bay_reaches_20261229/twotides.py"
+    },
+    {
+      "label": "marshcomb review",
+      "path": "tools/validation/bay_reaches_20261229/marshcomb-review.json"
+    },
+    {
+      "label": "marshrob review",
+      "path": "tools/validation/bay_reaches_20261229/marshrob-review.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

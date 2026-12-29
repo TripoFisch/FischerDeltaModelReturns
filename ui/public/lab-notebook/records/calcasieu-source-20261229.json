@@ -1,0 +1,89 @@
+{
+  "id": "calcasieu-source-20261229",
+  "title": "Can a Louisiana physical model independently test the South Bay gate result?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Recovered 24 paired head and discharge readings from a 1:4 laboratory model of one Black Bayou culvert.",
+  "question": "Does the Calcasieu laboratory record give measured flow and head on the same hydraulic basis as the A3W field survey?",
+  "method": [
+    "Use the [US Bureau of Reclamation laboratory report HL-2006-04](https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/HL/HL-2006-04.pdf). The abstract and method descriptions identify a 1:4 Froude-scale model of a rectangular 10 ft by 10 ft culvert under submerged conditions, different buoyancy inserts and small losses, including a cited maximum of 0.101 ft. Treat this background and the high measurement uncertainty as already known. Preserve the private original, timestamp, checksum, title and exact pages. Do not assume the quoted number is a full head difference.",
+    "Separate measured total head loss, isolated gate loss, water surface difference and velocity head. Qualify each comparison by location, scale and source. Use only paired gate discharge and upstream minus downstream surface levels if provided on the same support. If only local losses are available, compute the dissipation coefficient as the fallback test and do not report a field discharge score. Keep every unsupported setup and geometry difference clear."
+  ],
+  "measured": [
+    "Require known units, scale, gate count, invert exposure, velocity basis and series labels or leave the affected claim unsupported. Numeric tables take precedence over digitization. Require at least six independently identifiable readings for a principal comparison, three per sensitivity case, and a field-relevant submerged flow. Do not combine curves or infer missing hydraulic quantities from the forecast itself."
+  ],
+  "results": [
+    "The two outlet conditions, three buoyancy settings and four flows per setting are on a prototype-equivalent 10 ft by 10 ft barrel. The head measurement covers the whole installation.",
+    "The report describes an unreliable seal under four buoyancy inserts. A single opening law cannot certify that the gate reseats."
+  ],
+  "limitations": [
+    "A calibrated full-pipe law, a nominal series-loss model and the response of a hinged rectangular gate need not be interchangeable. Pressure taps and receiving-channel geometry matter.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The experiment can test whole-system head demand at known discharge. Partial exposure changes gate weight and a unique tailwater capacity curve is absent.",
+  "prediction": "No field discharge or salinity skill is identified by this physical-model experiment.",
+  "decision": "Keep all six cases for a system-loss diagnostic only.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep all six cases for a system-loss diagnostic only."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_calcasieu_20261229/calcasieu-source-plan.md"
+    },
+    {
+      "label": "Initial Alviso hinge experiment",
+      "path": "tools/validation/bay_berms_20261229/berms-hinge-plan.md"
+    },
+    {
+      "label": "Additive gate losses and independent high-head groups",
+      "path": "tools/validation/bay_berms_20261229/berms-losses-plan.md"
+    },
+    {
+      "label": "USGS gate survey source receipt",
+      "path": "tools/validation/bay_berms_20261229/receipt-survey.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_calcasieu_20261229/README.md"
+    },
+    {
+      "label": "receipt-cs29.json",
+      "path": "tools/validation/bay_calcasieu_20261229/receipt-cs29.json"
+    },
+    {
+      "label": "vectors.json",
+      "path": "tools/validation/bay_calcasieu_20261229/vectors.json"
+    },
+    {
+      "label": "lab_source.py",
+      "path": "tools/validation/bay_calcasieu_20261229/lab_source.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_calcasieu_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_calcasieu_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_calcasieu_20261229/checks.txt"
+    }
+  ]
+}

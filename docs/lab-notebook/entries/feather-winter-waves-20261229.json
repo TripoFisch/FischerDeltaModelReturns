@@ -1,0 +1,124 @@
+{
+  "id": "feather-winter-waves-20261229",
+  "title": "Can the flow itself set the slower branch’s travel time?",
+  "date": "2026-12-29",
+  "phase": "Feather River seasonal transfer",
+  "status": "completed",
+  "summary": "A flow-dependent upstream wave helped in one active winter. Applying the same law throughout the river lost too many changes.",
+  "question": "Does a variable low-flow delay bounded by historical hydraulic surveys outperform a constant travel spread?",
+  "method": [
+    "With no fitted coefficients, carry only historical changes using a positive kinematic-wave travel calculation for the extra low-flow distance. Freeze the lead window, restrict the stage-area law to measured survey support and keep a fallback counter. Contrast the same spread with a triangular pulse, plus a travel-speed correction on both paths. Test linearity, duplicate mass and truncation using synthetic rectangular pulses before opening winter observations."
+  ],
+  "measured": [
+    "Repeat the original common-panel 1–6 hour comparison against holding and three-hour travel with lower RMSE and MAE than each. Require 80% of possible observations, at least 20 change pairs in three distinct weeks, no more misses or false calls than the three-hour control, and no reversal under deleting one full week. Report the zero false calls from holding and retain the earlier no-promotion constraints. For the new clock and cutoff tests, a tie, unsupported case or adverse season cannot justify a general win. Check 12 hours and day 14 separately."
+  ],
+  "results": [
+    "On the 2024 winter wave panel, RMSE was 6.659 for the distributed rule and 6.628 m³/s for a variable upstream travel time. Moving both delays raised it to 7.719 and reduced detected changes from 239 to 161.",
+    "Synthetic pulse volumes closed. But 19,240 of 22,480 overlapping low-flow intervals needed the fallback. Neither earlier winter contained a full 16-hour low-flow history completely inside the measured survey range."
+  ],
+  "limitations": [
+    "Use bounded public CDEC records on Jan 4 through day 63 after Jan 4 in each of 2022, 2023 and 2024. All dates precede the March clock change. Leave the first week for history. Also test the 63 days from May 12, 2022 separately because earlier summer GRL and THA training saw parts of that interval. The 2018–20 summers lack published TFB and TAB hourly records. Use fixed standard JSON observation time and both 1 and 2 hours withheld. Add a civil-time sensitivity in summer only. Data delivery times are unknown. Use neither 2025 nor externally reserved dates. No production changes.",
+    "These are reconstructed launches, with no claim that every gauge sample arrived by the stated cutoff. Weekly resampling cannot separate all storm and overlapping-lead dependence. No direct competitor product was included in this experiment."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the exact offline rerun. The 24 California archives, earlier Gridley inputs and protected plan hashes are listed in the receipts."
+  ],
+  "physics": "The lower reach's surveyed discharge-area relation does not constrain the usual flows of the smaller upper path.",
+  "prediction": "The forecast comparison is partly a test of the fallback. The mechanism lacks independent geometric support at low flow.",
+  "decision": "Reject the two-reach shortcut and require actual low-flow geometry for the variable-delay claim.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_winter_20261229/waves-plan.md"
+    },
+    {
+      "label": "Earlier three-summer results",
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md"
+    },
+    {
+      "label": "Outlet station inventory",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Original survey and travel rules",
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_packet.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_score.py",
+      "label": "Matched scores and coverage"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2022.json",
+      "label": "Independent winter 2022"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2023.json",
+      "label": "Independent winter 2023"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2024.json",
+      "label": "Independent winter 2024"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/summer-2022.json",
+      "label": "Summer 2022 overlap check"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_wave.py",
+      "label": "Variable travel hypotheses"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/synthetic.json",
+      "label": "synthetic.json"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_source.py",
+      "label": "fw_source.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

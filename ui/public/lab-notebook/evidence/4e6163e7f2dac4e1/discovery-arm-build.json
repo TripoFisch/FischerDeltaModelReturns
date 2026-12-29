@@ -1,0 +1,26 @@
+{
+ "binary": "7d0d851be405dbd320374fe1627daf06073b37dbd3b0a044ef7a841bef0e8b91",
+ "source": "2a1e5861a23ef4b7e1bfd463729d89a8ea49429000b75924499c12cfb4ad65aa",
+ "command": [
+  "rustc",
+  "--edition",
+  "2021",
+  "-O",
+  "-C",
+  "codegen-units=1",
+  "discovery_arm.rs"
+ ],
+ "tests": [
+  "",
+  "running 5 tests",
+  "test tests::collapse ... ok",
+  "test tests::free_oscillator ... ok",
+  "test tests::reversal_and_energy ... ok",
+  "test tests::still ... ok",
+  "test tests::unilateral ... ok",
+  "",
+  "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  ""
+ ],
+ "version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+}

@@ -1,0 +1,397 @@
+{
+  "id": "delft-prismatic-convergence-20261229",
+  "title": "Could the apparent salt gain be numerical diffusion?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The improved intrusion length survives grid refinement. A too-small or too-large swing can still be sensitive to numerical diffusion.",
+  "question": "First-order and slope-limited estimates differ, and a subset of the depth-resolved runs did not meet the cycle tolerance.",
+  "method": [
+    "Rerun the fixed reference and representative extrema under two refinements in space and time. Compare last-cycle change, three-cycle drift and longer means. If the velocity profile oscillates, bracket full settling and report the count. Keep failed runs in denominators. Inspect the impact of a single temporary transport direction reverse. Disallow promotion if the signal relies on loss of stability or high numerical diffusion."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "Eight-layer maximum error at 500, 250 and 125 m was 1.96, 1.94 and 1.94 km with limited advection. At 125 m with 16 layers it was 2.02 km. Minimum error was about 3.61 km in both fine runs.",
+    "At 500 m the lower-order transport improved apparent tidal swing error from 2.53 to 1.78 km while worsening the maximum from 1.96 to 2.16 km. The 125 m 16-layer swing error reached 3.04 km."
+  ],
+  "limitations": [
+    "Laboratory and idealized field reconstructions, not forecast leads. All reported reach distances use full-scale units. Initial screening includes results at the cycle limit and identifies the separate settled counts.",
+    "Delft appendix located before registration. Do not use measured salt limits to choose physical parameters. A sensitivity test on a known flume is a development experiment. Preserve untouched field and operational records."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Refinement does not remove the penetration benefit. Numerical smoothing changes the balance between advancing and retreating fronts. The complete matrix uses cycle stopping and a fixed hydraulic clock rather than a separate full three-cycle extrapolation.",
+  "prediction": "The disappearance of a swing error at coarse resolution would be misleading.",
+  "decision": "Keep the finer control and explicit swing check.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delft-prismatic-convergence-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "tidal mechanisms",
+      "path": "tools/validation/bay_reaches_20261229/tidal-mechanisms.md"
+    },
+    {
+      "label": "existing checks",
+      "path": "tools/validation/bay_reaches_20261229/existing_checks.py"
+    },
+    {
+      "label": "delft diagnostics",
+      "path": "tools/validation/bay_reaches_20261229/delft-diagnostics.csv"
+    },
+    {
+      "label": "field diagnostics",
+      "path": "tools/validation/bay_reaches_20261229/field-diagnostics.csv"
+    },
+    {
+      "label": "Delft source, scaling and method",
+      "path": "tools/validation/bay_reaches_20261229/delft-study.md"
+    },
+    {
+      "label": "Measured cases and hydraulic reference",
+      "path": "tools/validation/bay_reaches_20261229/rigter.py"
+    },
+    {
+      "label": "Experimental settings",
+      "path": "tools/validation/bay_reaches_20261229/rigter-settings.csv"
+    },
+    {
+      "label": "Harmonic wave and flood distances",
+      "path": "tools/validation/bay_reaches_20261229/rigter-wave.csv"
+    },
+    {
+      "label": "Methods and scope",
+      "path": "tools/validation/bay_reaches_20261229/delft-flow.md"
+    },
+    {
+      "label": "Implicit controls and wave comparison",
+      "path": "tools/validation/bay_reaches_20261229/rigter_depth.py"
+    },
+    {
+      "label": "Hydraulic integrator",
+      "path": "tools/validation/bay_reaches_20261229/rigter.cpp.txt"
+    },
+    {
+      "label": "Flow · 500",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth500.csv"
+    },
+    {
+      "label": "Flow · 250",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth250.csv"
+    },
+    {
+      "label": "Flow · 125",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth125.csv"
+    },
+    {
+      "label": "momentum",
+      "path": "tools/validation/bay_reaches_20261229/momentum.cpp.txt"
+    },
+    {
+      "label": "momentum",
+      "path": "tools/validation/bay_reaches_20261229/momentum.py"
+    },
+    {
+      "label": "momentum 125 16 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-16-3-1.csv"
+    },
+    {
+      "label": "momentum 125 16 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-16-6-1.csv"
+    },
+    {
+      "label": "momentum 125 4 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-4-3-1.csv"
+    },
+    {
+      "label": "momentum 125 4 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-4-4-1.csv"
+    },
+    {
+      "label": "momentum 125 4 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-4-5-1.csv"
+    },
+    {
+      "label": "momentum 125 4 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-4-6-1.csv"
+    },
+    {
+      "label": "momentum 125 4 7 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-4-7-1.csv"
+    },
+    {
+      "label": "momentum 125 4 9 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-4-9-1.csv"
+    },
+    {
+      "label": "momentum 125 8 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-8-3-1.csv"
+    },
+    {
+      "label": "momentum 125 8 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-8-4-1.csv"
+    },
+    {
+      "label": "momentum 125 8 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-8-5-1.csv"
+    },
+    {
+      "label": "momentum 125 8 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-125-8-6-1.csv"
+    },
+    {
+      "label": "momentum 250 16 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-16-3-1.csv"
+    },
+    {
+      "label": "momentum 250 16 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-16-4-1.csv"
+    },
+    {
+      "label": "momentum 250 16 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-16-5-1.csv"
+    },
+    {
+      "label": "momentum 250 16 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-16-6-1.csv"
+    },
+    {
+      "label": "momentum 250 4 1 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-1-1.csv"
+    },
+    {
+      "label": "momentum 250 4 2 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-2-1.csv"
+    },
+    {
+      "label": "momentum 250 4 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-3-1.csv"
+    },
+    {
+      "label": "momentum 250 4 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-4-1.csv"
+    },
+    {
+      "label": "momentum 250 4 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-5-1.csv"
+    },
+    {
+      "label": "momentum 250 4 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-6-1.csv"
+    },
+    {
+      "label": "momentum 250 4 7 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-7-1.csv"
+    },
+    {
+      "label": "momentum 250 4 8 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-8-1.csv"
+    },
+    {
+      "label": "momentum 250 4 9 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-4-9-1.csv"
+    },
+    {
+      "label": "momentum 250 8 2 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-8-2-1.csv"
+    },
+    {
+      "label": "momentum 250 8 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-8-3-1.csv"
+    },
+    {
+      "label": "momentum 250 8 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-8-4-1.csv"
+    },
+    {
+      "label": "momentum 250 8 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-8-5-1.csv"
+    },
+    {
+      "label": "momentum 250 8 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-8-6-1.csv"
+    },
+    {
+      "label": "momentum 250 8 7 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-8-7-1.csv"
+    },
+    {
+      "label": "momentum 250 8 9 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-250-8-9-1.csv"
+    },
+    {
+      "label": "momentum 500 16 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-16-3-1.csv"
+    },
+    {
+      "label": "momentum 500 16 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-16-4-1.csv"
+    },
+    {
+      "label": "momentum 500 16 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-16-5-1.csv"
+    },
+    {
+      "label": "momentum 500 16 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-16-6-1.csv"
+    },
+    {
+      "label": "momentum 500 16 7 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-16-7-1.csv"
+    },
+    {
+      "label": "momentum 500 2 1 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-2-1-1.csv"
+    },
+    {
+      "label": "momentum 500 2 2 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-2-2-1.csv"
+    },
+    {
+      "label": "momentum 500 2 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-2-3-1.csv"
+    },
+    {
+      "label": "momentum 500 2 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-2-4-1.csv"
+    },
+    {
+      "label": "momentum 500 2 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-2-5-1.csv"
+    },
+    {
+      "label": "momentum 500 2 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-2-6-1.csv"
+    },
+    {
+      "label": "momentum 500 2 7 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-2-7-1.csv"
+    },
+    {
+      "label": "momentum 500 2 9 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-2-9-1.csv"
+    },
+    {
+      "label": "momentum 500 4 0 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-0-1.csv"
+    },
+    {
+      "label": "momentum 500 4 1 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-1-1.csv"
+    },
+    {
+      "label": "momentum 500 4 2 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-2-1.csv"
+    },
+    {
+      "label": "momentum 500 4 3 0",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-3-0.csv"
+    },
+    {
+      "label": "momentum 500 4 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-3-1.csv"
+    },
+    {
+      "label": "momentum 500 4 4 0",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-4-0.csv"
+    },
+    {
+      "label": "momentum 500 4 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-4-1.csv"
+    },
+    {
+      "label": "momentum 500 4 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-5-1.csv"
+    },
+    {
+      "label": "momentum 500 4 6 0",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-6-0.csv"
+    },
+    {
+      "label": "momentum 500 4 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-6-1.csv"
+    },
+    {
+      "label": "momentum 500 4 7 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-7-1.csv"
+    },
+    {
+      "label": "momentum 500 4 8 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-8-1.csv"
+    },
+    {
+      "label": "momentum 500 4 9 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-4-9-1.csv"
+    },
+    {
+      "label": "momentum 500 8 2 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-2-1.csv"
+    },
+    {
+      "label": "momentum 500 8 3 0",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-3-0.csv"
+    },
+    {
+      "label": "momentum 500 8 3 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-3-1.csv"
+    },
+    {
+      "label": "momentum 500 8 4 0",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-4-0.csv"
+    },
+    {
+      "label": "momentum 500 8 4 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-4-1.csv"
+    },
+    {
+      "label": "momentum 500 8 5 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-5-1.csv"
+    },
+    {
+      "label": "momentum 500 8 6 0",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-6-0.csv"
+    },
+    {
+      "label": "momentum 500 8 6 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-6-1.csv"
+    },
+    {
+      "label": "momentum 500 8 7 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-7-1.csv"
+    },
+    {
+      "label": "momentum 500 8 9 1",
+      "path": "tools/validation/bay_reaches_20261229/momentum-500-8-9-1.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

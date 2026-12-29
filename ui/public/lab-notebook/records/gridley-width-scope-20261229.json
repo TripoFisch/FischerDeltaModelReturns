@@ -1,0 +1,108 @@
+{
+  "id": "gridley-width-scope-20261229",
+  "title": "Can Sentinel-2 observe this Gridley reach at useful times?",
+  "date": "2026-12-29",
+  "phase": "Gridley shoreline and gauge context",
+  "status": "completed",
+  "summary": "All 18 optical dates were retrieved within the small-area download limit. One essential reference scene was obscured.",
+  "question": "Which usable scenes bracket the June 2026 reporting anomaly without selecting dates for desired results?",
+  "method": [
+    "Use public Earth Search Level 2A scenes covering the Gridley square on tile 10SFJ. Select the lowest scene cloud fraction per nine-day bin, eight May 19–July 30 bins in 2024. In 2026 use two May 19–June 1 controls, three June 11–23 disputed dates, five June 25–July 30 controls from equal-length bins. Deduplicate overpasses, prefer full coverage and preserve absences. Enforce a 300 MB transfer limit and stop on rate limits."
+  ],
+  "measured": [
+    "Require exact acquisition timestamps, source URLs, full window support and pinned checksums before comparing. Keep cloudy and missed dates explicitly."
+  ],
+  "results": [
+    "There were 14 candidate 2024 and 17 candidate 2026 overpasses. The date and cloud rule chose eight calibration, two earlier, three disputed and five later scenes.",
+    "The catalogues, metadata and selected raster blocks totaled 118,040,940 bytes. Each retained crop covers 1.6 km by 1.6 km. The June 27 scene was only 17.9% usable over the river corridor."
+  ],
+  "limitations": [
+    "Imaging diagnosis only, without changing any reported level or model. Hold a fixed corridor from the two earlier 2022 Gridley crops. Select up to eight 2024 and ten 2026 optical dates using only scene identifiers, coverage, dates and cloud metadata before comparing levels. Use 1600 m squares with green, near-infrared and scene classification from public Copernicus Sentinel-2 imagery. No 2025. Keep actual scenes and raw California data private with hashes. Retain unsupported scenes, gaps and coverage limits.",
+    "The satellite comparison observes open-water extent at particular overpasses. Stage and computed discharge are dependent, and neither air imagery nor a later release independently measures water depth or the station datum."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public for the public evidence check. Follow reproduce.md for an offline rerun using the archived optical subsets, CDEC responses and 2022 reference crops."
+  ],
+  "physics": "Small cloud-free-looking footprints can still miss the river. Coverage must be checked at the actual location.",
+  "prediction": "Overpasses are instantaneous historical observations. They do not measure forecast skill.",
+  "decision": "Keep all selected dates and the unsuccessful comparison. Avoid using an image as a water-level benchmark without local support.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gridley_width_20261229/scope-plan.md"
+    },
+    {
+      "label": "Earlier location check",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Disputed level interval",
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md"
+    },
+    {
+      "label": "Discharge and stage checks",
+      "path": "tools/validation/bay_feather_ledger_20261229/stage.json"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/wv_tiles.py",
+      "label": "wv_tiles.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/pixels.json",
+      "label": "Acquisition receipts and mapped area"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/cloud.json",
+      "label": "Cloud, overlap and optical endpoints"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/wv_common.py",
+      "label": "wv_common.py"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/rules.md",
+      "label": "rules.md"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_gridley_width_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

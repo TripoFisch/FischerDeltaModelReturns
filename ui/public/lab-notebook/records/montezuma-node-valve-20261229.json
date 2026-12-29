@@ -1,0 +1,254 @@
+{
+  "id": "montezuma-node-valve-20261229",
+  "title": "Does the Discovery Bay one-way constraint also stabilize a split channel 477?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "A different way to solve the same one-way opening equation prevented the remote pump flip on all six dates. It barely changed regional accuracy.",
+  "results": [
+    "The signed root and derivative test passed in the private build. On October 3 the norm form left 41 prohibited flows on each layout. The head-based alternative and the preselected minimum form both passed the local checks.",
+    "Both branch orderings passed the practical identity limits on all six starts with the minimum form. Across twelve comparisons peak conductivity differences stayed below 0.00101 µS/cm. All twelve still missed the stricter 0.00001 µS/cm target. None changed the applied pump commands or violated the opening law. November 19 still required one retry. No other undivided case needed a retry.",
+    "Against readings across 233 station and start pairs, the mean of the individual conductivity root mean square errors moved from 433.925 to 433.928 µS/cm. The five closest gauges had 26 pairs, moving from 75.7663 to 75.7659. Both configurations beat holding the last observation at 96 of 231 pairs.",
+    "Against DSM2 QUAL on the same 21 comparisons, both had 14 wins. The error moved from 853.0790 to 853.0789 µS/cm against 859.4089 for DSM2. Several small differences failed the strict lead-band checks. The broad water tests passed."
+  ],
+  "physics": "The minimum formulation keeps an entrance closed under adverse head without allowing a tiny sign change to select an unstable root. This supports solving a specified one-way law. Whether that law describes Discovery Bay remains a separate physical question.",
+  "prediction": "The numerical repair was effective on the paired controls. Conductivity skill was essentially unchanged across the field network, with a small deterioration in the regional average.",
+  "decision": "Retain the minimum formulation in the research comparisons. Reject the norm alternative. Require real entrance evidence and independent field performance before changing the model.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed both equivalent layouts across all six starts and rejected the norm form. The regional comparison did not support promotion."
+    }
+  ],
+  "question": "Can a constraint treatment previously checked at Liberty Island eliminate the different remote perturbation without hiding an incorrect valve root?",
+  "method": [
+    "Apply the earlier minimum, norm and head formulations to untouched and equivalently partitioned waterways. Verify the endpoints, active control law and root signs, and recheck broad forecast scores."
+  ],
+  "measured": [
+    "Numerical reproducibility, signed hydraulic residuals, endpoint conductance, water, withdrawals, salt exposure and performance across eligible dates."
+  ],
+  "limitations": [
+    "The model's directed opening remains an explicit assumption. Its equation cannot prove an actual check valve exists."
+  ],
+  "reproduction": [
+    "Build in the isolated offline tree with node197_build.py and its archived patch. Use node197_cases.py with case and arm, nbase then nbaset on August 19, October 3 and November 2. On the other three dates use node197_extra.py for nbase. Each t suffix adds the equivalent divided channel.",
+    "Run node197_cases.py with each case and vmin, vmint and vminswap, and both layouts for vnorm and vhead on October 3. Run node_recheck.py valve. Produce the network score with node_recheck.py network inlet-metrics vmin oopen ototal after both entrance tests."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/node-valve-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Numerical study",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-plan.md"
+    },
+    {
+      "label": "Earlier valve law",
+      "path": "tools/validation/bay_hybrid_20261228/valve_row.rs"
+    },
+    {
+      "label": "Prior experiment checks",
+      "path": "tools/validation/bay_hybrid_20261228/valve_trial.py"
+    },
+    {
+      "label": "Earlier broad verdict",
+      "path": "tools/validation/bay_hybrid_20261228/valve-review.json"
+    },
+    {
+      "label": "node197 build.py",
+      "path": "tools/validation/bay_montezuma_20261229/node197_build.py"
+    },
+    {
+      "label": "node197 cases.py",
+      "path": "tools/validation/bay_montezuma_20261229/node197_cases.py"
+    },
+    {
+      "label": "node197 extra.py",
+      "path": "tools/validation/bay_montezuma_20261229/node197_extra.py"
+    },
+    {
+      "label": "node recheck.py",
+      "path": "tools/validation/bay_montezuma_20261229/node_recheck.py"
+    },
+    {
+      "label": "node 197 build.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-build.json"
+    },
+    {
+      "label": "node 197 private.txt",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-private.txt"
+    },
+    {
+      "label": "node 197 valve test.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-197-valve-test.json"
+    },
+    {
+      "label": "adaptive build.py",
+      "path": "tools/validation/bay_montezuma_20261229/adaptive_build.py"
+    },
+    {
+      "label": "inlet metrics checks.json",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-metrics-checks.json"
+    },
+    {
+      "label": "inlet metrics competitor.json",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-metrics-competitor.json"
+    },
+    {
+      "label": "inlet metrics regional.json",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-metrics-regional.json"
+    },
+    {
+      "label": "inlet metrics summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/inlet-metrics-summary.json"
+    },
+    {
+      "label": "vmin flow.json",
+      "path": "tools/validation/bay_montezuma_20261229/vmin-flow.json"
+    },
+    {
+      "label": "node forms pairs.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-forms-pairs.json"
+    },
+    {
+      "label": "node valve pairs.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-valve-pairs.json"
+    },
+    {
+      "label": "node newton pairs.json",
+      "path": "tools/validation/bay_montezuma_20261229/node-newton-pairs.json"
+    },
+    {
+      "label": "oct03 vnorm trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-vnorm-trace.json"
+    },
+    {
+      "label": "oct03 vnormt trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-vnormt-trace.json"
+    },
+    {
+      "label": "oct03 vhead trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-vhead-trace.json"
+    },
+    {
+      "label": "oct03 vheadt trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-vheadt-trace.json"
+    },
+    {
+      "label": "aug19 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-nbase-trace.json"
+    },
+    {
+      "label": "aug19 vmin trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-vmin-trace.json"
+    },
+    {
+      "label": "aug19 vmint trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-vmint-trace.json"
+    },
+    {
+      "label": "aug19 vminswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-vminswap-trace.json"
+    },
+    {
+      "label": "sep03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-nbase-trace.json"
+    },
+    {
+      "label": "sep03 vmin trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-vmin-trace.json"
+    },
+    {
+      "label": "sep03 vmint trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-vmint-trace.json"
+    },
+    {
+      "label": "sep03 vminswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-vminswap-trace.json"
+    },
+    {
+      "label": "oct03 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-nbase-trace.json"
+    },
+    {
+      "label": "oct03 vmin trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-vmin-trace.json"
+    },
+    {
+      "label": "oct03 vmint trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-vmint-trace.json"
+    },
+    {
+      "label": "oct03 vminswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-vminswap-trace.json"
+    },
+    {
+      "label": "oct18 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-nbase-trace.json"
+    },
+    {
+      "label": "oct18 vmin trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-vmin-trace.json"
+    },
+    {
+      "label": "oct18 vmint trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-vmint-trace.json"
+    },
+    {
+      "label": "oct18 vminswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-vminswap-trace.json"
+    },
+    {
+      "label": "nov02 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-nbase-trace.json"
+    },
+    {
+      "label": "nov02 vmin trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-vmin-trace.json"
+    },
+    {
+      "label": "nov02 vmint trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-vmint-trace.json"
+    },
+    {
+      "label": "nov02 vminswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-vminswap-trace.json"
+    },
+    {
+      "label": "nov19 nbase trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-nbase-trace.json"
+    },
+    {
+      "label": "nov19 vmin trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-vmin-trace.json"
+    },
+    {
+      "label": "nov19 vmint trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-vmint-trace.json"
+    },
+    {
+      "label": "nov19 vminswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-vminswap-trace.json"
+    }
+  ]
+}

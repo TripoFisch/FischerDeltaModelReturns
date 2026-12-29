@@ -1,0 +1,116 @@
+{
+  "id": "thermal-weeks-phase-20261229",
+  "title": "Can the forecast recover heat hidden by a moving peak hour?",
+  "date": "2026-12-29",
+  "phase": "Seven-day maximum temperature",
+  "status": "completed",
+  "summary": "Aligning peak times reduced error slightly in both check years but did not win the initial choice.",
+  "question": "Would moving daily temperature cycles into phase before averaging avoid washing out unusually warm hours?",
+  "method": [
+    "Align the seven pre-issue daily profiles at each day's observed peak, center by each mean and average. Contrast with a pointwise average and a second-harmonic fit. Test the square root of twice the within-day variance. Quantify residual spread and changes in peak-hour concentration. Keep the same predicted daily means."
+  ],
+  "measured": [
+    "Require improved equal-site seven-day peak-average root mean square error across both check years, no more false alarms or misses in any supported primary index, no widespread site loss and stable timing, support and uncertainty checks. No release on these previously examined dates. No comparison to an independently issued water forecast is available."
+  ],
+  "results": [
+    "On matched 2024 weeks the aligned peaks scored 0.564°C against 0.565°C for the hourly blend. In 2026 the errors were 0.561°C and 0.613°C.",
+    "The square-root energy proxy gave 0.571°C and 0.560°C. The clock-hour average scored 0.563°C and 0.602°C. Below Thermalito in 2024 alignment raised estimated daily peaks by 0.129°C on average."
+  ],
+  "limitations": [
+    "Study of previous research forecasts and new post-processing using archived air forecasts and observed histories. These dates are already studied. Use 39 launches from late May through mid-July per summer, 2023 development and 2024 then 2026 blocked checks. No 2025. Standard-time hourly days end at 08 UTC. Use antecedents only through the issue stamp. No fresh blind benchmark, live warning or inference of fish presence or survival. Station temperature can differ from actual exposure.",
+    "These are overlapping replays from already studied dates. The meter readings lack publication-time snapshots and may miss a peak between hours. The temperature indices do not directly measure a fish response."
+  ],
+  "reproduction": [
+    "Check the public evidence with python -B verify_final.py public. Use reproduce.md to replay from the earlier water archives and issued weather records."
+  ],
+  "physics": "The peak of the aligned mean equals the average peak excess exactly. It recovers phase cancellation without revealing which real hour will be hottest.",
+  "prediction": "The alternative is promising after the fact. The 2023 selection favored another candidate and Gridley's 2026 result is a single comparison.",
+  "decision": "Retain alignment for independent testing without replacing the locked choice.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_weeks_20261229/phase-plan.md"
+    },
+    {
+      "label": "Earlier hourly temperature study",
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md"
+    },
+    {
+      "label": "Earlier station and air support",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_compare.py",
+      "label": "Fair forecast comparisons and masking"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_predict.py",
+      "label": "Launch-side heating calculations"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/forecast-2023.json",
+      "label": "forecast-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/forecast-2024.json",
+      "label": "forecast-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/forecast-2026.json",
+      "label": "forecast-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_data.py",
+      "label": "mt_data.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

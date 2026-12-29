@@ -1,0 +1,108 @@
+{
+  "id": "feather-winter-zero-20261229",
+  "title": "What happens when the total goes to zero but its outlets keep flowing?",
+  "date": "2026-12-29",
+  "phase": "Feather River seasonal transfer",
+  "status": "completed",
+  "summary": "A reported zero total conflicted with both positive paths for 23 consecutive winter hours.",
+  "question": "Is an impossible total consistent with a real controlled release or an archive conflict?",
+  "method": [
+    "After seeing 23 consecutive zero totals in the new 2023 winter, preserve the raw readings and separately test the confirmed beginning, end and flags against contemporaneous outlet reports and observations three hours later. Distinguish a true zero at every outlet, a stale positive release, a genuinely dry outlet, a missing input and an upstream delay using controlled synthetic cases."
+  ],
+  "measured": [
+    "Never mark a real zero as missing automatically. Different branch arrival times and related instrumentation preclude a definitive source diagnosis."
+  ],
+  "results": [
+    "At 20 UTC March 1, 2023 the total became zero and remained there through 18 UTC March 2 with no status flag. The combined branches ranged from 1,078 to 1,092 cfs and measured downstream flow from 825 to 993.",
+    "The zero-conflict test preserved a synthetic all-path shutdown. But delayed reports at both outlets falsely suggested 3 more hours of flow, and a shared stale feed also broke the rule."
+  ],
+  "limitations": [
+    "Use bounded public CDEC records on Jan 4 through day 63 after Jan 4 in each of 2022, 2023 and 2024. All dates precede the March clock change. Leave the first week for history. Also test the 63 days from May 12, 2022 separately because earlier summer GRL and THA training saw parts of that interval. The 2018–20 summers lack published TFB and TAB hourly records. Use fixed standard JSON observation time and both 1 and 2 hours withheld. Add a civil-time sensitivity in summer only. Data delivery times are unknown. Use neither 2025 nor externally reserved dates. No production changes.",
+    "These are reconstructed launches, with no claim that every gauge sample arrived by the stated cutoff. Weekly resampling cannot separate all storm and overlapping-lead dependence. No direct competitor product was included in this experiment."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the exact offline rerun. The 24 California archives, earlier Gridley inputs and protected plan hashes are listed in the receipts."
+  ],
+  "physics": "A zero total with positive releases merits investigation. Timing, shared telemetry and a genuine shutdown cannot be separated by a sign test alone.",
+  "prediction": "The numerical counterexample survives despite the historical mismatch. No observation was replaced.",
+  "decision": "Retain the original total and issue a research flag only.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_winter_20261229/zero-plan.md"
+    },
+    {
+      "label": "Earlier three-summer results",
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md"
+    },
+    {
+      "label": "Outlet station inventory",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Original survey and travel rules",
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_packet.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_quiet.py",
+      "label": "Disagreement and delay tests"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/quiet.json",
+      "label": "Robustness checks"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/zero.json",
+      "label": "Synthetic zero and delay tests"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_source.py",
+      "label": "fw_source.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

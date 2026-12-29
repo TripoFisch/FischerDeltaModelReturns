@@ -1,0 +1,3985 @@
+{
+  "identity": "daa314fdb6a40cf553e5df520ebc9bfcc319b862d41db0e33f12c0a4ed53fd66",
+  "units": "Prototype feet of system head and degrees from vertical. Measured flow.",
+  "by_inserts": {
+    "0": {
+      "train_low": {
+        "plain": 0.8203433614959094,
+        "start_pressure": 0.6648654884953841,
+        "series": 0.7328598842889782,
+        "no_drag": 0.7926691163715879,
+        "curtain_opening": 0.8043360661335223,
+        "plate_opening": 0.776683829945714,
+        "curtain_weight": 0.5127715579926221,
+        "plate_weight": 0.41366811008151627
+      },
+      "train_high": {
+        "plain": 0.9962037787085567,
+        "start_pressure": 0.8387593281870034,
+        "series": 0.9086681592430801,
+        "no_drag": 0.9678512275508036,
+        "curtain_opening": 0.9797773548892399,
+        "plate_opening": 0.9517382433571481,
+        "curtain_weight": 0.6826758917923536,
+        "plate_weight": 0.5840063623674476
+      },
+      "low_angle": {
+        "fixed45": {
+          "Fig5": {
+            "bias": -9.253368152009852,
+            "mae": 13.760708980490257,
+            "rmse": 15.043220420868616,
+            "worst": 22.013468250164138
+          },
+          "Fig11": {
+            "bias": -9.253368152009852,
+            "mae": 13.760708980490257,
+            "rmse": 15.043220420868616,
+            "worst": 22.013468250164138
+          }
+        },
+        "curtain_opening": {
+          "Fig5": {
+            "bias": 22.131603028274203,
+            "mae": 22.131603028274203,
+            "rmse": 22.24359635965025,
+            "worst": 25.65187415969963
+          },
+          "Fig11": {
+            "bias": 22.131603028274203,
+            "mae": 22.131603028274203,
+            "rmse": 22.24359635965025,
+            "worst": 25.65187415969963
+          }
+        },
+        "plate_opening": {
+          "Fig5": {
+            "bias": 8.504047502756912,
+            "mae": 8.504047502756912,
+            "rmse": 8.980737392116438,
+            "worst": 11.099889991066782
+          },
+          "Fig11": {
+            "bias": 8.504047502756912,
+            "mae": 8.504047502756912,
+            "rmse": 8.980737392116438,
+            "worst": 11.099889991066782
+          }
+        },
+        "curtain_weight": {
+          "Fig5": {
+            "bias": 1.2001124519376507,
+            "mae": 3.2353165618476485,
+            "rmse": 3.7616767238931175,
+            "worst": 6.124838510320643
+          },
+          "Fig11": {
+            "bias": 1.2001124519376507,
+            "mae": 3.2353165618476485,
+            "rmse": 3.7616767238931175,
+            "worst": 6.124838510320643
+          }
+        },
+        "plate_weight": {
+          "Fig5": {
+            "bias": -16.806366926215723,
+            "mae": 16.806366926215723,
+            "rmse": 17.941171114469842,
+            "worst": 25.569465217377434
+          },
+          "Fig11": {
+            "bias": -16.806366926215723,
+            "mae": 16.806366926215723,
+            "rmse": 17.941171114469842,
+            "worst": 25.569465217377434
+          }
+        }
+      },
+      "high_angle": {
+        "fixed45": {
+          "Fig5": {
+            "bias": -8.212972117267975,
+            "mae": 13.240510963119318,
+            "rmse": 14.262358115471095,
+            "worst": 20.973072215422263
+          },
+          "Fig11": {
+            "bias": -8.212972117267975,
+            "mae": 13.240510963119318,
+            "rmse": 14.262358115471095,
+            "worst": 20.973072215422263
+          }
+        },
+        "curtain_opening": {
+          "Fig5": {
+            "bias": 22.96873926551486,
+            "mae": 22.96873926551486,
+            "rmse": 23.050654406998284,
+            "worst": 25.46844853618272
+          },
+          "Fig11": {
+            "bias": 22.96873926551486,
+            "mae": 22.96873926551486,
+            "rmse": 23.050654406998284,
+            "worst": 25.46844853618272
+          }
+        },
+        "plate_opening": {
+          "Fig5": {
+            "bias": 9.276365420743444,
+            "mae": 9.276365420743444,
+            "rmse": 9.754255674242382,
+            "worst": 11.804397735731584
+          },
+          "Fig11": {
+            "bias": 9.276365420743444,
+            "mae": 9.276365420743444,
+            "rmse": 9.754255674242382,
+            "worst": 11.804397735731584
+          }
+        },
+        "curtain_weight": {
+          "Fig5": {
+            "bias": 1.951878858284216,
+            "mae": 3.738580808072941,
+            "rmse": 4.356013313110412,
+            "worst": 7.026335488602868
+          },
+          "Fig11": {
+            "bias": 1.951878858284216,
+            "mae": 3.738580808072941,
+            "rmse": 4.356013313110412,
+            "worst": 7.026335488602868
+          }
+        },
+        "plate_weight": {
+          "Fig5": {
+            "bias": -16.084444961895436,
+            "mae": 16.084444961895436,
+            "rmse": 17.37467834440201,
+            "worst": 24.787161051865645
+          },
+          "Fig11": {
+            "bias": -16.084444961895436,
+            "mae": 16.084444961895436,
+            "rmse": 17.37467834440201,
+            "worst": 24.787161051865645
+          }
+        }
+      },
+      "tests": {
+        "low": {
+          "raw_plain": {
+            "bias": -0.0034956442928258252,
+            "mae": 0.023238726679620715,
+            "rmse": 0.025291966961165643,
+            "worst": 0.03948616477358978,
+            "single_deletion_rmse_range": [
+              0.01825355821505947,
+              0.028280520148207706
+            ],
+            "same_sign_shift_rmse_range": [
+              0.024756838273943958,
+              0.026505399335810885
+            ],
+            "predicted_loss_ratio_range": [
+              0.9999999999999999,
+              1.0
+            ],
+            "excess_above_one_velocity_head_mean": -2.168404344971009e-19,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": -0.003682362827799544,
+            "mae": 0.023227620379778352,
+            "rmse": 0.025190477686336036,
+            "worst": 0.03909051510395761,
+            "single_deletion_rmse_range": [
+              0.018350043534648055,
+              0.028125108770831544
+            ],
+            "same_sign_shift_rmse_range": [
+              0.024624264303795898,
+              0.026436394066741642
+            ],
+            "predicted_loss_ratio_range": [
+              0.9962037787085566,
+              0.9962037787085567
+            ],
+            "excess_above_one_velocity_head_mean": -0.00018671853497371897,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.008504355707174175,
+            "mae": 0.017238726679620713,
+            "rmse": 0.02645350883601029,
+            "worst": 0.051486164773589776,
+            "single_deletion_rmse_range": [
+              0.007031532688640535,
+              0.03054375478601135
+            ],
+            "same_sign_shift_rmse_range": [
+              0.024889170211847524,
+              0.02913245287506275
+            ],
+            "predicted_loss_ratio_range": [
+              1.1151388690395514,
+              2.8615171493718634
+            ],
+            "excess_above_one_velocity_head_mean": 0.012,
+            "nonnegative_rms_excess_demand": 0.012,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": 0.0005736741931746583,
+            "mae": 0.016766997791745834,
+            "rmse": 0.01970307875705753,
+            "worst": 0.03468134396984099,
+            "single_deletion_rmse_range": [
+              0.010802000285021608,
+              0.02195999567876451
+            ],
+            "same_sign_shift_rmse_range": [
+              0.019461505263233033,
+              0.02089818689545731
+            ],
+            "predicted_loss_ratio_range": [
+              0.9538981972265547,
+              2.7002764775588664
+            ],
+            "excess_above_one_velocity_head_mean": 0.0040693184860004835,
+            "nonnegative_rms_excess_demand": 0.006825515484206773,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_series": {
+            "bias": 0.0024308952602157523,
+            "mae": 0.021629709079477977,
+            "rmse": 0.026656522699093334,
+            "worst": 0.04812120867938746,
+            "single_deletion_rmse_range": [
+              0.013249277777347685,
+              0.030423505390703317
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02622094778263012,
+              0.028177802278501078
+            ],
+            "predicted_loss_ratio_range": [
+              1.0754825464671032,
+              1.9341801104433605
+            ],
+            "excess_above_one_velocity_head_mean": 0.005926539553041578,
+            "nonnegative_rms_excess_demand": 0.006159787687183658,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": -0.00206129478703552,
+            "mae": 0.021362506845802126,
+            "rmse": 0.02360072047377441,
+            "worst": 0.038602424117533216,
+            "single_deletion_rmse_range": [
+              0.0156825686647631,
+              0.026100338464566435
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02328221952302429,
+              0.02467076820336569
+            ],
+            "predicted_loss_ratio_range": [
+              0.9841507057101831,
+              1.8428482696864408
+            ],
+            "excess_above_one_velocity_head_mean": 0.001434349505790305,
+            "nonnegative_rms_excess_demand": 0.002919605656443651,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": -7.225361556768319e-05,
+            "mae": 0.020488656976433046,
+            "rmse": 0.02371048389489893,
+            "worst": 0.04083280672173073,
+            "single_deletion_rmse_range": [
+              0.013921566977736713,
+              0.026712777379220544
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02342576116099753,
+              0.02468975412497342
+            ],
+            "predicted_loss_ratio_range": [
+              1.0129209025758472,
+              1.930148877087896
+            ],
+            "excess_above_one_velocity_head_mean": 0.003423390677258142,
+            "nonnegative_rms_excess_demand": 0.003863902391887214,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": -0.0016535027662554092,
+            "mae": 0.02039460189403057,
+            "rmse": 0.022704713252319937,
+            "worst": 0.037482198255550325,
+            "single_deletion_rmse_range": [
+              0.014799784113424433,
+              0.025233263907292778
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02248692155280238,
+              0.02368890569161518
+            ],
+            "predicted_loss_ratio_range": [
+              0.9807721301266508,
+              1.8980001046386996
+            ],
+            "excess_above_one_velocity_head_mean": 0.001842141526570416,
+            "nonnegative_rms_excess_demand": 0.0033308268527762227,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_curtain_opening": {
+            "bias": -0.0010281348346666847,
+            "mae": 0.021114370429115112,
+            "rmse": 0.023896387757620964,
+            "worst": 0.04017247118889686,
+            "single_deletion_rmse_range": [
+              0.014947931295305942,
+              0.026789914089776122
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023632988402953175,
+              0.024758839459543207
+            ],
+            "predicted_loss_ratio_range": [
+              1.0065850453727538,
+              1.8520312443750506
+            ],
+            "excess_above_one_velocity_head_mean": 0.0024675094581591414,
+            "nonnegative_rms_excess_demand": 0.003096233458006627,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": -0.002022793043050251,
+            "mae": 0.021055206659944946,
+            "rmse": 0.0232926582608204,
+            "worst": 0.038064827233789386,
+            "single_deletion_rmse_range": [
+              0.015505489813645842,
+              0.0258835796755257
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023016675067236987,
+              0.024338474345804127
+            ],
+            "predicted_loss_ratio_range": [
+              0.9863624002619937,
+              1.8318085992642903
+            ],
+            "excess_above_one_velocity_head_mean": 0.0014728512497755749,
+            "nonnegative_rms_excess_demand": 0.0028593718809748273,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.0007590967242001451,
+            "mae": 0.02036277607515581,
+            "rmse": 0.024101302986151457,
+            "worst": 0.04224374559871191,
+            "single_deletion_rmse_range": [
+              0.013403447072953538,
+              0.02732891151850354
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023797394484930137,
+              0.025259345266024764
+            ],
+            "predicted_loss_ratio_range": [
+              1.0264587281241428,
+              1.9143548577220284
+            ],
+            "excess_above_one_velocity_head_mean": 0.004254741017025971,
+            "nonnegative_rms_excess_demand": 0.004422414332312528,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": -0.001614675457079974,
+            "mae": 0.020221580528572966,
+            "rmse": 0.02253634637876711,
+            "worst": 0.037213810142985984,
+            "single_deletion_rmse_range": [
+              0.014681961347822608,
+              0.02508342084500101
+            ],
+            "same_sign_shift_rmse_range": [
+              0.022332360280871804,
+              0.02350426046973827
+            ],
+            "predicted_loss_ratio_range": [
+              0.9781969714812909,
+              1.8660931010791764
+            ],
+            "excess_above_one_velocity_head_mean": 0.0018809688357458512,
+            "nonnegative_rms_excess_demand": 0.0033333345247062883,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_curtain_weight": {
+            "bias": 0.02419327356158134,
+            "mae": 0.02419327356158134,
+            "rmse": 0.03139326268015885,
+            "worst": 0.05863495469189295,
+            "single_deletion_rmse_range": [
+              0.012962636757253258,
+              0.03586004341168681
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02703289764689663,
+              0.036162832576873694
+            ],
+            "predicted_loss_ratio_range": [
+              1.1837308345557824,
+              5.862713524291236
+            ],
+            "excess_above_one_velocity_head_mean": 0.027688917854407167,
+            "nonnegative_rms_excess_demand": 0.028241056440712512,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": 0.008585571046998322,
+            "mae": 0.011133252966585516,
+            "rmse": 0.01392619134012464,
+            "worst": 0.0255628103304288,
+            "single_deletion_rmse_range": [
+              0.006384824429263833,
+              0.015809200784284702
+            ],
+            "same_sign_shift_rmse_range": [
+              0.011286906723835975,
+              0.017939625969139793
+            ],
+            "predicted_loss_ratio_range": [
+              0.8664067263481361,
+              5.545389416083589
+            ],
+            "excess_above_one_velocity_head_mean": 0.012081215339824147,
+            "nonnegative_rms_excess_demand": 0.019756814062957397,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_plate_weight": {
+            "bias": 0.02367925990043613,
+            "mae": 0.028628464026387537,
+            "rmse": 0.03771099219377906,
+            "worst": 0.07048175267968193,
+            "single_deletion_rmse_range": [
+              0.015500519003753937,
+              0.043168264744044414
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03415756678454784,
+              0.04183111506515037
+            ],
+            "predicted_loss_ratio_range": [
+              1.2973997447269539,
+              2.9027492122059746
+            ],
+            "excess_above_one_velocity_head_mean": 0.02717490419326195,
+            "nonnegative_rms_excess_demand": 0.028532937404792683,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": 0.0032184604332884496,
+            "mae": 0.01121507408186639,
+            "rmse": 0.015072843764138236,
+            "worst": 0.02712607537251774,
+            "single_deletion_rmse_range": [
+              0.007592507522484921,
+              0.01737557114299663
+            ],
+            "same_sign_shift_rmse_range": [
+              0.014765466144068392,
+              0.017193978857187677
+            ],
+            "predicted_loss_ratio_range": [
+              0.8814061070944016,
+              2.4867555745734227
+            ],
+            "excess_above_one_velocity_head_mean": 0.006714104726114275,
+            "nonnegative_rms_excess_demand": 0.012183280377898757,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          }
+        },
+        "high": {
+          "raw_plain": {
+            "bias": -0.002298208451527565,
+            "mae": 0.004367059303805872,
+            "rmse": 0.005824713126258157,
+            "worst": 0.011020996765362327,
+            "single_deletion_rmse_range": [
+              0.0021792018654153643,
+              0.006658073906823131
+            ],
+            "same_sign_shift_rmse_range": [
+              0.005498228606920568,
+              0.009618656026530885
+            ],
+            "predicted_loss_ratio_range": [
+              1.0,
+              1.0
+            ],
+            "excess_above_one_velocity_head_mean": 0.0,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": -0.010983186285383905,
+            "mae": 0.010983186285383905,
+            "rmse": 0.012158309911505013,
+            "worst": 0.01604589381818293,
+            "single_deletion_rmse_range": [
+              0.010548732802133204,
+              0.013898226069040467
+            ],
+            "same_sign_shift_rmse_range": [
+              0.007299858076701243,
+              0.01751986578714491
+            ],
+            "predicted_loss_ratio_range": [
+              0.8203433614959094,
+              0.8203433614959094
+            ],
+            "excess_above_one_velocity_head_mean": -0.00868497783385634,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.009701791548472435,
+            "mae": 0.009701791548472435,
+            "rmse": 0.011080175096384646,
+            "worst": 0.014488675456536523,
+            "single_deletion_rmse_range": [
+              0.009680898790596635,
+              0.012781792692899002
+            ],
+            "same_sign_shift_rmse_range": [
+              0.006451240556449813,
+              0.01649991085855542
+            ],
+            "predicted_loss_ratio_range": [
+              1.116316685329701,
+              2.9114223920090243
+            ],
+            "excess_above_one_velocity_head_mean": 0.012,
+            "nonnegative_rms_excess_demand": 0.011999999999999999,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": -0.006499312001127756,
+            "mae": 0.010292547487352222,
+            "rmse": 0.011764118282979649,
+            "worst": 0.0200860214294354,
+            "single_deletion_rmse_range": [
+              0.007074123244614984,
+              0.013151757967930123
+            ],
+            "same_sign_shift_rmse_range": [
+              0.00962792203985467,
+              0.015680003909757358
+            ],
+            "predicted_loss_ratio_range": [
+              0.7811821738250851,
+              2.5762878805044083
+            ],
+            "excess_above_one_velocity_head_mean": -0.004201103549600191,
+            "nonnegative_rms_excess_demand": 0.005233779726669004,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_series": {
+            "bias": 0.0035800421755467003,
+            "mae": 0.006818477805940882,
+            "rmse": 0.0073072507096469935,
+            "worst": 0.010983184623740178,
+            "single_deletion_rmse_range": [
+              0.005566366476598035,
+              0.008160720101081797
+            ],
+            "same_sign_shift_rmse_range": [
+              0.006504729056572035,
+              0.011569572561090055
+            ],
+            "predicted_loss_ratio_range": [
+              1.0763527306927416,
+              1.9594133490587957
+            ],
+            "excess_above_one_velocity_head_mean": 0.005878250627074265,
+            "nonnegative_rms_excess_demand": 0.006101182854845744,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": -0.00933407000423348,
+            "mae": 0.010352362649401824,
+            "rmse": 0.011685218694918804,
+            "worst": 0.01657675984549671,
+            "single_deletion_rmse_range": [
+              0.009511192999427,
+              0.013441597922711221
+            ],
+            "same_sign_shift_rmse_range": [
+              0.007705417277983875,
+              0.016664564020973712
+            ],
+            "predicted_loss_ratio_range": [
+              0.8092126149817197,
+              1.6922732333477737
+            ],
+            "excess_above_one_velocity_head_mean": -0.007035861552705915,
+            "nonnegative_rms_excess_demand": 0.0021730620178206177,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": 0.0011529586347336718,
+            "mae": 0.004583773073394008,
+            "rmse": 0.0047695255810178945,
+            "worst": 0.0068616288773206725,
+            "single_deletion_rmse_range": [
+              0.003825857037835025,
+              0.0050788935103515
+            ],
+            "same_sign_shift_rmse_range": [
+              0.004539136022446902,
+              0.008426912184995606
+            ],
+            "predicted_loss_ratio_range": [
+              1.0131798641874346,
+              1.955463288330191
+            ],
+            "excess_above_one_velocity_head_mean": 0.0034511670862612366,
+            "nonnegative_rms_excess_demand": 0.0038846330770206518,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": -0.008869850116336262,
+            "mae": 0.010063486018717243,
+            "rmse": 0.01148970226144701,
+            "worst": 0.017541230198768645,
+            "single_deletion_rmse_range": [
+              0.00857045847355144,
+              0.01319537754363235
+            ],
+            "same_sign_shift_rmse_range": [
+              0.007773020485223292,
+              0.016341978573051676
+            ],
+            "predicted_loss_ratio_range": [
+              0.8058489805590224,
+              1.7481324047017788
+            ],
+            "excess_above_one_velocity_head_mean": -0.006571641664808697,
+            "nonnegative_rms_excess_demand": 0.002348405275033254,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_opening": {
+            "bias": 0.00019706241118168724,
+            "mae": 0.004432765449987143,
+            "rmse": 0.005010578502174956,
+            "worst": 0.008471406077610912,
+            "single_deletion_rmse_range": [
+              0.003090785594529229,
+              0.005545285811856062
+            ],
+            "same_sign_shift_rmse_range": [
+              0.004953249086180423,
+              0.007880513994269516
+            ],
+            "predicted_loss_ratio_range": [
+              1.0067195573410639,
+              1.880598415300446
+            ],
+            "excess_above_one_velocity_head_mean": 0.002495270862709252,
+            "nonnegative_rms_excess_demand": 0.003122830550711268,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": -0.00926174157549537,
+            "mae": 0.010256997705204381,
+            "rmse": 0.011704994867158003,
+            "worst": 0.01700407841517315,
+            "single_deletion_rmse_range": [
+              0.009289580841125597,
+              0.013466816999646294
+            ],
+            "same_sign_shift_rmse_range": [
+              0.007798977200539284,
+              0.01663339089089605
+            ],
+            "predicted_loss_ratio_range": [
+              0.8110556234745862,
+              1.6849344814339682
+            ],
+            "excess_above_one_velocity_head_mean": -0.006963533123967806,
+            "nonnegative_rms_excess_demand": 0.002150025502361284,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.0019718176056633388,
+            "mae": 0.005045674192469841,
+            "rmse": 0.0051313198932840705,
+            "worst": 0.006147713173613005,
+            "single_deletion_rmse_range": [
+              0.004744379064529467,
+              0.005556590994544236
+            ],
+            "same_sign_shift_rmse_range": [
+              0.004739680042242379,
+              0.009206143808572268
+            ],
+            "predicted_loss_ratio_range": [
+              1.0268538965702314,
+              1.9354017082005852
+            ],
+            "excess_above_one_velocity_head_mean": 0.004270026057190904,
+            "nonnegative_rms_excess_demand": 0.004433162991855912,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": -0.008823753340182927,
+            "mae": 0.009904237277704089,
+            "rmse": 0.011430516002608337,
+            "worst": 0.017779674480758886,
+            "single_deletion_rmse_range": [
+              0.008296785717006963,
+              0.013139723515439433
+            ],
+            "same_sign_shift_rmse_range": [
+              0.007734596161423786,
+              0.016280279478767208
+            ],
+            "predicted_loss_ratio_range": [
+              0.8035377265159453,
+              1.7120855381462994
+            ],
+            "excess_above_one_velocity_head_mean": -0.006525544888655362,
+            "nonnegative_rms_excess_demand": 0.0022352533101734347,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_weight": {
+            "bias": 0.025495546858750065,
+            "mae": 0.025495546858750065,
+            "rmse": 0.02570328655951414,
+            "worst": 0.028893177208975978,
+            "single_deletion_rmse_range": [
+              0.024548048602775686,
+              0.026885109100721973
+            ],
+            "same_sign_shift_rmse_range": [
+              0.020004274460046843,
+              0.03143538582897189
+            ],
+            "predicted_loss_ratio_range": [
+              1.186956323113352,
+              5.970130830542418
+            ],
+            "excess_above_one_velocity_head_mean": 0.027793755310277626,
+            "nonnegative_rms_excess_demand": 0.02832925804669613,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": 0.0019419044545920527,
+            "mae": 0.016186597455297942,
+            "rmse": 0.019900037524042985,
+            "worst": 0.02848938600141178,
+            "single_deletion_rmse_range": [
+              0.016045776797398933,
+              0.022978354630918678
+            ],
+            "same_sign_shift_rmse_range": [
+              0.019899091605217016,
+              0.021078535851384465
+            ],
+            "predicted_loss_ratio_range": [
+              0.699727881105974,
+              5.482902388535041
+            ],
+            "excess_above_one_velocity_head_mean": 0.004240112906119618,
+            "nonnegative_rms_excess_demand": 0.017637408390156956,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_weight": {
+            "bias": 0.02480095241953159,
+            "mae": 0.02480095241953159,
+            "rmse": 0.026981397451543068,
+            "worst": 0.035906807060327,
+            "single_deletion_rmse_range": [
+              0.02325714542877085,
+              0.03065161412709096
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0215633565398371,
+              0.032606799556584375
+            ],
+            "predicted_loss_ratio_range": [
+              1.3012194063119558,
+              2.9074216948942415
+            ],
+            "excess_above_one_velocity_head_mean": 0.027099160871059156,
+            "nonnegative_rms_excess_demand": 0.028500761453143803,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": -0.0035435580289881227,
+            "mae": 0.009919150757955426,
+            "rmse": 0.014046200430042509,
+            "worst": 0.026925417573887098,
+            "single_deletion_rmse_range": [
+              0.004626189020331865,
+              0.016188531623650786
+            ],
+            "same_sign_shift_rmse_range": [
+              0.013575298317802272,
+              0.016294655324926376
+            ],
+            "predicted_loss_ratio_range": [
+              0.7148875163934719,
+              2.321089804975758
+            ],
+            "excess_above_one_velocity_head_mean": -0.0012453495774605583,
+            "nonnegative_rms_excess_demand": 0.009038717261046492,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          }
+        },
+        "all": {
+          "raw_plain": {
+            "bias": -0.002896926372176695,
+            "mae": 0.013802892991713294,
+            "rmse": 0.018352259748705312,
+            "worst": 0.03948616477358978,
+            "single_deletion_rmse_range": [
+              0.012735138647203714,
+              0.019609488284665137
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01793225528393147,
+              0.01989900719812054
+            ],
+            "predicted_loss_ratio_range": [
+              0.9999999999999999,
+              1.0
+            ],
+            "excess_above_one_velocity_head_mean": -1.0842021724855044e-19,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": -0.007332774556591724,
+            "mae": 0.017105403332581127,
+            "rmse": 0.019778582683928528,
+            "worst": 0.03909051510395761,
+            "single_deletion_rmse_range": [
+              0.015125523805745613,
+              0.021104240358825802
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01843404196366249,
+              0.022400028378607016
+            ],
+            "predicted_loss_ratio_range": [
+              0.8203433614959094,
+              0.9962037787085567
+            ],
+            "excess_above_one_velocity_head_mean": -0.004435848184415029,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.009103073627823305,
+            "mae": 0.013470259114046574,
+            "rmse": 0.02028001984593971,
+            "worst": 0.051486164773589776,
+            "single_deletion_rmse_range": [
+              0.00955740906701954,
+              0.021678969367800227
+            ],
+            "same_sign_shift_rmse_range": [
+              0.018180886922143005,
+              0.023674320147134394
+            ],
+            "predicted_loss_ratio_range": [
+              1.1151388690395514,
+              2.9114223920090243
+            ],
+            "excess_above_one_velocity_head_mean": 0.012,
+            "nonnegative_rms_excess_demand": 0.011999999999999999,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": -0.002962818903976549,
+            "mae": 0.013529772639549027,
+            "rmse": 0.016226610728718855,
+            "worst": 0.03468134396984099,
+            "single_deletion_rmse_range": [
+              0.011361762604559487,
+              0.017203618651602207
+            ],
+            "same_sign_shift_rmse_range": [
+              0.015934887408723324,
+              0.018040977461324364
+            ],
+            "predicted_loss_ratio_range": [
+              0.7811821738250851,
+              2.7002764775588664
+            ],
+            "excess_above_one_velocity_head_mean": -6.589253179985384e-05,
+            "nonnegative_rms_excess_demand": 0.006081945077540485,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_series": {
+            "bias": 0.0030054687178812265,
+            "mae": 0.014224093442709428,
+            "rmse": 0.019544386858391268,
+            "worst": 0.04812120867938746,
+            "single_deletion_rmse_range": [
+              0.010283230013671383,
+              0.020846626542213746
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01913224134536534,
+              0.021538843405492187
+            ],
+            "predicted_loss_ratio_range": [
+              1.0754825464671032,
+              1.9594133490587957
+            ],
+            "excess_above_one_velocity_head_mean": 0.005902395090057921,
+            "nonnegative_rms_excess_demand": 0.006130555300274318,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": -0.0056976823956345,
+            "mae": 0.015857434747601977,
+            "rmse": 0.018621739215622615,
+            "worst": 0.038602424117533216,
+            "single_deletion_rmse_range": [
+              0.013543613273776725,
+              0.01989258904241348
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01760314228952281,
+              0.020938081152399198
+            ],
+            "predicted_loss_ratio_range": [
+              0.8092126149817197,
+              1.8428482696864408
+            ],
+            "excess_above_one_velocity_head_mean": -0.002800756023457805,
+            "nonnegative_rms_excess_demand": 0.0025735477188535264,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": 0.0005403525095829943,
+            "mae": 0.012536215024913528,
+            "rmse": 0.017101687355320316,
+            "worst": 0.04083280672173073,
+            "single_deletion_rmse_range": [
+              0.0098010464340641,
+              0.01822922952681653
+            ],
+            "same_sign_shift_rmse_range": [
+              0.016872611561379224,
+              0.018447178750763887
+            ],
+            "predicted_loss_ratio_range": [
+              1.0129209025758472,
+              1.955463288330191
+            ],
+            "excess_above_one_velocity_head_mean": 0.0034372788817596893,
+            "nonnegative_rms_excess_demand": 0.00387428160031732,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": -0.005261676441295836,
+            "mae": 0.015229043956373907,
+            "rmse": 0.01799329405538037,
+            "worst": 0.037482198255550325,
+            "single_deletion_rmse_range": [
+              0.013011829022847483,
+              0.019214466205876093
+            ],
+            "same_sign_shift_rmse_range": [
+              0.017083103519954065,
+              0.020276394833271556
+            ],
+            "predicted_loss_ratio_range": [
+              0.8058489805590224,
+              1.8980001046386996
+            ],
+            "excess_above_one_velocity_head_mean": -0.0023647500691191406,
+            "nonnegative_rms_excess_demand": 0.0028817889286846783,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_opening": {
+            "bias": -0.00041553621174249874,
+            "mae": 0.012773567939551127,
+            "rmse": 0.01726475086395739,
+            "worst": 0.04017247118889686,
+            "single_deletion_rmse_range": [
+              0.010493164698530396,
+              0.01842513801326804
+            ],
+            "same_sign_shift_rmse_range": [
+              0.017074144449486576,
+              0.01830156173989335
+            ],
+            "predicted_loss_ratio_range": [
+              1.0065850453727538,
+              1.880598415300446
+            ],
+            "excess_above_one_velocity_head_mean": 0.0024813901604341967,
+            "nonnegative_rms_excess_demand": 0.0031095604411986682,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": -0.005642267309272811,
+            "mae": 0.015656102182574662,
+            "rmse": 0.018433052293306714,
+            "worst": 0.038064827233789386,
+            "single_deletion_rmse_range": [
+              0.013465767510055187,
+              0.019691394769316098
+            ],
+            "same_sign_shift_rmse_range": [
+              0.017440098282267443,
+              0.020763224844286454
+            ],
+            "predicted_loss_ratio_range": [
+              0.8110556234745862,
+              1.8318085992642903
+            ],
+            "excess_above_one_velocity_head_mean": -0.0027453409370961153,
+            "nonnegative_rms_excess_demand": 0.0025296854759548084,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.0013654571649317424,
+            "mae": 0.012704225133812827,
+            "rmse": 0.017424167834899404,
+            "worst": 0.04224374559871191,
+            "single_deletion_rmse_range": [
+              0.00959374018902245,
+              0.0185784757677228
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01715780509235103,
+              0.01901036042651955
+            ],
+            "predicted_loss_ratio_range": [
+              1.0264587281241428,
+              1.9354017082005852
+            ],
+            "excess_above_one_velocity_head_mean": 0.004262383537108437,
+            "nonnegative_rms_excess_demand": 0.004427791923690866,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": -0.0052192143986314506,
+            "mae": 0.015062908903138527,
+            "rmse": 0.017868178477249082,
+            "worst": 0.037213810142985984,
+            "single_deletion_rmse_range": [
+              0.012924543381823217,
+              0.019084416359958098
+            ],
+            "same_sign_shift_rmse_range": [
+              0.016968475296799845,
+              0.020161677530537016
+            ],
+            "predicted_loss_ratio_range": [
+              0.8035377265159453,
+              1.8660931010791764
+            ],
+            "excess_above_one_velocity_head_mean": -0.0023222880264547555,
+            "nonnegative_rms_excess_demand": 0.002837910887804636,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_weight": {
+            "bias": 0.0248444102101657,
+            "mae": 0.0248444102101657,
+            "rmse": 0.02868968352619069,
+            "worst": 0.05863495469189295,
+            "single_deletion_rmse_range": [
+              0.021202175140919186,
+              0.03047355739069105
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023779703024433167,
+              0.033881661280103455
+            ],
+            "predicted_loss_ratio_range": [
+              1.1837308345557824,
+              5.970130830542418
+            ],
+            "excess_above_one_velocity_head_mean": 0.027741336582342395,
+            "nonnegative_rms_excess_demand": 0.02828519162356698,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": 0.005263737750795187,
+            "mae": 0.01365992521094173,
+            "rmse": 0.017174840591692275,
+            "worst": 0.02848938600141178,
+            "single_deletion_rmse_range": [
+              0.01487162244997829,
+              0.01836055385719161
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01632309904369533,
+              0.01957210838860667
+            ],
+            "predicted_loss_ratio_range": [
+              0.699727881105974,
+              5.545389416083589
+            ],
+            "excess_above_one_velocity_head_mean": 0.008160664122971882,
+            "nonnegative_rms_excess_demand": 0.01872711772590019,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_weight": {
+            "bias": 0.024240106159983857,
+            "mae": 0.026714708222959564,
+            "rmse": 0.03278806749930072,
+            "worst": 0.07048175267968193,
+            "single_deletion_rmse_range": [
+              0.022780886417940526,
+              0.034861030381348884
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0285632431098517,
+              0.037503636923084685
+            ],
+            "predicted_loss_ratio_range": [
+              1.2973997447269539,
+              2.9074216948942415
+            ],
+            "excess_above_one_velocity_head_mean": 0.027137032532160557,
+            "nonnegative_rms_excess_demand": 0.028516853967038732,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": -0.00016254879784983653,
+            "mae": 0.010567112419910908,
+            "rmse": 0.014568568317769719,
+            "worst": 0.02712607537251774,
+            "single_deletion_rmse_range": [
+              0.011723733544278435,
+              0.015560793887855778
+            ],
+            "same_sign_shift_rmse_range": [
+              0.014550898537254458,
+              0.015629303137741794
+            ],
+            "predicted_loss_ratio_range": [
+              0.7148875163934719,
+              2.4867555745734227
+            ],
+            "excess_above_one_velocity_head_mean": 0.0027343775743268583,
+            "nonnegative_rms_excess_demand": 0.010726852532118466,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          }
+        }
+      }
+    },
+    "2": {
+      "train_low": {
+        "plain": 0.8203433614959094,
+        "start_pressure": 0.6648654884953841,
+        "series": 0.7328598842889782,
+        "no_drag": 0.7926691163715879,
+        "curtain_opening": 0.8043360661335223,
+        "plate_opening": 0.776683829945714,
+        "curtain_weight": 0.5127715579926221,
+        "plate_weight": 0.41366811008151627
+      },
+      "train_high": {
+        "plain": 0.9962037787085567,
+        "start_pressure": 0.8387593281870034,
+        "series": 0.9086681592430801,
+        "no_drag": 0.9678512275508036,
+        "curtain_opening": 0.9797773548892399,
+        "plate_opening": 0.9517382433571481,
+        "curtain_weight": 0.6826758917923536,
+        "plate_weight": 0.5840063623674476
+      },
+      "low_angle": {
+        "fixed45": {
+          "Fig5": {
+            "bias": -15.029070389995464,
+            "mae": 15.029070389995464,
+            "rmse": 17.70323738330867,
+            "worst": 25.042845260265253
+          },
+          "Fig11": {
+            "bias": -15.029070389995464,
+            "mae": 15.029070389995464,
+            "rmse": 17.70323738330867,
+            "worst": 25.042845260265253
+          }
+        },
+        "curtain_opening": {
+          "Fig5": {
+            "bias": 19.53098794743073,
+            "mae": 19.53098794743073,
+            "rmse": 19.610656814162574,
+            "worst": 21.347601290872305
+          },
+          "Fig11": {
+            "bias": 19.53098794743073,
+            "mae": 19.53098794743073,
+            "rmse": 19.610656814162574,
+            "worst": 21.347601290872305
+          }
+        },
+        "plate_opening": {
+          "Fig5": {
+            "bias": 7.129818824830657,
+            "mae": 7.129818824830657,
+            "rmse": 7.890960658567208,
+            "worst": 10.42438430191639
+          },
+          "Fig11": {
+            "bias": 7.129818824830657,
+            "mae": 7.129818824830657,
+            "rmse": 7.890960658567208,
+            "worst": 10.42438430191639
+          }
+        },
+        "curtain_weight": {
+          "Fig5": {
+            "bias": 0.3446901049308462,
+            "mae": 6.404029605136396,
+            "rmse": 6.74833236872889,
+            "worst": 8.848539776754528
+          },
+          "Fig11": {
+            "bias": 0.3446901049308462,
+            "mae": 6.404029605136396,
+            "rmse": 6.74833236872889,
+            "worst": 8.848539776754528
+          }
+        },
+        "plate_weight": {
+          "Fig5": {
+            "bias": -17.015103732336442,
+            "mae": 17.015103732336442,
+            "rmse": 19.557418751814897,
+            "worst": 31.131404606120604
+          },
+          "Fig11": {
+            "bias": -17.015103732336442,
+            "mae": 17.015103732336442,
+            "rmse": 19.557418751814897,
+            "worst": 31.131404606120604
+          }
+        }
+      },
+      "high_angle": {
+        "fixed45": {
+          "Fig5": {
+            "bias": -21.271423252686233,
+            "mae": 21.271423252686233,
+            "rmse": 23.866787990622374,
+            "worst": 34.98776570090172
+          },
+          "Fig11": {
+            "bias": -17.49694049139501,
+            "mae": 17.49694049139501,
+            "rmse": 20.911382733980027,
+            "worst": 34.98776570090172
+          }
+        },
+        "curtain_opening": {
+          "Fig5": {
+            "bias": 13.196321903343323,
+            "mae": 13.196321903343323,
+            "rmse": 13.635316549703951,
+            "worst": 16.241969452490352
+          },
+          "Fig11": {
+            "bias": 16.97080466463455,
+            "mae": 16.97080466463455,
+            "rmse": 18.438009599038566,
+            "worst": 26.297055237389998
+          }
+        },
+        "plate_opening": {
+          "Fig5": {
+            "bias": 0.7551418499733575,
+            "mae": 3.155468478976024,
+            "rmse": 3.502155826829417,
+            "worst": 5.248224351572702
+          },
+          "Fig11": {
+            "bias": 4.529624611264582,
+            "mae": 6.929951240267249,
+            "rmse": 8.370644896947946,
+            "worst": 12.628082091225707
+          }
+        },
+        "curtain_weight": {
+          "Fig5": {
+            "bias": -6.07001661961098,
+            "mae": 6.248925538620304,
+            "rmse": 8.231480833303738,
+            "worst": 13.970557919738617
+          },
+          "Fig11": {
+            "bias": -2.2955338583197555,
+            "mae": 5.822437755952,
+            "rmse": 7.619194650296725,
+            "worst": 13.970557919738617
+          }
+        },
+        "plate_weight": {
+          "Fig5": {
+            "bias": -23.4478195918589,
+            "mae": 23.4478195918589,
+            "rmse": 24.91824850140635,
+            "worst": 36.26375741800449
+          },
+          "Fig11": {
+            "bias": -19.673336830567674,
+            "mae": 19.673336830567674,
+            "rmse": 22.032722223938855,
+            "worst": 36.26375741800449
+          }
+        }
+      },
+      "tests": {
+        "low": {
+          "raw_plain": {
+            "bias": 0.026313804165477406,
+            "mae": 0.029562799064657162,
+            "rmse": 0.035014718592837994,
+            "worst": 0.0538569933414396,
+            "single_deletion_rmse_range": [
+              0.025842770367246293,
+              0.040257083025321785
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03059212232639196,
+              0.03981308553867869
+            ],
+            "predicted_loss_ratio_range": [
+              1.0,
+              1.0000000000000002
+            ],
+            "excess_above_one_velocity_head_mean": 1.734723475976807e-18,
+            "nonnegative_rms_excess_demand": 3.469446951953614e-18,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": 0.02612413160451637,
+            "mae": 0.029384788293636756,
+            "rmse": 0.03478028972611672,
+            "worst": 0.05345270001972339,
+            "single_deletion_rmse_range": [
+              0.025700084788005038,
+              0.03998394129961535
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03036489417076783,
+              0.03957435204285617
+            ],
+            "predicted_loss_ratio_range": [
+              0.9962037787085566,
+              0.9962037787085567
+            ],
+            "excess_above_one_velocity_head_mean": -0.0001896725609610338,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.034313804165477406,
+            "mae": 0.034313804165477406,
+            "rmse": 0.04136485688097171,
+            "worst": 0.06185699334143959,
+            "single_deletion_rmse_range": [
+              0.031717071711672824,
+              0.047756149706913
+            ],
+            "same_sign_shift_rmse_range": [
+              0.036435439932406236,
+              0.04651441523998336
+            ],
+            "predicted_loss_ratio_range": [
+              1.075118159762392,
+              2.3021058725190704
+            ],
+            "excess_above_one_velocity_head_mean": 0.007999999999999998,
+            "nonnegative_rms_excess_demand": 0.007999999999999998,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": 0.02625765337606406,
+            "mae": 0.02625765337606406,
+            "rmse": 0.0314270925652818,
+            "worst": 0.0446850421303854,
+            "single_deletion_rmse_range": [
+              0.025520551184178626,
+              0.036287679702664125
+            ],
+            "same_sign_shift_rmse_range": [
+              0.026648333387156376,
+              0.036481193713094835
+            ],
+            "predicted_loss_ratio_range": [
+              0.9138774879493956,
+              2.140865200706074
+            ],
+            "excess_above_one_velocity_head_mean": -5.615078941334506e-05,
+            "nonnegative_rms_excess_demand": 0.004003355936881906,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_series": {
+            "bias": 0.030860254479050414,
+            "mae": 0.03214881917025923,
+            "rmse": 0.03941940481380907,
+            "worst": 0.06212292112989532,
+            "single_deletion_rmse_range": [
+              0.028025586962563447,
+              0.04549328268234074
+            ],
+            "same_sign_shift_rmse_range": [
+              0.034684865574648185,
+              0.04444457580069927
+            ],
+            "predicted_loss_ratio_range": [
+              1.0563667882333352,
+              1.6381719216156851
+            ],
+            "excess_above_one_velocity_head_mean": 0.00454645031357301,
+            "nonnegative_rms_excess_demand": 0.005053200316033937,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": 0.026296994646780678,
+            "mae": 0.02786612589616108,
+            "rmse": 0.033732182297071325,
+            "worst": 0.05239618223790823,
+            "single_deletion_rmse_range": [
+              0.024536235632110305,
+              0.03890840439879401
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02912716419941912,
+              0.03867752352978299
+            ],
+            "predicted_loss_ratio_range": [
+              0.9650349474764152,
+              1.5468400808587655
+            ],
+            "excess_above_one_velocity_head_mean": -1.6809518696726637e-05,
+            "nonnegative_rms_excess_demand": 0.0016824800642523186,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": 0.028220971926162672,
+            "mae": 0.029520586340910704,
+            "rmse": 0.03568354654898138,
+            "worst": 0.05445128745244635,
+            "single_deletion_rmse_range": [
+              0.026635310348134624,
+              0.041176473811895715
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03102361121523789,
+              0.04065245453831499
+            ],
+            "predicted_loss_ratio_range": [
+              1.0055802849970568,
+              1.6345749441381547
+            ],
+            "excess_above_one_velocity_head_mean": 0.0019071677606852643,
+            "nonnegative_rms_excess_demand": 0.002296794949599078,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": 0.02661470623877059,
+            "mae": 0.028013079972949387,
+            "rmse": 0.03369101020770722,
+            "worst": 0.051027479142883185,
+            "single_deletion_rmse_range": [
+              0.025406908821460024,
+              0.03886950337930566
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02907613206472149,
+              0.03863327986240247
+            ],
+            "predicted_loss_ratio_range": [
+              0.9734315125478603,
+              1.602426171688958
+            ],
+            "excess_above_one_velocity_head_mean": 0.00030090207329318275,
+            "nonnegative_rms_excess_demand": 0.0019624921653260507,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_opening": {
+            "bias": 0.027629588359715594,
+            "mae": 0.02925096477461437,
+            "rmse": 0.03531704567765464,
+            "worst": 0.054156622396822944,
+            "single_deletion_rmse_range": [
+              0.02618036867679109,
+              0.04073761331445841
+            ],
+            "same_sign_shift_rmse_range": [
+              0.030703598066361974,
+              0.04025194627506857
+            ],
+            "predicted_loss_ratio_range": [
+              1.0028134479064676,
+              1.5298328966507135
+            ],
+            "excess_above_one_velocity_head_mean": 0.0013157841942381871,
+            "nonnegative_rms_excess_demand": 0.0017589208689114378,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": 0.02661919391927303,
+            "mae": 0.028302693224598947,
+            "rmse": 0.0340630687582698,
+            "worst": 0.0520029333102184,
+            "single_deletion_rmse_range": [
+              0.0254090898436986,
+              0.0392845768433293
+            ],
+            "same_sign_shift_rmse_range": [
+              0.029479754239941737,
+              0.038980107665361814
+            ],
+            "predicted_loss_ratio_range": [
+              0.9825908027957075,
+              1.5096102515399534
+            ],
+            "excess_above_one_velocity_head_mean": 0.0003053897537956228,
+            "nonnegative_rms_excess_demand": 0.0016014725776846174,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.02887767154442787,
+            "mae": 0.03012964004161605,
+            "rmse": 0.036396867100039004,
+            "worst": 0.05536434437239452,
+            "single_deletion_rmse_range": [
+              0.02728685343412656,
+              0.042002611182003914
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03171777796730613,
+              0.04137715728720353
+            ],
+            "predicted_loss_ratio_range": [
+              1.0141536794451598,
+              1.6500849514022178
+            ],
+            "excess_above_one_velocity_head_mean": 0.0025638673789504687,
+            "nonnegative_rms_excess_demand": 0.0027342314287369675,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": 0.026466344523118312,
+            "mae": 0.027866570570361106,
+            "rmse": 0.03340842634304181,
+            "worst": 0.050224521267514456,
+            "single_deletion_rmse_range": [
+              0.025442675870295736,
+              0.038542830163080875
+            ],
+            "same_sign_shift_rmse_range": [
+              0.028795869467724416,
+              0.038349172807734505
+            ],
+            "predicted_loss_ratio_range": [
+              0.965891922802308,
+              1.6018231947593657
+            ],
+            "excess_above_one_velocity_head_mean": 0.0001525403576409061,
+            "nonnegative_rms_excess_demand": 0.0020097244572027614,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_weight": {
+            "bias": 0.04380095232215135,
+            "mae": 0.04380095232215135,
+            "rmse": 0.047406135027816286,
+            "worst": 0.06379500217043937,
+            "single_deletion_rmse_range": [
+              0.04049512008121406,
+              0.05390958460308994
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04201564834336446,
+              0.052886261204053917
+            ],
+            "predicted_loss_ratio_range": [
+              1.0933156168671085,
+              4.735257812891147
+            ],
+            "excess_above_one_velocity_head_mean": 0.01748714815667394,
+            "nonnegative_rms_excess_demand": 0.018286712388689938,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": 0.02794632435457635,
+            "mae": 0.02794632435457635,
+            "rmse": 0.02910374821152052,
+            "worst": 0.036312370511107625,
+            "single_deletion_rmse_range": [
+              0.026264833191312273,
+              0.032546485359320025
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023837378753258958,
+              0.03445307238147403
+            ],
+            "predicted_loss_ratio_range": [
+              0.7759915086594621,
+              4.4179337046835006
+            ],
+            "excess_above_one_velocity_head_mean": 0.001632520189098945,
+            "nonnegative_rms_excess_demand": 0.012610164025983148,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_weight": {
+            "bias": 0.04548634700733521,
+            "mae": 0.04548634700733521,
+            "rmse": 0.052554646076311495,
+            "worst": 0.07318964972126674,
+            "single_deletion_rmse_range": [
+              0.043555476006673505,
+              0.06062314247298916
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04743115120651145,
+              0.05784028088878683
+            ],
+            "predicted_loss_ratio_range": [
+              1.1815291963214105,
+              2.829122754864068
+            ],
+            "excess_above_one_velocity_head_mean": 0.019172542841857806,
+            "nonnegative_rms_excess_demand": 0.019774868668227606,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": 0.02470184248671904,
+            "mae": 0.02470184248671904,
+            "rmse": 0.02812349975353001,
+            "worst": 0.037766577629076925,
+            "single_deletion_rmse_range": [
+              0.024065262431799326,
+              0.032449728045165785
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02339331259122065,
+              0.03312769649688382
+            ],
+            "predicted_loss_ratio_range": [
+              0.7655355586888581,
+              2.4131291172315157
+            ],
+            "excess_above_one_velocity_head_mean": -0.0016119616787583623,
+            "nonnegative_rms_excess_demand": 0.007802247667216791,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          }
+        },
+        "high": {
+          "raw_plain": {
+            "bias": 0.012661504981999113,
+            "mae": 0.015940911004872466,
+            "rmse": 0.023142580875304714,
+            "worst": 0.04495621300655553,
+            "single_deletion_rmse_range": [
+              0.006357544347447505,
+              0.026575339880149856
+            ],
+            "same_sign_shift_rmse_range": [
+              0.020235618055475628,
+              0.027015439762336568
+            ],
+            "predicted_loss_ratio_range": [
+              1.0,
+              1.0
+            ],
+            "excess_above_one_velocity_head_mean": 0.0,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": 0.00380275587675813,
+            "mae": 0.00932028982272581,
+            "rmse": 0.013646463104034938,
+            "worst": 0.025978330926150456,
+            "single_deletion_rmse_range": [
+              0.004831498845788346,
+              0.01575681995548112
+            ],
+            "same_sign_shift_rmse_range": [
+              0.012994405770577895,
+              0.016377110807521363
+            ],
+            "predicted_loss_ratio_range": [
+              0.8203433614959094,
+              0.8203433614959094
+            ],
+            "excess_above_one_velocity_head_mean": -0.008858749105240983,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.020661504981999115,
+            "mae": 0.020661504981999115,
+            "rmse": 0.02832248451817046,
+            "worst": 0.052956213006555536,
+            "single_deletion_rmse_range": [
+              0.011608790076666617,
+              0.03269340144641085
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02414634663060755,
+              0.03300851589620279
+            ],
+            "predicted_loss_ratio_range": [
+              1.075733061357606,
+              2.3203727741963984
+            ],
+            "excess_above_one_velocity_head_mean": 0.008,
+            "nonnegative_rms_excess_demand": 0.008,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": 0.004136245583586785,
+            "mae": 0.006790013988930822,
+            "rmse": 0.009344027593113622,
+            "worst": 0.017554552965677372,
+            "single_deletion_rmse_range": [
+              0.003700498922159135,
+              0.010784186959507025
+            ],
+            "same_sign_shift_rmse_range": [
+              0.008355366001505897,
+              0.012905814878843345
+            ],
+            "predicted_loss_ratio_range": [
+              0.74059854985299,
+              1.9852382626917824
+            ],
+            "excess_above_one_velocity_head_mean": -0.008525259398412328,
+            "nonnegative_rms_excess_demand": 0.0029847275919224116,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_series": {
+            "bias": 0.01715281616097349,
+            "mae": 0.01846871892004696,
+            "rmse": 0.027370721864427527,
+            "worst": 0.05309775354142095,
+            "single_deletion_rmse_range": [
+              0.0076866600977261,
+              0.03156844025940072
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02377527669550627,
+              0.031666031905736455
+            ],
+            "predicted_loss_ratio_range": [
+              1.0561122423912432,
+              1.6481390628917822
+            ],
+            "excess_above_one_velocity_head_mean": 0.004491311178974375,
+            "nonnegative_rms_excess_demand": 0.004986049255479499,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": 0.003980315101542258,
+            "mae": 0.008740688243890096,
+            "rmse": 0.012894823731923041,
+            "worst": 0.024878625892574807,
+            "single_deletion_rmse_range": [
+              0.00392257950872335,
+              0.014886106703742037
+            ],
+            "same_sign_shift_rmse_range": [
+              0.012114242007792517,
+              0.015814595835182955
+            ],
+            "predicted_loss_ratio_range": [
+              0.7889721266802214,
+              1.3809989471807604
+            ],
+            "excess_above_one_velocity_head_mean": -0.008681189880456856,
+            "nonnegative_rms_excess_demand": 0.001154216308080551,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": 0.01457900013660383,
+            "mae": 0.015905669044827542,
+            "rmse": 0.023463527592560228,
+            "worst": 0.04555526380504028,
+            "single_deletion_rmse_range": [
+              0.006502985160691653,
+              0.027050004970912367
+            ],
+            "same_sign_shift_rmse_range": [
+              0.020078461179223222,
+              0.02767022448514457
+            ],
+            "predicted_loss_ratio_range": [
+              1.0056709938597461,
+              1.6445852303365533
+            ],
+            "excess_above_one_velocity_head_mean": 0.001917495154604717,
+            "nonnegative_rms_excess_demand": 0.002303855494236716,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": 0.0043556524488967685,
+            "mae": 0.008319296191749122,
+            "rmse": 0.012184171500935431,
+            "worst": 0.023654035473660795,
+            "single_deletion_rmse_range": [
+              0.003381456612547581,
+              0.014034958655517385
+            ],
+            "same_sign_shift_rmse_range": [
+              0.011229029364106633,
+              0.015311898946102319
+            ],
+            "predicted_loss_ratio_range": [
+              0.798340110231334,
+              1.4372543467081411
+            ],
+            "excess_above_one_velocity_head_mean": -0.008305852533102344,
+            "nonnegative_rms_excess_demand": 0.0013246390875463537,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_opening": {
+            "bias": 0.013986731607811762,
+            "mae": 0.01562927919965016,
+            "rmse": 0.023229757448760026,
+            "worst": 0.04525828085173726,
+            "single_deletion_rmse_range": [
+              0.006060102828009882,
+              0.026756274492456728
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01996747883180994,
+              0.02735223011184255
+            ],
+            "predicted_loss_ratio_range": [
+              1.0028595653316634,
+              1.5403158268880957
+            ],
+            "excess_above_one_velocity_head_mean": 0.0013252266258126483,
+            "nonnegative_rms_excess_demand": 0.0017691519500194432,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": 0.004338673436957565,
+            "mae": 0.008483869173565708,
+            "rmse": 0.012652410449515782,
+            "worst": 0.024589481216918077,
+            "single_deletion_rmse_range": [
+              0.0034492208885919724,
+              0.014597027790141989
+            ],
+            "same_sign_shift_rmse_range": [
+              0.011718179035454166,
+              0.015703597766973762
+            ],
+            "predicted_loss_ratio_range": [
+              0.8071956314651858,
+              1.3446518930216178
+            ],
+            "excess_above_one_velocity_head_mean": -0.00832283154504155,
+            "nonnegative_rms_excess_demand": 0.0010441048157218448,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.015233877340893933,
+            "mae": 0.016515345397579387,
+            "rmse": 0.024043658726713886,
+            "worst": 0.04646937199949122,
+            "single_deletion_rmse_range": [
+              0.007141138234194886,
+              0.02772376512636477
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02056653483951888,
+              0.0283036425538556
+            ],
+            "predicted_loss_ratio_range": [
+              1.0143245203569764,
+              1.659505723771956
+            ],
+            "excess_above_one_velocity_head_mean": 0.00257237235889482,
+            "nonnegative_rms_excess_demand": 0.002740674735721822,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": 0.004222305833564384,
+            "mae": 0.00820185025023355,
+            "rmse": 0.011821923510406741,
+            "worst": 0.022879551009706706,
+            "single_deletion_rmse_range": [
+              0.0034427531394635967,
+              0.013603375579206036
+            ],
+            "same_sign_shift_rmse_range": [
+              0.010920484100355858,
+              0.01495861545748618
+            ],
+            "predicted_loss_ratio_range": [
+              0.7910083503026906,
+              1.4361895537176699
+            ],
+            "excess_above_one_velocity_head_mean": -0.00843919914843473,
+            "nonnegative_rms_excess_demand": 0.0013214133530832376,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_weight": {
+            "bias": 0.030222200043023287,
+            "mae": 0.030222200043023287,
+            "rmse": 0.03364003138537143,
+            "worst": 0.05496212055086705,
+            "single_deletion_rmse_range": [
+              0.02240366153844097,
+              0.03768002378146275
+            ],
+            "same_sign_shift_rmse_range": [
+              0.028450953252670323,
+              0.03899638841167491
+            ],
+            "predicted_loss_ratio_range": [
+              1.0947222512489845,
+              4.780677064876202
+            ],
+            "excess_above_one_velocity_head_mean": 0.017560695061024173,
+            "nonnegative_rms_excess_demand": 0.018339716922010224,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": 0.0061972903006396775,
+            "mae": 0.009511428816220191,
+            "rmse": 0.01056691262770723,
+            "worst": 0.014527448337109082,
+            "single_deletion_rmse_range": [
+              0.008861749540187131,
+              0.012033696270364111
+            ],
+            "same_sign_shift_rmse_range": [
+              0.008634590585873606,
+              0.014352015133150806
+            ],
+            "predicted_loss_ratio_range": [
+              0.6074938092416065,
+              4.293448622868824
+            ],
+            "excess_above_one_velocity_head_mean": -0.006464214681359436,
+            "nonnegative_rms_excess_demand": 0.01108767867269349,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_weight": {
+            "bias": 0.03184256813089036,
+            "mae": 0.03184256813089036,
+            "rmse": 0.03831334164542794,
+            "worst": 0.0643410817245039,
+            "single_deletion_rmse_range": [
+              0.024026886292081513,
+              0.04416241983422667
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0334553387298716,
+              0.04344048015088788
+            ],
+            "predicted_loss_ratio_range": [
+              1.1835094315031895,
+              2.833256038992511
+            ],
+            "excess_above_one_velocity_head_mean": 0.01918106314889125,
+            "nonnegative_rms_excess_demand": 0.01980109499575283,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": 0.0029309334234906867,
+            "mae": 0.005516984743115558,
+            "rmse": 0.007342453920601528,
+            "worst": 0.013495273835715783,
+            "single_deletion_rmse_range": [
+              0.003342858178449096,
+              0.00845880532828948
+            ],
+            "same_sign_shift_rmse_range": [
+              0.006916400424122909,
+              0.010739548628968766
+            ],
+            "predicted_loss_ratio_range": [
+              0.5971775415847057,
+              2.2469241490740273
+            ],
+            "excess_above_one_velocity_head_mean": -0.009730571558508427,
+            "nonnegative_rms_excess_demand": 0.005738764826677549,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          }
+        },
+        "all": {
+          "raw_plain": {
+            "bias": 0.019487654573738262,
+            "mae": 0.022751855034764817,
+            "rmse": 0.02967835547756693,
+            "worst": 0.0538569933414396,
+            "single_deletion_rmse_range": [
+              0.02433651735573738,
+              0.03167438835079532
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02593605778178346,
+              0.034021432698099166
+            ],
+            "predicted_loss_ratio_range": [
+              1.0,
+              1.0000000000000002
+            ],
+            "excess_above_one_velocity_head_mean": 8.673617379884035e-19,
+            "nonnegative_rms_excess_demand": 2.4532694666933987e-18,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": 0.01496344374063725,
+            "mae": 0.01935253905818128,
+            "rmse": 0.026418691382072722,
+            "worst": 0.05345270001972339,
+            "single_deletion_rmse_range": [
+              0.019735344998001832,
+              0.028242587748340084
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023354671688254988,
+              0.030284807230802603
+            ],
+            "predicted_loss_ratio_range": [
+              0.8203433614959094,
+              0.9962037787085567
+            ],
+            "excess_above_one_velocity_head_mean": -0.004524210833101009,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.02748765457373826,
+            "mae": 0.02748765457373826,
+            "rmse": 0.035448656632270835,
+            "worst": 0.06185699334143959,
+            "single_deletion_rmse_range": [
+              0.029824655263288962,
+              0.03789229290943632
+            ],
+            "same_sign_shift_rmse_range": [
+              0.030907825373790335,
+              0.04033083774723424
+            ],
+            "predicted_loss_ratio_range": [
+              1.075118159762392,
+              2.3203727741963984
+            ],
+            "excess_above_one_velocity_head_mean": 0.008,
+            "nonnegative_rms_excess_demand": 0.007999999999999998,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": 0.015196949479825424,
+            "mae": 0.016523833682497442,
+            "rmse": 0.023183755075134604,
+            "worst": 0.0446850421303854,
+            "single_deletion_rmse_range": [
+              0.01813890453802197,
+              0.02478372306071899
+            ],
+            "same_sign_shift_rmse_range": [
+              0.019747731684071387,
+              0.027362726037616615
+            ],
+            "predicted_loss_ratio_range": [
+              0.74059854985299,
+              2.140865200706074
+            ],
+            "excess_above_one_velocity_head_mean": -0.004290705093912836,
+            "nonnegative_rms_excess_demand": 0.0035309671164817273,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_series": {
+            "bias": 0.02400653532001195,
+            "mae": 0.0253087690451531,
+            "rmse": 0.03393409709462449,
+            "worst": 0.06212292112989532,
+            "single_deletion_rmse_range": [
+              0.02765327734466832,
+              0.03626399625201971
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02973469086672416,
+              0.03858793784823972
+            ],
+            "predicted_loss_ratio_range": [
+              1.0561122423912432,
+              1.6481390628917822
+            ],
+            "excess_above_one_velocity_head_mean": 0.0045188807462736924,
+            "nonnegative_rms_excess_demand": 0.005019737075387174,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": 0.015138654874161469,
+            "mae": 0.01830340707002559,
+            "rmse": 0.025535628067468966,
+            "worst": 0.05239618223790823,
+            "single_deletion_rmse_range": [
+              0.018789003217280283,
+              0.02729790418035
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02230635059487867,
+              0.029547015651560333
+            ],
+            "predicted_loss_ratio_range": [
+              0.7889721266802214,
+              1.5468400808587655
+            ],
+            "excess_above_one_velocity_head_mean": -0.0043489996995767916,
+            "nonnegative_rms_excess_demand": 0.0014427325553347688,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": 0.021399986031383253,
+            "mae": 0.022713127692869123,
+            "rmse": 0.030198117668160676,
+            "worst": 0.05445128745244635,
+            "single_deletion_rmse_range": [
+              0.02487243965393849,
+              0.03226819419245198
+            ],
+            "same_sign_shift_rmse_range": [
+              0.026130528660551513,
+              0.03477257096511603
+            ],
+            "predicted_loss_ratio_range": [
+              1.0055802849970568,
+              1.6445852303365533
+            ],
+            "excess_above_one_velocity_head_mean": 0.0019123314576449907,
+            "nonnegative_rms_excess_demand": 0.002300327930842528,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": 0.015485179343833677,
+            "mae": 0.018166188082349252,
+            "rmse": 0.02533316210010151,
+            "worst": 0.051027479142883185,
+            "single_deletion_rmse_range": [
+              0.019012586764121656,
+              0.02707470318700142
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02203987926810279,
+              0.02938523917090315
+            ],
+            "predicted_loss_ratio_range": [
+              0.798340110231334,
+              1.602426171688958
+            ],
+            "excess_above_one_velocity_head_mean": -0.004002475229904581,
+            "nonnegative_rms_excess_demand": 0.0016742228363067096,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_opening": {
+            "bias": 0.020808159983763674,
+            "mae": 0.022440121987132265,
+            "rmse": 0.0298907623399418,
+            "worst": 0.054156622396822944,
+            "single_deletion_rmse_range": [
+              0.024537789039622133,
+              0.03193105505882479
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02589798394778525,
+              0.03441194321033173
+            ],
+            "predicted_loss_ratio_range": [
+              1.0028134479064676,
+              1.5403158268880957
+            ],
+            "excess_above_one_velocity_head_mean": 0.0013205054100254177,
+            "nonnegative_rms_excess_demand": 0.0017640438267443592,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": 0.015478933678115297,
+            "mae": 0.018393281199082328,
+            "rmse": 0.02569412523723694,
+            "worst": 0.0520029333102184,
+            "single_deletion_rmse_range": [
+              0.019187791880655735,
+              0.027465277491617864
+            ],
+            "same_sign_shift_rmse_range": [
+              0.022431803649665807,
+              0.029715751516915252
+            ],
+            "predicted_loss_ratio_range": [
+              0.8071956314651858,
+              1.5096102515399534
+            ],
+            "excess_above_one_velocity_head_mean": -0.004008720895622963,
+            "nonnegative_rms_excess_demand": 0.001351826409582488,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.022055774442660905,
+            "mae": 0.02332249271959772,
+            "rmse": 0.030845011425387626,
+            "worst": 0.05536434437239452,
+            "single_deletion_rmse_range": [
+              0.02548418896625136,
+              0.03296112025269109
+            ],
+            "same_sign_shift_rmse_range": [
+              0.026730130887151246,
+              0.03544830974099051
+            ],
+            "predicted_loss_ratio_range": [
+              1.0141536794451598,
+              1.659505723771956
+            ],
+            "excess_above_one_velocity_head_mean": 0.0025681198689226446,
+            "nonnegative_rms_excess_demand": 0.0027374549779783483,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": 0.01534432517834135,
+            "mae": 0.018034210410297326,
+            "rmse": 0.02505873925603957,
+            "worst": 0.050224521267514456,
+            "single_deletion_rmse_range": [
+              0.01890208139811372,
+              0.02677858228489065
+            ],
+            "same_sign_shift_rmse_range": [
+              0.021776811880855614,
+              0.029106865439638363
+            ],
+            "predicted_loss_ratio_range": [
+              0.7910083503026906,
+              1.6018231947593657
+            ],
+            "excess_above_one_velocity_head_mean": -0.004143329395396912,
+            "nonnegative_rms_excess_demand": 0.0017007536040805,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_weight": {
+            "bias": 0.037011576182587325,
+            "mae": 0.037011576182587325,
+            "rmse": 0.04110348738175586,
+            "worst": 0.06379500217043937,
+            "single_deletion_rmse_range": [
+              0.036734901850208064,
+              0.04350487514490597
+            ],
+            "same_sign_shift_rmse_range": [
+              0.035880157794377775,
+              0.046463291603682316
+            ],
+            "predicted_loss_ratio_range": [
+              1.0933156168671085,
+              4.780677064876202
+            ],
+            "excess_above_one_velocity_head_mean": 0.017523921608849056,
+            "nonnegative_rms_excess_demand": 0.01831323383193332,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": 0.01707180732760801,
+            "mae": 0.01872887658539827,
+            "rmse": 0.021893923842486326,
+            "worst": 0.036312370511107625,
+            "single_deletion_rmse_range": [
+              0.018959215466095226,
+              0.023368300193762064
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01793290468800437,
+              0.026391234670864475
+            ],
+            "predicted_loss_ratio_range": [
+              0.6074938092416065,
+              4.4179337046835006
+            ],
+            "excess_above_one_velocity_head_mean": -0.0024158472461302456,
+            "nonnegative_rms_excess_demand": 0.01187334946658064,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_weight": {
+            "bias": 0.03866445756911279,
+            "mae": 0.03866445756911279,
+            "rmse": 0.04598860169784273,
+            "worst": 0.07318964972126674,
+            "single_deletion_rmse_range": [
+              0.04064284695923198,
+              0.04913381331144709
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04104250110742156,
+              0.05114965009183075
+            ],
+            "predicted_loss_ratio_range": [
+              1.1815291963214105,
+              2.833256038992511
+            ],
+            "excess_above_one_velocity_head_mean": 0.01917680299537453,
+            "nonnegative_rms_excess_demand": 0.019787986176926616,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": 0.013816387955104866,
+            "mae": 0.015109413614917301,
+            "rmse": 0.02055289356712284,
+            "worst": 0.037766577629076925,
+            "single_deletion_rmse_range": [
+              0.01670353720468787,
+              0.021968741157422825
+            ],
+            "same_sign_shift_rmse_range": [
+              0.01730762396292819,
+              0.024625009441050304
+            ],
+            "predicted_loss_ratio_range": [
+              0.5971775415847057,
+              2.4131291172315157
+            ],
+            "excess_above_one_velocity_head_mean": -0.005671266618633395,
+            "nonnegative_rms_excess_demand": 0.006848667403097528,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          }
+        }
+      }
+    },
+    "4": {
+      "train_low": {
+        "plain": 0.8203433614959094,
+        "start_pressure": 0.6648654884953841,
+        "series": 0.7328598842889782,
+        "no_drag": 0.7926691163715879,
+        "curtain_opening": 0.8043360661335223,
+        "plate_opening": 0.776683829945714,
+        "curtain_weight": 0.5127715579926221,
+        "plate_weight": 0.41366811008151627
+      },
+      "train_high": {
+        "plain": 0.9962037787085567,
+        "start_pressure": 0.8387593281870034,
+        "series": 0.9086681592430801,
+        "no_drag": 0.9678512275508036,
+        "curtain_opening": 0.9797773548892399,
+        "plate_opening": 0.9517382433571481,
+        "curtain_weight": 0.6826758917923536,
+        "plate_weight": 0.5840063623674476
+      },
+      "low_angle": {
+        "fixed45": {
+          "Fig5": {
+            "bias": -27.78151696966599,
+            "mae": 27.78151696966599,
+            "rmse": 27.86596397902849,
+            "worst": 31.040386696437665
+          },
+          "Fig11": {
+            "bias": -27.78151696966599,
+            "mae": 27.78151696966599,
+            "rmse": 27.86596397902849,
+            "worst": 31.040386696437665
+          }
+        },
+        "curtain_opening": {
+          "Fig5": {
+            "bias": 10.150294462585755,
+            "mae": 10.150294462585755,
+            "rmse": 11.554152138478456,
+            "worst": 15.627936307485967
+          },
+          "Fig11": {
+            "bias": 10.150294462585755,
+            "mae": 10.150294462585755,
+            "rmse": 11.554152138478456,
+            "worst": 15.627936307485967
+          }
+        },
+        "plate_opening": {
+          "Fig5": {
+            "bias": -0.9263769962487949,
+            "mae": 6.663746500344384,
+            "rmse": 8.270221746472174,
+            "worst": 14.3624244627581
+          },
+          "Fig11": {
+            "bias": -0.9263769962487949,
+            "mae": 6.663746500344384,
+            "rmse": 8.270221746472174,
+            "worst": 14.3624244627581
+          }
+        },
+        "curtain_weight": {
+          "Fig5": {
+            "bias": -4.594167974245675,
+            "mae": 11.173810931436815,
+            "rmse": 13.78266420810428,
+            "worst": 25.143078822860645
+          },
+          "Fig11": {
+            "bias": -4.594167974245675,
+            "mae": 11.173810931436815,
+            "rmse": 13.78266420810428,
+            "worst": 25.143078822860645
+          }
+        },
+        "plate_weight": {
+          "Fig5": {
+            "bias": -20.535526305518204,
+            "mae": 20.535526305518204,
+            "rmse": 25.898547639210456,
+            "worst": 45.7020168860763
+          },
+          "Fig11": {
+            "bias": -20.535526305518204,
+            "mae": 20.535526305518204,
+            "rmse": 25.898547639210456,
+            "worst": 45.7020168860763
+          }
+        }
+      },
+      "high_angle": {
+        "fixed45": {
+          "Fig5": {
+            "bias": -48.50519837870104,
+            "mae": 48.50519837870104,
+            "rmse": 48.512843951418745,
+            "worst": 49.00244362254085
+          },
+          "Fig11": {
+            "bias": -48.50519837870104,
+            "mae": 48.50519837870104,
+            "rmse": 48.512843951418745,
+            "worst": 49.00244362254085
+          }
+        },
+        "curtain_opening": {
+          "Fig5": {
+            "bias": -10.795723481699486,
+            "mae": 10.795723481699486,
+            "rmse": 13.28488016951121,
+            "worst": 23.79409391530946
+          },
+          "Fig11": {
+            "bias": -10.795723481699486,
+            "mae": 10.795723481699486,
+            "rmse": 13.28488016951121,
+            "worst": 23.79409391530946
+          }
+        },
+        "plate_opening": {
+          "Fig5": {
+            "bias": -21.93023003290186,
+            "mae": 21.93023003290186,
+            "rmse": 24.332137444938194,
+            "worst": 39.195673646423806
+          },
+          "Fig11": {
+            "bias": -21.93023003290186,
+            "mae": 21.93023003290186,
+            "rmse": 24.332137444938194,
+            "worst": 39.195673646423806
+          }
+        },
+        "curtain_weight": {
+          "Fig5": {
+            "bias": -25.618874187206863,
+            "mae": 25.618874187206863,
+            "rmse": 29.82186210827471,
+            "worst": 49.877079634264504
+          },
+          "Fig11": {
+            "bias": -25.618874187206863,
+            "mae": 25.618874187206863,
+            "rmse": 29.82186210827471,
+            "worst": 49.877079634264504
+          }
+        },
+        "plate_weight": {
+          "Fig5": {
+            "bias": -41.64404813036745,
+            "mae": 41.64404813036745,
+            "rmse": 45.42021065880428,
+            "worst": 70.6545049577657
+          },
+          "Fig11": {
+            "bias": -41.64404813036745,
+            "mae": 41.64404813036745,
+            "rmse": 45.42021065880428,
+            "worst": 70.6545049577657
+          }
+        }
+      },
+      "tests": {
+        "low": {
+          "raw_plain": {
+            "bias": 0.023430000687166854,
+            "mae": 0.032550189926327154,
+            "rmse": 0.03876854076439312,
+            "worst": 0.0635174735393371,
+            "single_deletion_rmse_range": [
+              0.025674433243866406,
+              0.044472308144134394
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0352916834070443,
+              0.04274559765020125
+            ],
+            "predicted_loss_ratio_range": [
+              1.0,
+              1.0000000000000002
+            ],
+            "excess_above_one_velocity_head_mean": 5.204170427930421e-18,
+            "nonnegative_rms_excess_demand": 7.757919228897728e-18,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": 0.023243475261669356,
+            "mae": 0.0323759935344611,
+            "rmse": 0.038545506415488186,
+            "worst": 0.06312182386970491,
+            "single_deletion_rmse_range": [
+              0.025551644504595752,
+              0.04421950583651504
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03508106107108154,
+              0.042514088530791076
+            ],
+            "predicted_loss_ratio_range": [
+              0.9962037787085567,
+              0.9962037787085569
+            ],
+            "excess_above_one_velocity_head_mean": -0.00018652542549749303,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.02843000068716685,
+            "mae": 0.03505018992632715,
+            "rmse": 0.04197975416640835,
+            "worst": 0.0685174735393371,
+            "single_deletion_rmse_range": [
+              0.02801520336813899,
+              0.04786749564244733
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0380440034358662,
+              0.046303515250635044
+            ],
+            "predicted_loss_ratio_range": [
+              1.04797452876648,
+              1.7697726774305054
+            ],
+            "excess_above_one_velocity_head_mean": 0.0050000000000000044,
+            "nonnegative_rms_excess_demand": 0.0050000000000000044,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": 0.020507521303467224,
+            "mae": 0.027651373815371943,
+            "rmse": 0.03235852442107365,
+            "worst": 0.0517126527355883,
+            "single_deletion_rmse_range": [
+              0.022465514000242912,
+              0.03693796716002316
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02887339760177948,
+              0.03638922300805241
+            ],
+            "predicted_loss_ratio_range": [
+              0.8867338569534832,
+              1.6085320056175088
+            ],
+            "excess_above_one_velocity_head_mean": -0.0029224793836996237,
+            "nonnegative_rms_excess_demand": 0.002024912089318686,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_series": {
+            "bias": 0.02690357968631947,
+            "mae": 0.034929313432095856,
+            "rmse": 0.0424657013288413,
+            "worst": 0.07111396168883241,
+            "single_deletion_rmse_range": [
+              0.026808876703564022,
+              0.04868110746394311
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03869463303444699,
+              0.04666566912762132
+            ],
+            "predicted_loss_ratio_range": [
+              1.0462678582905143,
+              1.3369927741882632
+            ],
+            "excess_above_one_velocity_head_mean": 0.0034735789991526206,
+            "nonnegative_rms_excess_demand": 0.00424319070437027,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": 0.02241603558633444,
+            "mae": 0.03073838885185588,
+            "rmse": 0.037051540570514074,
+            "worst": 0.06159517712697816,
+            "single_deletion_rmse_range": [
+              0.023785855665990435,
+              0.04254238433892938
+            ],
+            "same_sign_shift_rmse_range": [
+              0.033553421911072814,
+              0.04106451848433707
+            ],
+            "predicted_loss_ratio_range": [
+              0.9549360175335945,
+              1.2456609334313433
+            ],
+            "excess_above_one_velocity_head_mean": -0.0010139651008324113,
+            "nonnegative_rms_excess_demand": 0.000797835973638859,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": 0.024361358302963054,
+            "mae": 0.03239902876355738,
+            "rmse": 0.03878679718039364,
+            "worst": 0.06375625083052666,
+            "single_deletion_rmse_range": [
+              0.025513414916385566,
+              0.04442974359950581
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03516491718663412,
+              0.04287932793796862
+            ],
+            "predicted_loss_ratio_range": [
+              1.0022910456049914,
+              1.3333173514182117
+            ],
+            "excess_above_one_velocity_head_mean": 0.0009313576157962047,
+            "nonnegative_rms_excess_demand": 0.0011983726267182392,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": 0.02278174452390734,
+            "mae": 0.030923824940167113,
+            "rmse": 0.03688427402879858,
+            "worst": 0.06040564236434625,
+            "single_deletion_rmse_range": [
+              0.024446929275996475,
+              0.042275012096075565
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03336211314304057,
+              0.040910009199678965
+            ],
+            "predicted_loss_ratio_range": [
+              0.9701422731557947,
+              1.301168578969015
+            ],
+            "excess_above_one_velocity_head_mean": -0.0006482561632595108,
+            "nonnegative_rms_excess_demand": 0.0009791744097761086,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_opening": {
+            "bias": 0.024016313716315404,
+            "mae": 0.03236727085774492,
+            "rmse": 0.03872539225566789,
+            "worst": 0.06363727211847761,
+            "single_deletion_rmse_range": [
+              0.02548804699422981,
+              0.04438931466837556
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03514773600232374,
+              0.04278204221876394
+            ],
+            "predicted_loss_ratio_range": [
+              1.0011494560762322,
+              1.2368535405742853
+            ],
+            "excess_above_one_velocity_head_mean": 0.0005863130291485566,
+            "nonnegative_rms_excess_demand": 0.000814654727025351,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": 0.023022684210977678,
+            "mae": 0.03143931868060966,
+            "rmse": 0.03753108441601998,
+            "worst": 0.06152962816337015,
+            "single_deletion_rmse_range": [
+              0.024822261835209403,
+              0.04303614410704788
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03401702977367235,
+              0.04154482185467955
+            ],
+            "predicted_loss_ratio_range": [
+              0.9809268109654721,
+              1.2166308954635252
+            ],
+            "excess_above_one_velocity_head_mean": -0.00040731647618917274,
+            "nonnegative_rms_excess_demand": 0.0007035547695283147,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.02481238443598425,
+            "mae": 0.03276844246149822,
+            "rmse": 0.039168473638706305,
+            "worst": 0.06427805791588415,
+            "single_deletion_rmse_range": [
+              0.02585219899935249,
+              0.044833553785351934
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03551374240550897,
+              0.043284578118481014
+            ],
+            "predicted_loss_ratio_range": [
+              1.0072977354103985,
+              1.3584465604835831
+            ],
+            "excess_above_one_velocity_head_mean": 0.0013823837488174005,
+            "nonnegative_rms_excess_demand": 0.0015072000925724998,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": 0.022441067275587104,
+            "mae": 0.030553865589688443,
+            "rmse": 0.03631099870936155,
+            "worst": 0.05924812246015821,
+            "single_deletion_rmse_range": [
+              0.024246061494815476,
+              0.041598663206766404
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03280497038854174,
+              0.040327764356151555
+            ],
+            "predicted_loss_ratio_range": [
+              0.9590359787675463,
+              1.310184803840731
+            ],
+            "excess_above_one_velocity_head_mean": -0.000988933411579746,
+            "nonnegative_rms_excess_demand": 0.0010134309129276962,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_weight": {
+            "bias": 0.031181595694722234,
+            "mae": 0.033760748812266705,
+            "rmse": 0.04129301536719205,
+            "worst": 0.06670352816220282,
+            "single_deletion_rmse_range": [
+              0.028113412001954097,
+              0.04758796889006603
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03693767986083535,
+              0.04595029933279556
+            ],
+            "predicted_loss_ratio_range": [
+              1.0305698938312495,
+              3.014044355402345
+            ],
+            "excess_above_one_velocity_head_mean": 0.007751595007555385,
+            "nonnegative_rms_excess_demand": 0.008648160603023241,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": 0.01559003509801607,
+            "mae": 0.019199765545438216,
+            "rmse": 0.022065766876554486,
+            "worst": 0.033631383800738664,
+            "single_deletion_rmse_range": [
+              0.016497699789659665,
+              0.02513610720185613
+            ],
+            "same_sign_shift_rmse_range": [
+              0.018435871377723637,
+              0.02633670008976009
+            ],
+            "predicted_loss_ratio_range": [
+              0.7132457856236031,
+              2.6967202471946985
+            ],
+            "excess_above_one_velocity_head_mean": -0.007839965589150781,
+            "nonnegative_rms_excess_demand": 0.005555781992595386,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_plate_weight": {
+            "bias": 0.03378717688852774,
+            "mae": 0.037994672594068746,
+            "rmse": 0.045309072433804526,
+            "worst": 0.07195491567725693,
+            "single_deletion_rmse_range": [
+              0.03180219221545283,
+              0.052092341403826334
+            ],
+            "same_sign_shift_rmse_range": [
+              0.04100741163437266,
+              0.04991725511830996
+            ],
+            "predicted_loss_ratio_range": [
+              1.0809564621122287,
+              2.512662901907861
+            ],
+            "excess_above_one_velocity_head_mean": 0.010357176201360889,
+            "nonnegative_rms_excess_demand": 0.010476671160272923,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": 0.013347538546432577,
+            "mae": 0.018906061801500076,
+            "rmse": 0.020503608964185484,
+            "worst": 0.028599238370092712,
+            "single_deletion_rmse_range": [
+              0.016967375429291023,
+              0.022800162301725827
+            ],
+            "same_sign_shift_rmse_range": [
+              0.017386757054466094,
+              0.024461001478341834
+            ],
+            "predicted_loss_ratio_range": [
+              0.6649628244796763,
+              2.0966692642753086
+            ],
+            "excess_above_one_velocity_head_mean": -0.010082462140734274,
+            "nonnegative_rms_excess_demand": 0.003724674720587651,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          }
+        },
+        "high": {
+          "raw_plain": {
+            "bias": 0.005518377081874392,
+            "mae": 0.015302276254271748,
+            "rmse": 0.02172877738944078,
+            "worst": 0.04164130667229228,
+            "single_deletion_rmse_range": [
+              0.007177758377645906,
+              0.02503193293739845
+            ],
+            "same_sign_shift_rmse_range": [
+              0.020771247943219,
+              0.024064745505015393
+            ],
+            "predicted_loss_ratio_range": [
+              1.0,
+              1.0
+            ],
+            "excess_above_one_velocity_head_mean": 0.0,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": -0.0031228227730593344,
+            "mae": 0.014752307533487765,
+            "rmse": 0.016465345579321864,
+            "worst": 0.023258969520856862,
+            "single_deletion_rmse_range": [
+              0.013459206972847344,
+              0.018523441418934715
+            ],
+            "same_sign_shift_rmse_range": [
+              0.016063981350723008,
+              0.018239106558385565
+            ],
+            "predicted_loss_ratio_range": [
+              0.8203433614959094,
+              0.8203433614959095
+            ],
+            "excess_above_one_velocity_head_mean": -0.008641199854933727,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.010518377081874393,
+            "mae": 0.013821898970244854,
+            "rmse": 0.023501564578951268,
+            "worst": 0.046641306672292285,
+            "single_deletion_rmse_range": [
+              0.003360687555429233,
+              0.027126624975535155
+            ],
+            "same_sign_shift_rmse_range": [
+              0.021312830232379242,
+              0.026772381877828003
+            ],
+            "predicted_loss_ratio_range": [
+              1.0488666476477018,
+              1.8129163550743215
+            ],
+            "excess_above_one_velocity_head_mean": 0.005000000000000001,
+            "nonnegative_rms_excess_demand": 0.005000000000000001,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": -0.005601062290420407,
+            "mae": 0.011776355363635901,
+            "rmse": 0.014346306150428189,
+            "worst": 0.02482797854078387,
+            "single_deletion_rmse_range": [
+              0.008303362415825497,
+              0.016450505040669857
+            ],
+            "same_sign_shift_rmse_range": [
+              0.013203865824106379,
+              0.017203542049957117
+            ],
+            "predicted_loss_ratio_range": [
+              0.713732136143086,
+              1.4777818435697054
+            ],
+            "excess_above_one_velocity_head_mean": -0.011119439372294801,
+            "nonnegative_rms_excess_demand": 0.0014693450334322036,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_series": {
+            "bias": 0.008896991847090668,
+            "mae": 0.015586144686177326,
+            "rmse": 0.024877653064441497,
+            "worst": 0.04896627306653599,
+            "single_deletion_rmse_range": [
+              0.005095572913562432,
+              0.028710617688568967
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023125863905049355,
+              0.02776166889123645
+            ],
+            "predicted_loss_ratio_range": [
+              1.0453658622502853,
+              1.361701569683256
+            ],
+            "excess_above_one_velocity_head_mean": 0.0033786147652162756,
+            "nonnegative_rms_excess_demand": 0.0041030934121951135,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": -0.003952024745616539,
+            "mae": 0.014768369685314607,
+            "rmse": 0.016673520414993603,
+            "worst": 0.023219429825144584,
+            "single_deletion_rmse_range": [
+              0.013818866459928617,
+              0.018966091463702733
+            ],
+            "same_sign_shift_rmse_range": [
+              0.016042217023389458,
+              0.01865959121309679
+            ],
+            "predicted_loss_ratio_range": [
+              0.7782257465392634,
+              1.0945614539722341
+            ],
+            "excess_above_one_velocity_head_mean": -0.00947040182749093,
+            "nonnegative_rms_excess_demand": 0.00029080929846585744,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": 0.006463118613283464,
+            "mae": 0.014479122713680395,
+            "rmse": 0.021637992475830616,
+            "worst": 0.04188448265392772,
+            "single_deletion_rmse_range": [
+              0.006284928701511185,
+              0.024957326507381927
+            ],
+            "same_sign_shift_rmse_range": [
+              0.020418832400068834,
+              0.02419572829758614
+            ],
+            "predicted_loss_ratio_range": [
+              1.0023766390021926,
+              1.3582208912175413
+            ],
+            "excess_above_one_velocity_head_mean": 0.0009447415314090715,
+            "nonnegative_rms_excess_demand": 0.0012165616915166665,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": -0.0035091686144569333,
+            "mae": 0.013844437005445156,
+            "rmse": 0.01575235324836937,
+            "worst": 0.02195473875822765,
+            "single_deletion_rmse_range": [
+              0.01304525427762435,
+              0.01792124395583642
+            ],
+            "same_sign_shift_rmse_range": [
+              0.015257180848670577,
+              0.01773036416429738
+            ],
+            "predicted_loss_ratio_range": [
+              0.7950457553737804,
+              1.150890007589129
+            ],
+            "excess_above_one_velocity_head_mean": -0.009027545696331324,
+            "nonnegative_rms_excess_demand": 0.00046403915558856576,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_opening": {
+            "bias": 0.006120236831724755,
+            "mae": 0.014761427034058545,
+            "rmse": 0.02164597399563403,
+            "worst": 0.0417633277315666,
+            "single_deletion_rmse_range": [
+              0.006583241796775062,
+              0.02495350730030605
+            ],
+            "same_sign_shift_rmse_range": [
+              0.0205186482998309,
+              0.024125070091691698
+            ],
+            "predicted_loss_ratio_range": [
+              1.0011925520218314,
+              1.258994902408612
+            ],
+            "excess_above_one_velocity_head_mean": 0.000601859749850363,
+            "nonnegative_rms_excess_demand": 0.0008407447830048822,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": -0.003290888585186974,
+            "mae": 0.014162456440441104,
+            "rmse": 0.016012740781483407,
+            "worst": 0.02174313571050826,
+            "single_deletion_rmse_range": [
+              0.013575314837531978,
+              0.018170526977169296
+            ],
+            "same_sign_shift_rmse_range": [
+              0.015574296664697531,
+              0.017887225985916987
+            ],
+            "predicted_loss_ratio_range": [
+              0.8055286181553537,
+              1.0633309685421342
+            ],
+            "excess_above_one_velocity_head_mean": -0.008809265667061366,
+            "nonnegative_rms_excess_demand": 0.0001947647139426299,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.006912503842624509,
+            "mae": 0.014291832919018036,
+            "rmse": 0.021810167652910634,
+            "worst": 0.04240867352328509,
+            "single_deletion_rmse_range": [
+              0.00589457553427148,
+              0.025169134085825717
+            ],
+            "same_sign_shift_rmse_range": [
+              0.020475699466400415,
+              0.02445683996746254
+            ],
+            "predicted_loss_ratio_range": [
+              1.0074997291047985,
+              1.382874723616217
+            ],
+            "excess_above_one_velocity_head_mean": 0.0013941267607501164,
+            "nonnegative_rms_excess_demand": 0.001520436380911293,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": -0.003828650352095179,
+            "mae": 0.013608212712173644,
+            "rmse": 0.01549928856832589,
+            "worst": 0.022306666688557242,
+            "single_deletion_rmse_range": [
+              0.012427448192644127,
+              0.017629992865131415
+            ],
+            "same_sign_shift_rmse_range": [
+              0.014913696375364922,
+              0.01761200834711678
+            ],
+            "predicted_loss_ratio_range": [
+              0.7841835590505124,
+              1.1595585535619313
+            ],
+            "excess_above_one_velocity_head_mean": -0.009347027433969571,
+            "nonnegative_rms_excess_demand": 0.0004906979437858143,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_weight": {
+            "bias": 0.013315501423104352,
+            "mae": 0.0157777869459561,
+            "rmse": 0.023061087929902194,
+            "worst": 0.04488305414724229,
+            "single_deletion_rmse_range": [
+              0.006130974812606313,
+              0.02647642791905372
+            ],
+            "same_sign_shift_rmse_range": [
+              0.020114269709942647,
+              0.0269104536967169
+            ],
+            "predicted_loss_ratio_range": [
+              1.0316826663242418,
+              3.1259479168074815
+            ],
+            "excess_above_one_velocity_head_mean": 0.00779712434122996,
+            "nonnegative_rms_excess_demand": 0.008669261676994314,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": -0.010119415190332543,
+            "mae": 0.012000866599257084,
+            "rmse": 0.017211594188970718,
+            "worst": 0.03332846629269951,
+            "single_deletion_rmse_range": [
+              0.004972230642264928,
+              0.019755138238668153
+            ],
+            "same_sign_shift_rmse_range": [
+              0.014672673029191686,
+              0.020824796561842034
+            ],
+            "predicted_loss_ratio_range": [
+              0.544454224316864,
+              2.6387194748001037
+            ],
+            "excess_above_one_velocity_head_mean": -0.015637792272206935,
+            "nonnegative_rms_excess_demand": 0.005039631275010708,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_weight": {
+            "bias": 0.015842908093634443,
+            "mae": 0.015842908093634443,
+            "rmse": 0.02559936676878561,
+            "worst": 0.050141972737817245,
+            "single_deletion_rmse_range": [
+              0.005974749250281324,
+              0.02955940441699527
+            ],
+            "same_sign_shift_rmse_range": [
+              0.022308538112538554,
+              0.02966622788528196
+            ],
+            "predicted_loss_ratio_range": [
+              1.0830798106789568,
+              2.547823382409256
+            ],
+            "excess_above_one_velocity_head_mean": 0.01032453101176005,
+            "nonnegative_rms_excess_demand": 0.010446343276550743,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": -0.012358727450110064,
+            "mae": 0.012358727450110064,
+            "rmse": 0.017886425215112634,
+            "worst": 0.03399384012558016,
+            "single_deletion_rmse_range": [
+              0.006432098191097634,
+              0.020652157320496835
+            ],
+            "same_sign_shift_rmse_range": [
+              0.014722885112478585,
+              0.021905352935989338
+            ],
+            "predicted_loss_ratio_range": [
+              0.496747920760473,
+              1.9614914924907725
+            ],
+            "excess_above_one_velocity_head_mean": -0.017877104531984454,
+            "nonnegative_rms_excess_demand": 0.0029569201261883445,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          }
+        },
+        "all": {
+          "raw_plain": {
+            "bias": 0.014474188884520622,
+            "mae": 0.02392623309029945,
+            "rmse": 0.03142562266559156,
+            "worst": 0.0635174735393371,
+            "single_deletion_rmse_range": [
+              0.023501029261778387,
+              0.033576760695773936
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02895641257840589,
+              0.03468643895453992
+            ],
+            "predicted_loss_ratio_range": [
+              1.0,
+              1.0000000000000002
+            ],
+            "excess_above_one_velocity_head_mean": 2.6020852139652106e-18,
+            "nonnegative_rms_excess_demand": 5.485677294651096e-18,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plain": {
+            "bias": 0.010060326244305012,
+            "mae": 0.023564150533974433,
+            "rmse": 0.02963835074589117,
+            "worst": 0.06312182386970491,
+            "single_deletion_rmse_range": [
+              0.020850111444901512,
+              0.03156032297795057
+            ],
+            "same_sign_shift_rmse_range": [
+              0.027958414242595164,
+              0.03224877077482303
+            ],
+            "predicted_loss_ratio_range": [
+              0.8203433614959094,
+              0.9962037787085569
+            ],
+            "excess_above_one_velocity_head_mean": -0.00441386264021561,
+            "nonnegative_rms_excess_demand": 0.0,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_start_pressure": {
+            "bias": 0.019474188884520623,
+            "mae": 0.024436044448286003,
+            "rmse": 0.03401928348400872,
+            "worst": 0.0685174735393371,
+            "single_deletion_rmse_range": [
+              0.025533868292661882,
+              0.036364740354159986
+            ],
+            "same_sign_shift_rmse_range": [
+              0.030834906599034942,
+              0.03782047035652813
+            ],
+            "predicted_loss_ratio_range": [
+              1.04797452876648,
+              1.8129163550743215
+            ],
+            "excess_above_one_velocity_head_mean": 0.005000000000000003,
+            "nonnegative_rms_excess_demand": 0.005000000000000003,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_start_pressure": {
+            "bias": 0.0074532295065234105,
+            "mae": 0.019713864589503922,
+            "rmse": 0.02502888933683468,
+            "worst": 0.0517126527355883,
+            "single_deletion_rmse_range": [
+              0.01827318081050003,
+              0.026726535126606703
+            ],
+            "same_sign_shift_rmse_range": [
+              0.023765888876024474,
+              0.027387131269427406
+            ],
+            "predicted_loss_ratio_range": [
+              0.713732136143086,
+              1.6085320056175088
+            ],
+            "excess_above_one_velocity_head_mean": -0.007020959377997212,
+            "nonnegative_rms_excess_demand": 0.0017690737402297353,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_series": {
+            "bias": 0.01790028576670507,
+            "mae": 0.02525772905913659,
+            "rmse": 0.03480110207554546,
+            "worst": 0.07111396168883241,
+            "single_deletion_rmse_range": [
+              0.025723080515087038,
+              0.03719877467563169
+            ],
+            "same_sign_shift_rmse_range": [
+              0.03187538397435693,
+              0.038395279232968704
+            ],
+            "predicted_loss_ratio_range": [
+              1.0453658622502853,
+              1.361701569683256
+            ],
+            "excess_above_one_velocity_head_mean": 0.003426096882184448,
+            "nonnegative_rms_excess_demand": 0.004173729920757524,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_series": {
+            "bias": 0.00923200542035895,
+            "mae": 0.022753379268585245,
+            "rmse": 0.0287299751277099,
+            "worst": 0.06159517712697816,
+            "single_deletion_rmse_range": [
+              0.0200332791745807,
+              0.03063705625271092
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02714785872018584,
+              0.03127961242725516
+            ],
+            "predicted_loss_ratio_range": [
+              0.7782257465392634,
+              1.2456609334313433
+            ],
+            "excess_above_one_velocity_head_mean": -0.00524218346416167,
+            "nonnegative_rms_excess_demand": 0.0006004632748580342,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_no_drag": {
+            "bias": 0.01541223845812326,
+            "mae": 0.02343907573861889,
+            "rmse": 0.03140555965029993,
+            "worst": 0.06375625083052666,
+            "single_deletion_rmse_range": [
+              0.023377687456276233,
+              0.033565005120640104
+            ],
+            "same_sign_shift_rmse_range": [
+              0.028753261704760877,
+              0.03481429327347079
+            ],
+            "predicted_loss_ratio_range": [
+              1.0022910456049914,
+              1.3582208912175413
+            ],
+            "excess_above_one_velocity_head_mean": 0.0009380495736026381,
+            "nonnegative_rms_excess_demand": 0.0012075014082255692,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_no_drag": {
+            "bias": 0.009636287954725204,
+            "mae": 0.022384130972806136,
+            "rmse": 0.02836006261887409,
+            "worst": 0.06040564236434625,
+            "single_deletion_rmse_range": [
+              0.01994815990268767,
+              0.030249702802081575
+            ],
+            "same_sign_shift_rmse_range": [
+              0.026715130607650423,
+              0.030965206359956445
+            ],
+            "predicted_loss_ratio_range": [
+              0.7950457553737804,
+              1.301168578969015
+            ],
+            "excess_above_one_velocity_head_mean": -0.004837900929795417,
+            "nonnegative_rms_excess_demand": 0.0007661967314860264,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_opening": {
+            "bias": 0.01506827527402008,
+            "mae": 0.02356434894590173,
+            "rmse": 0.03137040161979925,
+            "worst": 0.06363727211847761,
+            "single_deletion_rmse_range": [
+              0.023370049146041794,
+              0.03352324694719994
+            ],
+            "same_sign_shift_rmse_range": [
+              0.028778275436005522,
+              0.03472982970975482
+            ],
+            "predicted_loss_ratio_range": [
+              1.0011494560762322,
+              1.258994902408612
+            ],
+            "excess_above_one_velocity_head_mean": 0.0005940863894994598,
+            "nonnegative_rms_excess_demand": 0.0008278025472341444,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_opening": {
+            "bias": 0.00986589781289535,
+            "mae": 0.022800887560525382,
+            "rmse": 0.028852990874235204,
+            "worst": 0.06152962816337015,
+            "single_deletion_rmse_range": [
+              0.02026279319762141,
+              0.030763692286417732
+            ],
+            "same_sign_shift_rmse_range": [
+              0.027176379156302034,
+              0.03147361543616565
+            ],
+            "predicted_loss_ratio_range": [
+              0.8055286181553537,
+              1.2166308954635252
+            ],
+            "excess_above_one_velocity_head_mean": -0.0046082910716252696,
+            "nonnegative_rms_excess_demand": 0.0005161988994192038,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_plate_opening": {
+            "bias": 0.015862444139304377,
+            "mae": 0.023530137690258128,
+            "rmse": 0.031700573655961656,
+            "worst": 0.06427805791588415,
+            "single_deletion_rmse_range": [
+              0.02362729121617821,
+              0.033884537646532494
+            ],
+            "same_sign_shift_rmse_range": [
+              0.028986895041407904,
+              0.03515459944366426
+            ],
+            "predicted_loss_ratio_range": [
+              1.0072977354103985,
+              1.382874723616217
+            ],
+            "excess_above_one_velocity_head_mean": 0.0013882552547837585,
+            "nonnegative_rms_excess_demand": 0.0015138327033475632,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_opening": {
+            "bias": 0.009306208461745962,
+            "mae": 0.022081039150931042,
+            "rmse": 0.02791698921262368,
+            "worst": 0.05924812246015821,
+            "single_deletion_rmse_range": [
+              0.019728609677058456,
+              0.029776319580591886
+            ],
+            "same_sign_shift_rmse_range": [
+              0.026328206549364616,
+              0.030483882331332268
+            ],
+            "predicted_loss_ratio_range": [
+              0.7841835590505124,
+              1.310184803840731
+            ],
+            "excess_above_one_velocity_head_mean": -0.005167980422774658,
+            "nonnegative_rms_excess_demand": 0.0007961867517464385,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "raw_curtain_weight": {
+            "bias": 0.022248548558913294,
+            "mae": 0.024769267879111403,
+            "rmse": 0.03344343653563311,
+            "worst": 0.06670352816220282,
+            "single_deletion_rmse_range": [
+              0.02534997015838641,
+              0.03570405374847747
+            ],
+            "same_sign_shift_rmse_range": [
+              0.02974034330220381,
+              0.03765370185610345
+            ],
+            "predicted_loss_ratio_range": [
+              1.0305698938312495,
+              3.1259479168074815
+            ],
+            "excess_above_one_velocity_head_mean": 0.0077743596743926726,
+            "nonnegative_rms_excess_demand": 0.00865871756785858,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_curtain_weight": {
+            "bias": 0.0027353099538417634,
+            "mae": 0.015600316072347648,
+            "rmse": 0.01978809038760764,
+            "worst": 0.033631383800738664,
+            "single_deletion_rmse_range": [
+              0.01690933044696436,
+              0.021106494369162652
+            ],
+            "same_sign_shift_rmse_range": [
+              0.019626650419217816,
+              0.021317939692188103
+            ],
+            "predicted_loss_ratio_range": [
+              0.544454224316864,
+              2.6967202471946985
+            ],
+            "excess_above_one_velocity_head_mean": -0.011738878930678858,
+            "nonnegative_rms_excess_demand": 0.005303988920487731,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          },
+          "raw_plate_weight": {
+            "bias": 0.02481504249108109,
+            "mae": 0.026918790343851594,
+            "rmse": 0.036798366973104596,
+            "worst": 0.07195491567725693,
+            "single_deletion_rmse_range": [
+              0.028423955201245927,
+              0.0393390452126663
+            ],
+            "same_sign_shift_rmse_range": [
+              0.033009685560979427,
+              0.04105981877388113
+            ],
+            "predicted_loss_ratio_range": [
+              1.0809564621122287,
+              2.547823382409256
+            ],
+            "excess_above_one_velocity_head_mean": 0.010340853606560469,
+            "nonnegative_rms_excess_demand": 0.01046151820846361,
+            "lower_by_5pc_than_raw_plain": false,
+            "robust_by_5pc_than_raw_plain": false,
+            "lower_by_5pc_than_conduit_plain": false,
+            "robust_by_5pc_than_conduit_plain": false
+          },
+          "conduit_plate_weight": {
+            "bias": 0.0004944055481612567,
+            "mae": 0.01563239462580507,
+            "rmse": 0.019239571039033645,
+            "worst": 0.03399384012558016,
+            "single_deletion_rmse_range": [
+              0.016061077991061292,
+              0.020567403920477675
+            ],
+            "same_sign_shift_rmse_range": [
+              0.019158598120736132,
+              0.020187916427391473
+            ],
+            "predicted_loss_ratio_range": [
+              0.496747920760473,
+              2.0966692642753086
+            ],
+            "excess_above_one_velocity_head_mean": -0.013979783336359363,
+            "nonnegative_rms_excess_demand": 0.0033627799814173387,
+            "lower_by_5pc_than_raw_plain": true,
+            "robust_by_5pc_than_raw_plain": true,
+            "lower_by_5pc_than_conduit_plain": true,
+            "robust_by_5pc_than_conduit_plain": true
+          }
+        }
+      }
+    }
+  },
+  "head_candidates": []
+}

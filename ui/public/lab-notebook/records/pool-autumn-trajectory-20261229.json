@@ -1,0 +1,148 @@
+{
+  "id": "pool-autumn-trajectory-20261229",
+  "title": "Can prior water trajectories reduce autumn day 14 error?",
+  "date": "2026-12-29",
+  "phase": "Cool-season water quality",
+  "status": "completed",
+  "summary": "A 14-day analog improved the earlier autumn sample and doubled temperature error in the later one.",
+  "question": "Do earlier complete histories help predict temperature and dissolved oxygen beyond the duration of a local pulse?",
+  "method": [
+    "Apply the identical earlier 14-day nearest-neighbor, trailing seven-day drift and damped drift candidates to the new periods. A nearest sequence must have ended by launch. Use the daily mean fallback with separate counts. Apply the original post-cutoff removal check."
+  ],
+  "measured": [
+    "Require better daily and day 14 RMSE and MAE than the primary rule and all controls on common support, including both clock checks in both periods. Inspect invalid values, early fallback and adverse effects on alerts."
+  ],
+  "results": [
+    "Only 14 and 18 starts had at least five completed analogous trajectories. On them the day 14 temperature error changed from 1.236 to 1.155°C in 2024 and 0.618 to 1.308°C in 2026 against a prior daily mean.",
+    "A free seven-day trend extrapolation scored 2.476 and 1.994°C on its eligible starts. Decaying that trend gave 1.428 and 1.027, still above the prior daily mean at 1.398 and 0.890."
+  ],
+  "limitations": [
+    "At WQ4 and WQ5 on the Feather River request only CDEC temperature sensor 25 and oxygen sensor 61. Frozen transfer on October 23 to December 23, 2024 and 2026, using 44 daily starts per year from October 26 at 08 UTC. Require earlier 48 hourly pairs. Use 336 future hours. The measured clock is a cutoff, with unknown publication and revision times. Exclude 2025. Do not pool the earlier unsupported 2021/23 comparison or use a substitute site.",
+    "Only four disjoint starts per autumn and two with eligible day 14 bands. The 2024 and 2026 samples are short historical replays. No independently issued counterpart was identified at the measurement site."
+  ],
+  "reproduction": [
+    "Follow reproduce.md with the pinned artifacts and native extension. Run python -B verify_final.py public to check the public files and all six CDEC windows plus two CSV response receipts."
+  ],
+  "physics": "Recent trajectories can miss an operational or atmospheric change despite a similar initial state.",
+  "prediction": "The analog and both trend rules failed the common-support transfer test.",
+  "decision": "Reject these alternatives for day 14. Look for archived operating or meteorological information beyond the initial state.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pool_autumn_20261229/trajectory-plan.md"
+    },
+    {
+      "label": "Original arrival measurements",
+      "path": "tools/validation/bay_pool_waves_20261229/arrival.json"
+    },
+    {
+      "label": "Two-path development",
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md"
+    },
+    {
+      "label": "Temperature forecast",
+      "path": "tools/validation/bay_pool_waves_20261229/pw_shift.py"
+    },
+    {
+      "label": "Oxygen forecast",
+      "path": "tools/validation/bay_pool_waves_20261229/pw_models.py"
+    },
+    {
+      "label": "Native dispersion",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Pool map",
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md"
+    },
+    {
+      "label": "Earlier transfer without observations",
+      "path": "tools/validation/bay_pool_transfer_20261229/README.md"
+    },
+    {
+      "label": "Forecast and interval routines",
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_history.py"
+    },
+    {
+      "label": "Measured score rules",
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/replay-2024.json",
+      "label": "replay-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/replay-2026.json",
+      "label": "replay-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/queries.json",
+      "label": "queries.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/support-2024.json",
+      "label": "2024 coverage"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/support-2026.json",
+      "label": "2026 coverage"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/pa_source.py",
+      "label": "Instrument support and timing"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/pa_eval.py",
+      "label": "Forecast evaluation"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/pa_lock.py",
+      "label": "pa_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/test.json",
+      "label": "test.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

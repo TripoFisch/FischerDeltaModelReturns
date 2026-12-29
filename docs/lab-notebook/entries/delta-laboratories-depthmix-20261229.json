@@ -1,0 +1,185 @@
+{
+  "id": "delta-laboratories-depthmix-20261229",
+  "title": "Is a vertical contrast consistent with the magnitude and timing of station residuals?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Even the unsmoothed sorted-water envelope contains only about 3.5% of measured values.",
+  "question": "Differences between branches may subduct after they meet. A one-depth station could depart from the mean even if section-average transport is correct.",
+  "method": [
+    "Turn the two-colour bracket into an upper and lower envelope with the denser source projected down. Compare opposite limiting cases of instantaneous sorting and no sorting. Test whether observed discrepancies have sufficient magnitude and correct sign during split and unsplit flow. Do not choose an observation depth post hoc or tune a conductivity conversion."
+  ],
+  "measured": [
+    "Use only archived controls and public geometry. Include both displacement directions and leave-one-start-out signs. No changes to water, salt budget or released maps. No geography-specific calibration. Require physical location evidence, reproducible improvements against measurements and no worsening beyond five percent in protected site windows before any later transfer. Report the unaltered comparisons including missing competitor support."
+  ],
+  "results": [
+    "The zero-mixing 16-cell envelope left about 57.1% of readings above and 39.5% below, averaging by launch. The sorted and bank limits coincide up to sign because the saltier modeled contribution consistently came from the same side.",
+    "Assigning the salty limit to the sensor gave 1,714.1 µS/cm. The fresh limit gave 1,815.5. Both failed at least one full start."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "This exercise tests representativeness in a known development set. It does not supply an independent 14-day forecast or prove where in the water column a probe lies."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "This limits the contribution of the measured branching mechanism inside the short reach. It cannot rule out a different density source or upstream supply bias.",
+  "prediction": "The correction is too small or mistimed on most of these gauges’ readings.",
+  "decision": "Reject an inferred depth adjustment. A measured two-depth record would be needed to test actual sorting.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-depthmix-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "representativeness",
+      "path": "tools/validation/bay_reaches_20261229/representativeness.md"
+    },
+    {
+      "label": "admittance",
+      "path": "tools/validation/bay_reaches_20261229/admittance.py"
+    },
+    {
+      "label": "analogue",
+      "path": "tools/validation/bay_reaches_20261229/analogue.py"
+    },
+    {
+      "label": "coupled",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "analogue shape",
+      "path": "tools/validation/bay_reaches_20261229/analogue-shape.csv"
+    },
+    {
+      "label": "analogue storage",
+      "path": "tools/validation/bay_reaches_20261229/analogue-storage.csv"
+    },
+    {
+      "label": "analogue points",
+      "path": "tools/validation/bay_reaches_20261229/analogue-points.csv"
+    },
+    {
+      "label": "analogue pairs",
+      "path": "tools/validation/bay_reaches_20261229/analogue-pairs.csv"
+    },
+    {
+      "label": "aug19 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/aug19-admittance-net.json"
+    },
+    {
+      "label": "sep03 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/sep03-admittance-net.json"
+    },
+    {
+      "label": "oct03 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/oct03-admittance-net.json"
+    },
+    {
+      "label": "oct18 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/oct18-admittance-net.json"
+    },
+    {
+      "label": "nov02 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/nov02-admittance-net.json"
+    },
+    {
+      "label": "nov19 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/nov19-admittance-net.json"
+    },
+    {
+      "label": "hunter source",
+      "path": "tools/validation/bay_reaches_20261229/hunter_source.py"
+    },
+    {
+      "label": "hunter survey",
+      "path": "tools/validation/bay_reaches_20261229/hunter_survey.py"
+    },
+    {
+      "label": "hunter",
+      "path": "tools/validation/bay_reaches_20261229/hunter.py"
+    },
+    {
+      "label": "hunter bank",
+      "path": "tools/validation/bay_reaches_20261229/hunter_bank.py"
+    },
+    {
+      "label": "hunter sources",
+      "path": "tools/validation/bay_reaches_20261229/hunter-sources.json"
+    },
+    {
+      "label": "hunter survey",
+      "path": "tools/validation/bay_reaches_20261229/hunter-survey.csv"
+    },
+    {
+      "label": "hunter turns",
+      "path": "tools/validation/bay_reaches_20261229/hunter-turns.csv"
+    },
+    {
+      "label": "hunter feed",
+      "path": "tools/validation/bay_reaches_20261229/hunter-feed.csv"
+    },
+    {
+      "label": "hunter freeze",
+      "path": "tools/validation/bay_reaches_20261229/hunter-freeze.json"
+    },
+    {
+      "label": "hunter rms",
+      "path": "tools/validation/bay_reaches_20261229/hunter-rms.csv"
+    },
+    {
+      "label": "hunter rollup",
+      "path": "tools/validation/bay_reaches_20261229/hunter-rollup.csv"
+    },
+    {
+      "label": "aug19 hunter",
+      "path": "tools/validation/bay_reaches_20261229/aug19-hunter.json"
+    },
+    {
+      "label": "sep03 hunter",
+      "path": "tools/validation/bay_reaches_20261229/sep03-hunter.json"
+    },
+    {
+      "label": "oct03 hunter",
+      "path": "tools/validation/bay_reaches_20261229/oct03-hunter.json"
+    },
+    {
+      "label": "oct18 hunter",
+      "path": "tools/validation/bay_reaches_20261229/oct18-hunter.json"
+    },
+    {
+      "label": "nov02 hunter",
+      "path": "tools/validation/bay_reaches_20261229/nov02-hunter.json"
+    },
+    {
+      "label": "nov19 hunter",
+      "path": "tools/validation/bay_reaches_20261229/nov19-hunter.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

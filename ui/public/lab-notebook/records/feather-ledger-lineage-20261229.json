@@ -1,0 +1,112 @@
+{
+  "id": "feather-ledger-lineage-20261229",
+  "title": "How independent are the apparent gauge checks at Gridley?",
+  "date": "2026-12-29",
+  "phase": "Feather release accounting",
+  "status": "completed",
+  "summary": "The alternative Gridley products largely repeat the same sensor information.",
+  "question": "Can a published daily operator release support or contradict the hourly total without confusing derived measurements for independent instruments?",
+  "method": [
+    "Collect daily THA 85 and GRL 41 only for the prior summer windows, alternate hourly GRL 1 and 20 plus original battery 14 for June 2026, and hourly THA CSV during the June 2023 anomaly. Verify all source clocks, occurrence counts, daily window conventions, quality flags and DWR measurement lineage. Keep agency summaries and alternative formats separate from independent gauges."
+  ],
+  "measured": [
+    "Require source documentation and exact units before comparison. Never count a computed discharge, hourly aggregate or daily average as independent evidence of stage correctness."
+  ],
+  "results": [
+    "All 470 overlapping hourly flow and stage reports matched their exact event endpoints. Both the stage and battery data also disappeared during the 195-hour outage. The June 2023 Thermalito CSV matched all 693 supported JSON values after shifting the printed time back an hour.",
+    "During June 15–21, 2023 the reported daily release differed by 2,771 cfs on average from the hourly total and by 66 cfs from the sum. But June 21–24, 2026 repeated 2,521 cfs in daily reports while both hourly sources were near 5,000."
+  ],
+  "limitations": [
+    "Rerun earlier comparisons for the Feather River below Thermalito on archived CDEC records only. Use May 12 through July 31 of 2023, 2024 and 2026 for the release ledger. Restrict matched Gridley flow and stage to common dates from May 19. All dates have been studied before, so these are development and diagnostics. Do not use 2025. Compare observations at the same timestamp, then separate lead-time tests with 1–2 hours withheld. Do not infer a forecast from releases observed after issue.",
+    "All three summers are development history. Archived observations can reflect later revisions. Release summaries share an operator and the discharge is computed from the measured stage. A flagged discrepancy does not identify a failed instrument."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public from the study directory. The offline replay in reproduce.md needs the original California records, prior NOAA archives and initial forecast arrays. Source, script and output checksums are retained."
+  ],
+  "physics": "Multiple formats, time averages and a rating-derived flow do not create independent hydraulic observations.",
+  "prediction": "Archive clock agreement at one request does not establish the reporting time of every sensor.",
+  "decision": "Document the source relationships, keep the alternate clock stress and preserve the existing adapter.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_ledger_20261229/lineage-plan.md"
+    },
+    {
+      "label": "Branch comparison",
+      "path": "tools/validation/bay_feather_outlets_20261229/methods.md"
+    },
+    {
+      "label": "Gridley hydraulic tests",
+      "path": "tools/validation/bay_gridley_boundary_20261229/methods.md"
+    },
+    {
+      "label": "Earlier maps",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "label": "Current river routing",
+      "path": "python/fdmr_plugins/river_routing/fields.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/gl_extra.py",
+      "label": "gl_extra.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/gl_fix.py",
+      "label": "gl_fix.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/gl_lineage.py",
+      "label": "gl_lineage.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/accounting.json",
+      "label": "Agency metadata, alternate clocks and outages"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/gl_source.py",
+      "label": "gl_source.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_ledger_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

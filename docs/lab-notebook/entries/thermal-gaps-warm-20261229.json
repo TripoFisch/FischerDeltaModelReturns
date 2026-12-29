@@ -1,0 +1,120 @@
+{
+  "id": "thermal-gaps-warm-20261229",
+  "title": "Could missing hours explain the 68°F errors below Thermalito?",
+  "date": "2026-12-29",
+  "phase": "Missing temperature peaks",
+  "status": "completed",
+  "summary": "Below Thermalito, the narrow-gap test exposed 68 missed warm predictions and 15 false alarms in 2024.",
+  "question": "How many late-May and June weekly highs are certainly over or under the threshold within the empirical limits?",
+  "method": [
+    "Compare at the Feather gauge below the afterbay on all fully future leads from seven to fourteen days. Count unique dates, uncertain classifications, hits, misses, false alarms, onset and duration for complete and recoverable weeks. Compare holding the previous week, release-aware forecast, the earlier seven-day cycle and the newly selected candidate. Repeat for a 0.3°C observation stress in either direction and distinguish missed warmth from missing observations."
+  ],
+  "measured": [
+    "Keep primary weekly comparisons from complete observations. Label any recovered week as conditional on the earlier error envelope. Require interval coverage of at least 99% for each later year's peak-removal trial, improvements against both the frozen blend and weekly persistence on both check years, no new false alarms or misses at the spring 68°F screen and no widespread site harm. No operational adoption on these replay dates."
+  ],
+  "results": [
+    "At 68°F the earlier blend missed 76 of 137 warm predictions with the same 15 false alarms. The median adjustment missed 68. Those 176 predictions represented 29 target dates.",
+    "The clearer complete-only 2026 score showed no misses in seven comparisons. With limited gaps, it became 17 misses among 27 warm predictions on 14 target dates including cool cases."
+  ],
+  "limitations": [
+    "Observed-hour sensitivity on previous Sacramento and Feather summer archives. Use 2021 to set physical change scales, 2022 for selecting the gap method, 2023 for comparing forecast rules and 2024 then 2026 as separate checks. May through July only, no 2025. Dates appeared in prior research. All original missing data and forecast trajectories remain intact. A station reading and experienced fish temperature are distinct quantities.",
+    "The narrow-gap evidence assumes temperature changes resemble those sampled earlier. Forecast dates are shared with previous studies. Real temperature can peak between readings, and forecast starts overlap."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the visible evidence and follow reproduce.md for an exact replay with the earlier summer observations and archived forecasts."
+  ],
+  "physics": "The lower Feather thermometer measures a bank location. The screening temperature describes water, with no accompanying observation of fish exposure.",
+  "prediction": "The number of missed warm periods depends strongly on which readings count. Earlier heating correction helped, but rarely enough to give a reliable warning.",
+  "decision": "Investigate warm episodes directly with higher-frequency samples. Keep alerts and production unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_gaps_20261229/warm-plan.md"
+    },
+    {
+      "label": "Matched complete-week controls",
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md"
+    },
+    {
+      "label": "Original sensor locations",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_forecast.py",
+      "label": "Forecast and error envelope"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_report.py",
+      "label": "Support and threshold scoring"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/weeks-2023.json",
+      "label": "weeks-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/weeks-2024.json",
+      "label": "weeks-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/weeks-2026.json",
+      "label": "weeks-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/gap-choice.json",
+      "label": "gap-choice.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_data.py",
+      "label": "tg_data.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

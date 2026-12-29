@@ -1,0 +1,365 @@
+{
+  "id": "delft-prismatic-delay-20261229",
+  "title": "Can the previously subducted water return on the next tide?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A pair of counter-moving layers did carry salt back, but its maximum intrusion remained much too short.",
+  "question": "A saline lower current can outlive flow reversals while a purely local mean gradient cannot.",
+  "method": [
+    "Test a separately evolving salt or freshwater anomaly in two coupled moving streams under a common total discharge. Use density head, gravity-wave limit, bottom stress and turbulent mixing to close motion. Include reflected, no-gradient, zero-transfer, boundary flux and refinement checks. Evaluate this higher-risk idea on the same protocol and keep failed trials."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "At 500 m and two layers, the uniform calculation missed the maximum reach by 16.10 km on average. The separate moving streams gave 15.07 km without buoyancy and 14.91 km with a density gradient at prototype scaling.",
+    "With the tank roughness scaling the maximum error fell to 13.70 km and tidal range error to 2.17 km. Missing minima were kept out of that last measure."
+  ],
+  "limitations": [
+    "Laboratory and idealized field reconstructions, not forecast leads. All reported reach distances use full-scale units. Initial screening includes results at the cycle limit and identifies the separate settled counts.",
+    "Delft appendix located before registration. Do not use measured salt limits to choose physical parameters. A sensitivity test on a known flume is a development experiment. Preserve untouched field and operational records."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Counterflow is physically possible under the imposed volume flux, yet two equal layers with immediate shear response cannot maintain the observed penetration.",
+  "prediction": "The 35 settings tested penetration, with 32 also testing retreat. The direction of benefit is not enough for transfer.",
+  "decision": "Retain the zero-contrast controls. Explore stratification feedback separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delft-prismatic-delay-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "tidal mechanisms",
+      "path": "tools/validation/bay_reaches_20261229/tidal-mechanisms.md"
+    },
+    {
+      "label": "existing checks",
+      "path": "tools/validation/bay_reaches_20261229/existing_checks.py"
+    },
+    {
+      "label": "delft diagnostics",
+      "path": "tools/validation/bay_reaches_20261229/delft-diagnostics.csv"
+    },
+    {
+      "label": "field diagnostics",
+      "path": "tools/validation/bay_reaches_20261229/field-diagnostics.csv"
+    },
+    {
+      "label": "Delft source, scaling and method",
+      "path": "tools/validation/bay_reaches_20261229/delft-study.md"
+    },
+    {
+      "label": "Measured cases and hydraulic reference",
+      "path": "tools/validation/bay_reaches_20261229/rigter.py"
+    },
+    {
+      "label": "Experimental settings",
+      "path": "tools/validation/bay_reaches_20261229/rigter-settings.csv"
+    },
+    {
+      "label": "Harmonic wave and flood distances",
+      "path": "tools/validation/bay_reaches_20261229/rigter-wave.csv"
+    },
+    {
+      "label": "Methods and scope",
+      "path": "tools/validation/bay_reaches_20261229/delft-flow.md"
+    },
+    {
+      "label": "Implicit controls and wave comparison",
+      "path": "tools/validation/bay_reaches_20261229/rigter_depth.py"
+    },
+    {
+      "label": "Hydraulic integrator",
+      "path": "tools/validation/bay_reaches_20261229/rigter.cpp.txt"
+    },
+    {
+      "label": "Flow · 500",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth500.csv"
+    },
+    {
+      "label": "Flow · 250",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth250.csv"
+    },
+    {
+      "label": "Flow · 125",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth125.csv"
+    },
+    {
+      "label": "streams",
+      "path": "tools/validation/bay_reaches_20261229/streams.cpp.txt"
+    },
+    {
+      "label": "streams",
+      "path": "tools/validation/bay_reaches_20261229/streams.py"
+    },
+    {
+      "label": "streams 125 16 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-16-3-1.csv"
+    },
+    {
+      "label": "streams 125 16 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-16-4-1.csv"
+    },
+    {
+      "label": "streams 125 2 1 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-2-1-1.csv"
+    },
+    {
+      "label": "streams 125 2 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-2-2-1.csv"
+    },
+    {
+      "label": "streams 125 2 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-2-3-1.csv"
+    },
+    {
+      "label": "streams 125 2 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-2-4-1.csv"
+    },
+    {
+      "label": "streams 125 2 5 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-2-5-1.csv"
+    },
+    {
+      "label": "streams 125 4 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-4-2-1.csv"
+    },
+    {
+      "label": "streams 125 4 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-4-3-1.csv"
+    },
+    {
+      "label": "streams 125 4 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-4-4-1.csv"
+    },
+    {
+      "label": "streams 125 8 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-8-2-1.csv"
+    },
+    {
+      "label": "streams 125 8 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-8-3-1.csv"
+    },
+    {
+      "label": "streams 125 8 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-125-8-4-1.csv"
+    },
+    {
+      "label": "streams 250 16 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-16-2-1.csv"
+    },
+    {
+      "label": "streams 250 16 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-16-3-1.csv"
+    },
+    {
+      "label": "streams 250 16 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-16-4-1.csv"
+    },
+    {
+      "label": "streams 250 2 0 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-2-0-1.csv"
+    },
+    {
+      "label": "streams 250 2 1 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-2-1-1.csv"
+    },
+    {
+      "label": "streams 250 2 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-2-2-1.csv"
+    },
+    {
+      "label": "streams 250 2 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-2-3-1.csv"
+    },
+    {
+      "label": "streams 250 2 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-2-4-1.csv"
+    },
+    {
+      "label": "streams 250 2 5 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-2-5-1.csv"
+    },
+    {
+      "label": "streams 250 2 6 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-2-6-1.csv"
+    },
+    {
+      "label": "streams 250 2 7 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-2-7-1.csv"
+    },
+    {
+      "label": "streams 250 4 1 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-4-1-1.csv"
+    },
+    {
+      "label": "streams 250 4 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-4-2-1.csv"
+    },
+    {
+      "label": "streams 250 4 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-4-3-1.csv"
+    },
+    {
+      "label": "streams 250 4 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-4-4-1.csv"
+    },
+    {
+      "label": "streams 250 4 5 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-4-5-1.csv"
+    },
+    {
+      "label": "streams 250 8 1 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-8-1-1.csv"
+    },
+    {
+      "label": "streams 250 8 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-8-2-1.csv"
+    },
+    {
+      "label": "streams 250 8 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-8-3-1.csv"
+    },
+    {
+      "label": "streams 250 8 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-8-4-1.csv"
+    },
+    {
+      "label": "streams 250 8 5 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-250-8-5-1.csv"
+    },
+    {
+      "label": "streams 500 16 1 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-16-1-1.csv"
+    },
+    {
+      "label": "streams 500 16 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-16-2-1.csv"
+    },
+    {
+      "label": "streams 500 16 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-16-3-1.csv"
+    },
+    {
+      "label": "streams 500 16 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-16-4-1.csv"
+    },
+    {
+      "label": "streams 500 2 0 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-0-1.csv"
+    },
+    {
+      "label": "streams 500 2 1 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-1-1.csv"
+    },
+    {
+      "label": "streams 500 2 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-2-1.csv"
+    },
+    {
+      "label": "streams 500 2 3 0",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-3-0.csv"
+    },
+    {
+      "label": "streams 500 2 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-3-1.csv"
+    },
+    {
+      "label": "streams 500 2 4 0",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-4-0.csv"
+    },
+    {
+      "label": "streams 500 2 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-4-1.csv"
+    },
+    {
+      "label": "streams 500 2 5 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-5-1.csv"
+    },
+    {
+      "label": "streams 500 2 6 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-6-1.csv"
+    },
+    {
+      "label": "streams 500 2 7 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-2-7-1.csv"
+    },
+    {
+      "label": "streams 500 4 1 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-4-1-1.csv"
+    },
+    {
+      "label": "streams 500 4 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-4-2-1.csv"
+    },
+    {
+      "label": "streams 500 4 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-4-3-1.csv"
+    },
+    {
+      "label": "streams 500 4 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-4-4-1.csv"
+    },
+    {
+      "label": "streams 500 4 5 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-4-5-1.csv"
+    },
+    {
+      "label": "streams 500 8 1 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-8-1-1.csv"
+    },
+    {
+      "label": "streams 500 8 2 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-8-2-1.csv"
+    },
+    {
+      "label": "streams 500 8 3 0",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-8-3-0.csv"
+    },
+    {
+      "label": "streams 500 8 3 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-8-3-1.csv"
+    },
+    {
+      "label": "streams 500 8 4 0",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-8-4-0.csv"
+    },
+    {
+      "label": "streams 500 8 4 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-8-4-1.csv"
+    },
+    {
+      "label": "streams 500 8 5 1",
+      "path": "tools/validation/bay_reaches_20261229/streams-500-8-5-1.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

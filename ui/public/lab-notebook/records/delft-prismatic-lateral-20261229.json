@@ -1,0 +1,397 @@
+{
+  "id": "delft-prismatic-lateral-20261229",
+  "title": "Can longitudinal dispersion across a wide channel close the field gap?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Applying steady-channel dispersion to tidal reaches overshot. Allowing for finite lateral adjustment barely changed the reference.",
+  "question": "The Delft tank has rigid parallel walls. Eddies and secondary currents cross wide, often converging, estuaries with very different time scales.",
+  "method": [
+    "Keep the eight-layer solution and add separate conservative implicit horizontal diffusion of salinity in each layer. Use the native steady-width dispersion scale as an upper-stress case, and independently a first lateral relaxation mode with exchange time W²/(π²×0.15 H u*) and response reduced at the tidal frequency. Use only earlier prescribed geometry and tidal currents. Compare the total flow budget, salinity reach and edge support with 160 tides and the unchanged controls."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case. Preserve all original counts, step failures, grounded assumptions and missing observation types. Use separate result tables for settled and provisional cases."
+  ],
+  "results": [
+    "In the 23 usable field settings at 250 m, steady shear dispersion gave 32.55 km absolute error and +32.12 km bias versus 24.64 and −24.64 without that extra exchange.",
+    "Frequency-limited transfer gave 24.53 km. It improved 22 paired settings but usually by very little. Equal-estuary error changed from 25.07 to 25.00 km."
+  ],
+  "limitations": [
+    "Laboratory and idealized field reconstructions, not forecast leads. All reported reach distances use full-scale units. Initial screening includes results at the cycle limit and identifies the separate settled counts.",
+    "Development sensitivity. Earlier field data are known. All width and storage coefficients are scenarios, not calibrated measurements. No inference about actual marsh geometry, Bay accuracy or operational forecasting from a better tank result."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The steady assumption needs time to cross the full width. Tidal reversals can occur before that happens.",
+  "prediction": "Counting wins alone would overstate this method's usefulness.",
+  "decision": "Do not apply the steady formula to every channel. Test resolved section support separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delft-prismatic-lateral-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "tidal mechanisms",
+      "path": "tools/validation/bay_reaches_20261229/tidal-mechanisms.md"
+    },
+    {
+      "label": "existing checks",
+      "path": "tools/validation/bay_reaches_20261229/existing_checks.py"
+    },
+    {
+      "label": "delft diagnostics",
+      "path": "tools/validation/bay_reaches_20261229/delft-diagnostics.csv"
+    },
+    {
+      "label": "field diagnostics",
+      "path": "tools/validation/bay_reaches_20261229/field-diagnostics.csv"
+    },
+    {
+      "label": "Delft source, scaling and method",
+      "path": "tools/validation/bay_reaches_20261229/delft-study.md"
+    },
+    {
+      "label": "Measured cases and hydraulic reference",
+      "path": "tools/validation/bay_reaches_20261229/rigter.py"
+    },
+    {
+      "label": "Experimental settings",
+      "path": "tools/validation/bay_reaches_20261229/rigter-settings.csv"
+    },
+    {
+      "label": "Harmonic wave and flood distances",
+      "path": "tools/validation/bay_reaches_20261229/rigter-wave.csv"
+    },
+    {
+      "label": "Field method",
+      "path": "tools/validation/bay_reaches_20261229/delft-flow.md"
+    },
+    {
+      "label": "Settings before transfer",
+      "path": "tools/validation/bay_reaches_20261229/field-freeze.md"
+    },
+    {
+      "label": "Frozen checksums",
+      "path": "tools/validation/bay_reaches_20261229/field-freeze.sha256"
+    },
+    {
+      "label": "Parent column",
+      "path": "tools/validation/bay_reaches_20261229/momentum.cpp.txt"
+    },
+    {
+      "label": "Parent reader",
+      "path": "tools/validation/bay_reaches_20261229/momentum.py"
+    },
+    {
+      "label": "Tidal reconstruction",
+      "path": "tools/validation/bay_reaches_20261229/world.py"
+    },
+    {
+      "label": "Conservative area equations",
+      "path": "tools/validation/bay_reaches_20261229/field.cpp.txt"
+    },
+    {
+      "label": "Coverage checks",
+      "path": "tools/validation/bay_reaches_20261229/world-water.csv"
+    },
+    {
+      "label": "Matched reporting",
+      "path": "tools/validation/bay_reaches_20261229/world_summary.py"
+    },
+    {
+      "label": "Summary by method",
+      "path": "tools/validation/bay_reaches_20261229/world-summary.csv"
+    },
+    {
+      "label": "Summary by estuary",
+      "path": "tools/validation/bay_reaches_20261229/world-site.csv"
+    },
+    {
+      "label": "Grid 500 · extension 0 · arm 6 · 1 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-500-0-6-1.csv"
+    },
+    {
+      "label": "Grid 500 · extension 0 · arm 4 · 1 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-500-0-4-1.csv"
+    },
+    {
+      "label": "Grid 500 · extension 0 · arm 0 · 1 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-500-0-0-1.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 6 · 1 to 12",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-6-1.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 6 · 13 to 19",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-6-13.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 6 · 20 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-6-20.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 4 · 1 to 12",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-4-1.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 4 · 13 to 19",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-4-13.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 4 · 20 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-4-20.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 0 · 1 to 12",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-0-1.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 0 · 13 to 19",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-0-13.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0 · arm 0 · 20 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0-0-20.csv"
+    },
+    {
+      "label": "Grid 500 · extension 0.5 · arm 6 · 1 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-500-0.5-6-1.csv"
+    },
+    {
+      "label": "Grid 500 · extension 0.5 · arm 4 · 1 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-500-0.5-4-1.csv"
+    },
+    {
+      "label": "Grid 500 · extension 0.5 · arm 0 · 1 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-500-0.5-0-1.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 6 · 1 to 12",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-6-1.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 6 · 13 to 19",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-6-13.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 6 · 20 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-6-20.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 4 · 1 to 12",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-4-1.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 4 · 13 to 19",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-4-13.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 4 · 20 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-4-20.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 0 · 1 to 12",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-0-1.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 0 · 13 to 19",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-0-13.csv"
+    },
+    {
+      "label": "Grid 250 · extension 0.5 · arm 0 · 20 to 32",
+      "path": "tools/validation/bay_reaches_20261229/world-250-0.5-0-20.csv"
+    },
+    {
+      "label": "settling",
+      "path": "tools/validation/bay_reaches_20261229/settling.py"
+    },
+    {
+      "label": "settling 250 0 1",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-0-1.csv"
+    },
+    {
+      "label": "settling 250 0 13",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-0-13.csv"
+    },
+    {
+      "label": "settling 250 0 20",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-0-20.csv"
+    },
+    {
+      "label": "settling 250 4 1",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-4-1.csv"
+    },
+    {
+      "label": "settling 250 4 13",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-4-13.csv"
+    },
+    {
+      "label": "settling 250 4 20",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-4-20.csv"
+    },
+    {
+      "label": "settling 250 6 1",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-6-1.csv"
+    },
+    {
+      "label": "settling 250 6 13",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-6-13.csv"
+    },
+    {
+      "label": "settling 250 6 20",
+      "path": "tools/validation/bay_reaches_20261229/settling-250-6-20.csv"
+    },
+    {
+      "label": "settling 500 0 1",
+      "path": "tools/validation/bay_reaches_20261229/settling-500-0-1.csv"
+    },
+    {
+      "label": "settling 500 4 1",
+      "path": "tools/validation/bay_reaches_20261229/settling-500-4-1.csv"
+    },
+    {
+      "label": "settling 500 6 1",
+      "path": "tools/validation/bay_reaches_20261229/settling-500-6-1.csv"
+    },
+    {
+      "label": "pockets",
+      "path": "tools/validation/bay_reaches_20261229/pockets.cpp.txt"
+    },
+    {
+      "label": "lateral",
+      "path": "tools/validation/bay_reaches_20261229/lateral.py"
+    },
+    {
+      "label": "lateral 250 identity",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-identity.csv"
+    },
+    {
+      "label": "lateral 250 relax",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-relax.csv"
+    },
+    {
+      "label": "lateral 250 sfifty",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-sfifty.csv"
+    },
+    {
+      "label": "lateral 250 slater",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-slater.csv"
+    },
+    {
+      "label": "lateral 250 srange",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-srange.csv"
+    },
+    {
+      "label": "lateral 250 ssoon",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-ssoon.csv"
+    },
+    {
+      "label": "lateral 250 steady",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-steady.csv"
+    },
+    {
+      "label": "lateral 250 sten",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-sten.csv"
+    },
+    {
+      "label": "lateral 250 tfifty",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-tfifty.csv"
+    },
+    {
+      "label": "lateral 250 tlater",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-tlater.csv"
+    },
+    {
+      "label": "lateral 250 trange",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-trange.csv"
+    },
+    {
+      "label": "lateral 250 tsoon",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-tsoon.csv"
+    },
+    {
+      "label": "lateral 250 tten",
+      "path": "tools/validation/bay_reaches_20261229/lateral-250-tten.csv"
+    },
+    {
+      "label": "lateral 500 identity",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-identity.csv"
+    },
+    {
+      "label": "lateral 500 relax",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-relax.csv"
+    },
+    {
+      "label": "lateral 500 sfifty",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-sfifty.csv"
+    },
+    {
+      "label": "lateral 500 slater",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-slater.csv"
+    },
+    {
+      "label": "lateral 500 srange",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-srange.csv"
+    },
+    {
+      "label": "lateral 500 ssoon",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-ssoon.csv"
+    },
+    {
+      "label": "lateral 500 steady",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-steady.csv"
+    },
+    {
+      "label": "lateral 500 sten",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-sten.csv"
+    },
+    {
+      "label": "lateral 500 tfifty",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-tfifty.csv"
+    },
+    {
+      "label": "lateral 500 tlater",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-tlater.csv"
+    },
+    {
+      "label": "lateral 500 trange",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-trange.csv"
+    },
+    {
+      "label": "lateral 500 tsoon",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-tsoon.csv"
+    },
+    {
+      "label": "lateral 500 tten",
+      "path": "tools/validation/bay_reaches_20261229/lateral-500-tten.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

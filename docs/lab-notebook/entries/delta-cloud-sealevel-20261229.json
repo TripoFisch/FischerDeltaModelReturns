@@ -1,0 +1,125 @@
+{
+  "id": "delta-cloud-sealevel-20261229",
+  "title": "What would these predictors have done at an additional launch?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The most accurate point method on the additional date still had several large local losses.",
+  "question": "There is only weak support for a change until another case is tested.",
+  "method": [
+    "Use all eligible September 18 pairs for fixed mobile, hydraulic escape, earlier-day and bounded alternatives. Keep original controls, dates and restrictions. Report exclusions, leave the comparator blank if no independent archive. This additional date has been reviewed for other studies. Keep the result separate."
+  ],
+  "measured": [
+    "Freeze all formulae and eligibility rules before computing paired results. Require at least 126 of 168 preceding hourly slots and a recent reading, then at least 24 paired target readings. Show week two, day 14 and seven original veto periods. For candidate transfer require improved mean and median, no loss in held-reading or standard DSM2 wins and no station-period more than 5% worse. Evaluate the eight omitted gauges separately and only use their own earlier history in a clearly identified point-product comparator."
+  ],
+  "results": [
+    "The original control scored 493.88 µS/cm at 42 stations. The original mobile rule gave 434.84, with six whole-window losses over 5%. Day-specific reliability gave 449.09 with four and beat holding at 18 of 42.",
+    "A short-lived capped change gave 485.87 with no over-limit whole-period losses. Five-day and daily samples use the same eligible launch."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "This predicts what the sensor may read. The water, temperature, salt mass and station-independent maps are untouched. The conditional model uses later field boundary values. The cadence and availability of earlier observations are reconstructed. Seeing the same six cases repeatedly is development, not blind validation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Only the same station’s own earlier history is available for its local correction.",
+  "prediction": "The ranking changed across periods. The mobile rule no longer lost to holding on the mean but the local failures preclude general use.",
+  "decision": "Keep a separate local forecast series and score all periods before any use.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-sealevel-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "representativeness",
+      "path": "tools/validation/bay_reaches_20261229/representativeness.md"
+    },
+    {
+      "label": "guardpoint",
+      "path": "tools/validation/bay_reaches_20261229/guardpoint.py"
+    },
+    {
+      "label": "guardsep",
+      "path": "tools/validation/bay_reaches_20261229/guardsep.py"
+    },
+    {
+      "label": "partition",
+      "path": "tools/validation/bay_reaches_20261229/partition.py"
+    },
+    {
+      "label": "guard freeze",
+      "path": "tools/validation/bay_reaches_20261229/guard-freeze.json"
+    },
+    {
+      "label": "guard skill",
+      "path": "tools/validation/bay_reaches_20261229/guard-skill.json"
+    },
+    {
+      "label": "guard competition",
+      "path": "tools/validation/bay_reaches_20261229/guard-competition.csv"
+    },
+    {
+      "label": "guard summary",
+      "path": "tools/validation/bay_reaches_20261229/guard-summary.csv"
+    },
+    {
+      "label": "september guard",
+      "path": "tools/validation/bay_reaches_20261229/september-guard.csv"
+    },
+    {
+      "label": "september guard freeze",
+      "path": "tools/validation/bay_reaches_20261229/september-guard-freeze.json"
+    },
+    {
+      "label": "aug19 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/aug19-guard-errors.csv"
+    },
+    {
+      "label": "sep03 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/sep03-guard-errors.csv"
+    },
+    {
+      "label": "oct03 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/oct03-guard-errors.csv"
+    },
+    {
+      "label": "oct18 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/oct18-guard-errors.csv"
+    },
+    {
+      "label": "nov02 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/nov02-guard-errors.csv"
+    },
+    {
+      "label": "nov19 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/nov19-guard-errors.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

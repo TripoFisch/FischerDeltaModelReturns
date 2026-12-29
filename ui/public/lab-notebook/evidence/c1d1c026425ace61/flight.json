@@ -1,0 +1,48 @@
+{
+  "identity": "5c6dd53a707d4d55896fe1dad62ba57cb9f09710fdd3155da35bb28b2c31a753",
+  "catalogue": "https://catalog.data.gov/dataset/naip-2022-4-band-60cm-california-c05ed",
+  "credit": "USDA National Agriculture Imagery Program 2022, distributed by the California Department of Fish and Wildlife. CC BY.",
+  "epsg": 32610,
+  "sampling_m": 3,
+  "bounds": [
+    593900,
+    4210900,
+    598700,
+    4215700
+  ],
+  "files": {
+    "index": {
+      "name": "air-island-index.bin",
+      "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/query?where=Category%3D1&geometryType=esriGeometryEnvelope&geometry=593900%2C4210900%2C598700%2C4215700&inSR=32610&spatialRel=esriSpatialRelIntersects&outFields=Name&returnGeometry=false&f=json",
+      "utc": "2026-12-29T10:30:13.800937+00:00",
+      "status": 200,
+      "usable": true,
+      "type": "application/json; charset=UTF-8",
+      "date": "Tue, 29 Dec 2026 10:30:13 GMT",
+      "bytes": 542,
+      "sha256": "56112a30d6aa59b53cf9493bef48510a23b452db016642e27419de16fc18f413",
+      "sources": [
+        "m_3812157_ne_10_060_20220519_20220908",
+        "m_3812157_se_10_060_20220519_20220908",
+        "m_3812158_nw_10_060_20220518_20220908",
+        "m_3812158_sw_10_060_20220518_20220908"
+      ],
+      "dates": [
+        "2022-05-18",
+        "2022-05-19",
+        "2022-09-08"
+      ]
+    },
+    "tile": {
+      "name": "air-island-tile.bin",
+      "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022_4Band/ImageServer/exportImage?bbox=593900%2C4210900%2C598700%2C4215700&bboxSR=32610&imageSR=32610&size=1600%2C1600&format=tiff&pixelType=U8&interpolation=RSP_NearestNeighbor&bandIds=0%2C1%2C2%2C3&compression=LZ77&adjustAspectRatio=false&f=image",
+      "utc": "2026-12-29T10:30:18.070959+00:00",
+      "status": 200,
+      "usable": true,
+      "type": "image/tiff",
+      "date": "Tue, 29 Dec 2026 10:30:19 GMT",
+      "bytes": 8677940,
+      "sha256": "b344eecde4e7d37595e6d301178b793636ec06224af6fcfb5e22a8409e7026be"
+    }
+  }
+}

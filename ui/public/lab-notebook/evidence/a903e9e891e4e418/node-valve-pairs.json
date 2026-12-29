@@ -1,0 +1,1262 @@
+{
+ "aug19": {
+  "vmint": {
+   "pair": [
+    "vmin",
+    "vmint"
+   ],
+   "records": [
+    "de16c80a412becb7cf88a0e33ced4d6ac8b2fe5b2bd6ef5213fc05b80ff844ca",
+    "90e20b13daae9edfd3a259c05a7608a34549cbe7d08ccf10cf0c2e315bf4e3b4"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 193.78066533000674,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.5490025214653624e-08,
+     "closure": 3.4408782701068046e-07,
+     "continuity": 4.784965444185729e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 23705,
+     "median": 4.0,
+     "peak": 6,
+     "cpu": 139.259828116,
+     "violations": 0,
+     "max_residual": 1.2762711153793118e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vmint",
+     "duration": 219.56469420000212,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.5490452523937845e-08,
+     "closure": 4.99162268003643e-07,
+     "continuity": 4.784965444185729e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 23705,
+     "median": 4.0,
+     "peak": 6,
+     "cpu": 168.19322921900002,
+     "violations": 0,
+     "max_residual": 1.276271115356679e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 8.881784197001252e-15,
+   "largest_ec": 0.00031329521425504936,
+   "flow": {
+    "reach_flow": 1.3438848903460484e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": 0.00031329521425504936,
+    "peak_hour": 302.75,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 3.730490612815148e-05,
+    "daily": [
+     5.6988861160789384e-05,
+     7.049156897664943e-05,
+     3.623523389251204e-05,
+     8.767333770265395e-05,
+     8.85971292063914e-05,
+     5.2429398465392296e-05,
+     7.460481356247328e-05,
+     9.553204472467769e-05,
+     8.84164646777208e-05,
+     7.463053043466061e-05,
+     8.216026162699563e-05,
+     0.00012355417447906802,
+     0.00031329521425504936,
+     9.845436397881713e-05
+    ]
+   }
+  },
+  "vminswap": {
+   "pair": [
+    "vmin",
+    "vminswap"
+   ],
+   "records": [
+    "de16c80a412becb7cf88a0e33ced4d6ac8b2fe5b2bd6ef5213fc05b80ff844ca",
+    "6525a862f3fd83e3ebcd1c7527bfd0f9b44b15fcfd999b0916db2016026aef1d"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 193.78066533000674,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.5490025214653624e-08,
+     "closure": 3.4408782701068046e-07,
+     "continuity": 4.784965444185729e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 23705,
+     "median": 4.0,
+     "peak": 6,
+     "cpu": 139.259828116,
+     "violations": 0,
+     "max_residual": 1.2762711153793118e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vminswap",
+     "duration": 202.3923148040194,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.5490452523937845e-08,
+     "closure": 4.99162268003643e-07,
+     "continuity": 4.784965444185729e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 23705,
+     "median": 4.0,
+     "peak": 6,
+     "cpu": 138.23939065599998,
+     "violations": 0,
+     "max_residual": 1.2762711158550055e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 1.021405182655144e-14,
+   "largest_ec": 0.00031329520788858645,
+   "flow": {
+    "reach_flow": 1.3438848903460484e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": 0.00031329520788858645,
+    "peak_hour": 302.75,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 3.730490584661103e-05,
+    "daily": [
+     5.6988860023921006e-05,
+     7.049156920402311e-05,
+     3.6235234802006744e-05,
+     8.76733363384119e-05,
+     8.85971282968967e-05,
+     5.2429395964281866e-05,
+     7.460481174348388e-05,
+     9.553204449730401e-05,
+     8.841646149448934e-05,
+     7.463053316314472e-05,
+     8.216026253649034e-05,
+     0.000123554182209773,
+     0.00031329520788858645,
+     9.845436397881713e-05
+    ]
+   }
+  }
+ },
+ "sep03": {
+  "vmint": {
+   "pair": [
+    "vmin",
+    "vmint"
+   ],
+   "records": [
+    "130af746c72ae60803dbdb641ad9edfb04194a81b3f12c6beba447b1963e834b",
+    "8147470a8878190211deac73a229f6ce09657f46903619ee2337148f94c51759"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 211.15410725597758,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 4.472444286129625e-09,
+     "closure": 3.31200824971691e-07,
+     "continuity": 4.46831857768247e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 22745,
+     "median": 4.0,
+     "peak": 6,
+     "cpu": 173.954740266,
+     "violations": 0,
+     "max_residual": 1.2763348209743374e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vmint",
+     "duration": 258.2007782419678,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 4.472303651800201e-09,
+     "closure": 4.774166384079475e-07,
+     "continuity": 4.46831857768247e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 22745,
+     "median": 4.0,
+     "peak": 6,
+     "cpu": 218.031645609,
+     "violations": 0,
+     "max_residual": 1.2763348209657993e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 8.881784197001252e-15,
+   "largest_ec": 0.000302545771774021,
+   "flow": {
+    "reach_flow": 6.725781352515621e-08,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": -0.000302545771774021,
+    "peak_hour": 91.75,
+    "first_peak_hour": [
+     2.5,
+     null,
+     null,
+     null
+    ],
+    "rms": 6.6456506593875e-05,
+    "daily": [
+     9.568719360686373e-05,
+     0.00023878168940427713,
+     0.00015712145886936923,
+     0.000302545771774021,
+     0.00019596681158873253,
+     0.00026655723286239663,
+     0.000191402061318513,
+     0.00011853151681862073,
+     0.00015745021073598764,
+     0.00018776431716105435,
+     0.00012941997420057305,
+     0.0001479821157772676,
+     0.00018207427137895138,
+     0.00014892371291352902
+    ]
+   }
+  },
+  "vminswap": {
+   "pair": [
+    "vmin",
+    "vminswap"
+   ],
+   "records": [
+    "130af746c72ae60803dbdb641ad9edfb04194a81b3f12c6beba447b1963e834b",
+    "2b8968cb2b41c063206b870aea4c75ae6a3a057057be4abf60b606b1931e4eb2"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 211.15410725597758,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 4.472444286129625e-09,
+     "closure": 3.31200824971691e-07,
+     "continuity": 4.46831857768247e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 22745,
+     "median": 4.0,
+     "peak": 6,
+     "cpu": 173.954740266,
+     "violations": 0,
+     "max_residual": 1.2763348209743374e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vminswap",
+     "duration": 222.48274729098193,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 4.472334903885704e-09,
+     "closure": 4.774166384079475e-07,
+     "continuity": 4.46831857768247e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 22745,
+     "median": 4.0,
+     "peak": 6,
+     "cpu": 203.435445434,
+     "violations": 0,
+     "max_residual": 1.2763348221059734e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 8.881784197001252e-15,
+   "largest_ec": 0.000302545771774021,
+   "flow": {
+    "reach_flow": 6.725781352515621e-08,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": -0.000302545771774021,
+    "peak_hour": 91.75,
+    "first_peak_hour": [
+     2.5,
+     null,
+     null,
+     null
+    ],
+    "rms": 6.6456506443629e-05,
+    "daily": [
+     9.568719633534783e-05,
+     0.00023878169122326653,
+     0.00015712146341684274,
+     0.000302545771774021,
+     0.00019596681158873253,
+     0.00026655723922885954,
+     0.0001914020594995236,
+     0.00011853151409013662,
+     0.00015745020891699824,
+     0.0001877643185252964,
+     0.0001294199755648151,
+     0.00014798211532252026,
+     0.00018207427137895138,
+     0.0001489237092755502
+    ]
+   }
+  }
+ },
+ "oct03": {
+  "vmint": {
+   "pair": [
+    "vmin",
+    "vmint"
+   ],
+   "records": [
+    "868a49b56ed22d1640f6c899962285ea339bcb039308c86abab0c2c8789c5e44",
+    "9cc3a723dc18bdf27f1568623cc43585cd5df97cca7fdacf71b0bc43e5be3b1c"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 278.33622122899396,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.812596983052612e-08,
+     "closure": 3.3471155609160396e-07,
+     "continuity": 4.4187982348389333e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 20109,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 177.58780375499998,
+     "violations": 0,
+     "max_residual": 9.850134894847892e-08,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vmint",
+     "duration": 199.24261540797306,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.810209333020901e-08,
+     "closure": 4.828451573424123e-07,
+     "continuity": 4.4187982348389333e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 20109,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 121.390202661,
+     "violations": 0,
+     "max_residual": 9.850134894290883e-08,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 8.881784197001252e-15,
+   "largest_ec": 0.0007174319416662911,
+   "flow": {
+    "reach_flow": 1.300106511225932e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": 0.0007174319416662911,
+    "peak_hour": 216.75,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.00014937118322722113,
+    "daily": [
+     0.0002856612372852396,
+     0.0002387048734817654,
+     0.00028632885369006544,
+     0.0003903423439624021,
+     0.0004087449024154921,
+     0.0003271137102274224,
+     0.0004415344465087401,
+     0.00048509135558560956,
+     0.0004383079085528152,
+     0.0007174319416662911,
+     0.00043970286242256407,
+     0.00042598719483066816,
+     0.00040186110345530324,
+     0.0006030281765561085
+    ]
+   }
+  },
+  "vminswap": {
+   "pair": [
+    "vmin",
+    "vminswap"
+   ],
+   "records": [
+    "868a49b56ed22d1640f6c899962285ea339bcb039308c86abab0c2c8789c5e44",
+    "156a8ac994d3cef00a1105ee324fd4a06d860ff7e5a710b19e42102786f40c2b"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 278.33622122899396,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.812596983052612e-08,
+     "closure": 3.3471155609160396e-07,
+     "continuity": 4.4187982348389333e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 20109,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 177.58780375499998,
+     "violations": 0,
+     "max_residual": 9.850134894847892e-08,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vminswap",
+     "duration": 231.53980150900315,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 2.8102114204079105e-08,
+     "closure": 4.828451573424123e-07,
+     "continuity": 4.4187982348389333e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 20109,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 154.697476422,
+     "violations": 0,
+     "max_residual": 9.850134896822495e-08,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 9.769962616701378e-15,
+   "largest_ec": 0.000717435470505734,
+   "flow": {
+    "reach_flow": 1.300106511225932e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": 0.000717435470505734,
+    "peak_hour": 216.75,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.00014937092534740706,
+    "daily": [
+     0.000285653535684105,
+     0.0002386983596807113,
+     0.00028632280009333044,
+     0.00039033688426570734,
+     0.00040875021659303457,
+     0.00032711715539335273,
+     0.00044153002636448946,
+     0.00048509411681152415,
+     0.0004383044779388001,
+     0.000717435470505734,
+     0.0004397064058139222,
+     0.00042598925028869417,
+     0.00040185818761528935,
+     0.0006030256845406257
+    ]
+   }
+  }
+ },
+ "oct18": {
+  "vmint": {
+   "pair": [
+    "vmin",
+    "vmint"
+   ],
+   "records": [
+    "0ec07909d262d9f496ed68f92abd7df2d0c0da7e75f6816820d4d816e5c35278",
+    "54fdfa263be608c3624da79ad46bba4bf2c6c730fb4e9c4ff015e5c760e43acc"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 190.23234220698941,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 1.2958639991094416e-08,
+     "closure": 3.7113314829578216e-07,
+     "continuity": 4.505601702591866e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 19447,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 173.648365304,
+     "violations": 0,
+     "max_residual": 1.020889880021681e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vmint",
+     "duration": 104.46271506301127,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 1.2955577574333853e-08,
+     "closure": 5.191402126654891e-07,
+     "continuity": 4.505601702591866e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 19447,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 93.00196436499999,
+     "violations": 0,
+     "max_residual": 1.0208898796812416e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 8.881784197001252e-15,
+   "largest_ec": 0.0008756639617786277,
+   "flow": {
+    "reach_flow": 1.3073167708935856e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": 0.0008756639617786277,
+    "peak_hour": 264.75,
+    "first_peak_hour": [
+     1.0,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.00023800300663286763,
+    "daily": [
+     0.00047200958942994475,
+     0.0005287099156703334,
+     0.0006553638268087525,
+     0.0004691433387051802,
+     0.0005325174461177085,
+     0.0008323564597958466,
+     0.0006787099500797922,
+     0.00034565063469926827,
+     0.0005402450588007923,
+     0.0007089465616445523,
+     0.0005467447408591397,
+     0.0008756639617786277,
+     0.0008010659021238098,
+     0.000656718373647891
+    ]
+   }
+  },
+  "vminswap": {
+   "pair": [
+    "vmin",
+    "vminswap"
+   ],
+   "records": [
+    "0ec07909d262d9f496ed68f92abd7df2d0c0da7e75f6816820d4d816e5c35278",
+    "f739eb2ad82efb2dc1e8706ece6e6d139e5550ec198e8670f9aec0a0b37967b2"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 190.23234220698941,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 1.2958639991094416e-08,
+     "closure": 3.7113314829578216e-07,
+     "continuity": 4.505601702591866e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 19447,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 173.648365304,
+     "violations": 0,
+     "max_residual": 1.020889880021681e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vminswap",
+     "duration": 121.00304079102352,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 1.2955577574333853e-08,
+     "closure": 5.191402126654891e-07,
+     "continuity": 4.505601702591866e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 19447,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 117.23442270700001,
+     "violations": 0,
+     "max_residual": 1.0208898774605245e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 1.0658141036401503e-14,
+   "largest_ec": 0.0008756639581406489,
+   "flow": {
+    "reach_flow": 1.3073167708935856e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": 0.0008756639581406489,
+    "peak_hour": 264.75,
+    "first_peak_hour": [
+     1.0,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.00023800300717093944,
+    "daily": [
+     0.00047200958761095535,
+     0.0005287099174893228,
+     0.0006553638268087525,
+     0.0004691433387051802,
+     0.0005325174461177085,
+     0.0008323564561578678,
+     0.0006787099591747392,
+     0.0003456506401562365,
+     0.0005402450588007923,
+     0.0007089465616445523,
+     0.0005467447244882351,
+     0.0008756639581406489,
+     0.0008010659021238098,
+     0.0006567183863808168
+    ]
+   }
+  }
+ },
+ "nov02": {
+  "vmint": {
+   "pair": [
+    "vmin",
+    "vmint"
+   ],
+   "records": [
+    "86750a7b6c7985ca017b69bc2b39cb9b293563cd6af9fa48590f410a9b3c39c8",
+    "115a29d7ed5bc025bc337ffec0fa262dcfb461f0556b48d1ad18d21170eb5bdc"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 191.95467332401313,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 9.48570912711603e-09,
+     "closure": 3.4319010780542643e-07,
+     "continuity": 4.476532119861245e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 19468,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 121.02589788499999,
+     "violations": 0,
+     "max_residual": 1.2531146588884998e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vmint",
+     "duration": 218.19501161196968,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 9.460203984902096e-09,
+     "closure": 4.850893196232435e-07,
+     "continuity": 4.476532119861245e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 19468,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 132.433356082,
+     "violations": 0,
+     "max_residual": 1.2531146594006498e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 8.881784197001252e-15,
+   "largest_ec": 0.001001708867988782,
+   "flow": {
+    "reach_flow": 1.3073167708935856e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": -0.001001708867988782,
+    "peak_hour": 315.0,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.0002458960820688009,
+    "daily": [
+     0.00041213203803636134,
+     0.00041063267781282775,
+     0.00043517017547856085,
+     0.00047155749598459806,
+     0.0004373665597086074,
+     0.0006272128557611722,
+     0.0003886744689225452,
+     0.0006059044408175396,
+     0.00061218459813972,
+     0.0008345502574229613,
+     0.0008850168305798434,
+     0.000722632294127834,
+     0.0008851180537021719,
+     0.001001708867988782
+    ]
+   }
+  },
+  "vminswap": {
+   "pair": [
+    "vmin",
+    "vminswap"
+   ],
+   "records": [
+    "86750a7b6c7985ca017b69bc2b39cb9b293563cd6af9fa48590f410a9b3c39c8",
+    "6d6230aa859cf54601065ea36737b396017496734ec39d44281147fbe980bfdb"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 191.95467332401313,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 9.48570912711603e-09,
+     "closure": 3.4319010780542643e-07,
+     "continuity": 4.476532119861245e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 19468,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 121.02589788499999,
+     "violations": 0,
+     "max_residual": 1.2531146588884998e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vminswap",
+     "duration": 132.56818448303966,
+     "steps": 6048,
+     "extra": 0,
+     "retries": 0,
+     "transport": 9.460169322119391e-09,
+     "closure": 4.850893196232435e-07,
+     "continuity": 4.476532119861245e-07,
+     "readonly": true,
+     "slow": 0,
+     "n": 19468,
+     "median": 3.0,
+     "peak": 6,
+     "cpu": 109.668621928,
+     "violations": 0,
+     "max_residual": 1.2531146597807982e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 1.1102230246251565e-14,
+   "largest_ec": 0.0010017088534368668,
+   "flow": {
+    "reach_flow": 1.3073167708935856e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": -0.0010017088534368668,
+    "peak_hour": 315.0,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.00024589607603674407,
+    "daily": [
+     0.00041213203985535074,
+     0.00041063268872676417,
+     0.00043517018457350787,
+     0.00047155749598459806,
+     0.0004373665688035544,
+     0.0006272128630371299,
+     0.0003886744761985028,
+     0.000605904460826423,
+     0.0006121845817688154,
+     0.0008345502392330673,
+     0.0008850167832861189,
+     0.0007226322741189506,
+     0.0008851180355122779,
+     0.0010017088534368668
+    ]
+   }
+  }
+ },
+ "nov19": {
+  "vmint": {
+   "pair": [
+    "vmin",
+    "vmint"
+   ],
+   "records": [
+    "57ce5f6e0665af2678f0287453730274674c1df7653820eed5f34e0db49588f4",
+    "2e077771ab10331597a47ec6fc334c0f22bce6ea05958cc3ce135e404a0b91f8"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 119.80724701297004,
+     "steps": 6048,
+     "extra": 2,
+     "retries": 1,
+     "transport": 8.969820278376599e-10,
+     "closure": 3.6728740729364665e-07,
+     "continuity": 4.347209791311714e-07,
+     "readonly": true,
+     "slow": 2,
+     "n": 19936,
+     "median": 3.0,
+     "peak": 10,
+     "cpu": 116.303549163,
+     "violations": 0,
+     "max_residual": 1.3220554273627848e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vmint",
+     "duration": 163.71523756702663,
+     "steps": 6048,
+     "extra": 2,
+     "retries": 1,
+     "transport": 8.529494336104164e-10,
+     "closure": 5.071352193644672e-07,
+     "continuity": 4.347209791311714e-07,
+     "readonly": true,
+     "slow": 2,
+     "n": 19936,
+     "median": 3.0,
+     "peak": 10,
+     "cpu": 158.80530546300002,
+     "violations": 0,
+     "max_residual": 1.3220554268744873e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 9.769962616701378e-15,
+   "largest_ec": 0.0005613560460915323,
+   "flow": {
+    "reach_flow": 1.0374575070373336e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": -0.0005613560460915323,
+    "peak_hour": 1.25,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.00012489779390339843,
+    "daily": [
+     0.0005613560460915323,
+     0.00035952032339992,
+     0.00041801302177191246,
+     0.0003950452519347891,
+     0.00027728807162930025,
+     0.0003897537590091815,
+     0.00029394285047601443,
+     0.00031290804963646224,
+     0.0002632555124364444,
+     0.0003067835496040061,
+     0.0002767517707980005,
+     0.0002461734520693426,
+     0.00027789463638328016,
+     0.00027131604474561755
+    ]
+   }
+  },
+  "vminswap": {
+   "pair": [
+    "vmin",
+    "vminswap"
+   ],
+   "records": [
+    "57ce5f6e0665af2678f0287453730274674c1df7653820eed5f34e0db49588f4",
+    "4fcfa2512414488bf6ff642882f320d225d7b6fd73bdaaa7bc6042449d0df1e3"
+   ],
+   "check": {
+    "ec": true,
+    "stage": true,
+    "flow": true,
+    "strict_ec": false,
+    "withdrawals": true,
+    "equation": true
+   },
+   "passes": true,
+   "status": [
+    {
+     "arm": "vmin",
+     "duration": 119.80724701297004,
+     "steps": 6048,
+     "extra": 2,
+     "retries": 1,
+     "transport": 8.969820278376599e-10,
+     "closure": 3.6728740729364665e-07,
+     "continuity": 4.347209791311714e-07,
+     "readonly": true,
+     "slow": 2,
+     "n": 19936,
+     "median": 3.0,
+     "peak": 10,
+     "cpu": 116.303549163,
+     "violations": 0,
+     "max_residual": 1.3220554273627848e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    },
+    {
+     "arm": "vminswap",
+     "duration": 220.77166990295518,
+     "steps": 6048,
+     "extra": 2,
+     "retries": 1,
+     "transport": 8.531038723626318e-10,
+     "closure": 5.071352193644672e-07,
+     "continuity": 4.347209791311714e-07,
+     "readonly": true,
+     "slow": 2,
+     "n": 19936,
+     "median": 3.0,
+     "peak": 10,
+     "cpu": 212.09322873099998,
+     "violations": 0,
+     "max_residual": 1.322055427127513e-07,
+     "forbidden": 0,
+     "west": 0,
+     "local_pass": true
+    }
+   ],
+   "changes": {
+    "steps": 0,
+    "identical": true,
+    "first_sec": null
+   },
+   "largest_stage": 8.881784197001252e-15,
+   "largest_ec": 0.0005613560460915323,
+   "flow": {
+    "reach_flow": 1.0374575070373336e-07,
+    "tp_flow": 0.0,
+    "185": 0.0,
+    "186": 0.0
+   },
+   "worst_case": {
+    "site": "SNC-agency",
+    "peak_difference": -0.0005613560460915323,
+    "peak_hour": 1.25,
+    "first_peak_hour": [
+     0.25,
+     null,
+     null,
+     null
+    ],
+    "rms": 0.00012489705111141985,
+    "daily": [
+     0.0005613560460915323,
+     0.0003595203252189094,
+     0.00041801301995292306,
+     0.0003950452373828739,
+     0.00027728806981031084,
+     0.0003897537590091815,
+     0.00029394285047601443,
+     0.00031295278949983185,
+     0.0002632356154208537,
+     0.0003067956104132463,
+     0.00027674357988871634,
+     0.0002461681788190617,
+     0.00027788883198809344,
+     0.00027131072238262277
+    ]
+   }
+  }
+ }
+}

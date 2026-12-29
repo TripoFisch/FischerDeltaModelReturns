@@ -1,0 +1,93 @@
+{
+  "id": "berms-balance-20261229",
+  "title": "Does a two-ended handoff conserve oscillating flow and dissolved mass?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The proposed exchange identities conserved two dyes and water under synthetic flow, including reversal.",
+  "question": "When a supported route gains a neutral node, does its two-sided exchange balance under reversal and discharge gradients?",
+  "method": [
+    "Test only copied island-passage geometry. For each parent, linearly interpolate its end discharges at a neutral internal coordinate, then apply the current production formula to both child cuts. Compare signed quantities at their original parent coordinates. Test steady, positive, negative, pulse, slack, phase-shifted and reversing fields, including nonzero discharge gradient. Include nearly balanced cases. Preserve a signed reference with upstream and downstream labels reversed.",
+    "Integrate changing water volume by exact finite-volume accounting. Start a conservative dissolved scalar on each side in separate tests. At the neutral join use one shared upwind flux and transfer the same mass with opposite signs. Compare a fixed spatial partition with the join represented twice but no storage at the join to an unsplit evaluation on exactly those cells. Check external storage against signed volume imported or exported. Repeat at doubled time resolution and include an intentionally missing return as a diagnostic positive control. Never infer total outflow from just one end."
+  ],
+  "measured": [
+    "Require balance residual below 10⁻⁹ relative for water and tracer, no negative storage or dissolved mass, matching child and parent exchange on all tests and nonzero failure on a deliberately missing return. A geometric candidate must still pass the separate contact tests. This tests the proposed interface identities only. No field or production claim."
+  ],
+  "results": [
+    "Seven prescribed flow cases covered both directions and 162 geometric configurations at two time steps. The largest relative balance residual was below 9.51 × 10⁻¹³.",
+    "All volumes stayed positive and dissolved masses nonnegative. Omitting a return produced a measurable failure under every nonzero case."
+  ],
+  "limitations": [
+    "Mixing, settling, residence time, interacting Bay pressure, and sediment-bound parcels require their own checks. The synthetic finite-volume equivalence test cannot certify an unmodified engine using new inputs.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "A single internal exchange shared by both child volumes balances exactly up to roundoff. The engine’s random dispersion is a separate physical question.",
+  "prediction": "No independent salt, flow or timing improvement was measured.",
+  "decision": "Keep these synthetic identities as regression controls only. The engine must also preserve dispersion.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep these synthetic identities as regression controls only. The engine must also preserve dispersion."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_berms_20261229/berms-balance-plan.md"
+    },
+    {
+      "label": "Aerial evidence from the three registration windows",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Mapped and modeled connected patches",
+      "path": "tools/validation/bay_rims_20261229/channels.json"
+    },
+    {
+      "label": "Region data",
+      "path": "regions/sf-bay-delta/bay.toml"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "methods.md",
+      "path": "tools/validation/bay_berms_20261229/methods.md"
+    },
+    {
+      "label": "port_balance.py",
+      "path": "tools/validation/bay_berms_20261229/port_balance.py"
+    },
+    {
+      "label": "balance.json",
+      "path": "tools/validation/bay_berms_20261229/balance.json"
+    },
+    {
+      "label": "tracker.json",
+      "path": "tools/validation/bay_berms_20261229/tracker.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_berms_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_berms_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_berms_20261229/checks.txt"
+    }
+  ]
+}

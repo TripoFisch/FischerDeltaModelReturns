@@ -1,0 +1,108 @@
+{
+  "id": "thermal-weeks-chinook-20261229",
+  "title": "How often do the temperature forecasts miss warm weeks on the Feather?",
+  "date": "2026-12-29",
+  "phase": "Seven-day maximum temperature",
+  "status": "completed",
+  "summary": "The selected method missed five of seven forecasts of one warm spring week below Thermalito in 2024.",
+  "question": "Can these forecasts distinguish repeated high-water temperatures within the seasons used for Chinook temperature screening?",
+  "method": [
+    "Check below the afterbay outlet for spring-run adult immigration above 68°F and non-core juvenile rearing and emigration above 64°F in May–June and adult holding above 61°F in May–July. Check Gridley July winter-run non-natal rearing above 64°F separately. Use Table A6-50 as research context. Score hits, misses, false alarms and correct negatives at leads 7–14, first timing, duration, degree excess and distinct target dates. Compare selected forecast, old hourly blend and weekly persistence."
+  ],
+  "measured": [
+    "Require improved equal-site seven-day peak-average root mean square error across both check years, no more false alarms or misses in any supported primary index, no widespread site loss and stable timing, support and uncertainty checks. No release on these previously examined dates. No comparison to an independently issued water forecast is available."
+  ],
+  "results": [
+    "At the 68°F index, the prior hourly blend missed six and last week's temperature missed all seven. They covered only one fully measured target date.",
+    "On seven 2026 comparisons at five dates both model methods caught four warm cases with no false alarms. The other index tests had no matched cool cases. Neither year had a complete spring sequence for onset timing."
+  ],
+  "limitations": [
+    "Study of previous research forecasts and new post-processing using archived air forecasts and observed histories. These dates are already studied. Use 39 launches from late May through mid-July per summer, 2023 development and 2024 then 2026 blocked checks. No 2025. Standard-time hourly days end at 08 UTC. Use antecedents only through the issue stamp. No fresh blind benchmark, live warning or inference of fish presence or survival. Station temperature can differ from actual exposure.",
+    "These are overlapping replays from already studied dates. The meter readings lack publication-time snapshots and may miss a peak between hours. The temperature indices do not directly measure a fish response."
+  ],
+  "reproduction": [
+    "Check the public evidence with python -B verify_final.py public. Use reproduce.md to replay from the earlier water archives and issued weather records."
+  ],
+  "physics": "The screen concerns measured water where the high-flow channel begins. A bank thermometer cannot establish whether a particular fish experienced that water.",
+  "prediction": "The score depends on very few target dates. A missed peak and a genuinely cooler week can look alike without complete measurements.",
+  "decision": "Do not issue a biological warning. Test missing-hour effects and retain separate scores for each life stage and season.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_weeks_20261229/chinook-plan.md"
+    },
+    {
+      "label": "Earlier hourly temperature study",
+      "path": "tools/validation/bay_spawn_exposure_20261229/README.md"
+    },
+    {
+      "label": "Earlier station and air support",
+      "path": "tools/validation/bay_spawn_exposure_20261229/receipts.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_bands.py",
+      "label": "Thresholds, duration and uncertainty"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/screens-2024.json",
+      "label": "screens-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/screens-2026.json",
+      "label": "screens-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/mt_data.py",
+      "label": "mt_data.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_weeks_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

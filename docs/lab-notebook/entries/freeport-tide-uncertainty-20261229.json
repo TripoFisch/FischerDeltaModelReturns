@@ -1,0 +1,173 @@
+{
+  "id": "freeport-tide-uncertainty-20261229",
+  "title": "What is the error range of a local tide forecast?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "An intended 80% interval covered about 79% on average, falling to 69% in one water year.",
+  "question": "Identifying the dominant cycle may hide uncertainty about the daily mean and exact reversal times.",
+  "method": [
+    "Estimate lead-specific error quantiles from earlier reconstructions with the same station, local 25-hour and astronomical controls. Leave an entire water year out. For the earlier-year causal historical check train only on prior issue windows, excluding overlapping starts. Require at least three earlier starts and separate pulse, low velocity and strong reversal periods for descriptive checks. Show interval widths, observation counts, 80% coverage and interval score for each day. No Gaussian calibration from future data."
+  ],
+  "measured": [
+    "Require 80% of a full 14 days per site and ≥90% of 21-day fit readings with no gaps longer than 12 h. Show exception counts. Score raw RMSE and bias by station and start, day 14, both weeks and the full window. Compare against persistence, a 25-hour level alone and available paired solver or issued references with exact support. Require lower mean and median, no individual weekly loss over 5% against the reference and gains in both periods before follow-up. Check 15-minute clock offsets, ±3% observation scale, and the original USGS quality flags. A gauge-output win cannot establish a change to hydraulic transport."
+  ],
+  "results": [
+    "The strictly earlier, asymmetric quarter-model limits covered about 79% across 2,323 station-days and 222,354 readings. Average interval width was 549 m³/s and average interval score 837 m³/s.",
+    "Day one had 79% coverage and 512 m³/s width. Day 14 had 78% coverage and 674 m³/s width. Water-year means ranged from about 69 to 89 percent."
+  ],
+  "limitations": [
+    "Flow in cubic metres per second. Only the separate station prediction is tested. The forecast labels here do not imply that earlier readings were publicly available at launch.",
+    "Use exact USGS instantaneous discharge 00060 and 15-minute UTC targets. New pulls exclude 2025. The 2026 historical windows overlap earlier work. Hold the 2024 sites closed until the 2026 method is rerunnable, and avoid previously protected dates. Separate archive timestamp, actual delivery, measured point flow, depth-mean predictions and filtered boundary. Label every reconstructed driver. No change to operations or to the salinity input. Preserve gauge gaps and qualifications. The 2024 and 2026 windows are development data. The two earlier windows are independent only of this method choice. Keep missing scores out of the paired denominator. Keep the station-only method separate from a model of the physical network."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Earlier errors allow strongly asymmetric fluctuations. A few prior launches do not represent the full discharge range.",
+  "prediction": "The pooled coverage overstates reliability in water year 2023. The low-range sensitivity uses measured flow excursion, not local velocity.",
+  "decision": "Keep a range by lead and site. Withhold a general claim that four in five readings will be inside it.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/freeport-tide-uncertainty-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "flow stations",
+      "path": "tools/validation/bay_reaches_20261229/flow-stations.md"
+    },
+    {
+      "label": "lunar freeze",
+      "path": "tools/validation/bay_reaches_20261229/lunar-freeze.md"
+    },
+    {
+      "label": "lunar freeze",
+      "path": "tools/validation/bay_reaches_20261229/lunar-freeze.sha256"
+    },
+    {
+      "label": "lunar",
+      "path": "tools/validation/bay_reaches_20261229/lunar.py"
+    },
+    {
+      "label": "lunar older",
+      "path": "tools/validation/bay_reaches_20261229/lunar_older.py"
+    },
+    {
+      "label": "freeport",
+      "path": "tools/validation/bay_reaches_20261229/freeport.py"
+    },
+    {
+      "label": "meter tides",
+      "path": "tools/validation/bay_reaches_20261229/meter_tides.py"
+    },
+    {
+      "label": "collect meters",
+      "path": "tools/validation/bay_reaches_20261229/collect_meters.py"
+    },
+    {
+      "label": "discharge archive 2022",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2022.json"
+    },
+    {
+      "label": "discharge archive 2023",
+      "path": "tools/validation/bay_reaches_20261229/discharge-archive-2023.json"
+    },
+    {
+      "label": "lunar 2022",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2022.json"
+    },
+    {
+      "label": "lunar 2022",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2022.csv"
+    },
+    {
+      "label": "lunar 2022 pair",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2022-pair.csv"
+    },
+    {
+      "label": "lunar 2023",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2023.json"
+    },
+    {
+      "label": "lunar 2023",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2023.csv"
+    },
+    {
+      "label": "lunar 2023 pair",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2023-pair.csv"
+    },
+    {
+      "label": "lunar 2024",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2024.json"
+    },
+    {
+      "label": "lunar 2024",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2024.csv"
+    },
+    {
+      "label": "lunar 2024 pair",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2024-pair.csv"
+    },
+    {
+      "label": "lunar 2026",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2026.json"
+    },
+    {
+      "label": "lunar 2026",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2026.csv"
+    },
+    {
+      "label": "lunar 2026 pair",
+      "path": "tools/validation/bay_reaches_20261229/lunar-2026-pair.csv"
+    },
+    {
+      "label": "uncertainty",
+      "path": "tools/validation/bay_reaches_20261229/uncertainty.py"
+    },
+    {
+      "label": "lunar coverage",
+      "path": "tools/validation/bay_reaches_20261229/lunar-coverage.csv"
+    },
+    {
+      "label": "lunar intervals astro28",
+      "path": "tools/validation/bay_reaches_20261229/lunar-intervals-astro28.csv"
+    },
+    {
+      "label": "lunar intervals clock21",
+      "path": "tools/validation/bay_reaches_20261229/lunar-intervals-clock21.csv"
+    },
+    {
+      "label": "lunar intervals mean",
+      "path": "tools/validation/bay_reaches_20261229/lunar-intervals-mean.csv"
+    },
+    {
+      "label": "lunar intervals quarter",
+      "path": "tools/validation/bay_reaches_20261229/lunar-intervals-quarter.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

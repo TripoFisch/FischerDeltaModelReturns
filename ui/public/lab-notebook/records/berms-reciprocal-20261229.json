@@ -1,0 +1,90 @@
+{
+  "id": "berms-reciprocal-20261229",
+  "title": "Do channels receive a parcel on the way back through the same mouth?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A return edge exists for every ordinary cut, but one original-grid cut returns through the wrong physical face.",
+  "question": "Does every outgoing channel handoff have a usable reciprocal Bay boundary edge on the correct bank?",
+  "method": [
+    "Freeze the earlier 2021 SFBOFS mesh after Sturgeon’s mask, coarsening and configured East Bay cut. Keep a second comparison on its connected full-resolution counterpart and the earlier boundary-preserving alternative. Use the archived compiled Delta map lines and independently checked DWR centerlines. Keep network channel IDs distinct from zero-based element numbers. Validate the source geometry against the original hash and the compiled endpoints against the authorized historical input table. No calibration, future water data, or updates to a donor are allowed.",
+    "Use the original classifier, configured mouth edges, nearest-face supplements and actual return ownership convention. Inventory every cut or junction without an assigned return edge. Preserve the edge length, midpoint distance, maximum separation, channel ID, direction, boundary and ownership. Test every channel independently. Separate near cuts on a shared face from missing contacts and check whether a geometric crossing is inside a different component.",
+    "Compare two alternatives without adding arbitrary water. First, project each line to the exact intersected boundary edge and keep only a single unrelated bank at each endpoint. Second, subdivide a shared physical edge along its length at the midpoints between neighbouring projected channel contacts. Allocate its width exactly once across the candidate exchanges. Reserve existing cuts on the same segment and show unresolved coincident contacts as unsupported. Keep the earlier control assignment and report effects on all originally labeled mouths."
+  ],
+  "measured": [
+    "Test opposite flow directions on each represented mouth using independent signed unit transfers. Each component must exchange equal and opposite amounts, both signed sums must close within 10⁻⁹ relative, and no face fraction can be assigned twice or be negative. Require no new unmatched contact and no loss of existing bidirectional representation. A useful extension must remove a missing or false route on both meshes. Keep cycle field and circulation validation separate."
+  ],
+  "results": [
+    "The original configured mouths alone represent five of 25 cuts. Existing supplements provide some return at all 25.",
+    "Channel 470 and 471 intersect a shared face. The production assignment includes channel 470 at a different face instead. On the refined shore two contacts miss their physical face."
+  ],
+  "limitations": [
+    "These are geometric and algebraic tests. They cannot reproduce a tracer return in three-dimensional flow or establish the correct discharge at a new mouth.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "A nearby edge can be across the channel or on a separate bend. Actual return location matters.",
+  "prediction": "No parcel-weighted pollutant error was inferred from contact counts.",
+  "decision": "Require the actual crossed face and its reverse direction for proposed handoffs.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Require the actual crossed face and its reverse direction for proposed handoffs."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_berms_20261229/berms-reciprocal-plan.md"
+    },
+    {
+      "label": "Aerial evidence from the three registration windows",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Mapped and modeled connected patches",
+      "path": "tools/validation/bay_rims_20261229/channels.json"
+    },
+    {
+      "label": "Region data",
+      "path": "regions/sf-bay-delta/bay.toml"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "methods.md",
+      "path": "tools/validation/bay_berms_20261229/methods.md"
+    },
+    {
+      "label": "face_stats.json",
+      "path": "tools/validation/bay_berms_20261229/face_stats.json"
+    },
+    {
+      "label": "face_routes.py",
+      "path": "tools/validation/bay_berms_20261229/face_routes.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_berms_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_berms_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_berms_20261229/checks.txt"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "delta-laboratories-junctions-20261229",
+  "title": "Where in the Delta can a tributary signal physically reach a point monitor?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A source separation large enough to matter is much easier to find toward the western marsh than at the South Delta gauges.",
+  "question": "A station along a short reach downstream of a strong bifurcation could disagree with a well-mixed mean without a net salt deficit.",
+  "method": [
+    "Use signed earlier five-minute discharge, surveyed channel length, node ordering, mapped bank and eligible meter distance from a confluence to rank support. Compare each side’s incoming salt supply during the two directions. Identify genuine through-connected junctions and separable side pockets. Never assign a left or right branch from channel ID alone. Limit any trial to sites with physical evidence."
+  ],
+  "measured": [
+    "Use only verified input units and known upstream boundaries. Check conservation and the null before comparing to independent observations. No downstream fit, no Delta claims from the analogue, no tuning a dispersion coefficient to reach a score. Require agreement on both mean and shape, with sensitivity to bed, bank, datum, density and station support. No code promotion without the full regional gates."
+  ],
+  "results": [
+    "The sign and excursion screen covered 516 station ends, with 406 contributing pair records. The exploratory filter required reachability, no adjacent pool opening and a pair active during steps carrying more than 10% of outgoing volume.",
+    "The median modeled whole-channel difference was 1,353 µS/cm near Hunter Cut and 932 near Mallard Island. At Middle River it was only 4.9 at node 121. At Bacon Island on node 93 the separate pair medians were 1.7 to 10.2."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Independent physical and field evidence. These are mechanism tests. Keep the original station geometry and issue protocol in the Bay comparison. Raw survey archives remain outside Git."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "An upstream whole-channel difference is an indicator, not the contrast at the face or an observed vertical profile.",
+  "prediction": "The screening statistic supplies no prediction score.",
+  "decision": "Take Hunter Cut into a survey and direct terminal-cell control. Do not apply a universal branching correction.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-laboratories-junctions-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "representativeness",
+      "path": "tools/validation/bay_reaches_20261229/representativeness.md"
+    },
+    {
+      "label": "admittance",
+      "path": "tools/validation/bay_reaches_20261229/admittance.py"
+    },
+    {
+      "label": "analogue",
+      "path": "tools/validation/bay_reaches_20261229/analogue.py"
+    },
+    {
+      "label": "coupled",
+      "path": "tools/validation/bay_reaches_20261229/coupled.py"
+    },
+    {
+      "label": "analogue shape",
+      "path": "tools/validation/bay_reaches_20261229/analogue-shape.csv"
+    },
+    {
+      "label": "analogue storage",
+      "path": "tools/validation/bay_reaches_20261229/analogue-storage.csv"
+    },
+    {
+      "label": "analogue points",
+      "path": "tools/validation/bay_reaches_20261229/analogue-points.csv"
+    },
+    {
+      "label": "analogue pairs",
+      "path": "tools/validation/bay_reaches_20261229/analogue-pairs.csv"
+    },
+    {
+      "label": "aug19 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/aug19-admittance-net.json"
+    },
+    {
+      "label": "sep03 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/sep03-admittance-net.json"
+    },
+    {
+      "label": "oct03 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/oct03-admittance-net.json"
+    },
+    {
+      "label": "oct18 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/oct18-admittance-net.json"
+    },
+    {
+      "label": "nov02 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/nov02-admittance-net.json"
+    },
+    {
+      "label": "nov19 admittance net",
+      "path": "tools/validation/bay_reaches_20261229/nov19-admittance-net.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

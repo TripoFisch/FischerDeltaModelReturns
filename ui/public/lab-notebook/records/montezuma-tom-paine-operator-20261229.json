@@ -1,0 +1,133 @@
+{
+  "id": "montezuma-tom-paine-operator-20261229",
+  "title": "Does the pump-platform sonde see water from the slough or its model endpoint?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Removing the terminal junction from the reported value lowered average error at Tom Paine by 21.6%. Two autumn dates got substantially worse, so keep the existing report.",
+  "results": [
+    "On five supported starts the mean root mean square conductivity error fell from 472.18 to 369.99 µS/cm when reporting the first channel cell alone. Mean absolute error fell from 415.60 to 337.77. Averaged over all 233 supported station-starts, the change would be 433.93 to 431.73. Persistence wins stayed at 96 overall and two at this site. November 19 lacked observations.",
+    "The first cell improved only three of five starts. October 18 worsened 14.1% and November 2 worsened 17.5%. Eighteen date and lead-band tests exceeded the 5% limit. Gains survived dropping the most influential observation and scaling measured conductivity by ±3%.",
+    "Using a bounded slope only on inflow gave 373.78 µS/cm. Allowing it on both directions gave 375.30. The original linear method at the platform position gave 572.82. Using the junction alone gave 633.32. None passed the displacement and transfer tests.",
+    "The first cell reduced modeled swings from 250 to 162 µS/cm on the average within-window standard deviation. A smaller error can partly reflect this suppression. The published location is inside the first half of a roughly 197 m cell."
+  ],
+  "physics": "The location blend gives substantial weight to a terminal-junction estimate in a reversing channel. A whole-cell average has different spatial support from the physical sensor and cannot stand in for finer transport.",
+  "prediction": "No additional skill credit. The comparisons alter only a single measurement rule on the same frozen trajectories. The matched archive has no DSM2 comparison at this site.",
+  "decision": "Retain the current operator. Resolve the near-end tracer scale and pressure mechanism before judging a revised point estimate.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "The largest average improvement failed autumn and individual lead-band checks. No sensor change."
+    }
+  ],
+  "question": "At the measured bank location, does finite-volume support or a conservative subcell profile outperform the legacy point blend on identical water?",
+  "method": [
+    "Reconstruct concentration from the unchanged seven-cell waterway. Test the mapped location with and without bounded, direction-aware channel gradients."
+  ],
+  "measured": [
+    "Station accuracy by date, lead and day, behavior under alternate control paths, robustness to coordinate, observation and reporting uncertainty."
+  ],
+  "limitations": [
+    "These are development periods with conditional boundary inputs. Aerial photographs do not specify mixing or sensor depth."
+  ],
+  "reproduction": [
+    "Run tp_profile.py for the original and split pairs as appropriate. Use psame and ptwin on October 3, pbase on the remaining starts, and pbranch on August 19 and November 2. Run tp_operator.py with no case arguments."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-operator-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Verified instrument support",
+      "path": "tools/validation/bay_montezuma_20261229/tp-map.md"
+    },
+    {
+      "label": "Location measurement and uncertainty",
+      "path": "tools/validation/bay_montezuma_20261229/tp-map-points.json"
+    },
+    {
+      "label": "Control experiment",
+      "path": "tools/validation/bay_montezuma_20261229/tom-paine-switch-plan.md"
+    },
+    {
+      "label": "Prior paired methodology",
+      "path": "tools/validation/bay_montezuma_20261229/gate-replay-plan.md"
+    },
+    {
+      "label": "Profile capture",
+      "path": "tools/validation/bay_montezuma_20261229/tp_profile.py"
+    },
+    {
+      "label": "Position checks",
+      "path": "tools/validation/bay_montezuma_20261229/tp-map-points.json"
+    },
+    {
+      "label": "Reporting alternatives",
+      "path": "tools/validation/bay_montezuma_20261229/tp_operator.py"
+    },
+    {
+      "label": "All masks and observation stresses",
+      "path": "tools/validation/bay_montezuma_20261229/tp-operators-detail.json"
+    },
+    {
+      "label": "Regional and hold comparisons",
+      "path": "tools/validation/bay_montezuma_20261229/tp-operators-summary.json"
+    },
+    {
+      "label": "aug19 pbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-pbase-trace.json"
+    },
+    {
+      "label": "aug19 pbranch trace",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-pbranch-trace.json"
+    },
+    {
+      "label": "sep03 pbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-pbase-trace.json"
+    },
+    {
+      "label": "oct03 psame trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-psame-trace.json"
+    },
+    {
+      "label": "oct03 ptwin trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-ptwin-trace.json"
+    },
+    {
+      "label": "oct18 pbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-pbase-trace.json"
+    },
+    {
+      "label": "nov02 pbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-pbase-trace.json"
+    },
+    {
+      "label": "nov02 pbranch trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-pbranch-trace.json"
+    },
+    {
+      "label": "nov19 pbase trace",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-pbase-trace.json"
+    }
+  ]
+}

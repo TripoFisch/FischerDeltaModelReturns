@@ -1,0 +1,148 @@
+{
+  "id": "pool-autumn-temperature-20261229",
+  "title": "Do two travel paths improve temperature in the cold season?",
+  "date": "2026-12-29",
+  "phase": "Cool-season water quality",
+  "status": "completed",
+  "summary": "The two-path method cut 12-hour temperature error by 17% and 11% on new periods. It did not pass every short-lead check.",
+  "question": "On independent autumn dates does the earlier two-path model improve the first twelve hours at WQ4?",
+  "method": [
+    "Freeze the seven- and 15.8-hour bulk arrivals, linear transition at leads three to eight, 48-hour history and all prior controls. Compare to earlier direct shear transport, individual paths, matched controls and clock checks, including day 14 and disjoint starts."
+  ],
+  "measured": [
+    "Freeze the two-path temperature and upstream oxygen pulse from the earlier study. At each site and period evaluate against holding, repeating the previous daily mean and repeating the cycle. Require lower RMSE and MAE than each at hours 1–6 and 7–12 for both years, including a withheld hour and the alternate clock. For an operational result also require lower daily and day-14 error, full support, enough positive and negative events and no extra missed or false calls. Missing data and failures must remain visible. Exploratory alternatives do not replace failed tests."
+  ],
+  "results": [
+    "In the two autumn windows errors fell from 0.374 to 0.309 and 0.217 to 0.192°C against holding. The previous daily mean scored 0.351 and 0.235. The direct shear rule scored 0.375 and 0.327.",
+    "In 2026 the first six hours raised mean absolute error from 0.093 to 0.100°C. At 20 UTC starts that year, 12-hour root error rose from 0.233 to 0.242°C. Day 14 effectively matched the previous daily mean in both periods."
+  ],
+  "limitations": [
+    "At WQ4 and WQ5 on the Feather River request only CDEC temperature sensor 25 and oxygen sensor 61. Frozen transfer on October 23 to December 23, 2024 and 2026, using 44 daily starts per year from October 26 at 08 UTC. Require earlier 48 hourly pairs. Use 336 future hours. The measured clock is a cutoff, with unknown publication and revision times. Exclude 2025. Do not pool the earlier unsupported 2021/23 comparison or use a substitute site.",
+    "Only four disjoint starts per autumn and two with eligible day 14 bands. The 2024 and 2026 samples are short historical replays. No independently issued counterpart was identified at the measurement site."
+  ],
+  "reproduction": [
+    "Follow reproduce.md with the pinned artifacts and native extension. Run python -B verify_final.py public to check the public files and all six CDEC windows plus two CSV response receipts."
+  ],
+  "physics": "A slower contribution appears useful. The actual active layer, withdrawal and separate velocities remain unmeasured.",
+  "prediction": "A strong temperature candidate over twelve hours falls short for the earliest hours and offers no convincing long-range advantage.",
+  "decision": "Keep the frozen two-path method as a research control. No operational promotion.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_pool_autumn_20261229/temperature-plan.md"
+    },
+    {
+      "label": "Original arrival measurements",
+      "path": "tools/validation/bay_pool_waves_20261229/arrival.json"
+    },
+    {
+      "label": "Two-path development",
+      "path": "tools/validation/bay_pool_waves_20261229/methods.md"
+    },
+    {
+      "label": "Temperature forecast",
+      "path": "tools/validation/bay_pool_waves_20261229/pw_shift.py"
+    },
+    {
+      "label": "Oxygen forecast",
+      "path": "tools/validation/bay_pool_waves_20261229/pw_models.py"
+    },
+    {
+      "label": "Native dispersion",
+      "path": "crates/fdmr-math/src/dispersion.rs"
+    },
+    {
+      "label": "Pool map",
+      "path": "tools/validation/bay_feather_oxygen_20261229/geometry.md"
+    },
+    {
+      "label": "Earlier transfer without observations",
+      "path": "tools/validation/bay_pool_transfer_20261229/README.md"
+    },
+    {
+      "label": "Forecast and interval routines",
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_history.py"
+    },
+    {
+      "label": "Measured score rules",
+      "path": "tools/validation/bay_pool_transfer_20261229/pt_eval.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/replay-2024.json",
+      "label": "replay-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/replay-2026.json",
+      "label": "replay-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/queries.json",
+      "label": "queries.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/support-2024.json",
+      "label": "2024 coverage"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/support-2026.json",
+      "label": "2026 coverage"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/pa_source.py",
+      "label": "Instrument support and timing"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/pa_eval.py",
+      "label": "Forecast evaluation"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/pa_lock.py",
+      "label": "pa_lock.py"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/test.json",
+      "label": "test.json"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_pool_autumn_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+ "files": {
+  "design.md": "cd0d480be9f4fa48337accf123be98a96da1a91920fbb5aef41b8b9575b535ab",
+  "fw_score.py": "8744698bc85ffa4fbca5d1af968ab5efd003cdd6aab8e35299912117871881a3",
+  "fw_source.py": "ed9e6ef11bbff596ff1f5a7bb11c258131f97b1b2e6c199f87f3700ee620b112",
+  "fw_wave.py": "d6d2a9cdb78dc4268c570c274a6a4e60d23700cd633acd246ab03f9e9e8e5329",
+  "synthetic.json": "4773da0e976e5960fb19bbe0d2b98027158b857b13515a893346f672d2d2897d"
+ },
+ "host_plans": {
+  "inventory-plan.md": "c89752f8a1eee8119b1d1439a7c59b9e44405f8ecaad944e8cb3805aef4e6da9",
+  "long-plan.md": "6b4bb812231777a5e321747cca27a511ef1e3c536ffa88811597abbeee232be8",
+  "motion-plan.md": "d76dacb216375cf993df619a58801df8584c120fbc51bdb2a6d11a251b99085d",
+  "short-plan.md": "801d1e73281803b64a683ff548b5582743c39d627ce1d2701c1db9406750cb27",
+  "signals-plan.md": "e68b79c319de50ee345ce40148732cc627f0db95dcd0e1de689979e54d1132c4",
+  "waves-plan.md": "3c27e2e8ecd3cd466d86fbc8079479109f56e14671a05ff49213b28071b28313"
+ },
+ "queries": {
+  "winter-2022-0-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2022-01-04&End=2022-01-25",
+  "winter-2022-0-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2022-01-04&End=2022-01-25",
+  "winter-2022-21-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2022-01-25&End=2022-02-15",
+  "winter-2022-21-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2022-01-25&End=2022-02-15",
+  "winter-2022-42-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2022-02-15&End=2022-03-08",
+  "winter-2022-42-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2022-02-15&End=2022-03-08",
+  "winter-2023-0-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2023-01-04&End=2023-01-25",
+  "winter-2023-0-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2023-01-04&End=2023-01-25",
+  "winter-2023-21-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2023-01-25&End=2023-02-15",
+  "winter-2023-21-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2023-01-25&End=2023-02-15",
+  "winter-2023-42-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2023-02-15&End=2023-03-08",
+  "winter-2023-42-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2023-02-15&End=2023-03-08",
+  "winter-2024-0-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2024-01-04&End=2024-01-25",
+  "winter-2024-0-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2024-01-04&End=2024-01-25",
+  "winter-2024-21-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2024-01-25&End=2024-02-15",
+  "winter-2024-21-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2024-01-25&End=2024-02-15",
+  "winter-2024-42-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2024-02-15&End=2024-03-07",
+  "winter-2024-42-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2024-02-15&End=2024-03-07",
+  "summer-2022-0-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2022-05-12&End=2022-06-02",
+  "summer-2022-0-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2022-05-12&End=2022-06-02",
+  "summer-2022-21-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2022-06-02&End=2022-06-23",
+  "summer-2022-21-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2022-06-02&End=2022-06-23",
+  "summer-2022-42-h": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=THA%2CTFB%2CTAB&SensorNums=85%2C20%2C272&dur_code=H&Start=2022-06-23&End=2022-07-14",
+  "summer-2022-42-e": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=ORF%2CGRL&SensorNums=20%2C1&dur_code=E&Start=2022-06-23&End=2022-07-14"
+ },
+ "dependencies": {
+  "python/fdmr_adapters/cnrfc.py": "d9449828747bb02984973d2902a5586b07009d6253f7f0a272f575000da37509",
+  "regions/sf-bay-delta/feather.json": "3fb76b2ba9cbe0938e9e1db653fa84413e54e12f656dfdefd093e71e3412e569",
+  "tools/validation/bay_feather_ledger_20261229/evaluated.json": "b696d8c6e1a63f63411a7eab7359c8b9562949042cc5fa9a1fdb6a1d2ef583cd",
+  "tools/validation/bay_feather_ledger_20261229/gl_assess.py": "2789fdf06e4ee258a6ae8dc33f47959cff92f2abfc10ac743048aae1503946c1",
+  "tools/validation/bay_feather_ledger_20261229/gl_extra.py": "513c876e940f795278d14d0e5ca1c54f5a88efe8d7c49dbfd04b0c672eb4f721",
+  "tools/validation/bay_feather_ledger_20261229/gl_fix.py": "f0830e45f437660c198d4d507528a9b05b5b77681216b8b3e59f3c2fe8a7c71d",
+  "tools/validation/bay_feather_ledger_20261229/gl_flags.py": "8cd1a6ba5b150e3ef1e5c51783f4132ddb4c199878faa95fd0d09afc5ce57d06",
+  "tools/validation/bay_feather_ledger_20261229/gl_forecast.py": "b0e80baf8648b249b9ae68a9486a6ea3bc9e626e87a0cd15480cda8532bed036",
+  "tools/validation/bay_feather_ledger_20261229/gl_heat.py": "feba128459e7a72624f4d85a74bdb926d2d32474a808847db3790d64ffa00432",
+  "tools/validation/bay_feather_ledger_20261229/gl_ledger.py": "75629b665c1ec629c8697e82a48ab27c9413af5e2e312e39d0c14ecc5bc51427",
+  "tools/validation/bay_feather_ledger_20261229/gl_lineage.py": "93ec254e395ea75a1a226aa60b8f609351c5bb9bb2b996e50352488a9066cb89",
+  "tools/validation/bay_feather_ledger_20261229/gl_motion.py": "e39649c4d8d003f0c1bd7c67084161d29fdb9d93b3c2d7d6a75d4d8ec3392b63",
+  "tools/validation/bay_feather_ledger_20261229/gl_seal.py": "53b57d28b1774c15607d321d86db38657b2437b563b0373ab0434ae4b7eebfd3",
+  "tools/validation/bay_feather_ledger_20261229/gl_source.py": "411e82b2139125605a137d5b8626f4c683c7208592831853e02f63b878158f23",
+  "tools/validation/bay_feather_ledger_20261229/gl_stage.py": "69c3336d646b762a9c53668db3ba69a888622583a75d9ac04db2d16c955a9381",
+  "tools/validation/bay_feather_ledger_20261229/gl_uncert.py": "8208c707eb1ebf32799d182780571632b8bf737f51587aaf3ad4cc18aa117891",
+  "tools/validation/bay_feather_outlets_20261229/identity.json": "1f86d32987507c634c56e4d069f556987aafbc935f7d0acc81238b19229d911f",
+  "tools/validation/bay_feather_outlets_20261229/of_fetch.py": "93981c000cae07066010ba2dd4d4125fbd237299efcaf4d08829a322864d0b87",
+  "tools/validation/bay_gridley_boundary_20261229/gridley_data.py": "135e1ec1e17bdca912588e3f2385ad298a96aa9304ed422b35046546fd03d494",
+  "tools/validation/bay_gridley_boundary_20261229/gridley_history.py": "9971f8a22a34cf73771ab5564bfc4ae6f4d327b9922f4ba92de520e660eb5828",
+  "tools/validation/bay_gridley_boundary_20261229/gridley_issued.py": "949a63b4b0e275a00d2883c10f99d6845aa75baf6f3403d59f793830a9c0bce0",
+  "tools/validation/bay_gridley_boundary_20261229/gridley_metrics.py": "7a01d850483d409a73f67719ae8d1def1af5efbfb89e5733492b5b64cf4d0f8a",
+  "tools/validation/bay_gridley_boundary_20261229/gridley_packet.py": "21966fa7a43d476d0e5c98fdf4c531bb6d32f978c648342ada222c66ff34c1f5",
+  "tools/validation/bay_gridley_boundary_20261229/gridley_release.py": "633701a098365a58e4ea76af1b144e90b072e196ac86c9bdbc9142762b8b7ae0",
+  "tools/validation/bay_gridley_boundary_20261229/gridley_sources.py": "f61206a1517c3b8da64d8308688286bf1509c7599e2a11e6331bc14c68d2e221",
+  "tools/validation/bay_gridley_boundary_20261229/gridley_wave.py": "e03d488777def3f161f340f64733328847de6ec2f0c3c911c145b041a44b9d1e",
+  "tools/validation/river_budget/inputs/tributary_measurements.json": "d5550b2cf31d2b8fb27058d2c551210edfc724e90aa34cfa7c68c1b89320d19d"
+ },
+ "stations": {
+  "station-tfb": {
+   "receipt": {
+    "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=TFB",
+    "retrieved": "2026-12-29T08:05:21.400335+00:00",
+    "status": 200,
+    "modified": null,
+    "bytes": 73440,
+    "sha256": "7b603bbda06960e81b8ea3d6e8704f8fd54ae69b610c861559dad23f07380f91"
+   },
+   "row": [
+    "FLOW, RIVER DISCHARGE , CFS",
+    "20",
+    "( hourly )",
+    "( FLOW )",
+    "DATA XCHG-DWR O&M",
+    "08/27/2021 to present"
+   ]
+  },
+  "station-tab": {
+   "receipt": {
+    "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=TAB",
+    "retrieved": "2026-12-29T08:05:25.851180+00:00",
+    "status": 200,
+    "modified": null,
+    "bytes": 75139,
+    "sha256": "82b53d37f6fd8f1d0d17cc76f9c03df34b47ddb1b6bed6f6a05ac6baaf3c5654"
+   },
+   "row": [
+    "OUTFLOW, VOLUME , AF",
+    "272",
+    "( hourly )",
+    "( OUTFLWV )",
+    "DATA XCHG-DWR O&M",
+    "08/27/2021 to present"
+   ]
+  },
+  "station-orf": {
+   "receipt": {
+    "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=ORF",
+    "retrieved": "2026-12-29T08:05:22.539452+00:00",
+    "status": 200,
+    "modified": null,
+    "bytes": 74052,
+    "sha256": "75a5b8e5c2cdc62f2052e2551119157b743ef127a779829dddd37acfa29cdd00"
+   },
+   "row": [
+    "FLOW, RIVER DISCHARGE , CFS",
+    "20",
+    "( event )",
+    "( FLOW )",
+    "DATA XCHG-DWR O&M",
+    "12/26/2019 to present"
+   ]
+  }
+ }
+}

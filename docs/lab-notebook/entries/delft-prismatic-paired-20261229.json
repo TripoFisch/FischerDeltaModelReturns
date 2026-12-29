@@ -1,0 +1,541 @@
+{
+  "id": "delft-prismatic-paired-20261229",
+  "title": "Can simultaneous exchange and layering preserve both extrema?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A moving exterior with separate vertical returns improved the tidal excursion at the cost of salt penetration.",
+  "question": "An offshore plume is shallow at high discharge. The denser layers may receive water from further below the surface during flood.",
+  "method": [
+    "Generalize a multi-compartment exterior to let surface outflow and bottom inflow replenish their own water by conservative cumulative vertical flux. Keep layer volumes fixed and redistribute only along the depth of the outlet. Test unstratified vertical supply versus a constant external saline return split. Compare all settings at 500 m, refining a new result on the 250 m controls and requiring survival and intrusion to be reported separately."
+  ],
+  "measured": [
+    "Independent physics check on a controlled laboratory experiment. Keep the reported geometry, forcing, detection conventions and measured support. Require stable mass and nonnegative state where the solver evolves water. Compare the initial settings before all adaptations. Preserve negative evidence. Do not transfer laboratory coefficients to the estuary or count laboratory observations as Bay field wins. No empirical fit on an evaluated case."
+  ],
+  "results": [
+    "For four compartments and one turnover, the uniform remote profile gave 10.97 km maximum error and 1.59 km swing error. The bottom-supplied alternative gave 6.51 and 1.87 km. Following the original layer flows gave 4.17 and 2.08 km.",
+    "With 16 compartments the three maximum errors were 11.81, 7.29 and 6.06 km. The forced layer profiles are limiting boundary assumptions."
+  ],
+  "limitations": [
+    "Laboratory and idealized field reconstructions, not forecast leads. All reported reach distances use full-scale units. Initial screening includes results at the cycle limit and identifies the separate settled counts.",
+    "Kyoto reported approximate late half-lives of 460 and 350 tides. The six Delft salinity series and earlier steady box tests are known. Use these for mechanism development. Preserve field and Bay controls and separate the channel and exterior inventories."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Internal vertical compensation preserves each box volume while permitting different incoming and outgoing pathways.",
+  "prediction": "No imposed outer profile improves the important reach and timing metrics together.",
+  "decision": "Do not select an outer profile without near-mouth profiles and forcing.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delft-prismatic-paired-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "tidal mechanisms",
+      "path": "tools/validation/bay_reaches_20261229/tidal-mechanisms.md"
+    },
+    {
+      "label": "existing checks",
+      "path": "tools/validation/bay_reaches_20261229/existing_checks.py"
+    },
+    {
+      "label": "delft diagnostics",
+      "path": "tools/validation/bay_reaches_20261229/delft-diagnostics.csv"
+    },
+    {
+      "label": "field diagnostics",
+      "path": "tools/validation/bay_reaches_20261229/field-diagnostics.csv"
+    },
+    {
+      "label": "Delft source, scaling and method",
+      "path": "tools/validation/bay_reaches_20261229/delft-study.md"
+    },
+    {
+      "label": "Measured cases and hydraulic reference",
+      "path": "tools/validation/bay_reaches_20261229/rigter.py"
+    },
+    {
+      "label": "Experimental settings",
+      "path": "tools/validation/bay_reaches_20261229/rigter-settings.csv"
+    },
+    {
+      "label": "Harmonic wave and flood distances",
+      "path": "tools/validation/bay_reaches_20261229/rigter-wave.csv"
+    },
+    {
+      "label": "Methods and scope",
+      "path": "tools/validation/bay_reaches_20261229/delft-flow.md"
+    },
+    {
+      "label": "Implicit controls and wave comparison",
+      "path": "tools/validation/bay_reaches_20261229/rigter_depth.py"
+    },
+    {
+      "label": "Hydraulic integrator",
+      "path": "tools/validation/bay_reaches_20261229/rigter.cpp.txt"
+    },
+    {
+      "label": "Flow · 500",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth500.csv"
+    },
+    {
+      "label": "Flow · 250",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth250.csv"
+    },
+    {
+      "label": "Flow · 125",
+      "path": "tools/validation/bay_reaches_20261229/rigter-depth125.csv"
+    },
+    {
+      "label": "outer",
+      "path": "tools/validation/bay_reaches_20261229/outer.cpp.txt"
+    },
+    {
+      "label": "outer",
+      "path": "tools/validation/bay_reaches_20261229/outer.py"
+    },
+    {
+      "label": "momentum",
+      "path": "tools/validation/bay_reaches_20261229/momentum.cpp.txt"
+    },
+    {
+      "label": "momentum",
+      "path": "tools/validation/bay_reaches_20261229/momentum.py"
+    },
+    {
+      "label": "outer ALL 500 0 1 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-0-age.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-0-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-0-section.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-100-age.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-100-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-100-section.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 25 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-25-age.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 25 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-25-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 25 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-25-section.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 400 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-400-age.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 400 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-400-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 0 1 400 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-0-1-400-section.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-0-age.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-0-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-0-section.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-100-age.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-100-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-100-section.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 25 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-25-age.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 25 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-25-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 25 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-25-section.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 400 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-400-age.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 400 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-400-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 1 1 400 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-1-400-section.csv"
+    },
+    {
+      "label": "outer ALL 500 1 16 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-16-0-age.csv"
+    },
+    {
+      "label": "outer ALL 500 1 16 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-16-0-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 1 16 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-16-0-section.csv"
+    },
+    {
+      "label": "outer ALL 500 1 16 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-16-100-age.csv"
+    },
+    {
+      "label": "outer ALL 500 1 16 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-16-100-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 1 16 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-16-100-section.csv"
+    },
+    {
+      "label": "outer ALL 500 1 4 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-4-0-age.csv"
+    },
+    {
+      "label": "outer ALL 500 1 4 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-4-0-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 1 4 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-4-0-section.csv"
+    },
+    {
+      "label": "outer ALL 500 1 4 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-4-100-age.csv"
+    },
+    {
+      "label": "outer ALL 500 1 4 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-4-100-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 1 4 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-1-4-100-section.csv"
+    },
+    {
+      "label": "outer ALL 500 2 16 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-16-0-age.csv"
+    },
+    {
+      "label": "outer ALL 500 2 16 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-16-0-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 2 16 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-16-0-section.csv"
+    },
+    {
+      "label": "outer ALL 500 2 16 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-16-100-age.csv"
+    },
+    {
+      "label": "outer ALL 500 2 16 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-16-100-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 2 16 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-16-100-section.csv"
+    },
+    {
+      "label": "outer ALL 500 2 4 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-4-0-age.csv"
+    },
+    {
+      "label": "outer ALL 500 2 4 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-4-0-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 2 4 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-4-0-section.csv"
+    },
+    {
+      "label": "outer ALL 500 2 4 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-4-100-age.csv"
+    },
+    {
+      "label": "outer ALL 500 2 4 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-4-100-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 2 4 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-2-4-100-section.csv"
+    },
+    {
+      "label": "outer ALL 500 3 16 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-16-0-age.csv"
+    },
+    {
+      "label": "outer ALL 500 3 16 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-16-0-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 3 16 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-16-0-section.csv"
+    },
+    {
+      "label": "outer ALL 500 3 16 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-16-100-age.csv"
+    },
+    {
+      "label": "outer ALL 500 3 16 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-16-100-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 3 16 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-16-100-section.csv"
+    },
+    {
+      "label": "outer ALL 500 3 4 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-4-0-age.csv"
+    },
+    {
+      "label": "outer ALL 500 3 4 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-4-0-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 3 4 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-4-0-section.csv"
+    },
+    {
+      "label": "outer ALL 500 3 4 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-4-100-age.csv"
+    },
+    {
+      "label": "outer ALL 500 3 4 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-4-100-scores.csv"
+    },
+    {
+      "label": "outer ALL 500 3 4 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-ALL-500-3-4-100-section.csv"
+    },
+    {
+      "label": "outer check 250 0 1 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-0-1-100-age.csv"
+    },
+    {
+      "label": "outer check 250 0 1 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-0-1-100-scores.csv"
+    },
+    {
+      "label": "outer check 250 0 1 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-0-1-100-section.csv"
+    },
+    {
+      "label": "outer check 250 1 1 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-1-100-age.csv"
+    },
+    {
+      "label": "outer check 250 1 1 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-1-100-scores.csv"
+    },
+    {
+      "label": "outer check 250 1 1 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-1-100-section.csv"
+    },
+    {
+      "label": "outer check 250 1 16 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-16-0-age.csv"
+    },
+    {
+      "label": "outer check 250 1 16 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-16-0-scores.csv"
+    },
+    {
+      "label": "outer check 250 1 16 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-16-0-section.csv"
+    },
+    {
+      "label": "outer check 250 1 16 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-16-100-age.csv"
+    },
+    {
+      "label": "outer check 250 1 16 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-16-100-scores.csv"
+    },
+    {
+      "label": "outer check 250 1 16 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-16-100-section.csv"
+    },
+    {
+      "label": "outer check 250 1 4 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-4-0-age.csv"
+    },
+    {
+      "label": "outer check 250 1 4 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-4-0-scores.csv"
+    },
+    {
+      "label": "outer check 250 1 4 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-4-0-section.csv"
+    },
+    {
+      "label": "outer check 250 1 4 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-4-100-age.csv"
+    },
+    {
+      "label": "outer check 250 1 4 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-4-100-scores.csv"
+    },
+    {
+      "label": "outer check 250 1 4 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-1-4-100-section.csv"
+    },
+    {
+      "label": "outer check 250 2 16 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-16-0-age.csv"
+    },
+    {
+      "label": "outer check 250 2 16 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-16-0-scores.csv"
+    },
+    {
+      "label": "outer check 250 2 16 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-16-0-section.csv"
+    },
+    {
+      "label": "outer check 250 2 16 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-16-100-age.csv"
+    },
+    {
+      "label": "outer check 250 2 16 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-16-100-scores.csv"
+    },
+    {
+      "label": "outer check 250 2 16 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-16-100-section.csv"
+    },
+    {
+      "label": "outer check 250 2 4 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-4-0-age.csv"
+    },
+    {
+      "label": "outer check 250 2 4 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-4-0-scores.csv"
+    },
+    {
+      "label": "outer check 250 2 4 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-4-0-section.csv"
+    },
+    {
+      "label": "outer check 250 2 4 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-4-100-age.csv"
+    },
+    {
+      "label": "outer check 250 2 4 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-4-100-scores.csv"
+    },
+    {
+      "label": "outer check 250 2 4 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-2-4-100-section.csv"
+    },
+    {
+      "label": "outer check 250 3 16 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-16-0-age.csv"
+    },
+    {
+      "label": "outer check 250 3 16 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-16-0-scores.csv"
+    },
+    {
+      "label": "outer check 250 3 16 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-16-0-section.csv"
+    },
+    {
+      "label": "outer check 250 3 16 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-16-100-age.csv"
+    },
+    {
+      "label": "outer check 250 3 16 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-16-100-scores.csv"
+    },
+    {
+      "label": "outer check 250 3 16 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-16-100-section.csv"
+    },
+    {
+      "label": "outer check 250 3 4 0 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-4-0-age.csv"
+    },
+    {
+      "label": "outer check 250 3 4 0 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-4-0-scores.csv"
+    },
+    {
+      "label": "outer check 250 3 4 0 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-4-0-section.csv"
+    },
+    {
+      "label": "outer check 250 3 4 100 age",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-4-100-age.csv"
+    },
+    {
+      "label": "outer check 250 3 4 100 scores",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-4-100-scores.csv"
+    },
+    {
+      "label": "outer check 250 3 4 100 section",
+      "path": "tools/validation/bay_reaches_20261229/outer-check-250-3-4-100-section.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

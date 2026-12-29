@@ -1,0 +1,121 @@
+{
+ "case": "aug19",
+ "arm": "gcpair",
+ "storage": true,
+ "grid": "902c789d2fa05b362c7b5a83df7e4403922618f2ed1bea24240fbf8bf9106a45",
+ "cover": null,
+ "locations": {
+  "HUN": [
+   528,
+   1220.0
+  ],
+  "BDL": [
+   517,
+   7876.0
+  ]
+ },
+ "prescribed_equal": true,
+ "island": {
+  "initial_m3": 3336015.0631713867,
+  "max_m3": 3468973.3298950195,
+  "min_m3": 458958.8285624981,
+  "cumulative_abs_m3": 11.132280588150024,
+  "net_remainder_m3": -0.07394933700561523,
+  "gross_m3": 166541747.53335118,
+  "gross_fraction": 6.684378393423971e-08,
+  "fill_m3": [
+   10401595.632055163,
+   12751853.46196425,
+   20347784.768649936,
+   18383080.878908157,
+   20096068.61995554
+  ],
+  "drain_m3": [
+   11040234.52549696,
+   8025883.840529323,
+   20059815.801836967,
+   21503031.226772785,
+   23932398.777182102
+  ],
+  "ever_wet": 796
+ },
+ "transfer": {
+  "common_mass": 8514067362491.141,
+  "river_mass": 163943531.25,
+  "ground_mass": 1609118544.9211524,
+  "mass_start": 8515840424567.3125,
+  "unaccounted": 0.0007226467132568359,
+  "quantity": "EC * water volume",
+  "units": "uS/cm*m3",
+  "interval": {
+   "begin_record": 0,
+   "end_record": 0,
+   "begin_time": 1786521600,
+   "end_time": 1786521600,
+   "time_units": "unix_seconds_utc",
+   "record_zero_time": 1786521600,
+   "step_s": 300.0,
+   "flux_interval": "(begin,end]"
+  }
+ },
+ "minimum_island_ec": 0.0,
+ "monitor_sha256": "c5f015bf542d449504d64041704f0a0f87f9b51cf11f7251e9137b44dd8fe088",
+ "gross_to_marsh_m3": 73096575.77646486,
+ "gross_to_river_m3": 28768347.178280354,
+ "elapsed_s": 341.36059594497783,
+ "calculation": "bend + five entrances",
+ "profile": "bank45",
+ "changes": {
+  "511": [
+   0.02,
+   0.020673416883160812
+  ],
+  "512": [
+   0.02,
+   0.022429244092260686
+  ],
+  "513": [
+   0.02,
+   0.023184005220156102
+  ],
+  "515": [
+   0.02,
+   0.02052803593458552
+  ],
+  "516": [
+   0.02,
+   0.02554537853499711
+  ],
+  "517": [
+   0.02,
+   0.024178855662136584
+  ],
+  "522": [
+   0.02,
+   0.021425725777134592
+  ]
+ },
+ "parameters": "abd0125fdc5239fc10fbd54a854bda35e714bf838efbdfc09c92c70200a282fd",
+ "response": {
+  "receiver": "barct",
+  "donor": null,
+  "warm": false,
+  "transfer": 8.485911868100246e-17,
+  "continuity": 4.822897512970787e-07,
+  "remainder": 1.6747666331300538e-08,
+  "minimum": 0.0,
+  "log": "3a770230706994dacad7de56f20378444dc96c80727ffff4722c251840ac6f7a",
+  "requested": "d32ac035e2fb999d045e0c677eb6de3ef5143b22f7aa63d2f040354d5dc25011",
+  "delivered": "d32ac035e2fb999d045e0c677eb6de3ef5143b22f7aa63d2f040354d5dc25011",
+  "time": "ad4cbb6c793949d108a5ac3c7686dfe13bbd3f02d439b56b279156e187df021c",
+  "static_and_other": "d649e0d590a307148a2dc1c5015a9b3a0628e2f0427bf1eaf35181e4270cd947",
+  "launch": 1787126400,
+  "first": 1786521900,
+  "n": 6048,
+  "ec_exact": 1344,
+  "ec_max": 0.0,
+  "water_exact": 4032,
+  "post_vs_requested": 0,
+  "post_vs_delivered": 0
+ }
+}

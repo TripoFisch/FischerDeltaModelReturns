@@ -1,0 +1,98 @@
+{
+  "id": "berms-hydrometry-20261229",
+  "title": "How much of the old flap-gate discharge curve can we recover?",
+  "date": "2026-12-29",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The A3W plot supports 27 paired discharge readings at surveyed water-level differences.",
+  "question": "Can the observed gate response be separated from the fitted curve well enough for a conditional discharge comparison?",
+  "method": [
+    "Use only the 10 May 2005 upstream acoustic Doppler measurements and hydraulic heads for Alviso pond A3W reported by the USGS. These are discharge conditional on observed head, not issued forecasts. The survey describes a 48 inch horizontal pipe, a flap gate, nearly full inflow and a loss change near 0.63 ft. The original control unit is one pipe. Do not compare three operating gates with a one-gate figure. The number of gates, calibration sensor, units, measurement scatter, failed readings and data gaps all stay explicit. No data after the documented equipment break can be assigned to the earlier clock without a time label.",
+    "Read the source directly. Prefer numeric observations or original vector marker centroids. Otherwise use two render scales, keep the source frame and axis labels explicit, and flag touching marks. Identify plot bounds from axis ticks. Record a calibration residual in both units, symbol radius and all ambiguity. Compute a separate check against the same report’s fitted equation or digitized fitted line. Include submerged and partially full caveats. Require visible corroboration of style and placement. Preserve historical operating context and the source dates."
+  ],
+  "measured": [
+    "Require units, axes, per-pipe interpretation, scale linearity and measured symbols to be independently readable. Require at least six unambiguous points and three distinct head levels to score the full response. Each subrange needs three measured points to support separate errors. Exclude ambiguous and clipped markers from primary scores and retain exclusion details. Reject an unknown measurement basis."
+  ],
+  "results": [
+    "The recovered diamonds represent one pipe after division of total discharge by three. There are 26 distinct heads, with 9 readings below 0.63 ft and 18 at greater heads.",
+    "The reproduced agency prediction at the diamond positions differed from its own plotted squares by at most 0.033 ft³/s. This checks the plotted coordinates only.",
+    "The measurement gap and original clock remain explicit. The plot does not identify time for each event."
+  ],
+  "limitations": [
+    "This is a measurement-conditional structure test. The survey was used to calibrate PONDCALC and informs these choices. It cannot be an independent field validation or determine how many gates are open today.",
+    "A physical model test cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Measure pond head relative to the trash rack. The nearby open slough can have a different stage. The figure does not supply dispersion around the measured total or the share of each individual gate.",
+  "prediction": "A marker stress test cannot determine the uncertainty in a real field velocity survey.",
+  "decision": "Keep the recovered pairs for conditional testing of one pipe. Do not infer a continuous record or a new stage rating.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the recovered pairs for conditional testing of one pipe. Do not infer a continuous record or a new stage rating."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_berms_20261229/berms-hydrometry-plan.md"
+    },
+    {
+      "label": "Aerial evidence from the three registration windows",
+      "path": "tools/validation/bay_rims_20261229/air.md"
+    },
+    {
+      "label": "Mapped and modeled connected patches",
+      "path": "tools/validation/bay_rims_20261229/channels.json"
+    },
+    {
+      "label": "Region data",
+      "path": "regions/sf-bay-delta/bay.toml"
+    },
+    {
+      "label": "Sturgeon pipe and weir law",
+      "path": "crates/fdmr-math/src/saint_venant/gate.rs"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "gates.md",
+      "path": "tools/validation/bay_berms_20261229/gates.md"
+    },
+    {
+      "label": "markers.json",
+      "path": "tools/validation/bay_berms_20261229/markers.json"
+    },
+    {
+      "label": "read_gate_plot.py",
+      "path": "tools/validation/bay_berms_20261229/read_gate_plot.py"
+    },
+    {
+      "label": "receipt-survey.json",
+      "path": "tools/validation/bay_berms_20261229/receipt-survey.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_berms_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_berms_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_berms_20261229/checks.txt"
+    }
+  ]
+}

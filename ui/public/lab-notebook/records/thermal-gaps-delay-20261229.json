@@ -1,0 +1,120 @@
+{
+  "id": "thermal-gaps-delay-20261229",
+  "title": "How much evidence survives a reporting delay?",
+  "date": "2026-12-29",
+  "phase": "Missing temperature peaks",
+  "status": "completed",
+  "summary": "The temperature swing could often be estimated with the final hour missing, even though fully observed weeks then disappeared.",
+  "question": "Can the strict complete-history rule distinguish a late last reading from a real telemetry failure?",
+  "method": [
+    "Mask just the final hour in the historical input for every launch and bound the last daily maximum. Compare actual versus recoverable historical supports and the sensitivity of a seven-day peak excess while keeping earlier forecast means fixed. Separately retain only inputs whose final hour was absent in the original archive. Make no claim to have rerun the parent forecast without the final reading."
+  ],
+  "measured": [
+    "Do not count a mean forecast as available early when it uses the actual last reading. This test concerns the historical swing calculation and observation support only."
+  ],
+  "results": [
+    "Of 343 supported thermometer launches in 2024, the delayed-history check retained 249. It retained 183 of 256 in 2026.",
+    "On the retained cases, absolute changes to the median heating adjustment averaged 0.002°C in both years. Maximum changes were 0.028°C and 0.025°C."
+  ],
+  "limitations": [
+    "Observed-hour sensitivity on previous Sacramento and Feather summer archives. Use 2021 to set physical change scales, 2022 for selecting the gap method, 2023 for comparing forecast rules and 2024 then 2026 as separate checks. May through July only, no 2025. Dates appeared in prior research. All original missing data and forecast trajectories remain intact. A station reading and experienced fish temperature are distinct quantities.",
+    "The narrow-gap evidence assumes temperature changes resemble those sampled earlier. Forecast dates are shared with previous studies. Real temperature can peak between readings, and forecast starts overlap."
+  ],
+  "reproduction": [
+    "Use python -B verify_final.py public for the visible evidence and follow reproduce.md for an exact replay with the earlier summer observations and archived forecasts."
+  ],
+  "physics": "A late evening reading may contribute little to a daily maximum while still affecting a daily mean.",
+  "prediction": "The parent daily prediction was held fixed. This does not establish that the complete forecast could have been issued early.",
+  "decision": "Keep timing checks separate for the parent mean and the daily high correction.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_gaps_20261229/delay-plan.md"
+    },
+    {
+      "label": "Matched complete-week controls",
+      "path": "tools/validation/bay_thermal_weeks_20261229/README.md"
+    },
+    {
+      "label": "Original sensor locations",
+      "path": "tools/validation/bay_spawn_exposure_20261229/shoreline.md"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_forecast.py",
+      "label": "Forecast and error envelope"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_report.py",
+      "label": "Support and threshold scoring"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/weeks-2023.json",
+      "label": "weeks-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/weeks-2024.json",
+      "label": "weeks-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/weeks-2026.json",
+      "label": "weeks-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/gap-choice.json",
+      "label": "gap-choice.json"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/tg_data.py",
+      "label": "tg_data.py"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_thermal_gaps_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

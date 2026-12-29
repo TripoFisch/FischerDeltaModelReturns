@@ -1,0 +1,185 @@
+{
+  "id": "delta-cloud-minimax-20261229",
+  "title": "Does limiting to an earlier instrument disagreement improve the worst cases?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Small disagreement caps did not reliably prevent a worse prediction.",
+  "question": "A meter that remains within the model spread does not justify a large point correction.",
+  "method": [
+    "Separately limit the correction to the absolute median recent disagreement and its lower quartile, using the preceding 25 hours of simultaneous samples only. Include the local error spread and robust median step. At the eight omitted locations keep the unedited values when no prehistory exists. Show how many gauges actually received any change. Retain the hydraulic reference for zero support and an exact null test."
+  ],
+  "measured": [
+    "Freeze all formulae and eligibility rules before computing paired results. Require at least 126 of 168 preceding hourly slots and a recent reading, then at least 24 paired target readings. Show week two, day 14 and seven original veto periods. For candidate transfer require improved mean and median, no loss in held-reading or standard DSM2 wins and no station-period more than 5% worse. Evaluate the eight omitted gauges separately and only use their own earlier history in a clearly identified point-product comparator."
+  ],
+  "results": [
+    "Of 233 periods, 172 could use the local warm-up residual. Bounding by its median gave 408.68 µS/cm and by its lower quartile 409.43. These produced 114 and 113 wins over persistence, with 164 and 157 failed checks across the seven windows.",
+    "Bounding by the median consecutive change gave 432.53 and five over-limit windows. Median scatter gave 425.27 and 110."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "This predicts what the sensor may read. The water, temperature, salt mass and station-independent maps are untouched. The conditional model uses later field boundary values. The cadence and availability of earlier observations are reconstructed. Seeing the same six cases repeatedly is development, not blind validation."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Tight caps on input changes can still be large compared with a small existing error.",
+  "prediction": "All four versions failed one or more protected windows.",
+  "decision": "Keep the control and examine a separately signed offset.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/delta-cloud-minimax-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "representativeness",
+      "path": "tools/validation/bay_reaches_20261229/representativeness.md"
+    },
+    {
+      "label": "guardpoint",
+      "path": "tools/validation/bay_reaches_20261229/guardpoint.py"
+    },
+    {
+      "label": "guardsep",
+      "path": "tools/validation/bay_reaches_20261229/guardsep.py"
+    },
+    {
+      "label": "partition",
+      "path": "tools/validation/bay_reaches_20261229/partition.py"
+    },
+    {
+      "label": "guard freeze",
+      "path": "tools/validation/bay_reaches_20261229/guard-freeze.json"
+    },
+    {
+      "label": "guard skill",
+      "path": "tools/validation/bay_reaches_20261229/guard-skill.json"
+    },
+    {
+      "label": "guard competition",
+      "path": "tools/validation/bay_reaches_20261229/guard-competition.csv"
+    },
+    {
+      "label": "guard summary",
+      "path": "tools/validation/bay_reaches_20261229/guard-summary.csv"
+    },
+    {
+      "label": "september guard",
+      "path": "tools/validation/bay_reaches_20261229/september-guard.csv"
+    },
+    {
+      "label": "september guard freeze",
+      "path": "tools/validation/bay_reaches_20261229/september-guard-freeze.json"
+    },
+    {
+      "label": "aug19 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/aug19-guard-errors.csv"
+    },
+    {
+      "label": "sep03 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/sep03-guard-errors.csv"
+    },
+    {
+      "label": "oct03 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/oct03-guard-errors.csv"
+    },
+    {
+      "label": "oct18 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/oct18-guard-errors.csv"
+    },
+    {
+      "label": "nov02 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/nov02-guard-errors.csv"
+    },
+    {
+      "label": "nov19 guard errors",
+      "path": "tools/validation/bay_reaches_20261229/nov19-guard-errors.csv"
+    },
+    {
+      "label": "displace",
+      "path": "tools/validation/bay_reaches_20261229/displace.py"
+    },
+    {
+      "label": "protect",
+      "path": "tools/validation/bay_reaches_20261229/protect.py"
+    },
+    {
+      "label": "point motion",
+      "path": "tools/validation/bay_reaches_20261229/point-motion.json"
+    },
+    {
+      "label": "protect freeze",
+      "path": "tools/validation/bay_reaches_20261229/protect-freeze.json"
+    },
+    {
+      "label": "protect skill",
+      "path": "tools/validation/bay_reaches_20261229/protect-skill.json"
+    },
+    {
+      "label": "protect summary",
+      "path": "tools/validation/bay_reaches_20261229/protect-summary.csv"
+    },
+    {
+      "label": "protect competition",
+      "path": "tools/validation/bay_reaches_20261229/protect-competition.csv"
+    },
+    {
+      "label": "protect extra",
+      "path": "tools/validation/bay_reaches_20261229/protect-extra.csv"
+    },
+    {
+      "label": "protect extra",
+      "path": "tools/validation/bay_reaches_20261229/protect-extra.json"
+    },
+    {
+      "label": "aug19 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/aug19-protect-errors.csv"
+    },
+    {
+      "label": "sep03 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/sep03-protect-errors.csv"
+    },
+    {
+      "label": "oct03 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/oct03-protect-errors.csv"
+    },
+    {
+      "label": "oct18 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/oct18-protect-errors.csv"
+    },
+    {
+      "label": "nov02 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/nov02-protect-errors.csv"
+    },
+    {
+      "label": "nov19 protect errors",
+      "path": "tools/validation/bay_reaches_20261229/nov19-protect-errors.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

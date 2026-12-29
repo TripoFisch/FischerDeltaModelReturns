@@ -1,0 +1,116 @@
+{
+  "id": "feather-winter-inventory-20261229",
+  "title": "When can both Feather River paths be tested historically?",
+  "date": "2026-12-29",
+  "phase": "Feather River seasonal transfer",
+  "status": "completed",
+  "summary": "The exact split can first be tested after August 2021. The earlier summers lack two essential public sensors.",
+  "question": "How far back can we measure simultaneous low-channel, Afterbay and downstream discharge?",
+  "method": [
+    "Check outlet catalogue dates and metadata hashes before any archive queries. Save a new query list, require matching IDs, durations, exact units and observation times, count nulls and repeated timestamps and preserve partial coverage. Respect CDEC stop signals and never infer a missing outlet from measured downstream water."
+  ],
+  "measured": [
+    "Only score physical variables on the intended instrumentation. No reshuffling dates, interpolation, substitutions or changing CDEC clocks after outcomes. Keep the earlier unsupported dates documented."
+  ],
+  "results": [
+    "The fish barrier and Afterbay hourly records start August 27, 2021. The hatchery discharge begins December 26, 2019. None permits an exact 2018–20 summer reconstruction of all branches.",
+    "All 24 registered public archive requests succeeded. Winter 2023 had 1,512 hours of branch data but only 1,454 downstream discharge hours. Other missing records stayed missing."
+  ],
+  "limitations": [
+    "Use bounded public CDEC records on Jan 4 through day 63 after Jan 4 in each of 2022, 2023 and 2024. All dates precede the March clock change. Leave the first week for history. Also test the 63 days from May 12, 2022 separately because earlier summer GRL and THA training saw parts of that interval. The 2018–20 summers lack published TFB and TAB hourly records. Use fixed standard JSON observation time and both 1 and 2 hours withheld. Add a civil-time sensitivity in summer only. Data delivery times are unknown. Use neither 2025 nor externally reserved dates. No production changes.",
+    "These are reconstructed launches, with no claim that every gauge sample arrived by the stated cutoff. Weekly resampling cannot separate all storm and overlapping-lead dependence. No direct competitor product was included in this experiment."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the exact offline rerun. The 24 California archives, earlier Gridley inputs and protected plan hashes are listed in the receipts."
+  ],
+  "physics": "A total alone cannot identify how much water arrives by each physical path.",
+  "prediction": "The newer windows have adequate hourly coverage for testing, with fewer independent release changes than overlapping predictions.",
+  "decision": "Retain the early coverage gap and preserve the full timestamps, source families and quality counts.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_winter_20261229/inventory-plan.md"
+    },
+    {
+      "label": "Earlier three-summer results",
+      "path": "tools/validation/bay_feather_ledger_20261229/methods.md"
+    },
+    {
+      "label": "Outlet station inventory",
+      "path": "tools/validation/bay_feather_outlets_20261229/identity.json"
+    },
+    {
+      "label": "Original survey and travel rules",
+      "path": "tools/validation/bay_gridley_boundary_20261229/gridley_packet.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_score.py",
+      "label": "Matched scores and coverage"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2022.json",
+      "label": "Independent winter 2022"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2023.json",
+      "label": "Independent winter 2023"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/winter-2024.json",
+      "label": "Independent winter 2024"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/summer-2022.json",
+      "label": "Summer 2022 overlap check"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/fw_source.py",
+      "label": "fw_source.py"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_feather_winter_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}
