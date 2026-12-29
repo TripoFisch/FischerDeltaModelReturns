@@ -1,0 +1,826 @@
+{
+  "sources": {
+    "search": "https://earth-search.aws.element84.com/v1/search",
+    "box": [
+      -121.865,
+      38.009,
+      -121.74,
+      38.08
+    ],
+    "original_scenes": 40,
+    "selected": {
+      "S2A_10SFH_20250818_0_L2A": {
+        "time": "2025-08-18T19:04:05.187000Z",
+        "cover": 0.000458,
+        "fields": {
+          "green": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2A_10SFH_20250818_0_L2A/B03.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            },
+            "sha256": "da1816b412ce9e58aa45f6d9eb5cd06b31516d4530af5b14780b65b1a8e5de62",
+            "shape": [
+              804,
+              1110
+            ]
+          },
+          "nir": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2A_10SFH_20250818_0_L2A/B08.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            },
+            "sha256": "3545b6e91c9ec5e1c7e62c46e7a36a95c65ae5df7e6328c1ec97422d69a286d3",
+            "shape": [
+              804,
+              1110
+            ]
+          },
+          "red": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2A_10SFH_20250818_0_L2A/B04.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            },
+            "sha256": "af77308debbe3110906bcf69ac424d81aaec4d9f23825e54b923c14bd3498fb8",
+            "shape": [
+              804,
+              1110
+            ]
+          },
+          "blue": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2A_10SFH_20250818_0_L2A/B02.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            },
+            "sha256": "33dbfdcfcb5a1df3749c4ae9e7720a5dd45de26861a1cc503c19bbae93a30bc1",
+            "shape": [
+              804,
+              1110
+            ]
+          },
+          "scl": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2A_10SFH_20250818_0_L2A/SCL.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint8",
+              "spatial_resolution": 20
+            },
+            "sha256": "f2066e278047c12b9a1e692552ac471549f18cdba18dc77687e8742659324d7c",
+            "shape": [
+              402,
+              555
+            ]
+          }
+        },
+        "transform": [
+          10.0,
+          0.0,
+          599540.0,
+          0.0,
+          -10.0,
+          4215460.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "S2B_10SFH_20250801_0_L2A": {
+        "time": "2025-08-01T19:03:51.783000Z",
+        "cover": 0.000544,
+        "fields": {
+          "green": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2B_10SFH_20250801_0_L2A/B03.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            },
+            "sha256": "418d3305ea126de04bc11b5f7e2baa80e268072ace5070b05e1feccec3d9448d",
+            "shape": [
+              804,
+              1110
+            ]
+          },
+          "nir": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2B_10SFH_20250801_0_L2A/B08.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            },
+            "sha256": "eaf965c82cbcc61313aaa644b91aa53fece221e316728d0a1554de204bb8416a",
+            "shape": [
+              804,
+              1110
+            ]
+          },
+          "red": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2B_10SFH_20250801_0_L2A/B04.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            },
+            "sha256": "889746cdd76913800e8add6ec1219ac7cd2bd8c9f4aabedba08d6862b22117b5",
+            "shape": [
+              804,
+              1110
+            ]
+          },
+          "blue": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2B_10SFH_20250801_0_L2A/B02.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            },
+            "sha256": "b84a88f7b8693cfd25be56d9f8430514e5865bd44bb1ea6876d600cf8f47e894",
+            "shape": [
+              804,
+              1110
+            ]
+          },
+          "scl": {
+            "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/S/FH/2025/8/S2B_10SFH_20250801_0_L2A/SCL.tif",
+            "metadata": {
+              "nodata": 0,
+              "data_type": "uint8",
+              "spatial_resolution": 20
+            },
+            "sha256": "bece5ae5910232e80f5a1cc59f776cf01d914cee72bc88f87d9feb7b743da31a",
+            "shape": [
+              402,
+              555
+            ]
+          }
+        },
+        "transform": [
+          10.0,
+          0.0,
+          599540.0,
+          0.0,
+          -10.0,
+          4215460.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "aerial": {
+    "wildlife": {
+      "url": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2022/ImageServer/exportImage?bbox=-121.857,38.009,-121.746,38.066&bboxSR=4326&imageSR=3857&size=1080,705&format=jpg&f=image",
+      "sha256": "38c1ee5802d6a73221c288b426bed571222f24f2b4bd7f6e33e5c669daed500a",
+      "size": [
+        1080,
+        705
+      ]
+    },
+    "usgs": {
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-121.807,38.013,-121.751,38.043&bboxSR=4326&imageSR=3857&size=1152,783&format=jpg&f=image",
+      "sha256": "bdce1c69e08a745fe20bb2b947f53f378791b66acecd90373737ed5496c09b22",
+      "size": [
+        1152,
+        783
+      ]
+    }
+  },
+  "routes": {
+    "281": {
+      "from_node": 354,
+      "to_node": 459,
+      "survey_m": 2906,
+      "represented_m": 1907,
+      "width_m": 81.3,
+      "bottom_m": [
+        -1.54,
+        -3.71
+      ],
+      "pixels": 291,
+      "joint_valid": 291,
+      "open_fraction": {
+        "positive": 0.8694,
+        "strong": 0.8179,
+        "water": 0.89
+      },
+      "dem_m_p10_median_p90": [
+        -7.71,
+        -1.5,
+        0.75
+      ],
+      "negative_m": 2530,
+      "longest_nonnegative_m": 280,
+      "unsupported_m": 250,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "open_radius_m": [
+        0.0,
+        40.0,
+        347.851
+      ]
+    },
+    "282": {
+      "from_node": 459,
+      "to_node": 460,
+      "survey_m": 893,
+      "represented_m": 686,
+      "width_m": 71.7,
+      "bottom_m": [
+        -2.98,
+        -6.76
+      ],
+      "pixels": 89,
+      "joint_valid": 87,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 0.977,
+        "water": 0.8621
+      },
+      "dem_m_p10_median_p90": [
+        -11.268,
+        -2.23,
+        -0.778
+      ],
+      "negative_m": 890,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        14.142,
+        30.0,
+        100.2
+      ]
+    },
+    "283": {
+      "from_node": 460,
+      "to_node": 461,
+      "survey_m": 2590,
+      "represented_m": 2322,
+      "width_m": 82.2,
+      "bottom_m": [
+        -6.85,
+        -7.13
+      ],
+      "pixels": 259,
+      "joint_valid": 256,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 0.8086
+      },
+      "dem_m_p10_median_p90": [
+        -10.406,
+        -5.7,
+        -3.426
+      ],
+      "negative_m": 2590,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        17.071,
+        28.284,
+        52.421
+      ]
+    },
+    "284": {
+      "from_node": 461,
+      "to_node": 467,
+      "survey_m": 1992,
+      "represented_m": 1936,
+      "width_m": 367.3,
+      "bottom_m": [
+        -12.01,
+        -11.11
+      ],
+      "pixels": 199,
+      "joint_valid": 199,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -14.462,
+        -11.79,
+        -11.12
+      ],
+      "negative_m": 1990,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        109.633,
+        136.015,
+        175.491
+      ]
+    },
+    "285": {
+      "from_node": 462,
+      "to_node": 47,
+      "survey_m": 1895,
+      "represented_m": 1488,
+      "width_m": 319.1,
+      "bottom_m": [
+        -8.15,
+        -8.13
+      ],
+      "pixels": 189,
+      "joint_valid": 189,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -12.296,
+        -4.63,
+        -3.23
+      ],
+      "negative_m": 1890,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        147.648,
+        226.274,
+        345.281
+      ]
+    },
+    "286": {
+      "from_node": 355,
+      "to_node": 462,
+      "survey_m": 3415,
+      "represented_m": 2583,
+      "width_m": 353.6,
+      "bottom_m": [
+        -7.46,
+        -8.79
+      ],
+      "pixels": 341,
+      "joint_valid": 341,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -8.87,
+        -6.99,
+        -4.42
+      ],
+      "negative_m": 3410,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        126.491,
+        161.245,
+        570.701
+      ]
+    },
+    "295": {
+      "from_node": 471,
+      "to_node": 462,
+      "survey_m": 490,
+      "represented_m": 425,
+      "width_m": 42.3,
+      "bottom_m": [
+        -7.7,
+        -7.7
+      ],
+      "pixels": 49,
+      "joint_valid": 49,
+      "open_fraction": {
+        "positive": 0.7143,
+        "strong": 0.6735,
+        "water": 0.8163
+      },
+      "dem_m_p10_median_p90": [
+        -8.77,
+        -2.99,
+        0.546
+      ],
+      "negative_m": 350,
+      "longest_nonnegative_m": 80,
+      "unsupported_m": 70,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        22.0
+      ],
+      "open_radius_m": [
+        0.0,
+        14.142,
+        30.0
+      ]
+    },
+    "296": {
+      "from_node": 470,
+      "to_node": 471,
+      "survey_m": 2079,
+      "represented_m": 2017,
+      "width_m": 103.5,
+      "bottom_m": [
+        -0.4,
+        -0.4
+      ],
+      "pixels": 208,
+      "joint_valid": 201,
+      "open_fraction": {
+        "positive": 0.5323,
+        "strong": 0.1592,
+        "water": 0.4826
+      },
+      "dem_m_p10_median_p90": [
+        -2.07,
+        -0.5,
+        0.556
+      ],
+      "negative_m": 1500,
+      "longest_nonnegative_m": 190,
+      "unsupported_m": 490,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        50.0
+      ],
+      "open_radius_m": [
+        0.0,
+        10.0,
+        22.361
+      ]
+    },
+    "297": {
+      "from_node": 459,
+      "to_node": 470,
+      "survey_m": 1628,
+      "represented_m": 1627,
+      "width_m": 1877.9,
+      "bottom_m": [
+        -1.55,
+        -0.77
+      ],
+      "pixels": 163,
+      "joint_valid": 163,
+      "open_fraction": {
+        "positive": 0.9939,
+        "strong": 0.8344,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -0.97,
+        -0.68,
+        -0.42
+      ],
+      "negative_m": 1630,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 10,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        30.325,
+        174.642,
+        452.57
+      ]
+    },
+    "299": {
+      "from_node": 460,
+      "to_node": 467,
+      "survey_m": 1479,
+      "represented_m": 1312,
+      "width_m": 125.4,
+      "bottom_m": [
+        -10.67,
+        -9.65
+      ],
+      "pixels": 148,
+      "joint_valid": 148,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -9.32,
+        -6.3,
+        -4.598
+      ],
+      "negative_m": 1480,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        12.899,
+        30.0,
+        51.155
+      ]
+    },
+    "300": {
+      "from_node": 467,
+      "to_node": 46,
+      "survey_m": 2410,
+      "represented_m": 2256,
+      "width_m": 380.3,
+      "bottom_m": [
+        -12.3,
+        -11.54
+      ],
+      "pixels": 241,
+      "joint_valid": 241,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -11.72,
+        -10.89,
+        -10.51
+      ],
+      "negative_m": 2410,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        141.421,
+        200.0,
+        240.0
+      ]
+    },
+    "301": {
+      "from_node": 470,
+      "to_node": 471,
+      "survey_m": 2810,
+      "represented_m": 2836,
+      "width_m": 77.9,
+      "bottom_m": [
+        -0.78,
+        -0.78
+      ],
+      "pixels": 281,
+      "joint_valid": 272,
+      "open_fraction": {
+        "positive": 0.1838,
+        "strong": 0.0,
+        "water": 0.2169
+      },
+      "dem_m_p10_median_p90": [
+        -0.52,
+        0.52,
+        1.74
+      ],
+      "negative_m": 780,
+      "longest_nonnegative_m": 940,
+      "unsupported_m": 990,
+      "nearest_open_m": [
+        0.0,
+        64.031,
+        197.231
+      ],
+      "open_radius_m": [
+        0.0,
+        0.0,
+        50.0
+      ]
+    },
+    "51": {
+      "from_node": 461,
+      "to_node": 46,
+      "survey_m": 5088,
+      "represented_m": 4246,
+      "width_m": 603.1,
+      "bottom_m": [
+        -10.01,
+        -15.94
+      ],
+      "pixels": 509,
+      "joint_valid": 509,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -14.572,
+        -10.6,
+        -6.176
+      ],
+      "negative_m": 5090,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        121.655,
+        158.114,
+        250.0
+      ]
+    },
+    "52": {
+      "from_node": 46,
+      "to_node": 47,
+      "survey_m": 2144,
+      "represented_m": 2123,
+      "width_m": 525.7,
+      "bottom_m": [
+        -14.33,
+        -19.35
+      ],
+      "pixels": 214,
+      "joint_valid": 214,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -18.407,
+        -16.915,
+        -14.392
+      ],
+      "negative_m": 2140,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        30.616,
+        180.278,
+        332.099
+      ]
+    },
+    "53": {
+      "from_node": 47,
+      "to_node": 464,
+      "survey_m": 4894,
+      "represented_m": 3733,
+      "width_m": 665.3,
+      "bottom_m": [
+        -8.54,
+        -7.36
+      ],
+      "pixels": 489,
+      "joint_valid": 489,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -10.45,
+        -6.05,
+        -5.38
+      ],
+      "negative_m": 4890,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        180.222,
+        291.204,
+        429.906
+      ]
+    },
+    "435": {
+      "from_node": 354,
+      "to_node": 355,
+      "survey_m": 4003,
+      "represented_m": 3228,
+      "width_m": 1037.2,
+      "bottom_m": [
+        -11.24,
+        -10.85
+      ],
+      "pixels": 400,
+      "joint_valid": 400,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -10.04,
+        -8.17,
+        -6.069
+      ],
+      "negative_m": 4000,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        404.969,
+        451.11,
+        478.539
+      ]
+    },
+    "436": {
+      "from_node": 355,
+      "to_node": 464,
+      "survey_m": 3605,
+      "represented_m": 2275,
+      "width_m": 1294.2,
+      "bottom_m": [
+        -10.85,
+        -13.74
+      ],
+      "pixels": 361,
+      "joint_valid": 361,
+      "open_fraction": {
+        "positive": 1.0,
+        "strong": 1.0,
+        "water": 1.0
+      },
+      "dem_m_p10_median_p90": [
+        -10.77,
+        -6.34,
+        -5.64
+      ],
+      "negative_m": 3610,
+      "longest_nonnegative_m": 0,
+      "unsupported_m": 0,
+      "nearest_open_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_radius_m": [
+        67.082,
+        257.099,
+        452.769
+      ]
+    }
+  }
+}

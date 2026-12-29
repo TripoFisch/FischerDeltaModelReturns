@@ -1,0 +1,11 @@
+# Can other thermometers distinguish a regional heat event from one hot site?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+A delayed shared departure may express weather exposure or a common water source. Adjacent readings need not measure water that travels between the sensors.
+
+Fit a constrained three-input balance on the same 2021 and 2022 daily history using local lagged water departure, the same lag of a leave-one-out regional median departure and the air input. Use downstream group thermometers only within their own existing group and require three supported peers. Compare propagation with all synchronized peer temperatures, a fixed earlier group departure, and a common departure formed across both groups with at least six peers. Keep the original extended estimate on missing support. Use fixed half-weight for the new path and keep snapshots aligned. This is a hypothesis about shared storage and weather, without claims about hydraulic connections.
+
+Compare on at least 18 common hours per station-day, always comparing the same hours. Require lower full and second-week RMSE and MAE, no increase in day-14 RMSE or whole 90th percentile absolute error, no station RMSE more than 5% worse. Check separately in each year, group and season, against seasonal, five-day and extended forecasts. Also repeat on the earlier additional summer starts. Keep the original fallbacks. No selection per place or year. An adverse panel precludes replacement. Retain all measurements. No biological, interval or live change.
+
+Fixed historical reconstruction with Sturgeon 2.1.3 research helpers and the earlier bay_hybrid_20261228 inputs. Cover the same 12 gauges in the rivers and interior, 22 daily starts May 26 to June 16 and 142 July 1 to November 19 of 2023, 2024 and 2026. Issue at 08 UTC. Water observations through issue by measurement time only, first receipt unknown. NOAA GEFS control initialized 20 hours before the water issue, archived publication metadata no later than issue. Keep each forecast intact and never update a trajectory from later observations. No new reserve dates, 2025 temperatures, weather downloads or operational changes. No comparable rival water-temperature forecast. Dates overlap, were previously studied and are not independent confirmation.

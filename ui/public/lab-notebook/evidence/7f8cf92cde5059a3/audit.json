@@ -1,0 +1,1311 @@
+{
+ "gauges": {
+  "MSL": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=MSL",
+   "sha256": "e769dbcfd876ec266ae9a5ed1575905802e779a78c6e01afb86d18bfb056f140",
+   "latitude": 38.0934,
+   "longitude": -121.8872
+  },
+  "NSL": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=NSL",
+   "sha256": "50d844d2e860740415e0ff0c58a35338cd99dc048ac62b902e7db9f50b56a53b",
+   "latitude": 38.1221,
+   "longitude": -121.8881
+  },
+  "BDL": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BDL",
+   "sha256": "17f14674c7d1b8f2ef0ff7596aa2dcfed757e4a98d1a6f416085659d2bf035b5",
+   "latitude": 38.1869,
+   "longitude": -121.9708
+  },
+  "CSE": {
+   "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=CSE",
+   "sha256": "b8515d1fae7ad8ac679353bda0a6e7a3f44726e0b02d31deb5bb00c99b4116b4",
+   "latitude": 38.074,
+   "longitude": -121.8501
+  }
+ },
+ "cases": {
+  "aug19": {
+   "start": "2026-08-19T08:00Z",
+   "end": "2026-09-02T08:00Z",
+   "station_positions_m": {
+    "HUN": [
+     "Hunter Cut at Montezuma Slough",
+     528,
+     371.856
+    ],
+    "BDL": [
+     "Montezuma Slough at Beldon Landing",
+     517,
+     2400.6048
+    ],
+    "MSL": [
+     "Montezuma Slough at Roaring River",
+     512,
+     2174.4432
+    ],
+    "NSL": [
+     "Montezuma Slough at National Steel",
+     513,
+     3952.3416
+    ],
+    "SSI": [
+     "Sacramento R near Sherman Island",
+     434,
+     2323.7952
+    ],
+    "CSE": [
+     "Sacramento R at Collinsville",
+     436,
+     1209.1416000000002
+    ]
+   },
+   "raw_csv": {
+    "0819-NSL.csv": {
+     "sha256": "9e26f777ce7abc97716295e0f1a5ccecc1edf44ad460b074ccc50794021325e8",
+     "support": {
+      "20": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 2,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1343
+      },
+      "21": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 2,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1343
+      },
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "0819-MSL.csv": {
+     "sha256": "053e2dae3612af1c883e7cb7132b4c342497ed992fe13e086666443c5401eb80",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "0819-CSE.csv": {
+     "sha256": "48a4a7d3d723f443113b816c74465adbf71410262da0ef8599113ac048fd001a",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    }
+   },
+   "controls": {
+    "keys": [
+     "mscs_fract_fromnode",
+     "mscs_fract_tonode",
+     "mscs_op",
+     "mtzsl_boatlock_op",
+     "mtzsl_flashboard_op",
+     "mtzsl_modfb_op"
+    ],
+    "settings": [
+     [
+      "2026-08-19T08:05Z",
+      0.0,
+      0.667,
+      -10.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      "2026-08-30T08:00Z",
+      0.667,
+      0.667,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "inputs_sha256": {
+    "mscs_fract_fromnode": "f1ea977d767954d30dc0834b16ab244a11545b4dbfb25602d4c94e2962e855cb",
+    "mscs_fract_tonode": "4ac31ad407f4fdb0596d553238eee469cced1e929a1f53aed28bdb72d7508b94",
+    "mscs_op": "50bce7e49402a5553093d46df233d91cf6ca3ee2062f75449c19f924e7d8cebe",
+    "mtzsl_boatlock_op": "481a310d0c934c6ef372e1db481e928538b9aba464a798ac1af085c77c5c19aa",
+    "mtzsl_flashboard_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10",
+    "mtzsl_modfb_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+   },
+   "PST": {
+    "steps": 4032,
+    "modes_different_steps": 865,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 4032,
+    "tidal_input_steps": 3167,
+    "logged_one_gate_offline_steps": 741,
+    "nominal_count_mismatch_steps": 3291,
+    "two_thirds_effective_steps": 4032
+   },
+   "Pacific": {
+    "steps": 4032,
+    "modes_different_steps": 865,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 4032,
+    "tidal_input_steps": 3167,
+    "logged_one_gate_offline_steps": 741,
+    "nominal_count_mismatch_steps": 3291,
+    "two_thirds_effective_steps": 4032
+   }
+  },
+  "sep03": {
+   "start": "2026-09-03T08:00Z",
+   "end": "2026-09-17T08:00Z",
+   "station_positions_m": {
+    "HUN": [
+     "Hunter Cut at Montezuma Slough",
+     528,
+     371.856
+    ],
+    "BDL": [
+     "Montezuma Slough at Beldon Landing",
+     517,
+     2400.6048
+    ],
+    "MSL": [
+     "Montezuma Slough at Roaring River",
+     512,
+     2174.4432
+    ],
+    "NSL": [
+     "Montezuma Slough at National Steel",
+     513,
+     3952.3416
+    ],
+    "SSI": [
+     "Sacramento R near Sherman Island",
+     434,
+     2323.7952
+    ],
+    "CSE": [
+     "Sacramento R at Collinsville",
+     436,
+     1209.1416000000002
+    ]
+   },
+   "raw_csv": {
+    "0903-NSL.csv": {
+     "sha256": "70f833e0012d496891a2b4807ab23db878547e0617ec08d1f4f613479395f237",
+     "support": {
+      "20": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      },
+      "21": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      },
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "0903-MSL.csv": {
+     "sha256": "56535aabe5b03b22e6d4d71bc2d74e8c6f090222c10539e8b3d868788a82fa93",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "0903-CSE.csv": {
+     "sha256": "761032b1dbc7c4ed71f58e5567233088d2437b5f6340fcc99217a57966e86a80",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    }
+   },
+   "controls": {
+    "keys": [
+     "mscs_fract_fromnode",
+     "mscs_fract_tonode",
+     "mscs_op",
+     "mtzsl_boatlock_op",
+     "mtzsl_flashboard_op",
+     "mtzsl_modfb_op"
+    ],
+    "settings": [
+     [
+      "2026-09-03T08:05Z",
+      0.667,
+      0.667,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      "2026-09-07T02:00Z",
+      0.0,
+      0.667,
+      -10.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "inputs_sha256": {
+    "mscs_fract_fromnode": "427676f1974d6424fd70e87a7c0e01aa67b1390617b69cde85a1692a895fd9e0",
+    "mscs_fract_tonode": "4ac31ad407f4fdb0596d553238eee469cced1e929a1f53aed28bdb72d7508b94",
+    "mscs_op": "6056d58523b5b14e694380606ac0921a0a1059540ebf9423af7f09863e17e8e9",
+    "mtzsl_boatlock_op": "481a310d0c934c6ef372e1db481e928538b9aba464a798ac1af085c77c5c19aa",
+    "mtzsl_flashboard_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10",
+    "mtzsl_modfb_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+   },
+   "PST": {
+    "steps": 4032,
+    "modes_different_steps": 3491,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 1620,
+    "tidal_input_steps": 2953,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 4032,
+    "two_thirds_effective_steps": 4032
+   },
+   "Pacific": {
+    "steps": 4032,
+    "modes_different_steps": 3503,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 1608,
+    "tidal_input_steps": 2953,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 4032,
+    "two_thirds_effective_steps": 4032
+   }
+  },
+  "oct03": {
+   "start": "2026-10-03T08:00Z",
+   "end": "2026-10-17T08:00Z",
+   "station_positions_m": {
+    "HUN": [
+     "Hunter Cut at Montezuma Slough",
+     528,
+     371.856
+    ],
+    "BDL": [
+     "Montezuma Slough at Beldon Landing",
+     517,
+     2400.6048
+    ],
+    "MSL": [
+     "Montezuma Slough at Roaring River",
+     512,
+     2174.4432
+    ],
+    "NSL": [
+     "Montezuma Slough at National Steel",
+     513,
+     3952.3416
+    ],
+    "SSI": [
+     "Sacramento R near Sherman Island",
+     434,
+     2323.7952
+    ],
+    "CSE": [
+     "Sacramento R at Collinsville",
+     436,
+     1209.1416000000002
+    ]
+   },
+   "raw_csv": {
+    "1003-NSL.csv": {
+     "sha256": "ec2a5d9d29aa5d629906eac4d06ab1aabdd1dbcba8701e8537323965107e3e53",
+     "support": {
+      "20": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      },
+      "21": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      },
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "1003-MSL.csv": {
+     "sha256": "04ef6fa0cc9ecf1d4f4dd09add64c3aa90e0d8eb2317bd4376b9b8ea6a7e0906",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "1003-CSE.csv": {
+     "sha256": "ba741e88f63980c132598f85aa2a70f39e8d1287b6d021ace6b24f9bd24a34f2",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    }
+   },
+   "controls": {
+    "keys": [
+     "mscs_fract_fromnode",
+     "mscs_fract_tonode",
+     "mscs_op",
+     "mtzsl_boatlock_op",
+     "mtzsl_flashboard_op",
+     "mtzsl_modfb_op"
+    ],
+    "settings": [
+     [
+      "2026-10-03T08:05Z",
+      0.667,
+      0.667,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "inputs_sha256": {
+    "mscs_fract_fromnode": "4ac31ad407f4fdb0596d553238eee469cced1e929a1f53aed28bdb72d7508b94",
+    "mscs_fract_tonode": "4ac31ad407f4fdb0596d553238eee469cced1e929a1f53aed28bdb72d7508b94",
+    "mscs_op": "481a310d0c934c6ef372e1db481e928538b9aba464a798ac1af085c77c5c19aa",
+    "mtzsl_boatlock_op": "481a310d0c934c6ef372e1db481e928538b9aba464a798ac1af085c77c5c19aa",
+    "mtzsl_flashboard_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10",
+    "mtzsl_modfb_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+   },
+   "PST": {
+    "steps": 4032,
+    "modes_different_steps": 0,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 0,
+    "tidal_input_steps": 0,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 4032,
+    "two_thirds_effective_steps": 4032
+   },
+   "Pacific": {
+    "steps": 4032,
+    "modes_different_steps": 0,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 0,
+    "tidal_input_steps": 0,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 4032,
+    "two_thirds_effective_steps": 4032
+   }
+  },
+  "oct18": {
+   "start": "2026-10-18T08:00Z",
+   "end": "2026-11-01T08:00Z",
+   "station_positions_m": {
+    "HUN": [
+     "Hunter Cut at Montezuma Slough",
+     528,
+     371.856
+    ],
+    "BDL": [
+     "Montezuma Slough at Beldon Landing",
+     517,
+     2400.6048
+    ],
+    "MSL": [
+     "Montezuma Slough at Roaring River",
+     512,
+     2174.4432
+    ],
+    "NSL": [
+     "Montezuma Slough at National Steel",
+     513,
+     3952.3416
+    ],
+    "SSI": [
+     "Sacramento R near Sherman Island",
+     434,
+     2323.7952
+    ],
+    "CSE": [
+     "Sacramento R at Collinsville",
+     436,
+     1209.1416000000002
+    ]
+   },
+   "raw_csv": {
+    "1018-NSL.csv": {
+     "sha256": "f28de18b15d67532f9c350a5b6a0c24cc338e9af9dabd789ccc2aecf65a8390b",
+     "support": {
+      "20": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      },
+      "21": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      },
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "1018-MSL.csv": {
+     "sha256": "a9d7d431c448acf4a0895ed5b3e66070e0127cd1836f22858690456b573e3b58",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "1018-CSE.csv": {
+     "sha256": "db48fd27a6c616b0beb4e0161d25d8f8d1eff691aa7c28fc7f18cc5abb2055bb",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    }
+   },
+   "controls": {
+    "keys": [
+     "mscs_fract_fromnode",
+     "mscs_fract_tonode",
+     "mscs_op",
+     "mtzsl_boatlock_op",
+     "mtzsl_flashboard_op",
+     "mtzsl_modfb_op"
+    ],
+    "settings": [
+     [
+      "2026-10-18T08:05Z",
+      0.667,
+      0.667,
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      "2026-10-28T16:00Z",
+      0.0,
+      0.667,
+      -10.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "inputs_sha256": {
+    "mscs_fract_fromnode": "eb49e4fa6f0983550feae73e4d9abb2c6a569eecf5f7c75b978f23c8d681f464",
+    "mscs_fract_tonode": "4ac31ad407f4fdb0596d553238eee469cced1e929a1f53aed28bdb72d7508b94",
+    "mscs_op": "c39b3b060734b2c61bbc06d636f4f54d6f43d2b17903e209844c45764b6a4946",
+    "mtzsl_boatlock_op": "481a310d0c934c6ef372e1db481e928538b9aba464a798ac1af085c77c5c19aa",
+    "mtzsl_flashboard_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10",
+    "mtzsl_modfb_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+   },
+   "PST": {
+    "steps": 4032,
+    "modes_different_steps": 550,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 1607,
+    "tidal_input_steps": 1057,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 4032,
+    "two_thirds_effective_steps": 4032
+   },
+   "Pacific": {
+    "steps": 4032,
+    "modes_different_steps": 562,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 1619,
+    "tidal_input_steps": 1057,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 4032,
+    "two_thirds_effective_steps": 4032
+   }
+  },
+  "nov02": {
+   "start": "2026-11-02T08:00Z",
+   "end": "2026-11-16T08:00Z",
+   "station_positions_m": {
+    "HUN": [
+     "Hunter Cut at Montezuma Slough",
+     528,
+     371.856
+    ],
+    "BDL": [
+     "Montezuma Slough at Beldon Landing",
+     517,
+     2400.6048
+    ],
+    "MSL": [
+     "Montezuma Slough at Roaring River",
+     512,
+     2174.4432
+    ],
+    "NSL": [
+     "Montezuma Slough at National Steel",
+     513,
+     3952.3416
+    ],
+    "SSI": [
+     "Sacramento R near Sherman Island",
+     434,
+     2323.7952
+    ],
+    "CSE": [
+     "Sacramento R at Collinsville",
+     436,
+     1209.1416000000002
+    ]
+   },
+   "raw_csv": {
+    "1102-NSL.csv": {
+     "sha256": "5c409d3a5f12a8d4b8193e246c37b360c5cfe9451769c5df65222b8cc870ecc2",
+     "support": {
+      "20": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      },
+      "21": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      },
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "1102-MSL.csv": {
+     "sha256": "c7df9165af461d6ba8d05700be10aab9ff33e48b42d516781900d4a9e6d01c5f",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    },
+    "1102-CSE.csv": {
+     "sha256": "e7103ef4ea772377f73401313cbeff56845cb312588ab0c1d53b186470abffd1",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 0,
+       "other_clock": 0,
+       "possible": 1345,
+       "supported": 1345
+      }
+     }
+    }
+   },
+   "controls": {
+    "keys": [
+     "mscs_fract_fromnode",
+     "mscs_fract_tonode",
+     "mscs_op",
+     "mtzsl_boatlock_op",
+     "mtzsl_flashboard_op",
+     "mtzsl_modfb_op"
+    ],
+    "settings": [
+     [
+      "2026-11-02T08:05Z",
+      0.0,
+      0.667,
+      -10.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      "2026-11-04T18:00Z",
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "inputs_sha256": {
+    "mscs_fract_fromnode": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10",
+    "mscs_fract_tonode": "c8e5d5c1d2714ae2a8d3cdf3dd8a400418c26e51f45566c6bbd6be1da0ac0641",
+    "mscs_op": "b691ab92684c69f10469185d96a21997ffa3da2ba7575555ac27635ab316677b",
+    "mtzsl_boatlock_op": "481a310d0c934c6ef372e1db481e928538b9aba464a798ac1af085c77c5c19aa",
+    "mtzsl_flashboard_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10",
+    "mtzsl_modfb_op": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+   },
+   "PST": {
+    "steps": 4032,
+    "modes_different_steps": 3337,
+    "all_radial_shut_steps": 3337,
+    "tidal_log_steps": 4032,
+    "tidal_input_steps": 695,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 4032,
+    "two_thirds_effective_steps": 695
+   },
+   "Pacific": {
+    "steps": 4032,
+    "modes_different_steps": 3337,
+    "all_radial_shut_steps": 3337,
+    "tidal_log_steps": 4032,
+    "tidal_input_steps": 695,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 4032,
+    "two_thirds_effective_steps": 695
+   }
+  },
+  "nov19": {
+   "start": "2026-11-19T12:00Z",
+   "end": "2026-12-03T08:00Z",
+   "station_positions_m": {
+    "HUN": [
+     "Hunter Cut at Montezuma Slough",
+     528,
+     371.856
+    ],
+    "BDL": [
+     "Montezuma Slough at Beldon Landing",
+     517,
+     2400.6048
+    ],
+    "MSL": [
+     "Montezuma Slough at Roaring River",
+     512,
+     2174.4432
+    ],
+    "NSL": [
+     "Montezuma Slough at National Steel",
+     513,
+     3952.3416
+    ],
+    "SSI": [
+     "Sacramento R near Sherman Island",
+     434,
+     2323.7952
+    ],
+    "CSE": [
+     "Sacramento R at Collinsville",
+     436,
+     1209.1416000000002
+    ]
+   },
+   "raw_csv": {
+    "1119-NSL.csv": {
+     "sha256": "5e0baf26fb9fe9a2c1962d3b00fa21ab010fe0a81d4c74d3ac6a3e7219009b0e",
+     "support": {
+      "20": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 104,
+       "other_clock": 0,
+       "possible": 1329,
+       "supported": 1225
+      },
+      "21": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 104,
+       "other_clock": 0,
+       "possible": 1329,
+       "supported": 1225
+      },
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 3,
+       "other_clock": 0,
+       "possible": 1329,
+       "supported": 1326
+      }
+     }
+    },
+    "1119-MSL.csv": {
+     "sha256": "044c7dc47d982781332df2dd29faf01fd2ce48200b5520f573ae2c13b1a2f326",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 3,
+       "other_clock": 0,
+       "possible": 1329,
+       "supported": 1326
+      }
+     }
+    },
+    "1119-CSE.csv": {
+     "sha256": "4583d21fe254bfdc655783938ab519d697866ed7d34b7aeda26c5487489b5303",
+     "support": {
+      "1": {
+       "dupes": 0,
+       "flagged": 0,
+       "invalid": 5,
+       "other_clock": 0,
+       "possible": 1329,
+       "supported": 1324
+      }
+     }
+    }
+   },
+   "controls": {
+    "keys": [
+     "mscs_fract_fromnode",
+     "mscs_fract_tonode",
+     "mscs_op",
+     "mtzsl_boatlock_op",
+     "mtzsl_flashboard_op",
+     "mtzsl_modfb_op"
+    ],
+    "settings": [
+     [
+      "2026-11-19T12:05Z",
+      0.0,
+      0.667,
+      -10.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      "2026-11-24T22:00Z",
+      0.0,
+      1.0,
+      -10.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "inputs_sha256": {
+    "mscs_fract_fromnode": "6f809823235ccff2aa4de71034bcad9c0210cc28cb79fc97418d2d66e0490c5a",
+    "mscs_fract_tonode": "14190fd07ff2ccc30a82c126a5ba6ff395f3462838d1f99e91277ef67d853664",
+    "mscs_op": "ec745dd36a299eaacb7bab95f1dad655baffc3c52f58f88dd700737f5c499cb3",
+    "mtzsl_boatlock_op": "6eaed2527aa9f07c5eca6ac5ce2c8bf813f4154a78ad7923727ed4e3ef6367eb",
+    "mtzsl_flashboard_op": "6f809823235ccff2aa4de71034bcad9c0210cc28cb79fc97418d2d66e0490c5a",
+    "mtzsl_modfb_op": "6f809823235ccff2aa4de71034bcad9c0210cc28cb79fc97418d2d66e0490c5a"
+   },
+   "PST": {
+    "steps": 3984,
+    "modes_different_steps": 2200,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 1784,
+    "tidal_input_steps": 3984,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 1559,
+    "two_thirds_effective_steps": 1559
+   },
+   "Pacific": {
+    "steps": 3984,
+    "modes_different_steps": 2200,
+    "all_radial_shut_steps": 0,
+    "tidal_log_steps": 1784,
+    "tidal_input_steps": 3984,
+    "logged_one_gate_offline_steps": 0,
+    "nominal_count_mismatch_steps": 1559,
+    "two_thirds_effective_steps": 1559
+   }
+  }
+ },
+ "packages": {
+  "frozen-20261204": {
+   "channels_ft": {
+    "434": {
+     "upnode": 353,
+     "downnode": 354,
+     "length": 20338
+    },
+    "435": {
+     "upnode": 354,
+     "downnode": 355,
+     "length": 10590
+    },
+    "436": {
+     "upnode": 355,
+     "downnode": 464,
+     "length": 7463
+    },
+    "511": {
+     "upnode": 464,
+     "downnode": 417,
+     "length": 5709
+    },
+    "512": {
+     "upnode": 417,
+     "downnode": 418,
+     "length": 7234
+    },
+    "513": {
+     "upnode": 418,
+     "downnode": 420,
+     "length": 30433
+    },
+    "517": {
+     "upnode": 422,
+     "downnode": 425,
+     "length": 13301
+    },
+    "528": {
+     "upnode": 376,
+     "downnode": 428,
+     "length": 1220
+    }
+   },
+   "structure_ft": {
+    "name": "montezuma_salinity_control",
+    "reservoir": false,
+    "obj": "512",
+    "node": 418,
+    "devices": [
+     {
+      "name": "boat_lock",
+      "pipe": false,
+      "count": 1.0,
+      "width": 20.0,
+      "elev": -7.51,
+      "height": 9999.0,
+      "cf_to": 0.8,
+      "cf_from": 0.8,
+      "op": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "flashboards",
+      "pipe": false,
+      "count": 1.0,
+      "width": 66.0,
+      "elev": -17.01,
+      "height": 9999.0,
+      "cf_to": 1.0,
+      "cf_from": 1.0,
+      "op": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "modified_flashboard",
+      "pipe": false,
+      "count": 1.0,
+      "width": 40.0,
+      "elev": -8.51,
+      "height": 1.0,
+      "cf_to": 0.6,
+      "cf_from": 0.6,
+      "op": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "radial_gates",
+      "pipe": false,
+      "count": 3.0,
+      "width": 36.0,
+      "elev": -22.51,
+      "height": 9999.0,
+      "cf_to": 1.0,
+      "cf_from": 1.0,
+      "op": [
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "radial_expressions": [
+    [
+     "mscs_calc",
+     "ts(name=mscs_op) < 0"
+    ],
+    [
+     "mscs_dhopen",
+     "(chan_stage(channel=512,dist=6038) - chan_stage(channel=513,dist=0)) > 0.3"
+    ],
+    [
+     "mscs_g3close",
+     "(ts(name=mscs_op)) < 0.0001 AND (ts(name=mscs_op)) > -0.0001"
+    ],
+    [
+     "mscs_g3open",
+     "(ts(name=mscs_op)-1.0) < 0.0001 AND (ts(name=mscs_op)-1.0) > -0.0001"
+    ],
+    [
+     "mscs_velclose",
+     "chan_vel(channel=512,dist=5750) < -0.1"
+    ]
+   ],
+   "rules": [
+    [
+     "mscs_boatlock_op",
+     "SET gate_op(gate=montezuma_salinity_control,device=boat_lock,direction=from_node) to ts(name = mtzsl_boatlock_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_boatlock_op_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=boat_lock,direction=to_node) to ts(name = mtzsl_boatlock_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_close",
+     "SET gate_op(gate=montezuma_salinity_control,device=radial_gates,direction=from_node) TO 0.0",
+     "(mscs_velclose AND mscs_calc) OR (mscs_g3close)"
+    ],
+    [
+     "mscs_close_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=radial_gates,direction=to_node) TO 0.0",
+     "(mscs_velclose AND mscs_calc) OR (mscs_g3close)"
+    ],
+    [
+     "mscs_flashboard_op",
+     "SET gate_op(gate=montezuma_salinity_control,device=flashboards,direction=from_node) to ts(name = mtzsl_flashboard_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_flashboard_op_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=flashboards,direction=to_node) to ts(name = mtzsl_flashboard_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_modifiedFB_op",
+     "SET gate_op(gate=montezuma_salinity_control,device=modified_flashboard,direction=from_node) to ts(name = mtzsl_modfb_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_modifiedFB_op_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=modified_flashboard,direction=to_node) to ts(name = mtzsl_modfb_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_open",
+     "SET gate_op(gate=montezuma_salinity_control,device=radial_gates,direction=from_node) TO ts(name=mscs_fract_fromnode)",
+     "(mscs_dhopen AND mscs_calc) OR (mscs_g3open)"
+    ],
+    [
+     "mscs_open_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=radial_gates,direction=to_node) TO ts(name=mscs_fract_tonode)",
+     "(mscs_dhopen AND mscs_calc) OR (mscs_g3open)"
+    ]
+   ],
+   "input_dss_sha256": "09e12867219e3706349120a8de6897cc412abe1b35d77097d7aa39ea3bb16c78",
+   "series": {
+    "mscs_fract_fromnode": "/HIST+GATE/MTZSL/RADIAL_FRACT_UP//IR-DECADE/DWR-ESO/",
+    "mscs_fract_tonode": "/HIST+GATE/MTZSL/RADIAL_FRACT_DOWN//IR-DECADE/DWR-ESO/",
+    "mscs_op": "/HIST+GATE/MTZSL/RADIAL_OP//IR-DECADE/DWR-ESO/",
+    "mtzsl_boatlock_op": "/HIST+GATE/MTZSL/BOATLOCK_OP//IR-DECADE/DWR-ESO/",
+    "mtzsl_flashboard_op": "/HIST+GATE/MTZSL/FLASHBOARD_OP//IR-DECADE/DWR-ESO/",
+    "mtzsl_modfb_op": "/HIST+GATE/MTZSL/MOD_FLASHBOARD_OP//IR-DECADE/DWR-ESO/"
+   }
+  },
+  "nov19-frozen": {
+   "channels_ft": {
+    "434": {
+     "upnode": 353,
+     "downnode": 354,
+     "length": 20338
+    },
+    "435": {
+     "upnode": 354,
+     "downnode": 355,
+     "length": 10590
+    },
+    "436": {
+     "upnode": 355,
+     "downnode": 464,
+     "length": 7463
+    },
+    "511": {
+     "upnode": 464,
+     "downnode": 417,
+     "length": 5709
+    },
+    "512": {
+     "upnode": 417,
+     "downnode": 418,
+     "length": 7234
+    },
+    "513": {
+     "upnode": 418,
+     "downnode": 420,
+     "length": 30433
+    },
+    "517": {
+     "upnode": 422,
+     "downnode": 425,
+     "length": 13301
+    },
+    "528": {
+     "upnode": 376,
+     "downnode": 428,
+     "length": 1220
+    }
+   },
+   "structure_ft": {
+    "name": "montezuma_salinity_control",
+    "reservoir": false,
+    "obj": "512",
+    "node": 418,
+    "devices": [
+     {
+      "name": "boat_lock",
+      "pipe": false,
+      "count": 1.0,
+      "width": 20.0,
+      "elev": -7.51,
+      "height": 9999.0,
+      "cf_to": 0.8,
+      "cf_from": 0.8,
+      "op": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "flashboards",
+      "pipe": false,
+      "count": 1.0,
+      "width": 66.0,
+      "elev": -17.01,
+      "height": 9999.0,
+      "cf_to": 1.0,
+      "cf_from": 1.0,
+      "op": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "modified_flashboard",
+      "pipe": false,
+      "count": 1.0,
+      "width": 40.0,
+      "elev": -8.51,
+      "height": 1.0,
+      "cf_to": 0.6,
+      "cf_from": 0.6,
+      "op": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "name": "radial_gates",
+      "pipe": false,
+      "count": 3.0,
+      "width": 36.0,
+      "elev": -22.51,
+      "height": 9999.0,
+      "cf_to": 1.0,
+      "cf_from": 1.0,
+      "op": [
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "radial_expressions": [
+    [
+     "mscs_calc",
+     "ts(name=mscs_op) < 0"
+    ],
+    [
+     "mscs_dhopen",
+     "(chan_stage(channel=512,dist=6038) - chan_stage(channel=513,dist=0)) > 0.3"
+    ],
+    [
+     "mscs_g3close",
+     "(ts(name=mscs_op)) < 0.0001 AND (ts(name=mscs_op)) > -0.0001"
+    ],
+    [
+     "mscs_g3open",
+     "(ts(name=mscs_op)-1.0) < 0.0001 AND (ts(name=mscs_op)-1.0) > -0.0001"
+    ],
+    [
+     "mscs_velclose",
+     "chan_vel(channel=512,dist=5750) < -0.1"
+    ]
+   ],
+   "rules": [
+    [
+     "mscs_boatlock_op",
+     "SET gate_op(gate=montezuma_salinity_control,device=boat_lock,direction=from_node) to ts(name = mtzsl_boatlock_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_boatlock_op_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=boat_lock,direction=to_node) to ts(name = mtzsl_boatlock_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_close",
+     "SET gate_op(gate=montezuma_salinity_control,device=radial_gates,direction=from_node) TO 0.0",
+     "(mscs_velclose AND mscs_calc) OR (mscs_g3close)"
+    ],
+    [
+     "mscs_close_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=radial_gates,direction=to_node) TO 0.0",
+     "(mscs_velclose AND mscs_calc) OR (mscs_g3close)"
+    ],
+    [
+     "mscs_flashboard_op",
+     "SET gate_op(gate=montezuma_salinity_control,device=flashboards,direction=from_node) to ts(name = mtzsl_flashboard_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_flashboard_op_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=flashboards,direction=to_node) to ts(name = mtzsl_flashboard_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_modifiedFB_op",
+     "SET gate_op(gate=montezuma_salinity_control,device=modified_flashboard,direction=from_node) to ts(name = mtzsl_modfb_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_modifiedFB_op_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=modified_flashboard,direction=to_node) to ts(name = mtzsl_modfb_op)",
+     "TRUE"
+    ],
+    [
+     "mscs_open",
+     "SET gate_op(gate=montezuma_salinity_control,device=radial_gates,direction=from_node) TO ts(name=mscs_fract_fromnode)",
+     "(mscs_dhopen AND mscs_calc) OR (mscs_g3open)"
+    ],
+    [
+     "mscs_open_to",
+     "SET gate_op(gate=montezuma_salinity_control,device=radial_gates,direction=to_node) TO ts(name=mscs_fract_tonode)",
+     "(mscs_dhopen AND mscs_calc) OR (mscs_g3open)"
+    ]
+   ],
+   "input_dss_sha256": "497022684ae95c8d1486e724acb770c355817972d35b8333d25cb9a0140215a6",
+   "series": {
+    "mscs_fract_fromnode": "/HIST+GATE/MTZSL/RADIAL_FRACT_UP//IR-DECADE/DWR-ESO/",
+    "mscs_fract_tonode": "/HIST+GATE/MTZSL/RADIAL_FRACT_DOWN//IR-DECADE/DWR-ESO/",
+    "mscs_op": "/HIST+GATE/MTZSL/RADIAL_OP//IR-DECADE/DWR-ESO/",
+    "mtzsl_boatlock_op": "/HIST+GATE/MTZSL/BOATLOCK_OP//IR-DECADE/DWR-ESO/",
+    "mtzsl_flashboard_op": "/HIST+GATE/MTZSL/FLASHBOARD_OP//IR-DECADE/DWR-ESO/",
+    "mtzsl_modfb_op": "/HIST+GATE/MTZSL/MOD_FLASHBOARD_OP//IR-DECADE/DWR-ESO/"
+   }
+  }
+ }
+}

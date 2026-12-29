@@ -1,0 +1,94 @@
+{
+  "id": "sherman-route-label-20261229",
+  "title": "Does Sacramento water reach the Antioch bank, or turn back first?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Resolving travel distance makes far more water return to the side it entered. Instant mixing overstates the two-way exchange.",
+  "question": "Bulk exchange can hide water circulating back to the same side of a junction. A conservative source label can separate residence from one-way passage.",
+  "method": [
+    "Trace a passive source label on fixed wet volumes and signed fluxes. Compare instantaneous mixing against travel resolved through contiguous channel volume. At each outlet account separately for returned water, alternate exits and residual storage. Never use subsequent station observations as input. Check hydraulic sign consistency, label bounds and conservation. Preserve all existing whole-system flow and salt scores."
+  ],
+  "measured": [
+    "Require finite fractional content in [0,1] within 1e-8, a closed label budget within 1e-6 relative and valid direction-dependent water inventory. If missing sources or aggregate faces prevent closure, limit conclusions and diagnose the discrepancy. These labels alone cannot qualify a new solver."
+  ],
+  "results": [
+    "With one mixed compartment per channel, 63.5–65.9% of Sacramento inflow exited back to the Sacramento side in the same run. With twice the model resolution the range was about 82.5–87.7%.",
+    "At twice the resolution the gross Sacramento contribution leaving through the two Donlon mouths was 8.69–11.28 m³/s. The reverse contribution was 1.15–4.90 m³/s. The one-compartment estimate of the first quantity was 13.66–15.67 m³/s.",
+    "The maximum relative label budget error was below 6.4 × 10⁻¹⁵. The worst departure from a sum of one was below 2.9 × 10⁻¹⁵. The calculation also accounts for initial water leaving and labeled water still in storage."
+  ],
+  "limitations": [
+    "The labels indicate the most recent entry into this domain. They discard provenance after exit. Differences persist between the finer grids and there is no independent dye-tracer validation.",
+    "Use the existing six own-water development cases from August 19, September 3, October 3, October 18, November 2 at 08 UTC and November 19 at 12 UTC in 2026. Keep each original issue cutoff. The first five trace 336 hours and the last traces 332. For reconstruction, historical external forcing can contain information learned later. Do not touch protected cases. The physical control is the guarded initialization at 77abf861, with the same seven-day warm-up and the same 8 of 43 sites excluded from initialization. No competitor output may enter the solution. Cases are reused and their lead periods overlap. The observed times need not be the original delivery times. Site offset, depth, event-related gaps and instrument drift remain possible."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Water origin depends on the distance traveled before the tide reverses. The label ledger distinguishes short return paths from complete passage.",
+  "prediction": "No conductivity values enter this experiment. A change in the label fraction is not an improvement against a sensor or DSM2.",
+  "decision": "Retain the three-resolution diagnostic. Test ordered transport and separation at the junction against real conductivity readings.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/sherman-route-label-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "Transport and budget",
+      "path": "tools/validation/bay_reaches_20261229/labels.py"
+    },
+    {
+      "label": "Face ledger",
+      "path": "tools/validation/bay_reaches_20261229/sherman.py"
+    },
+    {
+      "label": "aug19 source and exit volumes",
+      "path": "tools/validation/bay_reaches_20261229/aug19-labels.json"
+    },
+    {
+      "label": "sep03 source and exit volumes",
+      "path": "tools/validation/bay_reaches_20261229/sep03-labels.json"
+    },
+    {
+      "label": "oct03 source and exit volumes",
+      "path": "tools/validation/bay_reaches_20261229/oct03-labels.json"
+    },
+    {
+      "label": "oct18 source and exit volumes",
+      "path": "tools/validation/bay_reaches_20261229/oct18-labels.json"
+    },
+    {
+      "label": "nov02 source and exit volumes",
+      "path": "tools/validation/bay_reaches_20261229/nov02-labels.json"
+    },
+    {
+      "label": "nov19 source and exit volumes",
+      "path": "tools/validation/bay_reaches_20261229/nov19-labels.json"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

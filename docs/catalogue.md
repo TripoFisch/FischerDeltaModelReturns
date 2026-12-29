@@ -361,6 +361,32 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_gate_wave_20261227/cross-channel-water-budget-plan.md`](../tools/validation/bay_gate_wave_20261227/cross-channel-water-budget-plan.md)
 - [`tools/validation/bay_gate_wave_20261227/cross-channel-wave-plan.md`](../tools/validation/bay_gate_wave_20261227/cross-channel-wave-plan.md)
 
+## Validation archive / bay_heatwaves_20261229
+
+- [`tools/validation/bay_heatwaves_20261229/README.md`](../tools/validation/bay_heatwaves_20261229/README.md)
+- [`tools/validation/bay_heatwaves_20261229/agreement-plan.md`](../tools/validation/bay_heatwaves_20261229/agreement-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/archive-plan.md`](../tools/validation/bay_heatwaves_20261229/archive-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/bounds-plan.md`](../tools/validation/bay_heatwaves_20261229/bounds-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/climate-plan.md`](../tools/validation/bay_heatwaves_20261229/climate-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/consensus-plan.md`](../tools/validation/bay_heatwaves_20261229/consensus-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/contrasts.md`](../tools/validation/bay_heatwaves_20261229/contrasts.md)
+- [`tools/validation/bay_heatwaves_20261229/dose-plan.md`](../tools/validation/bay_heatwaves_20261229/dose-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/episodes-plan.md`](../tools/validation/bay_heatwaves_20261229/episodes-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/equilibrium-plan.md`](../tools/validation/bay_heatwaves_20261229/equilibrium-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/filter-plan.md`](../tools/validation/bay_heatwaves_20261229/filter-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/front-plan.md`](../tools/validation/bay_heatwaves_20261229/front-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/innovation-plan.md`](../tools/validation/bay_heatwaves_20261229/innovation-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/limits.md`](../tools/validation/bay_heatwaves_20261229/limits.md)
+- [`tools/validation/bay_heatwaves_20261229/momentum-plan.md`](../tools/validation/bay_heatwaves_20261229/momentum-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/reconcile-plan.md`](../tools/validation/bay_heatwaves_20261229/reconcile-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/reproduce.md`](../tools/validation/bay_heatwaves_20261229/reproduce.md)
+- [`tools/validation/bay_heatwaves_20261229/sensor-plan.md`](../tools/validation/bay_heatwaves_20261229/sensor-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/separate-plan.md`](../tools/validation/bay_heatwaves_20261229/separate-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/shared-plan.md`](../tools/validation/bay_heatwaves_20261229/shared-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/supply-plan.md`](../tools/validation/bay_heatwaves_20261229/supply-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/uncertainty-plan.md`](../tools/validation/bay_heatwaves_20261229/uncertainty-plan.md)
+- [`tools/validation/bay_heatwaves_20261229/vintage-plan.md`](../tools/validation/bay_heatwaves_20261229/vintage-plan.md)
+
 ## Validation archive / bay_hybrid_20261228
 
 - [`tools/validation/bay_hybrid_20261228/README.md`](../tools/validation/bay_hybrid_20261228/README.md)
@@ -677,6 +703,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_miner_seasons_20261227/miner-season-neighbors-plan.md`](../tools/validation/bay_miner_seasons_20261227/miner-season-neighbors-plan.md)
 - [`tools/validation/bay_miner_seasons_20261227/miner-season-salt-plan.md`](../tools/validation/bay_miner_seasons_20261227/miner-season-salt-plan.md)
 
+## Validation archive / bay_montezuma_20261229
+
+- [`tools/validation/bay_montezuma_20261229/flow-direction-plan.md`](../tools/validation/bay_montezuma_20261229/flow-direction-plan.md)
+- [`tools/validation/bay_montezuma_20261229/gate-audit-plan.md`](../tools/validation/bay_montezuma_20261229/gate-audit-plan.md)
+- [`tools/validation/bay_montezuma_20261229/national-steel-plan.md`](../tools/validation/bay_montezuma_20261229/national-steel-plan.md)
+- [`tools/validation/bay_montezuma_20261229/operations.md`](../tools/validation/bay_montezuma_20261229/operations.md)
+
 ## Validation archive / bay_nearshore_current_contest
 
 - [`tools/validation/bay_nearshore_current_contest/README.md`](../tools/validation/bay_nearshore_current_contest/README.md)
@@ -715,6 +748,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_port_20261227/port-chicago-driver-plan.md`](../tools/validation/bay_port_20261227/port-chicago-driver-plan.md)
 - [`tools/validation/bay_port_20261227/port-chicago-match-plan.md`](../tools/validation/bay_port_20261227/port-chicago-match-plan.md)
 - [`tools/validation/bay_port_20261227/port-chicago-position-plan.md`](../tools/validation/bay_port_20261227/port-chicago-position-plan.md)
+
+## Validation archive / bay_reaches_20261229
+
+- [`tools/validation/bay_reaches_20261229/reproduce.md`](../tools/validation/bay_reaches_20261229/reproduce.md)
+- [`tools/validation/bay_reaches_20261229/sherman-habitat-plan.md`](../tools/validation/bay_reaches_20261229/sherman-habitat-plan.md)
+- [`tools/validation/bay_reaches_20261229/sherman-pumping-plan.md`](../tools/validation/bay_reaches_20261229/sherman-pumping-plan.md)
+- [`tools/validation/bay_reaches_20261229/sherman-route-label-plan.md`](../tools/validation/bay_reaches_20261229/sherman-route-label-plan.md)
 
 ## Validation archive / bay_sacramento_20261227
 

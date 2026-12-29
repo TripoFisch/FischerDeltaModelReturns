@@ -1,0 +1,11 @@
+# What did a nominal 80% interval really cover on day 14?
+
+Registered December 29, 2026 UTC before evaluating this experiment.
+
+Summer errors improved under several water models but local cold- and warm-spell bias might invalidate uncertainty bounds. The spring sample is short and water thermometers have no receipt history.
+
+Apply the original reflected-error range to hold-last, seasonal, short, smooth and the four forecasts in the dose experiment on complete common target days. Compare predictions using all 24 hours to observed means with at least 18 readings. Keep issues separate, pool only the same group and lead in the preceding 56 strictly completed target dates, require 20 earlier local values and 60 in the group. Use absolute-error order statistic ceiling of 0.8 times one plus sample count. Check interval coverage, tails, width, score, probability error and matched RMSE for all leads, week two and specifically day 14. Report unsupported spring separately. No matched external water predictions are archived.
+
+Require 75–85% realized coverage with a narrower mean interval and lower mean interval score (width plus ten times distance outside) against seasonal, short and smooth for each summer group and year, across all, second week and day 14. For 14 consecutive starts from July 1, require 70% coverage in every block with at least 100 paired station-days. Report both indicator probability errors separately. Missing bands do not count as a success. No change to operational, temperature or fish forecasts.
+
+Fixed historical reconstruction with Sturgeon 2.1.3 research helpers and the earlier bay_hybrid_20261228 inputs. Cover the same 12 gauges in the rivers and interior, 22 daily starts May 26 to June 16 and 142 July 1 to November 19 of 2023, 2024 and 2026. Issue at 08 UTC. Water observations through issue by measurement time only, first receipt unknown. NOAA GEFS control initialized 20 hours before the water issue, archived publication metadata no later than issue. Keep each forecast intact and never update a trajectory from later observations. No new reserve dates, 2025 temperatures, weather downloads or operational changes. No comparable rival water-temperature forecast. Dates overlap, were previously studied and are not independent confirmation.

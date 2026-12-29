@@ -1,0 +1,108 @@
+{
+  "id": "heatwaves-innovation-20261229",
+  "title": "Can a weather change move the water without double-counting the earlier air?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "The change from launch weather mattered more than retaining all the heat.",
+  "question": "The water already contains heat from the air near issue. Heating it again by the same departure could amplify a persistent seasonal bias.",
+  "method": [
+    "Retain the frozen smoothed prediction. Apply the missing part of the original half weight, one half times one minus water retention to the elapsed days, to weather innovations carried by the same water balance. Define innovations by subtracting (1) the issue-day air departure held constant, (2) that departure decayed once per day by the frozen 2021 to 2022 lag-one air correlation, and (3) that departure decayed by the station water retention instead. For each variant smooth the innovations from day six. Report both event blocks and all losses."
+  ],
+  "measured": [
+    "Compare on at least 18 common hours per station-day, always comparing the same hours. Require lower full and second-week RMSE and MAE, no increase in day-14 RMSE or whole 90th percentile absolute error, no station RMSE more than 5% worse. Check separately in each year, group and season, against seasonal, five-day and extended forecasts. Also repeat on the earlier additional summer starts. Keep the original fallbacks. No selection per place or year. An adverse panel precludes replacement. Retain all measurements. No biological, interval or live change."
+  ],
+  "results": [
+    "Subtracting the unchanging launch-air departure reduced summer RMSE by 5.88%. Using the older air persistence reduced it by 4.51%.",
+    "Using each gauge's water residence proxy improved summer RMSE by 6.09% and spring by 4.16%. Only four of six groups passed in each calendar."
+  ],
+  "limitations": [
+    "Fixed historical reconstruction with Sturgeon 2.1.3 research helpers and the earlier bay_hybrid_20261228 inputs. Cover the same 12 gauges in the rivers and interior, 22 daily starts May 26 to June 16 and 142 July 1 to November 19 of 2023, 2024 and 2026. Issue at 08 UTC. Water observations through issue by measurement time only, first receipt unknown. NOAA GEFS control initialized 20 hours before the water issue, archived publication metadata no later than issue. Keep each forecast intact and never update a trajectory from later observations. No new reserve dates, 2025 temperatures, weather downloads or operational changes. No comparable rival water-temperature forecast. Dates overlap, were previously studied and are not independent confirmation.",
+    "All tests use overlapping retrospective issues. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B ledger_hw.py and compare the evidence and support counts. The forecast arrays in scratch are reproducible derivatives."
+  ],
+  "physics": "Weather over the water at launch overlaps with information in its starting temperature. Thermal retention does not identify water travel time.",
+  "prediction": "Gains were larger than for pulse age alone. Individual panels still regressed.",
+  "decision": "Retain the existing forecast. Test changes that both the current and preceding forecast support.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heatwaves_20261229/innovation-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Original measurements and errors",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "weather-fits.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-fits.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/contrasts.md",
+      "label": "All temperature comparisons"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/recovery.json",
+      "label": "recovery.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/heat_age.py",
+      "label": "heat_age.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/score_hw.py",
+      "label": "score_hw.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/controls-scores.json",
+      "label": "Shared controls by gauge and lead"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/difference-scores.json",
+      "label": "difference-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/innovate-scores.json",
+      "label": "innovate-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/advection-scores.json",
+      "label": "advection-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/ledger_hw.py",
+      "label": "Reproduction and verification"
+    }
+  ]
+}

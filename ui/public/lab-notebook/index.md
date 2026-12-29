@@ -8,6 +8,31 @@ Research results can describe a rejected trial. Check the decision before using 
 
 ## Experiments
 
+- [Does Sacramento water reach the Antioch bank, or turn back first?](https://tripofisch.com/sturgeon/lab-notebook/sherman-route-label-20261229.html) · 2026-12-29 · completed
+- [Where does the volume transferred past Sherman Island go?](https://tripofisch.com/sturgeon/lab-notebook/sherman-pumping-20261229.html) · 2026-12-29 · completed
+- [Which Sherman Lake openings are actually resolved?](https://tripofisch.com/sturgeon/lab-notebook/sherman-habitat-20261229.html) · 2026-12-29 · completed
+- [Which way is positive flow through National Steel?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-national-steel-20261229.html) · 2026-12-29 · completed
+- [Did the Montezuma Slough gate rules capture the summer breakdowns?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-gate-audit-20261229.html) · 2026-12-29 · completed
+- [Does National Steel record a known freshwater diversion as positive or negative?](https://tripofisch.com/sturgeon/lab-notebook/montezuma-flow-direction-20261229.html) · 2026-12-29 · completed
+- [Can earlier weather errors warn of a later cooling miss?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-vintage-20261229.html) · 2026-12-29 · completed
+- [Can today's warning signs widen uncertainty before misses cluster?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-uncertainty-20261229.html) · 2026-12-29 · completed
+- [Can a regional thermal anomaly represent incoming water?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-supply-20261229.html) · 2026-12-29 · completed
+- [Can other thermometers distinguish a regional heat event from one hot site?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-shared-20261229.html) · 2026-12-29 · completed
+- [Should the forecast keep some recent heating even after the starting water has left?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-separate-20261229.html) · 2026-12-29 · completed
+- [Could an anomalous launch thermometer or missing hours explain the apparent weather gains?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-sensor-20261229.html) · 2026-12-29 · completed
+- [Do persistent water and air giving the same signal justify less mean reversion?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-reconcile-20261229.html) · 2026-12-29 · completed
+- [Can a measured heat tendency predict an incoming thermal pulse?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-momentum-20261229.html) · 2026-12-29 · completed
+- [Can a weather change move the water without double-counting the earlier air?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-innovation-20261229.html) · 2026-12-29 · completed
+- [Can a moving weather front be anticipated from successive air forecasts?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-front-20261229.html) · 2026-12-29 · completed
+- [Can a slow heat reservoir separate an active surface from delayed cooling?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-filter-20261229.html) · 2026-12-29 · completed
+- [Does the arriving air warm water relative to its own starting temperature?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-equilibrium-20261229.html) · 2026-12-29 · completed
+- [Which part of the old water forecast failed in a hot and a cold fortnight?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-episodes-20261229.html) · 2026-12-29 · completed
+- [Do smaller water errors improve the duration of fish temperature exposure?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-dose-20261229.html) · 2026-12-29 · completed
+- [How much launch weather should escape to the next fortnight?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-consensus-20261229.html) · 2026-12-29 · completed
+- [Is spring water remembering an inlet colder than the annual norm?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-climate-20261229.html) · 2026-12-29 · completed
+- [What did a nominal 80% interval really cover on day 14?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-bounds-20261229.html) · 2026-12-29 · completed
+- [Can we recover the full spring and summer temperature tests before changing heat transport?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-archive-20261229.html) · 2026-12-29 · completed
+- [Can a second air forecast identify a lasting change without admitting erratic weather?](https://tripofisch.com/sturgeon/lab-notebook/heatwaves-agreement-20261229.html) · 2026-12-29 · completed
 - [Do better spring means also protect temperature range decisions?](https://tripofisch.com/sturgeon/lab-notebook/delta-may-indicators-20261229.html) · 2026-12-29 · completed
 - [Does attenuating later air departures protect the spring forecast in other years?](https://tripofisch.com/sturgeon/lab-notebook/delta-may-discount-20261229.html) · 2026-12-29 · completed
 - [Can the channel retain a sustained weather signal while ignoring a change of sign?](https://tripofisch.com/sturgeon/lab-notebook/delta-may-coherence-20261229.html) · 2026-12-29 · completed

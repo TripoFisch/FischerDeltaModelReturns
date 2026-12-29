@@ -1,0 +1,108 @@
+{
+  "id": "heatwaves-supply-20261229",
+  "title": "Can a regional thermal anomaly represent incoming water?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Peer agreement improved every spring average and still missed one full spring check.",
+  "question": "Persistence of a single station might reflect local heat or a compromised instrument. Similar historical departures elsewhere would be consistent with a common supply signal.",
+  "method": [
+    "Use the climate experiment's full mixed response and three-vintage median forecast. Estimate a regional background from the other active stations' preceding 14 measured daily departures, each station requiring at least 10 valid days. Test a median from the other active stations in the same group, one across both groups and a same-group signal limited to the smaller persistent anomaly supported by both site and peers. Require three eligible peers in group and six across groups. No support gives the previous forecast. This tests a proxy, without claiming a hydraulic connection."
+  ],
+  "measured": [
+    "Compare on at least 18 common hours per station-day, always comparing the same hours. Require lower full and second-week RMSE and MAE, no increase in day-14 RMSE or whole 90th percentile absolute error, no station RMSE more than 5% worse. Check separately in each year, group and season, against seasonal, five-day and extended forecasts. Also repeat on the earlier additional summer starts. Keep the original fallbacks. No selection per place or year. An adverse panel precludes replacement. Retain all measurements. No biological, interval or live change."
+  ],
+  "results": [
+    "Using the same group or all gauges cut summer error by 1.71% and 2.19%. Both passed only two of six summer panels.",
+    "Keeping only the shared signed departure reduced summer RMSE by 3.50% and spring by 3.36%, meeting four of six summer and five of six spring requirements."
+  ],
+  "limitations": [
+    "Fixed historical reconstruction with Sturgeon 2.1.3 research helpers and the earlier bay_hybrid_20261228 inputs. Cover the same 12 gauges in the rivers and interior, 22 daily starts May 26 to June 16 and 142 July 1 to November 19 of 2023, 2024 and 2026. Issue at 08 UTC. Water observations through issue by measurement time only, first receipt unknown. NOAA GEFS control initialized 20 hours before the water issue, archived publication metadata no later than issue. Keep each forecast intact and never update a trajectory from later observations. No new reserve dates, 2025 temperatures, weather downloads or operational changes. No comparable rival water-temperature forecast. Dates overlap, were previously studied and are not independent confirmation.",
+    "All tests use overlapping retrospective issues. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B ledger_hw.py and compare the evidence and support counts. The forecast arrays in scratch are reproducible derivatives."
+  ],
+  "physics": "Nearby gauges can see the same weather without exchanging this particular water.",
+  "prediction": "Local agreement was preferable to importing the whole group's offset. The spring gain came with summer losses against the prior alternative.",
+  "decision": "Keep peer agreement as a clue and retain the original model.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heatwaves_20261229/supply-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Original measurements and errors",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "weather-fits.json",
+      "path": "tools/validation/bay_hybrid_20261228/weather-fits.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/contrasts.md",
+      "label": "All temperature comparisons"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/supply.json",
+      "label": "supply.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/background_hw.py",
+      "label": "background_hw.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/score_hw.py",
+      "label": "score_hw.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/controls-scores.json",
+      "label": "Shared controls by gauge and lead"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/community-scores.json",
+      "label": "community-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/combined-scores.json",
+      "label": "combined-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/agreement-scores.json",
+      "label": "agreement-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/ledger_hw.py",
+      "label": "Reproduction and verification"
+    }
+  ]
+}

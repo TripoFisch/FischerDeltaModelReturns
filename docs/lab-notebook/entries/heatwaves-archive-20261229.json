@@ -1,0 +1,104 @@
+{
+  "id": "heatwaves-archive-20261229",
+  "title": "Can we recover the full spring and summer temperature tests before changing heat transport?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Every paired baseline was recovered to numerical precision.",
+  "question": "A forecast score can change when a gauge drops out, a weather vintage is wrong or an unsupported sensor receives weather.",
+  "method": [
+    "Recompute hold, seasonal, five-day and extended predictions from the archived water and single-issue weather fields. Rebuild spring hourly inputs, preserving each cutoff. Require exact agreement of repeated clocks, masks and day means against the retained comparisons. Determine where mean error and 90th percentile error are largest, including the 2026 July 29 to August 11 and 2024 September 23 to October 6 starts in the Delta."
+  ],
+  "measured": [
+    "Stop candidate scoring if the seasonal, short or smoothed paired error arrays differ by more than 1e-9°C or support changes. Require 66,672 summer and autumn plus 10,154 spring station-days. Report missing hours and both event blocks. This is a control check only."
+  ],
+  "results": [
+    "The archive recovers 66,672 summer and autumn plus 10,154 spring station-days, including 11,188 partial days. There were 5,830 possible days without enough support.",
+    "The largest paired difference from saved controls was below 4e-13°C. Fixing a station-axis diagnostic changed none of 54 original candidate arrays. All 43 variants repeated exactly on the early half of each calendar when denied targets and later cycles."
+  ],
+  "limitations": [
+    "Fixed historical reconstruction with Sturgeon 2.1.3 research helpers and the earlier bay_hybrid_20261228 inputs. Cover the same 12 gauges in the rivers and interior, 22 daily starts May 26 to June 16 and 142 July 1 to November 19 of 2023, 2024 and 2026. Issue at 08 UTC. Water observations through issue by measurement time only, first receipt unknown. NOAA GEFS control initialized 20 hours before the water issue, archived publication metadata no later than issue. Keep each forecast intact and never update a trajectory from later observations. No new reserve dates, 2025 temperatures, weather downloads or operational changes. No comparable rival water-temperature forecast. Dates overlap, were previously studied and are not independent confirmation.",
+    "All tests use overlapping retrospective issues. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B ledger_hw.py and compare the evidence and support counts. The forecast arrays in scratch are reproducible derivatives."
+  ],
+  "physics": "The water and air clocks agree with the earlier experiment. Gauge receipt timing remains unknown.",
+  "prediction": "This reproduces a benchmark without testing a model improvement.",
+  "decision": "Use the recovered controls for research only.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heatwaves_20261229/archive-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Original measurements and errors",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "may.md",
+      "path": "tools/validation/bay_hybrid_20261228/may.md"
+    },
+    {
+      "label": "weather-risk.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-risk.md"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/archive_hw.py",
+      "label": "archive_hw.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/archive.json",
+      "label": "archive.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/score_hw.py",
+      "label": "score_hw.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/controls-scores.json",
+      "label": "Shared controls by gauge and lead"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/audit_hw.py",
+      "label": "audit_hw.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/audit.json",
+      "label": "audit.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/ledger_hw.py",
+      "label": "Reproduction and verification"
+    }
+  ]
+}

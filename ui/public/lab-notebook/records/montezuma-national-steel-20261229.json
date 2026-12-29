@@ -1,0 +1,91 @@
+{
+  "id": "montezuma-national-steel-20261229",
+  "title": "Which way is positive flow through National Steel?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "The measured slope pointed toward a positive marshward discharge convention, but the October comparison was too weak to establish it.",
+  "results": [
+    "The October check had 1,343 paired records. Correlations of head difference with discharge and acceleration were 0.315 and 0.259. Neither reached 0.4. In September the corresponding correlations were 0.458 and 0.209 over 767 paired observations.",
+    "Flow and velocity had consistent signs on all 1,331 nonzero October and 762 September pairs. Both fields rely on the same monitoring system."
+  ],
+  "physics": "Water levels across the reach alone cannot resolve the data convention reliably under this test.",
+  "prediction": "No model prediction entered the sign check.",
+  "decision": "Withhold direction under the slope test. Try an independently published diversion and observed gate-operation contrasts in a separate experiment.",
+  "physics_verdict": "withheld",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Kept the failed October threshold. Registered the historical diversion check without choosing a sign from modeled discharge."
+    }
+  ],
+  "question": "Can the water levels at Roaring River and National Steel establish how to compare the discharge directions without choosing the sign that fits our model?",
+  "method": [
+    "Compare acceleration and discharge with the observed water-level difference on open-gate days. Check October first and verify in September. Confirm velocity and flow have consistent signs."
+  ],
+  "measured": [
+    "Use common quarter-hour observations with blank flags and valid native units. Require at least 500 paired samples in both periods and consistent direction before making a signed comparison."
+  ],
+  "limitations": [
+    "A slope between distant sites need not match the exact local slope. Velocity and flow from one instrument are not independent evidence."
+  ],
+  "reproduction": [
+    "Use recorded CSV hashes and gate audit clocks."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/national-steel-plan.md"
+    },
+    {
+      "label": "Previous input receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Previous replay instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    },
+    {
+      "label": "Broad score definitions",
+      "path": "tools/validation/bay_slough_physics_20261228/score_slough.py"
+    },
+    {
+      "label": "Gate audit",
+      "path": "tools/validation/bay_montezuma_20261229/gate-audit-plan.md"
+    },
+    {
+      "label": "Agency sources and reproduction",
+      "path": "tools/validation/bay_montezuma_20261229/operations.md"
+    },
+    {
+      "label": "Log extract and clock conversions",
+      "path": "tools/validation/bay_montezuma_20261229/dwr.json"
+    },
+    {
+      "label": "Inputs and support",
+      "path": "tools/validation/bay_montezuma_20261229/audit.json"
+    },
+    {
+      "label": "Gate and time helpers",
+      "path": "tools/validation/bay_montezuma_20261229/marsh.py"
+    },
+    {
+      "label": "Station retrieval",
+      "path": "tools/validation/bay_montezuma_20261229/fetch_stations.py"
+    },
+    {
+      "label": "Hydraulic and field audit",
+      "path": "tools/validation/bay_montezuma_20261229/gate_audit.py"
+    },
+    {
+      "label": "Direction checks",
+      "path": "tools/validation/bay_montezuma_20261229/sign.json"
+    }
+  ]
+}

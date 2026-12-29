@@ -1,0 +1,112 @@
+{
+  "id": "heatwaves-momentum-20261229",
+  "title": "Can a measured heat tendency predict an incoming thermal pulse?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "A short-lived measured heat tendency cut summer error by 7.19%, with a persistent spring failure.",
+  "question": "A first-order adjustment assumes immediate response to surrounding air. Moving water and exchange with slowly heated material may maintain yesterday's residual tendency after the meteorological impulse.",
+  "method": [
+    "Use only earlier measured 2021 and 2022 water and air proxies to estimate lag-one residual persistence after subtracting the original air and retention balance. Keep absolute correlations clipped to the unit interval with original sign. Test the most recent innovation propagated by this coefficient, a robust mean of the last three daily innovations carried by water retention, and the same innovation propagated only with group agreement in sign and bounded by median peer magnitude. Compute launch innovations from weather proxies available at issue. Missing support gives zero impulse. Add the decaying impulse to transition at half weight. No linear extrapolation beyond the existing maximum lead."
+  ],
+  "measured": [
+    "Compare on at least 18 common hours per station-day, always comparing the same hours. Require lower full and second-week RMSE and MAE, no increase in day-14 RMSE or whole 90th percentile absolute error, no station RMSE more than 5% worse. Check separately in each year, group and season, against seasonal, five-day and extended forecasts. Also repeat on the earlier additional summer starts. Keep the original fallbacks. No selection per place or year. An adverse panel precludes replacement. Retain all measurements. No biological, interval or live change."
+  ],
+  "results": [
+    "The lag-one approach passed all six panels on each summer calendar and four of six spring panels. Pooled spring RMSE fell 4.94%.",
+    "Carrying forward the last three days with a water decay cut summer error 3.09%, or 6.56% when peers also supported it."
+  ],
+  "limitations": [
+    "Fixed historical reconstruction with Sturgeon 2.1.3 research helpers and the earlier bay_hybrid_20261228 inputs. Cover the same 12 gauges in the rivers and interior, 22 daily starts May 26 to June 16 and 142 July 1 to November 19 of 2023, 2024 and 2026. Issue at 08 UTC. Water observations through issue by measurement time only, first receipt unknown. NOAA GEFS control initialized 20 hours before the water issue, archived publication metadata no later than issue. Keep each forecast intact and never update a trajectory from later observations. No new reserve dates, 2025 temperatures, weather downloads or operational changes. No comparable rival water-temperature forecast. Dates overlap, were previously studied and are not independent confirmation.",
+    "All tests use overlapping retrospective issues. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B ledger_hw.py and compare the evidence and support counts. The forecast arrays in scratch are reproducible derivatives."
+  ],
+  "physics": "The residual includes unmodeled heat transfer, measurement noise and weather error. Their contributions cannot be separated here.",
+  "prediction": "The brief impulse is promising, but the two 2023 spring comparisons remained adverse.",
+  "decision": "Keep the brief impulse in research only and check both excursion counts and uncertainty.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heatwaves_20261229/momentum-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Original measurements and errors",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "air-weights.json",
+      "path": "tools/validation/bay_hybrid_20261228/air-weights.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/contrasts.md",
+      "label": "All temperature comparisons"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/momentum.json",
+      "label": "momentum.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/corrections.py",
+      "label": "corrections.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/score_hw.py",
+      "label": "score_hw.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/controls-scores.json",
+      "label": "Shared controls by gauge and lead"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/momentum-fits.json",
+      "label": "momentum-fits.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/autocorrelation-scores.json",
+      "label": "autocorrelation-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/trend-scores.json",
+      "label": "trend-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/accord-scores.json",
+      "label": "accord-scores.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/ledger_hw.py",
+      "label": "Reproduction and verification"
+    }
+  ]
+}

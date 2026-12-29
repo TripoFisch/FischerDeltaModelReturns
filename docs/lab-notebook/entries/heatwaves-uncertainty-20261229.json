@@ -1,0 +1,96 @@
+{
+  "id": "heatwaves-uncertainty-20261229",
+  "title": "Can today's warning signs widen uncertainty before misses cluster?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "summary": "Adapting width to weather disagreement reduced the number of failing blocks and worsened the worst one.",
+  "question": "Persistent regional heating or cooling can move several thermometers together. The same-lead range from earlier dates may miss a shift.",
+  "method": [
+    "Use the exact median-vintage point forecast and the same risk history as bounds. First vary the error scale with atmospheric disagreement. Compute the root mean squared spread of raw atmospheric departures across the latest three forecast cycles at common target dates, integrated through the current lead. Second use recent water misses, the past seven strictly elapsed days' group root mean square day-one errors. Third use group root mean square elapsed three-day errors. Require four eligible dates per recent window. For each, normalize by the previous 56 complete comparison dates' root mean square signal. The variance multiplier is half constant and half normalized squared signal. Restore absolute intervals and reflected error probabilities by the square root. Use the original range if fewer than 20 historical signals, current signal unavailable or normalizer zero."
+  ],
+  "measured": [
+    "Require 75–85% realized coverage with a narrower mean interval and lower mean interval score (width plus ten times distance outside) against seasonal, short and smooth for each summer group and year, across all, second week and day 14. For 14 consecutive starts from July 1, require 70% coverage in every block with at least 100 paired station-days. Report both indicator probability errors separately. Missing bands do not count as a success. No change to operational, temperature or fish forecasts."
+  ],
+  "results": [
+    "Ten of 59 eligible blocks fell below 70% with the disagreement rule, compared with twelve using unchanged ranges. The worst coverage fell from 45.16% to 37.87%.",
+    "The recent one-day and three-day water errors gave 74.38% and 75.07% pooled day-14 coverage. Only two of six day-14 comparisons met the full requirements for each alternative."
+  ],
+  "limitations": [
+    "Fixed historical reconstruction with Sturgeon 2.1.3 research helpers and the earlier bay_hybrid_20261228 inputs. Cover the same 12 gauges in the rivers and interior, 22 daily starts May 26 to June 16 and 142 July 1 to November 19 of 2023, 2024 and 2026. Issue at 08 UTC. Water observations through issue by measurement time only, first receipt unknown. NOAA GEFS control initialized 20 hours before the water issue, archived publication metadata no later than issue. Keep each forecast intact and never update a trajectory from later observations. No new reserve dates, 2025 temperatures, weather downloads or operational changes. No comparable rival water-temperature forecast. Dates overlap, were previously studied and are not independent confirmation.",
+    "All tests use overlapping retrospective issues. No live forecast, alert, fish indicator or public score changed."
+  ],
+  "reproduction": [
+    "Restore the earlier receipts and matched archived inputs in an isolated workspace. Follow the offline instructions, then run python -B ledger_hw.py and compare the evidence and support counts. The forecast arrays in scratch are reproducible derivatives."
+  ],
+  "physics": "Related forecast cycles can agree on a wrong weather trajectory. Recent misses can arrive too late to signal a new regime.",
+  "prediction": "A tighter average interval did not guard the sharp cooling spell.",
+  "decision": "Do not publish an adaptive uncertainty rule.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_heatwaves_20261229/uncertainty-plan.md"
+    },
+    {
+      "label": "Preceding experiment receipts",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Original measurements and errors",
+      "path": "tools/validation/bay_hybrid_20261228/long-weather.md"
+    },
+    {
+      "label": "weather-risk.md",
+      "path": "tools/validation/bay_hybrid_20261228/weather-risk.md"
+    },
+    {
+      "label": "delta-air-episode-check-plan.md",
+      "path": "tools/validation/bay_hybrid_20261228/delta-air-episode-check-plan.md"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/bounds_hw.py",
+      "label": "bounds_hw.py"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/bounds.json",
+      "label": "bounds.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/bounds-full.json",
+      "label": "bounds-full.json"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/limits.md",
+      "label": "Day 14 and thermal exposure"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_heatwaves_20261229/ledger_hw.py",
+      "label": "Reproduction and verification"
+    }
+  ]
+}
