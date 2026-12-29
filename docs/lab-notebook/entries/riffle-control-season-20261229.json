@@ -1,0 +1,132 @@
+{
+  "id": "riffle-control-season-20261229",
+  "title": "Does uncertain temperature control transfer to a warming request?",
+  "date": "2026-12-29",
+  "phase": "Feather intake operating uncertainty",
+  "status": "completed",
+  "summary": "Cooling and warming scenarios need separate evidence.",
+  "question": "Will the same physics improve summer as well as autumn?",
+  "method": [
+    "Apply all scenarios at the documented June 1 and 16 changes. Keep the earlier 39 starts, exact station and date masks, and no additions to the last daily mean except the scheduled response. Test 2023, 2024 and 2026 independently. Repeat in fall on the 96 starts per year. Use only the 2021 and 2022 fall periods from the separate transfer."
+  ],
+  "measured": [
+    "Primary ensemble takes equal weight over one-degree Fahrenheit offsets from −4 through +4 and one-, three- and seven-day ramps ending on the specified date. Bound the change by the signed scheduled increment and the gap to the offset goal. No tuning or choosing a better mixture. Compare against repeating the previous daily mean, the simple calendar change and the bounded three-day change. Require lower root mean square errors on both all days and day 14, at ORF and FRA in both earlier autumns, ≥80% physical support and no extra six-hour missed or false warnings against persistence. Test transfer separately on all three later spring and fall seasons. No added error above 0.05°C at any lower site, and gains over the original calendar routing and persistence at day 14 in every autumn. Remain in research in all cases."
+  ],
+  "results": [
+    "In spring 2023 the 27-scenario mean reduced day-14 error at the riffle from 1.803 to 0.860°C. In 2024 and 2026 it raised error from 0.861 to 1.402°C and from 1.281 to 1.553°C.",
+    "The accompanying 2026 hatchery forecast also lost to holding the day, at 1.134 versus 0.717°C. The 2026 spring Gridley result had 27 evaluated final days across 39 starts."
+  ],
+  "limitations": [
+    "Register before seeing the earlier ORF data. Historical stress tests use only the existing locally preserved records and the 20 earlier queries from the previous transfer. No new source queries, withheld 2025 measurements, model edits or issued water-temperature competitor. August through early November 2021 and 2022 at the hatchery test an unseen temperature series. Some lower-river data, the 2023, 2024 and 2026 summers and spring had already been examined. Use the 2006 planning objectives as hypotheses. Actual valve operations, reservoir temperature profiles and obligations for these specific days are not known.",
+    "The temperature objectives and historical storage reference are hypotheses. We cannot identify actual operations, cold-pool depth or fish outcomes from the water-temperature gauges."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md to apply the same 27 scenarios to the preserved records."
+  ],
+  "physics": "Different seasonal responses are consistent with uncertainty about source control.",
+  "prediction": "The warming transfer failed independently of the favourable autumn results.",
+  "decision": "Reject all-season use.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_control_20261229/season-plan.md"
+    },
+    {
+      "label": "Historical target chronology",
+      "path": "tools/validation/bay_riffle_target_20261229/design.md"
+    },
+    {
+      "label": "Earlier transfer protocol",
+      "path": "tools/validation/bay_riffle_earlier_20261229/design.md"
+    },
+    {
+      "label": "Seasonal reversal",
+      "path": "tools/validation/bay_riffle_warming_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/test-2023-spring.json",
+      "label": "test-2023-spring.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/test-2024-spring.json",
+      "label": "test-2024-spring.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/test-2026-spring.json",
+      "label": "test-2026-spring.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/qt_source.py",
+      "label": "Source chronology"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/qt_data.py",
+      "label": "Time alignment and source histories"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/qt_options.py",
+      "label": "Response rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/qt_scores.py",
+      "label": "Matched forecasts and warnings"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/qt_run.py",
+      "label": "Seasonal tests"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/qt_check.py",
+      "label": "Independent nested-inventory verification"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_control_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

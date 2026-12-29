@@ -1,0 +1,130 @@
+{
+  "id": "gauge-water-regimes-20261229",
+  "title": "Can an analog tide capture the change from neap to spring timing?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Finding a similar phase was more useful than replaying a previous spring-neap cycle verbatim.",
+  "question": "At a rotating tide gate the same tidal phase can sample different water on successive tides. Earlier records may reveal when an unsteady analog is unsafe.",
+  "method": [
+    "Predict at a lag of one spring-neap cycle (14.7653 days) and one lunar month where history is available. Compare with two-week clock repetition and a weighted match to the phase of the local daily and semidiurnal cycles. Use an independent last-cycle reference level and test fade of the analog departure. Never roll a measured series forward beyond the issue."
+  ],
+  "measured": [
+    "Require at least 90% of the prior week and at least 80% of the scoring window on the nominal 15-minute grid. Keep gaps. Test last reading and prior 25 hours on identical samples. Include date and gauge exclusions, strict unflagged targets, gains of ±3%, ±15 minute clock and leave-one-out sensitivity. Show full duration, first five days, second week and day 14. Require lower average and typical station errors in both seasons and years and no >5% weekly or whole-period harm for a general recommendation. Each method must be sealed before verification. Keep all failures and report absent records."
+  ],
+  "results": [
+    "A spring-neap delay gave 554.93 µS/cm and a lunar-month delay 511.95. Exactly fourteen days gave 360.15, and phase similarity gave 360.89 against 457.22 for holding.",
+    "The similarity rule beat holding 78 times but worsened 57 records by over 5%. Decaying the previous spring-neap signal still gave 455.51.",
+    "Where the full lunar-month lag exceeded available history the forecast used only the earlier daily mean. All repetitions wrapped back before the issue cutoff."
+  ],
+  "limitations": [
+    "Four earlier issue dates. These are station-only runs using public observation histories, without an issued DSM2 forecast or transport reconstruction on these dates.",
+    "CDEC event sensor 100, all 43 codes from the November supplement. Four earlier 14-day starts on 1 April and 1 September 2017 and 2022 at 08 UTC. No reuse of 2025, protected trials or production data. Use 29 preceding days. Timings are Pacific standard time as encoded by this CDEC source. Include a 24-hour data embargo as a separate forecast. Observations are retrievals from a later archive. No guarantee these grades or values were issued in real time. This is a point estimate. No DSM2 or live solver pairing is asserted."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Salinity depends on which water arrives and its prior history. Matching the phase of a tide alone can repeat the wrong water.",
+  "prediction": "The 319.06 four-frequency reference outperformed the lag and matching approaches in overall mean.",
+  "decision": "Reject direct repetition. Compare repeatability of the harmonic fit across earlier weeks.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/gauge-water-regimes-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "gauge source",
+      "path": "tools/validation/bay_reaches_20261229/gauge_source.py"
+    },
+    {
+      "label": "gauge predict",
+      "path": "tools/validation/bay_reaches_20261229/gauge_predict.py"
+    },
+    {
+      "label": "gauge score",
+      "path": "tools/validation/bay_reaches_20261229/gauge_score.py"
+    },
+    {
+      "label": "gauge records",
+      "path": "tools/validation/bay_reaches_20261229/gauge-records.json"
+    },
+    {
+      "label": "gauge frozen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-frozen.json"
+    },
+    {
+      "label": "gauge exposure",
+      "path": "tools/validation/bay_reaches_20261229/gauge-exposure.csv"
+    },
+    {
+      "label": "gauge scores",
+      "path": "tools/validation/bay_reaches_20261229/gauge-scores.csv"
+    },
+    {
+      "label": "gauge screen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-screen.json"
+    },
+    {
+      "label": "gauge error current",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-current.csv"
+    },
+    {
+      "label": "gauge error early",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-early.csv"
+    },
+    {
+      "label": "gauge error late",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-late.csv"
+    },
+    {
+      "label": "gauge error strict",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-strict.csv"
+    },
+    {
+      "label": "gauge error delay",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-delay.csv"
+    },
+    {
+      "label": "gauge error miss",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-miss.csv"
+    },
+    {
+      "label": "gauge error pulse",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-pulse.csv"
+    },
+    {
+      "label": "gauge error gain",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-gain.csv"
+    },
+    {
+      "label": "gauge error loss",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-loss.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "original": {
+  "sha": "7698b88bbccc333c35e7ac318413624a0e630a5d2af5a5d5fa0bb77bd010d358",
+  "kernel": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+  "harness": "407cdc3c40a1c43e1a63e409dc4947259251297162d4cc0e25763f67d21b91aa",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "bay_wave_grid.rs",
+   "-o",
+   "model"
+  ]
+ },
+ "equal": {
+  "sha": "b22677ac8e50189f14556396b0fb2bd9be45099e9d824000b8bd770ffb1768f7",
+  "kernel": "f79c7b119c79608fbacfa3a02ecdcb79663ac3817a6464cbfe002ec506ba51e8",
+  "harness": "407cdc3c40a1c43e1a63e409dc4947259251297162d4cc0e25763f67d21b91aa",
+  "command": [
+   "rustc",
+   "--edition=2024",
+   "-C",
+   "opt-level=3",
+   "bay_wave_grid.rs",
+   "-o",
+   "model"
+  ]
+ }
+}

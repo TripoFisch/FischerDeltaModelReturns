@@ -1,0 +1,169 @@
+// First-cell trajectory in physical seconds. Each array length is checked
+// at the single Python boundary, and no particle state is retained here.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <limits>
+
+using P = std::array<double, 3>;
+using V = std::array<double, 2>;
+constexpr int stride = 44;
+constexpr int edgeA[3]={0,1,2}, edgeB[3]={1,2,0}, opposite[3]={2,0,1};
+constexpr double output_times[4]={1.0,7.5,30.0,300.0};
+
+double dot(const V& a,const V& b) { return a[0]*b[0]+a[1]*b[1]; }
+V vec(const double* d,int i){ return {d[2*i], d[2*i+1]}; }
+V plus(V a, V b, double k=1.) { return {a[0]+k*b[0],a[1]+k*b[1]}; }
+V scale(V a,double k){ return {a[0]*k,a[1]*k}; }
+P advance(P a,P b,double k) {
+    for(int j=0;j<3;++j)a[j]+=b[j]*k;
+    return a;
+}
+V point(const double* d,const P& w) {
+    V v{};
+    for(int j=0;j<3;++j)v=plus(v,vec(d,j),w[j]);
+    return v;
+}
+
+struct Cell {
+    // grad(6), local(6), cubic(30), n(2), axis(3), edge, small-index, altitude
+    const double *c;
+    int edge;
+    int small;
+    int out;
+    V normal;
+    explicit Cell(const double* x):c(x),edge(int(x[47])),small(int(x[48])),
+        out(opposite[edge]),normal(vec(x+42,0)) {}
+    P to_bary(const V& v)const {
+        return {dot(vec(c,0),v),dot(vec(c,1),v),dot(vec(c,2),v)};
+    }
+    V correction(const P& w) const {
+        int side=0;
+        for(int k=1;k<3;++k)if(w[opposite[k]]<w[opposite[side]])side=k;
+        auto [x,y]=point(c+6,w);
+        const double* u=c+12+10*side;
+        // Streamfunction coefficients for 1,x,y,x²,xy,y²,x³,x²y,xy²,y³.
+        double dx=u[1]+2*u[3]*x+u[4]*y+3*u[6]*x*x+2*u[7]*x*y+u[8]*y*y;
+        double dy=u[2]+u[4]*x+2*u[5]*y+u[7]*x*x+2*u[8]*x*y+3*u[9]*y*y;
+        return {dy,-dx};
+    }
+    P initial(const double* r,int source) const {
+        P w={c[44],c[45],c[46]};
+        if(source==3){ w={.5,.5,.5};w[out]=0.; }
+        if(source==1||source==2)w=advance(w,to_bary(normal),-r[41+source]);
+        return w;
+    }
+};
+
+struct Step {
+    const Cell& cell;
+    const double* start;
+    const double* end;
+    int method;
+    double direction;
+    double seconds;
+    double strength;
+    Step(const Cell& cell_,const double* a,const double* b,int m,double d,double dt)
+        :cell(cell_),start(a),end(b),method(m),direction(d),seconds(dt),
+        strength((b[39]-a[39])*(a[cell.small]*b[40]-b[cell.small]*a[40])) {}
+    V velocity(const P& w,double sec) const {
+        // Use a common 18-term basis for the two adjacent polynomials.
+        double terms[18]={w[0],w[1],w[2]};
+        for(int k=0;k<3;++k){
+            double a=w[edgeA[k]],b=w[edgeB[k]],z=(a-b)*(a-b);
+            terms[3+k]=a*b;
+            terms[6+k]=a*b*z;
+            terms[9+k]=a*b*z*(z-3./7.);
+        }
+        double x=w[0]-w[2],y=w[1]-w[2],p=27*w[0]*w[1]*w[2];
+        terms[12]=p; terms[13]=p*x; terms[14]=p*y;
+        terms[15]=p*x*x; terms[16]=p*x*y;terms[17]=p*y*y;
+        double t=sec/seconds,a=1.-t,b=t,dep=1.;
+        if(method){
+            double h0=0.,h1=0.;
+            for(int j=0;j<3;++j){h0+=w[j]*start[j];h1+=w[j]*end[j];}
+            dep=a*h0+b*h1;
+            a*=h0/dep;
+            b*=h1/dep;
+        }
+        V v{};
+        // Interpolating polynomial coefficients combines transport at the
+        // current point. Using nodal depth here would be a different method.
+        for(int j=0;j<18;++j){
+            for(int k=0;k<2;++k){
+                int i=3+2*j+k;
+                v[k]+=terms[j]*(a*start[i]+b*end[i]);
+            }
+        }
+        if(method==2){
+            double area=(1.-t)*start[40]+t*end[40];
+            v=plus(v,cell.correction(w),strength*t*(1.-t)/(area*dep));
+        }
+        return v;
+    }
+    P f(const P& w,double sec)const {
+        return cell.to_bary(scale(velocity(w,sec),direction));
+    }
+    P rk(const P& w,double sec,double dt)const {
+        P a=f(w,sec);
+        P b=f(advance(w,a,dt/2),sec+dt/2);
+        P c=f(advance(w,b,dt/2),sec+dt/2);
+        P d=f(advance(w,c,dt),sec+dt);
+        P out{};
+        for(int j=0;j<3;++j)out[j]=w[j]+dt*(a[j]+2*b[j]+2*c[j]+d[j])/6.;
+        return out;
+    }
+};
+
+extern "C" int travel(const double* c,const double* rows,const double* times,
+    int nr,int method,int source,double dt,double* out){
+    if(nr<2||method<0||method>2||source<0||source>3||!(dt>=.01&&dt<=.5))return 1;
+    if(c[47]<0||c[47]>2||c[48]<0||c[48]>2)return 2;
+    Cell cell(c);
+    for(int i=0;i<nr;++i){
+        const double* r=rows+i*stride;
+        int dir=r[41]<0.?1:-1;
+        if(i+dir<0||i+dir>=nr||std::abs(r[41])<=1.e-6)continue;
+        const double* e=r+stride*dir;
+        double delta=std::abs(times[i+dir]-times[i]);
+        if(delta<300.)return 3;
+        Step s(cell,r,e,method,dir,delta);
+        P w=cell.initial(r,source);
+        double* q=out+i*20;
+        q[0]=dir;
+        q[1]=(r[41]*e[41]<0.)?delta*r[41]/(r[41]-e[41]):delta;
+        q[2]=dot(s.velocity(w,0.),cell.normal)*(-dir);
+        q[3]=0.; // 0 resident, 1 return, 2 other side
+        q[4]=300.;
+        double elapsed=0.;
+        for(int k=0;k<4;k++){
+            while(elapsed<output_times[k]){
+                const double step=std::min(dt,output_times[k]-elapsed);
+                P next=s.rk(w,elapsed,step);
+                if(*std::min_element(next.begin(),next.end())<0.){
+                    double lo=0.,hi=step;
+                    for(int iteration=0;iteration<33;++iteration){
+                        double mid=.5*(lo+hi);
+                        P z=s.rk(w,elapsed,mid);
+                        if(*std::min_element(z.begin(),z.end())<0.)hi=mid;
+                        else lo=mid;
+                    }
+                    P z=s.rk(w,elapsed,hi);
+                    int side=int(std::min_element(z.begin(),z.end())-z.begin());
+                    q[3]=(side==cell.out)?1.:2.;
+                    q[4]=elapsed+hi;
+                    q[5]=side;
+                    break;
+                }
+                if(!std::isfinite(next[0]+next[1]+next[2]))return 4;
+                w=next;
+                elapsed+=step;
+            }
+            if(q[3]!=0.)break;
+            for(int j=0;j<3;++j)q[6+3*k+j]=w[j];
+        }
+        q[18]=cell.initial(r,source)[cell.out]*c[49];
+        q[19]=cell.out;
+    }
+    return 0;
+}

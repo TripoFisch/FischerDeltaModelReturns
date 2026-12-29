@@ -1,0 +1,111 @@
+{
+  "id": "piertrial-transfer-20261229",
+  "title": "Does the heat-budget correction survive an independent June forecast?",
+  "date": "2026-12-29",
+  "phase": "Independent Bay pier temperature tests",
+  "status": "completed",
+  "summary": "Closing the previous fortnight’s heat budget helped at both reporting gauges but the required four-case test remains incomplete.",
+  "question": "Does the prior-fortnight energy balance beat the controls with historical issued weather at both Bay piers?",
+  "method": [
+    "Hold all model formulas and numerical settings fixed from the prior 2016–17 study. Use 06 UTC on 9 June 2023 and 2024. Fit only the preceding 14 days from 26 May 06 UTC, score to 23 June 06 UTC exclusive. Keep NOAA water_temperature at San Francisco and Alameda. Require correct names, positions, time zone, units, quality flags, unique timestamps, 80% minimum coverage of history, last day and targets and an observation within one hour of issue. Primary measurements use minutes 0, 12, 30, 42 at actual timestamps. Never fill missing water.",
+    "Compare 14-day root mean square error and exposure at the same readings. Keep holding the latest, two previous air references, slow and Gate exchange as controls. The primary candidate uses the storage balance with its ±150 W/m² bound. Include all alternate controls from the earlier study. Keep 2016–17 previously inspected results outside these scores. Verify the historical predictor gives identical traces after hiding the target temperatures.",
+    "Repeat the original clock tests and weather variants. The launch changes from 00 to 06 UTC so evaluate the same daily energy on launch-relative 24-hour periods, using the calendar date of the start as before. Verify one prior-day and next-day solar perturbation and a three-hour prior cutoff. Retain unsupported stress cases."
+  ],
+  "measured": [
+    "Require lower pooled error, lower second-week error, lower error per station and per year than the two air controls and slow. Require all individual gains against holding the last measurement. Allow no loss over 0.1°C on any launch or second week relative to the day-one method. Require no additional hot, cold or above-24 degree-hour errors. Repeat the paired comparison on all supported stress cases."
+  ],
+  "results": [
+    "Over 2,687 readings in held-out June windows, the day-one air control scored 0.610°C, the corrected estimate 0.580°C and holding the last water reading 0.841°C. Week two improved from 0.728 to 0.667°C.",
+    "San Francisco 2023 improved by 0.023°C and Alameda 2024 by 0.036°C. The correction won on both available dates and all 13 supported clock and forecast views against the day-one model. Removing the last three hours left no fresh input.",
+    "The Gate-only alternative was better in San Francisco and better in week two overall. The water archive has no support for the other two preregistered site-years."
+  ],
+  "limitations": [
+    "Two launch dates share weather across stations. Gauge timestamps establish observation time only. There is no operational head-to-head water temperature forecast, no calibrated confidence interval and no authority to promote from four cases.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run compare_june.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Prior heating errors implied around 86 and 87 W/m² of extra cooling. The contribution of local air and coastal water exchange is unresolved.",
+  "prediction": "The historical reconstruction uses issued weather with archive evidence before launch, but observation arrival times remain unverified. Small improvements and missing records preclude a general claim.",
+  "decision": "Retain the balance correction as a research candidate. Do not promote from these two launches.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retain the balance correction as a research candidate. Do not promote from these two launches."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_piertrial_20261229/piertrial-transfer-plan.md"
+    },
+    {
+      "label": "Frozen heat-budget calculation",
+      "path": "tools/validation/bay_heatmemory_20261229/thermal_memory.py"
+    },
+    {
+      "label": "Earlier coastal clocks and support",
+      "path": "tools/validation/bay_marineheat_20261229/README.md"
+    },
+    {
+      "label": "Matching archived GEFS fields",
+      "path": "tools/validation/bay_spawn_exposure_20261229/air_spawn.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_piertrial_20261229/README.md"
+    },
+    {
+      "label": "transfer.json",
+      "path": "tools/validation/bay_piertrial_20261229/transfer.json"
+    },
+    {
+      "label": "scores.json",
+      "path": "tools/validation/bay_piertrial_20261229/scores.json"
+    },
+    {
+      "label": "pier_transfer.py",
+      "path": "tools/validation/bay_piertrial_20261229/pier_transfer.py"
+    },
+    {
+      "label": "compare_june.py",
+      "path": "tools/validation/bay_piertrial_20261229/compare_june.py"
+    },
+    {
+      "label": "support.py",
+      "path": "tools/validation/bay_piertrial_20261229/support.py"
+    },
+    {
+      "label": "transfer.sha256",
+      "path": "tools/validation/bay_piertrial_20261229/transfer.sha256"
+    },
+    {
+      "label": "inventory.json",
+      "path": "tools/validation/bay_piertrial_20261229/inventory.json"
+    },
+    {
+      "label": "Private research archive identity",
+      "path": "tools/validation/bay_piertrial_20261229/bundle.json"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_piertrial_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_piertrial_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_piertrial_20261229/checks.txt"
+    }
+  ]
+}

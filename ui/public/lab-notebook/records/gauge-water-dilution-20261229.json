@@ -1,0 +1,322 @@
+{
+  "id": "gauge-water-dilution-20261229",
+  "title": "Can a conservative tidal response recover the rarer local failures?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Reducing confidence in a noisy tide removed every full-period loss above 5% on the four earlier dates.",
+  "question": "At some sites there is little tide left compared with the other variability. Crediting a marginal tide may give the wrong answer when a river pulse arrives.",
+  "method": [
+    "Use two and four times the variance of the residual in the ratio denominator. Also square the original ratio. Hold the terminal reading as anchor and test a direct 28-day fit and its quarter blend. No threshold chosen by a site name. Compare all earlier dates and the separate 2026 archive."
+  ],
+  "measured": [
+    "Require at least 90% of the prior week and at least 80% of the scoring window on the nominal 15-minute grid. Keep gaps. Test last reading and prior 25 hours on identical samples. Include date and gauge exclusions, strict unflagged targets, gains of ±3%, ±15 minute clock and leave-one-out sensitivity. Show full duration, first five days, second week and day 14. Require lower average and typical station errors in both seasons and years and no >5% weekly or whole-period harm for a general recommendation. Each method must be sealed before verification. Keep all failures and report absent records."
+  ],
+  "results": [
+    "Doubling residual variance gave 357.0 µS/cm versus 457.2 for holding. Quadrupling it gave 378.6 and squaring the original weight 363.3. Each beat holding on 113 of 142 records.",
+    "The less conservative ratio was closer overall at 341.7, with one excessive full loss. On day 14, the fourfold choice reduced 490.45 to 409.5 and beat holding on 117 of 143, with no such losses. The double and square variants had one each.",
+    "The new scorer initially repeated the original projection instead of the new weights. That identity was discarded. The transfer also exposed a clipping-order difference, corrected by constraining concentration after applying the weight. Original comparison and synthetic checks were required before scoring."
+  ],
+  "limitations": [
+    "Review the four earlier gauge histories and the six 2026 hydraulic starts separately. Earlier histories were already examined. No issued forecast or independent operational score is established.",
+    "CDEC event sensor 100, all 43 codes from the November supplement. Four earlier 14-day starts on 1 April and 1 September 2017 and 2022 at 08 UTC. No reuse of 2025, protected trials or production data. Use 29 preceding days. Timings are Pacific standard time as encoded by this CDEC source. Include a 24-hour data embargo as a separate forecast. Observations are retrievals from a later archive. No guarantee these grades or values were issued in real time. This is a point estimate. No DSM2 or live solver pairing is asserted. The four dates above have already been examined in the earlier gauge tests. In 2026 reuse six examined launches only as a separate development test. Coverage and missing records are retained. Do not pool these scores."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The conservative treatment recognizes that a local periodic fit can explain only part of the water history. It cannot classify the remainder by cause.",
+  "prediction": "The fourfold version still had an excessive first-five-day increase. Other local increases appeared under reporting delays.",
+  "decision": "Keep the twofold and fourfold response as research baselines under extended masks.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/gauge-water-dilution-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "gauge source",
+      "path": "tools/validation/bay_reaches_20261229/gauge_source.py"
+    },
+    {
+      "label": "gauge predict",
+      "path": "tools/validation/bay_reaches_20261229/gauge_predict.py"
+    },
+    {
+      "label": "gauge score",
+      "path": "tools/validation/bay_reaches_20261229/gauge_score.py"
+    },
+    {
+      "label": "gauge records",
+      "path": "tools/validation/bay_reaches_20261229/gauge-records.json"
+    },
+    {
+      "label": "gauge frozen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-frozen.json"
+    },
+    {
+      "label": "gauge exposure",
+      "path": "tools/validation/bay_reaches_20261229/gauge-exposure.csv"
+    },
+    {
+      "label": "gauge scores",
+      "path": "tools/validation/bay_reaches_20261229/gauge-scores.csv"
+    },
+    {
+      "label": "gauge screen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-screen.json"
+    },
+    {
+      "label": "gauge error current",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-current.csv"
+    },
+    {
+      "label": "gauge error early",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-early.csv"
+    },
+    {
+      "label": "gauge error late",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-late.csv"
+    },
+    {
+      "label": "gauge error strict",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-strict.csv"
+    },
+    {
+      "label": "gauge error delay",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-delay.csv"
+    },
+    {
+      "label": "gauge error miss",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-miss.csv"
+    },
+    {
+      "label": "gauge error pulse",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-pulse.csv"
+    },
+    {
+      "label": "gauge error gain",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-gain.csv"
+    },
+    {
+      "label": "gauge error loss",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-loss.csv"
+    },
+    {
+      "label": "readout",
+      "path": "tools/validation/bay_reaches_20261229/readout.py"
+    },
+    {
+      "label": "readout score",
+      "path": "tools/validation/bay_reaches_20261229/readout_score.py"
+    },
+    {
+      "label": "common readout",
+      "path": "tools/validation/bay_reaches_20261229/common-readout.json"
+    },
+    {
+      "label": "packet",
+      "path": "tools/validation/bay_reaches_20261229/packet.py"
+    },
+    {
+      "label": "meter ec",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "protect",
+      "path": "tools/validation/bay_reaches_20261229/protect.py"
+    },
+    {
+      "label": "observed combined",
+      "path": "tools/validation/bay_reaches_20261229/observed-combined.csv"
+    },
+    {
+      "label": "observed qual",
+      "path": "tools/validation/bay_reaches_20261229/observed-qual.csv"
+    },
+    {
+      "label": "observed analytic",
+      "path": "tools/validation/bay_reaches_20261229/observed-analytic.csv"
+    },
+    {
+      "label": "observed steady",
+      "path": "tools/validation/bay_reaches_20261229/observed-steady.csv"
+    },
+    {
+      "label": "observed sudden",
+      "path": "tools/validation/bay_reaches_20261229/observed-sudden.csv"
+    },
+    {
+      "label": "observed explicit",
+      "path": "tools/validation/bay_reaches_20261229/observed-explicit.csv"
+    },
+    {
+      "label": "observed meter",
+      "path": "tools/validation/bay_reaches_20261229/observed-meter.csv"
+    },
+    {
+      "label": "observed mixed",
+      "path": "tools/validation/bay_reaches_20261229/observed-mixed.csv"
+    },
+    {
+      "label": "bounded readout",
+      "path": "tools/validation/bay_reaches_20261229/bounded_readout.py"
+    },
+    {
+      "label": "bounded score",
+      "path": "tools/validation/bay_reaches_20261229/bounded_score.py"
+    },
+    {
+      "label": "second readout",
+      "path": "tools/validation/bay_reaches_20261229/second-readout.json"
+    },
+    {
+      "label": "follow combined",
+      "path": "tools/validation/bay_reaches_20261229/follow-combined.csv"
+    },
+    {
+      "label": "follow qual",
+      "path": "tools/validation/bay_reaches_20261229/follow-qual.csv"
+    },
+    {
+      "label": "follow comb",
+      "path": "tools/validation/bay_reaches_20261229/follow-comb.csv"
+    },
+    {
+      "label": "follow input",
+      "path": "tools/validation/bay_reaches_20261229/follow-input.csv"
+    },
+    {
+      "label": "follow steady",
+      "path": "tools/validation/bay_reaches_20261229/follow-steady.csv"
+    },
+    {
+      "label": "confidence",
+      "path": "tools/validation/bay_reaches_20261229/confidence.py"
+    },
+    {
+      "label": "confidence score",
+      "path": "tools/validation/bay_reaches_20261229/confidence_score.py"
+    },
+    {
+      "label": "confidence frozen",
+      "path": "tools/validation/bay_reaches_20261229/confidence-frozen.json"
+    },
+    {
+      "label": "confidence exposure",
+      "path": "tools/validation/bay_reaches_20261229/confidence-exposure.csv"
+    },
+    {
+      "label": "confidence scores",
+      "path": "tools/validation/bay_reaches_20261229/confidence-scores.csv"
+    },
+    {
+      "label": "confidence algebra",
+      "path": "tools/validation/bay_reaches_20261229/confidence-algebra.json"
+    },
+    {
+      "label": "local confidence",
+      "path": "tools/validation/bay_reaches_20261229/local_confidence.py"
+    },
+    {
+      "label": "local confidence score",
+      "path": "tools/validation/bay_reaches_20261229/local_confidence_score.py"
+    },
+    {
+      "label": "confidence readout",
+      "path": "tools/validation/bay_reaches_20261229/confidence-readout.json"
+    },
+    {
+      "label": "regional confidence combined",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-combined.csv"
+    },
+    {
+      "label": "regional confidence level",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-level.csv"
+    },
+    {
+      "label": "regional confidence levelblind",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-levelblind.csv"
+    },
+    {
+      "label": "regional confidence meter",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-meter.csv"
+    },
+    {
+      "label": "regional confidence phase",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-phase.csv"
+    },
+    {
+      "label": "regional confidence phaseblind",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-phaseblind.csv"
+    },
+    {
+      "label": "regional confidence qual",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-qual.csv"
+    },
+    {
+      "label": "regional confidence steady",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-steady.csv"
+    },
+    {
+      "label": "confidence error current",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-current.csv"
+    },
+    {
+      "label": "confidence error early",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-early.csv"
+    },
+    {
+      "label": "confidence error late",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-late.csv"
+    },
+    {
+      "label": "confidence error strict",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-strict.csv"
+    },
+    {
+      "label": "confidence error delay",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-delay.csv"
+    },
+    {
+      "label": "confidence error miss",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-miss.csv"
+    },
+    {
+      "label": "confidence error pulse",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-pulse.csv"
+    },
+    {
+      "label": "confidence error gain",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-gain.csv"
+    },
+    {
+      "label": "confidence error loss",
+      "path": "tools/validation/bay_reaches_20261229/confidence-error-loss.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

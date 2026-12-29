@@ -1,0 +1,242 @@
+{
+  "id": "montezuma-terminal-pair-20261229",
+  "title": "Are the salinity loads split correctly between Tom Paine’s two modeled returns?",
+  "date": "2026-12-29",
+  "phase": "Suisun Marsh",
+  "status": "completed",
+  "summary": "Combining the two upstream drainage concentrations reduced Tom Paine station error on every complete development period. September’s last day and alternative station locations expose serious losses.",
+  "results": [
+    "Both prescribed inflows were constant at 0.08495054 m³/s. The largest relative error in their combined instantaneous EC load was 1.4 × 10⁻¹⁶. The one-day memory needed no clipping. The six water histories, transport step counts and all concentrations outside the target matched their controls exactly across all 18 replays.",
+    "At the registered point the five ordinary periods averaged 472.18 µS/cm error. A common return concentration reduced this to 358.15. Fully reversing the two assigned concentrations produced 331.07. Giving the contrast one day of memory worsened the result to 474.29.",
+    "At the surveyed platform the common concentration improved four periods and reduced the five-period mean from 572.82 to 374.95 µS/cm. The November 19 supplement had 1,328 later readings. At the ordinary position their error fell from 475.81 to 457.53. At the platform it rose from 454.84 to 457.10.",
+    "September 3’s last day worsened from 222.27 to 281.66 µS/cm after sharing the return load. Its hourly comparison rose from 223.12 to 279.87. Removing the most influential reading left a 55.33 µS/cm loss. All four scale tests agreed. The reversed labels lost 76.68% on that lead. The memory case avoided registered lead vetoes but failed two platform windows.",
+    "Across all 233 station periods the original, common, reversed and delayed cases averaged 433.93, 431.48, 430.90 and 433.97 µS/cm. They beat holding the last value 96, 96, 97 and 96 times out of 231. At Tom Paine, the common case and original each beat holding twice in five ordinary periods. There is no matched DSM2 comparison here. All separately matched series stayed unchanged."
+  ],
+  "physics": "Equal assigned water makes salt allocation influential. A full label reversal performing this well suggests substantial uncertainty in assignment or downstream mixing. It does not establish an actual label error, a shared source or current field discharge.",
+  "prediction": "The common assignment lowers mean error and preserves the full-period holding count. The late September loss survives more conservative readings and exceeds the 5% limit. A delayed contrast falls short on the mean.",
+  "decision": "Keep the original input. Test a shifted pair and conservative uncertainty over several returns before interpreting any one pair as a real outfall correction.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed all 18 fixed-water controls and kept the contrary late windows."
+    }
+  ],
+  "question": "How much of the sensor error could arise from distributing a known total load between nearby agricultural drains?",
+  "method": [
+    "Hold all water and summed conductivity flux fixed. Compare a common inflow concentration, full label exchange and a causal daily memory of the contrast between sources."
+  ],
+  "measured": [
+    "Exact supply audit, tracer balance, local and remote station errors, complete-window and lead checks against the archived model and last reading."
+  ],
+  "limitations": [
+    "An historical drain inventory is not independent evidence that either modern outfall was assigned incorrectly. Each test preserves total input, not the undocumented capacity of each physical outfall."
+  ],
+  "reproduction": [
+    "Use the six dates and tjbase control of the transport clock study. Run tp_pair.py CASE ARM separately for dcmean, dcswap and dclag. Run tp_pair_review.py tp-pair-pilot aug19 oct03 nov02, then tp_pair_review.py tp-pair aug19 oct03 nov02 sep03 oct18 nov19. Read platform and registered supports separately."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-pair-plan.md"
+    },
+    {
+      "label": "Source study",
+      "path": "tools/validation/bay_montezuma_20261229/terminal-source-plan.md"
+    },
+    {
+      "label": "Reach control",
+      "path": "tools/validation/bay_montezuma_20261229/tp_resolution.py"
+    },
+    {
+      "label": "Clock control",
+      "path": "tools/validation/bay_montezuma_20261229/tp_matched.py"
+    },
+    {
+      "label": "tp pair.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_pair.py"
+    },
+    {
+      "label": "tp pair review.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_pair_review.py"
+    },
+    {
+      "label": "tp operator.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_operator.py"
+    },
+    {
+      "label": "tp terminal.py",
+      "path": "tools/validation/bay_montezuma_20261229/tp_terminal.py"
+    },
+    {
+      "label": "tp source cards.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-source-cards.json"
+    },
+    {
+      "label": "aug19 dcmean trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dcmean-trace.json"
+    },
+    {
+      "label": "aug19 dcmean allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dcmean-allocation.json"
+    },
+    {
+      "label": "aug19 dcswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dcswap-trace.json"
+    },
+    {
+      "label": "aug19 dcswap allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dcswap-allocation.json"
+    },
+    {
+      "label": "aug19 dclag trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dclag-trace.json"
+    },
+    {
+      "label": "aug19 dclag allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/aug19-dclag-allocation.json"
+    },
+    {
+      "label": "oct03 dcmean trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dcmean-trace.json"
+    },
+    {
+      "label": "oct03 dcmean allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dcmean-allocation.json"
+    },
+    {
+      "label": "oct03 dcswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dcswap-trace.json"
+    },
+    {
+      "label": "oct03 dcswap allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dcswap-allocation.json"
+    },
+    {
+      "label": "oct03 dclag trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dclag-trace.json"
+    },
+    {
+      "label": "oct03 dclag allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct03-dclag-allocation.json"
+    },
+    {
+      "label": "nov02 dcmean trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dcmean-trace.json"
+    },
+    {
+      "label": "nov02 dcmean allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dcmean-allocation.json"
+    },
+    {
+      "label": "nov02 dcswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dcswap-trace.json"
+    },
+    {
+      "label": "nov02 dcswap allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dcswap-allocation.json"
+    },
+    {
+      "label": "nov02 dclag trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dclag-trace.json"
+    },
+    {
+      "label": "nov02 dclag allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov02-dclag-allocation.json"
+    },
+    {
+      "label": "tp pair pilot scores.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-pair-pilot-scores.json"
+    },
+    {
+      "label": "tp pair pilot summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-pair-pilot-summary.json"
+    },
+    {
+      "label": "sep03 dcmean trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dcmean-trace.json"
+    },
+    {
+      "label": "sep03 dcmean allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dcmean-allocation.json"
+    },
+    {
+      "label": "sep03 dcswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dcswap-trace.json"
+    },
+    {
+      "label": "sep03 dcswap allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dcswap-allocation.json"
+    },
+    {
+      "label": "sep03 dclag trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dclag-trace.json"
+    },
+    {
+      "label": "sep03 dclag allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/sep03-dclag-allocation.json"
+    },
+    {
+      "label": "oct18 dcmean trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dcmean-trace.json"
+    },
+    {
+      "label": "oct18 dcmean allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dcmean-allocation.json"
+    },
+    {
+      "label": "oct18 dcswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dcswap-trace.json"
+    },
+    {
+      "label": "oct18 dcswap allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dcswap-allocation.json"
+    },
+    {
+      "label": "oct18 dclag trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dclag-trace.json"
+    },
+    {
+      "label": "oct18 dclag allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/oct18-dclag-allocation.json"
+    },
+    {
+      "label": "nov19 dcmean trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dcmean-trace.json"
+    },
+    {
+      "label": "nov19 dcmean allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dcmean-allocation.json"
+    },
+    {
+      "label": "nov19 dcswap trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dcswap-trace.json"
+    },
+    {
+      "label": "nov19 dcswap allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dcswap-allocation.json"
+    },
+    {
+      "label": "nov19 dclag trace.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dclag-trace.json"
+    },
+    {
+      "label": "nov19 dclag allocation.json",
+      "path": "tools/validation/bay_montezuma_20261229/nov19-dclag-allocation.json"
+    },
+    {
+      "label": "tp pair scores.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-pair-scores.json"
+    },
+    {
+      "label": "tp pair summary.json",
+      "path": "tools/validation/bay_montezuma_20261229/tp-pair-summary.json"
+    }
+  ]
+}

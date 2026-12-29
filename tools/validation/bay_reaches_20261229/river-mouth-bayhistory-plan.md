@@ -1,0 +1,11 @@
+# Does the gauge-only calculation beat the conditional hydraulic models on exactly the same dates?
+
+Registered December 29, 2026 UTC before evaluation.
+
+A strong prior-only baseline should be judged on the same observations as both hydraulic models. A meter estimate cannot supply the unmeasured water between stations.
+
+Use only the issue-time archive for the six restored conditional launches, 43 stations. Transfer every fixed conductivity forecast from the earlier instrument trial. No interpolation to missing stations. Compare the solver, the earlier point impulse, a single-tide correction, every independent prior-only gauge forecast, and QUAL on identical times. Report unavailable pairs and issue date. Preserve both strict and wider masks.
+
+Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%.
+
+Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. The six 2026 dates are known development records. The September 18 transfer is not pooled. Comparisons of point forecasts and historical hydraulic hindcasts describe matched errors, not equal information at issue.

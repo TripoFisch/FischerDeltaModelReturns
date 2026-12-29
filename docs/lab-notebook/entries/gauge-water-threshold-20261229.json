@@ -1,0 +1,129 @@
+{
+  "id": "gauge-water-threshold-20261229",
+  "title": "Does a saline front need an asymmetric model for intrusion and retreat?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "An asymmetric salt predictor offered no general improvement on the ordinary tide calculation.",
+  "question": "Conductivity is positive and the downstream end can approach fresh water for only part of a tide. Symmetric harmonic predictions can cross a physical lower bound.",
+  "method": [
+    "Fit square-root and logarithmic 21-day amplitudes and return to the gauge scale, preserving either the estimated level or the latest 25-hour mean. Compare an empirical quantile map between fitted and actual trailing observations as a separate moonshot. No future range or future gauge level as input."
+  ],
+  "measured": [
+    "Require at least 90% of the prior week and at least 80% of the scoring window on the nominal 15-minute grid. Keep gaps. Test last reading and prior 25 hours on identical samples. Include date and gauge exclusions, strict unflagged targets, gains of ±3%, ±15 minute clock and leave-one-out sensitivity. Show full duration, first five days, second week and day 14. Require lower average and typical station errors in both seasons and years and no >5% weekly or whole-period harm for a general recommendation. Each method must be sealed before verification. Keep all failures and report absent records."
+  ],
+  "results": [
+    "Against 319.06 µS/cm for the four-component reference, log scale gave 324.59, square root 320.24 and the empirical distribution 337.85 over 142 site-starts.",
+    "Restoring a 25-hour reference level gave 322.61 and 320.30. The distribution map won just 66 times against the latest reading and suffered 68 losses over 5% against it."
+  ],
+  "limitations": [
+    "Four earlier issue dates. These are station-only runs using public observation histories, without an issued DSM2 forecast or transport reconstruction on these dates.",
+    "CDEC event sensor 100, all 43 codes from the November supplement. Four earlier 14-day starts on 1 April and 1 September 2017 and 2022 at 08 UTC. No reuse of 2025, protected trials or production data. Use 29 preceding days. Timings are Pacific standard time as encoded by this CDEC source. Include a 24-hour data embargo as a separate forecast. Observations are retrievals from a later archive. No guarantee these grades or values were issued in real time. This is a point estimate. No DSM2 or live solver pairing is asserted."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Positive transforms limit impossible concentrations. They cannot establish whether a salt source shifted between tides.",
+  "prediction": "Small gains over the fitted-level four-component result of 321.22 under some treatments do not outweigh the earlier raw reference.",
+  "decision": "Reject as a general replacement. Keep the simpler additive tide as a control.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/gauge-water-threshold-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "gauge source",
+      "path": "tools/validation/bay_reaches_20261229/gauge_source.py"
+    },
+    {
+      "label": "gauge predict",
+      "path": "tools/validation/bay_reaches_20261229/gauge_predict.py"
+    },
+    {
+      "label": "gauge score",
+      "path": "tools/validation/bay_reaches_20261229/gauge_score.py"
+    },
+    {
+      "label": "gauge records",
+      "path": "tools/validation/bay_reaches_20261229/gauge-records.json"
+    },
+    {
+      "label": "gauge frozen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-frozen.json"
+    },
+    {
+      "label": "gauge exposure",
+      "path": "tools/validation/bay_reaches_20261229/gauge-exposure.csv"
+    },
+    {
+      "label": "gauge scores",
+      "path": "tools/validation/bay_reaches_20261229/gauge-scores.csv"
+    },
+    {
+      "label": "gauge screen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-screen.json"
+    },
+    {
+      "label": "gauge error current",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-current.csv"
+    },
+    {
+      "label": "gauge error early",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-early.csv"
+    },
+    {
+      "label": "gauge error late",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-late.csv"
+    },
+    {
+      "label": "gauge error strict",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-strict.csv"
+    },
+    {
+      "label": "gauge error delay",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-delay.csv"
+    },
+    {
+      "label": "gauge error miss",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-miss.csv"
+    },
+    {
+      "label": "gauge error pulse",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-pulse.csv"
+    },
+    {
+      "label": "gauge error gain",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-gain.csv"
+    },
+    {
+      "label": "gauge error loss",
+      "path": "tools/validation/bay_reaches_20261229/gauge-error-loss.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

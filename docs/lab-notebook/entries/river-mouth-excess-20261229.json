@@ -1,0 +1,182 @@
+{
+  "id": "river-mouth-excess-20261229",
+  "title": "Does changing only the mean leave room for the solver tide?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Keeping the modeled mean and changing just the oscillating signal yielded a striking difference in the DSM2 comparison.",
+  "question": "The simple half-and-half forecast helps many high-error sites. It also smooths predicted oscillations and can be wrong in a location where the model tide is already right.",
+  "method": [
+    "Decompose the physical and the prior-only 21-day forecasts into local 25-hour averages and zero-mean departures. Test half changes to the trend alone, the tide alone and both independently. Also apply the correction only to components consistent with the most recent observed peak-to-peak amplitude. Include zero and repeated-sum controls. No propagation into unmeasured channels."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "A half change to the oscillation alone gave 405.91 µS/cm and won all 15 better-matched comparisons and 20 of 21 wider ones. Its wider error was 798.58 versus 859.41. The only loss was Port Chicago on November 2 by 2.7.",
+    "Full-window increases exceeded 5% at Grizzly Bay on August 19, Sherman Island on October 3 and False River on November 19. The largest shorter-window penalty reached 34.3%.",
+    "Changing the mean alone gave 373.40 with 45 full-interval violations. Both together reproduced 344.82. Allowing a tide change only when it matched recent amplitude better gave 416.14 with zero full violations but a 34.3% shorter loss."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. The six 2026 dates are known development records. The September 18 transfer is not pooled. Comparisons of point forecasts and historical hydraulic hindcasts describe matched errors, not equal information at issue."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "A 25-hour moving mean separates a background and a remaining oscillation. The residual includes amplitude, timing and other departures. It is not a pure phase shift.",
+  "prediction": "A better tide estimate can be obscured by an incorrect local mean. Even the strong arithmetic result does not pass the local limits.",
+  "decision": "Test a reliability weight and a strict phase-only calculation. Keep the conditional field intact.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-excess-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "gauge source",
+      "path": "tools/validation/bay_reaches_20261229/gauge_source.py"
+    },
+    {
+      "label": "gauge predict",
+      "path": "tools/validation/bay_reaches_20261229/gauge_predict.py"
+    },
+    {
+      "label": "gauge score",
+      "path": "tools/validation/bay_reaches_20261229/gauge_score.py"
+    },
+    {
+      "label": "gauge records",
+      "path": "tools/validation/bay_reaches_20261229/gauge-records.json"
+    },
+    {
+      "label": "gauge frozen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-frozen.json"
+    },
+    {
+      "label": "gauge exposure",
+      "path": "tools/validation/bay_reaches_20261229/gauge-exposure.csv"
+    },
+    {
+      "label": "gauge scores",
+      "path": "tools/validation/bay_reaches_20261229/gauge-scores.csv"
+    },
+    {
+      "label": "gauge screen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-screen.json"
+    },
+    {
+      "label": "readout",
+      "path": "tools/validation/bay_reaches_20261229/readout.py"
+    },
+    {
+      "label": "readout score",
+      "path": "tools/validation/bay_reaches_20261229/readout_score.py"
+    },
+    {
+      "label": "common readout",
+      "path": "tools/validation/bay_reaches_20261229/common-readout.json"
+    },
+    {
+      "label": "packet",
+      "path": "tools/validation/bay_reaches_20261229/packet.py"
+    },
+    {
+      "label": "meter ec",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "protect",
+      "path": "tools/validation/bay_reaches_20261229/protect.py"
+    },
+    {
+      "label": "observed combined",
+      "path": "tools/validation/bay_reaches_20261229/observed-combined.csv"
+    },
+    {
+      "label": "observed qual",
+      "path": "tools/validation/bay_reaches_20261229/observed-qual.csv"
+    },
+    {
+      "label": "observed analytic",
+      "path": "tools/validation/bay_reaches_20261229/observed-analytic.csv"
+    },
+    {
+      "label": "observed steady",
+      "path": "tools/validation/bay_reaches_20261229/observed-steady.csv"
+    },
+    {
+      "label": "observed sudden",
+      "path": "tools/validation/bay_reaches_20261229/observed-sudden.csv"
+    },
+    {
+      "label": "observed explicit",
+      "path": "tools/validation/bay_reaches_20261229/observed-explicit.csv"
+    },
+    {
+      "label": "observed meter",
+      "path": "tools/validation/bay_reaches_20261229/observed-meter.csv"
+    },
+    {
+      "label": "observed mixed",
+      "path": "tools/validation/bay_reaches_20261229/observed-mixed.csv"
+    },
+    {
+      "label": "bounded readout",
+      "path": "tools/validation/bay_reaches_20261229/bounded_readout.py"
+    },
+    {
+      "label": "bounded score",
+      "path": "tools/validation/bay_reaches_20261229/bounded_score.py"
+    },
+    {
+      "label": "second readout",
+      "path": "tools/validation/bay_reaches_20261229/second-readout.json"
+    },
+    {
+      "label": "follow combined",
+      "path": "tools/validation/bay_reaches_20261229/follow-combined.csv"
+    },
+    {
+      "label": "follow qual",
+      "path": "tools/validation/bay_reaches_20261229/follow-qual.csv"
+    },
+    {
+      "label": "follow comb",
+      "path": "tools/validation/bay_reaches_20261229/follow-comb.csv"
+    },
+    {
+      "label": "follow input",
+      "path": "tools/validation/bay_reaches_20261229/follow-input.csv"
+    },
+    {
+      "label": "follow steady",
+      "path": "tools/validation/bay_reaches_20261229/follow-steady.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

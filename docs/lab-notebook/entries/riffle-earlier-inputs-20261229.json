@@ -1,0 +1,144 @@
+{
+  "id": "riffle-earlier-inputs-20261229",
+  "title": "Which earlier water records independently test the autumn schedule?",
+  "date": "2026-12-29",
+  "phase": "Independent historical Feather challenge",
+  "status": "completed",
+  "summary": "The earlier temperature records agreed, but missing 2021 flow precluded a full test.",
+  "question": "Can the historical public archives support the same starts and physical pathways?",
+  "method": [
+    "Request five adjacent 24-day windows over July 23 through November 20 from CDEC per year. Keep hourly TFB20, FRA25, TAB15 and TAB272, and exact hourly readings from event ORF20 and ORF25. Compare overlapping temperatures and quality flags against existing archives. Preserve receipt times, checksums, source units, original clocks and gaps."
+  ],
+  "measured": [
+    "Report the 96 starts for each year separately. Require at least 18 hourly readings per day. The public record lists late August 2021 as the start of TFB20 and TAB272. Retain earlier unsupported forecasts as unchanged controls and report those limits."
+  ],
+  "results": [
+    "All 20 archived public subsets passed timestamp and unit checks. In each year 1,706 overlapping Robinson Riffle comparisons, including repeated hours across source files, agreed in value and quality flag.",
+    "The fish barrier series began August 30, 2021. Only 66 of 96 starts had enough information to represent both pathways in 2021, versus 95 in 2022."
+  ],
+  "limitations": [
+    "Earlier-year transfer through the same public hatchery objectives, with no fitting. Twenty bounded historical public CDEC queries over July 23 to November 20, 2021 and 2022 only. The thermal archives contain prior lower-river measurements and portions of the riffle record. The ORF outcome and earlier branch transfer are new tests. No access to 2025, no USGS request and no change to operational forecasts. There are no matching full issued air trajectories over these years in our archived inputs.",
+    "The original hatchery schedule is a historical scenario. Weather is held steady. The lower-river thermometers and parts of the riffle record had appeared in earlier studies. The uncertainty calibration uses a later summer."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public and follow reproduce.md for the original source archive and reverse-time transfer."
+  ],
+  "physics": "The missing flow record precluded identifying which path carried any water temperature change before that date.",
+  "prediction": "The 2021 branch coverage missed the 80% requirement.",
+  "decision": "Preserve all starts and keep the fallback visible.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_earlier_20261229/inputs-plan.md"
+    },
+    {
+      "label": "Historical target chronology",
+      "path": "tools/validation/bay_riffle_target_20261229/design.md"
+    },
+    {
+      "label": "Unchanged release routing",
+      "path": "tools/validation/bay_riffle_downstream_20261229/README.md"
+    },
+    {
+      "label": "Previous sensor archive",
+      "path": "tools/validation/bay_afterbay_fall_20261229/methods.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/stations-2021.json",
+      "label": "stations-2021.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/stations-2022.json",
+      "label": "stations-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/rs_source.py",
+      "label": "Source contracts and checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/rs_data.py",
+      "label": "Archive checks and hourly alignment"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/rs_model.py",
+      "label": "Forecast rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/rs_comparison.py",
+      "label": "Matched scoring"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/rs_exposure.py",
+      "label": "Daily exposure and inlet timing"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/rs_fit.py",
+      "label": "Forecast uncertainty from 2023"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/rs_run.py",
+      "label": "Earlier summers"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/choice.json",
+      "label": "Frozen candidates"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/gates-2021.json",
+      "label": "gates-2021.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/gates-2022.json",
+      "label": "gates-2022.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_earlier_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

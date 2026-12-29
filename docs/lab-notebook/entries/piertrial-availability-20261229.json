@@ -1,0 +1,98 @@
+{
+  "id": "piertrial-availability-20261229",
+  "title": "Was the gridded weather actually available at both piers?",
+  "date": "2026-12-29",
+  "phase": "Independent Bay pier temperature tests",
+  "status": "completed",
+  "summary": "The archived 2 m weather fields covered both piers at the necessary issue times.",
+  "question": "Can we evaluate an air-driven temperature forecast without later weather or inland proxies?",
+  "method": [
+    "Use only previously obtained GEFSv12 2 m temperature global control fields staged for 26 May and 9 June 2023 and 2024. Recheck approved source receipts, product and units, reference issue, validity epoch, modification times and exact coordinates. Accept operational fields only if both the index and data file report Last-Modified no later than 06 UTC of each calendar date. Each original issue is the preceding 12 UTC, 18 h earlier. Keep all raw evidence outside Git.",
+    "Re-extract bilinear and nearest spatial cells at San Francisco 9414290 and Alameda 9414750 using the earlier published locations. Verify all corners and reproduce the earlier Delta field-point check. Stop before any new water request if geometry fails, if a required date is unavailable or if any forecast period needs a new weather source.",
+    "These holdings contain three of four six-hour samples each day. Use hours 18 through 354 of each GEFS run for the 336-hour forecast, with a 12-hour maximum gap. Compare straight-line temporal interpolation with shape-preserving cubic and daily harmonic completion of the missing 12 UTC air temperatures. Retain all reconstructed versus actual counts. Compare nearest spatial cell and six-hour first sample held back to launch. No interpolation of water targets."
+  ],
+  "measured": [
+    "Require 14 days of continuous cover per period with the first source time exactly at release and the last time exactly at the next fortnight boundary. All station coordinates must be bracketed by the forecast field. Any failed clock or level check remains unsupported."
+  ],
+  "results": [
+    "Four sets of 44 GEFS control fields passed product, 2 m height, time, hashing and coordinate tests. The latest data or index modification preceded the relevant launch by at least 10.4 hours.",
+    "Each location is bracketed by the same 0.5° forecast-grid corners but uses different bilinear weights. Native coverage is three readings daily. The 14 omitted 12 UTC temperatures per issue were reconstructed from the same forecast, with no future observed weather."
+  ],
+  "limitations": [
+    "An archive timestamp is evidence about publication time. It does not prove the provider delivered any given local forecast, or that station reports or subsequent quality flags were then available.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run compare_june.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "A global forecast supplied air at the correct area. It cannot resolve every local marine temperature gradient.",
+  "prediction": "No water forecast is judged by the input audit alone.",
+  "decision": "Use the issued air archive for this historical comparison and retain the interpolation sensitivities.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Use the issued air archive for this historical comparison and retain the interpolation sensitivities."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_piertrial_20261229/piertrial-availability-plan.md"
+    },
+    {
+      "label": "Frozen heat-budget calculation",
+      "path": "tools/validation/bay_heatmemory_20261229/thermal_memory.py"
+    },
+    {
+      "label": "Earlier coastal clocks and support",
+      "path": "tools/validation/bay_marineheat_20261229/README.md"
+    },
+    {
+      "label": "Matching archived GEFS fields",
+      "path": "tools/validation/bay_spawn_exposure_20261229/air_spawn.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_piertrial_20261229/README.md"
+    },
+    {
+      "label": "issued.py",
+      "path": "tools/validation/bay_piertrial_20261229/issued.py"
+    },
+    {
+      "label": "issued.json",
+      "path": "tools/validation/bay_piertrial_20261229/issued.json"
+    },
+    {
+      "label": "issued.sha256",
+      "path": "tools/validation/bay_piertrial_20261229/issued.sha256"
+    },
+    {
+      "label": "pier_sources_fixed.py",
+      "path": "tools/validation/bay_piertrial_20261229/pier_sources_fixed.py"
+    },
+    {
+      "label": "water.sha256",
+      "path": "tools/validation/bay_piertrial_20261229/water.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_piertrial_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_piertrial_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_piertrial_20261229/checks.txt"
+    }
+  ]
+}

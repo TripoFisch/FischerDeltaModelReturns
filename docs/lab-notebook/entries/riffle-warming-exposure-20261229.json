@@ -1,0 +1,132 @@
+{
+  "id": "riffle-warming-exposure-20261229",
+  "title": "Does the warming prediction help detect warm weekly highs?",
+  "date": "2026-12-29",
+  "phase": "Managed warming and the lower Feather",
+  "status": "completed",
+  "summary": "A warmer forecast detected additional warm weeks while worsening other checks.",
+  "question": "Does a better calendar detect more high-temperature weeks without raising false alarms?",
+  "method": [
+    "Preserve the 22 earlier starts with quarter-hour observations. Check weekly means of daily highs above 20°C, definite and possible calls, missing temperature intervals, removal of the highest reading and ±0.3°C observations. Keep warming conclusions separate from the late-season daily screen and do not claim a biological forecast."
+  ],
+  "measured": [
+    "Require lower daily and day-14 errors at FTA and across the lower Feather versus the unchanged forecast in each year. No increase in nine-station combined error or station damage over 0.05°C. No extra missed or false weekly heat calls under any of the preceding missingness and thermometer tests. Keep the same input masks and lead times. Any passing result supports future tests only."
+  ],
+  "results": [
+    "Definite misses fell from 70 to 45 in 2024 and 60 to 50 in 2026. The nominal number of possible 2024 false calls rose from 14 to 30.",
+    "A seven-day ramp gave 40 and 41 definite misses. In 2023 the fixed step produced three confirmed false calls while the earlier forecast had none."
+  ],
+  "limitations": [
+    "Opposite-season transfer with the original 39 starts in May, June and July of each of 2023, 2024 and 2026. The lower-river verification dates and sensors were examined previously. No new source collection or actual operating records. Dates derive from DWR's historical objectives. Keep all 2025 and reserved dates excluded. No calibration or model changes.",
+    "These estimates use the older operating objectives as a scenario. No actual later gate movement entered the forecasts. Earlier-season temperatures had been examined in previous studies."
+  ],
+  "reproduction": [
+    "Run python -B verify_final.py public then follow reproduce.md for the locked seasonal transfer."
+  ],
+  "physics": "Temperature limits alone cannot establish a fish response. Unreported highs leave some weeks unresolved.",
+  "prediction": "No proposal jointly improved all seasonal temperature and warning tests.",
+  "decision": "Keep prior thermal warnings.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the comparison before evaluation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed the registered checks and saved the comparisons and research decision. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_riffle_warming_20261229/exposure-plan.md"
+    },
+    {
+      "label": "Earlier autumn transfer",
+      "path": "tools/validation/bay_riffle_downstream_20261229/README.md"
+    },
+    {
+      "label": "Documented temperature schedule",
+      "path": "tools/validation/bay_riffle_target_20261229/design.md"
+    },
+    {
+      "label": "Seasonal exposure evidence",
+      "path": "tools/validation/bay_afterbay_turnover_20261229/README.md"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/alerts-2023.json",
+      "label": "alerts-2023.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/alerts-2024.json",
+      "label": "alerts-2024.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/alerts-2026.json",
+      "label": "alerts-2026.json"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/pre.json",
+      "label": "Initial research seal"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/chosen.json",
+      "label": "Choice before transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/evaluated.json",
+      "label": "Transfer evidence"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/design.md",
+      "label": "Comparison rules"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/methods.md",
+      "label": "Methods and interpretation"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/sp_source.py",
+      "label": "Original choice"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/sp_model.py",
+      "label": "Warming transfer"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/sp_evidence.py",
+      "label": "Source and timing checks"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/sp_run.py",
+      "label": "Three seasonal trials"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/schedule.json",
+      "label": "Documented dates and units"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/results.json",
+      "label": "All criteria"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/README.md",
+      "label": "Study overview"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/reproduce.md",
+      "label": "Offline replay instructions"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/receipts.json",
+      "label": "Input and result checksums"
+    },
+    {
+      "path": "tools/validation/bay_riffle_warming_20261229/verify_final.py",
+      "label": "Receipt verification"
+    }
+  ]
+}

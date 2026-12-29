@@ -1,0 +1,101 @@
+{
+  "id": "crossclock-trace-20261229",
+  "title": "Can the six mapped interfaces share a continuous transport field?",
+  "date": "2026-12-29",
+  "phase": "Travel across a moving tidal interface",
+  "status": "completed",
+  "summary": "A budget passing at section scale could still reverse at the wrong moment on the mapped axis.",
+  "question": "Does interpolation of local water transport preserve travel direction and the integrated opening budget?",
+  "method": [
+    "Use the earlier joint tangent and interior correction to reconstruct a continuous degree-six velocity at each end of every interval. Verify an independent interpolation lattice and compare the earlier certification at exact time slices. For each opening use a four-point Gaussian line integral with varying depth. Compare velocity interpolation with interpolating depth times local velocity, then dividing by local water depth at the desired time. Distinguish the pointwise section integral from the older numerical mean-depth convention.",
+    "As two alternatives compare the mean-section time weight extended through the neighbouring cell and an interface-only adjustment of normal transport. Test across all shared edges incident to the six apertures including the spatial endpoints. Evaluate the native mapped axis, not the centre of a wide section. At quarter, half and three-quarter times report first-sign reversals near slack and adverse point directions. Compare exact linear discharge slack with each interpolated trajectory’s pointwise slack where the face changes sign."
+  ],
+  "measured": [
+    "Require continuity to 10⁻⁸ m/s, the specified section budget, and zero wrong signs above 10⁻⁶ m³/s at all tested times. If an exact slack case is ambiguous keep it separate. Report direction and time failures even for a conserved section."
+  ],
+  "results": [
+    "Across the mixed original grid’s 123 reversals, linear speed missed the target slack by up to 6.726 s and local transport by 0.398 s. In the four-hour stress case those errors grew to 1,685.7 and 104.6 s.",
+    "The local transport blend passed section budgets but had one wrong axis sign on the four-hour grid. A separate time weight for each opening kept the correct sign but gave jumps up to 0.134 m/s at neighbouring edges."
+  ],
+  "limitations": [
+    "The six interfaces use a trial spatial current. A physical bank measurement may reverse sooner than a whole-section integral. This test examines consistency with the chosen opening definition.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "Depth varies along the section, so a local point can have a different interpolation clock than the section. The earlier pressure field and all endpoint values are held fixed.",
+  "prediction": "The test does not establish the natural spread of slack times across a real channel.",
+  "decision": "Reject the discontinuous opening-only rule and keep the partly successful local transport method as a comparator.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Reject the discontinuous opening-only rule and keep the partly successful local transport method as a comparator."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_crossclock_20261229/crossclock-trace-plan.md"
+    },
+    {
+      "label": "Original activation and storm test",
+      "path": "tools/validation/bay_impedance_20261229/README.md"
+    },
+    {
+      "label": "Registered handoff study",
+      "path": "tools/validation/bay_passage_20261229/README.md"
+    },
+    {
+      "label": "Original direction test",
+      "path": "tools/validation/bay_impedance_20261229/launch.py"
+    },
+    {
+      "label": "Earlier shoreline mapping",
+      "path": "tools/validation/bay_berms_20261229/README.md"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_crossclock_20261229/README.md"
+    },
+    {
+      "label": "traces.json",
+      "path": "tools/validation/bay_crossclock_20261229/traces.json"
+    },
+    {
+      "label": "traces.sha256",
+      "path": "tools/validation/bay_crossclock_20261229/traces.sha256"
+    },
+    {
+      "label": "shared_trace.py",
+      "path": "tools/validation/bay_crossclock_20261229/shared_trace.py"
+    },
+    {
+      "label": "currents.json",
+      "path": "tools/validation/bay_crossclock_20261229/currents.json"
+    },
+    {
+      "label": "trace_data.py",
+      "path": "tools/validation/bay_crossclock_20261229/trace_data.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_crossclock_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_crossclock_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_crossclock_20261229/checks.txt"
+    }
+  ]
+}

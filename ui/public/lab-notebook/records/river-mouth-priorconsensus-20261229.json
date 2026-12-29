@@ -1,0 +1,150 @@
+{
+  "id": "river-mouth-priorconsensus-20261229",
+  "title": "Can a forecast benefit from a water estimate only when tide and meter agree?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The largest mean improvement came with too much local damage.",
+  "question": "Forcing the same answer at every point would hide when two methods disagree and neither should command the forecast. Determine whether an explicit reliability limit is more useful.",
+  "method": [
+    "Test fixed one-half and three-quarter weight on the four-component local forecast versus the unaltered one-tide estimate. Also test a natural shrinkage based on the discrepancy versus the prior week spread, an agreement-only branch, a trimmed median and an equal-weight average that separately includes holding. Contrast a scale-inverted weight. Keep the conditional forcing caveat."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "A half blend gave 344.82 µS/cm versus 433.93. It won 141 of 231 against holding. There were 38 full-period increases over 5%. Day 14 gave 347.51 against 434.73 with 61 losses over the limit.",
+    "The half blend won 12 of 15 and 18 of 21 against QUAL, averaging 493.4 versus 616.2 and 621.2 versus 859.4 respectively. Three-quarters on the meter gave 370.27 and 54 local violations.",
+    "A three-way median won 163 of 231 against holding but breached 63 local tests. Using the discrepancy to shrink toward the simulation still left 27."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. The six 2026 dates are known development records. The September 18 transfer is not pooled. Comparisons of point forecasts and historical hydraulic hindcasts describe matched errors, not equal information at issue."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "Weighting a local historical estimate regularizes some large offsets. It can discard a real incoming pulse or the correct hydraulic phase.",
+  "prediction": "The mean is favorable to a blend and the local evidence rejects universal use.",
+  "decision": "Reject the blend as a general prediction rule. Separate tide from background and test earlier predictability.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-priorconsensus-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "gauge source",
+      "path": "tools/validation/bay_reaches_20261229/gauge_source.py"
+    },
+    {
+      "label": "gauge predict",
+      "path": "tools/validation/bay_reaches_20261229/gauge_predict.py"
+    },
+    {
+      "label": "gauge score",
+      "path": "tools/validation/bay_reaches_20261229/gauge_score.py"
+    },
+    {
+      "label": "gauge records",
+      "path": "tools/validation/bay_reaches_20261229/gauge-records.json"
+    },
+    {
+      "label": "gauge frozen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-frozen.json"
+    },
+    {
+      "label": "gauge exposure",
+      "path": "tools/validation/bay_reaches_20261229/gauge-exposure.csv"
+    },
+    {
+      "label": "gauge scores",
+      "path": "tools/validation/bay_reaches_20261229/gauge-scores.csv"
+    },
+    {
+      "label": "gauge screen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-screen.json"
+    },
+    {
+      "label": "readout",
+      "path": "tools/validation/bay_reaches_20261229/readout.py"
+    },
+    {
+      "label": "readout score",
+      "path": "tools/validation/bay_reaches_20261229/readout_score.py"
+    },
+    {
+      "label": "common readout",
+      "path": "tools/validation/bay_reaches_20261229/common-readout.json"
+    },
+    {
+      "label": "packet",
+      "path": "tools/validation/bay_reaches_20261229/packet.py"
+    },
+    {
+      "label": "meter ec",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "protect",
+      "path": "tools/validation/bay_reaches_20261229/protect.py"
+    },
+    {
+      "label": "observed combined",
+      "path": "tools/validation/bay_reaches_20261229/observed-combined.csv"
+    },
+    {
+      "label": "observed qual",
+      "path": "tools/validation/bay_reaches_20261229/observed-qual.csv"
+    },
+    {
+      "label": "observed analytic",
+      "path": "tools/validation/bay_reaches_20261229/observed-analytic.csv"
+    },
+    {
+      "label": "observed steady",
+      "path": "tools/validation/bay_reaches_20261229/observed-steady.csv"
+    },
+    {
+      "label": "observed sudden",
+      "path": "tools/validation/bay_reaches_20261229/observed-sudden.csv"
+    },
+    {
+      "label": "observed explicit",
+      "path": "tools/validation/bay_reaches_20261229/observed-explicit.csv"
+    },
+    {
+      "label": "observed meter",
+      "path": "tools/validation/bay_reaches_20261229/observed-meter.csv"
+    },
+    {
+      "label": "observed mixed",
+      "path": "tools/validation/bay_reaches_20261229/observed-mixed.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}

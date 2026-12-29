@@ -1,0 +1,101 @@
+{
+  "id": "piertrial-alternative-20261229",
+  "title": "Does a different power memory improve the independent pier scores?",
+  "date": "2026-12-29",
+  "phase": "Independent Bay pier temperature tests",
+  "status": "completed",
+  "summary": "The sequential correction worked better with marine replacement in this limited test.",
+  "question": "Can a sequential missing-flux estimate or a source without a tide model recover losses without changing the observed references?",
+  "method": [
+    "On the identical paired 2023 and 2024 release windows, preserve the sequential filter’s original seven-day, three-day and persistent forms, and the simpler heat forcing and reservoir alternatives from the frozen source. Summarize the most important tradeoffs with the original shorter air response and paired-balance candidate.",
+    "In addition to earlier measures, compare all loss terms under the prescribed alternate field interpolation, sensor freshness and daily heat timing. No weights, thresholds or trial selection may depend on these new water outcomes."
+  ],
+  "measured": [
+    "Apply the same gates as for the transfer experiment. A favorable result discovered among secondary variants still requires another independent date."
+  ],
+  "results": [
+    "The filter with the Gate proxy scored 0.549°C. Without that exchange the seven-day version scored 0.842°C and the persistent form 0.566°C. Holding the latest water reading scored 0.841°C.",
+    "The combined estimate reduced the day-one error by 0.050°C at San Francisco and 0.070°C at Alameda. The simpler Gate method still won in San Francisco by 0.002°C. The earlier 2016–17 results were weaker for this combination."
+  ],
+  "limitations": [
+    "The methods use working flux and measurement-error scales. These estimates do not establish error limits for the NOAA instruments.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run compare_june.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index distinguishes historical publications, station files and code identities."
+  ],
+  "physics": "The local flux state and the ocean replacement proxy have competing effects. Two cases cannot resolve the mechanism.",
+  "prediction": "These outcomes rank predeclared alternatives in two windows. Missing records prevent a full transfer conclusion.",
+  "decision": "Keep the filter with marine exchange for a further independent test. No release change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Keep the filter with marine exchange for a further independent test. No release change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_piertrial_20261229/piertrial-alternative-plan.md"
+    },
+    {
+      "label": "Frozen heat-budget calculation",
+      "path": "tools/validation/bay_heatmemory_20261229/thermal_memory.py"
+    },
+    {
+      "label": "Earlier coastal clocks and support",
+      "path": "tools/validation/bay_marineheat_20261229/README.md"
+    },
+    {
+      "label": "Matching archived GEFS fields",
+      "path": "tools/validation/bay_spawn_exposure_20261229/air_spawn.py"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_piertrial_20261229/README.md"
+    },
+    {
+      "label": "scores.json",
+      "path": "tools/validation/bay_piertrial_20261229/scores.json"
+    },
+    {
+      "label": "transfer.json",
+      "path": "tools/validation/bay_piertrial_20261229/transfer.json"
+    },
+    {
+      "label": "compare_june.py",
+      "path": "tools/validation/bay_piertrial_20261229/compare_june.py"
+    },
+    {
+      "label": "pier_transfer.py",
+      "path": "tools/validation/bay_piertrial_20261229/pier_transfer.py"
+    },
+    {
+      "label": "water.sha256",
+      "path": "tools/validation/bay_piertrial_20261229/water.sha256"
+    },
+    {
+      "label": "transfer.sha256",
+      "path": "tools/validation/bay_piertrial_20261229/transfer.sha256"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_piertrial_20261229/reproduce.md"
+    },
+    {
+      "label": "Input sources and checksums",
+      "path": "tools/validation/bay_piertrial_20261229/sources.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_piertrial_20261229/checks.txt"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "id": "river-mouth-ellipse-20261229",
+  "title": "Can correcting the phase alone recover the cross-channel timing?",
+  "date": "2026-12-29",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Correcting the fitted harmonic phase in isolation helped more than correcting amplitude alone, but neither passed.",
+  "question": "Removing a 25-hour mean changes both phase and amplitude. A genuine shift in a measured tide need not mean that the computed tidal strength was wrong.",
+  "method": [
+    "Fit the modeled and historical periodic component on all 14 days of each forecast, from the sealed forecasts only. Compare phase transfer at unchanged amplitude, amplitude transfer at unchanged phase, full harmonic vector replacement and residual harmonics alone. Restrict to the diurnal and semidiurnal bands that have a measured frequency. Keep both actual tide directions and the controlled negative phase shift."
+  ],
+  "measured": [
+    "Use the existing six-case screen. Require finite nonnegative salt and relative transport residual under 1e-6. At least 24 matched readings per station and window. No loss above 5% in any of seven conductivity windows. Do not reduce wins over holding the last value overall or among excluded gauges. Average and median relative RMSE must not worsen overall or in week two. Check DSM2 QUAL on the three common dates at the seven nominal locations and five better matched ones, full duration and first five days. Do not recommend a physical change at the expense of any full-period win count. No hydraulic changes allowed in a salt-only trial. Follow favorable comparisons with an independent check and stress on starting data. No automatic live activation. The 17 recovered November sites and both mapped locations of two extra marsh sites are additional vetoes. Report any entry exceeding 5%."
+  ],
+  "results": [
+    "Fixed-amplitude phase transfer gave 423.94 µS/cm. At the same reliability scale, changing amplitude alone gave 425.76 and the full vectors 420.96. Their nominal counts of station and lead increases over 5% were two, six and three.",
+    "Reversing the direction of the phase adjustment gave 436.10 with 64 local violations. Changing only the residual after projecting out the four components gave 406.81 but 69 violations.",
+    "The phase calculation initially unpacked 86 columns as two columns. The scored version splits two blocks of 43 with identical locations and clocks."
+  ],
+  "limitations": [
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested.",
+    "Repeated development replays with historical forcing. DSM2 QUAL covers only three shared dates. Five better aligned locations and a wider set of seven are shown separately. The two additional marsh gauges carry no direct DSM2 result here. Public forecast skill remains untested. The six 2026 dates are known development records. The September 18 transfer is not pooled. Comparisons of point forecasts and historical hydraulic hindcasts describe matched errors, not equal information at issue."
+  ],
+  "reproduction": [
+    "Use the study guide and pinned inputs. Preserve the case clocks, station exclusions and earlier controls. Recreate intermediate arrays in separate private scratch."
+  ],
+  "physics": "The decomposition uses complete, already predicted curves with no actual later readings as predictors. Zero harmonic amplitude is regularized in the normalization.",
+  "prediction": "Both the direction control and the high-error residual trial argue against using a single summary to infer the process.",
+  "decision": "Preserve the vector decomposition as a diagnostic, with local failures attached.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered the method and acceptance tests before looking at its results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the results and the decision. No deployed settings changed."
+    }
+  ],
+  "source_commit": "77abf861202e78b6f000d43388e07ed8bcef8e7f",
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_reaches_20261229/river-mouth-ellipse-plan.md"
+    },
+    {
+      "label": "Study guide",
+      "path": "tools/validation/bay_reaches_20261229/reproduce.md"
+    },
+    {
+      "label": "gauge source",
+      "path": "tools/validation/bay_reaches_20261229/gauge_source.py"
+    },
+    {
+      "label": "gauge predict",
+      "path": "tools/validation/bay_reaches_20261229/gauge_predict.py"
+    },
+    {
+      "label": "gauge score",
+      "path": "tools/validation/bay_reaches_20261229/gauge_score.py"
+    },
+    {
+      "label": "gauge records",
+      "path": "tools/validation/bay_reaches_20261229/gauge-records.json"
+    },
+    {
+      "label": "gauge frozen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-frozen.json"
+    },
+    {
+      "label": "gauge exposure",
+      "path": "tools/validation/bay_reaches_20261229/gauge-exposure.csv"
+    },
+    {
+      "label": "gauge scores",
+      "path": "tools/validation/bay_reaches_20261229/gauge-scores.csv"
+    },
+    {
+      "label": "gauge screen",
+      "path": "tools/validation/bay_reaches_20261229/gauge-screen.json"
+    },
+    {
+      "label": "readout",
+      "path": "tools/validation/bay_reaches_20261229/readout.py"
+    },
+    {
+      "label": "readout score",
+      "path": "tools/validation/bay_reaches_20261229/readout_score.py"
+    },
+    {
+      "label": "common readout",
+      "path": "tools/validation/bay_reaches_20261229/common-readout.json"
+    },
+    {
+      "label": "packet",
+      "path": "tools/validation/bay_reaches_20261229/packet.py"
+    },
+    {
+      "label": "meter ec",
+      "path": "tools/validation/bay_reaches_20261229/meter_ec.py"
+    },
+    {
+      "label": "protect",
+      "path": "tools/validation/bay_reaches_20261229/protect.py"
+    },
+    {
+      "label": "observed combined",
+      "path": "tools/validation/bay_reaches_20261229/observed-combined.csv"
+    },
+    {
+      "label": "observed qual",
+      "path": "tools/validation/bay_reaches_20261229/observed-qual.csv"
+    },
+    {
+      "label": "observed analytic",
+      "path": "tools/validation/bay_reaches_20261229/observed-analytic.csv"
+    },
+    {
+      "label": "observed steady",
+      "path": "tools/validation/bay_reaches_20261229/observed-steady.csv"
+    },
+    {
+      "label": "observed sudden",
+      "path": "tools/validation/bay_reaches_20261229/observed-sudden.csv"
+    },
+    {
+      "label": "observed explicit",
+      "path": "tools/validation/bay_reaches_20261229/observed-explicit.csv"
+    },
+    {
+      "label": "observed meter",
+      "path": "tools/validation/bay_reaches_20261229/observed-meter.csv"
+    },
+    {
+      "label": "observed mixed",
+      "path": "tools/validation/bay_reaches_20261229/observed-mixed.csv"
+    },
+    {
+      "label": "bounded readout",
+      "path": "tools/validation/bay_reaches_20261229/bounded_readout.py"
+    },
+    {
+      "label": "bounded score",
+      "path": "tools/validation/bay_reaches_20261229/bounded_score.py"
+    },
+    {
+      "label": "second readout",
+      "path": "tools/validation/bay_reaches_20261229/second-readout.json"
+    },
+    {
+      "label": "follow combined",
+      "path": "tools/validation/bay_reaches_20261229/follow-combined.csv"
+    },
+    {
+      "label": "follow qual",
+      "path": "tools/validation/bay_reaches_20261229/follow-qual.csv"
+    },
+    {
+      "label": "follow comb",
+      "path": "tools/validation/bay_reaches_20261229/follow-comb.csv"
+    },
+    {
+      "label": "follow input",
+      "path": "tools/validation/bay_reaches_20261229/follow-input.csv"
+    },
+    {
+      "label": "follow steady",
+      "path": "tools/validation/bay_reaches_20261229/follow-steady.csv"
+    },
+    {
+      "label": "confidence",
+      "path": "tools/validation/bay_reaches_20261229/confidence.py"
+    },
+    {
+      "label": "confidence score",
+      "path": "tools/validation/bay_reaches_20261229/confidence_score.py"
+    },
+    {
+      "label": "confidence frozen",
+      "path": "tools/validation/bay_reaches_20261229/confidence-frozen.json"
+    },
+    {
+      "label": "confidence exposure",
+      "path": "tools/validation/bay_reaches_20261229/confidence-exposure.csv"
+    },
+    {
+      "label": "confidence scores",
+      "path": "tools/validation/bay_reaches_20261229/confidence-scores.csv"
+    },
+    {
+      "label": "confidence algebra",
+      "path": "tools/validation/bay_reaches_20261229/confidence-algebra.json"
+    },
+    {
+      "label": "local confidence",
+      "path": "tools/validation/bay_reaches_20261229/local_confidence.py"
+    },
+    {
+      "label": "local confidence score",
+      "path": "tools/validation/bay_reaches_20261229/local_confidence_score.py"
+    },
+    {
+      "label": "confidence readout",
+      "path": "tools/validation/bay_reaches_20261229/confidence-readout.json"
+    },
+    {
+      "label": "regional confidence combined",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-combined.csv"
+    },
+    {
+      "label": "regional confidence level",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-level.csv"
+    },
+    {
+      "label": "regional confidence levelblind",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-levelblind.csv"
+    },
+    {
+      "label": "regional confidence meter",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-meter.csv"
+    },
+    {
+      "label": "regional confidence phase",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-phase.csv"
+    },
+    {
+      "label": "regional confidence phaseblind",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-phaseblind.csv"
+    },
+    {
+      "label": "regional confidence qual",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-qual.csv"
+    },
+    {
+      "label": "regional confidence steady",
+      "path": "tools/validation/bay_reaches_20261229/regional-confidence-steady.csv"
+    },
+    {
+      "label": "oscillator",
+      "path": "tools/validation/bay_reaches_20261229/oscillator.py"
+    },
+    {
+      "label": "oscillator score",
+      "path": "tools/validation/bay_reaches_20261229/oscillator_score.py"
+    },
+    {
+      "label": "osc identity",
+      "path": "tools/validation/bay_reaches_20261229/osc-identity.json"
+    },
+    {
+      "label": "osc pairs",
+      "path": "tools/validation/bay_reaches_20261229/osc-pairs.csv"
+    },
+    {
+      "label": "osc scores",
+      "path": "tools/validation/bay_reaches_20261229/osc-scores.csv"
+    },
+    {
+      "label": "Earlier study and input checksums",
+      "path": "tools/validation/bay_hybrid_20261228/receipts.json"
+    },
+    {
+      "label": "Reconstruction instructions",
+      "path": "tools/validation/bay_hybrid_20261228/reproduce.md"
+    }
+  ]
+}
