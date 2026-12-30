@@ -58,7 +58,8 @@ use crate::G;
 /// Air density, kg/m³, and water's, for the wind's stress.
 const RHO_AIR: f64 = 1.2;
 const RHO_WATER: f64 = 1000.0;
-/// The least depth, m, at which a face carries flow.
+/// Depth threshold for pressure-driven motion, m. For prescribed discharge
+/// this bounds the velocity denominator while the flux remains prescribed.
 const H_MIN: f64 = 0.01;
 /// The explicit step's Courant number by the fastest wave; the
 /// semi-implicit step's by the flow's own speed.
@@ -330,16 +331,31 @@ impl Grid {
         (0..self.bed.len()).map(|c| self.depth(w, c)).sum::<f64>() * self.dx * self.dx
     }
 
-    /// The faces' total width of a breach, and the depth-weighted share of
-    /// its flow each face takes.
-    fn shares(&self, w: &Water, b: &Breach) -> Vec<f64> {
-        let hs: Vec<f64> = b.faces.iter().map(|&(c, _)| self.depth(w, c)).collect();
-        let total: f64 = hs.iter().sum();
-        if total > 0.0 {
-            hs.iter().map(|h| h / total).collect()
-        } else {
-            vec![1.0 / hs.len().max(1) as f64; hs.len()]
+    /// Divide an agreed discharge by wet depth, including shallow margins.
+    /// A dry opening first receives water at its lowest faces. It cannot
+    /// supply a withdrawal. The donor limiter still bounds every outflow.
+    fn shares(&self, w: &Water, b: &Breach, inflow: Inflow) -> Vec<f64> {
+        let mut hs: Vec<f64> = b.faces.iter().map(|&(c, _)| self.depth(w, c)).collect();
+        let mut total: f64 = hs.iter().sum();
+        if total == 0.0 && matches!(inflow, Inflow::Flux(q) | Inflow::FluxAt(q, _) if q > 0.0) {
+            let low = b
+                .faces
+                .iter()
+                .filter_map(|&(c, _)| self.bed[c])
+                .fold(f64::INFINITY, f64::min);
+            for (h, &(c, _)) in hs.iter_mut().zip(&b.faces) {
+                if self.bed[c] == Some(low) {
+                    *h = 1.0;
+                    total += 1.0;
+                }
+            }
         }
+        if total > 0.0 {
+            for h in &mut hs {
+                *h /= total;
+            }
+        }
+        hs
     }
 
     /// The flow a breach passes for a unit rise of the level outside,
@@ -586,9 +602,10 @@ impl Grid {
             }
         }
         // 2. Breach faces: a level outside drives its face as an interior
-        // face would; a flux is shared by depth. A bank's faces pass
-        // their weir flow, or their share of a flux, directly (`bank`).
-        let mut bank: Vec<(bool, usize, f64)> = Vec::new();
+        // face would. Banks and prescribed flows supply volumes directly.
+        // Recovering their flux from velocity times depth would discard
+        // any inflow into a dry cell.
+        let mut direct: Vec<(bool, usize, f64)> = Vec::new();
         for (b, inflow) in breaches.iter().zip(inflows) {
             if b.on_bank() {
                 let flows = self.bank_flows(w, b, *inflow, frac, step);
@@ -600,11 +617,11 @@ impl Grid {
                     } else {
                         w.v[k] = vel;
                     }
-                    bank.push((is_u, k, into * q));
+                    direct.push((is_u, k, into * q));
                 }
                 continue;
             }
-            let shares = self.shares(w, b);
+            let shares = self.shares(w, b, *inflow);
             for (&(c, s), share) in b.faces.iter().zip(&shares) {
                 let (is_u, k, into) = self.breach_face(c, s);
                 let h = self.depth(w, c);
@@ -622,11 +639,9 @@ impl Grid {
                         }
                     }
                     Inflow::Flux(q) | Inflow::FluxAt(q, _) => {
-                        if h < H_MIN {
-                            0.0
-                        } else {
-                            q * share / (h * dx)
-                        }
+                        let flow = q * share;
+                        direct.push((is_u, k, into * flow));
+                        flow / (h.max(H_MIN) * dx)
                     }
                 };
                 let vel = vel * into;
@@ -643,7 +658,7 @@ impl Grid {
         let mut fv = vec![0.0; w.v.len()];
         let mut outside_h: Vec<(bool, usize, f64)> = Vec::new();
         for (b, inflow) in breaches.iter().zip(inflows) {
-            if b.on_bank() {
+            if b.on_bank() || !matches!(inflow, Inflow::Level(..)) {
                 continue;
             }
             for &(c, s) in &b.faces {
@@ -690,7 +705,7 @@ impl Grid {
                 fv[k] = w.v[k] * h * dx;
             }
         }
-        for &(is_u, k, f) in &bank {
+        for &(is_u, k, f) in &direct {
             if is_u {
                 fu[k] = f;
             } else {
@@ -840,7 +855,7 @@ impl Grid {
                 }
                 continue;
             }
-            let shares = self.shares(w, b);
+            let shares = self.shares(w, b, *inflow);
             for (&(c, s), share) in b.faces.iter().zip(&shares) {
                 let (is_u, k, into) = self.breach_face(c, s);
                 let h_in = self.depth(w, c);
@@ -874,9 +889,7 @@ impl Grid {
                             }
                         }
                     }
-                    Inflow::Flux(q) | Inflow::FluxAt(q, _) => {
-                        Way::Fixed(if h_in < H_MIN { 0.0 } else { q * share })
-                    }
+                    Inflow::Flux(q) | Inflow::FluxAt(q, _) => Way::Fixed(q * share),
                 };
                 ways.push((is_u, k, into, c, way));
             }
@@ -1224,6 +1237,51 @@ mod tests {
             (measured - period).abs() < 0.02 * period,
             "period {measured} s against {period} s"
         );
+    }
+
+    #[test]
+    fn agreed_discharge_reaches_dry_and_shallow_openings() {
+        for scheme in [Scheme::Explicit, Scheme::SemiImplicit] {
+            for (a, b) in [(0.0, 0.0), (0.005, 0.005), (0.005, 0.02), (0.3, 0.3)] {
+                let mut g = basin(1, 2, 10.0, a, 0.03);
+                g.scheme = scheme;
+                g.bed[1] = Some(-b);
+                let ports = [Breach::open(0, vec![(0, Side::West), (1, Side::West)])];
+                for inflow in [Inflow::Flux(0.05), Inflow::FluxAt(0.05, 0.15)] {
+                    let mut w = g.at_rest(0.0);
+                    let start = g.volume(&w);
+                    let f = g.advance(&mut w, 30.0, &ports, &[inflow], (0.0, 0.0));
+                    assert!((g.volume(&w) - start - 1.5).abs() < 1e-10);
+                    assert!((f.mean[0] - 0.05).abs() < 1e-12);
+                    assert!((f.faces[0] + f.faces[2] - 1.5).abs() < 1e-10);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn dry_opening_fills_at_the_lowest_bed_and_cannot_give_more_than_it_holds() {
+        for scheme in [Scheme::Explicit, Scheme::SemiImplicit] {
+            let mut g = basin(1, 2, 10.0, 0.0, 0.03);
+            g.scheme = scheme;
+            g.bed[1] = Some(1.0);
+            let ports = [Breach::open(0, vec![(0, Side::West), (1, Side::West)])];
+            let mut w = g.at_rest(0.0);
+            let fill = g.advance(
+                &mut w,
+                1.0,
+                &ports,
+                &[Inflow::FluxAt(0.05, 0.15)],
+                (0.0, 0.0),
+            );
+            assert!((fill.faces[0] - 0.05).abs() < 1e-12);
+            assert!(fill.faces[2].abs() < 1e-12);
+            let draw = g.advance(&mut w, 1.0, &ports, &[Inflow::Flux(-0.5)], (0.0, 0.0));
+            assert!((draw.mean[0] + 0.05).abs() < 1e-12);
+            assert!(g.volume(&w) < 1e-12);
+            let dry = g.advance(&mut w, 1.0, &ports, &[Inflow::Flux(-0.5)], (0.0, 0.0));
+            assert!(dry.mean[0].abs() < 1e-12);
+        }
     }
 
     #[test]

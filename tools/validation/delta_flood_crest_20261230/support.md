@@ -1,0 +1,7 @@
+# Is timing in the upper-envelope check informative?
+
+This is a post-primary negative control. We already know that the projected upper surface reduced aggregate errors on both raised beds and changed 10 image comparisons on each. Register these comparisons before running them. They address whether an arbitrary upward displacement could also explain the result. They do not supply new observations.
+
+Repeat the three central arms of the slot study at 10 mm for every bed. Retain every station and time. Count changed image samples and how often the projection helped, hurt or tied. Compare errors at affected times, at the four downstream sites, and on all primary observations. For a simple height placebo, at the same samples as the optical projection add the full local height from the bed to the crest elevation to the calculated depth, irrespective of speed or flight time. This is deliberately favourable to an arbitrary upward displacement because it borrows the projected timing. For a timing placebo, keep the exact set of additions including zero and rotate them by every possible offset among already wet times independently at each affected station. Compare unshifted error with the alternatives and include the full set. Rotation is a diagnostic for timing, not a randomization test on independent samples. No station is shifted in the solver.
+
+Report controls separately from the earlier decisions, including adverse results. No rank can authorize treating the optical surface as storage or a forecast improvement.

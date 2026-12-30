@@ -1,0 +1,13 @@
+# Directional transfer at the early temperature restart
+
+Use only the seven starts of the [early study](../delta_heat_sources_20261230/restart.md) and its original eligibility checks. Retain the first 25 hours for donors and simultaneous hydraulic history, use the final 25 hours only for verification. Same two groups over measured thermometers and withheld pairs. Never use those identities to choose a physical rule.
+
+Average the positive and negative hydraulic discharges separately on each channel end and water storage opening. Include external ports on the same clock with positive and negative flows separate. A prescribed tide boundary always carries zero inferred anomaly. The actual source temperatures are never changed. Where no donor signal can enter a part of the network keep its initial water calculation untouched. Bound interpolated values by donor extrema including zero. Retain station values where they are supported.
+
+- F, primary. Flow forward. Each internal location receives the anomaly of its upstream water, averaged according to the incoming volume. Outside inflows enter at zero anomaly.
+- M, mixing. Share only the smaller of the incoming and outgoing rates across an edge. Keep the full incoming denominator and thus dilute unpaired advection.
+- U, upstream reconstruction. Reverse the graph for initialization. Estimate whether source water contributing to a measurement shares its error. Outside withdrawals and prescribed boundaries carry zero inferred anomaly. The transport solver still runs forward.
+
+Use the earlier warmup split, heat budgets below 1e-7 relative, restart addition check below 1e-12, original limits, rerun the actual transport without new corrections and verify the unaltered warmup against earlier results. Reuse the same paired quarter-hour measurement rules, station and start weights and pass requirements. In each donor configuration improve the full average, both regional averages, five or more starts and every leave-one-start-out average over unadjusted water. No station or September 18 Rio Vista increase over 5%. Any method meeting these conditions in both configurations merits a later forecasting experiment only. Also report how it compares with the previous unrestricted and volume-limited restarts.
+
+Summarize the actual incoming versus outgoing water rates, the size of the restart corrections and what survives at the instrument channels. Prioritize Rio Vista and Holland Cut where the previous harms were largest. These are tests of how assumed anomalies propagate. They cannot independently measure the true upstream temperature error or justify changing river temperatures. No holdouts or deployment.

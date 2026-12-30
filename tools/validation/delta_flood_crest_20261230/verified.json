@@ -1,0 +1,261 @@
+{
+  "checks": {
+    "45_beyond_mm": true,
+    "45_peak_mae_mm": true,
+    "75_beyond_mm": true,
+    "75_peak_mae_mm": true,
+    "all_arrivals": true,
+    "overall_arrival_sample_mae_s": false,
+    "overall_mae_mm": true
+  },
+  "controls": {
+    "rest": {
+      "max_depth_change_m": 0.0,
+      "max_discharge_change_m2s": 5.5510654362117495e-17
+    },
+    "subcritical_base": {
+      "max_depth_difference_m": 0.0009625731115340194,
+      "max_discharge_per_width_difference_m2s": 0.0004607104542078515
+    },
+    "subcritical_head": {
+      "max_depth_difference_m": 0.0,
+      "max_discharge_per_width_difference_m2s": 2.6020852139652106e-17
+    },
+    "supercritical_base": {
+      "max_depth_difference_m": 0.01359165078933193,
+      "max_discharge_per_width_difference_m2s": 0.013978303138813028
+    },
+    "supercritical_head": {
+      "max_depth_difference_m": 0.0,
+      "max_discharge_per_width_difference_m2s": 0.0
+    }
+  },
+  "overall": {
+    "base": {
+      "all_mm": 15.10269096968638,
+      "arrival_sample_mae_s": 0.12296296296296298,
+      "arrivals": 27,
+      "beyond_mm": 11.803088327291823,
+      "beyond_peak_mae_mm": 24.548630572334265,
+      "budget_m3": 1.5265566588595902e-16,
+      "mae_mm": 15.542432221815952,
+      "peak_mae_mm": 21.362661605646462,
+      "upstream_late_mm": 12.717605724711035,
+      "wet_errors": 23
+    },
+    "base_coarse": {
+      "all_mm": 14.600551698453032,
+      "arrival_sample_mae_s": 0.12296296296296298,
+      "arrivals": 27,
+      "beyond_mm": 11.60631228226107,
+      "beyond_peak_mae_mm": 24.754286921557323,
+      "budget_m3": 1.3877787807814457e-16,
+      "mae_mm": 15.10064127899526,
+      "peak_mae_mm": 21.852113003709903,
+      "upstream_late_mm": 12.552100273134707,
+      "wet_errors": 23
+    },
+    "base_fine": {
+      "all_mm": 15.348415812703434,
+      "arrival_sample_mae_s": 0.1303703703703704,
+      "arrivals": 27,
+      "beyond_mm": 12.149358913933384,
+      "beyond_peak_mae_mm": 24.722131199949455,
+      "budget_m3": 3.0531133177191805e-16,
+      "mae_mm": 15.769346539000386,
+      "peak_mae_mm": 21.54953494100369,
+      "upstream_late_mm": 12.324649902010519,
+      "wet_errors": 27
+    },
+    "base_half_step": {
+      "all_mm": 15.070049148762513,
+      "arrival_sample_mae_s": 0.12296296296296298,
+      "arrivals": 27,
+      "beyond_mm": 11.801733699236214,
+      "beyond_peak_mae_mm": 24.585402643933225,
+      "budget_m3": 1.8041124150158794e-16,
+      "mae_mm": 15.50712526790631,
+      "peak_mae_mm": 21.379619260927925,
+      "upstream_late_mm": 12.699688491135639,
+      "wet_errors": 23
+    },
+    "base_mean_hump": {
+      "all_mm": 15.03747133008298,
+      "arrival_sample_mae_s": 0.12296296296296298,
+      "arrivals": 27,
+      "beyond_mm": 11.969075077888894,
+      "beyond_peak_mae_mm": 24.7712281479958,
+      "budget_m3": 2.220446049250313e-16,
+      "mae_mm": 15.488300391383413,
+      "peak_mae_mm": 21.485854862319695,
+      "upstream_late_mm": 12.412957600503814,
+      "wet_errors": 24
+    },
+    "combined": {
+      "all_mm": 13.23618641796046,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 11.370931580044235,
+      "beyond_peak_mae_mm": 23.90384257289234,
+      "budget_m3": 2.220446049250313e-16,
+      "mae_mm": 13.3380345612155,
+      "peak_mae_mm": 17.540132801901645,
+      "upstream_late_mm": 10.816005522706433,
+      "wet_errors": 38
+    },
+    "combined_coarse": {
+      "all_mm": 12.85191792055761,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 11.272612989441805,
+      "beyond_peak_mae_mm": 23.976736312911118,
+      "budget_m3": 2.0122792321330962e-16,
+      "mae_mm": 12.940497559042209,
+      "peak_mae_mm": 17.610989137213934,
+      "upstream_late_mm": 10.518324515600725,
+      "wet_errors": 38
+    },
+    "combined_fast": {
+      "all_mm": 13.686563065234347,
+      "arrival_sample_mae_s": 0.14814814814814814,
+      "arrivals": 27,
+      "beyond_mm": 11.367131463290733,
+      "beyond_peak_mae_mm": 23.876046366234437,
+      "budget_m3": 1.942890293094024e-16,
+      "mae_mm": 13.873034001375743,
+      "peak_mae_mm": 17.90104424776817,
+      "upstream_late_mm": 11.075561524174113,
+      "wet_errors": 35
+    },
+    "combined_fine": {
+      "all_mm": 13.455246651798163,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 11.39949850637538,
+      "beyond_peak_mae_mm": 23.8596703778333,
+      "budget_m3": 2.914335439641036e-16,
+      "mae_mm": 13.571289250817827,
+      "peak_mae_mm": 17.50430086981879,
+      "upstream_late_mm": 10.9906444683691,
+      "wet_errors": 38
+    },
+    "combined_half_step": {
+      "all_mm": 13.21157169504783,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 11.368016185222375,
+      "beyond_peak_mae_mm": 23.914713046303472,
+      "budget_m3": 2.220446049250313e-16,
+      "mae_mm": 13.312761281392198,
+      "peak_mae_mm": 17.548541283321182,
+      "upstream_late_mm": 10.80442128610894,
+      "wet_errors": 38
+    },
+    "combined_mean_hump": {
+      "all_mm": 13.21561227961331,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 11.360343782437967,
+      "beyond_peak_mae_mm": 23.847857378261722,
+      "budget_m3": 1.5959455978986625e-16,
+      "mae_mm": 13.33606231832369,
+      "peak_mae_mm": 17.522510293519545,
+      "upstream_late_mm": 10.81770116539895,
+      "wet_errors": 38
+    },
+    "combined_slow": {
+      "all_mm": 12.842732696471037,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 11.37560470186754,
+      "beyond_peak_mae_mm": 23.93494056099554,
+      "budget_m3": 1.3877787807814457e-16,
+      "mae_mm": 12.871163181313255,
+      "peak_mae_mm": 17.236711743102568,
+      "upstream_late_mm": 10.58558045677076,
+      "wet_errors": 38
+    },
+    "gate": {
+      "all_mm": 13.608669391842978,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 11.74745096318108,
+      "beyond_peak_mae_mm": 24.602884176507036,
+      "budget_m3": 2.0122792321330962e-16,
+      "mae_mm": 13.771315624737182,
+      "peak_mae_mm": 17.930604543276772,
+      "upstream_late_mm": 11.821017936503878,
+      "wet_errors": 36
+    },
+    "gate_head": {
+      "all_mm": 13.49217561151485,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 12.24056993210803,
+      "beyond_peak_mae_mm": 24.94184612873362,
+      "budget_m3": 1.942890293094024e-16,
+      "mae_mm": 13.666011441427779,
+      "peak_mae_mm": 17.886871170706183,
+      "upstream_late_mm": 11.097490518108286,
+      "wet_errors": 40
+    },
+    "gate_wall": {
+      "all_mm": 13.35454904947951,
+      "arrival_sample_mae_s": 0.15925925925925924,
+      "arrivals": 27,
+      "beyond_mm": 10.900188939860222,
+      "beyond_peak_mae_mm": 23.474564702806475,
+      "budget_m3": 2.636779683484747e-16,
+      "mae_mm": 13.511556482611018,
+      "peak_mae_mm": 17.488616347442953,
+      "upstream_late_mm": 11.745353239161263,
+      "wet_errors": 34
+    },
+    "head": {
+      "all_mm": 15.010955483191387,
+      "arrival_sample_mae_s": 0.12296296296296298,
+      "arrivals": 27,
+      "beyond_mm": 12.338411684318459,
+      "beyond_peak_mae_mm": 24.95417865106062,
+      "budget_m3": 1.5265566588595902e-16,
+      "mae_mm": 15.420007788007497,
+      "peak_mae_mm": 21.4456712345187,
+      "upstream_late_mm": 11.905593108052935,
+      "wet_errors": 27
+    },
+    "wall": {
+      "all_mm": 14.803728219247795,
+      "arrival_sample_mae_s": 0.12296296296296298,
+      "arrivals": 27,
+      "beyond_mm": 10.878408250027364,
+      "beyond_peak_mae_mm": 23.320492071296982,
+      "budget_m3": 1.942890293094024e-16,
+      "mae_mm": 15.25228181110385,
+      "peak_mae_mm": 20.979488824944383,
+      "upstream_late_mm": 12.64711624477483,
+      "wet_errors": 21
+    },
+    "wall_head": {
+      "all_mm": 14.674241726524961,
+      "arrival_sample_mae_s": 0.12296296296296298,
+      "arrivals": 27,
+      "beyond_mm": 11.353413341891448,
+      "beyond_peak_mae_mm": 23.75991069947433,
+      "budget_m3": 2.498001805406602e-16,
+      "mae_mm": 15.041045338880489,
+      "peak_mae_mm": 21.06457593733746,
+      "upstream_late_mm": 11.590954055053478,
+      "wet_errors": 25
+    }
+  },
+  "passed_all": false,
+  "prior_verified_sha256": "5573bb2922d4de396fa0e197473a899df4174c4f6bf0506b740da3abdf96422a",
+  "sha256": {
+    "control.py": "4cfdd2ed1efb8f706de73d87bc28973e015fff9b129606a300ffe6cbf1262cad",
+    "crest.py": "a4e6fd50169802bc86d08c4ed87118f4776e9031133b9e4f01d403c7a7f75290",
+    "plan.md": "3bd30ec8b9a04dd136147623e6db57f8f06c664f2c1615a76c888b2ffbe05057",
+    "replay.py": "cf84dc694f319da97aee985170592a0f61443cee12b4c5aa66d5b230de686699",
+    "scores.json": "5d40b1616d51901b1591e37fc8d8db55d6481ae9bd4e8092dc0dfa67f2888d81",
+    "stations.json": "fe8a24aa7a74d3e82080f0e7e361f4714589e7f9203e4ee96a4e7c24189881e4"
+  }
+}

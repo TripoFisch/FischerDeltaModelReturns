@@ -855,7 +855,7 @@ Used in:
 - `crates/fdmr-math/src/saint_venant/gate.rs:4`: `calcPipeFlow`; ref:dsm2).
 - `crates/fdmr-math/src/saint_venant/mod.rs:616`: (hydrolib/check_fixed_hydro.f90, ref:dsm2). Without a middle section,
 - `crates/fdmr-math/src/saint_venant/mod.rs:619`: The weight of a reach's middle, in the same quadrature (ref:dsm2).
-- `crates/fdmr-math/src/saint_venant/tests.rs:630`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
+- `crates/fdmr-math/src/saint_venant/tests.rs:645`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
 - `python/fdmr_plugins/dsm2/driver.py:11`: DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed
 - `python/fdmr_plugins/dsm2/layout.py:11`: follows DSM2 8.5.1's code (ref:dsm2; paths under its dsm2/src):
 - `python/fdmr_plugins/dsm2/layout.py:65`: The format's version and DSM2's fixed limits, as HYDRO v8.5.1 writes them (ref:dsm2).
@@ -1339,8 +1339,8 @@ Checked: Crossref record of the DOI (title, author, journal, volume, issue, page
 
 Used in:
 
-- `crates/fdmr-math/src/shallow2d.rs:77`: Semi-implicit (Casulli 1990, ref:casulli1990): the step is held by
-- `crates/fdmr-math/src/shallow2d.rs:705`: ref:casulli1990) takes it. Each interior face's velocity is its
+- `crates/fdmr-math/src/shallow2d.rs:78`: Semi-implicit (Casulli 1990, ref:casulli1990): the step is held by
+- `crates/fdmr-math/src/shallow2d.rs:720`: ref:casulli1990) takes it. Each interior face's velocity is its
 - `python/fdmr_plugins/registry.py:142`: "(ref:vreugdenhil1994); semi-implicit, Casulli 1990 (ref:casulli1990) with theta as Casulli and "
 - `tools/validation/flooded_ground/README.md:321`: The step** (`fdmr_math::shallow2d`, `Scheme::SemiImplicit`, now the default). The free surface is taken implicitly, weighted 0.55 at the step's end (Casulli 1990, ref:casulli1990; theta as Casulli and
 
@@ -1354,7 +1354,7 @@ Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pag
 
 Used in:
 
-- `crates/fdmr-math/src/shallow2d.rs:67`: step's end (Casulli and Cattani 1994, ref:casulli1994, take 0.5 to 1;
+- `crates/fdmr-math/src/shallow2d.rs:68`: step's end (Casulli and Cattani 1994, ref:casulli1994, take 0.5 to 1;
 - `python/fdmr_plugins/registry.py:143`: "Cattani 1994 (ref:casulli1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP "
 - `tools/validation/flooded_ground/README.md:321`: The step** (`fdmr_math::shallow2d`, `Scheme::SemiImplicit`, now the default). The free surface is taken implicitly, weighted 0.55 at the step's end (Casulli 1990, ref:casulli1990; theta as Casulli and
 
@@ -2811,7 +2811,7 @@ Checked: Open Library edition record OL5981668M (author, publisher, place, year,
 Used in:
 
 - `crates/fdmr-math/src/shallow2d.rs:39`: broad-crested weir (Henderson 1966, ref:henderson1966): with `h1` and
-- `crates/fdmr-math/src/shallow2d.rs:178`: drowned above (Henderson 1966, ref:henderson1966).
+- `crates/fdmr-math/src/shallow2d.rs:179`: drowned above (Henderson 1966, ref:henderson1966).
 - `python/fdmr_plugins/registry.py:143`: "Cattani 1994 (ref:casulli1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP "
 - `tools/validation/flooded_ground/README.md:9`: Banks.** A block's breach may stand on a bank: each face has a crest, and its sill is the higher of the crest and the cell's bed. Water crosses as a broad-crested weir (Henderson 1966, ref:henderson19
 
@@ -5725,7 +5725,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (2761)</a><h3>On this page</h3><ul><
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (2769)</a><h3>On this page</h3><ul><
 - `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md:5`: Executed four Wave-2 follow-up experiments (C88-C91) testing the specific numerical and physical hypotheses raised by C83-C86 across 5-climate California and Rotterdam suites. (1) C88 added 2nd-order
 
 ## sweet2018htf
@@ -6847,7 +6847,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (2761)</a><h3>On this page</h
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (2769)</a><h3>On this page</h
 - `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md:5`: Executed five multi-climate post-v1.4.0 physics and attribution campaigns (C83-C87) across California, the Columbia River, Rotterdam, and Istanbul's Bosphorus. (1) C84 filled the missing cell in the 2
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 

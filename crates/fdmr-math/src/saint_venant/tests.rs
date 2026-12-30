@@ -438,6 +438,21 @@ fn flooded(node: usize, n: usize, dx: f64, depth: f64, breach_cells: usize) -> B
 }
 
 #[test]
+fn predicted_entry_into_a_dry_basin_matches_the_committed_volume() {
+    let area = flooded(0, 3, 10.0, 0.0, 2);
+    let mut own = area.at_rest(0.0);
+    let old = own.clone();
+    let dt = 1.0;
+    area.predict(&mut own, &|_| 0.15, dt, &[]);
+    // Hold the channel at the same stage used to predict the opening's mean flow.
+    own[0] = own[1];
+    let agreed = own[0] * dt;
+    assert!(agreed > 0.0);
+    area.advance(&mut own, &old, dt, 1.0, &[]);
+    assert!((area.volume(&own) - agreed).abs() < 1e-10);
+}
+
+#[test]
 fn a_network_with_a_flooded_basin_keeps_its_water_budget() {
     // A river and a tidal outlet, with a 2D basin hung off their junction:
     // what came in less what left is what is held, channels and basin.
