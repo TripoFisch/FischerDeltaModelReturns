@@ -16,6 +16,8 @@ export interface TimeAxis {
 
 export interface ReachEntry {
   id: string;
+  /** Linked forecasts may have an earlier cycle than the enclosing region. */
+  now?: string;
   kind?: string;
   certainty: number[];
   network?: boolean;
@@ -112,6 +114,8 @@ export interface Handoff {
 }
 
 export interface Index {
+  status?: string;
+  problems?: { step?: string }[];
   format: string;
   format_version: [number, number];
   /** Immutable published cycle folder name (e.g. "20261209T0700Z") so an opened `/current` session pins all subsequent day-file fetches to one coherent velocity field. */

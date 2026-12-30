@@ -17,6 +17,7 @@
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
   import { FLOOD_SHORE, legend } from "./layers";
+  import { forecastStatus } from "./forecastStatus";
   import { regionWord } from "./regionText";
   import { NetworkPlace, ownPart } from "./network";
   import { FloodLayer, LAND as FLOOD_LAND, type ChannelLine } from "./flood";
@@ -53,6 +54,7 @@
   let whatif = $state<WhatIfAbout | null>(null);
   /** The release and build that made this cycle (index.json, #171). */
   let releaseName = $state<string | null>(null);
+  let issueNote = $state("");
   let qualityNote = $state("");
   let modelVersion = $state<Index["model_version"] | null>(null);
   let displayWater: DisplayWater | undefined;
@@ -923,6 +925,7 @@
         versionShown = versions.list.find((v) => v.id === (index.version ?? versions!.default)) ?? null;
       }
       whatif = index.whatif ?? null;
+      issueNote = forecastStatus(index);
       releaseName = index.release ?? null;
       modelVersion = index.model_version ?? null;
       qualityNote = deltaQuality(index.reaches.find((r) => r.id === "delta")?.quality_fields ?? []);
@@ -1066,7 +1069,7 @@
       <button type="button" class="logo-btn" aria-expanded={headerOpen} aria-label={headerOpen ? text.header_collapse : text.header_expand} title={headerOpen ? text.header_collapse : text.header_expand} onclick={() => setHeader(!headerOpen)}>
         <img class="logo" src="./sturgeon-logo.webp" alt="Sturgeon" width="48" height="48" />
       </button>
-      <button type="button" class="brand-toggle" class:has-notice={!headerOpen && (waterSupportState === "unavailable" || supportMismatch || missingInterfaces.length > 0)} aria-expanded={headerOpen} aria-label={headerOpen ? text.header_collapse : text.header_expand} title={headerOpen ? text.header_collapse : text.header_expand} onclick={() => setHeader(!headerOpen)}>
+      <button type="button" class="brand-toggle" class:has-notice={!headerOpen && (!!issueNote || waterSupportState === "unavailable" || supportMismatch || missingInterfaces.length > 0)} aria-expanded={headerOpen} aria-label={headerOpen ? text.header_collapse : text.header_expand} title={headerOpen ? text.header_collapse : text.header_expand} onclick={() => setHeader(!headerOpen)}>
         <span>{headerOpen ? "▴ " + text.header_pop_in : "▾ " + text.header_pop_out}</span>
       </button>
     </div>
@@ -1081,6 +1084,7 @@
           <a href={`editor/?region=${region}`}>{text.editor_nav}</a>
           <a href="https://tripofisch.com/privacy/" rel="privacy-policy" title={text.privacy_about}>{text.privacy_nav}</a>
         </p>
+        {#if issueNote}<p class="release-line forecast-notice" role="status">{issueNote}</p>{/if}
         {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} model={versions && versions.list.length > 1 ? versionShown : null} /></p>{/if}
         {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
         {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
@@ -1638,6 +1642,7 @@
   h1 { font-size: 1.05rem; margin: 0; }
   .disclaimer { font-size: 0.75rem; opacity: 0.8; margin: 4px 0 0; }
   .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.25rem 0.65rem; flex-wrap: wrap; }
+  .forecast-notice { color: #ffe49c; font-weight: 600; }
   .release-line { font-size: 0.72rem; margin: 3px 0 0; opacity: 0.9; }
   .whatif { font-size: 0.75rem; margin: 6px 0 0; padding: 4px 6px; border-left: 3px solid var(--warn-on-dark); }
   .whatif a { margin-left: 0.6rem; }
