@@ -1,0 +1,118 @@
+{
+  "id": "heat216-rritemp-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can the thermal signal predict water at Rough and Ready Island?",
+  "summary": "Rough and Ready Island has a persistent cold error. The independent point forecasts help, but there is no clock or location basis for a live claim.",
+  "question": "What happens if the provisional RRI location does represent the registered channel, and how well do the existing point corrections work on its independent thermometer?",
+  "method": [
+    "The unfiltered RRI channel estimate misses by 1.61°C on seven dates. The landmark and USGS coordinate agree nominally, but the latter is too imprecise to establish an instrument match. Check the timing, sign, size and daily versus slow structure of the error before accepting any assignment. RRI cannot serve as a regional donor or support promotion."
+  ],
+  "measured": [
+    "The provisional CDEC RRI history at channel 20, matched against realized temperature, 24-hour changes and quality indicators on the seven earlier starts."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Across 9,342 matched quarter hours, channel bias is −1.492°C and 98.71% of the squared error occurs in 24-hour block means. Only two target quarters were missing. No one-hour or quarter-hour changes exceeded 2°C, and no isolated spikes matched the registered rule.",
+    "The channel scored 1.6066°C and holding 1.0288°C. Local change scored 0.7399°C, the routine-site slow forecast 0.6968°C and half of each 0.6797°C. The latter retained a second-week gain at 0.8868°C versus 1.2633°C for channel water.",
+    "Routine-site guidance cut daily change error from 0.2665 to 0.2454°C, but beat both baselines on only four starts. None of the 669 accepted observations in the seven pre-issue days were recorded as retrieved by issue."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The jump test cannot exclude a persistent gauge bias. A historical fetch recorded after issue does not show whether the reporting agency published earlier."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_rritemp.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A persistent difference can arise from an erroneous heat history, an instrument offset or the modeled point sampling another water mass. This screen cannot distinguish them and does not authorize subtracting an empirical station bias.",
+  "prediction": "Encouraging point results remain retrospective, fall short of five-date support and rely on an unconfirmed location.",
+  "decision": "Keep the RRI results separate. Seek a verified CDEC station cross-reference, timely archived temperatures and records upstream to distinguish source water from local error.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:51:54.496390+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the RRI results separate. Seek a verified CDEC station cross-reference, timely archived temperatures and records upstream to distinguish source water from local error. Recorded at 2026-12-30T16:55:59.382382+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/rritemp.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Provisional station geometry",
+      "path": "tools/validation/heat216_residence_20261230/rri.json"
+    },
+    {
+      "label": "Already frozen correction formula",
+      "path": "tools/validation/heat216_residence_20261230/harbortrend.md"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/rritemp.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/rritemp.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/rritemp-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_rritemp.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermfront.py",
+      "label": "Shared change and controls"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/harbortrend.py",
+      "label": "Routine-site transfer"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.py",
+      "label": "Pairing and exact clocks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_pondchannels.py",
+      "label": "Weighted scoring"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

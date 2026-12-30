@@ -1,0 +1,11 @@
+# Do connected bays and impounded water alter inland temperature?
+
+These experiments follow the [seven existing open launches, common data and forecast gates](../heat216_optics_20261230/design.md) on 19 August, 3 and 18 September, 3 and 18 October, and 2 and 19 November 2026. All other starts and protected dates remain closed. Use only frozen hydrology, mapped geometry, forecast meteorology and accepted instrument records from earlier work. Hold the initial state and all weather and water inputs fixed unless the registered study explicitly measures another quantity. The archives show observation time and native weather release, but do not prove timely receipt by the model. No same-issue rival forecast is present.
+
+## Tests of a new surface process
+
+A fresh restart control must exactly recover the previous channel temperatures before evaluating a change. Retain all paired UTC quarters at MAL, RVB, BDL, HOL, OH4 and TRN, including observed gaps. The 39 station-start combinations have 50,345 measurements through hour 334 on six dates and 332 on November 19. Score each station by root mean square error in °C, average by start and give all seven starts equal weight. Report the transported channel temperature separately from the [combined point forecast](../delta_heat_events_20261230/combined.md) with the same 25-hour transition, as well as holding the last measurement. Include the prior event checks, first-day and second-week comparisons and site and date omissions.
+
+The candidate must beat the earlier solver on five or more starts, four of six sites, both regions and all start omissions. Require the previous point, daily-change and holding safeguards too. Both forecasts must avoid worsening second-week mean error. Failing a gate leaves the trial experimental. Do not select a fallback scenario after seeing outcomes. Track water and energy conservation to the earlier 1e-7 relative threshold and record the new terms separately. A diagnostic that does not predict temperatures uses its own registered tests.
+
+All treatments live in private research processes. Do not edit the operational driver, shared archives, station definitions, hydraulic forcing or protected windows. Do not infer measured water temperature, salinity transport or wind shelter from a model sensitivity.

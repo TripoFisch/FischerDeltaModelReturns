@@ -1,0 +1,122 @@
+{
+  "id": "heat216-pondsites-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Is there a thermometer in the modeled pools?",
+  "summary": "Only one located thermometer is clearly inside a closed storage-pool outline under this map test. Its position still leaves the water it samples in doubt.",
+  "question": "Can an independent archive tell whether Franks Tract, Liberty, Mildred or the other mixed pools really warm and cool as expected?",
+  "method": [
+    "External temperature stations in channels do not resolve a heat budget for an entire lake. A point near a reservoir may be on the flowing main stem beside it. A useful check needs a temperature series, a mapped location and geographic support within the modeled pool."
+  ],
+  "measured": [
+    "Registered geographic coordinates, historical temperature record availability, distance to mapped edges and topology of six mapped pools."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Of 93 water temperature series with degree Celsius units, 62 had matching mapped sites, one was listed only as a structure and 30 lacked usable coordinates. Six of ten pools have water polygons.",
+    "The Liberty Island thermometer lies 20.31 m from the mapped edge, only 5.31 m farther than the simplification tolerance. It has 1,946 usable timestamps in the seven full future windows before shortening to available meteorology. Its station name and hydraulic assignment refer to Cache Slough.",
+    "A simple crossing test would also place MAL inside Franks Tract. The nearest edge is more than 23 km away. Reject that assignment because the edge set has eight unmatched endpoints."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The aggregate point archive cannot verify instrument depth or accuracy. Proximity to a mapped shore does not prove a temperature measurement represents the whole pool."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_pondsites.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A point close to a shoreline can sample a tidal connection or a storage basin. Its map position alone cannot identify the measured water.",
+  "prediction": "No changes to forecasts or station assignments.",
+  "decision": "Keep Liberty Island as a separate shoreline comparison. Audit disconnected polygon fragments before using map outlines as station masks.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:29:47.063855+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep Liberty Island as a separate shoreline comparison. Audit disconnected polygon fragments before using map outlines as station masks. Recorded at 2026-12-30T16:40:56.180975+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Pinned the measured outlines, generator and browser consumers to their exact source when the audit ran. Repeated the analysis from the snapshots and verified identical results."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/pondsites.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "How the stored-water polygons are selected",
+      "path": "docs/lab-notebook/snapshots/heat216-pondsites-20261230/python/fdmr_runner/pool_water.py"
+    },
+    {
+      "label": "Regional pool mapping definitions",
+      "path": "regions/sf-bay-delta/dsm2.toml"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondsites.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondsites.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondsites-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_pondsites.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "docs/lab-notebook/snapshots/heat216-pondsites-20261230/regions/sf-bay-delta/pool_water.json",
+      "label": "Frozen regions/sf-bay-delta/pool_water.json"
+    },
+    {
+      "path": "docs/lab-notebook/snapshots/heat216-pondsites-20261230/ui/src/ui/editor/model.ts",
+      "label": "Frozen ui/src/ui/editor/model.ts"
+    },
+    {
+      "path": "docs/lab-notebook/snapshots/heat216-pondsites-20261230/ui/src/ui/editor/parts.ts",
+      "label": "Frozen ui/src/ui/editor/parts.ts"
+    },
+    {
+      "path": "docs/lab-notebook/snapshots/heat216-pondsites-20261230/ui/src/ui/map.ts",
+      "label": "Frozen ui/src/ui/map.ts"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

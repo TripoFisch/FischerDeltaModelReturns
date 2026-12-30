@@ -1,0 +1,118 @@
+{
+  "id": "heat216-ponds-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Are modeled storage pools missing atmospheric heat transfer?",
+  "summary": "Atmospheric heating and cooling reached only modeled channels. Ten connected storage pools covering 54–57 km² had no surface term. Nine sent water back into modeled channels.",
+  "question": "Which impounded waters exchange enough water with inland channels to matter, and can their wetted areas be reconstructed from the archived model?",
+  "method": [
+    "In the current replay the atmospheric area lookup uses channel indices. A storage pool has its own water volume and heat content. A connected lake or flooded island can absorb solar energy and exchange sensible and latent heat before it releases water back to the network. The omitted potential forcing depends on the actual area and connection, not the number of pools."
+  ],
+  "measured": [
+    "Storage area, volume, number of opening connections, inward and outward volumes, and return-time proxy per pool for the seven open hydraulic runs."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Across seven starts, the ten mixed pools accounted for 15.61–16.14% of channel plus pool surface. Their surface area came from the original hydraulic capacity curves, independently checked by volume and finite differences. The reconstruction used all forecast steps with no extrapolated or dry pool values.",
+    "The simulated gross outward exchange totaled 1.19–1.31 billion m³ per start. Across seven starts, Franks Tract supplied 3.44 billion m³ of that gross movement and Liberty 3.24 billion m³. The same water can return on every tide. Clifton Court showed no outward movement through its openings in these windows.",
+    "The turnover proxy ranged from 25 to 27 hours for Franks Tract, 20 to 22 hours for Liberty, 36 to 38 hours for Discovery Bay and 59 to 65 hours for Mildred. It divides mean modeled storage by mean gross outward exchange. It does not track flushing of individual parcels."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The hydraulic area can include emergent vegetation. This comparison excludes the separate 3,099 floodplain cells. Gross release includes tidal recirculation and excludes direct withdrawals."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_ponds.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The finite-volume tracer accounts for advected temperature in pools. Its surface step uses only the channel area, volume and temperature vectors. This physically important omission can be isolated on the existing hydrodynamics.",
+  "prediction": "The exposure and release criteria passed on every start. This establishes a plausible route for a temperature error. No forecast was scored in this audit.",
+  "decision": "Proceed with the atmospheric pool heat experiment using the original storage curves. Keep operations unchanged.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:25:37.836461+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Proceed with the atmospheric pool heat experiment using the original storage curves. Keep operations unchanged. Recorded at 2026-12-30T16:30:12.711658+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/ponds.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Existing heat exchange",
+      "path": "python/fdmr_plugins/transport/surface_exchange.py"
+    },
+    {
+      "label": "Pool locations and stored-volume equations",
+      "path": "python/fdmr_plugins/dsm2/qual_driver.py"
+    },
+    {
+      "label": "Air and water model coupling",
+      "path": "python/fdmr_plugins/dsm2/operated_quality.py"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/ponds.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/ponds.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/ponds-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_ponds.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/delta_quality_paths_20261230/catalog.py",
+      "label": "Archive preparation for the earlier starts"
+    },
+    {
+      "path": "tools/validation/delta_bed_heat_20261230/season.py",
+      "label": "Separate September source"
+    },
+    {
+      "path": "tools/validation/delta_heat_mud_20261230/water.py",
+      "label": "November archive preparation"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

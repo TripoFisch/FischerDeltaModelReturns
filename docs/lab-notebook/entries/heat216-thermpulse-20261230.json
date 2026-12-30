@@ -1,0 +1,118 @@
+{
+  "id": "heat216-thermpulse-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does a local temperature anomaly arrive all at once or change with each thermal pulse?",
+  "summary": "Allowing each new thermal departure to decay from its arrival improves daily changes but weakens the average point estimate.",
+  "question": "Does continuously supplying the shared thermal change improve forecast events after accounting for surface relaxation?",
+  "method": [
+    "An exponential damping from launch weakens every forecast adjustment equally at a given lead, even if the atmosphere heated the upstream water only recently. An arriving increment should survive longer than water heated at launch. Also test the possibility that the measured point follows local water during a tide but feels a vertically mixed atmosphere over a longer period."
+  ],
+  "measured": [
+    "The ten additional mapped CDEC temperature stations on 40 qualifying station-start pairs with 18,031 measurements. The six earlier stations have 39 pairs with 50,345 measurements. Use seven equal-weight starts and score each site first."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The continuously driven anomaly scored 0.81687°C at the additional sites, versus 0.78876°C for damping from issue, 0.97931°C in the solver and 0.98318°C for holding. Daily changes scored 0.35273 rather than 0.35979°C with the earlier damping.",
+    "Using the full median trajectory as a continuous source scored 0.82549°C. Damping the full median from issue gave 0.79468°C and a smaller second-week error of 0.93201°C versus 0.93581°C in the prior test.",
+    "All three point methods beat both baselines in only three of seven starts. At the earlier six, the best of these three means was 0.58157°C versus 0.54180°C for their existing local forecast."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "These are forecasts at measurement points. No temperatures in the underlying simulation change. Sites on one river and dates within a season are not independent. The retrospective archive cannot certify timely receipt."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_thermpulse.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Supplying the latest discrepancy after each decay step retains thermal anomalies of recent origin. Locally reconstructed disturbances may instead reflect ordinary transport and sensor differences.",
+  "prediction": "The 24-hour gain and the second-week improvement occur in different trials. No version meets all tests.",
+  "decision": "Reject a switch to continuous thermal increments. Preserve the negative results and the initial atmospheric-damping trial for independent testing.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:53:49.586626+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject a switch to continuous thermal increments. Preserve the negative results and the initial atmospheric-damping trial for independent testing. Recorded at 2026-12-30T16:56:29.708023+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/thermpulse.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier decision tests",
+      "path": "tools/validation/heat216_residence_20261230/thermfront-gates.md"
+    },
+    {
+      "label": "Atmospheric reference",
+      "path": "tools/validation/heat216_residence_20261230/thermdecay.md"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermpulse.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermpulse.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermpulse-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_thermpulse.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.py",
+      "label": "Matched channels, quality filters and restored archive"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_pondchannels.py",
+      "label": "Aggregation and omission checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermdecay.py",
+      "label": "Thermal memory and atmospheric derivative"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_harbortrend.py",
+      "label": "Exact earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Additional point forecast checks
+
+Before scoring any candidate, freeze the eligibility and acceptance checks below.
+
+Use the paired sample gates of [the broader channel check](pondchannels.md) for all ten additional sites and the earlier six sites. Recompute the unchanged channels and holding on exactly the same timestamps for every method. Require the earlier six-channel baseline and group counts to match, or explain any mismatch and withhold an overall claim. Keep this [point trial](thermfront.md) independent of the launch perturbations. Compare the earlier six-site mean with the existing best point score from the preceding heat studies.
+
+For a promising result at the additional sites, require lower overall RMSE than both simulated water and persistence, five or more intervening starts better than both, an improvement at a majority of eligible sites, lower average errors with each date and each site omitted, and lower average second-week and 24-hour change errors. Also require the primary to beat the local-only change on the overall mean. Report elapsed-hour one, first day, days two to seven and days eight onward. Show sites individually. Report the results on the earlier six instruments separately. Without improvement there over both local point and channel controls, keep any gains as evidence for investigation at the new sites only.
+
+All forecasts use the same 24-hour moving average. A 96-quarter window centred between two samples has the nearest complete window extended at each edge. A trajectory forecast represents future water temperatures, with the first quarter serving as the estimate of the instantaneous initial modeled temperature in the absence of an issue-time sample. The archived measurements have unverified arrival times. The new output never updates channel energy and has no independent operational validation.

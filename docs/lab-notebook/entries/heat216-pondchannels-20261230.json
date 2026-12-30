@@ -1,0 +1,127 @@
+{
+  "id": "heat216-pondchannels-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Do other Delta thermometers support changing the surface heat calculation?",
+  "summary": "Ten more mapped thermometers offer 18,031 temperature comparisons. They do not support a blanket change to heat exchange in the pools.",
+  "question": "Would the same atmospheric storage-pool calculation improve water temperatures on a larger independent channel list?",
+  "method": [
+    "The six earlier stations emphasize a few interior and western channels. The existing conductance register can locate additional temperature series with the same provider and station ID, without choosing channels by thermal skill. These instruments verify modeled channels rather than conditions inside a nearby lake."
+  ],
+  "measured": [
+    "Matched CDEC temperatures at additional conductance stations using exactly aligned quarters and at least 168 pairs over seven UTC dates per station and launch."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Of 29 additional CDEC channel registrations, ten have adequate temporal and geographic support in at least one launch. GLC, HUN, MSD, MSL and SRH qualify on five or more launches. All 14 captures reproduced the original six channel arrays exactly.",
+    "Across 40 qualifying station-start pairs, channel RMSE is 0.97931°C for unchanged water, 0.98508°C with pool exchange and 0.98318°C for holding. Only two launch means improved. The average error beyond day seven rose from 1.01275 to 1.02734°C.",
+    "Removing the geographic screen admits RRI with 9,342 more matched records. On these 27,373 comparisons the three errors are 1.08203, 1.08717 and 0.98894°C. RRI's recorded channel assignment has no mapped coordinate under this screen and is not a verified point match.",
+    "The strongest favorable response is at LIB where the channel error falls 0.352°C. FAL worsens 0.260°C, VCU 0.161°C and DSJ 0.143°C. All four have a single qualifying launch."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "All seven dates were already used for development. The station mix varies by date, and the illustrative single-date changes do not determine the decision."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_pondchannels.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The additional list checks the model at registered channels separately from the point forecast. Positions inherited from a conductance registry do not confirm identical temperature instrument placement or depth.",
+  "prediction": "The full-area treatment loses to both holding and the original channels on the mapped group. In the larger sensitivity, holding beats both channel calculations.",
+  "decision": "Reject the broad improvement claim. Retain the expanded verification group and test whether its pre-issue thermal information helps other reaches.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:31:23.266766+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the broad improvement claim. Retain the expanded verification group and test whether its pre-issue thermal information helps other reaches. Recorded at 2026-12-30T16:45:15.885998+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Existing conductance channel register",
+      "path": "regions/sf-bay-delta/dsm2.toml"
+    },
+    {
+      "label": "Independent overlay coordinates",
+      "path": "regions/sf-bay-delta/overlays.toml"
+    },
+    {
+      "label": "Fixed candidate law",
+      "path": "tools/validation/heat216_residence_20261230/pondflux.py"
+    },
+    {
+      "label": "Observation quality filters",
+      "path": "tools/validation/heat216_optics_20261230/density.py"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondchannels-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_pondchannels.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/capture.py",
+      "label": "Replay and independent channel capture"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondsites.py",
+      "label": "Sources of CDEC coordinates"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/chainage.py",
+      "label": "Map geometry and projection"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondflux-levels.json",
+      "label": "Original six-channel reference"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

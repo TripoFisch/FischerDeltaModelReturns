@@ -1,0 +1,107 @@
+{
+  "id": "heat216-thermreceipt-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Do clocks and instrument uncertainty erase the additional point results?",
+  "summary": "The estimated gain survives moderate target-reporting delays on average. The archive cannot establish which measurements actually arrived by issue.",
+  "question": "Were the additional station inputs demonstrably in hand at issue, and are the reported improvements robust to ordinary delays and thermometer offsets?",
+  "method": [
+    "A point forecast can depend critically on the first measured value while the modeled water evolves independently. The archives can distinguish observation times from recorded retrieval times. Alternative gauge offsets and reporting lags are sensitivities, not estimates of instrument quality."
+  ],
+  "measured": [
+    "The ten additional mapped CDEC temperature stations on 40 qualifying station-start pairs with 18,031 measurements. The six earlier stations have 39 pairs with 50,345 measurements. Use seven equal-weight starts and score each site first."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Of 1,318 additional-site and 3,724 earlier-site accepted observations in the 24-hour initialization windows, none were registered as retrieved by issue. All retrieval timestamps were populated. Later collection does not establish the agency's time of publication.",
+    "All 40 additional station-start pairs remain testable after target-only delays. Mean temperature errors were 0.78876°C as recorded, 0.78371°C at one hour and 0.80221°C at four. Matching holding scored 0.98318, 1.00221 and 1.07757°C respectively.",
+    "First-hour point error increased from 0.05908 to 0.08785°C and then 0.27286°C as the simulated delay grew. Holding wins at zero added delay. The original second-week advantage fails the requirement to survive every start omission.",
+    "Giving each station-start its less favorable sign of a simultaneous 0.1°C offset still leaves the mean projection ahead of water and holding. With one start removed it can fall behind holding by 0.00656°C overall or 0.06880°C during the second week."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "A delay at the additional target alone does not test upstream gauge delay, telemetry failures, model receipt of the weather forecast or sensor fouling. The chosen offset is an uncertainty scenario."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_thermreceipt.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Offsetting the local measurement changes both the initialization and the measured target. It leaves the independent peer forecasts untouched. This is a paired sensitivity to persistent local bias, not a calibration certificate.",
+  "prediction": "The target history, site selection and donor publication history do not establish a real-time forecast. Neither clock nor sign sensitivity supports an unqualified gain.",
+  "decision": "Require independent, time-stamped operational inputs and wider validation. Preserve the measured timing and sensitivity losses.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:54:00.208611+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Require independent, time-stamped operational inputs and wider validation. Preserve the measured timing and sensitivity losses. Recorded at 2026-12-30T16:56:34.372342+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/thermreceipt.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Original point forecast and damping",
+      "path": "tools/validation/heat216_residence_20261230/thermdecay.md"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermreceipt.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermreceipt.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermreceipt-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_thermreceipt.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermdecay.py",
+      "label": "Frozen projection"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_pondchannels.py",
+      "label": "Source and grouping checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}
