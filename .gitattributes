@@ -130,3 +130,6 @@ tools/validation/bay_marsh_20261227/extract.json -text whitespace=cr-at-eol
 tools/validation/bay_sutter_publication_20261227/sloughs.json -text whitespace=cr-at-eol
 tools/validation/watershed_20261227/gridley.json -text whitespace=cr-at-eol
 tools/validation/bay_hybrid_20261228/cdec-fpt.json -text whitespace=cr-at-eol
+
+# Keep the leading context markers on blank lines in this unified diff.
+tools/validation/heat216_coordinates_20261230/candidate.patch.txt -text whitespace=-blank-at-eol
