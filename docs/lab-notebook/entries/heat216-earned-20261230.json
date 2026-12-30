@@ -1,0 +1,92 @@
+{
+  "id": "heat216-earned-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can a site decline to borrow after a history of poor transfers?",
+  "summary": "Learning from completed forecasts reduced average interior error by 0.00323°C. It still depended on BDL and slightly worsened river forecasts.",
+  "question": "Would a point forecast be more portable if sharing had to help on earlier fully elapsed forecasts before it was allowed?",
+  "method": [
+    "Regional forcing can be useful in one period and dominated by local releases in another. Learn a bounded response to the already fixed spatial estimate from earlier completed local measurements. Do not change the thermal model or calibrate against later measurements."
+  ],
+  "measured": [
+    "The registered 2024 plan supersedes the generic seven-start description. Replay 142 historical daily issues from July 1 to November 19 at 08 UTC, using six interior and six river stations. Root mean square error here uses daily means of matched hourly CDEC temperatures in degrees Celsius. Days require at least 18 common hours.",
+    "There were 11,104 eligible interior forecast days and 11,367 river forecast days across the launches. On day 14 there were 790 and 813 respectively. Each forecast is paired against the same observed hours, the earlier seasonal confidence estimate and holding the last reading."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Of 142 launches, 128 had a preceding fully elapsed forecast and 122 could have seven or more. The per-station calculation assigned positive weights 788 times. Substituting sentinel values for uncompleted earlier forecasts left the sampled weights unchanged.",
+    "Inside the Delta the earlier method scored 1.00723°C and selective borrowing scored 1.00400°C. Selective borrowing gave 1.20948°C in week two and 1.33769°C on day 14. The 14-day-spaced comparison improved from 0.96464°C to 0.95928°C. Without BDL the result was 0.00577°C worse than the earlier method.",
+    "In the rivers it scored 1.07718°C against 1.07411°C locally, with 1.24621°C in week two and 1.32587°C on day 14. Holding gave 1.28206°C inside and 1.45518°C on the rivers.",
+    "Learning separately by lead week gave 1.00411°C inside and 1.07749°C on the rivers. Sharing weights regionally gave 1.00669°C and 1.07440°C. Neither passed."
+  ],
+  "limitations": [
+    "The 2024 year was previously open for the earlier seasonal method. It is a separate historical check of the sharing rule. It does not test the 2026 hydrodynamic model in 2024. The later alternatives reuse this period.",
+    "Overlapping forecasts are correlated. The 14-day spacing check reduces overlap. Observation timestamps are available, but timely publication, revisions and sensor calibration uncertainty are unresolved. No comparable same-issue competitor was available."
+  ],
+  "reproduction": [
+    "Use the 2024 commands in the reproduction guide from the repository root. Run python -I tools/validation/heat216_margin_20261230/audit.py to check the existing scores against prior station groups and all 14 lead days."
+  ],
+  "physics": "Past performance can partly distinguish site responses. The reversals under station removal leave substantial uncertainty about whether this relation persists across locations.",
+  "prediction": "Adapting to earlier errors reduced the mean inside the Delta, but too few stations improved and the advantage reversed on the rivers.",
+  "decision": "Reject the adaptive rule for general use. Keep the original forecasts and collect timely inputs on additional independently approved dates.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:33:25.391118+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the adaptive rule for general use. Keep the original forecasts and collect timely inputs on additional independently approved dates. Registered calendar applied in place of generic fields. Recorded at 2026-12-30T15:39:02.780732+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_margin_20261230/earned.md"
+    },
+    {
+      "label": "Historical support and thresholds",
+      "path": "tools/validation/heat216_margin_20261230/transfer.md"
+    },
+    {
+      "label": "Seasonal inputs and hourly forecasts",
+      "path": "tools/validation/heat216_margin_20261230/season.py"
+    },
+    {
+      "label": "Matched days, metrics and decision gates",
+      "path": "tools/validation/heat216_margin_20261230/transfer.py"
+    },
+    {
+      "label": "Alternative verification",
+      "path": "tools/validation/heat216_margin_20261230/replicate.py"
+    },
+    {
+      "label": "Candidate calculation",
+      "path": "tools/validation/heat216_margin_20261230/earned.py"
+    },
+    {
+      "label": "Forecast scores, support and source hashes",
+      "path": "tools/validation/heat216_margin_20261230/earned.json"
+    },
+    {
+      "label": "Bounded shared change",
+      "path": "tools/validation/heat216_margin_20261230/shadow.py"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/README.md",
+      "label": "Reconstruction and interpretation"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/audit.py",
+      "label": "Checks against earlier reports"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/checks.py",
+      "label": "Synthetic clock and heat tests"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "heat216-dropout-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "What happens when a neighboring thermometer stops reporting?",
+  "summary": "Sharing slow temperature changes still helped when one or two of the six stations were removed. With three left, the estimate fell back to the local forecast.",
+  "question": "Does the arithmetic shared-weather forecast lose its benefit when one or more peer locations become unavailable?",
+  "method": [
+    "An instrument can disappear or give a poor reading without changing water transport elsewhere. Omit its point information when estimating peer change, leaving the forecast at the local instrument and the independently computed channels fixed."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "With all six stations in the study, arithmetic pooling reduced error at all six stations and six of seven starts. It lost 0.0227°C on November 2. The average fell from 0.54180°C to 0.51111°C. Holding scored 0.84688°C.",
+    "Removing each station both from the peer pool and from scoring improved the remaining estimates by 0.02403–0.03418°C over their local counterparts. Dropping any two improved them by 0.01274–0.03628°C.",
+    "All six single and fifteen paired omissions passed the arithmetic test. Source weighting passed fourteen paired omissions. Each of the twenty three-station omissions reverted to the local forecast. With all targets scored but one peer removed, the simple method ranged from 0.50089°C to 0.52261°C.",
+    "The first hour and first day did not change. Across single removals the effect on days two to seven ranged from 0.00479°C worse to 0.01171°C better, while available day 14 improved by 0.06526–0.08293°C. With two removals, days two to seven varied from 0.01121°C worse to 0.01336°C better. Day 14 improved by 0.02261–0.08753°C. The average gain is concentrated in later forecasts."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The base calculation may still depend on a removed station. This test does not simulate removing it from upstream assimilation."
+  ],
+  "reproduction": [
+    "Use the private reconstruction commands in the guide and check each source receipt. From the repository root run python -I tools/validation/heat216_margin_20261230/judge.py dropout to recheck paired reductions, control errors, omissions and decision gates using the public evidence.",
+    "After generating the dropout results in the guide, run python \"$H/outage_bands.py\" \"$OUT\" \"$REF\" on the same input archive."
+  ],
+  "physics": "A regional slow change survives loss of several peer trajectories on these dates. No sign of a unique donor is required to explain the average improvement.",
+  "prediction": "Retain the simple calculation for offline study with three peers required. This check changes the sharing step and leaves upstream initialization untouched.",
+  "decision": "Continue arithmetic pooling in research. Check when each input could have been available.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:26:58.211229+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Continue arithmetic pooling in research. Check when each input could have been available. Recorded at 2026-12-30T15:36:58.490656+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Appended the remaining predeclared lead intervals at 2026-12-30T15:41:38.253815+00:00. Reproduced every outage comparison exactly before adding the other intervals. The registered decision stands."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_margin_20261230/dropout.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_margin_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Candidate calculation",
+      "path": "tools/validation/heat216_margin_20261230/dropout.py"
+    },
+    {
+      "label": "Paired scores, diagnostics and input receipts",
+      "path": "tools/validation/heat216_margin_20261230/dropout.json"
+    },
+    {
+      "label": "Frozen water, weather and starting data",
+      "path": "tools/validation/heat216_margin_20261230/inputs.py"
+    },
+    {
+      "label": "Common forecast and measurement comparison",
+      "path": "tools/validation/heat216_margin_20261230/score.py"
+    },
+    {
+      "label": "Public reduction and decision checks",
+      "path": "tools/validation/heat216_margin_20261230/judge.py"
+    },
+    {
+      "label": "Common slow changes",
+      "path": "tools/validation/heat216_margin_20261230/coherent.py"
+    },
+    {
+      "label": "Shared source representation",
+      "path": "tools/validation/heat216_margin_20261230/kinship.py"
+    },
+    {
+      "label": "Arithmetic and source controls",
+      "path": "tools/validation/heat216_margin_20261230/attribution.py"
+    },
+    {
+      "label": "Station omissions, retained and original panels",
+      "path": "tools/validation/heat216_margin_20261230/outages.json"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/README.md",
+      "label": "Reconstruction and interpretation"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/audit.py",
+      "label": "Checks against earlier reports"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/checks.py",
+      "label": "Synthetic clock and heat tests"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/outage_bands.py",
+      "label": "Recompute omitted stations at each lead"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/outage-bands.json",
+      "label": "First hour, first day, days two to seven and available day fourteen"
+    }
+  ]
+}
