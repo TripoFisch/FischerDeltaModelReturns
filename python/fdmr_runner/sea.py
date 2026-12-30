@@ -18,7 +18,10 @@ of at most `window_days` days a call, each kind in its own file
 (fetched.json lists them); the newest file holding an hour is its source. No
 call starts after `[budget] fetch_min` minutes or `--stop-by`; what is left
 is fetched by the next run. Preserve the previous publication until all
-four fields cover the common window. Freshness describes a successful
+four fields cover the common window. If a file contains all hourly timestamps
+but lacks a published quantity at a wet node, mark it unusable. Retry its
+uncovered hours on the next scheduled run, keeping other inputs and their
+original clocks. Freshness describes a successful
 check of the provider, not the issue time of a new ocean simulation.
 
 **The grid** is the model's own, cut to the box: its explicit static
@@ -59,6 +62,22 @@ from fdmr_plugins.roms import fields, grid, mesh
 HOUR = 3600
 DAY = 86_400
 KINDS = ("currents", "salinity", "temperature", "level")
+# Use the same physical support as the published layers. A missing level
+# below the bed is normal. A missing member of the current vector is not.
+FIELD_SOURCE = {
+    "u": "currents", "v": "currents", "u_top": "currents", "v_top": "currents",
+    "temperature": "temperature", "temperature_top": "temperature",
+    "salinity": "salinity", "level": "level",
+}
+
+
+class MissingSeaFields(ValueError):
+    """A complete clock can hide missing values in one or more input files."""
+
+    def __init__(self, files: dict[str, int]):
+        self.files = files
+        super().__init__(f"sea hour {min(files.values())} has missing fields on supported mesh nodes"
+                         f" in {len(files)} input file(s); refusing zero-filled flow")
 
 
 def load(region_dir: Path) -> dict | None:
@@ -153,7 +172,7 @@ def wanted(cfg: dict, now: int, end: int) -> np.ndarray:
 def fresh(entry: dict, t: int, now: int, refresh_s: float) -> bool:
     """Whether a fetched file still stands for hour t: always for an hour
     more than a day before now; later, if fetched within refresh_s."""
-    return (entry["t0"] <= t <= entry["t1"] and entry["fetched"] <= now
+    return ("missing_on_mesh" not in entry and entry["t0"] <= t <= entry["t1"] and entry["fetched"] <= now
             and (t < now - DAY or entry["fetched"] > now - refresh_s))
 
 
@@ -235,8 +254,8 @@ def prune(cfg: dict, work: Path, hours: np.ndarray, now: int) -> None:
 
 def source(done: list[dict], kind: str, t: int, now: int, refresh_s: float, any_age: bool = False) -> dict | None:
     """The newest file of a kind holding hour t (fresh, unless `any_age`)."""
-    have = [e for e in done if e["kind"] == kind and e["t0"] <= t <= e["t1"] and (any_age or fresh(e, t, now, refresh_s))]
-    have = have or [e for e in done if e["kind"] == kind and e["t0"] <= t <= e["t1"]]
+    eligible = [e for e in done if e["kind"] == kind and "missing_on_mesh" not in e and e["t0"] <= t <= e["t1"]]
+    have = eligible if any_age else [e for e in eligible if fresh(e, t, now, refresh_s)] or eligible
     return max(have, key=lambda e: e["fetched"]) if have else None
 
 
@@ -293,6 +312,7 @@ def assemble(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, hours: np.ndarra
     out: dict[int, dict] = {}
     w = None
     reference_depth = None
+    gaps: dict[str, int] = {}
     for t in hours:
         parts = [at(kind, int(t)) for kind in KINDS]
         if any(p is None for p in parts):
@@ -314,9 +334,14 @@ def assemble(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, hours: np.ndarra
         if w is None:
             w = level_weights(depths, g.h, float(cfg.get("upper_m", 100.0)))
         h = fields.on_mesh(m, hour_fields(g, w, cur, sal, tem, lev))
-        if any(not np.isfinite(a).all() for a in h.values()):
-            raise ValueError(f"sea hour {int(t)} has missing fields on supported mesh nodes; refusing zero-filled flow")
+        # Finish the scan so two simultaneous gaps take one retry cycle.
+        for key, values in h.items():
+            if not np.isfinite(values).all():
+                entry = source(done, FIELD_SOURCE[key], int(t), now, refresh_s)
+                gaps.setdefault(entry["file"], int(t))
         out[int(t)] = h
+    if gaps:
+        raise MissingSeaFields(gaps)
     return out
 
 
@@ -359,7 +384,16 @@ def run_once(region_dir: Path, work: Path, out: Path | None, cmd: str, deadline:
     if latest <= old.get("sea_checked", -1) or (previous and previous.is_file() and previous.resolve().parent.name == stamp(latest)):
         return None  # never rebuild the folder currently pointed to by latest
     m = mesh.build(g)
-    got = assemble(cfg, work, g, m, hours, now)
+    try:
+        got = assemble(cfg, work, g, m, hours, now)
+    except MissingSeaFields as error:
+        # Preserve the last good publication. Never restamp valid inputs.
+        # Rejected source files follow the ordinary post-success pruning rule.
+        for entry in done:
+            if entry["file"] in error.files:
+                entry["missing_on_mesh"] = error.files[entry["file"]]
+        save_ledger(work, done)
+        raise
     if len(got) != len(hours):
         print("sea: incomplete common time axis, retaining previous publication")
         return None

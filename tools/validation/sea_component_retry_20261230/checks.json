@@ -1,0 +1,31 @@
+{
+  "source_sha256": {
+    "tools/validation/sea_component_retry_20261230/plan.json": "1887316a47772e0748511f973eb83bc461545a8d99c2e933de07b1717a02b95a",
+    "tools/validation/sea_component_retry_20261230/control.py": "73bfecef0d25a606051eefb653cfefb44ee6f2021b36bff78f16b2efcac98340",
+    "python/fdmr_runner/sea.py": "b528ee4659438bfed4afb24a2c7fbfd1a7cde4a5b53c975e93093c29ec2e990c",
+    "python/tests/test_sea.py": "7593e64a61aa15fecc4830699dcd25ed93ad8978fc5bb7c1b279186a4605c930",
+    "python/tests/test_sea_component_retry.py": "8fd0bd7b1ed3017a2f8b3af70f1b2ba4b3e99f35b0d8b0b9c0ab13768a1b7e6a",
+    "python/tests/test_sea_refresh.py": "b366caa49d08e72b2d8fe527865125b46f79c1517852faf22ecb03e15e8c16f5",
+    "python/tests/test_coast.py": "66cf62856c5fb134448d468f25875842972eb30aa2844d7d3e6df7072f952fa4",
+    "python/tests/test_coastal_current_comparison.py": "c989a435c7d9356fbd52960881e27f00d33ace4b63a5d27689822de274625319",
+    "python/tests/test_coastal_e2_feasibility.py": "c7f8b5998dbea1eb83f1d70bd10839ecf56bf9c5f780655ca589eeff0ace30b0",
+    "python/tests/test_coastal_edge_currents.py": "9b307b72efd2134921eb2a314fe68bb2dc5ed9d6f50c85a5a2ff83425bc25d6b"
+  },
+  "suite": {
+    "baseline": "7 failed in 1.84s",
+    "candidate": "1 failed, 77 passed in 3.34s",
+    "control": "8 failed in 1.90s",
+    "candidate2": "79 passed in 3.79s"
+  },
+  "control_failed": [
+    "test_retry_only_unsupported_files[gaps0-expected0]",
+    "test_retry_only_unsupported_files[gaps1-expected1]",
+    "test_retry_only_unsupported_files[gaps2-expected2]",
+    "test_retry_only_unsupported_files[gaps3-expected3]",
+    "test_retry_only_unsupported_files[gaps4-expected4]",
+    "test_retry_only_unsupported_files[gaps5-expected5]",
+    "test_preexisting_bad_forecast_extension_retries_without_shortening_or_faking_age[True]",
+    "test_preexisting_bad_forecast_extension_retries_without_shortening_or_faking_age[False]"
+  ],
+  "initial_fixture_sha256": "d674f9e9fee1bc4fac021fb182c61ad699f8ef2ec3646f65ab4cf930a765cfcf"
+}
