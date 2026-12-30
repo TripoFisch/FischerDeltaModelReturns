@@ -3720,6 +3720,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_inundation_view_20261230/delta-inundation-view.md`](../tools/validation/delta_inundation_view_20261230/delta-inundation-view.md)
 - [`tools/validation/delta_inundation_view_20261230/replay.md`](../tools/validation/delta_inundation_view_20261230/replay.md)
 
+## Validation archive / delta_mud_clock_20261230
+
+- [`tools/validation/delta_mud_clock_20261230/README.md`](../tools/validation/delta_mud_clock_20261230/README.md)
+- [`tools/validation/delta_mud_clock_20261230/plan.md`](../tools/validation/delta_mud_clock_20261230/plan.md)
+
 ## Validation archive / delta_quality_paths_20261230
 
 - [`tools/validation/delta_quality_paths_20261230/delta-air-transfer.md`](../tools/validation/delta_quality_paths_20261230/delta-air-transfer.md)
@@ -3799,6 +3804,20 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_travel_heat_20261230/README.md`](../tools/validation/delta_travel_heat_20261230/README.md)
 - [`tools/validation/delta_travel_heat_20261230/plan.md`](../tools/validation/delta_travel_heat_20261230/plan.md)
+
+## Validation archive / delta_travel_sky_20261230
+
+- [`tools/validation/delta_travel_sky_20261230/README.md`](../tools/validation/delta_travel_sky_20261230/README.md)
+- [`tools/validation/delta_travel_sky_20261230/forcing-note.md`](../tools/validation/delta_travel_sky_20261230/forcing-note.md)
+- [`tools/validation/delta_travel_sky_20261230/plan.md`](../tools/validation/delta_travel_sky_20261230/plan.md)
+
+## Validation archive / delta_water_tags_20261230
+
+- [`tools/validation/delta_water_tags_20261230/README.md`](../tools/validation/delta_water_tags_20261230/README.md)
+- [`tools/validation/delta_water_tags_20261230/delta-gauge-sensitivity.md`](../tools/validation/delta_water_tags_20261230/delta-gauge-sensitivity.md)
+- [`tools/validation/delta_water_tags_20261230/delta-heat-switch.md`](../tools/validation/delta_water_tags_20261230/delta-heat-switch.md)
+- [`tools/validation/delta_water_tags_20261230/delta-tag-closure.md`](../tools/validation/delta_water_tags_20261230/delta-tag-closure.md)
+- [`tools/validation/delta_water_tags_20261230/delta-water-tags.md`](../tools/validation/delta_water_tags_20261230/delta-water-tags.md)
 
 ## Validation archive / delta_wet_fraction_20261230
 
@@ -4189,6 +4208,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/new_hope_events_20261230/relief.md`](../tools/validation/new_hope_events_20261230/relief.md)
 - [`tools/validation/new_hope_events_20261230/storage.md`](../tools/validation/new_hope_events_20261230/storage.md)
 - [`tools/validation/new_hope_events_20261230/terrain.md`](../tools/validation/new_hope_events_20261230/terrain.md)
+
+## Validation archive / new_hope_partition_20261230
+
+- [`tools/validation/new_hope_partition_20261230/README.md`](../tools/validation/new_hope_partition_20261230/README.md)
+- [`tools/validation/new_hope_partition_20261230/lines.md`](../tools/validation/new_hope_partition_20261230/lines.md)
+- [`tools/validation/new_hope_partition_20261230/pixels.md`](../tools/validation/new_hope_partition_20261230/pixels.md)
+- [`tools/validation/new_hope_partition_20261230/plan.md`](../tools/validation/new_hope_partition_20261230/plan.md)
 
 ## Validation archive / new_hope_pulse_20261230
 

@@ -1,0 +1,3 @@
+# L forcing preparation
+
+Before scoring any joint result the control digest rejected a surface-only implementation. The original L calculation also uses the trailing 24 hours of air temperature to estimate agricultural drainage temperature, in operated_quality.forcing. Preserving original measured water sources and reproducing the declared L control requires the entire archived L calculation. Use its existing drainage estimate exactly, including pre-issue observations up to issue and forecast air thereafter. The paired L plus T branch has precisely the same drainage inputs as L alone. This is not an isolated test of atmospheric surface fluxes. The withdrawn first setup produced no scored joint candidate. Keep the predeclared scoring and rejection rules.

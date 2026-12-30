@@ -1,0 +1,47 @@
+{
+  "rejected": {
+    "source": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query?where=ftype+IN+%28336%2C460%2C558%29&outFields=ftype%2Cfcode&returnGeometry=true&outSR=4326&inSR=4326&geometry=-121.51%2C38.19%2C-121.41%2C38.27&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&f=geojson&resultRecordCount=1000",
+    "sha256": "63935505a141291953cc8dcbd514dbea8860b17302223dae2acdcd09d3ec75e5",
+    "bytes": 590103,
+    "discarded_rows": 1000,
+    "truncated": true
+  },
+  "id_query": {
+    "source": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query?where=ftype+IN+%28336%2C460%2C558%29&outSR=4326&inSR=4326&geometry=-121.51%2C38.19%2C-121.41%2C38.27&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&f=json&returnIdsOnly=true",
+    "sha256": "6bf9b6f44182533f0401a4477cef3f7be80e24d765ae7a668ec870679f3edd16",
+    "bytes": 16730
+  },
+  "pages": [
+    {
+      "source": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query?where=ftype+IN+%28336%2C460%2C558%29+AND+objectid+%3E%3D+176389+AND+objectid+%3C%3D+7559598&outFields=ftype%2Cfcode%2Cobjectid&returnGeometry=true&outSR=4326&inSR=4326&geometry=-121.51%2C38.19%2C-121.41%2C38.27&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&f=geojson&resultRecordCount=1000",
+      "sha256": "75a2b55410185fe03397420c1e54d11aec6faa4028a345b6170623a73acf9d16",
+      "bytes": 301920,
+      "rows": 500
+    },
+    {
+      "source": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query?where=ftype+IN+%28336%2C460%2C558%29+AND+objectid+%3E%3D+7591853+AND+objectid+%3C%3D+15183642&outFields=ftype%2Cfcode%2Cobjectid&returnGeometry=true&outSR=4326&inSR=4326&geometry=-121.51%2C38.19%2C-121.41%2C38.27&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&f=geojson&resultRecordCount=1000",
+      "sha256": "caa70dd6d986d3cba056d5aa7be0a92f2e2b0c4a7e5f00ee9bf8ab2b30759301",
+      "bytes": 320725,
+      "rows": 500
+    },
+    {
+      "source": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query?where=ftype+IN+%28336%2C460%2C558%29+AND+objectid+%3E%3D+15183649+AND+objectid+%3C%3D+22592780&outFields=ftype%2Cfcode%2Cobjectid&returnGeometry=true&outSR=4326&inSR=4326&geometry=-121.51%2C38.19%2C-121.41%2C38.27&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&f=geojson&resultRecordCount=1000",
+      "sha256": "75ffc3b3b249e5c05286dcd33b51ad9d5f62a77b545e87bf3be974e753405eb0",
+      "bytes": 319492,
+      "rows": 500
+    },
+    {
+      "source": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6/query?where=ftype+IN+%28336%2C460%2C558%29+AND+objectid+%3E%3D+22592781+AND+objectid+%3C%3D+29066882&outFields=ftype%2Cfcode%2Cobjectid&returnGeometry=true&outSR=4326&inSR=4326&geometry=-121.51%2C38.19%2C-121.41%2C38.27&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&f=geojson&resultRecordCount=1000",
+      "sha256": "e1cbbfc1bc435bd5347bf274d9be0250cd3f71d3c6e3b6e30b703aeb05c72e5d",
+      "bytes": 277216,
+      "rows": 433
+    }
+  ],
+  "feature_count": 1933,
+  "codes": {
+    "33600": 1589,
+    "46003": 112,
+    "46006": 4,
+    "55800": 228
+  }
+}

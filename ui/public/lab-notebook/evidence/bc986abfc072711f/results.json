@@ -1,0 +1,2325 @@
+{
+  "inputs": {
+    "prior": "1bbe09a867d2f5ceed6b0d88413f6c23341401f51fe414d1b95d9a1335623978",
+    "terrain": "7a647da222db0cef34659921f9f839ee02c02961e2867bb6af713fca37bf34c8",
+    "polygons_and_lines": "a88cf7d04a0e10accf2dc4ba5e200e670305873c0b54b708a0fb0e7570542dbf",
+    "matched_images": {
+      "1986-03-21": "1bcff336cc8ff72bb75a87bf8535b84fbafbc3d4f22f32c3c3a77f05e4a48322",
+      "1986-04-06": "4941e682bb21ab53902a2f820994a52022c36dd367e3d4e9bc3aa65c9512e8a2",
+      "1986-04-22": "4e8d6ee43db1a95d7e618610461c5227b89f7288e732aab665e19872015d843a",
+      "1986-05-08": "6b636d029dac0ba921ba9ebb6438013b47f0bda8165f09af4a9bb3176bbef278",
+      "1986-05-24": "0eb5b7a6b497df192ed2cefbb992ebacec6c54f42797466ca53f167f91a457df"
+    }
+  },
+  "threshold_tests": 312,
+  "pixel_area_m2": 97.34700000001487,
+  "mapped_line_pixels": 0,
+  "max_residual_m3": 3.725290298461914e-09,
+  "suites": {
+    "majority_faces": {
+      "folds": [
+        {
+          "train": 0,
+          "start_m": 1.7411305904388428,
+          "end_m": 0.1997418999671936,
+          "start_m3": 27798364.566179063,
+          "end_m3": 3114471.595471921,
+          "requested_m3": {
+            "1986-04-06": 15456409.063827228,
+            "1986-04-22": 3114471.595471921
+          },
+          "pools": 65,
+          "areas_top_four_m2": [
+            5119770.771000782,
+            313457.3400000479,
+            260208.53100003974,
+            218641.3620000334
+          ],
+          "control": {
+            "1986-04-06": {
+              "cells": 1366,
+              "water": 856,
+              "predicted": 863,
+              "false_water": 28,
+              "missed": 21,
+              "error": 49,
+              "corrected": 0,
+              "harmed": 0
+            },
+            "1986-04-22": {
+              "cells": 1467,
+              "water": 286,
+              "predicted": 291,
+              "false_water": 35,
+              "missed": 30,
+              "error": 65,
+              "corrected": 0,
+              "harmed": 0
+            }
+          },
+          "scenarios": {
+            "single": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 7035130.119519222,
+              "fixed_fraction": 0.2530771226764371,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.997566380499427,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 856,
+                    "predicted": 929,
+                    "false_water": 111,
+                    "missed": 38,
+                    "error": 149,
+                    "corrected": 15,
+                    "harmed": 115
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 3920658.5240473007,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 9,
+                  "predicted": 673,
+                  "false_water": 673,
+                  "missed": 9,
+                  "error": 682,
+                  "corrected": 0,
+                  "harmed": 673
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 8,
+                  "predicted": 673,
+                  "false_water": 673,
+                  "missed": 8,
+                  "error": 681,
+                  "corrected": 0,
+                  "harmed": 673
+                }
+              }
+            },
+            "four": {
+              "drain_minima": [
+                450555,
+                637636,
+                180476,
+                352260
+              ],
+              "line_support": false,
+              "fixed_m3": 1656624.8841970996,
+              "fixed_fraction": 0.05959432902080274,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 1.1533435847099174,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 856,
+                    "predicted": 919,
+                    "false_water": 81,
+                    "missed": 18,
+                    "error": 99,
+                    "corrected": 12,
+                    "harmed": 62
+                  }
+                },
+                "1986-04-22": {
+                  "head_m": 0.12671052292652954,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1467,
+                    "water": 286,
+                    "predicted": 385,
+                    "false_water": 150,
+                    "missed": 51,
+                    "error": 201,
+                    "corrected": 7,
+                    "harmed": 143
+                  }
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 9,
+                  "predicted": 277,
+                  "false_water": 277,
+                  "missed": 9,
+                  "error": 286,
+                  "corrected": 0,
+                  "harmed": 277
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 8,
+                  "predicted": 277,
+                  "false_water": 277,
+                  "missed": 8,
+                  "error": 285,
+                  "corrected": 0,
+                  "harmed": 277
+                }
+              }
+            },
+            "waterways": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 7035130.119519222,
+              "fixed_fraction": 0.2530771226764371,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.997566380499427,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 856,
+                    "predicted": 929,
+                    "false_water": 111,
+                    "missed": 38,
+                    "error": 149,
+                    "corrected": 15,
+                    "harmed": 115
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 3920658.5240473007,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 9,
+                  "predicted": 673,
+                  "false_water": 673,
+                  "missed": 9,
+                  "error": 682,
+                  "corrected": 0,
+                  "harmed": 673
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 8,
+                  "predicted": 673,
+                  "false_water": 673,
+                  "missed": 8,
+                  "error": 681,
+                  "corrected": 0,
+                  "harmed": 673
+                }
+              }
+            }
+          }
+        },
+        {
+          "train": 1,
+          "start_m": 1.7357706427574158,
+          "end_m": 0.18880482763051987,
+          "start_m3": 27669488.85904328,
+          "end_m3": 3047892.903691148,
+          "requested_m3": {
+            "1986-04-06": 15358681.887125978,
+            "1986-04-22": 3047892.903691148
+          },
+          "pools": 62,
+          "areas_top_four_m2": [
+            4668080.691000713,
+            300899.577000046,
+            294377.328000045,
+            255049.14000003895
+          ],
+          "control": {
+            "1986-04-06": {
+              "cells": 1410,
+              "water": 935,
+              "predicted": 935,
+              "false_water": 27,
+              "missed": 27,
+              "error": 54,
+              "corrected": 0,
+              "harmed": 0
+            },
+            "1986-04-22": {
+              "cells": 1557,
+              "water": 327,
+              "predicted": 318,
+              "false_water": 38,
+              "missed": 47,
+              "error": 85,
+              "corrected": 0,
+              "harmed": 0
+            }
+          },
+          "scenarios": {
+            "single": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 7033302.685438828,
+              "fixed_fraction": 0.25418983058446043,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.988891815141686,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 935,
+                    "predicted": 1021,
+                    "false_water": 127,
+                    "missed": 41,
+                    "error": 168,
+                    "corrected": 9,
+                    "harmed": 123
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 3985409.7817476797,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 5,
+                  "predicted": 689,
+                  "false_water": 689,
+                  "missed": 5,
+                  "error": 694,
+                  "corrected": 0,
+                  "harmed": 689
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 3,
+                  "predicted": 689,
+                  "false_water": 689,
+                  "missed": 3,
+                  "error": 692,
+                  "corrected": 0,
+                  "harmed": 689
+                }
+              }
+            },
+            "four": {
+              "drain_minima": [
+                450555,
+                637636,
+                558475,
+                180476
+              ],
+              "line_support": false,
+              "fixed_m3": 4177060.1905698646,
+              "fixed_fraction": 0.15096267993417112,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 1.1481196048186042,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 935,
+                    "predicted": 975,
+                    "false_water": 67,
+                    "missed": 27,
+                    "error": 94,
+                    "corrected": 3,
+                    "harmed": 43
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 1129167.2868787167,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 5,
+                  "predicted": 501,
+                  "false_water": 501,
+                  "missed": 5,
+                  "error": 506,
+                  "corrected": 0,
+                  "harmed": 501
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 3,
+                  "predicted": 501,
+                  "false_water": 501,
+                  "missed": 3,
+                  "error": 504,
+                  "corrected": 0,
+                  "harmed": 501
+                }
+              }
+            },
+            "waterways": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 7033302.685438828,
+              "fixed_fraction": 0.25418983058446043,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.988891815141686,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 935,
+                    "predicted": 1021,
+                    "false_water": 127,
+                    "missed": 41,
+                    "error": 168,
+                    "corrected": 9,
+                    "harmed": 123
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 3985409.7817476797,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 5,
+                  "predicted": 689,
+                  "false_water": 689,
+                  "missed": 5,
+                  "error": 694,
+                  "corrected": 0,
+                  "harmed": 689
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 3,
+                  "predicted": 689,
+                  "false_water": 689,
+                  "missed": 3,
+                  "error": 692,
+                  "corrected": 0,
+                  "harmed": 689
+                }
+              }
+            }
+          }
+        }
+      ],
+      "scores": {
+        "1986-04-06": {
+          "common": {
+            "cells": 2776,
+            "water": 1791,
+            "predicted": 1798,
+            "false_water": 55,
+            "missed": 48,
+            "error": 103,
+            "corrected": 0,
+            "harmed": 0,
+            "iou": 0.9442036836403034
+          },
+          "single": {
+            "cells": 2776,
+            "water": 1791,
+            "predicted": 1950,
+            "false_water": 238,
+            "missed": 79,
+            "error": 317,
+            "corrected": 24,
+            "harmed": 238,
+            "iou": 0.8437654016757024,
+            "both_improved": false
+          },
+          "four": {
+            "cells": 2776,
+            "water": 1791,
+            "predicted": 1894,
+            "false_water": 148,
+            "missed": 45,
+            "error": 193,
+            "corrected": 15,
+            "harmed": 105,
+            "iou": 0.9004641567818463,
+            "both_improved": false
+          },
+          "waterways": {
+            "cells": 2776,
+            "water": 1791,
+            "predicted": 1950,
+            "false_water": 238,
+            "missed": 79,
+            "error": 317,
+            "corrected": 24,
+            "harmed": 238,
+            "iou": 0.8437654016757024,
+            "both_improved": false
+          }
+        },
+        "1986-04-22": {
+          "common": {
+            "cells": 3024,
+            "water": 613,
+            "predicted": 609,
+            "false_water": 73,
+            "missed": 77,
+            "error": 150,
+            "corrected": 0,
+            "harmed": 0,
+            "iou": 0.7813411078717201
+          },
+          "single": null,
+          "four": null,
+          "waterways": null
+        },
+        "1986-05-08": {
+          "single": {
+            "cells": 3024,
+            "water": 14,
+            "predicted": 1362,
+            "false_water": 1362,
+            "missed": 14,
+            "error": 1376,
+            "corrected": 0,
+            "harmed": 1362,
+            "iou": 0.0
+          },
+          "four": {
+            "cells": 3024,
+            "water": 14,
+            "predicted": 778,
+            "false_water": 778,
+            "missed": 14,
+            "error": 792,
+            "corrected": 0,
+            "harmed": 778,
+            "iou": 0.0
+          },
+          "waterways": {
+            "cells": 3024,
+            "water": 14,
+            "predicted": 1362,
+            "false_water": 1362,
+            "missed": 14,
+            "error": 1376,
+            "corrected": 0,
+            "harmed": 1362,
+            "iou": 0.0
+          }
+        },
+        "1986-05-24": {
+          "single": {
+            "cells": 3024,
+            "water": 11,
+            "predicted": 1362,
+            "false_water": 1362,
+            "missed": 11,
+            "error": 1373,
+            "corrected": 0,
+            "harmed": 1362,
+            "iou": 0.0
+          },
+          "four": {
+            "cells": 3024,
+            "water": 11,
+            "predicted": 778,
+            "false_water": 778,
+            "missed": 11,
+            "error": 789,
+            "corrected": 0,
+            "harmed": 778,
+            "iou": 0.0
+          },
+          "waterways": {
+            "cells": 3024,
+            "water": 11,
+            "predicted": 1362,
+            "false_water": 1362,
+            "missed": 11,
+            "error": 1373,
+            "corrected": 0,
+            "harmed": 1362,
+            "iou": 0.0
+          }
+        }
+      }
+    },
+    "majority_diagonal": {
+      "folds": [
+        {
+          "train": 0,
+          "start_m": 1.7411305904388428,
+          "end_m": 0.1997418999671936,
+          "start_m3": 27798364.566179063,
+          "end_m3": 3114471.595471921,
+          "requested_m3": {
+            "1986-04-06": 15456409.063827228,
+            "1986-04-22": 3114471.595471921
+          },
+          "pools": 59,
+          "areas_top_four_m2": [
+            5119868.118000782,
+            313457.3400000479,
+            260208.53100003974,
+            218641.3620000334
+          ],
+          "control": {
+            "1986-04-06": {
+              "cells": 1366,
+              "water": 856,
+              "predicted": 863,
+              "false_water": 28,
+              "missed": 21,
+              "error": 49,
+              "corrected": 0,
+              "harmed": 0
+            },
+            "1986-04-22": {
+              "cells": 1467,
+              "water": 286,
+              "predicted": 291,
+              "false_water": 35,
+              "missed": 30,
+              "error": 65,
+              "corrected": 0,
+              "harmed": 0
+            }
+          },
+          "scenarios": {
+            "single": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 7011600.891684688,
+              "fixed_fraction": 0.25223069778052215,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.9976636784587433,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 856,
+                    "predicted": 929,
+                    "false_water": 111,
+                    "missed": 38,
+                    "error": 149,
+                    "corrected": 15,
+                    "harmed": 115
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 3897129.296212767,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 9,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 9,
+                  "error": 681,
+                  "corrected": 0,
+                  "harmed": 672
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 8,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 8,
+                  "error": 680,
+                  "corrected": 0,
+                  "harmed": 672
+                }
+              }
+            },
+            "four": {
+              "drain_minima": [
+                450555,
+                637636,
+                180476,
+                352260
+              ],
+              "line_support": false,
+              "fixed_m3": 1640413.5897047084,
+              "fixed_fraction": 0.05901115462384147,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 1.1534035168276076,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 856,
+                    "predicted": 919,
+                    "false_water": 81,
+                    "missed": 18,
+                    "error": 99,
+                    "corrected": 12,
+                    "harmed": 62
+                  }
+                },
+                "1986-04-22": {
+                  "head_m": 0.12778214259067805,
+                  "residual_m3": 4.656612873077393e-10,
+                  "scores": {
+                    "cells": 1467,
+                    "water": 286,
+                    "predicted": 383,
+                    "false_water": 148,
+                    "missed": 51,
+                    "error": 199,
+                    "corrected": 7,
+                    "harmed": 141
+                  }
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 9,
+                  "predicted": 273,
+                  "false_water": 273,
+                  "missed": 9,
+                  "error": 282,
+                  "corrected": 0,
+                  "harmed": 273
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 8,
+                  "predicted": 273,
+                  "false_water": 273,
+                  "missed": 8,
+                  "error": 281,
+                  "corrected": 0,
+                  "harmed": 273
+                }
+              }
+            },
+            "waterways": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 7011600.891684688,
+              "fixed_fraction": 0.25223069778052215,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.9976636784587433,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 856,
+                    "predicted": 929,
+                    "false_water": 111,
+                    "missed": 38,
+                    "error": 149,
+                    "corrected": 15,
+                    "harmed": 115
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 3897129.296212767,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 9,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 9,
+                  "error": 681,
+                  "corrected": 0,
+                  "harmed": 672
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 8,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 8,
+                  "error": 680,
+                  "corrected": 0,
+                  "harmed": 672
+                }
+              }
+            }
+          }
+        },
+        {
+          "train": 1,
+          "start_m": 1.7357706427574158,
+          "end_m": 0.18880482763051987,
+          "start_m3": 27669488.85904328,
+          "end_m3": 3047892.903691148,
+          "requested_m3": {
+            "1986-04-06": 15358681.887125978,
+            "1986-04-22": 3047892.903691148
+          },
+          "pools": 57,
+          "areas_top_four_m2": [
+            4754135.439000727,
+            300899.577000046,
+            294377.328000045,
+            255049.14000003895
+          ],
+          "control": {
+            "1986-04-06": {
+              "cells": 1410,
+              "water": 935,
+              "predicted": 935,
+              "false_water": 27,
+              "missed": 27,
+              "error": 54,
+              "corrected": 0,
+              "harmed": 0
+            },
+            "1986-04-22": {
+              "cells": 1557,
+              "water": 327,
+              "predicted": 318,
+              "false_water": 38,
+              "missed": 47,
+              "error": 85,
+              "corrected": 0,
+              "harmed": 0
+            }
+          },
+          "scenarios": {
+            "single": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 7009773.803603234,
+              "fixed_fraction": 0.25333947581442995,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.9889894383229213,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 935,
+                    "predicted": 1020,
+                    "false_water": 127,
+                    "missed": 42,
+                    "error": 169,
+                    "corrected": 9,
+                    "harmed": 124
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 3961880.899912086,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 5,
+                  "predicted": 689,
+                  "false_water": 689,
+                  "missed": 5,
+                  "error": 694,
+                  "corrected": 0,
+                  "harmed": 689
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 3,
+                  "predicted": 689,
+                  "false_water": 689,
+                  "missed": 3,
+                  "error": 692,
+                  "corrected": 0,
+                  "harmed": 689
+                }
+              }
+            },
+            "four": {
+              "drain_minima": [
+                450555,
+                637636,
+                558475,
+                180476
+              ],
+              "line_support": false,
+              "fixed_m3": 4164515.593763296,
+              "fixed_fraction": 0.15050930701967766,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 1.1481804930582686,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 935,
+                    "predicted": 974,
+                    "false_water": 66,
+                    "missed": 27,
+                    "error": 93,
+                    "corrected": 3,
+                    "harmed": 42
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 1116622.690072148,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 5,
+                  "predicted": 501,
+                  "false_water": 501,
+                  "missed": 5,
+                  "error": 506,
+                  "corrected": 0,
+                  "harmed": 501
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 3,
+                  "predicted": 501,
+                  "false_water": 501,
+                  "missed": 3,
+                  "error": 504,
+                  "corrected": 0,
+                  "harmed": 501
+                }
+              }
+            },
+            "waterways": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 7009773.803603234,
+              "fixed_fraction": 0.25333947581442995,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.9889894383229213,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 935,
+                    "predicted": 1020,
+                    "false_water": 127,
+                    "missed": 42,
+                    "error": 169,
+                    "corrected": 9,
+                    "harmed": 124
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 3961880.899912086,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 5,
+                  "predicted": 689,
+                  "false_water": 689,
+                  "missed": 5,
+                  "error": 694,
+                  "corrected": 0,
+                  "harmed": 689
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 3,
+                  "predicted": 689,
+                  "false_water": 689,
+                  "missed": 3,
+                  "error": 692,
+                  "corrected": 0,
+                  "harmed": 689
+                }
+              }
+            }
+          }
+        }
+      ],
+      "scores": {
+        "1986-04-06": {
+          "common": {
+            "cells": 2776,
+            "water": 1791,
+            "predicted": 1798,
+            "false_water": 55,
+            "missed": 48,
+            "error": 103,
+            "corrected": 0,
+            "harmed": 0,
+            "iou": 0.9442036836403034
+          },
+          "single": {
+            "cells": 2776,
+            "water": 1791,
+            "predicted": 1949,
+            "false_water": 238,
+            "missed": 80,
+            "error": 318,
+            "corrected": 24,
+            "harmed": 239,
+            "iou": 0.8432725480532282,
+            "both_improved": false
+          },
+          "four": {
+            "cells": 2776,
+            "water": 1791,
+            "predicted": 1893,
+            "false_water": 147,
+            "missed": 45,
+            "error": 192,
+            "corrected": 15,
+            "harmed": 104,
+            "iou": 0.9009287925696594,
+            "both_improved": false
+          },
+          "waterways": {
+            "cells": 2776,
+            "water": 1791,
+            "predicted": 1949,
+            "false_water": 238,
+            "missed": 80,
+            "error": 318,
+            "corrected": 24,
+            "harmed": 239,
+            "iou": 0.8432725480532282,
+            "both_improved": false
+          }
+        },
+        "1986-04-22": {
+          "common": {
+            "cells": 3024,
+            "water": 613,
+            "predicted": 609,
+            "false_water": 73,
+            "missed": 77,
+            "error": 150,
+            "corrected": 0,
+            "harmed": 0,
+            "iou": 0.7813411078717201
+          },
+          "single": null,
+          "four": null,
+          "waterways": null
+        },
+        "1986-05-08": {
+          "single": {
+            "cells": 3024,
+            "water": 14,
+            "predicted": 1361,
+            "false_water": 1361,
+            "missed": 14,
+            "error": 1375,
+            "corrected": 0,
+            "harmed": 1361,
+            "iou": 0.0
+          },
+          "four": {
+            "cells": 3024,
+            "water": 14,
+            "predicted": 774,
+            "false_water": 774,
+            "missed": 14,
+            "error": 788,
+            "corrected": 0,
+            "harmed": 774,
+            "iou": 0.0
+          },
+          "waterways": {
+            "cells": 3024,
+            "water": 14,
+            "predicted": 1361,
+            "false_water": 1361,
+            "missed": 14,
+            "error": 1375,
+            "corrected": 0,
+            "harmed": 1361,
+            "iou": 0.0
+          }
+        },
+        "1986-05-24": {
+          "single": {
+            "cells": 3024,
+            "water": 11,
+            "predicted": 1361,
+            "false_water": 1361,
+            "missed": 11,
+            "error": 1372,
+            "corrected": 0,
+            "harmed": 1361,
+            "iou": 0.0
+          },
+          "four": {
+            "cells": 3024,
+            "water": 11,
+            "predicted": 774,
+            "false_water": 774,
+            "missed": 11,
+            "error": 785,
+            "corrected": 0,
+            "harmed": 774,
+            "iou": 0.0
+          },
+          "waterways": {
+            "cells": 3024,
+            "water": 11,
+            "predicted": 1361,
+            "false_water": 1361,
+            "missed": 11,
+            "error": 1372,
+            "corrected": 0,
+            "harmed": 1361,
+            "iou": 0.0
+          }
+        }
+      }
+    },
+    "core_faces": {
+      "folds": [
+        {
+          "train": 0,
+          "start_m": 1.5343460440635681,
+          "end_m": 0.020619208924472332,
+          "start_m3": 23011355.629661497,
+          "end_m3": 2179396.6872302853,
+          "requested_m3": {
+            "1986-04-06": 12595368.548554782,
+            "1986-04-22": 2179396.6872302853
+          },
+          "pools": 50,
+          "areas_top_four_m2": [
+            3850852.6260005883,
+            179799.90900002746,
+            130639.67400001996,
+            97249.65300001486
+          ],
+          "control": {
+            "1986-04-06": {
+              "cells": 1366,
+              "water": 772,
+              "predicted": 772,
+              "false_water": 38,
+              "missed": 38,
+              "error": 76,
+              "corrected": 0,
+              "harmed": 0
+            },
+            "1986-04-22": {
+              "cells": 1467,
+              "water": 232,
+              "predicted": 186,
+              "false_water": 30,
+              "missed": 76,
+              "error": 106,
+              "corrected": 0,
+              "harmed": 0
+            }
+          },
+          "scenarios": {
+            "single": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 6958641.305106551,
+              "fixed_fraction": 0.3024003199592859,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.7311107647816975,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 772,
+                    "predicted": 833,
+                    "false_water": 144,
+                    "missed": 83,
+                    "error": 227,
+                    "corrected": 29,
+                    "harmed": 180
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 4779244.617876266,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 1,
+                  "predicted": 648,
+                  "false_water": 648,
+                  "missed": 1,
+                  "error": 649,
+                  "corrected": 0,
+                  "harmed": 648
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 0,
+                  "predicted": 648,
+                  "false_water": 648,
+                  "missed": 0,
+                  "error": 648,
+                  "corrected": 0,
+                  "harmed": 648
+                }
+              }
+            },
+            "four": {
+              "drain_minima": [
+                450555,
+                180476,
+                558475,
+                637636
+              ],
+              "line_support": false,
+              "fixed_m3": 4102398.8102375884,
+              "fixed_fraction": 0.17827714612995774,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.9443359869146338,
+                  "residual_m3": 3.725290298461914e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 772,
+                    "predicted": 837,
+                    "false_water": 92,
+                    "missed": 27,
+                    "error": 119,
+                    "corrected": 25,
+                    "harmed": 68
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 1923002.123007303,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 1,
+                  "predicted": 502,
+                  "false_water": 502,
+                  "missed": 1,
+                  "error": 503,
+                  "corrected": 0,
+                  "harmed": 502
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 0,
+                  "predicted": 502,
+                  "false_water": 502,
+                  "missed": 0,
+                  "error": 502,
+                  "corrected": 0,
+                  "harmed": 502
+                }
+              }
+            },
+            "waterways": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 6958641.305106551,
+              "fixed_fraction": 0.3024003199592859,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.7311107647816975,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 772,
+                    "predicted": 833,
+                    "false_water": 144,
+                    "missed": 83,
+                    "error": 227,
+                    "corrected": 29,
+                    "harmed": 180
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 4779244.617876266,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 1,
+                  "predicted": 648,
+                  "false_water": 648,
+                  "missed": 1,
+                  "error": 649,
+                  "corrected": 0,
+                  "harmed": 648
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 0,
+                  "predicted": 648,
+                  "false_water": 648,
+                  "missed": 0,
+                  "error": 648,
+                  "corrected": 0,
+                  "harmed": 648
+                }
+              }
+            }
+          }
+        },
+        {
+          "train": 1,
+          "start_m": 1.52760910987854,
+          "end_m": 0.0975504219532013,
+          "start_m3": 22862329.15429935,
+          "end_m3": 2542552.7755949115,
+          "requested_m3": {
+            "1986-04-06": 12702433.542155735,
+            "1986-04-22": 2542552.7755949115
+          },
+          "pools": 88,
+          "areas_top_four_m2": [
+            4202567.337000642,
+            214844.82900003283,
+            200242.7790000306,
+            159843.77400002442
+          ],
+          "control": {
+            "1986-04-06": {
+              "cells": 1410,
+              "water": 842,
+              "predicted": 870,
+              "false_water": 66,
+              "missed": 38,
+              "error": 104,
+              "corrected": 0,
+              "harmed": 0
+            },
+            "1986-04-22": {
+              "cells": 1557,
+              "water": 241,
+              "predicted": 278,
+              "false_water": 63,
+              "missed": 26,
+              "error": 89,
+              "corrected": 0,
+              "harmed": 0
+            }
+          },
+          "scenarios": {
+            "single": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 6956717.877902005,
+              "fixed_fraction": 0.3042873642029499,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.7423866735455527,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 842,
+                    "predicted": 945,
+                    "false_water": 181,
+                    "missed": 78,
+                    "error": 259,
+                    "corrected": 20,
+                    "harmed": 175
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 4414165.102307093,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 2,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 2,
+                  "error": 674,
+                  "corrected": 0,
+                  "harmed": 672
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 0,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 0,
+                  "error": 672,
+                  "corrected": 0,
+                  "harmed": 672
+                }
+              }
+            },
+            "four": {
+              "drain_minima": [
+                450555,
+                180476,
+                558475,
+                637636
+              ],
+              "line_support": false,
+              "fixed_m3": 4100475.3830330423,
+              "fixed_fraction": 0.17935510224521162,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.9536631480868543,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 842,
+                    "predicted": 903,
+                    "false_water": 105,
+                    "missed": 44,
+                    "error": 149,
+                    "corrected": 11,
+                    "harmed": 56
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 1557922.6074381308,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 2,
+                  "predicted": 484,
+                  "false_water": 484,
+                  "missed": 2,
+                  "error": 486,
+                  "corrected": 0,
+                  "harmed": 484
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 0,
+                  "predicted": 484,
+                  "false_water": 484,
+                  "missed": 0,
+                  "error": 484,
+                  "corrected": 0,
+                  "harmed": 484
+                }
+              }
+            },
+            "waterways": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 6956717.877902005,
+              "fixed_fraction": 0.3042873642029499,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.7423866735455527,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 842,
+                    "predicted": 945,
+                    "false_water": 181,
+                    "missed": 78,
+                    "error": 259,
+                    "corrected": 20,
+                    "harmed": 175
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 4414165.102307093,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 2,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 2,
+                  "error": 674,
+                  "corrected": 0,
+                  "harmed": 672
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 0,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 0,
+                  "error": 672,
+                  "corrected": 0,
+                  "harmed": 672
+                }
+              }
+            }
+          }
+        }
+      ],
+      "scores": {
+        "1986-04-06": {
+          "common": {
+            "cells": 2776,
+            "water": 1614,
+            "predicted": 1642,
+            "false_water": 104,
+            "missed": 76,
+            "error": 180,
+            "corrected": 0,
+            "harmed": 0,
+            "iou": 0.8952270081490105
+          },
+          "single": {
+            "cells": 2776,
+            "water": 1614,
+            "predicted": 1778,
+            "false_water": 325,
+            "missed": 161,
+            "error": 486,
+            "corrected": 49,
+            "harmed": 355,
+            "iou": 0.7493553378029912,
+            "both_improved": false
+          },
+          "four": {
+            "cells": 2776,
+            "water": 1614,
+            "predicted": 1740,
+            "false_water": 197,
+            "missed": 71,
+            "error": 268,
+            "corrected": 36,
+            "harmed": 124,
+            "iou": 0.8520154610712314,
+            "both_improved": false
+          },
+          "waterways": {
+            "cells": 2776,
+            "water": 1614,
+            "predicted": 1778,
+            "false_water": 325,
+            "missed": 161,
+            "error": 486,
+            "corrected": 49,
+            "harmed": 355,
+            "iou": 0.7493553378029912,
+            "both_improved": false
+          }
+        },
+        "1986-04-22": {
+          "common": {
+            "cells": 3024,
+            "water": 473,
+            "predicted": 464,
+            "false_water": 93,
+            "missed": 102,
+            "error": 195,
+            "corrected": 0,
+            "harmed": 0,
+            "iou": 0.6554770318021201
+          },
+          "single": null,
+          "four": null,
+          "waterways": null
+        },
+        "1986-05-08": {
+          "single": {
+            "cells": 3024,
+            "water": 3,
+            "predicted": 1320,
+            "false_water": 1320,
+            "missed": 3,
+            "error": 1323,
+            "corrected": 0,
+            "harmed": 1320,
+            "iou": 0.0
+          },
+          "four": {
+            "cells": 3024,
+            "water": 3,
+            "predicted": 986,
+            "false_water": 986,
+            "missed": 3,
+            "error": 989,
+            "corrected": 0,
+            "harmed": 986,
+            "iou": 0.0
+          },
+          "waterways": {
+            "cells": 3024,
+            "water": 3,
+            "predicted": 1320,
+            "false_water": 1320,
+            "missed": 3,
+            "error": 1323,
+            "corrected": 0,
+            "harmed": 1320,
+            "iou": 0.0
+          }
+        },
+        "1986-05-24": {
+          "single": {
+            "cells": 3024,
+            "water": 0,
+            "predicted": 1320,
+            "false_water": 1320,
+            "missed": 0,
+            "error": 1320,
+            "corrected": 0,
+            "harmed": 1320,
+            "iou": 0.0
+          },
+          "four": {
+            "cells": 3024,
+            "water": 0,
+            "predicted": 986,
+            "false_water": 986,
+            "missed": 0,
+            "error": 986,
+            "corrected": 0,
+            "harmed": 986,
+            "iou": 0.0
+          },
+          "waterways": {
+            "cells": 3024,
+            "water": 0,
+            "predicted": 1320,
+            "false_water": 1320,
+            "missed": 0,
+            "error": 1320,
+            "corrected": 0,
+            "harmed": 1320,
+            "iou": 0.0
+          }
+        }
+      }
+    },
+    "core_diagonal": {
+      "folds": [
+        {
+          "train": 0,
+          "start_m": 1.5343460440635681,
+          "end_m": 0.020619208924472332,
+          "start_m3": 23011355.629661497,
+          "end_m3": 2179396.6872302853,
+          "requested_m3": {
+            "1986-04-06": 12595368.548554782,
+            "1986-04-22": 2179396.6872302853
+          },
+          "pools": 50,
+          "areas_top_four_m2": [
+            3850852.6260005883,
+            179799.90900002746,
+            130639.67400001996,
+            97249.65300001486
+          ],
+          "control": {
+            "1986-04-06": {
+              "cells": 1366,
+              "water": 772,
+              "predicted": 772,
+              "false_water": 38,
+              "missed": 38,
+              "error": 76,
+              "corrected": 0,
+              "harmed": 0
+            },
+            "1986-04-22": {
+              "cells": 1467,
+              "water": 232,
+              "predicted": 186,
+              "false_water": 30,
+              "missed": 76,
+              "error": 106,
+              "corrected": 0,
+              "harmed": 0
+            }
+          },
+          "scenarios": {
+            "single": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 6935265.571583541,
+              "fixed_fraction": 0.3013844852601394,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.7312107759842839,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 772,
+                    "predicted": 833,
+                    "false_water": 144,
+                    "missed": 83,
+                    "error": 227,
+                    "corrected": 29,
+                    "harmed": 180
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 4755868.884353256,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 1,
+                  "predicted": 647,
+                  "false_water": 647,
+                  "missed": 1,
+                  "error": 648,
+                  "corrected": 0,
+                  "harmed": 647
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 0,
+                  "predicted": 647,
+                  "false_water": 647,
+                  "missed": 0,
+                  "error": 647,
+                  "corrected": 0,
+                  "harmed": 647
+                }
+              }
+            },
+            "four": {
+              "drain_minima": [
+                450555,
+                180476,
+                558475,
+                637636
+              ],
+              "line_support": false,
+              "fixed_m3": 4090007.361743604,
+              "fixed_fraction": 0.17773865336606284,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.9444267878626726,
+                  "residual_m3": 3.725290298461914e-09,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 772,
+                    "predicted": 837,
+                    "false_water": 92,
+                    "missed": 27,
+                    "error": 119,
+                    "corrected": 25,
+                    "harmed": 68
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 1910610.6745133186,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 1,
+                  "predicted": 501,
+                  "false_water": 501,
+                  "missed": 1,
+                  "error": 502,
+                  "corrected": 0,
+                  "harmed": 501
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 0,
+                  "predicted": 501,
+                  "false_water": 501,
+                  "missed": 0,
+                  "error": 501,
+                  "corrected": 0,
+                  "harmed": 501
+                }
+              }
+            },
+            "waterways": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 6935265.571583541,
+              "fixed_fraction": 0.3013844852601394,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.7312107759842839,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1366,
+                    "water": 772,
+                    "predicted": 833,
+                    "false_water": 144,
+                    "missed": 83,
+                    "error": 227,
+                    "corrected": 29,
+                    "harmed": 180
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 4755868.884353256,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1467,
+                  "water": 1,
+                  "predicted": 647,
+                  "false_water": 647,
+                  "missed": 1,
+                  "error": 648,
+                  "corrected": 0,
+                  "harmed": 647
+                },
+                "1986-05-24": {
+                  "cells": 1467,
+                  "water": 0,
+                  "predicted": 647,
+                  "false_water": 647,
+                  "missed": 0,
+                  "error": 647,
+                  "corrected": 0,
+                  "harmed": 647
+                }
+              }
+            }
+          }
+        },
+        {
+          "train": 1,
+          "start_m": 1.52760910987854,
+          "end_m": 0.0975504219532013,
+          "start_m3": 22862329.15429935,
+          "end_m3": 2542552.7755949115,
+          "requested_m3": {
+            "1986-04-06": 12702433.542155735,
+            "1986-04-22": 2542552.7755949115
+          },
+          "pools": 74,
+          "areas_top_four_m2": [
+            4204708.9710006425,
+            214844.82900003283,
+            200242.7790000306,
+            164127.04200002507
+          ],
+          "control": {
+            "1986-04-06": {
+              "cells": 1410,
+              "water": 842,
+              "predicted": 870,
+              "false_water": 66,
+              "missed": 38,
+              "error": 104,
+              "corrected": 0,
+              "harmed": 0
+            },
+            "1986-04-22": {
+              "cells": 1557,
+              "water": 241,
+              "predicted": 278,
+              "false_water": 63,
+              "missed": 26,
+              "error": 89,
+              "corrected": 0,
+              "harmed": 0
+            }
+          },
+          "scenarios": {
+            "single": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 6933342.1443789955,
+              "fixed_fraction": 0.3032649078571749,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.7424858768275746,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 842,
+                    "predicted": 945,
+                    "false_water": 181,
+                    "missed": 78,
+                    "error": 259,
+                    "corrected": 20,
+                    "harmed": 175
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 4390789.368784084,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 2,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 2,
+                  "error": 674,
+                  "corrected": 0,
+                  "harmed": 672
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 0,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 0,
+                  "error": 672,
+                  "corrected": 0,
+                  "harmed": 672
+                }
+              }
+            },
+            "four": {
+              "drain_minima": [
+                450555,
+                180476,
+                558475,
+                637636
+              ],
+              "line_support": false,
+              "fixed_m3": 4088083.934539058,
+              "fixed_fraction": 0.17881309935432707,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.9537534434107122,
+                  "residual_m3": 1.862645149230957e-09,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 842,
+                    "predicted": 903,
+                    "false_water": 105,
+                    "missed": 44,
+                    "error": 149,
+                    "corrected": 11,
+                    "harmed": 56
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 1545531.1589441462,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 2,
+                  "predicted": 484,
+                  "false_water": 484,
+                  "missed": 2,
+                  "error": 486,
+                  "corrected": 0,
+                  "harmed": 484
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 0,
+                  "predicted": 484,
+                  "false_water": 484,
+                  "missed": 0,
+                  "error": 484,
+                  "corrected": 0,
+                  "harmed": 484
+                }
+              }
+            },
+            "waterways": {
+              "drain_minima": [
+                450555
+              ],
+              "line_support": false,
+              "fixed_m3": 6933342.1443789955,
+              "fixed_fraction": 0.3032649078571749,
+              "unreachable_pixels": 135,
+              "same_volume": {
+                "1986-04-06": {
+                  "head_m": 0.7424858768275746,
+                  "residual_m3": 0.0,
+                  "scores": {
+                    "cells": 1410,
+                    "water": 842,
+                    "predicted": 945,
+                    "false_water": 181,
+                    "missed": 78,
+                    "error": 259,
+                    "corrected": 20,
+                    "harmed": 175
+                  }
+                },
+                "1986-04-22": {
+                  "infeasible_m3": 4390789.368784084,
+                  "scores": null
+                }
+              },
+              "minimum_wet_footprint": {
+                "1986-05-08": {
+                  "cells": 1557,
+                  "water": 2,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 2,
+                  "error": 674,
+                  "corrected": 0,
+                  "harmed": 672
+                },
+                "1986-05-24": {
+                  "cells": 1557,
+                  "water": 0,
+                  "predicted": 672,
+                  "false_water": 672,
+                  "missed": 0,
+                  "error": 672,
+                  "corrected": 0,
+                  "harmed": 672
+                }
+              }
+            }
+          }
+        }
+      ],
+      "scores": {
+        "1986-04-06": {
+          "common": {
+            "cells": 2776,
+            "water": 1614,
+            "predicted": 1642,
+            "false_water": 104,
+            "missed": 76,
+            "error": 180,
+            "corrected": 0,
+            "harmed": 0,
+            "iou": 0.8952270081490105
+          },
+          "single": {
+            "cells": 2776,
+            "water": 1614,
+            "predicted": 1778,
+            "false_water": 325,
+            "missed": 161,
+            "error": 486,
+            "corrected": 49,
+            "harmed": 355,
+            "iou": 0.7493553378029912,
+            "both_improved": false
+          },
+          "four": {
+            "cells": 2776,
+            "water": 1614,
+            "predicted": 1740,
+            "false_water": 197,
+            "missed": 71,
+            "error": 268,
+            "corrected": 36,
+            "harmed": 124,
+            "iou": 0.8520154610712314,
+            "both_improved": false
+          },
+          "waterways": {
+            "cells": 2776,
+            "water": 1614,
+            "predicted": 1778,
+            "false_water": 325,
+            "missed": 161,
+            "error": 486,
+            "corrected": 49,
+            "harmed": 355,
+            "iou": 0.7493553378029912,
+            "both_improved": false
+          }
+        },
+        "1986-04-22": {
+          "common": {
+            "cells": 3024,
+            "water": 473,
+            "predicted": 464,
+            "false_water": 93,
+            "missed": 102,
+            "error": 195,
+            "corrected": 0,
+            "harmed": 0,
+            "iou": 0.6554770318021201
+          },
+          "single": null,
+          "four": null,
+          "waterways": null
+        },
+        "1986-05-08": {
+          "single": {
+            "cells": 3024,
+            "water": 3,
+            "predicted": 1319,
+            "false_water": 1319,
+            "missed": 3,
+            "error": 1322,
+            "corrected": 0,
+            "harmed": 1319,
+            "iou": 0.0
+          },
+          "four": {
+            "cells": 3024,
+            "water": 3,
+            "predicted": 985,
+            "false_water": 985,
+            "missed": 3,
+            "error": 988,
+            "corrected": 0,
+            "harmed": 985,
+            "iou": 0.0
+          },
+          "waterways": {
+            "cells": 3024,
+            "water": 3,
+            "predicted": 1319,
+            "false_water": 1319,
+            "missed": 3,
+            "error": 1322,
+            "corrected": 0,
+            "harmed": 1319,
+            "iou": 0.0
+          }
+        },
+        "1986-05-24": {
+          "single": {
+            "cells": 3024,
+            "water": 0,
+            "predicted": 1319,
+            "false_water": 1319,
+            "missed": 0,
+            "error": 1319,
+            "corrected": 0,
+            "harmed": 1319,
+            "iou": 0.0
+          },
+          "four": {
+            "cells": 3024,
+            "water": 0,
+            "predicted": 985,
+            "false_water": 985,
+            "missed": 0,
+            "error": 985,
+            "corrected": 0,
+            "harmed": 985,
+            "iou": 0.0
+          },
+          "waterways": {
+            "cells": 3024,
+            "water": 0,
+            "predicted": 1319,
+            "false_water": 1319,
+            "missed": 0,
+            "error": 1319,
+            "corrected": 0,
+            "harmed": 1319,
+            "iou": 0.0
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "single": {
+      "promising": false,
+      "failures": [
+        [
+          "majority_faces",
+          "1986-04-06",
+          "missing gain in one or both halves"
+        ],
+        [
+          "majority_faces",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "majority_diagonal",
+          "1986-04-06",
+          "missing gain in one or both halves"
+        ],
+        [
+          "majority_diagonal",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "core_faces",
+          "1986-04-06",
+          "more errors"
+        ],
+        [
+          "core_faces",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "core_diagonal",
+          "1986-04-06",
+          "more errors"
+        ],
+        [
+          "core_diagonal",
+          "1986-04-22",
+          "infeasible"
+        ]
+      ]
+    },
+    "four": {
+      "promising": false,
+      "failures": [
+        [
+          "majority_faces",
+          "1986-04-06",
+          "missing gain in one or both halves"
+        ],
+        [
+          "majority_faces",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "majority_diagonal",
+          "1986-04-06",
+          "missing gain in one or both halves"
+        ],
+        [
+          "majority_diagonal",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "core_faces",
+          "1986-04-06",
+          "more errors"
+        ],
+        [
+          "core_faces",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "core_diagonal",
+          "1986-04-06",
+          "more errors"
+        ],
+        [
+          "core_diagonal",
+          "1986-04-22",
+          "infeasible"
+        ]
+      ]
+    },
+    "waterways": {
+      "promising": false,
+      "failures": [
+        [
+          "majority_faces",
+          "1986-04-06",
+          "missing gain in one or both halves"
+        ],
+        [
+          "majority_faces",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "majority_diagonal",
+          "1986-04-06",
+          "missing gain in one or both halves"
+        ],
+        [
+          "majority_diagonal",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "core_faces",
+          "1986-04-06",
+          "more errors"
+        ],
+        [
+          "core_faces",
+          "1986-04-22",
+          "infeasible"
+        ],
+        [
+          "core_diagonal",
+          "1986-04-06",
+          "more errors"
+        ],
+        [
+          "core_diagonal",
+          "1986-04-22",
+          "infeasible"
+        ]
+      ]
+    }
+  }
+}

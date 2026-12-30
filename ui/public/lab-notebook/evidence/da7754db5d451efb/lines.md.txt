@@ -1,0 +1,11 @@
+# Do modern USGS canal and ditch lines relieve the storage contradiction left by the single low point?
+
+The preceding display-line check had zero interior line support. Query public USGS NHD flowlines over the existing 3DEP box. Identify canal or ditch type 336 explicitly. As a separate generous sensitivity include mapped streams and artificial paths too. A line only identifies an ideal opportunity for drainage where it touches an interior terrain pixel. Preserve all surveyed ground, the previous principal low point, the same image filters, both spatial halves and the 21 March and 22 April volumes. No field, forecast or reserved data access.
+
+Compare the actual placement with four negative controls shifted by roughly 200 metres north, south, east and west on the same terrain. Do not wrap clipped boundaries. A difference using invented offsets cannot justify a model parameter.
+
+Count source features and interior intersections. Withhold missing line cases. Require physically feasible April targets, lower minimum stranded volume than the single low point, fewer 6 April majority errors than the common surface in both directions, no pooled 22 April or stricter-label regression, stable improvement with diagonal contact and a better primary result than the median of the shifted controls. Test late May against minimum retained footprints. Use the unchanged balance tolerance and verified source receipts. Do not infer historical ditch service or drainage rates.
+
+Follow the [registered partition test](plan.md) without fitting new coefficients or changing the net volume. Use [USGS feature types](https://www.usgs.gov/ngp-standards-and-specifications/cartographic-specifications-hydrography) and [NHD large-scale flowlines](https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6). Keep unmodified source geometry on the guest. Stop on truncated or ambiguous responses.
+
+The first request stopped on an explicit 1,000-feature transfer limit. No spatial tests used that incomplete response. For recovery keep the same box, fields of interest, classes and criteria. Request the complete list of object IDs, query bounded nonoverlapping ranges of these IDs, check for missing, extra and duplicate IDs, and stop on any unresolved truncation or ambiguity.
