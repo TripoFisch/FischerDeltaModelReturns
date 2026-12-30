@@ -80,3 +80,33 @@ def test_read_only_sites_use_feet_and_skip_disconnected_channels():
     assert (point.left, point.right) == (0, 1)
     assert point.weight == pytest.approx(.5)
     np.testing.assert_array_equal(point.values, [2., 2.])
+
+
+@pytest.mark.parametrize("last", [None, -1, 0, 1, 24])
+def test_weather_support_requires_a_sample_after_issue(last):
+    """The last measurement can lag issue, making an expired forecast look current."""
+    from fdmr_adapters import noaa_weather as nw
+    from fdmr_runner import delta
+
+    now = 8 * 86400
+    cfg = dict(stations=[dict(nws="site")], forecast=dict(office="MTR", x=116, y=114))
+
+    def values(src, station, key, start, end, present=False):
+        if src == nw.NWS_FORECAST:
+            if key != "air_temperature" or last is None:
+                return []
+            return [SimpleNamespace(t=now + i * 900, value=10. + i / 4) for i in range(-6, last + 1)]
+        value = {"air_pressure": 1013., "wind_speed": 2., "cloud_cover": .5,
+                 "dew_point": 10., "air_temperature": 16.}[key]
+        return [SimpleNamespace(t=t, value=value) for t in range(0, now - 3600 + 1, 900)]
+
+    support = {}
+    wx, how = delta.weather(SimpleNamespace(values=values), cfg, 0, 961, now, True, support=support)
+    valid = last is not None and last > 0
+    assert support["air_temperature"]["forecast"] is valid
+    assert not support["air_pressure"]["forecast"]
+    assert (how["air_temperature"].startswith("forecast")) is valid
+    data = dict(start=0, issue=now, weather=wx, weather_support=support)
+    assert (oq.weekly_weather(data, np.asarray) is None) is valid
+    if not valid:
+        assert wx["air_temperature"] == [16.] * 961

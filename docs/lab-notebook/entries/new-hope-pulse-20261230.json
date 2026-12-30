@@ -1,0 +1,61 @@
+{
+  "id": "new-hope-pulse-20261230",
+  "title": "Can the model admit water where the 1986 levee failed?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Putting a breach at the nearest modeled bank changed three-day storage by nearly 25 million cubic metres relative to the eastern edge. Neither position reaches the documented failure.",
+  "question": "Can we represent the documented side of the breach on the present grid without inventing a permanent opening?",
+  "method": [
+    "Compare conditional single-face and adjacent opening experiments with a closed boundary on the modern terrain."
+  ],
+  "measured": [
+    "Check storage, wetted area and net transfer through the boundary at actual gauge times."
+  ],
+  "limitations": [
+    "The assumed 99.9 m face is grid resolution. The historical width, timing and railway barrier sequence remain unknown. The BEN gauge gives a forcing scenario, not a measurement at the breach.",
+    "The original coordinate convention is preserved for this run. The separate raster check confirms the same cell and side for both choices after correction."
+  ],
+  "results": [
+    "The first 71 hours from midnight on February 20, 1986 contained 65 valid BEN readings. We stopped before a seven-hour gap. After the gauge datum correction the imposed levels ranged from 3.091 to 4.670 metres. The closest modeled bank stayed dry at its intact 7.289 m crest.",
+    "Opening one computational face to its local floor at the nearest existing bank stored 68.86 million cubic metres after those 71 hours. It wetted all 3,024 cells. The eastern terrain edge stored 43.94 million and wetted 2,896. Delaying that opening by 12 hours reduced storage to 28.04 million and wetted 2,611.",
+    "Water remained nonnegative and the largest relative imbalance was below one part in a trillion. This short interval did not coincide with a usable satellite observation. Later images cannot select a breach width or start time for this test."
+  ],
+  "reproduction": [
+    "From the repository root run boundary.py with the historical BEN hourly CSV and an output path. Check its hash and the terrain hash in results.json. The related event evidence and ground projection records identify the source series and corrected face distances."
+  ],
+  "physics": "The stage was prescribed at one interface. Changing the opening location changes the elevation and the route available to water. There was no source of pumping or rainfall in this isolated block.",
+  "prediction": "The calculation tests numerical sensitivity. No observation establishes the historical volume in these first 71 hours.",
+  "decision": "Reject automatic relocation to a nearby bank. Represent the missing ground and the time-dependent failure before using this event for hydraulic validation.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject automatic relocation to a nearby bank. Represent the missing ground and the time-dependent failure before using this event for hydraulic validation."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/new_hope_pulse_20261230/new-hope-pulse.md"
+    },
+    {
+      "label": "Closed and conditional opening simulations",
+      "path": "tools/validation/new_hope_pulse_20261230/boundary.py"
+    },
+    {
+      "label": "Hourly storage, transfer and wet area",
+      "path": "tools/validation/new_hope_pulse_20261230/results.json"
+    },
+    {
+      "label": "Check of boundary choices using source coordinates",
+      "path": "tools/validation/ground_projection_20261230/recheck.json"
+    }
+  ]
+}

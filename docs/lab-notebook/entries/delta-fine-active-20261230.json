@@ -1,0 +1,68 @@
+{
+  "id": "delta-fine-active-20261230",
+  "title": "Which part of a floodplain cell belongs in its storage curve?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Limiting the terrain to connected low ground helped during the retreat. It lost a little shoreline agreement at the March peak. Using the raw survey moved almost a million cubic metres of storage.",
+  "question": "Does the active portion of terrain below the modeled bank limit improve the shoreline compared with a full field?",
+  "method": [
+    "Compare locally low ground, ground joined to the seed, and unshifted surveyed elevations. Keep the water definitions and time split fixed."
+  ],
+  "measured": [
+    "Evaluate the two water masks, endpoint overlap, storage shifts and coverage of the measured cells."
+  ],
+  "limitations": [
+    "The coarser terrain does not exactly reproduce the original land mask. Neither terrain epoch establishes the actual bed during 1986."
+  ],
+  "results": [
+    "On the held-out April 6 image, local low ground missed 97 of 2,755 majority-water labels and connected ground missed 99, compared with 105 on the flat bed. For the stricter water definition the counts were 124, 126 and 223 respectively.",
+    "Connected terrain reduced total majority errors from 497 to 473, but wet area intersection divided by union fell from 0.9612 to 0.9588 on March 21. In 202 cells no eligible connected pixels remained, so those cells kept the flat bed.",
+    "Using the eight surveyed slices without restoring the mean gave 94 majority errors and 122 strict errors on April 6. It passed both image checks. At complete inundation the changed bed would reduce total storage by 929,674 cubic metres and shift 1,462,848 cubic metres in absolute local differences."
+  ],
+  "reproduction": [
+    "Follow the delta-fine-storage instructions, then pass the same private terrain directory to active.py. Compare active.json with the flat cases in scores.json."
+  ],
+  "physics": "The modeled elevation averages only connected land. The survey measures the full footprint including high ground. Treating those elevations as interchangeable alters storage even at a fixed high water level.",
+  "prediction": "The classified area depends on which part of the cell is used. These are spatial and temporal reconstructions, with a known image on either side of April 6.",
+  "decision": "Leave the active solver on its current storage geometry. Test surveyed fractions separately as an observation model that cannot change the flow solution.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Leave the active solver on its current storage geometry. Test surveyed fractions separately as an observation model that cannot change the flow solution."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_wet_fraction_20261230/delta-fine-active.md"
+    },
+    {
+      "label": "Ground selection and active-volume test",
+      "path": "tools/validation/delta_wet_fraction_20261230/active.py"
+    },
+    {
+      "label": "Sensitivity, coverage and storage changes",
+      "path": "tools/validation/delta_wet_fraction_20261230/active.json"
+    },
+    {
+      "label": "Flat and unfiltered controls",
+      "path": "tools/validation/delta_wet_fraction_20261230/scores.json"
+    },
+    {
+      "label": "Conservative inversion tests",
+      "path": "tools/validation/delta_wet_fraction_20261230/storage.py"
+    },
+    {
+      "label": "Paired image evaluation",
+      "path": "tools/validation/delta_wet_fraction_20261230/evaluate.py"
+    }
+  ]
+}

@@ -239,10 +239,13 @@ def weather(store: Store, tcfg: dict, t0: int, n: int, now: int, use_forecast: b
             fv = store.values(nw.NWS_FORECAST, f"{fc['office']}/{fc['x']},{fc['y']}", p, t0, t0 + (n + 1) * STEP)
             if fv:
                 g, last = extend(g, on_grid([(v.t, v.value) for v in fv], t0, STEP, n), i_now, n, BLEND, floor=None)
-        if last is not None:
+        # extend() measures support from the last observation, which can be
+        # hours behind issue. Do not repeat stale gap-fill as a future day.
+        if last is not None and last > i_cut:
             g = repeat_last_day(g, last, 96)
             how[p] = f"forecast to {dss.label(t0 + last * STEP)[0]}, then its last day again"
         else:
+            last = None
             day = [v for v in g[max(0, i_now - 99) : i_now + 1] if v is not None]
             g = g[: i_now + 1] + [sum(day) / len(day)] * (n - i_now - 1)
             how[p] = "held at its 25 h mean"

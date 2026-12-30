@@ -1,0 +1,5 @@
+# Where should each ground point be drawn?
+
+The ground raster and bank routines use a local conversion from longitude to metres. The grid-to-viewer routine uses a constant for 38 degrees north. Reconstruct the exact grid from the regional specifications and cell creation script before deciding if any viewer or validation location must change. Do not infer accuracy from agreement with a precomputed viewer. All three Delta ground blocks, synthetic latitudes and the existing non-ground pool path are in scope.
+
+Compare the cell centres, bank midpoints, storage ordering and maximum horizontal error against the original elevation pixel layout. If the source is known to within 1% of a cell, require the repaired location within that tolerance. Use explicit raster steps if necessary. Preserve ordinary gridded pools and their assumptions. Do not update the active hydraulic network or change any flux or bed value. Verify old geometry compatibility. Repeat affected New Hope image and boundary checks separately. Do not silently replace any previous result.

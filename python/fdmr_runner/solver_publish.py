@@ -39,6 +39,8 @@ def geometry(base, region_dir, grid, solver, rivers, ground):
     """Resolve transport.reach.layout indices to the IDs and coordinates the viewer uses."""
     net = grid.net
     layout = reach.layout(net)
+    from fdmr_plugins.flooded.ground import raster_longitude_m
+
     original_nodes = {n["id"]: n for n in base["nodes"]}
     original_channels = {e["id"]: (e, line) for e, line in zip(base["elements"], base["lines"], strict=True)}
     original_pools = {p["id"].lower(): p for p in base.get("pools", [])}
@@ -86,7 +88,8 @@ def geometry(base, region_dir, grid, solver, rivers, ground):
         cells = np.flatnonzero(np.isfinite(block.bed))
         if len(cells) != basin.cells:
             raise ValueError(f"{name}: solver cells differ from mapped ground")
-        points = [block.where(int(cell)) for cell in cells]
+        longitude_m = raster_longitude_m(region_dir, name, block)
+        points = [block.where(int(cell), longitude_m=longitude_m) for cell in cells]
         for cell, (lon, lat) in zip(cells, points):
             pools.append({"id": f"{name}:{cell}", "lon": lon, "lat": lat, "points": [[lon, lat]], "nodes": [],
                           "area_m2": block.dx ** 2, "bottom_m": block.bed[cell], "floodplain_cell": True})

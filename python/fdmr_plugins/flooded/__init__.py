@@ -65,10 +65,14 @@ class Block:
         return (self.nx, self.ny, self.dx, self.bed, self.manning, breaches, wind,
                 (self.kind, self.cover, self.vegetation))
 
-    def where(self, c: int) -> tuple:
-        """A cell's centre, (lon, lat)."""
+    def where(self, c: int, *, longitude_m: float = KX) -> tuple:
+        """Cell centre (lon, lat), using the same longitude scale as its source grid.
+
+        Ordinary pool grids use KX. Terrain grids use the source rectangle's
+        latitude, which can differ from the centre of an aggregated block.
+        """
         i, j = c % self.nx, c // self.nx
-        return (self.lon0 + (i + 0.5) * self.dx / KX, self.lat0 + (j + 0.5) * self.dx / KY)
+        return (self.lon0 + (i + 0.5) * self.dx / longitude_m, self.lat0 + (j + 0.5) * self.dx / KY)
 
 
 @dataclass

@@ -35,12 +35,32 @@ from pathlib import Path
 
 import numpy as np
 
-from . import KY, Block, Ground, area_from_seed, ground_block, metres_per_lon, river_cells
+from . import KX, KY, Block, Ground, area_from_seed, ground_block, metres_per_lon, river_cells
 
 
 def config(region_dir: Path) -> dict | None:
     p = Path(region_dir) / "ground.toml"
     return tomllib.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def raster_longitude_m(region_dir: Path, name: str, block: Block) -> float:
+    """Recover the scale used by ground_build.ground_grid for published terrain.
+
+    Aggregation discards partial rows and columns at the north and east.
+    The block's centre can therefore differ from the source box's centre.
+    Keep the original pool convention when there is no matching source.
+    """
+    for area in (config(region_dir) or {}).get("area", []):
+        if area["name"] != name or "box" not in area:
+            continue
+        west, south, east, north = area["box"]
+        scale = metres_per_lon((south + north) / 2)
+        # Guard against a rebuilt region description paired with an older grid.
+        if (abs(block.lon0 - west) * scale <= 1. and abs(block.lat0 - south) * KY <= block.dx
+                and abs((east - west) * scale - block.nx * block.dx) <= block.dx * 1.01
+                and abs((north - south) * KY - block.ny * block.dx) <= block.dx * 1.01):
+            return scale
+    return KX
 
 
 def network_channels(grid_prefix: str, tidefile: Path) -> list[dict]:

@@ -1,0 +1,70 @@
+{
+  "id": "delta-field-mud-grabs-20261230",
+  "title": "Did any laboratory sediment samples overlap the first Delta sediment replay?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "No published laboratory sediment result overlapped either November replay in the sources checked. Continuous optical readings are available, so we measured how well those optical conversions agree with older physical samples in separate experiments.",
+  "question": "Can we test the reconstructed suspended material directly against a laboratory sample, at matching place and time?",
+  "method": [
+    "Search the whole Delta from 37.65 to 38.65° N and 122.3 to 121.15° W. The two issue dates were November 2 and November 19, 2026. Request full days through November 16 and December 3 so partial days at the edges are included.",
+    "Query USGS discrete results by code 80154 and by analyte. Cross-check the Water Quality Portal over the whole interval. Check the latest matching analytes in California's main and augmented chemistry files. Use earlier periods as positive controls for empty responses."
+  ],
+  "measured": [
+    "Count actual suspended sediment concentration results in mg/L. Require eligible laboratory method, sample time and location away from model inputs for a direct check. Exclude estimated continuous concentrations, water cloudiness and total suspended solids."
+  ],
+  "results": [
+    "All four USGS queries and the combined portal query returned valid headings with zero records. The same USGS code returned 1,258 earlier records at 34 stations since January 2025. The latest was sampled on September 29, 2026. The portal control from February 1 through March 15, 2025 returned 195 rows.",
+    "Among suspended and sediment analytes, the main 2026 California chemistry file returned total suspended solids. The latest suspended sediment concentration sample in the augmented file was dated November 15, 2025.",
+    "Zero matches means no measured concentration error, no matching last-reading result and no head-to-head forecast comparison can be reported for these replays."
+  ],
+  "limitations": [
+    "This is an availability check on December 30, 2026. Samples can take months to reach a public archive. The portals share data. These results cannot establish whether a crew collected a sample or when a future release will include it.",
+    "The November simulations reconstructed a past period. They were not issued forecasts."
+  ],
+  "reproduction": [
+    "Use the archived public responses listed in sources.json. Run field.py as described in README.md and check the search section of screening.json. The original query URLs and response hashes are retained. The screening stops if the source vintage changes."
+  ],
+  "physics": "No physical comparison with the model was possible in the target windows.",
+  "prediction": "There are no eligible pairs on which to score a sediment prediction.",
+  "decision": "Keep November sediment results labeled as optical estimates, and revisit the same dates when more direct samples become public. No change to the solver or live gauges.",
+  "physics_verdict": "withheld",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered a laboratory sample audit in private scratch while checkpointing the previous studies, before opening any new observations."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Verified empty contemporary coverage with nonempty controls and opened separate historical measurement tests."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Sample matching protocol",
+      "path": "tools/validation/delta_ssc_field_20261230/plan.md"
+    },
+    {
+      "label": "Counts and California data vintages",
+      "path": "tools/validation/delta_ssc_field_20261230/screening.json"
+    },
+    {
+      "label": "Archive and matching checks",
+      "path": "tools/validation/delta_ssc_field_20261230/field.py"
+    },
+    {
+      "label": "Data sources and reproducibility",
+      "path": "tools/validation/delta_ssc_field_20261230/README.md"
+    },
+    {
+      "label": "Public request receipts",
+      "path": "tools/validation/delta_ssc_field_20261230/sources.json"
+    },
+    {
+      "label": "Regression tests",
+      "path": "tools/validation/delta_ssc_field_20261230/check_field.py"
+    }
+  ]
+}
