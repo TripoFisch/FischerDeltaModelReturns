@@ -1,0 +1,81 @@
+{
+  "id": "delta-flood-roadcrest-20261230",
+  "title": "Does a surveyed downstream road profile explain overflow onset better than a flat crest?",
+  "question": "Does natural cross-slope variation across the broad western crossing reproduce the flood widths, velocities and flow shares?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "A terrain-shaped crest improved some split estimates but degraded water level and failed to recover the observed overflow width.",
+  "method": [
+    "Compare a constant-width law against a terrain-weighted overflow path with a measured and an inferred loss coefficient, challenge with shifted profiles, and condition only on total discharge at prediction."
+  ],
+  "measured": [
+    "Measure branch flow, width and gauge error under full season exclusions. Check constant-slope and shared-head limits and reject if a nearby unrelated transect does equally well."
+  ],
+  "results": [
+    "Using the envelope of the downstream profiles with low terrain clipped at the tenth percentile reduced split error from 22.78 to 20.27 m³/s against the earlier rating. Gauge error rose from 7.44 to about 9.3 cm. Overflow width error was about 1,100 m.",
+    "The clipped section 175 m south missed by 21.68 m³/s and 11.4 cm. A control 175 m north missed by 23.42 m³/s and 8.3 cm. The effective flat-width rule missed by 23.50 m³/s and 8.4 cm.",
+    "Treating the lowest point of the downstream envelope as the opening produced only a narrow strip of modeled water. Its fitted flow law still missed width by about 1,606 m and speed by 4.16 m/s."
+  ],
+  "limitations": [
+    "The effective multipliers combine unresolved shape, stage reference, submergence and drag. The downstream band was derived from previous terrain work and is not a surveyed roadway.",
+    "Only seven paired measurements were available. Branch speeds are based on approach area, which need not coincide with the section where the crew measured speed."
+  ],
+  "physics": "Relative cross-slope relief can open different widths as head rises. A discharge coefficient can compensate for the wrong wetted area while leaving physically implausible velocities.",
+  "prediction": "Development diagnostic with observed hydraulic inputs. No forecast, independent production benchmark or competitor was scored.",
+  "decision": "Reject the terrain crest law. Require simultaneous width, hydraulic level and velocity support before interpreting a fitted multiplier as a physical loss.",
+  "physics_verdict": "limited",
+  "decision_verdict": "reject",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Use the offline steps in tools/validation/delta_flood_transects_20261230/README.md. The replay requires the previously checked Woodland field, terrain and map caches. Eight numerical reports were reproduced byte for byte."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered after finding a 2,220 m flat surface at the station but just 60 m of it 175 m south. The downstream location came from earlier terrain checks, not flood error optimization."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and repeated the offline checks. All eight result files reproduced. No operational configuration or issued forecast changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_transects_20261230/roadcrest.md"
+    },
+    {
+      "label": "Methods and reproduction",
+      "path": "tools/validation/delta_flood_transects_20261230/README.md"
+    },
+    {
+      "label": "Field records and direction audit",
+      "path": "tools/validation/delta_flood_transects_20261230/evidence.py"
+    },
+    {
+      "label": "Wider terrain comparison",
+      "path": "tools/validation/delta_flood_transects_20261230/wide.py"
+    },
+    {
+      "label": "Shared energy tests",
+      "path": "tools/validation/delta_flood_transects_20261230/kinetic.py"
+    },
+    {
+      "label": "Terrain-weighted overflow",
+      "path": "tools/validation/delta_flood_transects_20261230/gradient.py"
+    },
+    {
+      "label": "Flow, width and velocity errors",
+      "path": "tools/validation/delta_flood_transects_20261230/gradient.json"
+    },
+    {
+      "label": "Offline replay and checks",
+      "path": "tools/validation/delta_flood_transects_20261230/verify.py"
+    },
+    {
+      "label": "Verification receipt",
+      "path": "tools/validation/delta_flood_transects_20261230/verified.json"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "delta-island-passage-20261230",
+  "title": "Does a different route deliver the rising pulse in the measured direction?",
+  "question": "Does a different route deliver the rising pulse in the measured direction?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The simulated Vernalis pulse revealed a direction problem on the rise that a lower overall error concealed.",
+  "method": [
+    "Compare the direction and volume of flow during rising and receding portions of the original simulated pulse, keeping the same observation times."
+  ],
+  "measured": [
+    "Compare paired discharge, direction, tidal timing and centered stage on the seven open development replays."
+  ],
+  "limitations": [
+    "These groups follow the original simulated marker, not a measured plume. All comparisons retain the same observed timestamps. Station clock and flow rating uncertainty remain separate questions.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Do not change transport. Check the timing of pressure and momentum supplied by connecting reaches before routing heat or salt through this fork."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_transient_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "08-19.json",
+      "path": "tools/validation/delta_turner_transient_20261230/08-19.json"
+    },
+    {
+      "label": "09-03.json",
+      "path": "tools/validation/delta_turner_transient_20261230/09-03.json"
+    },
+    {
+      "label": "09-18.json",
+      "path": "tools/validation/delta_turner_transient_20261230/09-18.json"
+    },
+    {
+      "label": "10-03.json",
+      "path": "tools/validation/delta_turner_transient_20261230/10-03.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_turner_transient_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_turner_transient_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_turner_transient_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_transient_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_turner_transient_20261230/checks.py"
+    },
+    {
+      "label": "run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "table.txt",
+      "path": "tools/validation/delta_turner_transient_20261230/table.txt"
+    },
+    {
+      "label": "test_transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/test_transient.py"
+    },
+    {
+      "label": "transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Do not change transport. Check the timing of pressure and momentum supplied by connecting reaches before routing heat or salt through this fork.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "For the October 18 start the original flow disagreed in sign 145 times in 278 rising intervals. Its gross passage was 186% of the measured total.",
+    "With matched volume the rise still disagreed 146 times with 176% gross passage. During the 237 falling or steady intervals there were eight disagreements and 112% gross passage.",
+    "No alternative met both the 90% direction and 80 to 120% gross passage requirements for both portions."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the five-minute hydraulic response using the seven verified development histories."
+  ]
+}

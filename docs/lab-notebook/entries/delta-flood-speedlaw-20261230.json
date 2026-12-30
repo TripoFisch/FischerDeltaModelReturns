@@ -1,0 +1,77 @@
+{
+  "id": "delta-flood-speedlaw-20261230",
+  "title": "Can subcritical motion explain the branch split without invoking a free crest?",
+  "question": "Do measured-speed and depth-based alternatives to the broad-crest control improve water levels and branch flow in unseen seasons?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Treating the two branches differently helped some measures. No depth law passed the tests across every omitted season.",
+  "method": [
+    "At the same fitted smooth and rectangular beds, integrate the first, three-halves and five-thirds powers of submerged depth separately per arm. Fix each multiplier by the other-year median flow ratio. Score all arm combinations."
+  ],
+  "measured": [
+    "Report depth, width, split, station error, water conservation, aligned, quality and omitted-year sensitivity. Reject isolated gains."
+  ],
+  "results": [
+    "With smooth beds and a constant local speed on each path, stage error was 7.03 cm and split error 13.89 m³/s. The original two-path law missed by 7.44 cm and 22.78 m³/s. The stronger smooth-strip control missed by 11.13 cm and 11.64 m³/s.",
+    "A wide-channel resistance law in the main channel and constant Froude scaling for overflow reduced the smooth control errors to 9.51 cm and 11.55 m³/s. This small mean gain did not persist in every held season.",
+    "Across two geometries and nine exponent combinations each, no variant improved both measures without an adverse result in a season or on higher-rated visits."
+  ],
+  "limitations": [
+    "All coefficients come from ratios fitted on other years at the same site. Only four water years contained paired visits, and some folds contained just one test survey.",
+    "The same training geometry underlies multiple alternatives. A lower average after testing many variants does not establish a repeatable gain."
+  ],
+  "physics": "A depth exponent encodes how velocity changes as the section fills. The observations permit different branch responses, but the limited evidence does not select one portable law.",
+  "prediction": "Development diagnostic with observed hydraulic inputs. No forecast, independent production benchmark or competitor was scored.",
+  "decision": "Keep the comparison in the notebook. Do not change the solver or calibrate a local exponent to this group.",
+  "physics_verdict": "limited",
+  "decision_verdict": "reject",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Use the offline steps in tools/validation/delta_flood_transects_20261230/README.md. The replay requires the previously checked Woodland field, terrain and map caches. Eight numerical reports were reproduced byte for byte."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered after observing subcritical mean velocities and failed free-overflow and recovered-energy trials. The alternate exponents had not been evaluated on these reconstructed beds."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and repeated the offline checks. All eight result files reproduced. No operational configuration or issued forecast changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_transects_20261230/speedlaw.md"
+    },
+    {
+      "label": "Methods and reproduction",
+      "path": "tools/validation/delta_flood_transects_20261230/README.md"
+    },
+    {
+      "label": "Field records and direction audit",
+      "path": "tools/validation/delta_flood_transects_20261230/evidence.py"
+    },
+    {
+      "label": "Shared energy tests",
+      "path": "tools/validation/delta_flood_transects_20261230/kinetic.py"
+    },
+    {
+      "label": "Alternative depth laws",
+      "path": "tools/validation/delta_flood_transects_20261230/speeds.py"
+    },
+    {
+      "label": "Seasonal results and rejection tests",
+      "path": "tools/validation/delta_flood_transects_20261230/powers.json"
+    },
+    {
+      "label": "Offline replay and checks",
+      "path": "tools/validation/delta_flood_transects_20261230/verify.py"
+    },
+    {
+      "label": "Verification receipt",
+      "path": "tools/validation/delta_flood_transects_20261230/verified.json"
+    }
+  ]
+}

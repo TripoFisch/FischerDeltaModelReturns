@@ -1,0 +1,73 @@
+{
+  "id": "delta-flood-transects-20261230",
+  "title": "Can a wider terrain section recover the missing flood width?",
+  "question": "Do transects spanning both apparent banks close the width deficit and resolve a controlling ridge?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Seven-kilometre cuts captured high ground on both sides of Woodland. Counting every low patch also counted water beyond those high banks.",
+  "method": [
+    "Sample at least six kilometres across the gauge, earlier downstream contact and repeated upstream and downstream offsets, reversing location and testing oblique sections. Test lateral containment and cross-grid agreement separately."
+  ],
+  "measured": [
+    "Report sides and scale of closure, measured-area width error, edges and hydro-flattened support, including older visits and later aligned pairs."
+  ],
+  "results": [
+    "On the gauge line, the western terrain maximum was about 2.52 km west and the eastern maximum 1.38 km east. About 2,220 m of the sampled line rounded to the known 3.89 m flattened elevation. Just 175 m south, only 60 m did.",
+    "At supplied area, the ten earlier widths missed by 1,981 m on the raw wider raster and 747 m after the provisional channel cut. Three wider profiles still had a wet edge with the cut. The 2.8 km crop missed by 247 m but had six wet edges.",
+    "At three later offset-aligned pairs the wider cut missed by 618 m. The same cut at the downstream contact missed by 309 m but reached an edge on all three. The nominal wide cut reached no edge in these three cases."
+  ],
+  "limitations": [
+    "Area was supplied from the survey. Some water at the edge can be isolated from the gauge. The older seven unlocated visits use a gauge-position scenario.",
+    "The wider grid and fine crop may share underlying observations. At 175 m south their mean absolute height difference over the overlap was about 44 cm."
+  ],
+  "physics": "Widening the sample can include depressions outside the actual crossing. A seemingly smaller width error in a narrow window can be an artifact of clipping.",
+  "prediction": "Development diagnostic with observed hydraulic inputs. No forecast, independent production benchmark or competitor was scored.",
+  "decision": "Do not use a wider unbounded fill. Test whether the highest shoulders actually isolate a plausible floodway.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Use the offline steps in tools/validation/delta_flood_transects_20261230/README.md. The replay requires the previously checked Woodland field, terrain and map caches. Eight numerical reports were reproduced byte for byte."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before cutting wider profiles or inferring edges. Earlier 1,310 m western widths were truncated."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and repeated the offline checks. All eight result files reproduced. No operational configuration or issued forecast changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_transects_20261230/transects.md"
+    },
+    {
+      "label": "Methods and reproduction",
+      "path": "tools/validation/delta_flood_transects_20261230/README.md"
+    },
+    {
+      "label": "Field records and direction audit",
+      "path": "tools/validation/delta_flood_transects_20261230/evidence.py"
+    },
+    {
+      "label": "Wider terrain comparison",
+      "path": "tools/validation/delta_flood_transects_20261230/wide.py"
+    },
+    {
+      "label": "Wide section errors",
+      "path": "tools/validation/delta_flood_transects_20261230/profiles.json"
+    },
+    {
+      "label": "Offline replay and checks",
+      "path": "tools/validation/delta_flood_transects_20261230/verify.py"
+    },
+    {
+      "label": "Verification receipt",
+      "path": "tools/validation/delta_flood_transects_20261230/verified.json"
+    }
+  ]
+}

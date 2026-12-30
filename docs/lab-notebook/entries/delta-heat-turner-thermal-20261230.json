@@ -1,0 +1,75 @@
+{
+  "id": "delta-heat-turner-thermal-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Does the Turner flow disagreement coincide with larger temperature errors?",
+  "question": "How much of the October water temperature error coincides with the rising pulse and discordant currents?",
+  "summary": "Most Turner water temperature error reflected differences lasting a day or longer. Quarters with opposing flow signs did not consistently have larger short-term temperature errors.",
+  "method": [
+    "Compare unaltered solver and prior station estimates to paired thermometers. Separate each consecutive 25-hour block's mean error from shorter fluctuations. Require 75 valid quarters. Within a block compare signs only when at least eight readings fell into each class."
+  ],
+  "measured": [
+    "Use seven approved starts, Turner current and the existing temperature controls. October 18 had 1,328 Turner pairs at quarter hours. The rising comparison had 275. Old River lacked October temperature support."
+  ],
+  "results": [
+    "The 25-hour mean term accounted for 95.79 to 99.54 percent of eligible Turner squared error across starts. It contributed 99.54 percent in the October 18 period. Only one of five comparable rising blocks had larger short-term error when currents opposed.",
+    "On the rise, direct solver RMS error was 1.230°C, compared with 0.322°C for the prior station estimate. Even substituting later measured changes in Vernalis temperature increased solver error to 1.249°C. That last test cannot be used for prediction."
+  ],
+  "limitations": [
+    "The model selects pulse times. The residual comparison does not show that current errors are harmless or identify a cause of the slow error. Measurements in the same tide are correlated."
+  ],
+  "reproduction": [
+    "Run review_gauge.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "Wrong-way transport could cause transient thermal errors. A persistent background difference can instead dominate the absolute temperature error.",
+  "prediction": "The evidence does not support expecting a local current correction alone to eliminate the background temperature error.",
+  "decision": "Keep the separate temperature and hydraulic diagnoses. Prioritize the thermal state entering this reach while checking the mouth geometry.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "The slower temperature difference dominated every period. No thermal setting changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_turner_gauge_20261230/thermal.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_heat_branches_20261230/rivers.json",
+      "label": "Earlier channel and station temperature errors"
+    },
+    {
+      "label": "Temperature decomposition and conditional comparisons",
+      "path": "tools/validation/delta_turner_gauge_20261230/thermal.py"
+    },
+    {
+      "label": "Matched thermal controls",
+      "path": "tools/validation/delta_turner_gauge_20261230/thermal.json"
+    },
+    {
+      "label": "Slow error fractions by period",
+      "path": "tools/validation/delta_turner_gauge_20261230/summary.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_turner_gauge_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_turner_gauge_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_turner_gauge_20261230/review_gauge.py"
+    }
+  ]
+}

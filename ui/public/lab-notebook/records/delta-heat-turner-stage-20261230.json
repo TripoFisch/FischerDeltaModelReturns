@@ -1,0 +1,79 @@
+{
+  "id": "delta-heat-turner-stage-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Is the direction error local to Turner Cut?",
+  "question": "Do nearby stages and currents disagree at the same times, particularly during the October rise?",
+  "summary": "The rising-pulse direction problem was much larger at Turner Cut than at nearby flow gauges. The apparent water-level difference with Rough and Ready Island required a separate clock check.",
+  "method": [
+    "Compare simultaneous stage anomalies, one-hour changes and flow directions. Remove each paired start's mean before comparing levels at two stations. Use the Turner flow clock for the neighboring gauges."
+  ],
+  "measured": [
+    "The modeled October pulse grew on 278 quarters with Turner flow readings and declined or held on 237. Neighboring gauges had 275 to 278 current readings during the rise, except Rough and Ready Island, where only level was available."
+  ],
+  "results": [
+    "During the rise there were 145 wrong directions at Turner, three at Holland Cut, 35 at Old River at Highway 4, 28 at Bacon Island and 37 at Middle River. Excluding small flows left 127 disagreements at Turner out of 248.",
+    "Only eight of 278 one-hour Turner stage changes had the wrong sign. The nominal Turner minus Rough and Ready Island level contrast varied by 19.19 cm measured versus 2.08 cm modeled in standard deviation. A separate timing test subsequently showed most of the apparent contrast could arise from clock alignment."
+  ],
+  "limitations": [
+    "Rough and Ready Island is a separate location, not a gauge at the mouth of Turner Cut. The vertical datums and the timing of the level series have not been independently established."
+  ],
+  "reproduction": [
+    "Run review_gauge.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "A tide arriving late along an entire branch should leave evidence at neighboring stations. Two levels on different vertical datums cannot directly establish a slope.",
+  "prediction": "These records indicate a localized flow discrepancy and a need for timing checks before interpreting measured gradients.",
+  "decision": "Do not impose the apparent stage contrast as a hydraulic head. Follow the conditional clock check and investigate the channel connections independently.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Direction errors concentrated at Turner during the rise. The large apparent stage difference was flagged for timing investigation."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_turner_gauge_20261230/neighbours.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "label": "Earlier gauge archive and clock checks"
+    },
+    {
+      "label": "Paired nearby stages and flow",
+      "path": "tools/validation/delta_turner_gauge_20261230/levels.py"
+    },
+    {
+      "label": "Matched field results",
+      "path": "tools/validation/delta_turner_gauge_20261230/neighbours.json"
+    },
+    {
+      "label": "Sensitivity to the apparent Turner stage offset",
+      "path": "tools/validation/delta_turner_gauge_20261230/contrast.json"
+    },
+    {
+      "label": "Recomputed station support",
+      "path": "tools/validation/delta_turner_gauge_20261230/summary.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_turner_gauge_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_turner_gauge_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_turner_gauge_20261230/review_gauge.py"
+    }
+  ]
+}

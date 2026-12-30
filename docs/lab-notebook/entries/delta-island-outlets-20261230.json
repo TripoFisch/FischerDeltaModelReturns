@@ -1,0 +1,116 @@
+{
+  "id": "delta-island-outlets-20261230",
+  "title": "Do the two ends of the Turner Cut fork feel different pressures?",
+  "question": "Do the two ends of the Turner Cut fork feel different pressures?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Separating the two outlets made the branches run in opposite directions much more often without improving the total flow at the gauge.",
+  "method": [
+    "Move only the western connection to a separate point on the main stem and calculate the response of both routes together."
+  ],
+  "measured": [
+    "Compare paired discharge, direction, tidal timing and centered stage on the seven open development replays."
+  ],
+  "limitations": [
+    "The proposed western connection misses the mapped endpoint by about 202 metres. Opposing currents are simulated and lack branch measurements.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject this outlet placement. Seek independent head differences and an actual channel connection before revising the network."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_transient_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "08-19.json",
+      "path": "tools/validation/delta_turner_transient_20261230/08-19.json"
+    },
+    {
+      "label": "09-03.json",
+      "path": "tools/validation/delta_turner_transient_20261230/09-03.json"
+    },
+    {
+      "label": "09-18.json",
+      "path": "tools/validation/delta_turner_transient_20261230/09-18.json"
+    },
+    {
+      "label": "10-03.json",
+      "path": "tools/validation/delta_turner_transient_20261230/10-03.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_turner_transient_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_turner_transient_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_turner_transient_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_transient_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_turner_transient_20261230/checks.py"
+    },
+    {
+      "label": "run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "table.txt",
+      "path": "tools/validation/delta_turner_transient_20261230/table.txt"
+    },
+    {
+      "label": "test_transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/test_transient.py"
+    },
+    {
+      "label": "transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Reject this outlet placement. Seek independent head differences and an actual channel connection before revising the network.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The moving section with one outlet had 32 opposing five-minute steps. A second outlet with equal background level gave 273, and the full modeled difference in water level gave 3,723.",
+    "Turner flow root mean square error increased from 41.73 to 41.74 to 42.63 cubic metres per second. With separate levels, rising gross passage was 184% of the observed value."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the five-minute hydraulic response using the seven verified development histories."
+  ]
+}

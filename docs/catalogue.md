@@ -3835,6 +3835,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_flood_tracer_20261230/adaptive.md`](../tools/validation/delta_flood_tracer_20261230/adaptive.md)
 - [`tools/validation/delta_flood_tracer_20261230/protocol.md`](../tools/validation/delta_flood_tracer_20261230/protocol.md)
 
+## Validation archive / delta_flood_transects_20261230
+
+- [`tools/validation/delta_flood_transects_20261230/README.md`](../tools/validation/delta_flood_transects_20261230/README.md)
+- [`tools/validation/delta_flood_transects_20261230/areatransfer.md`](../tools/validation/delta_flood_transects_20261230/areatransfer.md)
+- [`tools/validation/delta_flood_transects_20261230/axis.md`](../tools/validation/delta_flood_transects_20261230/axis.md)
+- [`tools/validation/delta_flood_transects_20261230/critical.md`](../tools/validation/delta_flood_transects_20261230/critical.md)
+- [`tools/validation/delta_flood_transects_20261230/energyroute.md`](../tools/validation/delta_flood_transects_20261230/energyroute.md)
+- [`tools/validation/delta_flood_transects_20261230/leveebanks.md`](../tools/validation/delta_flood_transects_20261230/leveebanks.md)
+- [`tools/validation/delta_flood_transects_20261230/roadcrest.md`](../tools/validation/delta_flood_transects_20261230/roadcrest.md)
+- [`tools/validation/delta_flood_transects_20261230/speedlaw.md`](../tools/validation/delta_flood_transects_20261230/speedlaw.md)
+- [`tools/validation/delta_flood_transects_20261230/transects.md`](../tools/validation/delta_flood_transects_20261230/transects.md)
+
 ## Validation archive / delta_flood_visits_20261230
 
 - [`tools/validation/delta_flood_visits_20261230/README.md`](../tools/validation/delta_flood_visits_20261230/README.md)
@@ -4022,6 +4034,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_holland_paths_20261230/README.md`](../tools/validation/delta_holland_paths_20261230/README.md)
 - [`tools/validation/delta_holland_paths_20261230/plan.md`](../tools/validation/delta_holland_paths_20261230/plan.md)
+
+## Validation archive / delta_holland_supply_20261230
+
+- [`tools/validation/delta_holland_supply_20261230/README.md`](../tools/validation/delta_holland_supply_20261230/README.md)
+- [`tools/validation/delta_holland_supply_20261230/cycle-plan.md`](../tools/validation/delta_holland_supply_20261230/cycle-plan.md)
+- [`tools/validation/delta_holland_supply_20261230/plan.md`](../tools/validation/delta_holland_supply_20261230/plan.md)
 
 ## Validation archive / delta_inundation_view_20261230
 
@@ -4216,10 +4234,25 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_turner_fork_20261230/README.md`](../tools/validation/delta_turner_fork_20261230/README.md)
 - [`tools/validation/delta_turner_fork_20261230/plan.md`](../tools/validation/delta_turner_fork_20261230/plan.md)
 
+## Validation archive / delta_turner_gauge_20261230
+
+- [`tools/validation/delta_turner_gauge_20261230/README.md`](../tools/validation/delta_turner_gauge_20261230/README.md)
+- [`tools/validation/delta_turner_gauge_20261230/clock.md`](../tools/validation/delta_turner_gauge_20261230/clock.md)
+- [`tools/validation/delta_turner_gauge_20261230/contrast.md`](../tools/validation/delta_turner_gauge_20261230/contrast.md)
+- [`tools/validation/delta_turner_gauge_20261230/neighbours.md`](../tools/validation/delta_turner_gauge_20261230/neighbours.md)
+- [`tools/validation/delta_turner_gauge_20261230/offset.md`](../tools/validation/delta_turner_gauge_20261230/offset.md)
+- [`tools/validation/delta_turner_gauge_20261230/rating.md`](../tools/validation/delta_turner_gauge_20261230/rating.md)
+- [`tools/validation/delta_turner_gauge_20261230/thermal.md`](../tools/validation/delta_turner_gauge_20261230/thermal.md)
+
 ## Validation archive / delta_turner_maps_20261230
 
 - [`tools/validation/delta_turner_maps_20261230/README.md`](../tools/validation/delta_turner_maps_20261230/README.md)
 - [`tools/validation/delta_turner_maps_20261230/plan.md`](../tools/validation/delta_turner_maps_20261230/plan.md)
+
+## Validation archive / delta_turner_transient_20261230
+
+- [`tools/validation/delta_turner_transient_20261230/README.md`](../tools/validation/delta_turner_transient_20261230/README.md)
+- [`tools/validation/delta_turner_transient_20261230/protocol.md`](../tools/validation/delta_turner_transient_20261230/protocol.md)
 
 ## Validation archive / delta_water_tags_20261230
 

@@ -1,0 +1,117 @@
+{
+  "id": "delta-island-depth-20261230",
+  "title": "Does a changing water depth over the surveyed bed fix the timing at Turner Cut?",
+  "question": "Does a changing water depth over the surveyed bed fix the timing at Turner Cut?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Keeping the original water volume as depth changed reduced Turner flow error on all seven starts. It left the timing problem largely intact.",
+  "method": [
+    "Compare surveyed sections at one level, moving areas and a volume-matched version at each level."
+  ],
+  "measured": [
+    "Compare paired discharge, direction, tidal timing and centered stage on the seven open development replays."
+  ],
+  "limitations": [
+    "The three sections on each leg have fixed waterline widths. Depth uses simulated stage, and preserving volume is a constraint on the trial geometry, not evidence of the actual wetted shape.",
+    "This diagnostic uses reconstructed inputs. It does not measure forecast performance."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain volume matching for further experiments only. A smaller flow error at all seven starts is not enough when the water goes the wrong way."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_turner_transient_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "08-19.json",
+      "path": "tools/validation/delta_turner_transient_20261230/08-19.json"
+    },
+    {
+      "label": "09-03.json",
+      "path": "tools/validation/delta_turner_transient_20261230/09-03.json"
+    },
+    {
+      "label": "09-18.json",
+      "path": "tools/validation/delta_turner_transient_20261230/09-18.json"
+    },
+    {
+      "label": "10-03.json",
+      "path": "tools/validation/delta_turner_transient_20261230/10-03.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_turner_transient_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_turner_transient_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_turner_transient_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_turner_transient_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_turner_transient_20261230/checks.py"
+    },
+    {
+      "label": "run.py",
+      "path": "tools/validation/delta_turner_transient_20261230/run.py"
+    },
+    {
+      "label": "table.txt",
+      "path": "tools/validation/delta_turner_transient_20261230/table.txt"
+    },
+    {
+      "label": "test_transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/test_transient.py"
+    },
+    {
+      "label": "transient.py",
+      "path": "tools/validation/delta_turner_transient_20261230/transient.py"
+    },
+    {
+      "label": "tools/validation/delta_turner_fork_20261230/paths.json",
+      "path": "tools/validation/delta_turner_fork_20261230/paths.json"
+    },
+    {
+      "label": "tools/validation/delta_turner_maps_20261230/flow.json",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "tools/validation/delta_heat_returns_20261230/direction.json",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Retain volume matching for further experiments only. A smaller flow error at all seven starts is not enough when the water goes the wrong way.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Fixed and moving sections gave flow root mean square errors of 41.87 and 41.73 cubic metres per second. The moving sections held between 96.28% and 103.99% of the original water volume.",
+    "Matching volume at each step lowered flow root mean square error from 43.33 to 40.92, down 5.55%. Mean absolute error fell from 32.55 to 30.67 cubic metres per second. The largest increase in pooled error across supported sites and measures was 0.354%.",
+    "Timing error still reached a median 85.22 minutes. On the rising pulse 146 of 278 readings had the wrong direction."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the five-minute hydraulic response using the seven verified development histories."
+  ]
+}

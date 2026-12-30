@@ -1,0 +1,3 @@
+# Which way do the surveyed currents cross the floodway?
+
+Use the checked 2015 through 2023 USGS channel and field data and their original mapped stream-line cache only. Identify explicit current bearings and signed components if reported. Treat location direction and equipment naming as independent of velocity. Compare intersecting mapped stream and artificial pathways nearest the gauge and previously identified western surface-water strip. Report geometry orientation or mapped digitizing direction separately from observed current. No new source request, extension into protected dates, or default change.
