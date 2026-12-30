@@ -1,0 +1,20 @@
+{
+  "id": "bay-marsh-residual-water-20261230",
+  "question": "Are the 974 unsupported pool positions persistently flooded, intermittent or dry in the previously examined Sentinel scenes?",
+  "method": [
+    "Use only the exact earlier eight Sentinel scene crops and published point archives identified in the marsh projection study. Confirm local hash, reference grid, pixel centres, no-data, shadows, cloudy pixels, and class meanings first. Preserve original source geometries and the two approved additions. Resolve parcel-level differences for the 332 and 642 positions, the supported points and unaffected control areas in the same source where covered.",
+    "Compare an all-clear-date consensus, a spatial neighbourhood rule that survives a one-pixel shift and a same-season recurrence rule as descriptive alternatives. Separate places with inadequate support, apparent permanent water, seasonality and repeated land evidence. Inspect mixed-pixel and boundary sensitivity. Report both directions of error, date pairs, distance to current water and cloud exclusions. Do not assign an unobserved stage from a satellite label.",
+    "Use the original years separately, never present them as independent unseen evidence. If the existing scenes cannot provide new validation, identify repeatable physical targets for future testing only. No map expansion, seed edits, model tuning, or retrieval of additional imagery in this study."
+  ],
+  "measured": [
+    "Counts and support of missed and supported positions per date, zone and distance, two-year repeatability and mixed-pixel sensitivity."
+  ],
+  "limitations": [
+    "The original images have been used before, and seasonal differences in a few images cannot determine inundation hydraulics."
+  ],
+  "reproduction": [
+    "Use the earlier local imagery receipts in read-only mode. Repeat all results with no remote calls and separate scratch outputs."
+  ],
+  "registered_at": "2026-12-30T18:26:00.854126+00:00",
+  "baseline": "fc892a5c287082867846a1dd9bdf3b7edfaad669"
+}
