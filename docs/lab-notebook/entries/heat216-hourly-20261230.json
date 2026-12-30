@@ -1,0 +1,107 @@
+{
+  "id": "heat216-hourly-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can hourly temperature and salt pairs recover the missing tidal comparisons?",
+  "summary": "Hourly matching recovered 80 blocks with appreciable salt variation. Mallard Island supplied 78, leaving the broader question unresolved.",
+  "question": "Do the measured and modeled contributions of heat to salt-related density contrast agree when we sample at the hourly cadence of the older conductance data?",
+  "method": [
+    "The first quarter-based comparison found that many records had only about one value per hour. At hourly spacing a 25-hour tide can still be sampled repeatedly without reconstructing artificial quarter hours."
+  ],
+  "measured": [
+    "Compare simultaneous readings on exact hours from the same seven starts. Use disjoint 25-hour blocks with at least 20 matched hours and no run of more than two missing hours."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Of 5,848 simultaneous hours, 213 blocks met the coverage rule. With the upper and lower tenths, 80 had at least 0.5 psu contrast on seven starts. Only 57 had both endpoints in the 2–35 psu range. Those 57 all came from Mallard Island.",
+    "Across all 80 blocks the measured temperature effect exceeded 10% in two cases, with both surviving opposite 0.1°C offsets. No contrast reversed. Within the narrower 57 it averaged 1.19% and none exceeded 10%. The sign could change in 35 under the offset check.",
+    "Using observed salt endpoints, the earlier point temperatures yielded 0.06464 kg/m³ error over 80 blocks against 0.05486 at common measured temperature and 0.05377 for holding. In the narrower 57 the point method gave 0.04002 against 0.04338 and 0.04119 respectively. Using fifths reversed this smaller advantage, giving 0.04156 against 0.03875 and 0.03706."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The configured thermometer and conductance positions differ by 4,122 feet on Rio Vista channel 430. The observed station code matches. Sensor positions and historical definitions need independent verification.",
+    "Observed conductance determines the evaluated pairs. These are conditional temperature results and cannot establish salt forecast performance."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_density.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Apparent sensitivity depends on how the ends of a tidal excursion are chosen. Conductance and temperature are paired at a gauge, without proving identical sensor depths.",
+  "prediction": "Only two cases outside Mallard Island met the wider criterion and both were at Rio Vista. The support and robustness screens failed.",
+  "decision": "Keep the original density diagnostic. Check thermal ranges separately where the salt signal is too weak.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:50:51.231948+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the original density diagnostic. Check thermal ranges separately where the salt signal is too weak. Recorded at 2026-12-30T15:55:33.831365+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/hourly.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Quarter-hour diagnostic protocol",
+      "path": "tools/validation/heat216_optics_20261230/density.md"
+    },
+    {
+      "label": "Density calculation",
+      "path": "python/fdmr_plugins/stratification.py"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/hourly.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/hourly.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/hourly-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_density.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/density.py",
+      "label": "Shared instrument filters and rank comparison"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

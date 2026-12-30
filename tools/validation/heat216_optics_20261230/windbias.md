@@ -1,0 +1,11 @@
+# Could an unknown thermometer offset erase the relative-wind advantage?
+
+Registered 2026-12-30T16:11:02.666836+00:00.
+
+For fixed temperature forecasts, how large would observation offsets need to be to reverse the apparent improvement from the relative direction of water and wind?
+
+Subtraction of squared errors cancels the quadratic term in a shared observation error. The resulting paired advantage is linear in any hypothetical temperature offset. Independent bounded offsets for each gauge, shorter periods of fouling, or measurement-by-measurement quantization can have different leverage. This sensitivity concerns evaluation only and does not address assimilation of inaccurate inputs.
+
+Freeze the earlier [relative wind](slip.md) predictions. Reconstruct all 50,345 accepted readings without shifting clocks or model values. Compare the slip prediction against unchanged wind, the perpendicular approximation, the reversed current and holding. Include raw channel and earlier adjusted station estimates separately. Confirm their original average station RMSE before any sensitivity. For this calculation alone score mean squared errors, first averaging within site, equally within launch and then equally over launches. Preserve the earlier RMSE scores and decision independently. For a common bounded error on each group of readings, maximize the competitor advantage over all possible offset signs by grouping the signed prediction difference before taking its absolute value. Consider one persistent offset per gauge, one per gauge per launch, one per successive 25 hours after each launch at each gauge, then an adversarial independent offset per reading. Report the smallest offset magnitude allowing a tie for all cases, the lower advantage bound for ±0.05°C and ±0.10°C, each date omission and each gauge omission. Require positive paired advantages against all alternatives after every omission and with any persistent ±0.10°C station error and any ±0.05°C 25-hour error for both channel and station before describing robustness. This test cannot rescue the earlier failed criteria. Neither stress magnitude is a measured accuracy specification, and the formula does not model source contamination. No sampling or instrument corrections.
+
+See [shared controls and decision criteria](design.md).

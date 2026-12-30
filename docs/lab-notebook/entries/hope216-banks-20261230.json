@@ -1,0 +1,76 @@
+{
+  "id": "hope216-banks-20261230",
+  "title": "Will the New Hope bank algorithm work on a flowing bypass?",
+  "question": "At measured Woodland stage, can a connected fringe follow 20 observed shorelines without flooding unconnected ground?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The same bank calculation helps overall at Woodland but loses in the most recent winter.",
+  "method": [
+    "Use only the 20 eligible Landsat 8 and 9 scenes in the open three-winter Woodland register, each with an approved station-height bracket. Keep the 3.0 by 1.98 km window and clear masks fixed. Use the stated CDEC zero converted to NAVD88, conditional on an unchanged gauge reference. Repeat at plus and minus 12 cm, the rounded sum of the converted site accuracy and transformation uncertainty. Test one offset estimated on the other two winters from the median observed-area elevation minus gauge level, with no target winter in that calculation.",
+    "Use 10 m median ground and the mapped levee mask. Four-face support from the Tule Canal line is primary. Compare static USGS water polygons, the station-connected canal pixels alone, all low land below stage, connected paths from water polygons and the broader canal set, and one extra barrier pixel. Average nine 10 m subpixels to each image footprint and use a strict majority. Never infer an opening through an existing mapped levee.",
+    "Carry dry and flood limits, cross-check connected wet cells, perform active-area storage and inverse-volume closure checks. This time stage is observed, so extra connected storage cannot be treated as known exchange. Repeat against matched spectral water and a two-pixel cloud buffer."
+  ],
+  "measured": [
+    "Report commission, omission, total and balanced errors and water overlap by date, season, method and stage bracket. Compare with all-label support. Require improvement over both static polygons and unrestricted pooling for each winter, both optical constructions and the uncertainty bracket, with no increased errors on the broadest observed wet view before reporting a robust transfer. A stage-conditioned result cannot be called forecast skill."
+  ],
+  "limitations": [
+    "Woodland is a flowing floodway, not an isolated levee failure. Its terrain has nearly flat water surfaces replacing the river bed. A threshold failure is evidence about missing ground or flow heterogeneity. It may not diagnose the same mechanism at New Hope.",
+    "The stable parts of the window are repeatedly sampled. Pixel counts are not independent events. A learned offset can partly mask errors in the assumed topography."
+  ],
+  "physics": "The bank method conserved its declared volume and respected barriers. Static polygons had higher mean balanced accuracy, 0.689 versus 0.659. Lower overall error alone would conceal a loss.",
+  "prediction": "These are retrospective map errors conditioned on gauge readings. No independent storage volume or future flow was supplied.",
+  "decision": "Keep the solver in research. Reject an automatic transfer of the Woodland surface.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "With measured stage, connected placement missed 24,479 of 130,247 clear pixels, or 18.79%. Static mapped water missed 21.60% and unrestricted low ground missed 23.56%.",
+    "Connected error was 15.18%, 13.18% and 21.88% by winter. In 2023 the static map missed 19.78%. Across dates the connected estimate falsely wetted 17,162 pixels and missed 7,317 wet pixels.",
+    "The alternate optical test gave 18.74% and its buffered version 18.34%. Moving the gauge by 12 cm or changing the mapped entry did not secure the required win. The learned offset reduced aggregate errors to 12.39% but lacks a stable physical reference."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_margin_20261230/verify216.py STUDY_CACHE EARLIER_ROOT with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T15:51:48.886215+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T16:21:14.933261+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_margin_20261230/banks.md"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/banks216.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/transfer.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/geometry216.py",
+      "label": "Independent levees, water and canal masks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

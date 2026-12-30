@@ -1,0 +1,60 @@
+{
+  "VERTCON": "3.0",
+  "agency": "USBR/USGS",
+  "cdec_distance_m": 4.0032839809053264,
+  "conditional_usgs_accuracy_m": 0.07924800000000001,
+  "conditional_usgs_m": -0.445008,
+  "consistent": true,
+  "county_distance_m": 25.287869921925708,
+  "county_sha256": "377c120eb227fd543699333c7f86541d34f8ef04cd5ca078cec45e77b9138164",
+  "forward": {
+    "cdec": {
+      "converted_m": -0.47,
+      "input_m": -1.039368,
+      "sha256": "a87d4a888e3640eb9685b3f14e259ac8fedc5baec4501cbc0b553bc452903340",
+      "sigma_m": 0.037,
+      "url": "https://geodesy.noaa.gov/api/ncat/llh?lat=38.67768100&lon=-121.64412700&inDatum=NAD83%282011%29&outDatum=NAD83%282011%29&orthoHt=-1.039368&inVertDatum=NGVD29&outVertDatum=NAVD88"
+    },
+    "round_high": {
+      "converted_m": -0.469,
+      "input_m": -1.037844,
+      "sha256": "b4ba94675f442b6731887fa0293a10fc19bc07740951b1279b09ac499f6882a6",
+      "sigma_m": 0.037,
+      "url": "https://geodesy.noaa.gov/api/ncat/llh?lat=38.67765721&lon=-121.64409243&inDatum=NAD83%282011%29&outDatum=NAD83%282011%29&orthoHt=-1.037844&inVertDatum=NGVD29&outVertDatum=NAVD88"
+    },
+    "round_low": {
+      "converted_m": -0.472,
+      "input_m": -1.0408920000000002,
+      "sha256": "27920b16d4a338b1c77b602928c81f9ab8d253b388d3f3c36f65db3414573948",
+      "sigma_m": 0.037,
+      "url": "https://geodesy.noaa.gov/api/ncat/llh?lat=38.67765721&lon=-121.64409243&inDatum=NAD83%282011%29&outDatum=NAD83%282011%29&orthoHt=-1.040892&inVertDatum=NGVD29&outVertDatum=NAVD88"
+    },
+    "survey_foot": {
+      "converted_m": -0.47,
+      "input_m": -1.0393700787401574,
+      "sha256": "73642ecece784c8680ec082cd657dab5738b872d947a37eabc20a10ddde3a3bc",
+      "sigma_m": 0.037,
+      "url": "https://geodesy.noaa.gov/api/ncat/llh?lat=38.67765721&lon=-121.64409243&inDatum=NAD83%282011%29&outDatum=NAD83%282011%29&orthoHt=-1.039370&inVertDatum=NGVD29&outVertDatum=NAVD88"
+    },
+    "usgs": {
+      "converted_m": -0.47,
+      "input_m": -1.039368,
+      "sha256": "f7cb3e613bba259ed365c0de469b7a5f0ba96b6636e96035c61e91323cea7f3e",
+      "sigma_m": 0.037,
+      "url": "https://geodesy.noaa.gov/api/ncat/llh?lat=38.67765721&lon=-121.64409243&inDatum=NAD83%282011%29&outDatum=NAD83%282011%29&orthoHt=-1.039368&inVertDatum=NGVD29&outVertDatum=NAVD88"
+    }
+  },
+  "historical_zero_verified": false,
+  "inverse": {
+    "sha256": "03edb79eb396c6c566ec5f5e3c09b21e383beda72ea56e89992ce9d0e2e700d3",
+    "url": "https://geodesy.noaa.gov/api/ncat/llh?lat=38.67765721&lon=-121.64409243&inDatum=NAD83%282011%29&outDatum=NAD83%282011%29&orthoHt=-0.470000&inVertDatum=NAVD88&outVertDatum=NGVD29"
+  },
+  "reference_ft": -3.41,
+  "residual_m": -0.02499199999999996,
+  "reverse_error_m": 0.000368000000000146,
+  "source": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=YBY",
+  "static_page_sha256": "9d9f430da4c9ad0d54f2f32951f5500b5af2853570a872120bd458a8bd03fe9f",
+  "unit_m": 0.3048,
+  "usgs_sha256": "9f3d33750fc979bd6a32f76fd6481a0ddc107f1e2fdeb0e5885759ecf19706ca",
+  "vertical": "NGVD29"
+}

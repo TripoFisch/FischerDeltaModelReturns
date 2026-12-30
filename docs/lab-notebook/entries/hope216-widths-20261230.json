@@ -1,0 +1,76 @@
+{
+  "id": "hope216-widths-20261230",
+  "title": "Can measured cross-sections put back the missing low channel?",
+  "question": "Does a measured stage-width relation reconstruct partial floodway activation across the exceptionally level Woodland survey?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Measured channel widths constrain the active flow but cannot by themselves place the static flood margin.",
+  "method": [
+    "Read the existing USGS field sections paired to the fourteen available visits in the same periods. Preserve parallel measurements and avoid summing repeated sweeps. Screen section names, offsets, direction, total discharge and units as in the earlier sections study. Group broad composite sections and single channels explicitly. If component locations or widths are ambiguous, present a sensitivity envelope, never an asserted summed extent.",
+    "Withhold each winter in turn. Interpolate a nondecreasing width from the other winters using field gauge height and, independently, total discharge. Use a monotone least-squares curve with constant end widths. Mark water only inside the mapped levee compartment that connects to the Tule Canal. First use nearest mapped canal distance to rank the inundated strips, distributing W metres per cross-river row. Then rank by actual connected elevation with distance only breaking ties. Repeat using surveyed wet polygon distance. No geographical flow calibration, ungauged holes, ground carving or fitted target-stage change.",
+    "Compare actual wet width and area on the held field visits, with a separate quality sensitivity. Compare the previous 20 images to the unchanged bank candidate and static polygons. The independent image and the tested winter are both excluded from fitting. As a check on transfer uncertainty report pre-existing local geographic ambiguity."
+  ],
+  "measured": [
+    "Require lower total classification errors than the bank and polygon controls in all three winters on both QA and reflectance. Require a gain on high-flow dates above 100 cubic metres per second as well as low flows. Compare widths and saturation limits before attributing the change to any physical cross-section."
+  ],
+  "limitations": [
+    "A width measured at one bridge does not directly give flooded field width elsewhere. Measured sections omit standing water. A terrain-tie allocation is a map diagnostic, not a new conveyance or reservoir volume.",
+    "The summed cross-sectional area and width envelopes describe measured components. They are not a surveyed contour or proof of independent branches."
+  ],
+  "physics": "The reachable mapped row spans 1,460 to 1,810 metres. A bridge transect can measure conveyance while omitting impounded fields and slower side paths.",
+  "prediction": "Other winters supplied the section curves. Only the 2023 field and image scores use earlier training years exclusively.",
+  "decision": "Reject a transfer based on sweeping the same effective width across the whole reach.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The 14 field visits contain 20 separate channel components. Six visits have two components. Width is bracketed by the largest component and the sum of widths. Their offsets can differ.",
+    "Across withheld winters, lower-width error was about 127 m from stage and 108 m from discharge. Summed-area error was about 177 and 217 square metres respectively. Excluding poorly rated visits changes the width comparison substantially.",
+    "One height-based allocation reduced pooled pixel error from 18.79% to 17.60%, but raised high-flow error from 8.55% to 22.19%. None of the 48 tested combinations passed all controls."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_margin_20261230/verify216.py STUDY_CACHE EARLIER_ROOT with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T15:53:32.913775+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T16:21:14.933261+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_margin_20261230/widths.md"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/widths216.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/widths.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/banks216.py",
+      "label": "Original spatial controls"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

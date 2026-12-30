@@ -1,0 +1,118 @@
+{
+  "id": "heat216-redistribution-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does distributing a fixed solar budget across bends beat a uniform water surface?",
+  "summary": "Holding the daily solar budget fixed did not fix the inland error. Most of the apparent point improvement from shading and reflection came from changing total energy.",
+  "question": "Can a model preserve the integrated shortwave forcing for each day while resolving higher midday absorption and contrasts in channel exposure?",
+  "method": [
+    "Simply subtracting losses cooled the western gauges but increased errors inland. Incoming irradiance is estimated from clouds, not measured over each reach. If its net daily level already includes some average reflection and bank shelter, subtracting those terms again shifts the total. Fixing the total separately identifies differences in timing and exposure. This sensitivity does not estimate local irradiance."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Redistribution conserved the reference network total to a relative difference below 5e-16 on every modeled day. The local RMS change in absorbed power was 8.28–21.58 W/m² across the runs despite the same total.",
+    "With the network total fixed, channel RMSE rose from 0.81555°C to 0.81899°C. Station RMSE fell slightly from 0.54180°C to 0.54118°C. No launch improved on the direct channel aggregate. Keeping both the daily total and each channel total fixed gave 0.81655°C and 0.54066°C respectively.",
+    "Allowing the full two losses to change the budget shifted average absorbed power by −7.87 to +0.21 W/m². The point error fell to 0.52498°C, but channel error rose to 0.82941°C. The western channel error fell by 0.01791°C and inland error rose by 0.05596°C. Holding the temperature gave 0.84688°C overall."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The fixed-total controls can imply higher local illumination. They test sensitivity to allocation alone. The cloud split and 2 m obstructing height remain scenarios."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_optics.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "This comparison isolates timing and exposure while allowing the implicit gross illumination to vary. The point estimate appears more sensitive to the overall heat level than to the mapped pattern. It cannot distinguish a cloud bias from a bank or optical effect.",
+  "prediction": "The registered redistribution did not beat either comparison at both temperature levels. It missed the shared forecast criteria, including event error and the later channel estimate.",
+  "decision": "Reject this spatial solar adjustment. Measure incoming radiation and temperature in a second season before attributing the point-only sensitivity to a physical cause.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:04:20.182727+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject this spatial solar adjustment. Measure incoming radiation and temperature in a second season before attributing the point-only sensitivity to a physical cause. Recorded at 2026-12-30T16:12:40.170162+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/redistribution.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Source geometry receipt",
+      "path": "tools/validation/delta_turner_maps_20261230/map.json"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/batch.py",
+      "label": "Direct heat replay and exact restored control"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/redistribution.py",
+      "label": "Tested physical alternatives"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/measure_optics.py",
+      "label": "Identical measurements and earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/redistribution-levels.json",
+      "label": "Matched stations, source receipts and heat ledgers"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/redistribution-changes.json",
+      "label": "Daily temperature changes and timing"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/redistribution-checks.json",
+      "label": "Decisions under the registered criteria"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_optics.py",
+      "label": "Recompute safeguards from public evidence"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/shadow.py",
+      "label": "Wetted strip and bearing geometry"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/reflection.py",
+      "label": "Solar direction and absorption"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

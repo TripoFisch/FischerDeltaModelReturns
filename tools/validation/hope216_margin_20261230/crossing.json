@@ -1,0 +1,133 @@
+{
+  "accepted": false,
+  "chosen": "I- 5",
+  "flight": "ade2c79a118e9add22b7f1323164d37a063ea848484e614d0e998ef8e7458005",
+  "folds": {
+    "3719": {
+      "controls": {
+        "flat": 0.0950000000000002,
+        "free": 0.05301717869446154,
+        "two_reaches": 0.0600000000000005
+      },
+      "median_north_m": 7.82,
+      "median_south_m": 7.297499999999999,
+      "sections": {
+        "250": {
+          "-300": {
+            "columns": 8,
+            "north_minus_south_m": 0.02812500000000062
+          },
+          "0": {
+            "columns": 9,
+            "north_minus_south_m": 0.052499999999999325
+          },
+          "300": {
+            "columns": 5,
+            "north_minus_south_m": 0.4875000000000007
+          }
+        },
+        "500": {
+          "-300": {
+            "columns": 8,
+            "north_minus_south_m": 0.04125000000000023
+          },
+          "0": {
+            "columns": 9,
+            "north_minus_south_m": 0.10749999999999993
+          },
+          "300": {
+            "columns": 5,
+            "north_minus_south_m": 0.5
+          }
+        }
+      },
+      "transferred": {
+        "bias_m": 0.05749999999999922,
+        "median_abs_m": 0.08249999999999957,
+        "n": 50,
+        "p90_abs_m": 0.47049999999999975
+      }
+    },
+    "3720": {
+      "controls": {
+        "flat": 0.05500000000000016,
+        "free": 0.09699874907052086,
+        "two_reaches": 0.047499999999999876
+      },
+      "median_north_m": 7.42,
+      "median_south_m": 7.26,
+      "sections": {
+        "250": {
+          "-300": {
+            "columns": 3,
+            "north_minus_south_m": 0.08250000000000046
+          },
+          "0": {
+            "columns": 4,
+            "north_minus_south_m": 0.02187500000000009
+          },
+          "300": {
+            "columns": 1,
+            "north_minus_south_m": 0.5449999999999999
+          }
+        },
+        "500": {
+          "-300": {
+            "columns": 3,
+            "north_minus_south_m": 0.10874999999999968
+          },
+          "0": {
+            "columns": 4,
+            "north_minus_south_m": 0.0875000000000008
+          },
+          "300": {
+            "columns": 1,
+            "north_minus_south_m": 0.5250000000000004
+          }
+        }
+      },
+      "transferred": {
+        "bias_m": -0.04625000000000057,
+        "median_abs_m": 0.06749999999999945,
+        "n": 110,
+        "p90_abs_m": 0.5
+      }
+    }
+  },
+  "layers": {
+    "2": {
+      "name": "Primary Roads",
+      "rows": 8,
+      "sha256": "a829042eef58942fa375f36e89d5e98681b12124b1824ddb2184d3d89687512a",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/2/query?geometry=-121.664%2C38.667%2C-121.625%2C38.688&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=32610&returnGeometry=true&outFields=%2A&f=json"
+    },
+    "6": {
+      "name": "Secondary Roads 72_1k scale",
+      "rows": 0,
+      "sha256": "c8160a8cb8b005d329a318b4ed5d9b3b3b0c37095699800b860d603232139188",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/6/query?geometry=-121.664%2C38.667%2C-121.625%2C38.688&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=32610&returnGeometry=true&outFields=%2A&f=json"
+    }
+  },
+  "service": {
+    "sha256": "cbd5ee73cf6572483c357283c12344fb9a06ef45de399241ce92e4c2b3a54f5c",
+    "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer?f=json"
+  },
+  "sites": {
+    "I- 5": {
+      "east_west": true,
+      "sections": 30,
+      "station_offset_m": -477.5233477232978
+    },
+    "State Hwy 16": {
+      "east_west": false,
+      "sections": 0,
+      "station_offset_m": null
+    },
+    "State Rte 16": {
+      "east_west": true,
+      "sections": 30,
+      "station_offset_m": -477.5233477232978
+    }
+  },
+  "terrain": "6b7754cad53ddc2f716e106e222162c7bfa1a847281c8e399ddfceb6bf5e9122"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "hope216-registration-20261230",
+  "title": "Can the flood stage be anchored without fitting the shoreline?",
+  "question": "What does the official site metadata mean by elevation at this particular gauge, and can historical zero height be tied to NAVD88?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "A named vertical reference on a site page is insufficient for reconstructing a historical station zero.",
+  "method": [
+    "Use public USGS monitoring-location definitions or a station-specific instrument description. Read static definitions and historical gauge descriptions only. Do not open recent water summaries or use any withheld year. Parse units, whether a gage datum is specified, survey method, station relocation, year and heights.",
+    "If a named gage datum for the test period cannot be verified, mark the absolute comparison conditional. Keep measured station-relative heights. Test a constant station-to-ground offset using other winters only, clearly labeled as a learned reference and not as an observed datum. Never fit to any held-out target winter. Record formal spatial and vertical uncertainty where stated."
+  ],
+  "measured": [
+    "A claim of verified datum needs explicit location, vertical units, reference height, named datum and date support. An ambiguous station altitude alone does not qualify. Check whether paired field readings carry a specific datum or only station relative heights."
+  ],
+  "limitations": [
+    "Do not treat a change of vertical datum as subsidence. No protected information or new forecast issue.",
+    "The failed requests do not prove the absence of a historical station record."
+  ],
+  "physics": "The fitted offsets vary far more than the difference between two published reference interpretations. They absorb other processes.",
+  "prediction": "The winter excluded from each fit supplied only the test labels. Two folds use later winters and cannot represent issued forecasts.",
+  "decision": "Retain the conditional comparison and reject a learned datum correction.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The monitor reports altitude minus 1.46 with accuracy 0.26 and NAVD88. The field records have no vertical datum. Seven historical or legacy metadata probes gave six HTTP 403 responses and one 404.",
+    "A conditional conversion assuming feet produces minus 0.445 m. A separate state reference test gave minus 0.470 m. A learned single offset using the two other winters ranged from minus 1.293 to minus 0.822 m."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_margin_20261230/verify216.py STUDY_CACHE EARLIER_ROOT with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T15:45:15.967083+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T16:21:14.933261+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_margin_20261230/registration.md"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/banks216.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/transfer.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/datum216.py",
+      "label": "Historical metadata attempts"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/hydro216.py",
+      "label": "Field references"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

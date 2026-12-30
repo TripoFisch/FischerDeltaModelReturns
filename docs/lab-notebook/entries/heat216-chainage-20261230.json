@@ -1,0 +1,106 @@
+{
+  "id": "heat216-chainage-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Which location on each modeled channel matches the station?",
+  "summary": "At Rio Vista, the conductance and sediment locations are much closer to the archived map coordinate than the registered temperature location. Neither placement is confirmed.",
+  "question": "At the six temperature sites, are the locations used for conductivity, temperature and sediment consistent with the mapped instruments and with each other?",
+  "method": [
+    "A station identifier can survive relocation or be assigned different distances by different studies. In a long tidal reach those interpretations can differ even when the modeled channel is correct."
+  ],
+  "measured": [
+    "Compare distances along the designated channel, map gaps and alternative arc-length conventions. Use the earlier Turner coordinate and two CDEC anchor coordinates already in the repository."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The Rio Vista channel positions differ by 4,122 hydraulic feet, or 1,256 m. On the mapped line their separation is 1,374 m when scaled by the model length. The CDEC point projects to 8,907 hydraulic feet. Its distance from the configured EC and sediment position is 382 m and from the thermometer position 1,323 m.",
+    "Interpreting distances as unscaled meters along the line gives 545 m and 954 m gaps, still favoring the EC position. The CDEC point itself lies 342 m off the mapped centerline. Turner Cut shows a 121 m scaled separation between EC and temperature, shrinking to 92 m under the other convention.",
+    "At Mallard Island the registered positions coincide and the listed point lies 350 m from the line. The sensor coordinates available for this audit provide no independent anchor for Beldon Landing, Holland Cut or Old River at Highway 4. Their nominal EC and temperature distances differ by 0, 163 and 45 feet respectively."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "Station depth and placement at each historical issue are not verified. A station code alone does not resolve a physical location."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_chainage.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Survey length and model length differ. A bank-mounted instrument, historical relocation or different channel references could produce a mismatch. Even the nearest line need not pass through the gauge.",
+  "prediction": "This check compares mapped positions only. The earlier temperature benchmark used a volume mean and cannot change through relabeling.",
+  "decision": "Keep the station register unchanged. Compare all reported placements on the same simulated channel field, then seek independent historical metadata before resolving the discrepancy.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:56:29.171730+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the station register unchanged. Compare all reported placements on the same simulated channel field, then seek independent historical metadata before resolving the discrepancy. Recorded at 2026-12-30T15:59:56.787605+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/chainage.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Turner station and geometry receipt",
+      "path": "tools/validation/delta_turner_maps_20261230/map.json"
+    },
+    {
+      "label": "Published CDEC anchors",
+      "path": "regions/sf-bay-delta/overlays.toml"
+    },
+    {
+      "label": "Station and channel distances",
+      "path": "regions/sf-bay-delta/dsm2.toml"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/chainage.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/chainage.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/chainage-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_chainage.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}
