@@ -3711,6 +3711,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_heat_mud_20261230/plan.md`](../tools/validation/delta_heat_mud_20261230/plan.md)
 - [`tools/validation/delta_heat_mud_20261230/start.md`](../tools/validation/delta_heat_mud_20261230/start.md)
 
+## Validation archive / delta_heat_regions_20261230
+
+- [`tools/validation/delta_heat_regions_20261230/README.md`](../tools/validation/delta_heat_regions_20261230/README.md)
+- [`tools/validation/delta_heat_regions_20261230/plan.md`](../tools/validation/delta_heat_regions_20261230/plan.md)
+
 ## Validation archive / delta_heat_weather_20261230
 
 - [`tools/validation/delta_heat_weather_20261230/delta-weather-archive.md`](../tools/validation/delta_heat_weather_20261230/delta-weather-archive.md)
@@ -3720,10 +3725,24 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_holland_mud_20261230/README.md`](../tools/validation/delta_holland_mud_20261230/README.md)
 - [`tools/validation/delta_holland_mud_20261230/plan.md`](../tools/validation/delta_holland_mud_20261230/plan.md)
 
+## Validation archive / delta_holland_paths_20261230
+
+- [`tools/validation/delta_holland_paths_20261230/README.md`](../tools/validation/delta_holland_paths_20261230/README.md)
+- [`tools/validation/delta_holland_paths_20261230/plan.md`](../tools/validation/delta_holland_paths_20261230/plan.md)
+
 ## Validation archive / delta_inundation_view_20261230
 
 - [`tools/validation/delta_inundation_view_20261230/delta-inundation-view.md`](../tools/validation/delta_inundation_view_20261230/delta-inundation-view.md)
 - [`tools/validation/delta_inundation_view_20261230/replay.md`](../tools/validation/delta_inundation_view_20261230/replay.md)
+
+## Validation archive / delta_island_pump_20261230
+
+- [`tools/validation/delta_island_pump_20261230/README.md`](../tools/validation/delta_island_pump_20261230/README.md)
+- [`tools/validation/delta_island_pump_20261230/meters.md`](../tools/validation/delta_island_pump_20261230/meters.md)
+- [`tools/validation/delta_island_pump_20261230/plan.md`](../tools/validation/delta_island_pump_20261230/plan.md)
+- [`tools/validation/delta_island_pump_20261230/rain-quality.md`](../tools/validation/delta_island_pump_20261230/rain-quality.md)
+- [`tools/validation/delta_island_pump_20261230/rain.md`](../tools/validation/delta_island_pump_20261230/rain.md)
+- [`tools/validation/delta_island_pump_20261230/routing.md`](../tools/validation/delta_island_pump_20261230/routing.md)
 
 ## Validation archive / delta_light_20261230
 
@@ -3740,6 +3759,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_marine_air_20261230/join.md`](../tools/validation/delta_marine_air_20261230/join.md)
 - [`tools/validation/delta_marine_air_20261230/plan.md`](../tools/validation/delta_marine_air_20261230/plan.md)
 - [`tools/validation/delta_marine_air_20261230/source-note.md`](../tools/validation/delta_marine_air_20261230/source-note.md)
+
+## Validation archive / delta_mud_age_20261230
+
+- [`tools/validation/delta_mud_age_20261230/README.md`](../tools/validation/delta_mud_age_20261230/README.md)
+- [`tools/validation/delta_mud_age_20261230/delta-mud-age.md`](../tools/validation/delta_mud_age_20261230/delta-mud-age.md)
+- [`tools/validation/delta_mud_age_20261230/delta-mud-drag.md`](../tools/validation/delta_mud_age_20261230/delta-mud-drag.md)
+- [`tools/validation/delta_mud_age_20261230/delta-mud-flocs.md`](../tools/validation/delta_mud_age_20261230/delta-mud-flocs.md)
 
 ## Validation archive / delta_mud_clock_20261230
 

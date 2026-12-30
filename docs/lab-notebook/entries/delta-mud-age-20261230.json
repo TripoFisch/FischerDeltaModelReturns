@@ -1,0 +1,89 @@
+{
+  "id": "delta-mud-age-20261230",
+  "title": "Do older deposits resist the next tidal pulse?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Making older deposits harder to lift brought Holland Cut closer to the optical observations on all three starts. It worsened the shortage of simulated sediment at Turner Cut and increased the five-site root mean square error.",
+  "question": "Can a finite stock of cohesive deposits that strengthens while resting explain the excessive sediment swings without moving the error to other channels?",
+  "method": [
+    "Apply a two-layer erosion budget throughout the Delta after a shared warmup. Test three clocks for consolidation, an equal-strength control and the original model."
+  ],
+  "measured": [
+    "Compare exact quarter-hours at five optical stations, first and second weeks, Holland Cut tidal fluctuations and mass balance."
+  ],
+  "limitations": [
+    "The 17,745 pairs are turbidity readings converted to suspended sediment estimates. The three reused 2026 development replays allow retrospective comparisons only. Protected periods remain closed.",
+    "The bed starts fully fresh at issue in each treatment. The assumed increase in resistance is a sensitivity test."
+  ],
+  "results": [
+    "With a 12 h 25 min aging time, Holland Cut root mean square errors fell from 1.80, 3.77 and 3.12 to 1.23, 2.64 and 1.86 mg/L. Holding the latest optical estimate remained closer on every date.",
+    "Average absolute error across five stations fell from 3.502 to 3.467 mg/L. Root mean square error rose from 6.261 to 6.346. Both week-two scores worsened. Removing just each period's highest reading did not change that full-period loss.",
+    "The three aging clocks caused 9, 9 and 10 station-period losses above 1% among 14 supported comparisons. The equal-strength and no-transfer checks recovered the original scores."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "In the 12 h 25 min case, 20.6 to 23.3 million kg of older material returned to the water per replay. The model allows repeated deposition and erosion of the same sediment. The actual consolidation rates in these channels remain unknown.",
+  "prediction": "Reducing the repeated tidal pulse helped Holland Cut. At Turner Cut the model already predicted too little sediment. The simulated means there dropped below 0.2 mg/L on every start.",
+  "decision": "Reject all three clocks for general use. Check the incoming supply at Turner Cut and the return of sediment from flooded shallows.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject all three clocks for general use. Check the incoming supply at Turner Cut and the return of sediment from flooded shallows."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_mud_age_20261230/delta-mud-age.md"
+    },
+    {
+      "label": "Replay guide, paired scores and limitations",
+      "path": "tools/validation/delta_mud_age_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests, conservation and comparison checks",
+      "path": "tools/validation/delta_mud_age_20261230/checks.py"
+    },
+    {
+      "label": "Layered sediment and drag interventions",
+      "path": "tools/validation/delta_mud_age_20261230/aging.py"
+    },
+    {
+      "label": "Joint station and omission checks",
+      "path": "tools/validation/delta_mud_age_20261230/assess.py"
+    },
+    {
+      "label": "Station averages and all losses",
+      "path": "tools/validation/delta_mud_age_20261230/summary.json"
+    },
+    {
+      "label": "Paired evidence and mass accounting",
+      "path": "tools/validation/delta_mud_age_20261230/scores.json"
+    },
+    {
+      "label": "Change in error by station",
+      "path": "tools/validation/delta_mud_age_20261230/sites.png"
+    },
+    {
+      "label": "Regenerate the station comparison",
+      "path": "tools/validation/delta_mud_age_20261230/chart.py"
+    },
+    {
+      "label": "Frozen water and sediment harness",
+      "path": "tools/validation/delta_holland_mud_20261230/replay.py"
+    },
+    {
+      "label": "Parallel class conservation checks",
+      "path": "tools/validation/delta_mud_age_20261230/flocs.py"
+    }
+  ]
+}

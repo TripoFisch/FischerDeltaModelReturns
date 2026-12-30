@@ -1,0 +1,93 @@
+{
+  "id": "delta-mud-flocs-20261230",
+  "title": "Do measured Delta floc speeds work at channel scale?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Splitting suspended mud into two particle sizes had little effect when we kept the average settling speed fixed. Applying both measured settling speeds directly worsened the regional comparison.",
+  "question": "What happens if we carry small and large aggregates separately using measured Delta shares and settling speeds?",
+  "method": [
+    "On fixed hydraulics, partition all suspended sediment, stored material and new supplies into parallel classes. Compare measured speeds, their single weighted mean and a split preserving the existing mean."
+  ],
+  "measured": [
+    "Test each class, recombined concentrations, relative sediment accounting, optical errors and station safeguards on three historical starts."
+  ],
+  "limitations": [
+    "The 17,745 pairs are turbidity readings converted to suspended sediment estimates. The three reused 2026 development replays allow retrospective comparisons only. Protected periods remain closed.",
+    "The survey sampled near the bed in 2008–2011. We applied marginal means throughout the network. This test leaves out aggregation, breakup and size changes during transport."
+  ],
+  "results": [
+    "Small and large aggregates carried 76% and 24% of the test input. Their survey speeds gave a weighted mean of 1.7788 mm/s. The current model uses 0.25 mm/s.",
+    "Using the survey speeds raised mean absolute error from 3.502 to 3.678 mg/L. A single class at their weighted speed gave 3.682. Both alternatives exceeded the 1% loss limit in 10 of 14 station-periods.",
+    "With two speeds rescaled to the original average, mean absolute error rose by 0.0015 mg/L and root mean square error fell by 0.0010. No station-period lost over 1%, but none of the three periods met all Holland Cut criteria."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "Faster settling increased both accumulated bed mass and repeated erosion. The two classes conserved the same total mass inputs with separate finite beds. Neither class could borrow material from the other.",
+  "prediction": "On the 13 station-periods with a recent reading, the two field speeds gave a root mean square error of 5.70 mg/L. The unchanged model gave 5.61 and holding the last reading gave 4.80.",
+  "decision": "Retain the current single speed. Investigate whether fines can reach Turner Cut from other sources before introducing a second population.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the current single speed. Investigate whether fines can reach Turner Cut from other sources before introducing a second population."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_mud_age_20261230/delta-mud-flocs.md"
+    },
+    {
+      "label": "Replay guide, paired scores and limitations",
+      "path": "tools/validation/delta_mud_age_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests, conservation and comparison checks",
+      "path": "tools/validation/delta_mud_age_20261230/checks.py"
+    },
+    {
+      "label": "Layered sediment and drag interventions",
+      "path": "tools/validation/delta_mud_age_20261230/aging.py"
+    },
+    {
+      "label": "Joint station and omission checks",
+      "path": "tools/validation/delta_mud_age_20261230/assess.py"
+    },
+    {
+      "label": "Station averages and all losses",
+      "path": "tools/validation/delta_mud_age_20261230/summary.json"
+    },
+    {
+      "label": "Paired evidence and mass accounting",
+      "path": "tools/validation/delta_mud_age_20261230/scores.json"
+    },
+    {
+      "label": "Change in error by station",
+      "path": "tools/validation/delta_mud_age_20261230/sites.png"
+    },
+    {
+      "label": "Regenerate the station comparison",
+      "path": "tools/validation/delta_mud_age_20261230/chart.py"
+    },
+    {
+      "label": "Frozen water and sediment harness",
+      "path": "tools/validation/delta_holland_mud_20261230/replay.py"
+    },
+    {
+      "label": "Shared comparison and support rules",
+      "path": "tools/validation/delta_mud_age_20261230/delta-mud-age.md"
+    },
+    {
+      "label": "Carrying and reuniting two particle populations",
+      "path": "tools/validation/delta_mud_age_20261230/flocs.py"
+    }
+  ]
+}

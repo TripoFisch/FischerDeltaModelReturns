@@ -1,0 +1,93 @@
+{
+  "id": "delta-mud-drag-20261230",
+  "title": "How much channel drag actually erodes the bed?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Reducing the force available to erode the bed nearly halved Holland Cut's error in one trial. The same change left the other four stations farther from their measurements.",
+  "question": "Can separating near-bed stress from channel resistance remove false tidal pulses at Holland Cut while helping across the Delta?",
+  "method": [
+    "Compare two bed roughness scales measured elsewhere in the estuary with a geometry control that removes estimated sidewall resistance. Keep currents, sediment supply, critical stress and deposition fixed."
+  ],
+  "measured": [
+    "Test five optical stations, Holland Cut fluctuations, mobilized mass and return-path sensitivity on the same three development starts."
+  ],
+  "limitations": [
+    "The 17,745 pairs are turbidity readings converted to suspended sediment estimates. The three reused 2026 development replays allow retrospective comparisons only. Protected periods remain closed.",
+    "A roughness length measured in a different part of the estuary gives a sensitivity range. The width control cannot separate bank drag in compound sections."
+  ],
+  "results": [
+    "At a roughness length of 0.1 mm, erosion at Holland Cut fell from 532, 789 and 883 tonnes to 272, 304 and 409. Average absolute error fell 53% at Holland Cut and rose 44% at Mallard Island.",
+    "Reducing the length to 0.01 mm worsened absolute error at Mallard Island by 91% against the control. The two roughness treatments increased five-site root mean square error from 6.26 to 6.71 and 7.27 mg/L.",
+    "The width-to-perimeter alternative gave 6.32 mg/L. It caused seven losses above 1% across 14 station-periods. No single omitted date or gauge reversed the regional conclusion on both scores."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "Channel resistance can include force on the banks and larger bed forms. These tests cap the stress that reaches erodible material while keeping all water movement fixed. The roughness limits came from San Pablo Bay shallows.",
+  "prediction": "The site with the excessive pulse gained the most. Turner Cut went nearly clear even though the optical estimates averaged at least 3.5 mg/L in each period.",
+  "decision": "Reject all three drag reductions as general replacements. Seek local near-bed velocities and measurements across the channel and shelf before separating the forces.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject all three drag reductions as general replacements. Seek local near-bed velocities and measurements across the channel and shelf before separating the forces."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_mud_age_20261230/delta-mud-drag.md"
+    },
+    {
+      "label": "Replay guide, paired scores and limitations",
+      "path": "tools/validation/delta_mud_age_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests, conservation and comparison checks",
+      "path": "tools/validation/delta_mud_age_20261230/checks.py"
+    },
+    {
+      "label": "Layered sediment and drag interventions",
+      "path": "tools/validation/delta_mud_age_20261230/aging.py"
+    },
+    {
+      "label": "Joint station and omission checks",
+      "path": "tools/validation/delta_mud_age_20261230/assess.py"
+    },
+    {
+      "label": "Station averages and all losses",
+      "path": "tools/validation/delta_mud_age_20261230/summary.json"
+    },
+    {
+      "label": "Paired evidence and mass accounting",
+      "path": "tools/validation/delta_mud_age_20261230/scores.json"
+    },
+    {
+      "label": "Change in error by station",
+      "path": "tools/validation/delta_mud_age_20261230/sites.png"
+    },
+    {
+      "label": "Regenerate the station comparison",
+      "path": "tools/validation/delta_mud_age_20261230/chart.py"
+    },
+    {
+      "label": "Frozen water and sediment harness",
+      "path": "tools/validation/delta_holland_mud_20261230/replay.py"
+    },
+    {
+      "label": "Shared comparison and support rules",
+      "path": "tools/validation/delta_mud_age_20261230/delta-mud-age.md"
+    },
+    {
+      "label": "Common assessment dependency",
+      "path": "tools/validation/delta_mud_age_20261230/flocs.py"
+    }
+  ]
+}

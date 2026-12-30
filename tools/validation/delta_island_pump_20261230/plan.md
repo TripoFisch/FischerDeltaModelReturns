@@ -1,0 +1,15 @@
+# How well can fixed or repeating schedules describe metered island drainage, and how large is the volume discrepancy if the discharge is averaged?
+
+Use public drainage monitoring from Twitchell Island first. Look for calibrated or measured outfall volumes or rates in public USGS or state records through 2024, preferably subdaily and with paired water levels. Search a second Delta island if needed. Accept measured discharge from an identified pump or outlet and keep measurement method, flags and units. Reject model returns, electrical proxies without calibration, channel flows, and conductivity alone. Use the first complete available measurement year or all available shorter records. Never open protected dates.
+
+Use the separately cached USGS OFR 97-350 tables at Twitchell as a dated meter control. The earlier study used only selected meter periods for scale, including March and April 1995. Treat them and all new results as development diagnostics. Reconcile east and west meter differences and totals, distinguish unread from zero, and test whether ignoring an auxiliary component can conserve the measured budget. Report seasonal and interannual support rather than infer an operating rule.
+
+Contrast the observed time series with equal-rate redistribution of each complete fixed time block that preserves its volume exactly. For subdaily data use days. For weekly readings use consecutive groups of four valid meter intervals, with actual durations. For each block bound the required balancing volume by the range of cumulative inflow minus outflow, equivalent to a hypothetical store supplied at the block average. Report changes in absolute flow error, timing and storage burden, flag endpoint effects, and stress the result with meter accuracy where known. No filling gaps with dry periods.
+
+Check observation-order persistence of the last measured rate against a duration-weighted trailing-four average and a prior-period repeat benchmark when temporal support allows. For subdaily data repeat the previous day. For weekly meter readings use the fourth previous interval. Report common sample counts, duration-weighted absolute error, bias, and adverse results. Only past measured timestamps may inform a replay. Actual release dates are unknown. Do not score an issued forecast, fit a pump operation, transfer a farm withdrawal to a flood, or alter the running model.
+
+Before evaluating a newly found metering series, pin any source-specific conversion, window and quality rules. Record searches, shortcomings and raw source digests. Keep raw files in a private cache. A spatial or predictive transfer requires an independently observed matching reach and a separate event.
+
+Direct drainage does not identify internal storage, seepage or irrigation supply. Emergency dewatering is a different regime.
+
+Primary historical control is the [USGS Twitchell report](https://pubs.usgs.gov/of/1997/0350/report.pdf). The [previous scale study](../new_hope_history_20261230/README.md) covers March and April 1995. Original source files remain unchanged.

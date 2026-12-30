@@ -87,14 +87,20 @@ Research results can describe a rejected trial. Check the decision before using 
 - [How can the next Delta run preserve a fair point comparison?](https://tripofisch.com/sturgeon/lab-notebook/delta-sensor-pairs-20261230.html) · 2026-12-30 · completed
 - [What reaches a temperature or mud sensor inside a long channel?](https://tripofisch.com/sturgeon/lab-notebook/delta-quality-paths-20261230.html) · 2026-12-30 · completed
 - [Can we distinguish a late satellite update from a broken OpenET feed?](https://tripofisch.com/sturgeon/lab-notebook/delta-openet-refresh-20261230.html) · 2026-12-30 · completed
+- [Do measured Delta floc speeds work at channel scale?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-flocs-20261230.html) · 2026-12-30 · completed
+- [How much channel drag actually erodes the bed?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-drag-20261230.html) · 2026-12-30 · completed
 - [Why do the tides and sediment at Turner Cut and Holland Cut disagree?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-clock-20261230.html) · 2026-12-30 · completed
+- [Do older deposits resist the next tidal pulse?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-age-20261230.html) · 2026-12-30 · completed
 - [Can heat stored in Delta water explain errors at unobserved stations?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-pulse-20261230.html) · 2026-12-30 · completed
 - [Do connected channels share temperature errors?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-neighborhood-20261230.html) · 2026-12-30 · completed
 - [Do thermometers still help when the bed stores heat?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-bed-20261230.html) · 2026-12-30 · completed
 - [Can forecasts track the movement of marine air across the Delta?](https://tripofisch.com/sturgeon/lab-notebook/delta-marine-air-20261230.html) · 2026-12-30 · completed
+- [What timing and storage does a Delta farm drain actually need?](https://tripofisch.com/sturgeon/lab-notebook/delta-island-pump-20261230.html) · 2026-12-30 · completed
 - [Do flooded cells reach the browser at their real terrain locations?](https://tripofisch.com/sturgeon/lab-notebook/delta-inundation-view-20261230.html) · 2026-12-30 · completed
+- [Which route brings sediment to Holland Cut at junction 102?](https://tripofisch.com/sturgeon/lab-notebook/delta-holland-paths-20261230.html) · 2026-12-30 · completed
 - [Does Holland Cut's sediment pulse start locally or arrive with the current?](https://tripofisch.com/sturgeon/lab-notebook/delta-holland-mud-20261230.html) · 2026-12-30 · completed
 - [Does the temperature signal arrive by air or by irrigation drains?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-switch-20261230.html) · 2026-12-30 · completed
+- [Can local wind exposure explain the split in Delta water temperature errors?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-regions-20261230.html) · 2026-12-30 · completed
 - [Can Sturgeon carry heat and fine sediment through its own tidal channels?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-mud-20261230.html) · 2026-12-30 · completed
 - [How do we avoid carrying a storm through the next two weeks?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-ensemble-20261230.html) · 2026-12-30 · completed
 - [How much could a thermometer change the apparent forecast ranking?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-sensitivity-20261230.html) · 2026-12-30 · completed

@@ -1,0 +1,9 @@
+# Alternative timing control after the direct-rain test
+
+The direct whole-area response limits underperformed persistence. The earlier block test also showed that changing timing alone can require substantial storage. Check two finite, conservative redistributions before closing this meter study. Both are diagnostic timing bounds. Their widths are fixed from the nominal weekly reading cadence because no local residence time is established.
+
+Route each daily rainfall pulse in equal parts over that day and the next six days. In the second control apply the same operation twice, giving a triangular thirteen-day response. Require the twelve complete antecedent rainfall days before the prior meter interval and every rain day in that prior interval. Do not initialize a missing tail to dry. Check conservation after draining the queue with twelve extra dry days. Evaluate both half-area and whole-area rainfall equivalents with these two timing paths. Use the same sites, flags and four-interval lookback as before.
+
+For the past-only dry-down case, retain only the rain already observed through the day before the prior meter interval ends. Release the remainder across a nominal seven-day target, with zero new inflow, without using future meter dates. Update the last measured rate by the change in mean routed rate between this seven-day target and the previous observed interval. Clip at zero. This is an intentionally dry forcing scenario, not weather prediction.
+
+For a separate hindsight bound, use the actual target interval length and complete target rainfall. Compare the same redistribution rules against direct response and persistence on identical samples. Score all and regular meters separately. Record complete and missing counts, bias, duration-weighted absolute error, seasonal changes and both gains and losses. No adjustment of widths or selection of a preferred gauge based on these results. No forecast or emergency transfer.
