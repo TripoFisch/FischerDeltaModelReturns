@@ -1,0 +1,20 @@
+{
+  "id": "salt-clock-reaches-20261230",
+  "question": "Does the modeled tide arrive at different times from the observed wave along the same connected channels, and does the prelaunch shift anticipate those differences?",
+  "method": [
+    "Use the six previously opened hydraulic reconstructions and 43 station positions only. Recover routes from the earlier aligned reach graph and report ordered station pairs along connected waterways. Before opening new diagnostics freeze the routes and eligibility from geography alone. Include the western Delta and both main river arms, station offsets and uncertain locations. Do not infer direction from correlations.",
+    "Use only locked historical model and timing estimates and the original measured records. Compare the first five days, remaining days and prior three cycles separately. Measure timing with a joint harmonic regression including mean, trend, daily and semidiurnal waves, and an independent cross correlation of centered increments. Compare unshifted, shifted and guarded hydraulic signals. Require 80 percent coverage on measured comparisons. Report amplitude and uncertainty from leaving out a lunar day. Do not rely on a phase estimate where the associated oscillation is weak.",
+    "Record the sign, magnitude and consistency of station and reach differences. Distinguish common phase drift from a change in travel between stations and review timing against the known channel and bank offsets. No station moves, physical adjustments, new source periods or best-lag forecasting."
+  ],
+  "measured": [
+    "Reach distances, phase differences and amplitudes, timing ambiguity, sign consistency and both date groups."
+  ],
+  "limitations": [
+    "Conductivity varies with both mixing and advection. A traveling salt signal alone cannot diagnose water-surface wave propagation. Historical forcing can use information after issue."
+  ],
+  "reproduction": [
+    "Use separate preparation and evaluation steps, include synthetic sign and wrapping checks and replay from the pinned arrays twice."
+  ],
+  "registered_at": "2026-12-30T17:46:17.775918+00:00",
+  "baseline": "584a8382cae6a23ba8f8bd7cca8a8a42b6854023"
+}
