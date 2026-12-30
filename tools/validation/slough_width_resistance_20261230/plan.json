@@ -1,0 +1,20 @@
+{
+  "id": "slough-width-resistance-20261230",
+  "question": "Can the spatial distribution of resistance improve both sloughs without charging for drag already represented by the reach?",
+  "method": [
+    "Use every previously supported bank-width passage and the same six station windows, neighbor trials, sign thresholds, continuity and 1% limits as slough-form-loss-20261230. Preserve the unchanged control. Do not pick a subset based on scores. First compare each estimated expansion coefficient against the friction already represented by the model. Split the directional coefficient into its mean and its departure for each orientation. Test the directional departure only after removing the common term from modeled friction. Require total directional resistance to stay positive at all flows. Test the mirror control and both alternate spacings. This makes an exact comparison with the full added resistance test.",
+    "Second, use changing velocity and travel time rather than a static multiplier. Over the observed bank profile, assume departures from the uniform velocity relax by transverse diffusion. Test an idealized delayed quadratic loss and equal steady drag with zero steady-state correction. Set the response timescale by one channel width divided by mean speed. Preserve the original storage and water balance and verify passive work including the memory reservoir. Keep the first response as a signed perturbation of the original maneuver. If energy or geometry is not supportable, reject or limit the analysis to synthetic tests.",
+    "Keep any benefits diagnostic, inspect every station and both weeks, inspect dynamic stability and measurement validity. Compare flows and levels to contemporaneous gauges. Examine whether directional sign remains stable under coarsening. No deployment or permanent changes."
+  ],
+  "measured": [
+    "Original and adjusted drag, pressure correction, conservation and sign, gauge error and affected coverage."
+  ],
+  "limitations": [
+    "Reach resistance may include roughness and curvature. The memory time represents a physical hypothesis, not a measured mixing distance. Historical caches use hindsight."
+  ],
+  "reproduction": [
+    "Use slough_planform_20261230 and slough_form_loss_20261230 replay commands with the new terms and verified baseline. No new dates or downloads."
+  ],
+  "registered_at": "2026-12-30T16:22:45.261296+00:00",
+  "baseline": "f7f206608a1b201675bd75d372f367b8222aa8a5"
+}
