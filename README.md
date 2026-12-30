@@ -8,6 +8,12 @@ Where water goes from Shasta Dam through the Delta and the Bay, out past the Gol
 
 ![How the data flows, from public data services through the model runner to a visitor's screen](docs/data-flow.svg)
 
+## Release 2.1.5 · Floodplains, water quality and forecast checks
+
+[Download v2.1.5](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.1.5) · [Release notes](docs/release-2.1.5.md) · [Bay–Delta map](https://tripofisch.com/sturgeon/bay-delta/) · [Lab notebook](https://tripofisch.com/sturgeon/lab-notebook/)
+
+Look for experimental Delta temperature and sediment in supported cycles, water on flooded ground and matched comparisons in the regional forecast calendars. Earlier measurement scores remain intact. The release notes explain where a simple last reading still did better.
+
 ## Release 2.1.4 · Bay experiments and searchable regional guides
 
 [Download v2.1.4](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.1.4) · [Technical notes](docs/release-2.1.4.md) · [All nine models](https://tripofisch.com/sturgeon/) · [Lab notebook](https://tripofisch.com/sturgeon/lab-notebook/)

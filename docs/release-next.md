@@ -1,4 +1,6 @@
-# After Sturgeon 2.1.4
+# After Sturgeon 2.1.5
+
+For the [2.1.5 water quality layers](release-2.1.5.md), collect independent forecasts and keep the original issue times. Compare temperature and suspended sediment with holding the last reading at each lead. Check wetting and drainage against field observations at New Hope. Verify the timing of current reversals at Turner Cut before using trial geometry. Keep the historical regional report cards separate from new issued results.
 
 The [2.1.4 release](release-2.1.4.md) preserves the nine regional comparisons. Investigate how much confidence to place in predicted opposing currents at different depths. Test salt supply at Port Chicago and the movement of water onto shallow banks across multiple launches. Keep station gaps, gauge uncertainty and forecast lead times visible.
 

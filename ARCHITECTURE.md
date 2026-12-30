@@ -2,7 +2,7 @@
 
 Sturgeon publishes time-varying water fields. A visitor's browser turns those fields into a map and moves particles through them locally. One published cycle can therefore serve many independent playback clocks, releases and backtraces. A change to the underlying model goes through a separate, authenticated what-if job.
 
-This guide describes the source in this checkout. See the [2.1.4 release notes](docs/release-2.1.4.md) for that checkpoint. Read [what the live model covers](docs/current-model.md), the [complete documentation](docs/README.md) and the [maintenance review](docs/quality/code-review-2.1.md). A change in this checkout reaches the public site only after deployment.
+This guide describes the source in this checkout. See the [2.1.5 release notes](docs/release-2.1.5.md) for that checkpoint. Read [what the live model covers](docs/current-model.md), the [complete documentation](docs/README.md) and the [maintenance review](docs/quality/code-review-2.1.md). A change in this checkout reaches the public site only after deployment.
 
 ## Delta map and comparison archive
 

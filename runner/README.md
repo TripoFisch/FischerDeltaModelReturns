@@ -135,11 +135,14 @@ What each kind of cycle does (`full` was named `delta` before #180;
   and initially wet ground at its bank nodes' mean EC. `shadow.json` records
   these added masses and the transport budgets. Published days cover only the
   overlap with our solver's window, with our own EC and salinity and each
-  flooded cell as a pool. No temperature, sediment, stage or depth is claimed
-  for this version. A failed build leaves the previous `latest` intact.
-  Before deploying this path, replay a 21-day run on the runner and check its
-  runtime and peak memory against the 15-minute limit, transport budgets,
-  station EC and flooded geometry.
+  flooded cell as a pool. Sturgeon 2.1.5 also carries experimental channel
+  temperature and suspended sediment where forcing and transport checks
+  support them. Missing fields remain unavailable. Do not interpret flooded
+  cell volume as a measured flood boundary or assume a channel average is
+  a point reading. See [the release checks](../docs/release-2.1.5.md).
+  A failed build leaves the previous `latest` intact. Check a 21-day replay
+  for runtime and peak memory against the 15-minute limit, transport budgets,
+  station EC and flooded geometry when changing this path.
 - **nightly**: the same as
   hourly, with the channel measurements and recalibration; for a region with
   `exchange.toml`, the parcel runs at the Golden Gate on the Bay's published

@@ -11,6 +11,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can mapped banks explain gaps in eight regions?](https://tripofisch.com/sturgeon/lab-notebook/water-support-20261230.html) · 2026-12-30 · completed
 - [Can empty forecast histories be filled from issued, matched tidal observations?](https://tripofisch.com/sturgeon/lab-notebook/tidal-score-coverage-20261230.html) · 2026-12-30 · completed
 - [Can a small bend around a bank recover the remaining network gaps?](https://tripofisch.com/sturgeon/lab-notebook/tidal-bend-20261230.html) · 2026-12-30 · completed
+- [Does 2.1.5 preserve the measured comparisons and earlier experiments for all nine regions?](https://tripofisch.com/sturgeon/lab-notebook/sturgeon-215-release-20261230.html) · 2026-12-30 · completed
 - [Do ambient pool particles drift through mapped banks?](https://tripofisch.com/sturgeon/lab-notebook/pool-drift-20261230.html) · 2026-12-30 · completed
 - [Can a daily satellite feed stay inside a monthly request budget?](https://tripofisch.com/sturgeon/lab-notebook/openet-poll-budget-20261230.html) · 2026-12-30 · completed
 - [Can an older overlap recover unequal or two-week delays in satellite coverage?](https://tripofisch.com/sturgeon/lab-notebook/openet-coverage-edge-20261230.html) · 2026-12-30 · completed

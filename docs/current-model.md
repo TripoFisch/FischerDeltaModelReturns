@@ -54,9 +54,9 @@ comparisons. These historical periods overlap.
 
 ## Delta water quality and floodplain coverage in this checkout
 
-Check the fields and issue time in the running viewer. The 2.1.4 Delta
-map lacks temperature and sediment. This source adds experimental layers
-for both, subject to input and conservation checks. Each uses Sturgeon's
+Check the fields and issue time in the running viewer. Sturgeon 2.1.5 adds
+experimental Delta temperature and suspended sediment layers when input
+and conservation checks pass. Older cycles can lack these fields. Each uses Sturgeon's
 own flows. They still need independent forecast validation.
 
 * **Temperature.** A [short-term check](../tools/validation/delta_turner_velocity_20261230/README.md)
