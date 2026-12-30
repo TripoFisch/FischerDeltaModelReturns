@@ -1,0 +1,72 @@
+{
+  "id": "hope216-moderate-rating-20261230",
+  "title": "How safely can an old rating classify the onset of broad flow?",
+  "question": "Do departures between state and federal discharge reflect rating differences rather than gauge-height timing?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Learning a replacement rating from other winters did not improve the state discharge estimate.",
+  "method": [
+    "Use only the open 2017, 2019 and 2023 station and field pairings. Screen the same supported dates. Report phase-space differences at matching station levels within 3 cm, timing sensitivity and flip counts around 50, 100, 250 and 500 cubic metres per second. Separate federal instantaneous and measured section totals. Do not overwrite either archive or call a sensor defective.",
+    "Withhold each entire year. Compare independent monotone height-to-flow curves from the other two winters. Fit the logarithm of one plus approved instantaneous flow against matching station level. In a separate fitting arm use only direct section total flows from those winters. Hold end values outside support, report how often that is necessary and retain genuine zeros. Neither estimator receives target discharge. Keep the original computed state flow as a control.",
+    "Require lower normalized median absolute error across every evaluation year and no extra switches at the 100 cubic metre per second diagnostic cutoff in each year, including the strictly earlier-to-2023 test. Check rising and falling ambiguity by contemporaneous discharge differences on paired near-level observations. Keep directly observed level as the preferred driver when the discharge scale is too uncertain."
+  ],
+  "measured": [
+    "All dates are development observations. Separate quality classes, high- and low-flow comparisons, unit tests for monotone responses, clocks, target labels withheld from fitting and prior-source digests."
+  ],
+  "limitations": [
+    "Instantaneous federal flow can itself come from a rating. Direct field readings may include debris, noisy flow, different offsets or disagreement in time. A stage-based estimate is not an independent flow measurement.",
+    "An operator rating is not a direct independent measurement. Leave-winter-out fits can include observations after a target date."
+  ],
+  "physics": "Sorting the same heights differently cannot resolve a moving channel section or a changing stage-flow relation.",
+  "prediction": "The study uses observed conditions or field sections to test a mechanism. It does not measure an issued forecast or performance against a competitor.",
+  "decision": "Retain both archive references. Do not install a replacement discharge curve.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "On 49 matching times the state median relative discrepancy from the federal series was 7.07%. A rating learned from earlier or later other winters gave 25.20%. Direct sections alone gave 22.32%.",
+    "Three archive estimates and eight field estimates fell beyond the fitted support and were limited to its ends. The state record changed four decisions at 100 cubic metres per second. Each fitted approach changed three.",
+    "Neither replacement won across the required winters."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_moderate_20261230/verify216.py STUDY_CACHE EARLIER_ROOT MODERATE_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T16:29:35.994906+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T16:57:25.398833+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_moderate_20261230/moderate-rating.md"
+    },
+    {
+      "path": "tools/validation/hope216_moderate_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_moderate_20261230/rating.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_moderate_20261230/rating.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_moderate_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_moderate_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}
