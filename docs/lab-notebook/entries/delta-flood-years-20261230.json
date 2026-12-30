@@ -1,0 +1,126 @@
+{
+  "id": "delta-flood-years-20261230",
+  "title": "Can floodwater retention transfer across three Yolo Bypass winters?",
+  "question": "After the first year offered only two usable dates, can we anticipate observed inundation from other winters and measured local flows?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "A three-day memory reduced wet area error slightly across winters but lost to the constant baseline. Earlier winters were much more useful for locating flooded ground.",
+  "method": [
+    "Keep the January through May 2011 test geometry and include 1998 and 2006 for this station only. Reject all unmeasured flows and reset the memory after gaps. Test each year with all its own camera outcomes withheld."
+  ],
+  "measured": [
+    "Report scene support, coverage, errors by date and sensitivity to extent, terrain connectivity and cloud exclusions."
+  ],
+  "results": [
+    "There were 328 approved daily discharges in January through May of 1998, 2006 and 2011. Twelve of 26 Landsat 5 scenes passed the main clarity screen, six also had measured discharge and three had a prior clear footprint in the same winter.",
+    "With a whole winter withheld, wet area error averaged 11.40 percentage points for same-day flow, 11.06 for a three-day drainage tail and 10.49 for a constant. One and seven days gave 11.40 and 11.56. With one date withheld the three-day tail instead raised error from 7.35 to 7.76.",
+    "On three dates with a previous clear picture, holding its wet fraction missed by 19.87 points and both instantaneous and three-day flow missed by 9.39. The stricter cloud screen erased the three-day advantage in the full-width test. Halving the width gave 7.08 for instantaneous flow and 6.87 for delayed release.",
+    "Using the same three-day total area, filling low ground first disagreed at 18.53% of observed locations. Using positions where other winters had standing water lowered that to 12.03%."
+  ],
+  "limitations": [
+    "The six measured matches span only three winters. January through May observations are sparse, and no measured flow was supplied across gaps.",
+    "The most recent observed footprint is a valid control over shared pixels only. Other winters include observations later than the target date. This is a reconstruction, not an issued prediction."
+  ],
+  "physics": "Delayed drainage is plausible, but the flow memory is an index without a volume budget. It failed the robustness checks.",
+  "prediction": "Historical floodway diagnostic only. No operational or forecast score changed.",
+  "decision": "Withhold the memory rule. Examine the missing spatial information independently of the total area.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Follow README.md in tools/validation/delta_flood_lift_20261230. Fetch the station and image windows, then run verify.py offline. The complete acquisition cache remains outside the repository. The numerical replay matched all seven result files."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered after the 2011 support check and before retrieving new years, estimating extent or calculating any performance."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered study and repeated the shared diagnostics offline. All 1,042 count checks passed. No operating assumptions changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Transfer plan",
+      "path": "tools/validation/delta_flood_lift_20261230/years.md"
+    },
+    {
+      "label": "Results, public sources and reproduction",
+      "path": "tools/validation/delta_flood_lift_20261230/README.md"
+    },
+    {
+      "label": "bands.py",
+      "path": "tools/validation/delta_flood_lift_20261230/bands.py"
+    },
+    {
+      "label": "False and missed water by date",
+      "path": "tools/validation/delta_flood_lift_20261230/details.json"
+    },
+    {
+      "label": "fetch.py",
+      "path": "tools/validation/delta_flood_lift_20261230/fetch.py"
+    },
+    {
+      "label": "flats.md",
+      "path": "tools/validation/delta_flood_lift_20261230/flats.md"
+    },
+    {
+      "label": "flats.py",
+      "path": "tools/validation/delta_flood_lift_20261230/flats.py"
+    },
+    {
+      "label": "ground.py",
+      "path": "tools/validation/delta_flood_lift_20261230/ground.py"
+    },
+    {
+      "label": "memory.py",
+      "path": "tools/validation/delta_flood_lift_20261230/memory.py"
+    },
+    {
+      "label": "Area and placement scores",
+      "path": "tools/validation/delta_flood_lift_20261230/metrics.json"
+    },
+    {
+      "label": "Reflectance receipts and label checks",
+      "path": "tools/validation/delta_flood_lift_20261230/optical.json"
+    },
+    {
+      "label": "plan.md",
+      "path": "tools/validation/delta_flood_lift_20261230/plan.md"
+    },
+    {
+      "label": "score.py",
+      "path": "tools/validation/delta_flood_lift_20261230/score.py"
+    },
+    {
+      "label": "Errors on opposite sides of Woodland",
+      "path": "tools/validation/delta_flood_lift_20261230/sides.json"
+    },
+    {
+      "label": "Gauge and Landsat receipts",
+      "path": "tools/validation/delta_flood_lift_20261230/sources.json"
+    },
+    {
+      "label": "spill.md",
+      "path": "tools/validation/delta_flood_lift_20261230/spill.md"
+    },
+    {
+      "label": "All windows, masks and overlap",
+      "path": "tools/validation/delta_flood_lift_20261230/support.json"
+    },
+    {
+      "label": "Terrain profiles and source tests",
+      "path": "tools/validation/delta_flood_lift_20261230/terrain.json"
+    },
+    {
+      "label": "Source and output checksums",
+      "path": "tools/validation/delta_flood_lift_20261230/verified.json"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/delta_flood_lift_20261230/verify.py"
+    }
+  ]
+}

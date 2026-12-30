@@ -46,10 +46,11 @@ impl NetworkTracer {
         while self.time > t {
             let dt = (self.time - t).min(MAX_DT);
             let end = self.time - dt;
-            let Some(now) = self.back_conditions(self.time - dt / 2.0) else {
+            let Some(mut now) = self.back_conditions(self.time - dt / 2.0) else {
                 self.time = end;
                 continue;
             };
+            now.set_pool_motion(&self.nodes, self.time, end);
             let k = self.dispersion;
             for i in 0..self.parcels.len() {
                 let p = self.parcels[i];

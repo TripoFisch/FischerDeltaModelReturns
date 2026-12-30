@@ -5,6 +5,60 @@
 #[allow(clippy::wildcard_imports)]
 use super::*;
 
+impl Now {
+    fn wait_for_exit(&self, pool: usize, left: f64, out: f64, draw: f64) -> f64 {
+        let (end, rate) = self
+            .pool_motion
+            .get(pool)
+            .copied()
+            .unwrap_or((self.pool_volume[pool], 0.0));
+        let v = end - rate * left;
+        if v <= 0.0 {
+            return f64::INFINITY;
+        }
+        residence(v, rate, out, draw)
+    }
+
+    /// Use the actual stored water at both ends, in the direction of
+    /// travel. Outward flow stays at the midpoint rate during the move.
+    pub(super) fn set_pool_motion(&mut self, nodes: &Series, from: f64, to: f64) {
+        let count = self.pool_volume.len();
+        if count == 0 || (from - to).abs() <= f64::EPSILON {
+            return;
+        }
+        let (Some(a), Some(b)) = (nodes.at(from, "volume"), nodes.at(to, "volume")) else {
+            return;
+        };
+        let dt = (to - from).abs();
+        let first = a.len() - count;
+        self.pool_motion = a[first..]
+            .iter()
+            .zip(&b[first..])
+            .enumerate()
+            .map(|(p, (&v0, &v1))| {
+                if v0.is_finite() && v1.is_finite() && v0 >= 0.0 && v1 >= 0.0 {
+                    (v1, (v1 - v0) / dt)
+                } else {
+                    (self.pool_volume[p], 0.0)
+                }
+            })
+            .collect();
+    }
+}
+
+/// Time to the next departure from a perfectly mixed pool. Draw the
+/// integrated exit rate from a unit exponential. With V(t) = v + rate*t
+/// and constant outflow q, integrate q/V and invert. A late arrival
+/// uses only the portion of the water trajectory still ahead of it.
+fn residence(v: f64, rate: f64, q: f64, uniform: f64) -> f64 {
+    let hazard = -(-uniform).ln_1p();
+    if rate == 0.0 {
+        hazard * v / q
+    } else {
+        (hazard * rate / q).exp_m1() * v / rate
+    }
+}
+
 impl NetworkTracer {
     /// Show the flow as net flow (`true`: the flow particles move on the flow
     /// with the tides filtered out) or moment by moment (`false`). Parcels
@@ -84,6 +138,7 @@ impl NetworkTracer {
             q_down,
             export,
             withdrawal,
+            pool_motion: Vec::new(),
             pool_volume: volume[n..]
                 .iter()
                 .map(|v| if v.is_finite() { *v } else { 0.0 })
@@ -153,8 +208,10 @@ impl NetworkTracer {
     /// Move one thing for `dt` s under `now`. `k` is its dispersion (0 for flow particles).
     pub(super) fn advance(&mut self, mut place: Place, dt: f64, now: &Now, k: f64) -> Place {
         let mut left = dt;
-        // A few hops at most per step: channels are far longer than a step's travel.
-        for _ in 0..8 {
+        // Thin cells can flush many times in a minute. Bound rapid
+        // recirculation, keeping the previous limit on channel crossings.
+        let mut channels = 0;
+        for _ in 0..64 {
             match place {
                 Place::Gone(_) => return place,
                 Place::Pool(p) => {
@@ -175,20 +232,19 @@ impl NetworkTracer {
                         ways.push((PoolExit::Gone(Fate::Inflow(i)), now.inflow[i]));
                     }
                     let out: f64 = ways.iter().map(|w| w.1).sum();
-                    let v = now.pool_volume[p];
-                    // Well mixed: in `left` s, a share out x left / volume of the pool's water leaves.
-                    if out <= 0.0 || v <= 0.0 || self.rng.uniform() >= (out * left / v).min(1.0) {
+                    if out <= 0.0 || left <= 0.0 {
                         return place;
                     }
+                    let wait = now.wait_for_exit(p, left, out, self.rng.uniform());
+                    if wait >= left {
+                        return place;
+                    }
+                    left -= wait;
                     let (u1, u2) = (self.rng.uniform(), self.rng.uniform());
                     match pick(u1, &ways) {
                         // Leaving by a link: arrive at its junction and carry on from there.
                         Some(PoolExit::Link(node)) => match self.route(now, node, u2) {
-                            Some(Place::Pool(q)) if q == p => return place,
-                            Some(next) => {
-                                place = next;
-                                left = 0.0;
-                            }
+                            Some(next) => place = next,
                             None => return place,
                         },
                         Some(PoolExit::Gone(fate)) => return Place::Gone(fate),
@@ -196,9 +252,10 @@ impl NetworkTracer {
                     }
                 }
                 Place::Channel(c, x) => {
-                    if left <= 0.0 {
+                    if left <= 0.0 || channels >= 8 {
                         return place;
                     }
+                    channels += 1;
                     let len = self.topo.length[c];
                     let f = (x / len).clamp(0.0, 1.0);
                     let u = now.u_up[c] * (1.0 - f) + now.u_down[c] * f;
@@ -347,6 +404,7 @@ mod tests {
             export: vec![0.0; 2],
             withdrawal: vec![0.0; 2],
             pool_volume: vec![],
+            pool_motion: Vec::new(),
             link_flow: vec![],
             inflow: vec![0.0; 2],
             back: false,

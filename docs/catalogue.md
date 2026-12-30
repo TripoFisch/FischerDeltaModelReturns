@@ -3728,11 +3728,25 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_flood_front_20261230/plan.md`](../tools/validation/delta_flood_front_20261230/plan.md)
 - [`tools/validation/delta_flood_front_20261230/spectral.md`](../tools/validation/delta_flood_front_20261230/spectral.md)
 
+## Validation archive / delta_flood_lift_20261230
+
+- [`tools/validation/delta_flood_lift_20261230/README.md`](../tools/validation/delta_flood_lift_20261230/README.md)
+- [`tools/validation/delta_flood_lift_20261230/flats.md`](../tools/validation/delta_flood_lift_20261230/flats.md)
+- [`tools/validation/delta_flood_lift_20261230/plan.md`](../tools/validation/delta_flood_lift_20261230/plan.md)
+- [`tools/validation/delta_flood_lift_20261230/spill.md`](../tools/validation/delta_flood_lift_20261230/spill.md)
+- [`tools/validation/delta_flood_lift_20261230/years.md`](../tools/validation/delta_flood_lift_20261230/years.md)
+
 ## Validation archive / delta_flood_native_20261230
 
 - [`tools/validation/delta_flood_native_20261230/README.md`](../tools/validation/delta_flood_native_20261230/README.md)
 - [`tools/validation/delta_flood_native_20261230/delta-flood-flux.md`](../tools/validation/delta_flood_native_20261230/delta-flood-flux.md)
 - [`tools/validation/delta_flood_native_20261230/delta-flood-native.md`](../tools/validation/delta_flood_native_20261230/delta-flood-native.md)
+
+## Validation archive / delta_flood_parcels_20261230
+
+- [`tools/validation/delta_flood_parcels_20261230/README.md`](../tools/validation/delta_flood_parcels_20261230/README.md)
+- [`tools/validation/delta_flood_parcels_20261230/phases.md`](../tools/validation/delta_flood_parcels_20261230/phases.md)
+- [`tools/validation/delta_flood_parcels_20261230/protocol.md`](../tools/validation/delta_flood_parcels_20261230/protocol.md)
 
 ## Validation archive / delta_flood_return_20261230
 
@@ -3765,6 +3779,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_franks_edge_20261230/README.md`](../tools/validation/delta_franks_edge_20261230/README.md)
 - [`tools/validation/delta_franks_edge_20261230/plan.md`](../tools/validation/delta_franks_edge_20261230/plan.md)
 
+## Validation archive / delta_franks_routes_20261230
+
+- [`tools/validation/delta_franks_routes_20261230/README.md`](../tools/validation/delta_franks_routes_20261230/README.md)
+- [`tools/validation/delta_franks_routes_20261230/plan.md`](../tools/validation/delta_franks_routes_20261230/plan.md)
+
 ## Validation archive / delta_franks_shelf_20261230
 
 - [`tools/validation/delta_franks_shelf_20261230/README.md`](../tools/validation/delta_franks_shelf_20261230/README.md)
@@ -3774,6 +3793,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_franks_width_20261230/README.md`](../tools/validation/delta_franks_width_20261230/README.md)
 - [`tools/validation/delta_franks_width_20261230/plan.md`](../tools/validation/delta_franks_width_20261230/plan.md)
+
+## Validation archive / delta_heat_change_20261230
+
+- [`tools/validation/delta_heat_change_20261230/README.md`](../tools/validation/delta_heat_change_20261230/README.md)
+- [`tools/validation/delta_heat_change_20261230/changes.md`](../tools/validation/delta_heat_change_20261230/changes.md)
+- [`tools/validation/delta_heat_change_20261230/column.md`](../tools/validation/delta_heat_change_20261230/column.md)
+- [`tools/validation/delta_heat_change_20261230/plan.md`](../tools/validation/delta_heat_change_20261230/plan.md)
+- [`tools/validation/delta_heat_change_20261230/projection.md`](../tools/validation/delta_heat_change_20261230/projection.md)
 
 ## Validation archive / delta_heat_flux_20261230
 

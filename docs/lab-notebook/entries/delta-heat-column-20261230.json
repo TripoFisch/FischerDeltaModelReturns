@@ -1,0 +1,81 @@
+{
+  "id": "delta-heat-column-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Should the local heat estimate change as the forecast unfolds?",
+  "question": "Does a moving estimate of heating as the water changes temperature improve on a single seven-day signal?",
+  "summary": "Letting the estimated water temperature evolve during the forecast did not improve the simpler 0.547°C result. Keeping the extra heat constant beat holding on five starts but beat the older weather disagreement forecast on only two.",
+  "method": [
+    "Start a separate water column at the last 25-hour measured mean and the estimated section depth. At each forecast quarter hour use its current temperature and the archived weather to recalculate heat exchange. Use the resulting daily heat balance to update the weighting between the earlier point forecasts.",
+    "Compare three assumptions about the extra heat inferred before issue. Keep it constant, reduce it in proportion to the original water remaining or omit it. Check conservation in all three calculations. The separate column changes only the weights used to estimate point temperatures."
+  ],
+  "measured": [
+    "Use 39 station and start combinations and 50,345 identical measured quarters. Average station root mean square errors for each start, then the seven starts equally. Compare holding and all earlier controls, including the projection at fixed temperature."
+  ],
+  "results": [
+    "The extra contribution held constant gave 0.575°C. Reducing it as new water arrived gave 0.571°C. Surface heat alone gave 0.561°C. All three were worse than 0.547°C with the simpler fixed-temperature projection.",
+    "The constant case improved every site mean relative to the corrected simulation and holding. It beat holding on five of seven starts. The September 3 difference was small, 0.647 versus 0.650°C. It lost in August and on September 18.",
+    "Each alternative beat the fixed-temperature projection on only three dates. During the available second week errors were 0.698, 0.692 and 0.679°C respectively, against 0.648°C for the fixed projection. The largest relative energy error in the diagnostic columns was below 1.1 × 10⁻¹⁴."
+  ],
+  "limitations": [
+    "These are the same seven retrospective starts and the last day is incomplete. They give no independent or issue-time proof. The column ignores explicit changes in depth and the separate temperature of incoming water. Its computed heat is not an additional heat input to the main model."
+  ],
+  "reproduction": [
+    "Run verify_public.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "Recalculating exchange as the water warms is physically plausible. Here its effect on the point forecast is mediated through a heating indicator and a second weighting rule. Good heat conservation in the column does not validate that link.",
+  "prediction": "The extra calculation passed the holding comparison only with constant additional heat. No version passed the stronger forecast comparisons.",
+  "decision": "Do not add the evolving column to the forecast. Test the timing and temperature of incoming water independently before extending the estimated extra heat over future days.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the column, earlier benchmark requirements and residual alternatives before simulating."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed constant, replacement and zero residual assumptions. Verified closure. No candidate passed the earlier forecast tests."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Evolving column conditions",
+      "path": "tools/validation/delta_heat_change_20261230/column.md"
+    },
+    {
+      "label": "Fixed projection conditions",
+      "path": "tools/validation/delta_heat_change_20261230/projection.md"
+    },
+    {
+      "label": "Evolving heat and energy closure",
+      "path": "tools/validation/delta_heat_change_20261230/water_column.py"
+    },
+    {
+      "label": "Common scoring and fixed controls",
+      "path": "tools/validation/delta_heat_change_20261230/projection.py"
+    },
+    {
+      "label": "All evolving column cases and forecast errors",
+      "path": "tools/validation/delta_heat_change_20261230/column.json"
+    },
+    {
+      "label": "Fixed-temperature projection benchmark",
+      "path": "tools/validation/delta_heat_change_20261230/projection.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_change_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests of heat, clock and coverage rules",
+      "path": "tools/validation/delta_heat_change_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_change_20261230/verify_public.py"
+    }
+  ]
+}

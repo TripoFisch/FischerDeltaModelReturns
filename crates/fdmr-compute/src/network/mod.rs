@@ -200,6 +200,9 @@ struct Now {
     export: Vec<f64>,
     withdrawal: Vec<f64>,
     pool_volume: Vec<f64>,
+    /// End volume and signed rate of change over this move. Empty for
+    /// a snapshot, including particles moving with the clock stopped.
+    pool_motion: Vec<(f64, f64)>,
     link_flow: Vec<f64>,
     /// Water coming in from outside at each junction, then pool, m³/s.
     inflow: Vec<f64>,
@@ -704,11 +707,12 @@ impl NetworkTracer {
     pub fn step_to(&mut self, t: f64) {
         while self.time < t {
             let dt = (t - self.time).min(MAX_DT);
-            let Some(now) = self.conditions(self.time + dt / 2.0) else {
+            let Some(mut now) = self.conditions(self.time + dt / 2.0) else {
                 self.time += dt;
                 continue;
             };
             let k = self.dispersion;
+            now.set_pool_motion(&self.nodes, self.time, self.time + dt);
             let sed = self.sediment_now(self.time + dt / 2.0, &now);
             let meet = self.banks_now(&now);
             // The water where each parcel is, where any parcel's rates follow it (#137).
@@ -853,7 +857,10 @@ impl NetworkTracer {
                 self.parcels[i] = Parcel { place, mass, ..p };
             }
             if self.net.is_on() {
-                if let Some(pnow) = self.particle_conditions(self.time + dt / 2.0) {
+                if let Some(mut pnow) = self.particle_conditions(self.time + dt / 2.0) {
+                    if let Some([_, nodes, _]) = self.net.active() {
+                        pnow.set_pool_motion(nodes, self.time, self.time + dt);
+                    }
                     self.move_particles(dt, &pnow);
                 }
             } else {
@@ -1389,6 +1396,94 @@ mod tests {
             "{b:?}"
         );
         assert!(b.decayed > 0.0);
+    }
+
+    // Day-file integration, including a release during the last minute of
+    // a linear drawdown. Discharge is one cubic metre per second.
+    fn residue(storage: [f32; 2], start: f64, born: f64, pools: usize) -> f64 {
+        let topo = Topology {
+            up: vec![0],
+            down: vec![1],
+            length: vec![1000.0],
+            nodes: 2,
+            sea: vec![],
+            pools,
+            link_pool: if pools == 1 {
+                vec![0]
+            } else {
+                vec![0, 1, 1, 2]
+            },
+            link_node: if pools == 1 {
+                vec![0]
+            } else {
+                vec![0, 0, 1, 1]
+            },
+        };
+        let mut t = NetworkTracer::new(topo, start, 17, 0.0);
+        t.load_channels(&channels(2, &[0.0])).unwrap();
+        let m = 2 + pools;
+        let mut export = vec![0.0; 2 * m];
+        let mut input = vec![0.0; 2 * m];
+        let mut volume = vec![f32::NAN; 2 * m];
+        for i in 0..2 {
+            export[(i + 1) * m - 1] = 1.0;
+            input[i * m + 2] = 1.0 + (storage[1] - storage[0]) / 900.;
+            volume[i * m + 2..(i + 1) * m].fill(storage[i]);
+        }
+        t.load_nodes(&file(
+            0,
+            2,
+            u32::try_from(m).unwrap(),
+            vec![
+                ("export", export),
+                ("inflow", input),
+                ("withdrawal", vec![0.0; 2 * m]),
+                ("volume", volume),
+            ],
+        ))
+        .unwrap();
+        let flows = if pools == 1 {
+            vec![0.0]
+        } else {
+            vec![1., -1., 1., -1.]
+        };
+        t.load_links(&file(
+            0,
+            2,
+            u32::try_from(flows.len()).unwrap(),
+            vec![("flow", flows.repeat(2))],
+        ))
+        .unwrap();
+        t.add_release(NetRelease {
+            at: Place::Pool(0),
+            start: born,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 20000,
+        });
+        t.step_to(start + 60.);
+        t.balance().in_water
+    }
+
+    #[test]
+    fn mixed_pool_uses_a_residence_time_and_survives_drawdown() {
+        let steady = residue([60., 60.], 0., 0., 1);
+        assert!(
+            (steady - (-1.0_f64).exp()).abs() < 0.015,
+            "retained {steady}"
+        );
+        // From release to the last record, water goes from 31 to 1 m³.
+        let draining = residue([901., 1.], 840., 870., 1);
+        assert!((draining - 1. / 31.).abs() < 0.015, "retained {draining}");
+    }
+
+    #[test]
+    fn a_fast_pulse_can_cross_three_pools_in_one_minute() {
+        // Three independent waiting times, each with mean 30 s.
+        let retained = residue([30., 30.], 0., 0., 3);
+        let expected = (-2.0_f64).exp() * (1. + 2. + 2.);
+        assert!((retained - expected).abs() < 0.015, "retained {retained}");
     }
 
     #[test]

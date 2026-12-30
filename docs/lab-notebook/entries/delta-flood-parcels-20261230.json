@@ -1,0 +1,96 @@
+{
+  "id": "delta-flood-parcels-20261230",
+  "title": "How long should a tracer stay in a shallow pool?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A fast pool could empty every tracer particle in one step while a line of pools held them too long. Sampling departure times and using the remaining time in the next pool corrected both errors.",
+  "question": "How long should a tracer stay in a shallow pool?",
+  "method": [
+    "Test mixed reservoirs and chains against known residence distributions, changing water volumes and three alternatives to one exit per step."
+  ],
+  "measured": [
+    "Compare retained and released particle shares, time resolution and conservation."
+  ],
+  "limitations": [
+    "Flow is held at its midpoint value during a move, and volume is treated as linear. The engine bounds motion to 64 moves per step with at most eight channel moves. A closed or nearly empty rapid loop, an unrecorded reversal, or incomplete mixing may need a different model."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the residence-time update locally for the shared particle engine. Rebuild the browser module for release. Leave the hydraulic and dissolved transport calculations unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol and decision rules",
+      "path": "tools/validation/delta_flood_parcels_20261230/protocol.md"
+    },
+    {
+      "label": "Network source and tests, mod",
+      "path": "crates/fdmr-compute/src/network/mod.rs"
+    },
+    {
+      "label": "Network source and tests, routing",
+      "path": "crates/fdmr-compute/src/network/routing.rs"
+    },
+    {
+      "label": "Network source and tests, backward",
+      "path": "crates/fdmr-compute/src/network/backward.rs"
+    },
+    {
+      "label": "Interpretation, limits and reproduction",
+      "path": "tools/validation/delta_flood_parcels_20261230/README.md"
+    },
+    {
+      "label": "Statistical and particle checks",
+      "path": "tools/validation/delta_flood_parcels_20261230/checks.py"
+    },
+    {
+      "label": "All distributions and release times",
+      "path": "tools/validation/delta_flood_parcels_20261230/summary.json"
+    },
+    {
+      "label": "Counts from the actual engine",
+      "path": "tools/validation/delta_flood_parcels_20261230/driver.rs"
+    },
+    {
+      "label": "Rebuild paired controls",
+      "path": "tools/validation/delta_flood_parcels_20261230/reproduce.py"
+    },
+    {
+      "label": "Earlier motion",
+      "path": "tools/validation/delta_flood_parcels_20261230/old.txt"
+    },
+    {
+      "label": "Probability only",
+      "path": "tools/validation/delta_flood_parcels_20261230/exp.txt"
+    },
+    {
+      "label": "Residence time with fixed volume",
+      "path": "tools/validation/delta_flood_parcels_20261230/clock.txt"
+    },
+    {
+      "label": "Residence time with changing volume",
+      "path": "tools/validation/delta_flood_parcels_20261230/moving.txt"
+    }
+  ],
+  "physics": "A completely mixed pool loses a share proportional to what remains. Integrating the outward flow divided by changing storage gives a departure time. A particle can then use the rest of the step in the next pool or channel.",
+  "prediction": "This checks the assumed mixing law against exact solutions. Field residence times still need verification.",
+  "decision": "Keep the residence-time update locally for the shared particle engine. Rebuild the browser module for release. Leave the hydraulic and dissolved transport calculations unchanged.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "The original calculation missed 121 of 189 controlled distributions. Changing only the exit probability left 79 failures. Sampling the time of exit and continuing through successive pools left 21 failures, all with changing volumes.",
+    "Using the storage change during each move passed all 189 cases. No final share missed its analytic target by more than 0.95 percentage points. Three fixed seeds and 20,000 particles per case gave reproducible counts.",
+    "Two day-file regressions failed before the change and passed afterward. The engine passed 119 tests, with 11 format and one WebAssembly wrapper test. The new native binding passed 520 broader Python tests."
+  ],
+  "reproduction": [
+    "Use the guide to check the frozen results or compile the paired variants on the same synthetic cases."
+  ]
+}
