@@ -1,0 +1,67 @@
+{
+  "id": "budget216-duration-20261230",
+  "title": "Do upstream steps persist long enough to justify a different inflow forecast?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "A portable stable-step detector passed the initial group screen but only one primary site had a full-period gain above 1%.",
+  "question": "Can a river model distinguish sustained changes at a controlled boundary from isolated pulses without accepting a site-specific rule?",
+  "method": [
+    "Apply each rule separately to the incoming gauges before routing their full hydrographs through the earlier paths. Retain one common receiving-gauge anchor and in-transit accounting.",
+    "Use only existing role metadata and trailing discharge. No gauge names enter the trial forecast."
+  ],
+  "measured": [
+    "Evaluate the earlier sites, windows and exclusions. Require the prior group tests and separately count changes larger than 1% at both horizons."
+  ],
+  "limitations": [
+    "A boundary labeled release can be a gauged head without a controlled dam. The metadata rule is a test of portability, with no assumption that an operator kept the release fixed.",
+    "Small positive changes at Marysville and Ripon helped the numerical screen. Sensor uncertainty and date dependence may exceed those effects. No as-issued forecast or agency comparison was possible."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:10 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:11 UTC. Keep the step rule as a shadow candidate only. Check the confidence of its gains under realistic differences in dates, input age and gauge error."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_duration_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_duration_20261230/duration.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_duration_20261230/check_duration.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_duration_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_duration_20261230/README.md"
+    }
+  ],
+  "physics": "Using one continuation per feeder preserved the signed water ledger across all 105 cases. A release label could also describe a head gauge without a known operator.",
+  "prediction": "Stable steps reduced normalized error by 20.26% on day one and 1.05% over two weeks at the four primary sites. The other nine improved by 16.53% and 0.84%.",
+  "decision": "Keep the step rule as a shadow candidate only. Check the confidence of its gains under realistic differences in dates, input age and gauge error.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "results": [
+    "Vernalis first-day RMSE fell from 4.541 to 1.993 cubic metres per second on the pooled score and improved on all seven starts.",
+    "Colusa first-day error improved on one start only. Its full error rose 4.39%. Stevinson first-day error rose 10.88%.",
+    "The role-based rule achieved larger aggregate gains but improved only two of the four primary sites over two weeks."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
