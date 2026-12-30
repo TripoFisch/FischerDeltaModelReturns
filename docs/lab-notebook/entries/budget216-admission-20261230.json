@@ -1,0 +1,67 @@
+{
+  "id": "budget216-admission-20261230",
+  "title": "How often is there enough contemporaneous context to check a suspect river reading?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "The surviving stamps support 5,409 distinct advances at 28 river gauges. Every one occurs in the single November 19 panel.",
+  "question": "Which archived updates support a causal prior-value or neighborhood check, and how many are only retrospective copies?",
+  "method": [
+    "Read only the earlier seven discharge windows, plus the signed November bypass overlap. Assemble a timeline in memory with observation and surviving write times kept separately.",
+    "Collapse equal effective receipts into a single update. Track previous usable measurements, gaps, history length and same-station revision limitations without assuming knowledge of earlier versions."
+  ],
+  "measured": [
+    "Count available newest updates, first readings without context, support within two hours, quarter-hour availability, deeply late archive rows and independent observation clocks."
+  ],
+  "limitations": [
+    "The storage snapshots retain one version per measurement. The surviving clock can yield a conservative latest-available history and cannot certify first receipt.",
+    "The minimum sample count is an eligibility check. It cannot distinguish repeated revisions from the exact observations used by the service."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:35 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:37 UTC. Use the surviving clock separately from a fixed reporting delay. Test ordinary and empty-history behavior explicitly, and never infer a historical warning from a revised snapshot."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_admission_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_admission_20261230/frontier.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_admission_20261230/check_frontier.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_admission_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_admission_20261230/README.md"
+    }
+  ],
+  "physics": "Of the 5,409 advances, 5,408 had both a preceding reading within two hours and at least twelve readings in the previous day. The one without context was the exceptional Vernalis point.",
+  "prediction": "These counts support a warning study only. The other six historical windows have no contemporaneous changes recoverable from the surviving write times.",
+  "decision": "Use the surviving clock separately from a fixed reporting delay. Test ordinary and empty-history behavior explicitly, and never infer a historical warning from a revised snapshot.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "USGS supplied 4,211 advances and CDEC 1,198. Twenty-one USGS and seven CDEC stations had at least 100 advances with a recent prior reading.",
+    "The separate bypass archive was acquired after the tested interval. Under a synthetic 15-minute delay three of its four stations had enough support.",
+    "The surviving-clock replay counted 622 USGS and 802 CDEC aligned slots with a latest measurement more than two hours old."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
