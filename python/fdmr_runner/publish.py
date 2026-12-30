@@ -1248,10 +1248,21 @@ def publish(
     }
     if region.versions:  # the model version this cycle is, where the region publishes several (#172)
         index["version"] = region.versions["default"]
+    # A configured ocean reach can be skipped before its first publication.
+    from .drivers import DRIVER
+
+    sea_driver = DRIVER["cmems-sea"]
+    expected_sea = set()
+    if not (hindcast or whatif or trial) and (Path(region_dir) / sea_driver.config).is_file():
+        expected_sea = {r["id"] for r in region.reaches
+                        if r.get("kind") == sea_driver.kind and sea_driver.matches(r)}
     reach_age: dict[str, int] = {}
     for extra in extra_reaches or []:
         if not (extra / "reach.json").exists():
-            problems.append({"step": f"linked reach {extra}", "error": "not published: no reach.json there"})
+            # Empty latest directory after an interrupted first publication.
+            label = next((rid for rid in expected_sea
+                          if extra.parts[-4:] == (rid, region.id, "published", "latest")), extra)
+            problems.append({"step": f"linked reach {label}", "error": "not published: no reach.json there"})
             continue
         add_reach(cdir, extra, index)
         linked = index["reaches"][-1]
@@ -1392,6 +1403,10 @@ def publish(
             problems += [{"step": s["step"], "error": "failed"} for s in steps if not s.get("ok")]
         except ValueError as e:
             problems.append({"step": "cycle steps", "error": f"unreadable: {e}"})
+        # Do not invent a failed step or duplicate an existing failure.
+        for rid in sorted(expected_sea - ids):
+            if not any(p["step"] in (rid, f"linked reach {rid}") for p in problems):
+                problems.append({"step": f"linked reach {rid}", "error": "no offshore forecast available"})
     # The prediction ledger (fdmr_runner.ledger): this cycle's predictions kept
     # when due, and every kept prediction scored against what was measured.
     if beside and not hindcast and not whatif:  # a what-if's water is not a forecast to keep
