@@ -1,0 +1,20 @@
+{
+  "id": "salt-emmaton-geography-20261230",
+  "question": "Can the large change of timing between Sherman Island and Emmaton be explained by a mismatch in position, a side channel or a distinct sampled bank?",
+  "method": [
+    "Use anonymous CDEC station metadata for SSI, EMM and CSE. Preserve instrument identity, station coordinates, cited time basis and sensor support if available. Compare with the fixed sampling fractions, the oriented hydraulic network and previous same-code map anchors. Register the original points before deriving alternative projections. Use public hydrography or existing shoreline geometry as an independent check. Do not request time series, other dates, protected inputs or reinterpret a missing code.",
+    "For each station compare distance to the registered centerline, nearest open mapped support, closest hydraulic axis and signed displacement along the registered line. Treat the direct and any alternative routes as geometric evidence only. Inspect the local section, contributing branches and bank width at each station. Bound the implied velocity if the observed semidiurnal lag between stations represented a translating salt front. Compare the two clock methods and retain sign disagreements. Do not use the strongest lag to choose a position or retune a reach.",
+    "If a point lies on a different water body or moves appreciably along a channel, freeze alternatives for a separate physical test. Otherwise investigate storage or transverse mixing. No authority for a location change follows from a single map or phase error."
+  ],
+  "measured": [
+    "Coordinate mismatches, centerline and shoreline positions, separate station and reach evidence, characteristic translation scale."
+  ],
+  "limitations": [
+    "A station card can refer to a shore facility instead of a sensor intake. A salt peak is not a tidal height crest. Map lines cannot identify submerged gates or confirm a current speed."
+  ],
+  "reproduction": [
+    "Retain source URLs and content digests. Re-evaluate geometry offline from unchanged public extracts while keeping raw metadata outside the repository."
+  ],
+  "registered_at": "2026-12-30T17:51:02.215057+00:00",
+  "baseline": "fa3c86f4c5ca3ffa0737e1405a604b8c9f3c6665"
+}
