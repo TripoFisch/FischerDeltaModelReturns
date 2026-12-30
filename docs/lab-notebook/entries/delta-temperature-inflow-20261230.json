@@ -1,0 +1,78 @@
+{
+  "id": "delta-temperature-inflow-20261230",
+  "title": "Can a week of heat exchange predict incoming water temperatures?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Estimating incoming temperatures from accumulated surface heat improved the first week slightly and made the second week substantially worse. Keeping a constant input was better overall.",
+  "question": "Can the prior weather and measured water replace the constant temperatures at the modeled inflows?",
+  "method": [
+    "Estimate sensitivity to accumulated surface heat from each prior week, then test two heat balances and an air-temperature response without later water observations."
+  ],
+  "measured": [
+    "Input-station errors, support and changes against the six earlier constant temperature inputs on all seven development dates."
+  ],
+  "limitations": [
+    "Seven reused development starts with reconstructed hydrology and later retrievals. These are retrospective tests, with weather and water support through hour 334 or 332. No protected period was opened.",
+    "The fitted depth represents sensitivity, not surveyed bathymetry. One Delta weather estimate cannot capture every upstream catchment. A count of quarter-hour readings can overstate the number of hours represented."
+  ],
+  "results": [
+    "Across 38,581 matched observations, 38 of 41 scored source histories supported a heat estimate. The air response was usable in 37. Unsupported cases kept the original constant. Vernalis on September 3 had no matching observations.",
+    "The original input scored 1.030 °C averaged by source and date. Heat relative to the preceding daily pattern scored 1.140, heat relative to the weekly mean flux 1.102 and a simple air response 1.031 °C. The two heat methods won on two starts each and the air model on four.",
+    "Week one improved from 0.849 to 0.832 °C under the primary heat estimate, then week two deteriorated from 1.157 to 1.367 °C. Each of the six source means worsened. The result persisted with a minimum sample count of 75% of elapsed hours, 1.155 against 1.042 °C.",
+    "At Freeport on the September 18 start, primary error increased from 0.407 to 0.886 °C. The weekly reference scored 0.872. The negative air coefficient there failed the admissibility rule, so the constant remained."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "A regression of water temperature on accumulated local heat can mistake advected heat for local storage. Applying the inferred response for two weeks leaves no explicit mechanism to replace warmed water with a different upstream parcel.",
+  "prediction": "None of the three methods met the safeguards. The weak first-week advantage did not persist.",
+  "decision": "Reject the cumulative response as an inflow driver. Test short cycles and finite replacement separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the cumulative response as an inflow driver. Test short cycles and finite replacement separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_temp_cycles_20261230/delta-temperature-inflow.md"
+    },
+    {
+      "label": "Replay instructions and score definitions",
+      "path": "tools/validation/delta_temp_cycles_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and independent comparisons",
+      "path": "tools/validation/delta_temp_cycles_20261230/checks.py"
+    },
+    {
+      "label": "Native observation rules and shared controls",
+      "path": "tools/validation/delta_temp_cycles_20261230/clock_scores.py"
+    },
+    {
+      "label": "Thermal sensitivity and projection",
+      "path": "tools/validation/delta_temp_cycles_20261230/inflow.py"
+    },
+    {
+      "label": "Source and week errors with history diagnostics",
+      "path": "tools/validation/delta_temp_cycles_20261230/inflow.json"
+    },
+    {
+      "label": "Frozen forcing selection",
+      "path": "tools/validation/delta_temp_cycles_20261230/source.py"
+    },
+    {
+      "label": "Weather construction",
+      "path": "tools/validation/delta_sky_heat_20261230/local_cycles.py"
+    }
+  ]
+}

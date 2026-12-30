@@ -1,0 +1,12 @@
+# How should a temperature correction end as different water arrives?
+
+The continuity experiments narrowed day-one error but failed at Rio Vista. Earlier water labels show fast replacement there. An offset tied to conditions at a thermometer may be unreliable for a newly arrived water mass. Test whether the already reconstructed water pathways predict when to stop relying on the local change forecast. No site labels, flow thresholds, fitted coefficients or selection by date. The transport labels are numerical proxies. Independent label limiters do not exactly partition water.
+
+Use the prior [first-tide comparison](delta-temperature-handoff.md) windows, archive digest, pre-issue time rule, daily checks, station and lead guards. Compare against its linear handoff in addition to the original travel and holding. Verify the baseline series of the identical-flow water and heat tracer study and require the archived heat and tag results on the same clock. No new simulation and no access to the protected periods.
+
+Primary. Use the linear handoff from holding to the cycle-anchored forecast. As the tracer of water present at issue diminishes, shift toward the original fallback water model in proportion to the replacement signal. The rationale for returning to fallback is to reduce dependence on a local forecast and restart where the channel is now dominated by a remote thermal boundary. This also changes weather, so the estimate does not isolate the source of a gain.
+Alternative one. Keep the water weighting but return to the travel and weather forecast without a local offset. This retains the same weather.
+Alternative two. Use the complement of the other-inflow label instead of the original water tag, retaining dependence on local changes for drainage and marine water. The other class includes minor freshwater ports. Return to fallback for replacement as in the primary method.
+Alternative three. Return to fallback according to modeled thermal sensitivity from the two opposite heat pulses. Stop if any mixing weight would require more than 0.01 adjustment to bring within [0,1]. Count all smaller numerical bounds corrections. Do not normalize labels together or modify the water calculation.
+
+Apply the original first-tide rules, including comparison with fallback in September at Rio Vista, and require lower overall error than the linear handoff. Show whether conditions change at other stations. Report daily temperature band errors separately, without claims about fish. No promotion of an observation-space mixture on earlier replays.

@@ -1,0 +1,75 @@
+{
+  "id": "delta-temperature-waves-20261230",
+  "title": "Can a thermometer supply the daily and tidal cycles missing from a forecast?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Repeating the prior daily temperature rhythm helped more than a smoothed forecast alone. Adding a tidal rhythm did not improve the average over the daily rhythm.",
+  "question": "Can modelled changes in the daily mean be combined with separate temperature cycles from measured water?",
+  "method": [
+    "Separate a 25-hour running mean from the simulated trace and predict the faster variations from the preceding seven days of thermometer readings."
+  ],
+  "measured": [
+    "Matched water temperatures through 332 or 334 hours and daily temperature range errors on the same observation support."
+  ],
+  "limitations": [
+    "Seven reused development starts with reconstructed hydrology and later retrievals. These are retrospective tests, with weather and water support through hour 334 or 332. No protected period was opened.",
+    "The decomposition describes a gauge. The same frequencies can represent different processes at different stations. The temperature bands cannot establish fish behavior."
+  ],
+  "results": [
+    "All 39 prior weeks passed the support test, with 664 to 672 measurements each. Median fitted amplitudes were 0.199 °C for a solar day and 0.082 °C for 745 minutes. No history lacked a day or failed the conditioning limit.",
+    "Both rhythms scored 0.611 °C across 50,345 quarter hours averaged by station and start. The daily rhythm alone scored 0.610, the slow trend alone 0.630, the original change 0.616 and holding 0.847 °C.",
+    "Day one scored 0.232 °C with both cycles, 0.230 with the daily cycle and 0.265 with the slow trend, against 0.259 held. Both cycles beat the original change forecast overall on every date, but lost on the partial last day, 0.742 against 0.731 °C.",
+    "Mean Rio Vista error was 0.587 °C against 0.486 for travel and weather. On September 18 both cycles scored 0.687 against the original fallback's 0.221 °C.",
+    "The green range classification had 32 false inclusions and 38 false exclusions, for 17.8% balanced error against 17.2% held. Only one start supplied observations outside the white range."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "Daily heating produced a larger fitted oscillation than the semidiurnal clock at the median station and date. A week cannot resolve neighboring tidal constituents or identify the forcing uniquely.",
+  "prediction": "A clear first-day improvement coexists with a mean Rio Vista loss of 20.8% against travel and weather. The average advantage over the earlier change forecast was under 0.005 °C.",
+  "decision": "Do not replace the temperature calculation with fitted cycles. Investigate slower changes in the supplied water.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Do not replace the temperature calculation with fitted cycles. Investigate slower changes in the supplied water."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_temp_cycles_20261230/delta-temperature-waves.md"
+    },
+    {
+      "label": "Replay instructions and score definitions",
+      "path": "tools/validation/delta_temp_cycles_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and independent comparisons",
+      "path": "tools/validation/delta_temp_cycles_20261230/checks.py"
+    },
+    {
+      "label": "Native observation rules and shared controls",
+      "path": "tools/validation/delta_temp_cycles_20261230/clock_scores.py"
+    },
+    {
+      "label": "Daily and tidal fits and slow temperature forecast",
+      "path": "tools/validation/delta_temp_cycles_20261230/waves.py"
+    },
+    {
+      "label": "Harmonic amplitudes and errors",
+      "path": "tools/validation/delta_temp_cycles_20261230/waves.json"
+    },
+    {
+      "label": "Matched daily range calculation",
+      "path": "tools/validation/delta_light_20261230/bands.py"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "delta-temperature-routed-20261230",
+  "title": "Do better upstream temperature cycles reach the Delta thermometers?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The stronger daily temperature estimates at the inflows lost almost all their advantage after transport. Mean interior error fell by just 0.00063 °C, with gains concentrated in the west.",
+  "question": "Do the daily water cycles improve temperatures after transport through the channel system?",
+  "method": [
+    "Repeat the unchanged hydrodynamics and heat budget with three pre-issue estimates of incoming temperatures. Separate numerical effects from measurable gains."
+  ],
+  "measured": [
+    "Heat residuals, whole-network temperature checks and errors at six inland thermometers."
+  ],
+  "limitations": [
+    "Seven reused development starts with reconstructed hydrology and later retrievals. These are retrospective tests, with weather and water support through hour 334 or 332. No protected period was opened.",
+    "Only the temperature boundary was changed. Hydraulics and the previous fallback weather were fixed. The last partial days excluded the unsupported tail. No new instrument uncertainty estimate was available."
+  ],
+  "results": [
+    "All seven baseline digests and all scored control times matched. The 28 runs retained identical temperatures through issue and stayed inside the temperature bounds. The largest relative heat imbalance was below four parts per billion.",
+    "On 50,954 matched observations, error averaged 1.03248 °C with constant inputs and 1.03185 °C with a daily cycle. Adding the semidiurnal cycle scored 1.03280 °C. Repeating the hourly bins scored 1.03071 °C.",
+    "The daily cycle improved four dates and three stations. Removing one start could reverse the gain. The hourly bins improved five starts but still only three stations. September 18 Rio Vista improved from 0.22085 to 0.21827 °C with the daily cycle.",
+    "Daily cycles helped Mallard Island, Rio Vista and Beldon Landing but increased average errors at Holland Cut, Old River at Highway 4 and Turner Cut by 0.00059, 0.00054 and 0.00143 °C respectively.",
+    "On the 50,345 readings with a prior thermometer, the daily method scored 1.01468 °C against 1.01522 for the control and 0.84688 for holding."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "Advection, mixing and heat exchange can attenuate the upstream cycle. Improving an inflow thermometer does not ensure an appreciable change at an interior gauge.",
+  "prediction": "No transported alternative passed the four-station threshold. The average changes were much smaller than 0.01 °C and cannot support a claim of resolved field improvement.",
+  "decision": "Retain the operating boundaries. Investigate slower heat supply and weather differences across the Delta before repeating a transport trial.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the operating boundaries. Investigate slower heat supply and weather differences across the Delta before repeating a transport trial."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_temp_cycles_20261230/delta-temperature-routed.md"
+    },
+    {
+      "label": "Replay instructions and score definitions",
+      "path": "tools/validation/delta_temp_cycles_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and independent comparisons",
+      "path": "tools/validation/delta_temp_cycles_20261230/checks.py"
+    },
+    {
+      "label": "Native observation rules and shared controls",
+      "path": "tools/validation/delta_temp_cycles_20261230/clock_scores.py"
+    },
+    {
+      "label": "Full heat replay and exact-clock comparisons",
+      "path": "tools/validation/delta_temp_cycles_20261230/routed.py"
+    },
+    {
+      "label": "Heat ledgers and interior errors",
+      "path": "tools/validation/delta_temp_cycles_20261230/routed.json"
+    },
+    {
+      "label": "Water cycle methods",
+      "path": "tools/validation/delta_temp_cycles_20261230/rhythm.py"
+    },
+    {
+      "label": "Prior input-level tests",
+      "path": "tools/validation/delta_temp_cycles_20261230/rhythm.json"
+    },
+    {
+      "label": "Original fallback metrics",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    }
+  ]
+}

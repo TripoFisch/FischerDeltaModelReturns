@@ -1,0 +1,78 @@
+{
+  "id": "delta-temperature-rhythm-20261230",
+  "title": "Do incoming rivers repeat a daily cycle instead of accumulating heat?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Repeating just the measured daily temperature cycle improved all six inflow means and every start. The improvement was 3.6% overall at the inputs. A transport test was still needed to tell whether that helped the interior.",
+  "question": "Can repeating only the measured cycle improve the upstream temperatures without the heat forecast's drift?",
+  "method": [
+    "Test a prior daily harmonic, two harmonics, observed hourly means and a heat calculation that replaces water over one day."
+  ],
+  "measured": [
+    "Paired observations at the six temperature sources against the same constant water estimates."
+  ],
+  "limitations": [
+    "Seven reused development starts with reconstructed hydrology and later retrievals. These are retrospective tests, with weather and water support through hour 334 or 332. No protected period was opened.",
+    "The same early measurements defined the cycle and the earlier constant. Three sparse histories kept the constant. The methods cannot infer changes in reservoir releases or the weather along an upstream reach."
+  ],
+  "results": [
+    "The primary daily harmonic reduced equal-station and date root mean square error from 1.030 to 0.993 °C across 38,581 readings. The first week dropped from 0.849 to 0.791 and the second from 1.157 to 1.131 °C. All seven date omissions preserved at least 0.023 °C of average improvement.",
+    "The largest mean improvement was at Vernalis, from 1.252 to 1.160 °C. Freeport improved from 0.965 to 0.953 °C, with September 18 nearly unchanged.",
+    "The daily rhythm and both related alternatives had enough history on 38 of 41 scored station and start pairs. Eight individual pairs worsened with the daily method, including a 2.5% increase at Vernalis on October 18.",
+    "Using both harmonics scored 0.992 °C and hourly bins 0.994 °C. Both passed the source tests. Explicit daily replacement in the prior heat estimate scored 0.990 °C overall but increased September 18 Freeport error by 18.4%."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "A repeatable water temperature cycle can persist when the river is continually replacing the water. The observed cycle does not determine a parcel's residence time.",
+  "prediction": "The daily, two-cycle and hourly methods passed the upstream checks. The replacement estimate failed the Freeport safeguard despite a slightly smaller overall error.",
+  "decision": "Advance the three measured cycles to a full heat transport replay. Keep the one-day replacement assumption out of that test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Advance the three measured cycles to a full heat transport replay. Keep the one-day replacement assumption out of that test."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_temp_cycles_20261230/delta-temperature-rhythm.md"
+    },
+    {
+      "label": "Replay instructions and score definitions",
+      "path": "tools/validation/delta_temp_cycles_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and independent comparisons",
+      "path": "tools/validation/delta_temp_cycles_20261230/checks.py"
+    },
+    {
+      "label": "Native observation rules and shared controls",
+      "path": "tools/validation/delta_temp_cycles_20261230/clock_scores.py"
+    },
+    {
+      "label": "Measured cycles and short-memory heat calculation",
+      "path": "tools/validation/delta_temp_cycles_20261230/rhythm.py"
+    },
+    {
+      "label": "Input station comparisons and acceptance checks",
+      "path": "tools/validation/delta_temp_cycles_20261230/rhythm.json"
+    },
+    {
+      "label": "Shared input clock and scoring",
+      "path": "tools/validation/delta_temp_cycles_20261230/inflow.py"
+    },
+    {
+      "label": "Harmonic basis",
+      "path": "tools/validation/delta_temp_cycles_20261230/waves.py"
+    }
+  ]
+}
