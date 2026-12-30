@@ -1,0 +1,71 @@
+{
+  "id": "budget216-advisory-20261230",
+  "title": "Can a bounded live-style stream reproduce the warning without knowing the future?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "A small streaming implementation reproduced the earlier numerical review decisions without access to later reports.",
+  "question": "Does a small station-blind implementation give the same decisions as the earlier offline warning when it receives only one batch at a time?",
+  "method": [
+    "Feed the same seven open station windows and admitted bypass data one effective receipt batch at a time. Use the same two information clocks. No storage, retrieval or raw revisions outside this isolated experiment.",
+    "Independently recompute the warning using only ordinary Python, at most 104 hours of quarter-hour memory per station and no site identifiers. Compare every advance, warning, history state and controlled intervention directly with the archived study."
+  ],
+  "measured": [
+    "Require identical natural warnings, supported decisions, coherent flag and all four disturbance decisions. Check late arrivals, signed values, constant flows, deletion-free abstention and future leakage."
+  ],
+  "limitations": [
+    "A stream replay of final writes does not recover missing earlier history. Exact numerical replication would establish implementation equivalence only.",
+    "Offline equivalence cannot identify field faults or reconstruct the lost first-write history."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 19:01 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 19:05 UTC. Keep the standalone advisory offline. Require stronger reversal, first-receipt and field support before operational use."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_advisory_20261230/protocol.md"
+    },
+    {
+      "label": "Station-independent streaming advisory",
+      "path": "tools/validation/budget216_advisory_20261230/river_review.py"
+    },
+    {
+      "label": "Online batch replay and independent comparison",
+      "path": "tools/validation/budget216_advisory_20261230/online_replay.py"
+    },
+    {
+      "label": "Boundedness, time, tide and invalid input tests",
+      "path": "tools/validation/budget216_advisory_20261230/check_advisory.py"
+    },
+    {
+      "label": "All eligible and unsupported decision comparisons",
+      "path": "tools/validation/budget216_advisory_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_advisory_20261230/README.md"
+    }
+  ],
+  "physics": "One station and at most 416 quarter-hour slots provide the prior comparison. The worker does not identify gauges by name or alter reported values.",
+  "prediction": "All 5,409 surviving-clock decisions and 257,932 simulated-clock decisions agreed exactly with the reference alarms, eligibility and historical phase. This is a software test, not a forecast gain.",
+  "decision": "Keep the standalone advisory offline. Require stronger reversal, first-receipt and field support before operational use.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "There were 38 ordinary review flags on a uniform 15-minute delay and no numerical warnings on surviving writes. The missing-context state remained separate.",
+    "The streaming decisions also agreed for all four controlled perturbations at each update. No original measurements changed.",
+    "The surviving replay admitted 593 historical-only batches without issuing a retroactive assessment."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
