@@ -1,0 +1,2716 @@
+{
+  "records": {
+    "08-19": {
+      "water": "e9e465dc975d9c1c6832eb8aaf7ac49e8076bc0148f4ddd72d9e0f7f35092a48",
+      "issue": 1787126400,
+      "warm_start": 1786521600,
+      "restart": 1786611600,
+      "first_score": 1787037300,
+      "early": {
+        "relative_error": 1.9890643871273126e-09,
+        "exchange_J": -2341929359679761.0,
+        "start": 46380589421.63133,
+        "end": 44299202362.66917,
+        "residual": -115.39287281036377
+      },
+      "late": {
+        "relative_error": 1.8387653260187993e-09,
+        "exchange_J": -1540862115393808.2,
+        "start": 44299202362.66917,
+        "end": 38318518878.44755,
+        "residual": -186.99545896053314
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1786521600,
+          "last": 1786611600,
+          "difference": -2.389644899777453
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1786521600,
+          "last": 1786611600,
+          "difference": -1.7840002792240888
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1786521600,
+          "last": 1786611600,
+          "difference": -2.081939294393307
+        },
+        "HOL": {
+          "n": 100,
+          "later_retrievals": 100,
+          "first": 1786521600,
+          "last": 1786611600,
+          "difference": 0.5769387669033469
+        },
+        "OH4": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1786521600,
+          "last": 1786611600,
+          "difference": 1.4656579339727187
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1786521600,
+          "last": 1786611600,
+          "difference": 1.6340745227171645
+        }
+      },
+      "folds": [
+        {
+          "group": "available",
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.389644899777453,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": -1.3256609291092072e+16,
+              "relative_update_error": 5.382006139742084e-17,
+              "budget": {
+                "relative_error": 1.762007413328251e-09,
+                "exchange_J": 3304336492358133.0,
+                "start": 41132310510.99882,
+                "end": 37439410038.09946,
+                "residual": -174.35168039798737
+              }
+            },
+            "E": {
+              "peak": 2.389644899777453,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": -3785332049397889.0,
+              "relative_update_error": 6.458407367690501e-17,
+              "budget": {
+                "relative_error": 1.8255435560098313e-09,
+                "exchange_J": -93833947328294.38,
+                "start": 43394918547.71506,
+                "end": 38063885339.971016,
+                "residual": -183.36898661777377
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "MAL",
+            "HOL"
+          ],
+          "donors": [
+            "RVB",
+            "BDL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.081939294393307,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -1.163011186663266e+16,
+              "relative_update_error": 1.0764012279484169e-17,
+              "budget": {
+                "relative_error": 1.8132332733847877e-09,
+                "exchange_J": 2901312479134051.0,
+                "start": 41520866990.80279,
+                "end": 37483118620.633446,
+                "residual": -179.95047688484192
+              }
+            },
+            "E": {
+              "peak": 2.081939294393307,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -932712881074892.5,
+              "relative_update_error": 1.7087869493681117e-16,
+              "budget": {
+                "relative_error": 1.8841183156459267e-09,
+                "exchange_J": -1107668424894498.8,
+                "start": 44076385143.10994,
+                "end": 38215613046.872185,
+                "residual": -190.99289152026176
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "RVB",
+            "OH4"
+          ],
+          "donors": [
+            "MAL",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.389644899777453,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -1.3905110276702356e+16,
+              "relative_update_error": 1.0764012279484169e-17,
+              "budget": {
+                "relative_error": 1.7693480931016602e-09,
+                "exchange_J": 3527552411986683.0,
+                "start": 40977389109.75413,
+                "end": 37396662635.00008,
+                "residual": -174.8982845544815
+              }
+            },
+            "E": {
+              "peak": 2.389644899777453,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -3055173630374994.0,
+              "relative_update_error": 1.345501534935521e-16,
+              "budget": {
+                "relative_error": 1.7771127696800563e-09,
+                "exchange_J": -432782517290532.7,
+                "start": 43569347219.24465,
+                "end": 38156375553.614876,
+                "residual": -178.95817191898823
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "BDL",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "HOL",
+            "OH4"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.389644899777453,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -1.4190657335078466e+16,
+              "relative_update_error": 1.0764012279484169e-17,
+              "budget": {
+                "relative_error": 1.7561336704960596e-09,
+                "exchange_J": 3738125997994023.0,
+                "start": 40909174332.311195,
+                "end": 37372573166.141884,
+                "residual": -173.56059885025024
+              }
+            },
+            "E": {
+              "peak": 2.389644899777453,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -3645956829122928.0,
+              "relative_update_error": 2.6910030698710423e-18,
+              "budget": {
+                "relative_error": 1.8296810490159658e-09,
+                "exchange_J": -160382192397804.9,
+                "start": 43428214109.17587,
+                "end": 38069171817.26691,
+                "residual": -183.87459041923285
+              }
+            }
+          }
+        }
+      ],
+      "arrays": "a2d4963cf993ab8eee9f340b4076fdbe50021a1dfb0b9f0100428c078f76b0a4",
+      "scores": {
+        "MAL": {
+          "n": 100,
+          "bias": {
+            "all": 1.6304928631252713,
+            "availableD": 0.6542888874477814,
+            "availableE": 1.2056004375881622,
+            "withheldD": 0.8368635410732697,
+            "withheldE": 1.5160618442959255
+          },
+          "rmse": {
+            "all": 1.6346926861986368,
+            "availableD": 0.6812795490422665,
+            "availableE": 1.2133935515839966,
+            "withheldD": 0.8567060861225981,
+            "withheldE": 1.5216306272166715
+          }
+        },
+        "RVB": {
+          "n": 100,
+          "bias": {
+            "all": 0.19808087242974184,
+            "availableD": -0.04376053916083432,
+            "availableE": 0.1466551293267145,
+            "withheldD": -0.0646556388007269,
+            "withheldE": 0.1956879891289606
+          },
+          "rmse": {
+            "all": 0.23878277180515306,
+            "availableD": 0.13012871984129565,
+            "availableE": 0.19627816140532406,
+            "withheldD": 0.13849926085286637,
+            "withheldE": 0.23645005476099673
+          }
+        },
+        "BDL": {
+          "n": 100,
+          "bias": {
+            "all": 1.3094650734795457,
+            "availableD": 0.4233278359307176,
+            "availableE": 0.9669715393914109,
+            "withheldD": 0.40555205239189923,
+            "withheldE": 0.9901647652520066
+          },
+          "rmse": {
+            "all": 1.31392232325761,
+            "availableD": 0.4383411362504336,
+            "availableE": 0.9734203097900915,
+            "withheldD": 0.4208517654788059,
+            "withheldE": 0.9970094462305155
+          }
+        },
+        "HOL": {
+          "n": 99,
+          "bias": {
+            "all": -0.5857319023740276,
+            "availableD": -1.152051050119796,
+            "availableE": -0.6475701872614763,
+            "withheldD": -1.256976051630262,
+            "withheldE": -0.6443522974564436
+          },
+          "rmse": {
+            "all": 0.5981181757567336,
+            "availableD": 1.1579141060179523,
+            "availableE": 0.6582033930545965,
+            "withheldD": 1.2628250330418085,
+            "withheldE": 0.6551147424689275
+          }
+        },
+        "OH4": {
+          "n": 100,
+          "bias": {
+            "all": -1.2473322486877443,
+            "availableD": -1.6773182487487797,
+            "availableE": -1.2788900566101076,
+            "withheldD": -1.7200385856628422,
+            "withheldE": -1.2423468399047852
+          },
+          "rmse": {
+            "all": 1.2668190234913501,
+            "availableD": 1.6861743103369313,
+            "availableE": 1.2967396759728194,
+            "withheldD": 1.7297470342235788,
+            "withheldE": 1.261546102446885
+          }
+        },
+        "TRN": {
+          "n": 100,
+          "bias": {
+            "all": -1.5089992629157178,
+            "availableD": -1.6839712439643018,
+            "availableE": -1.4840001975165478,
+            "withheldD": -2.0153653441535107,
+            "withheldE": -1.509982176886665
+          },
+          "rmse": {
+            "all": 1.5244006150479783,
+            "availableD": 1.6961414661182135,
+            "availableE": 1.4992886155748792,
+            "withheldD": 2.0264086700166444,
+            "withheldE": 1.5253529259226715
+          }
+        }
+      }
+    },
+    "09-03": {
+      "water": "47eed268c6ea6ed1f431057a8cdd95d3d9f9d2432d35c20b9a491b6384de3100",
+      "issue": 1788422400,
+      "warm_start": 1787817600,
+      "restart": 1787907600,
+      "first_score": 1788333300,
+      "early": {
+        "relative_error": 2.5338624658590307e-09,
+        "exchange_J": 186830051158407.25,
+        "start": 43290673283.80861,
+        "end": 42665156218.73728,
+        "residual": 135.91263402998447
+      },
+      "late": {
+        "relative_error": 4.069974105099198e-09,
+        "exchange_J": -1.1152797930176192e+16,
+        "start": 42665156218.73728,
+        "end": 35450889861.93739,
+        "residual": -407.15076875686646
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787817600,
+          "last": 1787907600,
+          "difference": -2.044744577607175
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787817600,
+          "last": 1787907600,
+          "difference": -1.1422689939358317
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787817600,
+          "last": 1787907600,
+          "difference": -1.3307074577239217
+        },
+        "HOL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787817600,
+          "last": 1787907600,
+          "difference": 0.4074408968683125
+        },
+        "OH4": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787817600,
+          "last": 1787907600,
+          "difference": 0.7245468899230626
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1787817600,
+          "last": 1787907600,
+          "difference": 0.9461565091140466
+        }
+      },
+      "folds": [
+        {
+          "group": "available",
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.044744577607175,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": -1.0337750620270074e+16,
+              "relative_update_error": 1.4529146512109237e-16,
+              "budget": {
+                "relative_error": 4.076027855376638e-09,
+                "exchange_J": -7184375172205868.0,
+                "start": 40195555019.43721,
+                "end": 34750644763.64827,
+                "residual": -393.8260419368744
+              }
+            },
+            "E": {
+              "peak": 2.044744577607175,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": -2886333336861354.0,
+              "relative_update_error": 5.0293199464993514e-17,
+              "budget": {
+                "relative_error": 4.078341287037697e-09,
+                "exchange_J": -9976709578413184.0,
+                "start": 41975635593.59123,
+                "end": 35241060298.90477,
+                "residual": -404.02986097335815
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "MAL",
+            "HOL"
+          ],
+          "donors": [
+            "RVB",
+            "BDL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.3307074577239217,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -7265020013393044.0,
+              "relative_update_error": 1.732321314905332e-16,
+              "budget": {
+                "relative_error": 4.0743382375111966e-09,
+                "exchange_J": -8209726151535004.0,
+                "start": 40929604376.07291,
+                "end": 34906662508.207565,
+                "residual": -397.65155601501465
+              }
+            },
+            "E": {
+              "peak": 1.3307074577239217,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -564227045103300.8,
+              "relative_update_error": 5.867539937582577e-17,
+              "budget": {
+                "relative_error": 4.060574987146707e-09,
+                "exchange_J": -1.0880794453877688e+16,
+                "start": 42530367149.19517,
+                "end": 35387441670.32595,
+                "residual": -405.3993282318115
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "RVB",
+            "OH4"
+          ],
+          "donors": [
+            "MAL",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.044744577607175,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -1.157208072621765e+16,
+              "relative_update_error": 1.1176266547776336e-17,
+              "budget": {
+                "relative_error": 4.075978627941235e-09,
+                "exchange_J": -6639755259802367.0,
+                "start": 39900683995.560585,
+                "end": 34628192108.6678,
+                "residual": -392.0890920162201
+              }
+            },
+            "E": {
+              "peak": 2.044744577607175,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -2446436126398131.0,
+              "relative_update_error": 7.543979919749027e-17,
+              "budget": {
+                "relative_error": 4.0874797950379226e-09,
+                "exchange_J": -1.0185026872250262e+16,
+                "start": 42080723317.06549,
+                "end": 35296598198.431465,
+                "residual": -405.5681457519531
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "BDL",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "HOL",
+            "OH4"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.044744577607175,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -1.1087994452194308e+16,
+              "relative_update_error": 1.3411519857331604e-16,
+              "budget": {
+                "relative_error": 4.081680433345701e-09,
+                "exchange_J": -6833356839820238.0,
+                "start": 40016328112.623024,
+                "end": 34701001396.76355,
+                "residual": -393.29837679862976
+              }
+            },
+            "E": {
+              "peak": 2.044744577607175,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -2802514013240844.0,
+              "relative_update_error": 7.543979919749027e-17,
+              "budget": {
+                "relative_error": 4.0783029334340936e-09,
+                "exchange_J": -1.0021759057672494e+16,
+                "start": 41995659321.164215,
+                "end": 35245291060.81276,
+                "residual": -404.1516146659851
+              }
+            }
+          }
+        }
+      ],
+      "arrays": "ee3f3528127e2a499fd15923d01c6796ee31f7057bb40d4d0fd138e1404d0bed",
+      "scores": {
+        "MAL": {
+          "n": 100,
+          "bias": {
+            "all": 0.8591588995191789,
+            "availableD": 0.08189871046278252,
+            "availableE": 0.5065596601698138,
+            "withheldD": 0.3751976034376361,
+            "withheldE": 0.8054065153333879
+          },
+          "rmse": {
+            "all": 0.8863675221031484,
+            "availableD": 0.1716958522087319,
+            "availableE": 0.5393048719125387,
+            "withheldD": 0.4101398513641712,
+            "withheldE": 0.8312154404478663
+          }
+        },
+        "RVB": {
+          "n": 100,
+          "bias": {
+            "all": 0.024333184560140424,
+            "availableD": -0.17972448984781855,
+            "availableE": -0.017001654307047077,
+            "withheldD": -0.2689253489176428,
+            "withheldE": 0.021200364430745893
+          },
+          "rmse": {
+            "all": 0.123970136224648,
+            "availableD": 0.2078718224050359,
+            "availableE": 0.11829668448554853,
+            "withheldD": 0.2863548808086553,
+            "withheldE": 0.1228540851410796
+          }
+        },
+        "BDL": {
+          "n": 100,
+          "bias": {
+            "all": 0.5768099276224771,
+            "availableD": -0.003329537709554309,
+            "availableE": 0.379161516825358,
+            "withheldD": -0.13011334737141955,
+            "withheldE": 0.4797760836283365
+          },
+          "rmse": {
+            "all": 0.5854534440699812,
+            "availableD": 0.09140348741482206,
+            "availableE": 0.3915367225086078,
+            "withheldD": 0.1582446708884815,
+            "withheldE": 0.48993719599525853
+          }
+        },
+        "HOL": {
+          "n": 99,
+          "bias": {
+            "all": -0.48734975958245125,
+            "availableD": -0.9525743049938407,
+            "availableE": -0.537627642938719,
+            "withheldD": -0.9415247646378886,
+            "withheldE": -0.5299130920341657
+          },
+          "rmse": {
+            "all": 0.4987013279908202,
+            "availableD": 0.9577523896041789,
+            "availableE": 0.5473977509554826,
+            "withheldD": 0.9470968188450664,
+            "withheldE": 0.5399514061015144
+          }
+        },
+        "OH4": {
+          "n": 100,
+          "bias": {
+            "all": -1.3138661872016058,
+            "availableD": -1.671413909064399,
+            "availableE": -1.3392180739508734,
+            "withheldD": -1.76188052283393,
+            "withheldE": -1.3146206961737739
+          },
+          "rmse": {
+            "all": 1.3265219070023724,
+            "availableD": 1.6801720249668377,
+            "availableE": 1.3511318873206868,
+            "withheldD": 1.7701752414132457,
+            "withheldE": 1.3270528555210597
+          }
+        },
+        "TRN": {
+          "n": 100,
+          "bias": {
+            "all": -1.7531938913133405,
+            "availableD": -1.9308158281114363,
+            "availableE": -1.7400577714708112,
+            "withheldD": -2.1447513177659774,
+            "withheldE": -1.7537179925706647
+          },
+          "rmse": {
+            "all": 1.7639367053410846,
+            "availableD": 1.9400972953921236,
+            "availableE": 1.7507820693251483,
+            "withheldD": 2.1534631872827035,
+            "withheldE": 1.7644492041475373
+          }
+        }
+      }
+    },
+    "09-18": {
+      "water": "688668254cb6d5561db2a6e1208eec343ca5944a9fd46b082742b56e7fea8d2b",
+      "issue": 1789718400,
+      "warm_start": 1789113600,
+      "restart": 1789203600,
+      "first_score": 1789629300,
+      "early": {
+        "relative_error": 3.1739051548343135e-09,
+        "exchange_J": -1217325777494194.8,
+        "start": 39849103752.95334,
+        "end": 38968729016.98776,
+        "residual": 162.33694875240326
+      },
+      "late": {
+        "relative_error": 2.2924171827926876e-09,
+        "exchange_J": -8735969887549697.0,
+        "start": 38968729016.98776,
+        "end": 34614841147.50519,
+        "residual": 213.62907123565674
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1789113600,
+          "last": 1789203600,
+          "difference": -0.2168058011398061
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1789113600,
+          "last": 1789203600,
+          "difference": -1.0383081950239086
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1789113600,
+          "last": 1789203600,
+          "difference": 0.28844921082684416
+        },
+        "HOL": {
+          "n": 100,
+          "later_retrievals": 100,
+          "first": 1789113600,
+          "last": 1789203600,
+          "difference": 2.0273005739847814
+        },
+        "OH4": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1789113600,
+          "last": 1789203600,
+          "difference": 2.0724163034436986
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1789113600,
+          "last": 1789203600,
+          "difference": 1.3932515113922892
+        }
+      },
+      "folds": [
+        {
+          "group": "available",
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.0724163034436986,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": -308831830726691.44,
+              "relative_update_error": 3.0973400650955063e-17,
+              "budget": {
+                "relative_error": 2.269232794832046e-09,
+                "exchange_J": -8479015764946506.0,
+                "start": 38894951704.344025,
+                "end": 34505074551.749344,
+                "residual": 211.16181826591492
+              }
+            },
+            "E": {
+              "peak": 2.0724163034436986,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": -398059924014582.0,
+              "relative_update_error": 1.5792610455363506e-16,
+              "budget": {
+                "relative_error": 2.2867049789766757e-09,
+                "exchange_J": -8542496557554872.0,
+                "start": 38873635867.43818,
+                "end": 34551897677.32286,
+                "residual": 212.77361464500427
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "MAL",
+            "HOL"
+          ],
+          "donors": [
+            "RVB",
+            "BDL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.0724163034436986,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -3594593287109827.5,
+              "relative_update_error": 1.8354607793158555e-17,
+              "budget": {
+                "relative_error": 2.2608419018172116e-09,
+                "exchange_J": -7167892759978773.0,
+                "start": 38110011079.31222,
+                "end": 34248857483.68268,
+                "residual": 207.89825081825256
+              }
+            },
+            "E": {
+              "peak": 2.0724163034436986,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -353106209795223.75,
+              "relative_update_error": 4.8945620781756145e-17,
+              "budget": {
+                "relative_error": 2.2838826397443006e-09,
+                "exchange_J": -8570816907818175.0,
+                "start": 38884374929.60238,
+                "end": 34559675521.09599,
+                "residual": 212.5509796142578
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "RVB",
+            "OH4"
+          ],
+          "donors": [
+            "MAL",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.0273005739847814,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 1732369372005088.5,
+              "relative_update_error": 4.5886519482896385e-17,
+              "budget": {
+                "relative_error": 2.2941194427668864e-09,
+                "exchange_J": -9450668349814900.0,
+                "start": 39382577409.72668,
+                "end": 34751263395.76906,
+                "residual": 215.12880897521973
+              }
+            },
+            "E": {
+              "peak": 2.0273005739847814,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -4674145272117.461,
+              "relative_update_error": 1.9370325021295585e-17,
+              "budget": {
+                "relative_error": 2.2959115439063133e-09,
+                "exchange_J": -8728488719293250.0,
+                "start": 38967612403.21038,
+                "end": 34608903707.37145,
+                "residual": 213.94804191589355
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "BDL",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "HOL",
+            "OH4"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.0724163034436986,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -725945276075969.2,
+              "relative_update_error": 1.4760163766998338e-16,
+              "budget": {
+                "relative_error": 2.268783396799059e-09,
+                "exchange_J": -8283916740353472.0,
+                "start": 38795306829.67865,
+                "end": 34477180826.58017,
+                "residual": 210.78818488121033
+              }
+            },
+            "E": {
+              "peak": 2.0724163034436986,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -455074989475245.3,
+              "relative_update_error": 1.472192500076259e-16,
+              "budget": {
+                "relative_error": 2.286025164140518e-09,
+                "exchange_J": -8514631851630713.0,
+                "start": 38860015450.46239,
+                "end": 34548578912.08486,
+                "residual": 212.66400527954102
+              }
+            }
+          }
+        }
+      ],
+      "arrays": "0f47b7547fa57bd1a63bb08c890c70d23e527bc054cfc9d2e6a5002484777dd5",
+      "scores": {
+        "MAL": {
+          "n": 100,
+          "bias": {
+            "all": -0.07267092386881491,
+            "availableD": -0.2006230036417641,
+            "availableE": -0.1390537707010903,
+            "withheldD": -0.3577867190043129,
+            "withheldE": -0.10276499430338522
+          },
+          "rmse": {
+            "all": 0.1291906904474834,
+            "availableD": 0.224375959843554,
+            "availableE": 0.17235729746248388,
+            "withheldD": 0.37261304370160775,
+            "withheldE": 0.14488186643899417
+          }
+        },
+        "RVB": {
+          "n": 100,
+          "bias": {
+            "all": -0.34339514202541765,
+            "availableD": -0.5278611988491481,
+            "availableE": -0.4004325909084743,
+            "withheldD": -0.3125982899136014,
+            "withheldE": -0.3426962513393825
+          },
+          "rmse": {
+            "all": 0.35424050147095665,
+            "availableD": 0.5341149820510706,
+            "availableE": 0.40912418858750577,
+            "withheldD": 0.32528731009918876,
+            "withheldE": 0.35360674370032286
+          }
+        },
+        "BDL": {
+          "n": 100,
+          "bias": {
+            "all": -0.32168387095133527,
+            "availableD": -0.4336558787028001,
+            "availableE": -0.3777738634745286,
+            "withheldD": -0.4582757631937669,
+            "withheldE": -0.3824973169962571
+          },
+          "rmse": {
+            "all": 0.3661673662925909,
+            "availableD": 0.46438884329100216,
+            "availableE": 0.414250961942194,
+            "withheldD": 0.48907894031351296,
+            "withheldE": 0.4190516733153911
+          }
+        },
+        "HOL": {
+          "n": 99,
+          "bias": {
+            "all": -1.2416915229942933,
+            "availableD": -1.2070669801414484,
+            "availableE": -1.2531470010845218,
+            "withheldD": -1.5524974313515476,
+            "withheldE": -1.2838891068960552
+          },
+          "rmse": {
+            "all": 1.2567005402034055,
+            "availableD": 1.2200574264662511,
+            "availableE": 1.267221310570579,
+            "withheldD": 1.5646857808228347,
+            "withheldE": 1.2979916868921055
+          }
+        },
+        "OH4": {
+          "n": 100,
+          "bias": {
+            "all": -1.7076492500305176,
+            "availableD": -1.5547480583190918,
+            "availableE": -1.6900621414184571,
+            "withheldD": -1.3915171432495117,
+            "withheldE": -1.6672543334960936
+          },
+          "rmse": {
+            "all": 1.7132654988726113,
+            "availableD": 1.5577919661560016,
+            "availableE": 1.6949508102855324,
+            "withheldD": 1.3957367840065467,
+            "withheldE": 1.6726021676327711
+          }
+        },
+        "TRN": {
+          "n": 100,
+          "bias": {
+            "all": -1.7488176303439666,
+            "availableD": -1.4593414645724823,
+            "availableE": -1.7257943492465546,
+            "withheldD": -1.5607094340854217,
+            "withheldE": -1.7453626971774627
+          },
+          "rmse": {
+            "all": 1.7527038849344503,
+            "availableD": 1.465464179893263,
+            "availableE": 1.7299870261685393,
+            "withheldD": 1.5655364524134427,
+            "withheldE": 1.7492452905310019
+          }
+        }
+      }
+    },
+    "10-03": {
+      "water": "9d03e40e80b3c4babd669abf275950eb2e54a26669fc4c072d7cbfcd8e21f71b",
+      "issue": 1791014400,
+      "warm_start": 1790409600,
+      "restart": 1790499600,
+      "first_score": 1790925300,
+      "early": {
+        "relative_error": 6.958872060277461e-10,
+        "exchange_J": -1562620364392342.0,
+        "start": 37675677061.748634,
+        "end": 36868529713.49394,
+        "residual": -33.34482979774475
+      },
+      "late": {
+        "relative_error": 2.555558756189923e-09,
+        "exchange_J": 341455749473634.9,
+        "start": 36868529713.49394,
+        "end": 35334118246.31578,
+        "residual": -229.37364917993546
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790409600,
+          "last": 1790499600,
+          "difference": -0.8419033990572519
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790409600,
+          "last": 1790499600,
+          "difference": -1.0216582794525177
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790409600,
+          "last": 1790499600,
+          "difference": -0.7404561142454574
+        },
+        "HOL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790409600,
+          "last": 1790499600,
+          "difference": 0.9552718814056694
+        },
+        "OH4": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790409600,
+          "last": 1790499600,
+          "difference": 1.1947321183610673
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1790409600,
+          "last": 1790499600,
+          "difference": 1.147891513585257
+        }
+      },
+      "folds": [
+        {
+          "group": "available",
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.1947321183610673,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": -4184319566702710.0,
+              "relative_update_error": 7.760067926363798e-17,
+              "budget": {
+                "relative_error": 2.478492396129981e-09,
+                "exchange_J": 1763832152428747.2,
+                "start": 35868931154.797646,
+                "end": 34889320725.92889,
+                "residual": -220.8212525844574
+              }
+            },
+            "E": {
+              "peak": 1.1947321183610673,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": -1332003567404744.8,
+              "relative_update_error": 8.08340408996229e-18,
+              "budget": {
+                "relative_error": 2.5115656050968546e-09,
+                "exchange_J": 798864604129998.0,
+                "start": 36550325325.67628,
+                "end": 35177733821.89457,
+                "residual": -224.90030333399773
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "MAL",
+            "HOL"
+          ],
+          "donors": [
+            "RVB",
+            "BDL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.1947321183610673,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -5318275950006449.0,
+              "relative_update_error": 1.7460152834318545e-16,
+              "budget": {
+                "relative_error": 2.4924156436638447e-09,
+                "exchange_J": 2143332599726186.2,
+                "start": 35598038564.42407,
+                "end": 34774103571.88817,
+                "residual": -221.61252826452255
+              }
+            },
+            "E": {
+              "peak": 1.1947321183610673,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -451606951502054.25,
+              "relative_update_error": 5.941302006122283e-17,
+              "budget": {
+                "relative_error": 2.540897027823518e-09,
+                "exchange_J": 507461550477405.9,
+                "start": 36760644631.91199,
+                "end": 35266181277.39101,
+                "residual": -227.88432921469212
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "RVB",
+            "OH4"
+          ],
+          "donors": [
+            "MAL",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.147891513585257,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -3474636303921821.0,
+              "relative_update_error": 5.496714781174357e-17,
+              "budget": {
+                "relative_error": 2.4830636784231255e-09,
+                "exchange_J": 1481162777914971.0,
+                "start": 36038468484.65452,
+                "end": 34999995618.94784,
+                "residual": -221.48182827234268
+              }
+            },
+            "E": {
+              "peak": 1.147891513585257,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -940314580922399.8,
+              "relative_update_error": 1.5277633730028727e-16,
+              "budget": {
+                "relative_error": 2.5247491779408138e-09,
+                "exchange_J": 658122213672640.8,
+                "start": 36643896512.126915,
+                "end": 35240576806.934555,
+                "residual": -226.23219394683838
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "BDL",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "HOL",
+            "OH4"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.1947321183610673,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -4591744000484570.0,
+              "relative_update_error": 1.9400169815909495e-17,
+              "budget": {
+                "relative_error": 2.483004546408398e-09,
+                "exchange_J": 1921765339101516.2,
+                "start": 35771600903.05807,
+                "end": 34850381257.7232,
+                "residual": -221.07527214288712
+              }
+            },
+            "E": {
+              "peak": 1.1947321183610673,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -1298486393905205.2,
+              "relative_update_error": 8.083404089962289e-17,
+              "budget": {
+                "relative_error": 2.512339061498478e-09,
+                "exchange_J": 782826321970695.0,
+                "start": 36558332294.97861,
+                "end": 35179775940.029915,
+                "residual": -224.98005357384682
+              }
+            }
+          }
+        }
+      ],
+      "arrays": "2d30ab6183d38e619833f7adeacea9f4c6527d8166f9deb5ee34d21dcc459065",
+      "scores": {
+        "MAL": {
+          "n": 100,
+          "bias": {
+            "all": 0.1374159283108179,
+            "availableD": -0.26831616931491453,
+            "availableE": -0.055342402988010235,
+            "withheldD": -0.28388911777072506,
+            "withheldE": 0.10465723461574954
+          },
+          "rmse": {
+            "all": 0.2707312059268552,
+            "availableD": 0.3514929720022622,
+            "availableE": 0.23276832280225232,
+            "withheldD": 0.363812903465077,
+            "withheldE": 0.2522119602505681
+          }
+        },
+        "RVB": {
+          "n": 100,
+          "bias": {
+            "all": 0.01639519373575844,
+            "availableD": -0.25271777470906576,
+            "availableE": -0.06131139119466148,
+            "withheldD": -0.14041600545247399,
+            "withheldE": 0.01262627283732094
+          },
+          "rmse": {
+            "all": 0.16107750344337712,
+            "availableD": 0.29616869407792884,
+            "availableE": 0.16757919802177368,
+            "withheldD": 0.20750627769063465,
+            "withheldE": 0.15852566944623062
+          }
+        },
+        "BDL": {
+          "n": 100,
+          "bias": {
+            "all": -0.09835869895087342,
+            "availableD": -0.5056218825446234,
+            "availableE": -0.27473174201117617,
+            "withheldD": -0.5208434592352973,
+            "withheldE": -0.23315114127265077
+          },
+          "rmse": {
+            "all": 0.2264563875040876,
+            "availableD": 0.5531606696243675,
+            "availableE": 0.3502434380896243,
+            "withheldD": 0.5668376754708907,
+            "withheldE": 0.3216933291523051
+          }
+        },
+        "HOL": {
+          "n": 100,
+          "bias": {
+            "all": -1.2170614475674095,
+            "availableD": -1.468453525967068,
+            "availableE": -1.2630812115139427,
+            "withheldD": -1.67342016643948,
+            "withheldE": -1.266046204037136
+          },
+          "rmse": {
+            "all": 1.2185853802191218,
+            "availableD": 1.4696969016032013,
+            "availableE": 1.2645633639799005,
+            "withheldD": 1.6744675152538517,
+            "withheldE": 1.2675050641546604
+          }
+        },
+        "TRN": {
+          "n": 100,
+          "bias": {
+            "all": -1.2469084209866,
+            "availableD": -1.1949036068386507,
+            "availableE": -1.228012451595731,
+            "withheldD": -1.3731728977627233,
+            "withheldE": -1.2460644382900667
+          },
+          "rmse": {
+            "all": 1.254726015618916,
+            "availableD": 1.2027231237751062,
+            "availableE": 1.2358368326317453,
+            "withheldD": 1.3800381860603859,
+            "withheldE": 1.2538789807164377
+          }
+        }
+      }
+    },
+    "10-18": {
+      "water": "d96e033edbc36bdbc88eb4de789b11638be73db595a35b5011217d6199c4d136",
+      "issue": 1792310400,
+      "warm_start": 1791705600,
+      "restart": 1791795600,
+      "first_score": 1792221300,
+      "early": {
+        "relative_error": 6.060155085850598e-10,
+        "exchange_J": -3295914132618328.5,
+        "start": 36866476451.7772,
+        "end": 35611541969.26753,
+        "residual": -28.56489622592926
+      },
+      "late": {
+        "relative_error": 1.934671545475341e-09,
+        "exchange_J": -9395238489110424.0,
+        "start": 35611541969.26753,
+        "end": 32112983263.550278,
+        "residual": 155.61554622650146
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1791705600,
+          "last": 1791795600,
+          "difference": -0.6028065592280054
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1791705600,
+          "last": 1791795600,
+          "difference": -0.2926933867703177
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1791705600,
+          "last": 1791795600,
+          "difference": -0.011826606473513258
+        },
+        "HOL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1791705600,
+          "last": 1791795600,
+          "difference": 1.2604760588592432
+        },
+        "OH4": {
+          "n": 0,
+          "later_retrievals": 0,
+          "skipped": "insufficient history"
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1791705600,
+          "last": 1791795600,
+          "difference": 1.768942869666911
+        }
+      },
+      "folds": [
+        {
+          "group": "available",
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.768942869666911,
+              "donors": 5,
+              "affected": 563,
+              "adjustment_J": -1126014965325966.8,
+              "relative_update_error": 3.8496137881843637e-17,
+              "budget": {
+                "relative_error": 1.9211267070361366e-09,
+                "exchange_J": -9089465609519104.0,
+                "start": 35342546516.49019,
+                "end": 32037153452.388947,
+                "residual": 153.86895942687988
+              }
+            },
+            "E": {
+              "peak": 1.768942869666911,
+              "donors": 5,
+              "affected": 563,
+              "adjustment_J": -665325325123993.6,
+              "relative_update_error": 1.0879343314434071e-16,
+              "budget": {
+                "relative_error": 1.926905699698982e-09,
+                "exchange_J": -9206818815318288.0,
+                "start": 35452601375.59242,
+                "end": 32038589606.957497,
+                "residual": 154.59790229797363
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "MAL",
+            "HOL"
+          ],
+          "donors": [
+            "RVB",
+            "BDL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.768942869666911,
+              "donors": 3,
+              "affected": 563,
+              "adjustment_J": -537159085187232.6,
+              "relative_update_error": 4.6446427227006996e-17,
+              "budget": {
+                "relative_error": 1.9380424231873776e-09,
+                "exchange_J": -9246535394349994.0,
+                "start": 35483219206.44211,
+                "end": 32053058345.02584,
+                "residual": 155.56914138793945
+              }
+            },
+            "E": {
+              "peak": 1.768942869666911,
+              "donors": 3,
+              "affected": 563,
+              "adjustment_J": -86668891028471.58,
+              "relative_update_error": 8.180429299891773e-17,
+              "budget": {
+                "relative_error": 1.937633058956722e-09,
+                "exchange_J": -9372415516503874.0,
+                "start": 35590837504.13889,
+                "end": 32098173421.767838,
+                "residual": 155.80307388305664
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "RVB",
+            "OH4"
+          ],
+          "donors": [
+            "MAL",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.768942869666911,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -1175226428290050.2,
+              "relative_update_error": 2.3432431754165693e-16,
+              "budget": {
+                "relative_error": 1.922331513763073e-09,
+                "exchange_J": -9073111690670722.0,
+                "start": 35330790314.15764,
+                "end": 32029736558.297585,
+                "residual": 153.93534660339355
+              }
+            },
+            "E": {
+              "peak": 1.768942869666911,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": -549042308834395.9,
+              "relative_update_error": 1.159068499268553e-16,
+              "budget": {
+                "relative_error": 1.9234720644930568e-09,
+                "exchange_J": -9241654934234102.0,
+                "start": 35480380404.80638,
+                "end": 32057499385.52409,
+                "residual": 154.3918571472168
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "BDL",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "HOL"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.2604760588592432,
+              "donors": 3,
+              "affected": 563,
+              "adjustment_J": -1807152408219019.0,
+              "relative_update_error": 5.021235375892648e-17,
+              "budget": {
+                "relative_error": 1.932989601029845e-09,
+                "exchange_J": -8853730899727839.0,
+                "start": 35179828541.59935,
+                "end": 31957326915.61764,
+                "residual": 154.39570665359497
+              }
+            },
+            "E": {
+              "peak": 1.2604760588592432,
+              "donors": 3,
+              "affected": 563,
+              "adjustment_J": -708187767955618.0,
+              "relative_update_error": 2.343243175416569e-17,
+              "budget": {
+                "relative_error": 1.927585889353146e-09,
+                "exchange_J": -9190689482669374.0,
+                "start": 35442361900.47737,
+                "end": 32032650309.893078,
+                "residual": 154.62530994415283
+              }
+            }
+          }
+        }
+      ],
+      "arrays": "d430b40d1efcb59c5730100c6dc9206406c2340af12d63b4c64e422d8e37322f",
+      "scores": {
+        "MAL": {
+          "n": 100,
+          "bias": {
+            "all": -0.7886868540445966,
+            "availableD": -1.0762375513712568,
+            "availableE": -0.938849054972331,
+            "withheldD": -0.8783673350016278,
+            "withheldE": -0.7964547030131024
+          },
+          "rmse": {
+            "all": 0.8887976908247018,
+            "availableD": 1.1466905570304962,
+            "availableE": 1.0205662298872564,
+            "withheldD": 0.965769596039182,
+            "withheldE": 0.8947332356552009
+          }
+        },
+        "RVB": {
+          "n": 100,
+          "bias": {
+            "all": -0.2308549457126197,
+            "availableD": -0.3503244739108618,
+            "availableE": -0.2755434756808814,
+            "withheldD": -0.3626287036471899,
+            "withheldE": -0.23255494647555913
+          },
+          "rmse": {
+            "all": 0.3114638590395696,
+            "availableD": 0.4068586530791337,
+            "availableE": 0.34578727938320153,
+            "withheldD": 0.41750055623676735,
+            "withheldE": 0.31244641038429694
+          }
+        },
+        "BDL": {
+          "n": 100,
+          "bias": {
+            "all": -0.9232853868272578,
+            "availableD": -1.0626566484239375,
+            "availableE": -0.9514671685960566,
+            "withheldD": -1.2459068658616816,
+            "withheldE": -0.951929662492541
+          },
+          "rmse": {
+            "all": 0.9389948833326376,
+            "availableD": 1.0764257740533802,
+            "availableE": 0.9666604916838322,
+            "withheldD": 1.2577881577587744,
+            "withheldE": 0.9671162231528978
+          }
+        },
+        "HOL": {
+          "n": 100,
+          "bias": {
+            "all": -1.0174001439412432,
+            "availableD": -0.8777901395161943,
+            "availableE": -0.9823505528767901,
+            "withheldD": -1.0458076222737627,
+            "withheldE": -1.0254701550801593
+          },
+          "rmse": {
+            "all": 1.0235889602985864,
+            "availableD": 0.8864638567889498,
+            "availableE": 0.9891536436546551,
+            "withheldD": 1.051940283747298,
+            "withheldE": 1.0316309162287705
+          }
+        },
+        "TRN": {
+          "n": 100,
+          "bias": {
+            "all": -2.2278320482042098,
+            "availableD": -1.5565589502122665,
+            "availableE": -2.0909837510850693,
+            "withheldD": -2.0716245630052352,
+            "withheldE": -2.226908719804552
+          },
+          "rmse": {
+            "all": 2.2303106023874433,
+            "availableD": 1.5626314279118172,
+            "availableE": 2.093946572052268,
+            "withheldD": 2.0744968665917876,
+            "withheldE": 2.2293825035845622
+          }
+        }
+      }
+    },
+    "11-02": {
+      "water": "eada0dec80c8da8e2033bc7d4cb1c9857a9979b31009021e7a39bc7f497000dd",
+      "issue": 1793606400,
+      "warm_start": 1793001600,
+      "restart": 1793091600,
+      "first_score": 1793517300,
+      "early": {
+        "relative_error": 1.3264378481837202e-09,
+        "exchange_J": -1362001056933870.5,
+        "start": 29678947549.35658,
+        "end": 29444116054.896656,
+        "residual": 51.40578842163086
+      },
+      "late": {
+        "relative_error": 9.291397899111844e-09,
+        "exchange_J": -5920619794735967.0,
+        "start": 29444116054.896656,
+        "end": 28644582951.004845,
+        "residual": 705.0507171154022
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1793001600,
+          "last": 1793091600,
+          "difference": 1.1003360391581145
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1793001600,
+          "last": 1793091600,
+          "difference": 0.5329376720096939
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1793001600,
+          "last": 1793091600,
+          "difference": 0.663908197803728
+        },
+        "HOL": {
+          "n": 100,
+          "later_retrievals": 100,
+          "first": 1793001600,
+          "last": 1793091600,
+          "difference": 1.5272077009412977
+        },
+        "OH4": {
+          "n": 0,
+          "later_retrievals": 0,
+          "skipped": "insufficient history"
+        },
+        "TRN": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1793001600,
+          "last": 1793091600,
+          "difference": 2.2635830122776692
+        }
+      },
+      "folds": [
+        {
+          "group": "available",
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.2635830122776692,
+              "donors": 5,
+              "affected": 563,
+              "adjustment_J": 7819115727365778.0,
+              "relative_update_error": 8.097325070212548e-17,
+              "budget": {
+                "relative_error": 9.355000918191967e-09,
+                "exchange_J": -8084894842532463.0,
+                "start": 31312036677.77429,
+                "end": 29620520054.791557,
+                "residual": 732.1882345676422
+              }
+            },
+            "E": {
+              "peak": 2.2635830122776692,
+              "donors": 5,
+              "affected": 563,
+              "adjustment_J": 1793368057906349.2,
+              "relative_update_error": 7.692458816701922e-17,
+              "budget": {
+                "relative_error": 9.347075736890265e-09,
+                "exchange_J": -6411511530284992.0,
+                "start": 29872536517.846092,
+                "end": 28875770399.18429,
+                "residual": 714.3762769699097
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "MAL",
+            "HOL"
+          ],
+          "donors": [
+            "RVB",
+            "BDL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.2635830122776692,
+              "donors": 3,
+              "affected": 563,
+              "adjustment_J": 5217638751439057.0,
+              "relative_update_error": 1.2955720112340078e-16,
+              "budget": {
+                "relative_error": 9.315622942967038e-09,
+                "exchange_J": -7384477067806770.0,
+                "start": 30690565828.293465,
+                "end": 29312865015.83652,
+                "residual": 721.7581226825714
+              }
+            },
+            "E": {
+              "peak": 2.2635830122776692,
+              "donors": 3,
+              "affected": 563,
+              "adjustment_J": 343867376372751.25,
+              "relative_update_error": 2.1356694872685597e-16,
+              "budget": {
+                "relative_error": 9.286058792250102e-09,
+                "exchange_J": -6020343377686552.0,
+                "start": 29526263063.10801,
+                "end": 28697947743.125156,
+                "residual": 705.6296193599701
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "RVB",
+            "OH4"
+          ],
+          "donors": [
+            "MAL",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 2.2635830122776692,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 9010147651472258.0,
+              "relative_update_error": 9.716790084255059e-17,
+              "budget": {
+                "relative_error": 9.341925495776344e-09,
+                "exchange_J": -8447657494874125.0,
+                "start": 31596564132.17144,
+                "end": 29810706078.551407,
+                "residual": 734.6324741840363
+              }
+            },
+            "E": {
+              "peak": 2.2635830122776692,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 1583240963242345.0,
+              "relative_update_error": 6.275426929414726e-17,
+              "budget": {
+                "relative_error": 9.350254191730397e-09,
+                "exchange_J": -6356243158167734.0,
+                "start": 29822338931.925404,
+                "end": 28839583149.807076,
+                "residual": 714.0263862609863
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "BDL",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "HOL"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.5272077009412977,
+              "donors": 3,
+              "affected": 563,
+              "adjustment_J": 7553181075478744.0,
+              "relative_update_error": 6.477860056170039e-17,
+              "budget": {
+                "relative_error": 9.365950622493388e-09,
+                "exchange_J": -8002247053384110.0,
+                "start": 31248507138.38417,
+                "end": 29572316453.333233,
+                "residual": 732.265300989151
+              }
+            },
+            "E": {
+              "peak": 1.5272077009412977,
+              "donors": 3,
+              "affected": 563,
+              "adjustment_J": 1686920401228209.8,
+              "relative_update_error": 1.6194650140425096e-16,
+              "budget": {
+                "relative_error": 9.349485050703434e-09,
+                "exchange_J": -6374303733672480.0,
+                "start": 29847107072.868034,
+                "end": 28862674033.680355,
+                "residual": 714.239559173584
+              }
+            }
+          }
+        }
+      ],
+      "arrays": "a8e2d718ad1fb1825e88b718ba17660880e1e6e318c180f182feddec473c1647",
+      "scores": {
+        "MAL": {
+          "n": 96,
+          "bias": {
+            "all": -0.9613974723551006,
+            "availableD": -0.37518631749682946,
+            "availableE": -0.6916286084387036,
+            "withheldD": -0.6063647402657402,
+            "withheldE": -0.9483485056294333
+          },
+          "rmse": {
+            "all": 0.9743214496051613,
+            "availableD": 0.394014914242433,
+            "availableE": 0.7043098504560119,
+            "withheldD": 0.6198795958194864,
+            "withheldE": 0.9611381959913848
+          }
+        },
+        "RVB": {
+          "n": 96,
+          "bias": {
+            "all": -0.3276404727388314,
+            "availableD": 0.15658576400191668,
+            "availableE": -0.1893241195767017,
+            "withheldD": 0.5222448618323712,
+            "withheldE": -0.29685382931320786
+          },
+          "rmse": {
+            "all": 0.3533513964390332,
+            "availableD": 0.18797825078848743,
+            "availableE": 0.22525149939150677,
+            "withheldD": 0.537074349619709,
+            "withheldE": 0.32064380564846845
+          }
+        },
+        "BDL": {
+          "n": 96,
+          "bias": {
+            "all": -0.5105027677836245,
+            "availableD": 0.09588497656362993,
+            "availableE": -0.20757878047448652,
+            "withheldD": 0.14381464101650063,
+            "withheldE": -0.24827805382234114
+          },
+          "rmse": {
+            "all": 0.51648093080696,
+            "availableD": 0.1311313512885344,
+            "availableE": 0.22401104941568178,
+            "withheldD": 0.16706793946745213,
+            "withheldE": 0.2638285748514793
+          }
+        },
+        "HOL": {
+          "n": 95,
+          "bias": {
+            "all": -1.3989883645933279,
+            "availableD": -0.5687333781816809,
+            "availableE": -1.2653114742702913,
+            "withheldD": -0.8713274124770142,
+            "withheldE": -1.3821924834223522
+          },
+          "rmse": {
+            "all": 1.4063739853040984,
+            "availableD": 0.5833071328574131,
+            "availableE": 1.2719039558591017,
+            "withheldD": 0.8827843908092746,
+            "withheldE": 1.3899310753979146
+          }
+        },
+        "TRN": {
+          "n": 96,
+          "bias": {
+            "all": -1.7267637948195145,
+            "availableD": -0.4779131213823959,
+            "availableE": -1.5444756249586746,
+            "withheldD": -0.9534498453140263,
+            "withheldE": -1.7260919411977138
+          },
+          "rmse": {
+            "all": 1.7320376225638972,
+            "availableD": 0.49584899410992805,
+            "availableE": 1.548776456670033,
+            "withheldD": 0.9625875863530424,
+            "withheldE": 1.7313618933575166
+          }
+        }
+      }
+    },
+    "11-19": {
+      "water": "3ec90441b88a3c3c630d19b26a88f441121de9840e16755d37d4583aee383bfd",
+      "issue": 1795089600,
+      "warm_start": 1794470400,
+      "restart": 1794560400,
+      "first_score": 1795000500,
+      "early": {
+        "relative_error": 3.884744092376462e-09,
+        "exchange_J": -701487295087325.9,
+        "start": 25493508149.12551,
+        "end": 26525009424.525223,
+        "residual": 129.0256918668747
+      },
+      "late": {
+        "relative_error": 2.9953611476270493e-11,
+        "exchange_J": -1.5082930719420524e+16,
+        "start": 26525009424.525223,
+        "end": 22932614667.711334,
+        "residual": -1.9488725662231445
+      },
+      "donors": {
+        "MAL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794470400,
+          "last": 1794560400,
+          "difference": 1.1736133384494758
+        },
+        "RVB": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794470400,
+          "last": 1794560400,
+          "difference": -0.12126396250541172
+        },
+        "BDL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794470400,
+          "last": 1794560400,
+          "difference": 0.56495747393114
+        },
+        "HOL": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794470400,
+          "last": 1794560400,
+          "difference": 1.2452242256391166
+        },
+        "OH4": {
+          "n": 101,
+          "later_retrievals": 101,
+          "first": 1794470400,
+          "last": 1794560400,
+          "difference": 1.2487773580519674
+        },
+        "TRN": {
+          "n": 100,
+          "later_retrievals": 100,
+          "first": 1794470400,
+          "last": 1794560400,
+          "difference": 1.0551631164550779
+        }
+      },
+      "folds": [
+        {
+          "group": "available",
+          "targets": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "BDL",
+            "HOL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.2487773580519674,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": 6014284762376246.0,
+              "relative_update_error": 1.797688930365611e-17,
+              "budget": {
+                "relative_error": 3.685817322190716e-11,
+                "exchange_J": -1.7096088116256104e+16,
+                "start": 27961771192.89031,
+                "end": 23539285016.992214,
+                "residual": -2.4687867164611816
+              }
+            },
+            "E": {
+              "peak": 1.2487773580519674,
+              "donors": 6,
+              "affected": 563,
+              "adjustment_J": 1432247291331335.0,
+              "relative_update_error": 7.415466837758146e-17,
+              "budget": {
+                "relative_error": 2.319305078912078e-11,
+                "exchange_J": -1.556578493500104e+16,
+                "start": 26867161190.25177,
+                "end": 23086819550.400627,
+                "residual": -1.5196208953857422
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "MAL",
+            "HOL"
+          ],
+          "donors": [
+            "RVB",
+            "BDL",
+            "OH4",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.2487773580519674,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 1216011831913288.5,
+              "relative_update_error": 2.0448711582908825e-16,
+              "budget": {
+                "relative_error": 3.494786230035227e-11,
+                "exchange_J": -1.5470542420452798e+16,
+                "start": 26815504367.648315,
+                "end": 23041235843.51473,
+                "residual": -2.2872018814086914
+              }
+            },
+            "E": {
+              "peak": 1.2487773580519674,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 45101646122485.86,
+              "relative_update_error": 1.2029066944204266e-16,
+              "budget": {
+                "relative_error": 3.0553325581171186e-11,
+                "exchange_J": -1.510268698637396e+16,
+                "start": 26535783826.370056,
+                "end": 22933513062.608788,
+                "residual": -1.9883651733398438
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "RVB",
+            "OH4"
+          ],
+          "donors": [
+            "MAL",
+            "BDL",
+            "HOL",
+            "TRN"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.2452242256391166,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 8363548514468230.0,
+              "relative_update_error": 9.887289117010861e-17,
+              "budget": {
+                "relative_error": 1.5934103928212042e-11,
+                "exchange_J": -1.7948129945003938e+16,
+                "start": 28522990436.10387,
+                "end": 23880960364.551277,
+                "residual": -1.0794634819030762
+              }
+            },
+            "E": {
+              "peak": 1.2452242256391166,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 1464599478644201.8,
+              "relative_update_error": 2.247111162957014e-18,
+              "budget": {
+                "relative_error": 2.1983891998717288e-11,
+                "exchange_J": -1.5578856037013536e+16,
+                "start": 26874889854.206112,
+                "end": 23094881468.026596,
+                "residual": -1.4406347274780273
+              }
+            }
+          }
+        },
+        {
+          "group": "withheld",
+          "targets": [
+            "BDL",
+            "TRN"
+          ],
+          "donors": [
+            "MAL",
+            "RVB",
+            "HOL",
+            "OH4"
+          ],
+          "updates": {
+            "D": {
+              "peak": 1.2487773580519674,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 6126433911819581.0,
+              "relative_update_error": 4.494222325914028e-17,
+              "budget": {
+                "relative_error": 3.593764637534844e-11,
+                "exchange_J": -1.7144690306193622e+16,
+                "start": 27988562676.273808,
+                "end": 23544774889.181194,
+                "residual": -2.4085092544555664
+              }
+            },
+            "E": {
+              "peak": 1.2487773580519674,
+              "donors": 4,
+              "affected": 563,
+              "adjustment_J": 1369116168066618.0,
+              "relative_update_error": 1.9100444885134618e-16,
+              "budget": {
+                "relative_error": 2.363457552953707e-11,
+                "exchange_J": -1.5537758631263042e+16,
+                "start": 26852079698.788624,
+                "end": 23080036940.59523,
+                "residual": -1.5480351448059082
+              }
+            }
+          }
+        }
+      ],
+      "arrays": "23582c7895c948e65e27309620ac496ee46720890aa3658fa36d64fd51ede829",
+      "scores": {
+        "MAL": {
+          "n": 100,
+          "bias": {
+            "all": -1.102575306362576,
+            "availableD": -0.52667552418179,
+            "availableE": -0.8303743118709989,
+            "withheldD": -1.0500504059261746,
+            "withheldE": -1.104172520107693
+          },
+          "rmse": {
+            "all": 1.1063038528719322,
+            "availableD": 0.5401321388590667,
+            "availableE": 0.8366912202590573,
+            "withheldD": 1.0539390987384185,
+            "withheldE": 1.1078400408503521
+          }
+        },
+        "RVB": {
+          "n": 100,
+          "bias": {
+            "all": -0.46989788691202805,
+            "availableD": -0.43771253267923993,
+            "availableE": -0.476707083384196,
+            "withheldD": 0.1284461530049642,
+            "withheldE": -0.45587670008341474
+          },
+          "rmse": {
+            "all": 0.47583674554932803,
+            "availableD": 0.45594694073925246,
+            "availableE": 0.4833896894276807,
+            "withheldD": 0.21648527865646597,
+            "withheldE": 0.46333922797589
+          }
+        },
+        "BDL": {
+          "n": 100,
+          "bias": {
+            "all": -0.9633156861199271,
+            "availableD": -0.5269495858086478,
+            "availableE": -0.8136883820427786,
+            "withheldD": -0.3390348423851859,
+            "withheldE": -0.9238349522484671
+          },
+          "rmse": {
+            "all": 0.9765173350828591,
+            "availableD": 0.5463048219200742,
+            "availableE": 0.8290781265939111,
+            "withheldD": 0.3725963823892675,
+            "withheldE": 0.9365991158972097
+          }
+        },
+        "HOL": {
+          "n": 99,
+          "bias": {
+            "all": -0.5051779816581473,
+            "availableD": 0.04129305538772645,
+            "availableE": -0.4411086190562988,
+            "withheldD": -0.4032369596521992,
+            "withheldE": -0.507404714856217
+          },
+          "rmse": {
+            "all": 0.5463882854726203,
+            "availableD": 0.1728617994875156,
+            "availableE": 0.48313630029113164,
+            "withheldD": 0.4487522664246439,
+            "withheldE": 0.5482689754315092
+          }
+        },
+        "OH4": {
+          "n": 100,
+          "bias": {
+            "all": -1.0687099859449598,
+            "availableD": -0.4869237825605607,
+            "availableE": -0.9278144285413953,
+            "withheldD": -0.3859357950422501,
+            "withheldE": -0.935205013487074
+          },
+          "rmse": {
+            "all": 1.0845771551183883,
+            "availableD": 0.5072654836806252,
+            "availableE": 0.9405139619047315,
+            "withheldD": 0.41767109980728934,
+            "withheldE": 0.9484678945557404
+          }
+        },
+        "TRN": {
+          "n": 100,
+          "bias": {
+            "all": -0.9886149650149878,
+            "availableD": -0.37806695514255095,
+            "availableE": -0.9009953551822241,
+            "withheldD": -0.42787738376193574,
+            "withheldE": -0.9878238730960425
+          },
+          "rmse": {
+            "all": 0.9929674572791314,
+            "availableD": 0.3871399861713443,
+            "availableE": 0.9050643799008757,
+            "withheldD": 0.43619539756191117,
+            "withheldE": 0.9921910043557798
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "sites": {
+      "MAL": {
+        "all": 0.8414864425682742,
+        "availableD": 0.5013831347469729,
+        "availableE": 0.6741987634805139,
+        "withheldD": 0.6632657393215059,
+        "withheldE": 0.8162359095501482
+      },
+      "RVB": {
+        "all": 0.2883889877102951,
+        "availableD": 0.31700972328317206,
+        "availableE": 0.277958100100363,
+        "withheldD": 0.30410113056632676,
+        "withheldE": 0.2811237138653265
+      },
+      "BDL": {
+        "all": 0.7034275243352466,
+        "availableD": 0.4715937262632306,
+        "availableE": 0.5927430142891347,
+        "withheldD": 0.4903522188238836,
+        "withheldE": 0.6278907940850081
+      },
+      "HOL": {
+        "all": 0.935493807892198,
+        "availableD": 0.9211505161179232,
+        "availableE": 0.9259399597664925,
+        "withheldD": 1.1189360127063968,
+        "withheldE": 0.961484838096486
+      },
+      "OH4": {
+        "all": 1.3477958961211804,
+        "availableD": 1.357850946285099,
+        "availableE": 1.3208340838709425,
+        "withheldD": 1.328332539862665,
+        "withheldE": 1.302417255039114
+      },
+      "TRN": {
+        "all": 1.6072975575961288,
+        "availableD": 1.2500066390531137,
+        "availableE": 1.537668850331927,
+        "withheldD": 1.514103763754274,
+        "withheldE": 1.6065516860879296
+      }
+    },
+    "groups": {
+      "west": {
+        "starts": {
+          "08-19": {
+            "all": 1.0624659270871333,
+            "availableD": 0.41658313504466526,
+            "availableE": 0.7943640075931374,
+            "withheldD": 0.4720190374847568,
+            "withheldE": 0.9183633760693946
+          },
+          "09-03": {
+            "all": 0.5319303674659259,
+            "availableD": 0.1569903873428633,
+            "availableE": 0.34971275963556503,
+            "withheldD": 0.2849131343537693,
+            "withheldE": 0.48133557386140147
+          },
+          "09-18": {
+            "all": 0.283199519403677,
+            "availableD": 0.4076265950618756,
+            "availableE": 0.3319108159973946,
+            "withheldD": 0.3956597647047698,
+            "withheldE": 0.3058467611515694
+          },
+          "10-03": {
+            "all": 0.21942169895810662,
+            "availableD": 0.4002741119015195,
+            "availableE": 0.2501969863045501,
+            "withheldD": 0.3793856188755341,
+            "withheldE": 0.24414365294970125
+          },
+          "10-18": {
+            "all": 0.713085477732303,
+            "availableD": 0.8766583280543367,
+            "availableE": 0.77767133365143,
+            "withheldD": 0.8803527700115745,
+            "withheldE": 0.7247652897307986
+          },
+          "11-02": {
+            "all": 0.6147179256170515,
+            "availableD": 0.23770817210648496,
+            "availableE": 0.3845241330877335,
+            "withheldD": 0.4413406283022158,
+            "withheldE": 0.5152035254971109
+          },
+          "11-19": {
+            "all": 0.8528859778347064,
+            "availableD": 0.5141279671727979,
+            "availableE": 0.7163863454268831,
+            "withheldD": 0.5476735865947173,
+            "withheldE": 0.8359261282411506
+          }
+        },
+        "mean": {
+          "all": 0.611100984871272,
+          "availableD": 0.4299955280977919,
+          "availableE": 0.5149666259566705,
+          "withheldD": 0.4859063629039054,
+          "withheldE": 0.575083472500161
+        }
+      },
+      "inland": {
+        "starts": {
+          "08-19": {
+            "all": 1.1297792714320207,
+            "availableD": 1.5134099608243656,
+            "availableE": 1.1514105615340984,
+            "withheldD": 1.6729935790940105,
+            "withheldE": 1.147337923612828
+          },
+          "09-03": {
+            "all": 1.1963866467780924,
+            "availableD": 1.52600723665438,
+            "availableE": 1.2164372358671058,
+            "withheldD": 1.6235784158470052,
+            "withheldE": 1.210484488590037
+          },
+          "09-18": {
+            "all": 1.574223308003489,
+            "availableD": 1.414437857505172,
+            "availableE": 1.564053049008217,
+            "withheldD": 1.508653005747608,
+            "withheldE": 1.5732797150186262
+          },
+          "10-03": {
+            "all": 1.2366556979190189,
+            "availableD": 1.3362100126891536,
+            "availableE": 1.250200098305823,
+            "withheldD": 1.5272528506571188,
+            "withheldE": 1.2606920224355491
+          },
+          "10-18": {
+            "all": 1.626949781343015,
+            "availableD": 1.2245476423503834,
+            "availableE": 1.5415501078534617,
+            "withheldD": 1.5632185751695427,
+            "withheldE": 1.6305067099066664
+          },
+          "11-02": {
+            "all": 1.5692058039339978,
+            "availableD": 0.5395780634836705,
+            "availableE": 1.4103402062645674,
+            "withheldD": 0.9226859885811585,
+            "withheldE": 1.5606464843777155
+          },
+          "11-19": {
+            "all": 0.8746442992900466,
+            "availableD": 0.35575575644649504,
+            "availableE": 0.7762382140322462,
+            "withheldD": 0.43420625459794815,
+            "withheldE": 0.8296426247810098
+          }
+        },
+        "mean": {
+          "all": 1.3154064012428115,
+          "availableD": 1.1299923614219458,
+          "availableE": 1.2728899246950742,
+          "withheldD": 1.321798381384913,
+          "withheldE": 1.3160842812460618
+        }
+      },
+      "all": {
+        "starts": {
+          "08-19": {
+            "all": 1.096122599259577,
+            "availableD": 0.9649965479345155,
+            "availableE": 0.9728872845636178,
+            "withheldD": 1.0725063082893838,
+            "withheldE": 1.0328506498411112
+          },
+          "09-03": {
+            "all": 0.8641585071220091,
+            "availableD": 0.8414988119986216,
+            "availableE": 0.7830749977513355,
+            "withheldD": 0.9542457751003872,
+            "withheldE": 0.8459100312257193
+          },
+          "09-18": {
+            "all": 0.928711413703583,
+            "availableD": 0.9110322262835238,
+            "availableE": 0.9479819325028057,
+            "withheldD": 0.952156385226189,
+            "withheldE": 0.9395632380850978
+          },
+          "10-03": {
+            "all": 0.6263152985424715,
+            "availableD": 0.7746484722165732,
+            "availableE": 0.6501982311050593,
+            "withheldD": 0.838532511588168,
+            "withheldE": 0.6507630007440404
+          },
+          "10-18": {
+            "all": 1.0786311991765878,
+            "availableD": 1.0158140537727554,
+            "availableE": 1.0832228433322426,
+            "withheldD": 1.1534990920747619,
+            "withheldE": 1.0870618578011457
+          },
+          "11-02": {
+            "all": 0.99651307694383,
+            "availableD": 0.3584561286573592,
+            "availableE": 0.7948505623584671,
+            "withheldD": 0.6338787724137929,
+            "withheldE": 0.9333807090493528
+          },
+          "11-19": {
+            "all": 0.8637651385623766,
+            "availableD": 0.43494186180964645,
+            "availableE": 0.7463122797295647,
+            "withheldD": 0.49093992059633274,
+            "withheldE": 0.8327843765110802
+          }
+        },
+        "mean": {
+          "all": 0.9220310333300621,
+          "availableD": 0.7573411575247135,
+          "availableE": 0.8540754473347275,
+          "withheldD": 0.8708226807555737,
+          "withheldE": 0.9031876947510782
+        }
+      }
+    },
+    "gates": {
+      "availableD": {
+        "wins": 6,
+        "omissions": {
+          "08-19": 0.17028384655206305,
+          "09-03": 0.18836157258567537,
+          "09-18": 0.18919165720289674,
+          "10-03": 0.21686038405192357,
+          "10-18": 0.1816686642056012,
+          "11-02": 0.0857953637251615,
+          "11-19": 0.12066764231411826
+        },
+        "both": true,
+        "ratios": {
+          "MAL": 0.5958303180936787,
+          "RVB": 1.099243510648986,
+          "BDL": 0.6704226234378535,
+          "HOL": 0.9846676785530069,
+          "OH4": 1.0074603656183077,
+          "TRN": 0.7777070481725993
+        },
+        "sept18_rvb": 1.5077750280761202,
+        "pass": false
+      },
+      "availableE": {
+        "wins": 4,
+        "omissions": {
+          "08-19": 0.05874229787856385,
+          "09-03": 0.06576759876611142,
+          "09-18": 0.08249327012776081,
+          "10-03": 0.08326200575498832,
+          "10-18": 0.0800467910204995,
+          "11-02": 0.04567109789699655,
+          "11-19": 0.05970604052242171
+        },
+        "both": true,
+        "ratios": {
+          "MAL": 0.8011997928603735,
+          "RVB": 0.9638304926524774,
+          "BDL": 0.8426497311848707,
+          "HOL": 0.9897873742775147,
+          "OH4": 0.9799956266910803,
+          "TRN": 0.9566796409693185
+        },
+        "sept18_rvb": 1.1549334050980868,
+        "pass": false
+      },
+      "withheldD": {
+        "wins": 3,
+        "omissions": {
+          "08-19": 0.05580702950853772,
+          "09-03": 0.07475762266663293,
+          "09-18": 0.06365057325733757,
+          "10-03": 0.095112613511186,
+          "10-18": 0.07222106015326558,
+          "11-02": -0.0006959727514362727,
+          "11-19": -0.002394458324104065
+        },
+        "both": false,
+        "ratios": {
+          "MAL": 0.7882072791299803,
+          "RVB": 1.054482464745899,
+          "BDL": 0.6970898946373707,
+          "HOL": 1.1960913084262101,
+          "OH4": 0.9855591218859406,
+          "TRN": 0.9420183317012967
+        },
+        "sept18_rvb": 0.9182668518942866,
+        "pass": false
+      },
+      "withheldE": {
+        "wins": 4,
+        "omissions": {
+          "08-19": 0.011438570105736975,
+          "09-03": 0.01894248235943295,
+          "09-18": 0.02379253240573372,
+          "10-03": 0.026058512042409405,
+          "10-18": 0.023389004779574247,
+          "11-02": 0.011461833693068394,
+          "11-19": 0.016820434666931856
+        },
+        "both": false,
+        "ratios": {
+          "MAL": 0.9699929413704401,
+          "RVB": 0.9748073811602438,
+          "BDL": 0.8926161862636492,
+          "HOL": 1.0277832199262222,
+          "OH4": 0.9663312218024542,
+          "TRN": 0.9995359468415328
+        },
+        "sept18_rvb": 0.9982109392686546,
+        "pass": false
+      }
+    },
+    "eligible": []
+  }
+}

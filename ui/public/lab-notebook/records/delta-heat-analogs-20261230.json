@@ -1,0 +1,81 @@
+{
+  "id": "delta-heat-analogs-20261230",
+  "title": "Can a forecast recognize a day when it may miss a cooling event?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Earlier days with similar modeled warming or cooling cut days 2–7 water temperature error by 17.5%. Week two worsened and the estimated ranges missed too often.",
+  "question": "Are past errors on similar simulated warming or cooling days more useful than a single margin for the entire week?",
+  "method": [
+    "Find earlier days with similar modeled water changes, using the two independent calculations of heating and water initialization. Compare directional and uncertainty estimates with a full set of earlier days."
+  ],
+  "measured": [
+    "Evaluate the same four starts and 26,382 readings, including station, lead, last-day, worst-start and second-week safeguards."
+  ],
+  "limitations": [
+    "Four related development starts from October and November 2026 use reconstructed hydraulics. All earlier training readings have late or unconfirmed retrieval times. These historical calculations cannot establish operational reliability.",
+    "The effective count summarizes concentration of weights. Individual days in one issue remain correlated."
+  ],
+  "results": [
+    "The transition match changed root mean square error from 0.518 to 0.427 °C for days 2–7 and from 0.687 to 0.743 °C in week two. Overall error moved from 0.616 to 0.605 °C.",
+    "The five-feature match depended on a median of 1.83 effective earlier starts before shrinkage. Its overall root mean square error was 0.676 °C. The two daily changes alone gave 2.96 effective starts.",
+    "The original range covered 76.4% of quarters. The daily changes covered 69.5%, trends alone 62.9% and all five features 62.3%."
+  ],
+  "reproduction": [
+    "Use the comparison guide from the project root. The checks work with the committed reports. Reproduction from measurements requires the verified private archives."
+  ],
+  "physics": "Daily changes describe how the two water simulations respond to thermal conditions. Similar temperatures can result from different heat sources or replacement by other water.",
+  "prediction": "The most specific match produced the worst overall point prediction. The daily changes helped at intermediate leads but transferred the wrong correction into the second week.",
+  "decision": "Reject a correction throughout the forecast. Check whether the effect expires after the first week.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject a correction throughout the forecast. Check whether the effect expires after the first week."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_heat_reliability_20261230/delta-heat-analogs.md"
+    },
+    {
+      "label": "Methods, comparison and reproduction",
+      "path": "tools/validation/delta_heat_reliability_20261230/README.md"
+    },
+    {
+      "label": "Earlier issue cutoff and thermometer pairing",
+      "path": "tools/validation/delta_heat_reliability_20261230/support.py"
+    },
+    {
+      "label": "Synthetic and published score checks",
+      "path": "tools/validation/delta_heat_reliability_20261230/checks.py"
+    },
+    {
+      "label": "Original uncertainty and retrieval audit",
+      "path": "tools/validation/delta_temp_transfer_20261230/interval.json"
+    },
+    {
+      "label": "Event weights",
+      "path": "tools/validation/delta_heat_reliability_20261230/pool.py"
+    },
+    {
+      "label": "Point and interval scoring",
+      "path": "tools/validation/delta_heat_reliability_20261230/tails.py"
+    },
+    {
+      "label": "Comparison code",
+      "path": "tools/validation/delta_heat_reliability_20261230/analog.py"
+    },
+    {
+      "label": "Results by period and thermometer",
+      "path": "tools/validation/delta_heat_reliability_20261230/analog.json"
+    }
+  ]
+}

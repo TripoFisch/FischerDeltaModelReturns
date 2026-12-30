@@ -1,0 +1,81 @@
+{
+  "id": "delta-heat-ranges-20261230",
+  "title": "How often does the day's water temperature fall inside each fishing range?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Daily water temperatures fell outside the green sturgeon range on 21 of 263 station-days. They all came from just two starts. There were no outside days for white sturgeon.",
+  "question": "Can the spread in earlier daily temperature errors help flag when a forecast is near a configured fishing temperature boundary?",
+  "method": [
+    "Carry previous signed daily water errors into each model's next forecast. Compare predicted probabilities with the resulting daily temperature range membership, using the two fixed Sturgeon settings."
+  ],
+  "measured": [
+    "Check observed temperatures at the same sites, dates and leads, compare the forecast with a held thermometer and the fallback, and disclose uncommon events and sensitivity to the boundary."
+  ],
+  "limitations": [
+    "Four related development starts from October and November 2026 use reconstructed hydraulics. All earlier training readings have late or unconfirmed retrieval times. These historical calculations cannot establish operational reliability.",
+    "The autumn sample has few crossings. Configured ranges serve as diagnostic thresholds only."
+  ],
+  "results": [
+    "For the green range the mean squared probability error dropped from 0.0608 for direct temperature calls to 0.0529 with partial pooling and 0.0516 with regional pooling. Holding the last temperature scored 0.0798.",
+    "Only October 3 improved against direct calls. Regional probabilities put 15 outside days inside and seven inside days outside at the 50% threshold. Direct calls missed 16 outside days and no inside days.",
+    "Removing days within 0.3 °C of either boundary left 14 outside days on one start. None of the 18 eligible partial last days was outside either range."
+  ],
+  "reproduction": [
+    "Use the comparison guide from the project root. The checks work with the committed reports. Reproduction from measurements requires the verified private archives."
+  ],
+  "physics": "The daily temperature is a thermometer average. Fish can move and encounter other temperatures and water conditions. No catches or detections were measured.",
+  "prediction": "The best average probability score depended on one event. For the wider range there is no evidence about how the methods detect days outside it.",
+  "decision": "Do not use these probabilities as fishing guidance. Seek additional seasons with observed crossings of both range boundaries.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Do not use these probabilities as fishing guidance. Seek additional seasons with observed crossings of both range boundaries."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_heat_reliability_20261230/delta-heat-ranges.md"
+    },
+    {
+      "label": "Methods, comparison and reproduction",
+      "path": "tools/validation/delta_heat_reliability_20261230/README.md"
+    },
+    {
+      "label": "Earlier issue cutoff and thermometer pairing",
+      "path": "tools/validation/delta_heat_reliability_20261230/support.py"
+    },
+    {
+      "label": "Synthetic and published score checks",
+      "path": "tools/validation/delta_heat_reliability_20261230/checks.py"
+    },
+    {
+      "label": "Original uncertainty and retrieval audit",
+      "path": "tools/validation/delta_temp_transfer_20261230/interval.json"
+    },
+    {
+      "label": "Shared daily measurements",
+      "path": "tools/validation/delta_light_20261230/bands.py"
+    },
+    {
+      "label": "Frozen temperature settings",
+      "path": "regions/sf-bay-delta/fishing.toml"
+    },
+    {
+      "label": "Comparison code",
+      "path": "tools/validation/delta_heat_reliability_20261230/fishing.py"
+    },
+    {
+      "label": "Results by period and thermometer",
+      "path": "tools/validation/delta_heat_reliability_20261230/fishing.json"
+    }
+  ]
+}

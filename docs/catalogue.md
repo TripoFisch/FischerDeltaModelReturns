@@ -3706,6 +3706,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_early_water_20261230/cdec-replay.md`](../tools/validation/delta_early_water_20261230/cdec-replay.md)
 - [`tools/validation/delta_early_water_20261230/plan.md`](../tools/validation/delta_early_water_20261230/plan.md)
 
+## Validation archive / delta_flood_field_20261230
+
+- [`tools/validation/delta_flood_field_20261230/README.md`](../tools/validation/delta_flood_field_20261230/README.md)
+- [`tools/validation/delta_flood_field_20261230/design.md`](../tools/validation/delta_flood_field_20261230/design.md)
+- [`tools/validation/delta_flood_field_20261230/east.md`](../tools/validation/delta_flood_field_20261230/east.md)
+- [`tools/validation/delta_flood_field_20261230/plan.md`](../tools/validation/delta_flood_field_20261230/plan.md)
+
+## Validation archive / delta_franks_shelf_20261230
+
+- [`tools/validation/delta_franks_shelf_20261230/README.md`](../tools/validation/delta_franks_shelf_20261230/README.md)
+- [`tools/validation/delta_franks_shelf_20261230/plan.md`](../tools/validation/delta_franks_shelf_20261230/plan.md)
+
 ## Validation archive / delta_heat_mud_20261230
 
 - [`tools/validation/delta_heat_mud_20261230/plan.md`](../tools/validation/delta_heat_mud_20261230/plan.md)
@@ -3715,6 +3727,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_heat_regions_20261230/README.md`](../tools/validation/delta_heat_regions_20261230/README.md)
 - [`tools/validation/delta_heat_regions_20261230/plan.md`](../tools/validation/delta_heat_regions_20261230/plan.md)
+
+## Validation archive / delta_heat_reliability_20261230
+
+- [`tools/validation/delta_heat_reliability_20261230/README.md`](../tools/validation/delta_heat_reliability_20261230/README.md)
+- [`tools/validation/delta_heat_reliability_20261230/delta-heat-analogs.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-analogs.md)
+- [`tools/validation/delta_heat_reliability_20261230/delta-heat-decay.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-decay.md)
+- [`tools/validation/delta_heat_reliability_20261230/delta-heat-pooling.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-pooling.md)
+- [`tools/validation/delta_heat_reliability_20261230/delta-heat-ranges.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-ranges.md)
+- [`tools/validation/delta_heat_reliability_20261230/delta-heat-recalibration.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-recalibration.md)
+- [`tools/validation/delta_heat_reliability_20261230/delta-heat-tails.md`](../tools/validation/delta_heat_reliability_20261230/delta-heat-tails.md)
+
+## Validation archive / delta_heat_sources_20261230
+
+- [`tools/validation/delta_heat_sources_20261230/README.md`](../tools/validation/delta_heat_sources_20261230/README.md)
+- [`tools/validation/delta_heat_sources_20261230/plan.md`](../tools/validation/delta_heat_sources_20261230/plan.md)
+- [`tools/validation/delta_heat_sources_20261230/restart.md`](../tools/validation/delta_heat_sources_20261230/restart.md)
 
 ## Validation archive / delta_heat_weather_20261230
 

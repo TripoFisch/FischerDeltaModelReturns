@@ -99,12 +99,22 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Do flooded cells reach the browser at their real terrain locations?](https://tripofisch.com/sturgeon/lab-notebook/delta-inundation-view-20261230.html) · 2026-12-30 · completed
 - [Which route brings sediment to Holland Cut at junction 102?](https://tripofisch.com/sturgeon/lab-notebook/delta-holland-paths-20261230.html) · 2026-12-30 · completed
 - [Does Holland Cut's sediment pulse start locally or arrive with the current?](https://tripofisch.com/sturgeon/lab-notebook/delta-holland-mud-20261230.html) · 2026-12-30 · completed
+- [Do we need more room below the temperature prediction?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-tails-20261230.html) · 2026-12-30 · completed
 - [Does the temperature signal arrive by air or by irrigation drains?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-switch-20261230.html) · 2026-12-30 · completed
+- [Why is the inland Delta already too cold when a forecast begins?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-sources-20261230.html) · 2026-12-30 · completed
 - [Can local wind exposure explain the split in Delta water temperature errors?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-regions-20261230.html) · 2026-12-30 · completed
+- [What if we first test the ranges on a whole missing fortnight?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-recalibration-20261230.html) · 2026-12-30 · completed
+- [How often does the day's water temperature fall inside each fishing range?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-ranges-20261230.html) · 2026-12-30 · completed
+- [Can the Delta retain a more realistic starting temperature?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-prestart-20261230.html) · 2026-12-30 · completed
+- [Which thermometer errors should inform tomorrow's temperature range?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-pooling-20261230.html) · 2026-12-30 · completed
 - [Can Sturgeon carry heat and fine sediment through its own tidal channels?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-mud-20261230.html) · 2026-12-30 · completed
 - [How do we avoid carrying a storm through the next two weeks?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-ensemble-20261230.html) · 2026-12-30 · completed
+- [How long does a similar cooling event stay useful?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-decay-20261230.html) · 2026-12-30 · completed
+- [Can a forecast recognize a day when it may miss a cooling event?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-analogs-20261230.html) · 2026-12-30 · completed
 - [How much could a thermometer change the apparent forecast ranking?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-sensitivity-20261230.html) · 2026-12-30 · completed
+- [Can separate deep and shallow beds reduce the false sediment pulse at Holland Cut?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-shelf-20261230.html) · 2026-12-30 · completed
 - [Can forecast sunlight replace the Delta cloud proxy?](https://tripofisch.com/sturgeon/lab-notebook/delta-forecast-light-20261230.html) · 2026-12-30 · completed
+- [Does a moving flood front require momentum beyond a shared water level?](https://tripofisch.com/sturgeon/lab-notebook/delta-flood-field-20261230.html) · 2026-12-30 · completed
 - [Do better water temperatures improve the daily sturgeon temperature flags?](https://tripofisch.com/sturgeon/lab-notebook/delta-fish-days-20261230.html) · 2026-12-30 · completed
 - [Can a forecast of temperature change better flag days outside the observed ranges?](https://tripofisch.com/sturgeon/lab-notebook/delta-fish-change-20261230.html) · 2026-12-30 · completed
 - [Does resolving mud exchange within each hydraulic step improve the Delta replay?](https://tripofisch.com/sturgeon/lab-notebook/delta-finite-bed-20261230.html) · 2026-12-30 · completed

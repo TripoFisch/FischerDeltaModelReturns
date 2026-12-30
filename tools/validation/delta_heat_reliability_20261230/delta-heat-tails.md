@@ -1,0 +1,10 @@
+# Does the lower edge of the range need to reach colder water?
+
+The previous investigation found 4,667 below-band readings and 1,549 above-band readings under the original shared model. This asymmetry might reflect a temperature drift. Register this follow-up before computing asymmetric limits. Use the same frozen support and cutoffs from [partial pooling](delta-heat-pooling.md), reusing three to six complete earlier windows for four development targets. A positive signed error means observed minus predicted is positive. No access to the current target when producing the limits, including its later measurements. Original forecast predictors remain retrospective.
+
+Compare three alternatives with both the earlier shared interval and partial pooling. Use the inverse weighted distribution of the signed errors to select the 10th, 50th and 90th percentiles. The interval simply adds the first and last to the old prediction. Use the conditional median as a separate diagnostic point prediction. No temperature clipping.
+- Share all earlier windows equally, then stations equally per window.
+- Apply the same local to shared weighting n/(n+3) as in the initial study.
+- Within those same two mixtures, halve the weight of earlier windows with each additional start of age. Adjacent starts are about two weeks apart. This tests whether cold-season transitions are more useful than the previous summer.
+
+Use the identical interval score and follow-up rule from partial pooling. Also require fewer lower-tail misses without increasing the total miss count against the original shared control. For the point prediction, aggregate per-sensor mean absolute and root mean square error equally within issue, then equally over starts. Report every start, site, lead and available last day. Require improvement in both overall point scores against the original estimate and holding, no worsening on either measure in the second week and no loss above 5% on either measure in any station-start. All scoring is retrospective. Full uncertainty in thermometer maintenance and retrieval times remains unknown.

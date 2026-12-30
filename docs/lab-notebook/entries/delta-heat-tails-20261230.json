@@ -1,0 +1,77 @@
+{
+  "id": "delta-heat-tails-20261230",
+  "title": "Do we need more room below the temperature prediction?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "There were three times as many cold misses as warm misses. Extending the range toward colder water reduced some cold misses but increased misses above the upper limit.",
+  "question": "Does preserving the direction of earlier temperature errors reduce the number of unexpectedly cold measurements and improve predictions?",
+  "method": [
+    "Build unequal upper and lower margins from earlier signed errors. Compare a shared distribution, partial pooling and a method that discounts the older seasons. Score both bounds and the proposed median temperature."
+  ],
+  "measured": [
+    "Check all four leads and all six gauges. Count cold and hot misses and compare temperature error, full interval width and the penalty for misses."
+  ],
+  "limitations": [
+    "Four related development starts from October and November 2026 use reconstructed hydraulics. All earlier training readings have late or unconfirmed retrieval times. These historical calculations cannot establish operational reliability.",
+    "The temperature offset is a diagnostic forecast adjustment with no feedback to water movement or heat content."
+  ],
+  "results": [
+    "Using signed errors reduced cold misses from 4,667 to 4,321 and raised warm misses from 1,549 to 2,744. Coverage fell from 76.4% to 73.2%.",
+    "The median correction reduced average thermometer root mean square error from 0.616 to 0.599 °C. Week two worsened from 0.687 to 0.697 °C and eight station-periods exceeded the loss guard.",
+    "Partial pooling gave 72.7% coverage. Giving each newer issue double the weight gave 66.1%."
+  ],
+  "reproduction": [
+    "Use the comparison guide from the project root. The checks work with the committed reports. Reproduction from measurements requires the verified private archives."
+  ],
+  "physics": "Asymmetric errors can follow seasonal change or incorrect modeled heat transport. The sign alone does not locate the faulty process.",
+  "prediction": "The shared median helped on three starts overall. Its second-week loss and unreliable range prevent forecast use.",
+  "decision": "Reject all three corrections. Investigate when the sign changes in relation to modeled weather transitions.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject all three corrections. Investigate when the sign changes in relation to modeled weather transitions."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_heat_reliability_20261230/delta-heat-tails.md"
+    },
+    {
+      "label": "Methods, comparison and reproduction",
+      "path": "tools/validation/delta_heat_reliability_20261230/README.md"
+    },
+    {
+      "label": "Earlier issue cutoff and thermometer pairing",
+      "path": "tools/validation/delta_heat_reliability_20261230/support.py"
+    },
+    {
+      "label": "Synthetic and published score checks",
+      "path": "tools/validation/delta_heat_reliability_20261230/checks.py"
+    },
+    {
+      "label": "Original uncertainty and retrieval audit",
+      "path": "tools/validation/delta_temp_transfer_20261230/interval.json"
+    },
+    {
+      "label": "Empirical error distributions",
+      "path": "tools/validation/delta_heat_reliability_20261230/pool.py"
+    },
+    {
+      "label": "Comparison code",
+      "path": "tools/validation/delta_heat_reliability_20261230/tails.py"
+    },
+    {
+      "label": "Results by period and thermometer",
+      "path": "tools/validation/delta_heat_reliability_20261230/tails.json"
+    }
+  ]
+}
