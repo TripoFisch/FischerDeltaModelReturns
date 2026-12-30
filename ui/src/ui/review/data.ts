@@ -83,29 +83,55 @@ export interface Cell {
   points: number;
   pairs: number;
   model_rmse: number | null;
-  persistence_rmse: number | null;
+  baseline_rmse: number | null;
 }
 
-/** Cells by "issue|target": one point's own scores, or the median over several points. */
+// The archive stores model error on all readings, but computes skill on
+// the intersection with each comparator. Keep a valid partial skill without
+// putting the all-reading error beside the error on a smaller sample.
+function summarize(rows: Row[], measure: Measure) {
+  const source = measure === "skill_vs_source";
+  const skill = isSkill(measure);
+  const values: number[] = [], models: number[] = [], baselines: number[] = [];
+  const days = new Set<string>();
+  let pairs = 0;
+  for (const row of rows) {
+    const score = valueOf(row, measure);
+    if (score === null) continue;
+    const count = (source ? row.source_n : row.persistence_n) ?? 0;
+    const reference = source ? row.source_rmse : row.persistence_rmse;
+    if (skill && (!Number.isInteger(count) || count <= 0 || count > row.n)) continue;
+    values.push(score);
+    pairs += skill ? count : row.n;
+    days.add(row.issue_day);
+    if (row.rmse !== null && Number.isFinite(row.rmse) && (!skill || count === row.n))
+      models.push(row.rmse);
+    if (count === row.n && typeof reference === "number" && Number.isFinite(reference))
+      baselines.push(reference);
+  }
+  // Each bar describes the same stations as the score. Do not infer missing
+  // errors by inverting a rounded skill, or let unscored stations into a bar.
+  return {
+    value: median(values), pairs, points: values.length, days: days.size,
+    model_rmse: models.length === values.length ? median(models) : null,
+    baseline_rmse: baselines.length === values.length ? median(baselines) : null,
+  };
+}
+
+/** Cells by issue and target date. The score is the median across eligible stations. */
 export function cells(rs: Row[], m: Measure): Map<string, Cell> {
   const by = new Map<string, Row[]>();
   for (const r of rs) {
-    const k = `${r.issue_day}|${r.target_day}`;
+    const k = r.issue_day + "|" + r.target_day;
     (by.get(k) ?? by.set(k, []).get(k)!).push(r);
   }
   const out = new Map<string, Cell>();
   for (const [k, g] of by) {
-    const vals = g.map((r) => valueOf(r, m)).filter((v): v is number => v !== null);
-    const num = (f: (r: Row) => number | null | undefined) => median(g.map(f).filter((v): v is number => typeof v === "number"));
     out.set(k, {
       issue: g[0].issue_day,
       target: g[0].target_day,
       lead: g[0].lead_days,
-      value: median(vals),
-      points: vals.length,
-      pairs: g.reduce((a, r) => a + (r.n || 0), 0),
-      model_rmse: num((r) => r.rmse),
-      persistence_rmse: num((r) => r.persistence_rmse),
+      ...summarize(g, m),
     });
   }
   return out;
@@ -119,21 +145,18 @@ export interface LeadStat {
   days: number;
 }
 
-/** By lead day: the median over issue days (and points) of the measure, the model's RMSE and its baseline's. */
+/** Group the same eligible rows by lead for the curves. */
 export function byLead(rs: Row[], m: Measure): LeadStat[] {
-  const leads = [...new Set(rs.map((r) => r.lead_days))].sort((a, b) => a - b);
-  return leads.map((lead) => {
-    const g = rs.filter((r) => r.lead_days === lead);
-    const pick = (f: (r: Row) => number | null | undefined) => median(g.map(f).filter((v): v is number => typeof v === "number" && Number.isFinite(v)));
-    return {
-      lead,
-      value: pick((r) => valueOf(r, m)),
-      model_rmse: pick((r) => r.rmse),
-      baseline_rmse: pick((r) => (m === "skill_vs_source" ? r.source_rmse : r.persistence_rmse)),
-      days: g.length,
-    };
-  });
+  const by = new Map<number, Row[]>();
+  for (const row of rs) {
+    const lead = row.lead_days;
+    (by.get(lead) ?? by.set(lead, []).get(lead)!).push(row);
+  }
+  return [...by.keys()].sort((a, b) => a - b).map(lead => ({
+    lead, ...summarize(by.get(lead)!, m),
+  }));
 }
+
 
 /** The scale a measure's colours span: skill from -1 to 1; bias symmetric about 0; RMSE from 0. */
 export function span(rs: Row[], m: Measure): [number, number] {

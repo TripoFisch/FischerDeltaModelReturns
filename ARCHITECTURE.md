@@ -2,7 +2,7 @@
 
 Sturgeon publishes time-varying water fields. A visitor's browser turns those fields into a map and moves particles through them locally. One published cycle can therefore serve many independent playback clocks, releases and backtraces. A change to the underlying model goes through a separate, authenticated what-if job.
 
-This guide follows the [v2.1.4 source](docs/release-2.1.4.md). See [what the live model covers](docs/current-model.md), the [complete documentation](docs/README.md) and the [maintenance review](docs/quality/code-review-2.1.md). A change in this checkout reaches the public site only after deployment.
+This guide describes the source in this checkout. See the [2.1.4 release notes](docs/release-2.1.4.md) for that checkpoint. Read [what the live model covers](docs/current-model.md), the [complete documentation](docs/README.md) and the [maintenance review](docs/quality/code-review-2.1.md). A change in this checkout reaches the public site only after deployment.
 
 ## Delta map and comparison archive
 
@@ -18,6 +18,22 @@ reference under `live` and the main solver under `live:ours` for
 historical comparisons. A changed river boundary gets a distinct series.
 Gauge matching respects documented channel ids near gates and the
 existing spatial and ownership checks for both solvers.
+
+### Water quality and the issue clock
+
+The [Delta worker](python/fdmr_runner/delta.py) fixes the issue at the last complete UTC quarter hour for publication. It cuts off measured inputs before interpolation. A stand-alone historical replay can request an exact time. A timestamp cutoff alone cannot establish when an agency first delivered a reading. Keep original receipt times when [recovering CDEC gaps](python/fdmr_adapters/cdec.py). The [OpenET poller](python/fdmr_runner/openet_poll.py) reserves a request slot before fetching so the regional schedule can continue independently of a failed or delayed update.
+
+The optional [water quality calculation](python/fdmr_plugins/dsm2/operated_quality.py) reads prepared inputs in `operated-quality.json` and transports heat and fine sediment with the Sturgeon water solution. The [publisher](python/fdmr_runner/solver_publish.py) lists available fields in `quality_fields`. The viewer checks this list for each run. A missing layer stays unavailable. The [file specification](docs/format.md) describes the separate station samples and channel means. Use the latter for the established scoring series. The [input cutoff test](tools/validation/delta_issue_cutoff_20261230/plan.md) and [sediment comparisons](tools/validation/delta_holland_remap_20261230/README.md) describe the limits.
+
+### Flooded areas and playback
+
+The [network](crates/fdmr-compute/src/network/mod.rs) reads pool volumes at the playback clock. The [worker](ui/src/compute/worker.ts) transfers wet-cell support to the map. [Floodplain display](ui/src/compute-interface/floodplain.ts) uses stored volume and plan area separately from the permanent shoreline. Do not infer a connection from the map colour. [Particle routing](crates/fdmr-compute/src/network/routing.rs) needs covered volume intervals to infer transfers between pools. [Coverage checks](tools/validation/delta_gap_checks_20261230/README.md) exercise partial days, gaps and cache eviction.
+
+### Reading forecast errors
+
+The [tidal archive](python/fdmr_runner/tidal_scores.py) keeps gauge roles and matched observations. [Tidal history](python/fdmr_runner/tidal_history.py) adds dated cells to the issue-by-target calendar. Those cells are separate from river entries in the [forecast ledger](python/fdmr_runner/ledger.py). An issue date one day before a target date does not guarantee 24 hours of lead.
+
+The [review calculations](ui/src/ui/review/data.ts) distinguish holding the last reading from the source estimate before corrections. The source can be internal or external. If only some readings have a comparison, the calendar can show the archived skill on that subset. Separate error bars require the same observations for both estimates. See the [pairing controls](tools/validation/forecast_pairing_20261230/README.md).
 
 ## Follow a forecast
 

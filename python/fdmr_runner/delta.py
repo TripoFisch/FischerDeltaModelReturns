@@ -3,7 +3,7 @@
     python -m fdmr_runner.delta REGION_DIR STORE_FILE WORK_DIR [--days 28] [--ahead 14] [--as-of 2026-11-22T00:00]
 
 Reads REGION_DIR/dsm2.toml and builds each live input from the store on a
-15-minute grid up to now, then carries it on:
+15-minute grid through the published quarter hour, then carries it on:
 
 - a tide (forecast source noaa-tides): NOAA's predictions, fitted to the
   gauge's last week for timing, size and level;
@@ -25,7 +25,9 @@ breached levee's tables are added to the run (fdmr_plugins.dsm2.breach), and
 the latest version), and a river forecast is the River Forecast Center's
 issue that was in force then, where it was archived, else held: the rivers'
 rule (forecast.cnrfc_forecast, #74). DSM2's forecast is then checked against
-what the stations measured.
+what the stations measured. When combined with `--publish`, measured inputs
+stop at the most recent quarter hour, matching the issue printed on the run.
+An offline replay uses the exact time requested.
 """
 
 from __future__ import annotations
@@ -629,22 +631,31 @@ def main(argv: list[str] | None = None) -> int:
         cfg["flows"] = whatif["flows"]
     store = Store(args.store)
     hindcast = args.as_of is not None
-    now = int(datetime.fromisoformat(args.as_of).replace(tzinfo=timezone.utc).timestamp()) if hindcast else int(time.time())
+    if hindcast:
+        requested = int(datetime.fromisoformat(args.as_of).replace(tzinfo=timezone.utc).timestamp())
+    else:
+        requested = int(time.time())
+    issue = requested // STEP * STEP
+    # Stop observations at the issue before interpolation. A later sample could
+    # otherwise bracket the issue and change even the last in-window value.
+    # Only an offline replay has no published quarter-hour constraint.
+    now = requested if hindcast and not args.publish else issue
     today = pst_midnight(now)
     if args.days is None:
         args.days = cfg.get("days_back", 28)
     from .forecast_coverage import pst_end_after
 
-    start, end = today - args.days * DAY, pst_end_after(now // STEP * STEP + args.ahead * DAY)
+    start, end = today - args.days * DAY, pst_end_after(issue + args.ahead * DAY)
     t0 = start - DAY
     n = (end + DAY - t0) // STEP + 1
     live: list[study.LiveSeries | study.LiveSetting] = []
     assumed: list[dict] = []  # how each input was carried past its last reading (index.json `assumptions`)
     problems: list[dict] = []  # what failed in this run, published with it (#55)
 
-    def last_reading(f: dict) -> int | None:
-        x = store.latest(f["source"], f["site"], f["parameter"])
-        return min(x[0], now) if x else None
+    def last_reading(f: dict, lookback: int = 3 * DAY) -> int | None:
+        # Clipping a later reading to the issue would invent a reading there.
+        value = store.last_value(f["source"], f["site"], f["parameter"], t0 - lookback, now + 1)
+        return value.t if value else None
 
     from . import virtual
 
@@ -667,7 +678,8 @@ def main(argv: list[str] | None = None) -> int:
         assumed.append({"input": f"{f['source']} {f['site']} {f['parameter']}", "how": how, "last_reading": last_reading(f),
                         **({"daily_held_flat": True} if f.get("duration") == "D" and not f.get("daily_shape") else {})})
     for g in cfg.get("live_gate", []):
-        assumed.append({"input": f"gate {g.get('name', g['site'])}", "how": "held in its last state", "last_reading": last_reading(g)})
+        assumed.append({"input": f"gate {g.get('name', g['site'])}", "how": "held in its last state",
+                        "last_reading": last_reading(g, 2 * DAY)})
     live += [gate_setting(store, g, t0, now) for g in cfg.get("live_gate", [])]
     live += [study.LiveSetting(f["path"], f.get("units", "UNSPECIF"), [(t0, f["value"])]) for f in cfg.get("fixed", [])]
     root = DSM2_ROOT
@@ -687,7 +699,8 @@ def main(argv: list[str] | None = None) -> int:
         reservoir_surveys=_reservoir_surveys(cfg, Path(args.region)),
         forebay_guard=study.forebay_guard(cfg.get("forebay_guard")),
     )
-    run_dir = Path(args.work) / (datetime.fromtimestamp(now, timezone.utc).strftime("%Y%m%dT%H%MZ") + ("-asof" if hindcast else ""))
+    stamp = datetime.fromtimestamp(requested, timezone.utc).strftime("%Y%m%dT%H%MZ")
+    run_dir = Path(args.work) / (stamp + ("-asof" if hindcast else ""))
     summary = study.build(settings, run_dir, start, end, live)
     # Channels with values of their own (#178): the region's parts.toml and the blocks carved out of the Delta's.
     from fdmr_plugins import carve
@@ -823,7 +836,7 @@ def main(argv: list[str] | None = None) -> int:
     if own_quality:
         from fdmr_plugins.dsm2 import operated_quality
 
-        operated_quality.write_inputs(run_dir, t0, now // STEP * STEP, forcing_weather, forcing_temp, forcing_sed,
+        operated_quality.write_inputs(run_dir, t0, issue, forcing_weather, forcing_temp, forcing_sed,
                                       weather_support=weather_support)
     t_side = time.time()
     done = study.side_by_side([(p, m, big) for p, m, big, _, _ in jobs], run_dir, settings.temp_dir)
@@ -845,14 +858,14 @@ def main(argv: list[str] | None = None) -> int:
     sediment_checks = []
     for c, kind in kinds:
         try:  # one check's failure, any part of it, does not stop the run
-            r = check(store, run_dir, cfg, c, start + 7 * DAY, now // STEP * STEP, kind)
+            r = check(store, run_dir, cfg, c, start + 7 * DAY, issue, kind)
             print("past    ", json.dumps(r))
             if kind == "ssc":
-                r14 = check(store, run_dir, cfg, c, today - 14 * DAY, now // STEP * STEP, kind)
+                r14 = check(store, run_dir, cfg, c, today - 14 * DAY, issue, kind)
                 sediment_checks.append({**r14, "site": f"{c['source']} {c['site']}", "channel": c["channel"],
                                         "relation": c["relation"]["area"], "unit": "mg/L"})
             if hindcast:
-                print("forecast", json.dumps(check(store, run_dir, cfg, c, now // STEP * STEP, min(end, int(time.time())) // STEP * STEP, kind)))
+                print("forecast", json.dumps(check(store, run_dir, cfg, c, issue, min(end, int(time.time())) // STEP * STEP, kind)))
         except Exception as e:
             print(f"check {c['name']} ({kind}) FAILED {e}", flush=True)
             problems.append({"step": f"check {c['name']} ({kind})", "error": str(e)[:300]})
@@ -867,7 +880,7 @@ def main(argv: list[str] | None = None) -> int:
         print("net     ", json.dumps(r))
     store.close()
     if args.publish:  # a hindcast publishes too, wherever it is told (fdmr_runner.nightly)
-        pub = publish_run(run_dir, cfg, region_dir, now // STEP * STEP, end, Path(args.publish), net_checks=nets, assumptions=assumed,
+        pub = publish_run(run_dir, cfg, region_dir, issue, end, Path(args.publish), net_checks=nets, assumptions=assumed,
                           sediment_checks=sediment_checks, problems=problems, requested_duration_s=args.ahead * DAY)
         size = sum(p.stat().st_size for p in pub.rglob("*") if p.is_file())
         print(f"published {pub} ({size / 1e6:.1f} MB)")

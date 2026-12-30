@@ -39,7 +39,7 @@
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 199,
+     "line": 201,
      "text": "how += f\"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)\""
     },
     {
@@ -1921,6 +1921,11 @@
    "checked": "Read live by the model runner, 26 Nov 2026",
    "citation": "California Department of Water Resources (2026). California Data Exchange Center (CDEC): sensor data and daily reports. https://cdec.water.ca.gov/",
    "used": [
+    {
+     "file": "docs/lab-notebook/snapshots/delta-cdec-empty-20261230/python/fdmr_adapters/cdec.py",
+     "line": 13,
+     "text": "References: ref:cdec (references.toml)."
+    },
     {
      "file": "docs/lab-notebook/snapshots/outlet-clock-20261229/python/fdmr_adapters/cdec.py",
      "line": 13,
@@ -6947,13 +6952,18 @@
     },
     {
      "file": "docs/format.md",
-     "line": 178,
+     "line": 179,
      "text": "`sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel"
     },
     {
      "file": "docs/format.md",
-     "line": 241,
+     "line": 242,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/delta-series-samples-20261230/crates/fdmr-compute/src/series.rs",
+     "line": 232,
+     "text": "A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by"
     },
     {
      "file": "python/fdmr_plugins/biology/sidecar.py",
@@ -6992,7 +7002,7 @@
     },
     {
      "file": "python/fdmr_runner/delta.py",
-     "line": 347,
+     "line": 349,
      "text": "Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily"
     },
     {
@@ -15585,7 +15595,7 @@
     {
      "file": "ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html",
      "line": 28,
-     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-delta\">← Lab workbench (2929)</a><h3>On this page</h3><ul><"
+     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-delta\">← Lab workbench (2934)</a><h3>On this page</h3><ul><"
     },
     {
      "file": "ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md",
@@ -18741,7 +18751,7 @@
     {
      "file": "ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html",
      "line": 28,
-     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-verification\">← Lab workbench (2929)</a><h3>On this page</h"
+     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-verification\">← Lab workbench (2934)</a><h3>On this page</h"
     },
     {
      "file": "ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md",

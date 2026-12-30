@@ -59,6 +59,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Guides / lab-notebook
 
 - [`docs/lab-notebook/README.md`](lab-notebook/README.md)
+- [`docs/lab-notebook/snapshots/report-card-audit-20261227/docs/current-model.md`](lab-notebook/snapshots/report-card-audit-20261227/docs/current-model.md)
 
 ## Guides / operations
 
@@ -3699,6 +3700,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md`](../tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md)
 - [`tools/validation/delta_bed_heat_20261230/plan.md`](../tools/validation/delta_bed_heat_20261230/plan.md)
 
+## Validation archive / delta_cdec_screen_20261230
+
+- [`tools/validation/delta_cdec_screen_20261230/README.md`](../tools/validation/delta_cdec_screen_20261230/README.md)
+- [`tools/validation/delta_cdec_screen_20261230/plan.md`](../tools/validation/delta_cdec_screen_20261230/plan.md)
+
 ## Validation archive / delta_early_water_20261230
 
 - [`tools/validation/delta_early_water_20261230/README.md`](../tools/validation/delta_early_water_20261230/README.md)
@@ -3928,6 +3934,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_franks_width_20261230/README.md`](../tools/validation/delta_franks_width_20261230/README.md)
 - [`tools/validation/delta_franks_width_20261230/plan.md`](../tools/validation/delta_franks_width_20261230/plan.md)
 
+## Validation archive / delta_gap_checks_20261230
+
+- [`tools/validation/delta_gap_checks_20261230/README.md`](../tools/validation/delta_gap_checks_20261230/README.md)
+- [`tools/validation/delta_gap_checks_20261230/fields.md`](../tools/validation/delta_gap_checks_20261230/fields.md)
+- [`tools/validation/delta_gap_checks_20261230/routing.md`](../tools/validation/delta_gap_checks_20261230/routing.md)
+
 ## Validation archive / delta_heat_branches_20261230
 
 - [`tools/validation/delta_heat_branches_20261230/README.md`](../tools/validation/delta_heat_branches_20261230/README.md)
@@ -4070,6 +4082,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_island_pump_20261230/rain-quality.md`](../tools/validation/delta_island_pump_20261230/rain-quality.md)
 - [`tools/validation/delta_island_pump_20261230/rain.md`](../tools/validation/delta_island_pump_20261230/rain.md)
 - [`tools/validation/delta_island_pump_20261230/routing.md`](../tools/validation/delta_island_pump_20261230/routing.md)
+
+## Validation archive / delta_issue_cutoff_20261230
+
+- [`tools/validation/delta_issue_cutoff_20261230/plan.md`](../tools/validation/delta_issue_cutoff_20261230/plan.md)
+- [`tools/validation/delta_issue_cutoff_20261230/published-replay.md`](../tools/validation/delta_issue_cutoff_20261230/published-replay.md)
+- [`tools/validation/delta_issue_cutoff_20261230/replay.md`](../tools/validation/delta_issue_cutoff_20261230/replay.md)
 
 ## Validation archive / delta_light_20261230
 
@@ -4375,6 +4393,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/forecast_horizons/README.md`](../tools/validation/forecast_horizons/README.md)
 - [`tools/validation/forecast_horizons/fortnight.md`](../tools/validation/forecast_horizons/fortnight.md)
 - [`tools/validation/forecast_horizons/protocol.md`](../tools/validation/forecast_horizons/protocol.md)
+
+## Validation archive / forecast_pairing_20261230
+
+- [`tools/validation/forecast_pairing_20261230/README.md`](../tools/validation/forecast_pairing_20261230/README.md)
+- [`tools/validation/forecast_pairing_20261230/plan.md`](../tools/validation/forecast_pairing_20261230/plan.md)
 
 ## Validation archive / frankstract_biosidecar_multiclock_c5_20261208
 

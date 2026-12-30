@@ -1,0 +1,73 @@
+{
+  "id": "delta-gap-fields-20261230",
+  "title": "Should loading an earlier day hide today's water quality?",
+  "question": "Can a day without a layer hide supported channel or pool values on a later day while both files are held?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "An older file without sediment or temperature hid available readings. The network now checks the day being shown and requires actual time support.",
+  "method": [
+    "Use synthetic temperature, sediment and pool records with explicit missing values and exact timestamps. Keep channel fallback only when the quality layer is absent and compare supported time interpolation."
+  ],
+  "measured": [
+    "Report particle-derived fields, group support, missing-value behavior, channel and pool checks and regression counts."
+  ],
+  "results": [
+    "With both days held, channel sediment and pool temperature were missing until eviction of the older file. In the corrected snapshots the exact channel value was 16, the interpolated value was 18 and the interpolated pool temperature was 10. Eviction did not change the common values.",
+    "The first change passed the original tests but the extended cases exposed a false value of 15 between quality files holding 5 and 25 at nonadjacent times. The final display returned missing at both 1,350 and 2,250 seconds and 25 at the next recorded time.",
+    "Eight of the ten combined initial cases failed before the corrections. All ten passed on the first candidate. One of 18 extended cases then failed. All 18 passed after adding the coverage guard, including an explicit missing reading that could otherwise have been replaced by a hydraulic field."
+  ],
+  "limitations": [
+    "The tests use synthetic field values with controlled missingness. They establish behavior of the network particle snapshot, not how often the production files have these issues.",
+    "The generic historical reader, mesh display and field-driven reaction rates were outside this comparison. No forecast skill change or deployed browser result is inferred."
+  ],
+  "physics": "A valid water-quality reading belongs to one location and time. Cache history cannot change that reading. A gap does not provide evidence for a gradual change.",
+  "prediction": "Controlled software checks only. No environmental forecast, competitor or live application was scored.",
+  "decision": "Keep the day-specific selection and coverage checks in local network display source. Preserve precedence for a quality field with an explicitly missing reading.",
+  "physics_verdict": "supported",
+  "decision_verdict": "retain",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "See tools/validation/delta_gap_checks_20261230/README.md for the offline commands and the earlier revision. Run the focused suite with a single test thread and compare its output using verify.py."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered from read-only source review before testing the changing daily field sets."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "The first broad debug run reached the time budget in a river test. All 142 compute library tests passed in release mode, including the final 18 focused checks. Strict Clippy passed. Retain locally only."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_gap_checks_20261230/fields.md"
+    },
+    {
+      "label": "Lookup and gap boundaries",
+      "path": "crates/fdmr-compute/src/series.rs"
+    },
+    {
+      "label": "Network frames and forward clock",
+      "path": "crates/fdmr-compute/src/network/mod.rs"
+    },
+    {
+      "label": "Controlled Rust tests",
+      "path": "crates/fdmr-compute/src/network/gaps.rs"
+    },
+    {
+      "label": "Method, interpretation and replay",
+      "path": "tools/validation/delta_gap_checks_20261230/README.md"
+    },
+    {
+      "label": "Synthetic verification",
+      "path": "tools/validation/delta_gap_checks_20261230/verify.py"
+    },
+    {
+      "label": "Counts, retained shares and hashes",
+      "path": "tools/validation/delta_gap_checks_20261230/result.json"
+    }
+  ]
+}

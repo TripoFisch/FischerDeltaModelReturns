@@ -1,0 +1,7 @@
+# Does a daily comparison point to the correct forecast and observations?
+
+The source is the uncorrected estimate. It can come from an external provider or from Sturgeon. Holding the last observation is a different baseline. Check the station calendar and its lead summaries with deliberately distinct error values before drawing any inference about the models. This checks the presentation of verification data, without changing forecasts or the archive.
+
+* Freeze the previous implementation at f3ad3be56. Compare the same station, issue date and target date with 24 pairs, model RMS error 2, source error 4, held error 1. The respective skill scores should be 0.5 and -1. The bar and its label must use the selected baseline.
+* Include a second station with no source comparison and large error. It contributes to the raw error and cannot change the first station's source comparison. Change available support to six matching observations out of 24. Preserve the issued skill value and actual comparison count, without comparing 24 model observations with six baseline observations. No reconstruction from rounded scores. Test absent and zero-error baselines, a tidal row with no baseline and a station with only comparison model rows.
+* Accept only with all invariants met, including correct counts, no artificial scores and no implicit substitution for an unavailable Sturgeon run. Check UI regression tests and type checking. Use synthetic examples only. No field data, reserved windows or performance claims.

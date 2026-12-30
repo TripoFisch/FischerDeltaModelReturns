@@ -157,6 +157,17 @@
   const measureText = (m: Measure) => t(`review_measure_${m}`);
   const valueText = (v: number | null) => (v === null ? "–" : isSkill(measure) ? fmt(v) : `${fmt(v)} ${unit}`);
 
+  function comparisonText(cell: Cell) {
+    if (cell.value === null) return t("review_no_comparison");
+    if (cell.model_rmse === null) return t("review_partial_pairs", { n: cell.pairs });
+    if (cell.baseline_rmse === null)
+      return t("review_model_only", { model: fmt(cell.model_rmse), unit });
+    return t("review_cell_rmse", {
+      model: fmt(cell.model_rmse), base: fmt(cell.baseline_rmse), unit,
+      comparison: t(measure === "skill_vs_source" ? "review_bar_source" : "review_bar_persistence"),
+    });
+  }
+
   function pick(p: number | null) {
     point = point === p ? null : p;
     hovered = null;
@@ -246,6 +257,9 @@
       </div>
     </section>
 
+    {#if !scope.length}
+      <p class="note">{kindLabel(kind)} · {t("review_missing_kind")}</p>
+    {:else}
     <section class="main">
       <div class="matrixcol">
         <h2>{point === null ? t("review_all_points", { n: pointsHere.length, q: qName(quantity ?? "") }) : forecasts.points[point].name}</h2>
@@ -261,7 +275,7 @@
           {#if hovered}
             {t("review_cell", { issue: hovered.issue, target: hovered.target, lead: hovered.lead })}:
             <b>{measureText(measure)} {valueText(hovered.value)}</b>;
-            {#if kind === "tidal"}{hovered.pairs} matched pairs{:else}{t("review_cell_rmse", { model: fmt(hovered.model_rmse), base: fmt(hovered.persistence_rmse), unit })}{/if}
+            {#if kind === "tidal"}{hovered.pairs} matched pairs{:else}{comparisonText(hovered)}{/if}
             {#if hovered.points > 1}{t("review_cell_median", { n: hovered.points })}{/if}
           {:else}
             {t("review_hover")}
@@ -280,10 +294,13 @@
               <span class="lead">{c.lead === 0 ? t("review_same_day") : c.lead === 1 ? t("review_day_ahead") : t("review_days_ahead", { n: c.lead })}</span>
               <i style:background={colour(c.value, measure, sp)}></i>
               <span class="v">{valueText(c.value)}</span>
-              {#if kind === "tidal"}<span>{c.pairs} pairs</span>{:else}
-              <span class="bars" title={t("review_cell_rmse", { model: fmt(c.model_rmse), base: fmt(c.persistence_rmse), unit })}>
-                <b style:width={`${Math.min(100, ((c.model_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.persistence_rmse ?? 0, 1e-9)) * 100)}%`}></b>
-                <s style:width={`${Math.min(100, ((c.persistence_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.persistence_rmse ?? 0, 1e-9)) * 100)}%`}></s>
+              {#if kind === "tidal"}<span>{c.pairs} pairs</span>
+              {:else if c.model_rmse === null || c.baseline_rmse === null}
+                <span title={comparisonText(c)}>{c.pairs ? c.pairs + " pairs" : "–"}</span>
+              {:else}
+              <span class="bars" title={comparisonText(c)}>
+                <b style:width={`${Math.min(100, ((c.model_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.baseline_rmse ?? 0, 1e-9)) * 100)}%`}></b>
+                <s style:width={`${Math.min(100, ((c.baseline_rmse ?? 0) / Math.max(c.model_rmse ?? 0, c.baseline_rmse ?? 0, 1e-9)) * 100)}%`}></s>
               </span>
               {/if}
               </button>
@@ -343,6 +360,7 @@
         {/each}
       </ul>
     </section>
+    {/if}
   </details>
   {/if}
 

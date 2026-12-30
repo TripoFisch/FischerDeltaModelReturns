@@ -118,6 +118,11 @@ def regional_guide() -> str:
 def local_paths(page: Path, content: str):
     """Resolve inline Markdown links and images. Do not fetch external URLs."""
     base = page.relative_to(SNAPSHOT) if page.is_relative_to(SNAPSHOT) else page
+    # A lab snapshot retains the original file bytes and relative links.
+    # Resolve them at the source location, just as for design-note snapshots.
+    snapshots = Path("docs/lab-notebook/snapshots")
+    if page.is_relative_to(snapshots):
+        base = Path(*page.relative_to(snapshots).parts[1:])
     for href in INLINE.findall(FENCE.sub("", content)):
         if href.startswith(("https://", "http://", "mailto:", "#", "//")):
             continue

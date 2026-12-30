@@ -1,0 +1,2 @@
+# Changing fields
+Load an earlier file without the target field and a later file with it. Confirm stored values and adjacent interpolation through channel and pool particle snapshots before and after an older file is evicted. Expect the current file to decide availability. Check missing data, preferred water quality over a same-named hydraulic field, and common-field controls. Do not substitute zero or a fallback value over a known NaN. Preserve shared series behavior outside the targeted network consumer. Use only synthetic fields, no forecast or site data.

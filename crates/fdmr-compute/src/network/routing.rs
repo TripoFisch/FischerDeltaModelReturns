@@ -23,7 +23,11 @@ impl Now {
     /// travel. Outward flow stays at the midpoint rate during the move.
     pub(super) fn set_pool_motion(&mut self, nodes: &Series, from: f64, to: f64) {
         let count = self.pool_volume.len();
-        if count == 0 || (from - to).abs() <= f64::EPSILON {
+        if count == 0
+            || (from - to).abs() <= f64::EPSILON
+            || !nodes.covered(from)
+            || !nodes.covered(to)
+        {
             return;
         }
         let (Some(a), Some(b)) = (nodes.at(from, "volume"), nodes.at(to, "volume")) else {
@@ -60,6 +64,23 @@ fn residence(v: f64, rate: f64, q: f64, uniform: f64) -> f64 {
 }
 
 impl NetworkTracer {
+    /// A move may straddle a missing file. Use the usual midpoint rule
+    /// on each supported piece without extending sampled pool transfers
+    /// through the gap. Keep ordinary time increments bit-for-bit intact.
+    pub(super) fn pool_step(&self, delta: f64) -> f64 {
+        if self.topo.pools == 0 {
+            return delta;
+        }
+        let end = self.time + delta;
+        let stop = self.nodes.stop_at_gap(self.time, end);
+        let stop = self.links.stop_at_gap(self.time, stop);
+        if stop.to_bits() == end.to_bits() {
+            delta
+        } else {
+            stop - self.time
+        }
+    }
+
     /// Show the flow as net flow (`true`: the flow particles move on the flow
     /// with the tides filtered out) or moment by moment (`false`). Parcels
     /// always move with the real, instant flow. The filtered copies are built
@@ -97,22 +118,26 @@ impl NetworkTracer {
             channels.at(t, "area")?,
         );
         let n = self.topo.nodes;
-        let (export, withdrawal, volume) = match (
-            nodes.at(t, "export"),
-            nodes.at(t, "withdrawal"),
-            nodes.at(t, "volume"),
-        ) {
-            (Some(e), Some(w), Some(v)) => (e, w, v),
-            _ => (
-                vec![0.0; n + self.topo.pools],
-                vec![0.0; n + self.topo.pools],
-                vec![f64::NAN; n + self.topo.pools],
-            ),
-        };
-        let link_flow = links
-            .at(t, "flow")
-            .unwrap_or_else(|| vec![0.0; self.topo.link_pool.len()]);
-        let inflow = nodes.at(t, "inflow").map_or_else(
+        // A held row cannot supply a withdrawal or a stale routing choice.
+        // Preserve the existing channel-only fallback with no node data.
+        let missing = self.topo.pools != 0 && !nodes.covered(t);
+        let node_at = |name: &str| if missing { None } else { nodes.at(t, name) };
+        let (export, withdrawal, volume) =
+            match (node_at("export"), node_at("withdrawal"), node_at("volume")) {
+                (Some(e), Some(w), Some(v)) => (e, w, v),
+                _ => (
+                    vec![0.0; n + self.topo.pools],
+                    vec![0.0; n + self.topo.pools],
+                    vec![f64::NAN; n + self.topo.pools],
+                ),
+            };
+        let link_flow = if missing || !links.covered(t) {
+            None
+        } else {
+            links.at(t, "flow")
+        }
+        .unwrap_or_else(|| vec![0.0; self.topo.link_pool.len()]);
+        let inflow = node_at("inflow").map_or_else(
             || vec![0.0; n + self.topo.pools],
             |v| {
                 v.into_iter()

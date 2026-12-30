@@ -1,0 +1,91 @@
+--- python/fdmr_adapters/cdec.py
++++ python/fdmr_adapters/cdec.py
+@@ -20 +19,0 @@
+-from collections import defaultdict
+@@ -23 +22 @@
+-from datetime import UTC, datetime
++from datetime import datetime, timezone
+@@ -39,3 +38 @@
+-# None marks an ordinary response. An empty tuple marks a recovery with no
+-# adjacent stored values, which must still defer to ordinary observations.
+-_PageRow = tuple[dict, tuple[Value, ...] | None]
++_Context = dict[tuple[str, str], _Neighbours]
+@@ -103 +100 @@
+-    return datetime.fromtimestamp(t - PST, UTC).strftime("%Y-%m-%d")
++    return datetime.fromtimestamp(t - PST, timezone.utc).strftime("%Y-%m-%d")
+@@ -142,22 +138,0 @@
+-class _Series:
+-    """Screen a station and sensor once, after merging overlapping calendar days."""
+-
+-    def __init__(self) -> None:
+-        self.values: dict[int, Value] = {}
+-        self.recovered: _Neighbours = {}
+-
+-    def add(self, value: Value, adjacent: tuple[Value, ...] | None) -> None:
+-        t = value.t
+-        if adjacent is None:
+-            self.recovered.pop(t, None)
+-        else:
+-            if t in self.values and t not in self.recovered:
+-                return  # An ordinary page already supplied this time.
+-            self.recovered[t] = adjacent
+-        self.values[t] = value
+-
+-    def screened(self, sensor: Sensor) -> list[Value]:
+-        ordered = [self.values[t] for t in sorted(self.values)]
+-        return screen(ordered, *sensor.plausible, sensor.max_spike, neighbours=self.recovered)
+-
+-
+@@ -210 +185 @@
+-               duration: str, start: int, end: int) -> Iterator[_PageRow]:
++               duration: str, start: int, end: int, context: _Context) -> Iterator[dict]:
+@@ -244 +218,0 @@
+-            adjacent = ()
+@@ -247 +221,3 @@
+-            yield row, adjacent
++                if adjacent:
++                    context.setdefault(key, {})[stamp] = adjacent
++            yield row
+@@ -250 +226 @@
+-               end: int, duration: str) -> Iterator[_PageRow]:
++               end: int, duration: str, context: _Context) -> Iterator[dict]:
+@@ -263 +239 @@
+-                yield from self._probe(url, stations, by_number, duration, t, t1)
++                yield from self._probe(url, stations, by_number, duration, t, t1, context)
+@@ -265,2 +241 @@
+-                for row in rows or ():
+-                    yield row, None
++                yield from rows or ()
+@@ -273,2 +248,3 @@
+-        series = _Series()
+-        for r, adjacent in self._pages((station,), {sensor.number: parameter}, start, end, duration):
++        raw: dict[int, Value] = {}  # by time: chunks share their boundary day
++        context: _Context = {}
++        for r in self._pages((station,), {sensor.number: parameter}, start, end, duration, context):
+@@ -282,3 +258,4 @@
+-                value = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+-                series.add(value, adjacent)
+-        return self.store.put_values(SOURCE, station, parameter, sensor.unit, series.screened(sensor))
++                raw[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
++        kept = screen([raw[k] for k in sorted(raw)], *sensor.plausible, sensor.max_spike,
++                      neighbours=context.get((station, parameter)))
++        return self.store.put_values(SOURCE, station, parameter, sensor.unit, kept)
+@@ -303,2 +280,3 @@
+-        raw: defaultdict[tuple[str, str], _Series] = defaultdict(_Series)
+-        for r, adjacent in self._pages(stations, by_number, start, end, duration):
++        raw: dict[tuple[str, str], dict[int, Value]] = {}
++        context: _Context = {}
++        for r in self._pages(stations, by_number, start, end, duration, context):
+@@ -315,2 +293 @@
+-                value = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+-                raw[key].add(value, adjacent)
++                raw.setdefault(key, {})[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+@@ -318,3 +295,5 @@
+-        for (st, p), series in raw.items():
+-            sensor = SENSORS[p]
+-            out[(st, p)] = self.store.put_values(SOURCE, st, p, sensor.unit, series.screened(sensor))
++        for (st, p), vals in raw.items():
++            s = SENSORS[p]
++            kept = screen([vals[k] for k in sorted(vals)], *s.plausible, s.max_spike,
++                          neighbours=context.get((st, p)))
++            out[(st, p)] = self.store.put_values(SOURCE, st, p, s.unit, kept)

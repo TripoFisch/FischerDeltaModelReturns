@@ -285,6 +285,59 @@ impl Series {
         self.days.first().is_some_and(|d| d.field(name).is_some())
     }
 
+    /// Does this field belong to the day at the requested time? Earlier
+    /// files in the cache can have a different set of optional fields.
+    pub(crate) fn has_at(&self, t: f64, name: &str) -> bool {
+        self.locate(t)
+            .is_some_and(|(d, _, _)| self.days[d].field(name).is_some())
+    }
+
+    /// Stop a move at the first change between supported and unsupported
+    /// time, in either direction. Adjacent files are one continuous span.
+    /// A boundary at the start itself must never make a zero-length step.
+    pub(crate) fn stop_at_gap(&self, from: f64, to: f64) -> f64 {
+        let lo = from.min(to);
+        let hi = from.max(to);
+        let mut stop = to;
+        let mut consider = |edge: f64| {
+            if lo < edge && edge < hi {
+                stop = if from < to {
+                    stop.min(edge)
+                } else {
+                    stop.max(edge)
+                };
+            }
+        };
+        let first = self
+            .days
+            .partition_point(|day| day.t0 as f64 <= lo)
+            .saturating_sub(1);
+        for d in first..self.days.len() {
+            let day = &self.days[d];
+            let start = day.t0 as f64;
+            if start >= hi {
+                break;
+            }
+            if d == 0 {
+                consider(start);
+            }
+            let step = f64::from(day.step_s);
+            let last = start + f64::from(day.steps.saturating_sub(1)) * step;
+            if last >= hi {
+                break;
+            }
+            if let Some(next) = self.days.get(d + 1) {
+                let next_start = next.t0 as f64;
+                if next_start.to_bits() == (last + step).to_bits() {
+                    continue;
+                }
+                consider(next_start);
+            }
+            consider(last);
+        }
+        stop
+    }
+
     /// At a stored time only the current row is needed. A missing field or
     /// NaN in a later row must not hide that sample, even at zero weight.
     /// The legacy clock also returns a zero fraction when holding the last

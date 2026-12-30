@@ -1,0 +1,3 @@
+# Retrospective publication check
+
+Additional integration check registered before evaluating this branch. A scheduled retrospective replay at midnight is already aligned. If a user requests a replay at 12:12 with publication under the 12:00 label, only observations at or before noon are admissible. Require the same 12:00 inflow value and timestamp as the live publication, and no change in output name or duration. In a purely offline replay with the same request, preserve access through 12:12. Generate the same synthetic inputs used for the earlier live test. No new field data, tuning or retrospective archive reads. Reject a change that moves either advertised issue or drops an exactly aligned observation.

@@ -28,6 +28,6 @@ test("the tidal matrix shows gauge error but cannot inflate river or baseline sc
   const cell = cells(matched,"rmse").get("1970-01-01|1970-01-02")!;
   assert.equal(cell.pairs, 24);
   assert.equal(cell.value, 3.4);
-  assert.equal(cell.persistence_rmse, null);
+  assert.equal(cell.baseline_rmse, null);
   assert.deepEqual(nextDay(report, matched), []);
 });

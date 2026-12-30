@@ -1,0 +1,98 @@
+{
+  "after": {
+    "failures": [],
+    "measurements": [
+      "channel snapshot before=16 middle=18 after=16",
+      "continuous link=false retained=0.36328125",
+      "continuous link=true retained=0.36328125",
+      "link gap retained=1",
+      "node gap retained=1",
+      "partial stopped=0.518310546875 crossing=0.518310546875",
+      "pool snapshot before=10 after=10",
+      "resumed=0.518310546875 crossing=0.518310546875",
+      "reverse gap retained=1",
+      "stale pool export=0"
+    ],
+    "total": 10
+  },
+  "baseline": "f3ad3be56097c5abd658e4a649dd38f228287645",
+  "before": {
+    "failures": [
+      "backward_gap_cannot_assign_an_external_source",
+      "gap_in_link_does_not_let_a_parcel_cross",
+      "gap_in_nodes_cannot_export_water",
+      "partial_move_into_gap_keeps_only_the_covered_seconds",
+      "partial_move_out_of_gap_resumes_immediately",
+      "supported_channel_fields_follow_the_current_day",
+      "supported_pool_field_survives_a_change_in_day_layout",
+      "unsupported_pool_time_does_not_gain_a_previous_export"
+    ],
+    "measurements": [
+      "channel snapshot before=NaN middle=NaN after=16",
+      "continuous link=false retained=0.36328125",
+      "continuous link=true retained=0.36328125",
+      "link gap retained=0.36328125",
+      "node gap retained=0.36328125",
+      "partial stopped=0.518310546875 crossing=0.36328125",
+      "pool snapshot before=NaN after=10",
+      "resumed=0.518310546875 crossing=0.36328125",
+      "reverse gap retained=0.36328125",
+      "stale pool export=1"
+    ],
+    "total": 10
+  },
+  "extended": {
+    "failures": [
+      "quality_gap_cannot_display_a_stale_sediment_value"
+    ],
+    "measurements": [
+      "channel snapshot before=16 middle=18 after=16",
+      "continuous link=false retained=0.36328125",
+      "continuous link=true retained=0.36328125",
+      "link gap retained=1",
+      "node gap retained=1",
+      "partial stopped=0.518310546875 crossing=0.518310546875",
+      "pool snapshot before=10 after=10",
+      "resumed=0.518310546875 crossing=0.518310546875",
+      "reverse gap retained=1",
+      "stale pool export=0",
+      "unsupported sediment t=1350 value=15"
+    ],
+    "total": 18
+  },
+  "final": {
+    "failures": [],
+    "measurements": [
+      "channel snapshot before=16 middle=18 after=16",
+      "continuous link=false retained=0.36328125",
+      "continuous link=true retained=0.36328125",
+      "link gap retained=1",
+      "node gap retained=1",
+      "partial stopped=0.518310546875 crossing=0.518310546875",
+      "pool snapshot before=10 after=10",
+      "resumed=0.518310546875 crossing=0.518310546875",
+      "reverse gap retained=1",
+      "stale pool export=0",
+      "unsupported sediment t=1350 value=NaN",
+      "unsupported sediment t=2250 value=NaN"
+    ],
+    "total": 18
+  },
+  "prior_sha256": {
+    "crates/fdmr-compute/src/network/backward.rs": "d6edef512ca99bcb527eb86f891435753ef3ed802fd2923f2335002bde147f7d",
+    "crates/fdmr-compute/src/network/mod.rs": "7e4f7cbad8714a763984365f61af6d22ea419e711c70965974ff57c72593a13d",
+    "crates/fdmr-compute/src/network/routing.rs": "bc136040747452765cd8a7edf0473939cd4469af4953303d44822751e9ecb0a2",
+    "crates/fdmr-compute/src/series.rs": "80d0c986c9348b24b0fc9b276a9a9fb4a0c6f7a6fe2864f4aa9fabc8a6ec3fbb"
+  },
+  "release_passed": 142,
+  "sha256": {
+    "crates/fdmr-compute/src/network/backward.rs": "5c29df98f78de1a22d6304d8ef074e5619c2739d86c1de1eaaf7d16dcaa094ed",
+    "crates/fdmr-compute/src/network/gaps.rs": "0c8b2a8264f190e3f658a516763e4d166d0f5e54f34f0736001429e35657e324",
+    "crates/fdmr-compute/src/network/mod.rs": "0c4b5d62902721cd89b249e5371fee60215e9758f43714dbecc8aa2f072d7ab0",
+    "crates/fdmr-compute/src/network/routing.rs": "0e2ac5a9724d37b34b277780417516e5565f70ac2c3a23a45214f79cde26ec59",
+    "crates/fdmr-compute/src/series.rs": "2a5894774caba2b791ba9384ae60cbd47368bd078510f640b78946ecd40e44a8",
+    "tools/validation/delta_gap_checks_20261230/fields.md": "69a9e59e12cad164edce6086a636dfc699ac2b2dccc1aa4f19c807a94b046cb0",
+    "tools/validation/delta_gap_checks_20261230/routing.md": "40e657e71ed0992e5a55775e6d43c7dc51250030ff97fa819a0d04ea0f51a4d7",
+    "tools/validation/delta_gap_checks_20261230/verify.py": "8eca1997a8e159d050b551a3ba9d646eede1da2d8f616f33c4e9c41cd0a40a79"
+  }
+}

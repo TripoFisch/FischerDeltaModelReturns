@@ -1,0 +1,83 @@
+{
+  "id": "delta-cutoff-observed-20261230",
+  "title": "Can a reading collected after noon change the noon forecast?",
+  "date": "2026-12-30",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "summary": "A reading at 12:10 could change a forecast labelled noon. The worker now stops measured inputs at the published quarter hour, even if the job starts later.",
+  "question": "Should the worker stop at the published quarter hour when it reads weather, water temperature and suspended sediment?",
+  "method": [
+    "Compare the wall clock with the published issue. Insert an observation between them, then repeat with one at the exact issue.",
+    "Run the Delta worker against a generated station database. Replace only the external work, configuration and output services needed to avoid running or publishing a real model."
+  ],
+  "measured": [
+    "Check the generated inputs and compare the bytes written for the same issue. Test execution at a quarter hour separately.",
+    "Compare conductivity, inferred gate position, issue labels, observed timestamps, working directory names and forecast duration."
+  ],
+  "limitations": [
+    "Generated station inputs and simulated publication only. No protected period or historical observation archive was used.",
+    "The cutoff is based on when a reading was taken. Delayed delivery, later revisions to old observations and agency forecast publication times require separate checks."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the control, candidate and stop rules before running the comparison."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "The live clock comparison reproduced the issue. Added a check of publication on the retrospective path before assessing its correction."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Extended the clock regression to the gate rule before checking it. A second strong flow must only open the gate when observed by the cutoff. Check samples one second and ten minutes after issue."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Confirmed the issue in live and published retrospective workers. Retained the cutoff repair after the corrected suite and the byte comparison passed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Question and acceptance rules",
+      "path": "tools/validation/delta_issue_cutoff_20261230/plan.md"
+    },
+    {
+      "label": "Published and offline replay requirements",
+      "path": "tools/validation/delta_issue_cutoff_20261230/published-replay.md"
+    },
+    {
+      "label": "Synthetic data and controls",
+      "path": "tools/validation/delta_issue_cutoff_20261230/compare.py"
+    },
+    {
+      "label": "Control and candidate results",
+      "path": "tools/validation/delta_issue_cutoff_20261230/results.json"
+    },
+    {
+      "label": "Reproduction and test scope",
+      "path": "tools/validation/delta_issue_cutoff_20261230/replay.md"
+    },
+    {
+      "label": "Worker integration checks",
+      "path": "python/tests/test_delta_issue_cutoff.py"
+    },
+    {
+      "label": "Delta input worker",
+      "path": "python/fdmr_runner/delta.py"
+    }
+  ],
+  "physics": "Linear interpolation needs two readings. A later reading can change the estimated starting conditions if it brackets the issue time. A gate can also appear open too early if its second confirming observation comes from the future.",
+  "prediction": "These checks establish which measurements reach the model. They do not measure forecast skill.",
+  "decision": "Keep the observation cutoff and timestamp repair locally. Apply the printed issue to live runs and published replays. Offline replays keep the exact time requested. Leave historical archives unchanged.",
+  "results": [
+    "In a synthetic noon forecast the last value was 10. Adding a value of 12 ten minutes after noon raised the estimated air temperature and water temperature from 10 to 11 °C and the suspended sediment concentration from 10 to 11 mg/L. The corrected inputs stayed at 10. A reading of 12 at noon still counted in full.",
+    "With the change, readings one second or ten minutes after issue left the entire quality input file unchanged. The gate stayed closed until the second confirming flow was available at issue. The last reading kept its actual 11:50 timestamp.",
+    "Before correction, the published retrospective run requested at 12:12 used a conductivity of 11 for the noon issue. It now agrees with the noon run at 10. An offline request at 12:12 can still use the later reading. All 48 focused checks passed."
+  ],
+  "reproduction": [
+    "Run the synthetic comparison and the five worker checks from the repository root using the attached instructions. The test supplies its own temporary station database."
+  ],
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain"
+}

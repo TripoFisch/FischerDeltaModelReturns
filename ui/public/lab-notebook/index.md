@@ -39,6 +39,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can the browser preserve the satellite mask at its boundary?](https://tripofisch.com/sturgeon/lab-notebook/marsh-projection-20261230.html) · 2026-12-30 · completed
 - [Did a map offset change the New Hope flood evidence?](https://tripofisch.com/sturgeon/lab-notebook/ground-projection-photos-20261230.html) · 2026-12-30 · completed
 - [How far is the ground display from its elevation grid?](https://tripofisch.com/sturgeon/lab-notebook/ground-longitude-20261230.html) · 2026-12-30 · completed
+- [Are the daily error comparisons using the right forecasts and the same readings?](https://tripofisch.com/sturgeon/lab-notebook/forecast-pairing-20261230.html) · 2026-12-30 · completed
 - [Can western air and clouds explain Rio Vista's September error?](https://tripofisch.com/sturgeon/lab-notebook/delta-west-air-20261230.html) · 2026-12-30 · completed
 - [What forecast weather was actually available at issue?](https://tripofisch.com/sturgeon/lab-notebook/delta-weather-archive-20261230.html) · 2026-12-30 · completed
 - [How much of the starting heat survives after a week in the Delta?](https://tripofisch.com/sturgeon/lab-notebook/delta-water-tags-20261230.html) · 2026-12-30 · completed
@@ -188,6 +189,8 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Start the incoming temperature cycle near the latest measurement](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-anchor-20261230.html) · 2026-12-30 · completed
 - [Can a forecast recognize a day when it may miss a cooling event?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-analogs-20261230.html) · 2026-12-30 · completed
 - [How much could a thermometer change the apparent forecast ranking?](https://tripofisch.com/sturgeon/lab-notebook/delta-gauge-sensitivity-20261230.html) · 2026-12-30 · completed
+- [Does a missing network interval move water between pools?](https://tripofisch.com/sturgeon/lab-notebook/delta-gap-routing-20261230.html) · 2026-12-30 · completed
+- [Should loading an earlier day hide today's water quality?](https://tripofisch.com/sturgeon/lab-notebook/delta-gap-fields-20261230.html) · 2026-12-30 · completed
 - [Do the channels around Franks Tract have enough room for a separate shallow bed?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-width-20261230.html) · 2026-12-30 · completed
 - [How much does the tide change the capacity of channel 268?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-tidal-20261230.html) · 2026-12-30 · completed
 - [Does the excess at Holland Cut enter with new water or survive from the start?](https://tripofisch.com/sturgeon/lab-notebook/delta-franks-supply-20261230.html) · 2026-12-30 · completed
@@ -288,6 +291,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can one tide station calibrate sediment measurements across depths and sites?](https://tripofisch.com/sturgeon/lab-notebook/delta-field-mud-depth-20261230.html) · 2026-12-30 · completed
 - [How well do the five inland sediment conversions agree with laboratory samples?](https://tripofisch.com/sturgeon/lab-notebook/delta-field-mud-cdec-20261230.html) · 2026-12-30 · completed
 - [Can earlier water inputs support a different season of Delta riverbed heat tests?](https://tripofisch.com/sturgeon/lab-notebook/delta-early-water-20261230.html) · 2026-12-30 · completed
+- [Can a reading collected after noon change the noon forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-cutoff-observed-20261230.html) · 2026-12-30 · completed
 - [Does averaging cloud cover hide how much sunlight reaches the water?](https://tripofisch.com/sturgeon/lab-notebook/delta-cloud-square-20261230.html) · 2026-12-30 · completed
 - [Can a storage check keep a local flow clock physically consistent?](https://tripofisch.com/sturgeon/lab-notebook/delta-clock-storage-20261230.html) · 2026-12-30 · completed
 - [Why does the water in one Delta pool fail to balance?](https://tripofisch.com/sturgeon/lab-notebook/delta-clock-pools-20261230.html) · 2026-12-30 · completed
@@ -296,6 +300,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Must every channel report whenever a single current turns?](https://tripofisch.com/sturgeon/lab-notebook/delta-clock-events-20261230.html) · 2026-12-30 · completed
 - [Can a temperature gauge improve its own forecasts?](https://tripofisch.com/sturgeon/lab-notebook/delta-channel-start-20261230.html) · 2026-12-30 · completed
 - [Does predicting the change help at every quarter hour?](https://tripofisch.com/sturgeon/lab-notebook/delta-change-native-20261230.html) · 2026-12-30 · completed
+- [Does recovering a missing river reading change which spikes pass?](https://tripofisch.com/sturgeon/lab-notebook/delta-cdec-recovery-screen-20261230.html) · 2026-12-30 · completed
 - [Can the California gauge reader detect an empty success without flooding the service?](https://tripofisch.com/sturgeon/lab-notebook/delta-cdec-empty-20261230.html) · 2026-12-30 · completed
 - [Does storing heat in the bed help in other seasons?](https://tripofisch.com/sturgeon/lab-notebook/delta-bed-seasons-20261230.html) · 2026-12-30 · completed
 - [Does heat stored in river sediment change the forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-bed-heat-20261230.html) · 2026-12-30 · completed

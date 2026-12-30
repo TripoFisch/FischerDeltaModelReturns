@@ -1,0 +1,125 @@
+--- python/fdmr_adapters/cdec.py
++++ python/fdmr_adapters/cdec.py
+@@ -20 +19,0 @@
+-from collections import defaultdict
+@@ -23 +22 @@
+-from datetime import UTC, datetime
++from datetime import datetime, timezone
+@@ -36,6 +34,0 @@
+-_REPORTING_STEP = {"E": 900, "H": 3600, "D": 86400}
+-# For each recovered time, hold only observations on adjacent reporting ticks.
+-_Neighbours = dict[int, tuple[Value, ...]]
+-# None marks an ordinary response. An empty tuple marks a recovery with no
+-# adjacent stored values, which must still defer to ordinary observations.
+-_PageRow = tuple[dict, tuple[Value, ...] | None]
+@@ -103 +96 @@
+-    return datetime.fromtimestamp(t - PST, UTC).strftime("%Y-%m-%d")
++    return datetime.fromtimestamp(t - PST, timezone.utc).strftime("%Y-%m-%d")
+@@ -114,2 +107 @@
+-def screen(values: Sequence[Value], low: float, high: float, max_spike: float, *,
+-           neighbours: _Neighbours | None = None) -> list[Value]:
++def screen(values: Sequence[Value], low: float, high: float, max_spike: float) -> list[Value]:
+@@ -117,2 +109 @@
+-    `max_spike` above both neighbours, or below both. On a recovery, adjacent
+-    stored readings are evidence only. They never enter the returned rows."""
++    `max_spike` above both neighbours, or below both."""
+@@ -122,14 +113,2 @@
+-        left = ok[i - 1] if i else None
+-        right = ok[i + 1] if i + 1 < len(ok) else None
+-        if neighbours:
+-            for held in neighbours.get(v.t, ()):
+-                if held.value is None or not low <= held.value <= high:
+-                    continue
+-                # Prefer a closer or equally timed reading from an ordinary
+-                # page, which may contain a legitimate revision.
+-                if held.t < v.t and (left is None or left.t < held.t):
+-                    left = held
+-                if held.t > v.t and (right is None or right.t > held.t):
+-                    right = held
+-        if left is not None and right is not None:
+-            a, b = v.value - left.value, v.value - right.value
++        if 0 < i < len(ok) - 1:
++            a, b = v.value - ok[i - 1].value, v.value - ok[i + 1].value
+@@ -142,22 +120,0 @@
+-class _Series:
+-    """Screen a station and sensor once, after merging overlapping calendar days."""
+-
+-    def __init__(self) -> None:
+-        self.values: dict[int, Value] = {}
+-        self.recovered: _Neighbours = {}
+-
+-    def add(self, value: Value, adjacent: tuple[Value, ...] | None) -> None:
+-        t = value.t
+-        if adjacent is None:
+-            self.recovered.pop(t, None)
+-        else:
+-            if t in self.values and t not in self.recovered:
+-                return  # An ordinary page already supplied this time.
+-            self.recovered[t] = adjacent
+-        self.values[t] = value
+-
+-    def screened(self, sensor: Sensor) -> list[Value]:
+-        ordered = [self.values[t] for t in sorted(self.values)]
+-        return screen(ordered, *sensor.plausible, sensor.max_spike, neighbours=self.recovered)
+-
+-
+@@ -188 +145 @@
+-        step = _REPORTING_STEP.get(duration)
++        step = {"E": 900, "H": 3600, "D": 86400}.get(duration)
+@@ -210 +167 @@
+-               duration: str, start: int, end: int) -> Iterator[_PageRow]:
++               duration: str, start: int, end: int) -> Iterator[dict]:
+@@ -225,2 +182 @@
+-        step = _REPORTING_STEP[duration]  # _has_recoverable_gap established the clock
+-        known: dict[tuple[str, str], dict[int, Value]] = {}
++        known: dict[tuple[str, str], set[int]] = {}
+@@ -238,10 +194,3 @@
+-                known[key] = {v.t: v for v in self.store.values(SOURCE, station, name, start, end, present=True)}
+-            held = known[key]
+-            if stamp in held:
+-                continue
+-            # The store has no duration column. Do not use a distant or
+-            # off-clock reading to manufacture the other side of a spike.
+-            adjacent = ()
+-            if (stamp - PST) % step == 0:
+-                adjacent = tuple(held[t] for t in (stamp - step, stamp + step) if t in held)
+-            yield row, adjacent
++                known[key] = {v.t for v in self.store.values(SOURCE, station, name, start, end, present=True)}
++            if stamp not in known[key]:
++                yield row
+@@ -250 +199 @@
+-               end: int, duration: str) -> Iterator[_PageRow]:
++               end: int, duration: str) -> Iterator[dict]:
+@@ -265,2 +214 @@
+-                for row in rows or ():
+-                    yield row, None
++                yield from rows or ()
+@@ -273,2 +221,2 @@
+-        series = _Series()
+-        for r, adjacent in self._pages((station,), {sensor.number: parameter}, start, end, duration):
++        raw: dict[int, Value] = {}  # by time: chunks share their boundary day
++        for r in self._pages((station,), {sensor.number: parameter}, start, end, duration):
+@@ -282,3 +230,3 @@
+-                value = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+-                series.add(value, adjacent)
+-        return self.store.put_values(SOURCE, station, parameter, sensor.unit, series.screened(sensor))
++                raw[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
++        kept = screen([raw[k] for k in sorted(raw)], *sensor.plausible, sensor.max_spike)
++        return self.store.put_values(SOURCE, station, parameter, sensor.unit, kept)
+@@ -303,2 +251,2 @@
+-        raw: defaultdict[tuple[str, str], _Series] = defaultdict(_Series)
+-        for r, adjacent in self._pages(stations, by_number, start, end, duration):
++        raw: dict[tuple[str, str], dict[int, Value]] = {}
++        for r in self._pages(stations, by_number, start, end, duration):
+@@ -315,2 +263 @@
+-                value = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+-                raw[key].add(value, adjacent)
++                raw.setdefault(key, {})[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+@@ -318,3 +265,4 @@
+-        for (st, p), series in raw.items():
+-            sensor = SENSORS[p]
+-            out[(st, p)] = self.store.put_values(SOURCE, st, p, sensor.unit, series.screened(sensor))
++        for (st, p), vals in raw.items():
++            s = SENSORS[p]
++            kept = screen([vals[k] for k in sorted(vals)], *s.plausible, s.max_spike)
++            out[(st, p)] = self.store.put_values(SOURCE, st, p, s.unit, kept)

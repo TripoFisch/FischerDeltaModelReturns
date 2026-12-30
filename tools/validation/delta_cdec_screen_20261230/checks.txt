@@ -1,0 +1,29 @@
+Focused CDEC fixtures, offline
+cca064f042f32a78fc0ddd4b00fb12510c665a093dae38601349120e14e9d75e  python/tests/test_cdec.py
+ba5e94e4071827cf743b28a7adb39bc13b4958ec767021c76ebd8476fc4f88ea  python/tests/test_cdec_empty.py
+349f946d3bf314c3f06c887917ec69294a6829ad2fcf5829d08c9a25260ab147  python/tests/test_cdec_reports.py
+
+control
+FAILED python/tests/test_cdec_empty.py::test_temperature_gap_and_receipts[full-spike-0-True-single]
+FAILED python/tests/test_cdec_empty.py::test_temperature_gap_and_receipts[full-spike-0-True-batch]
+FAILED python/tests/test_cdec_empty.py::test_temperature_gap_and_receipts[sparse-spike-0-True-single]
+FAILED python/tests/test_cdec_empty.py::test_temperature_gap_and_receipts[sparse-spike-0-True-batch]
+FAILED python/tests/test_cdec_empty.py::test_temperature_gap_and_receipts[disputed-spike-0-True-single]
+FAILED python/tests/test_cdec_empty.py::test_temperature_gap_and_receipts[disputed-spike-0-True-batch]
+FAILED python/tests/test_cdec_empty.py::test_temperature_gap_and_receipts[low-spike-0-True-single]
+FAILED python/tests/test_cdec_empty.py::test_temperature_gap_and_receipts[low-spike-0-True-batch]
+FAILED python/tests/test_cdec_empty.py::test_recovery_keeps_peak_shared_with_prior_reading[single]
+FAILED python/tests/test_cdec_empty.py::test_recovery_keeps_peak_shared_with_prior_reading[batch]
+FAILED python/tests/test_cdec_empty.py::test_recovery_context_stays_with_each_sensor
+FAILED python/tests/test_cdec_empty.py::test_recovery_needs_adjacent_plausible_clock_ticks[cache3-0]
+FAILED python/tests/test_cdec_empty.py::test_ordinary_chunk_beats_duplicate_from_probe[single-True]
+FAILED python/tests/test_cdec_empty.py::test_ordinary_chunk_beats_duplicate_from_probe[batch-True]
+14 failed, 51 passed
+
+first
+FAILED python/tests/test_cdec_empty.py::test_ordinary_chunk_beats_duplicate_from_probe[single-True]
+FAILED python/tests/test_cdec_empty.py::test_ordinary_chunk_beats_duplicate_from_probe[batch-True]
+2 failed, 63 passed
+
+final
+65 passed in 0.49s

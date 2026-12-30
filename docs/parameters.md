@@ -3966,9 +3966,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/compute_remote.py:26](../python/fdmr_runner/compute_remote.py#L26) | `MAX_REPLY_BYTES` | `64 * 1024` |  |
 | [python/fdmr_runner/compute_river_operations.py:26](../python/fdmr_runner/compute_river_operations.py#L26) | `ORIGIN` | `1775631600` |  |
 | [python/fdmr_runner/compute_river_operations.py:27](../python/fdmr_runner/compute_river_operations.py#L27) | `GEOMETRY_CUTOFF` | `1775026800` |  |
-| [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/delta.py:55](../python/fdmr_runner/delta.py#L55) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/delta.py:58](../python/fdmr_runner/delta.py#L58) | `BLEND` | `96` | forecasts join the measured series over a day |
+| [python/fdmr_runner/delta.py:56](../python/fdmr_runner/delta.py#L56) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/delta.py:57](../python/fdmr_runner/delta.py#L57) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/delta.py:60](../python/fdmr_runner/delta.py#L60) | `BLEND` | `96` | forecasts join the measured series over a day |
 | [python/fdmr_runner/emulator.py:108](../python/fdmr_runner/emulator.py#L108) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/emulator.py:109](../python/fdmr_runner/emulator.py#L109) | `G_SCALE` | `1000.0` | m3/s: G is used as G / G_SCALE, so `a` is of order one |
 | [python/fdmr_runner/emulator.py:110](../python/fdmr_runner/emulator.py#L110) | `G_MIN` | `1.0` | m3/s: the antecedent outflow never falls below this (it would never recover from 0) |
@@ -4245,8 +4245,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/transport/reach.py:38](../python/fdmr_plugins/transport/reach.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/transport/salt_restart.py:15](../python/fdmr_plugins/transport/salt_restart.py#L15) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_plugins/transport/state.py:74](../python/fdmr_plugins/transport/state.py#L74) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
-| [python/fdmr_adapters/cdec.py:34](../python/fdmr_adapters/cdec.py#L34) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
-| [python/fdmr_adapters/cdec.py:50](../python/fdmr_adapters/cdec.py#L50) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
+| [python/fdmr_adapters/cdec.py:35](../python/fdmr_adapters/cdec.py#L35) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
+| [python/fdmr_adapters/cdec.py:57](../python/fdmr_adapters/cdec.py#L57) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
 | [python/fdmr_adapters/cdec_reports.py:38](../python/fdmr_adapters/cdec_reports.py#L38) | `INCH` | `25.4` | mm |
 | [python/fdmr_adapters/cmems.py:31](../python/fdmr_adapters/cmems.py#L31) | `TIMEOUT_S` | `900` | one toolbox call at most this long (FDMR's choice: a week of hourly 3D fields on a small box takes a few minutes) |
 | [python/fdmr_adapters/cmr.py:23](../python/fdmr_adapters/cmr.py#L23) | `PAGE_SIZE` | `500` | granules an answer holds (CMR allows up to 2,000) |

@@ -3,7 +3,6 @@ from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
 import pytest
-
 from fdmr_adapters import cdec, http
 from fdmr_store import Store, Value
 
@@ -48,8 +47,16 @@ def seed(db, site="ONE", source="cdec", step=3600, start=START):
 
 
 def row(hour=2, site="ONE", **extra):
-    return {**dict(stationId=site, SENSOR_NUM=20, durCode="H", date=f"2026-06-15 {hour}:00",
-                   value=100., units="CFS", dataFlag=" "), **extra}
+    return {
+        "stationId": site,
+        "SENSOR_NUM": 20,
+        "durCode": "H",
+        "date": f"2026-06-15 {hour}:00",
+        "value": 100.0,
+        "units": "CFS",
+        "dataFlag": " ",
+        **extra,
+    }
 
 
 def read(db):
@@ -155,7 +162,6 @@ def test_one_reservation_across_threads(monkeypatch):
     assert cdec._reserve_empty_probe()
 
 
-
 @pytest.mark.parametrize(("step", "duration"), [(900, "E"), (3600, "H"), (86400, "D")])
 def test_complete_cache_needs_no_probe(store, budget, step, duration):
     seed(store, step=step)
@@ -182,3 +188,160 @@ def test_at_most_one_probe_across_chunks(store, budget, monkeypatch):
     cdec.CdecAdapter(store, client).fetch_values("ONE", PARAM, START, START + 2 * 86400)
     assert len(client.calls) == 3 and len(budget) == 1
     assert client.calls[0] == client.calls[1] != client.calls[2]
+
+
+TEMP = "water_temperature"
+HOUR = 3600
+
+
+def temperature(hour, value, site="ONE", **extra):
+    return row(hour, site, SENSOR_NUM=25, units="DEG C", value=value, dataFlag="R", **extra)
+
+
+def fetch_temperature(store, client, end, batch):
+    adapter = cdec.CdecAdapter(store, client)
+    if batch:
+        counts = adapter.fetch_many(["ONE"], [TEMP], START, end)
+        return counts.get(("ONE", TEMP), 0)
+    return adapter.fetch_values("ONE", TEMP, START, end)
+
+
+@pytest.mark.parametrize("batch", [False, True], ids=["single", "batch"])
+@pytest.mark.parametrize(
+    ("page", "expected", "retry"),
+    [
+        ("ordinary-spike", 3, False),
+        ("full-spike", 0, True),
+        ("sparse-spike", 0, True),
+        ("disputed-spike", 0, True),
+        ("low-spike", 0, True),
+        ("threshold", 1, True),
+        ("ordinary-revision", 1, False),
+    ],
+)
+def test_temperature_gap_and_receipts(store, batch, page, expected, retry, budget):
+    # The later receipt must not change the earlier snapshot on a recovery.
+    end = START + 4 * HOUR
+    key = ("cdec", "ONE", TEMP)
+    held = [Value(START + h * HOUR, 15.0, "A") for h in (0, 2, 3)]
+    with patch("fdmr_store.time") as clock:
+        clock.time.return_value = end
+        store.put_values(*key, "degC", held)
+        earlier = store.snapshot_values(*key, START, end, end)
+        clock.time.return_value = end + 60
+        # 86 F = 30 C. The cache is already in degrees Celsius.
+        rows = [row(1, SENSOR_NUM=25, units="DEG F", value=86.0, dataFlag="R")]
+        if page in {"ordinary-spike", "full-spike", "disputed-spike"}:
+            level = 30.0 if page == "disputed-spike" else 15.0
+            rows.extend(temperature(h, level) for h in (3, 0, 2))
+        elif page == "ordinary-revision":
+            rows = [temperature(2, 16.0)]
+        elif page == "low-spike":
+            rows = [temperature(1, 10.0)]
+        elif page == "threshold":
+            rows = [temperature(1, 18.0)]
+        client = Client([], rows) if retry else Client(rows)
+        assert fetch_temperature(store, client, end, batch) == expected
+    later = store.snapshot_values(*key, START, end, end + 60)
+    assert len(client.calls) == 1 + int(retry)
+    assert budget == ([5.0] if retry else [])
+    if retry:
+        assert store.snapshot_values(*key, START, end, end) == earlier
+        extra = [(START + HOUR, 18.0, "R", end + 60)] if expected else []
+        assert later == sorted(earlier + extra)
+    elif page == "ordinary-revision":
+        assert later == [earlier[0], (START + 2 * HOUR, 16.0, "R", end + 60), earlier[2]]
+    else:
+        assert later == [(v.t, 15.0, "R", end + 60) for v in held]
+
+
+@pytest.mark.parametrize("batch", [False, True], ids=["single", "batch"])
+def test_recovery_keeps_peak_shared_with_prior_reading(store, batch):
+    # Removing held ticks would turn 15,15,30,30,15,15,15 into 15,30,15.
+    end = START + 7 * HOUR
+    levels = [15.0, 15.0, 30.0, 30.0, 15.0, 15.0, 15.0]
+    held = [Value(START + h * HOUR, levels[h]) for h in (1, 3, 5, 6)]
+    store.put_values("cdec", "ONE", TEMP, "degC", held)
+    client = Client([], [temperature(h, levels[h]) for h in (0, 2, 4)])
+    assert fetch_temperature(store, client, end, batch) == 3
+    assert [v.value for v in store.values("cdec", "ONE", TEMP, START, end)] == levels
+
+
+def test_recovery_context_stays_with_each_sensor(store):
+    end = START + 4 * HOUR
+    for site, level in (("ONE", 15.0), ("TWO", 29.0)):
+        held = [Value(START + h * HOUR, level) for h in (0, 2, 3)]
+        store.put_values("cdec", site, TEMP, "degC", held)
+    # Only ONE has an isolated spike, and turbidity allows real excursions.
+    ntu = "turbidity_ntu"
+    held = [Value(START + h * HOUR, 10.0) for h in (0, 2, 3)]
+    store.put_values("cdec", "ONE", ntu, "NTU", held)
+    client = Client([], [
+        temperature(1, 30.0, "ONE"),
+        temperature(1, 30.0, "TWO"),
+        row(1, SENSOR_NUM=27, units="NTU", value=1000.0),
+    ])
+    counts = cdec.CdecAdapter(store, client).fetch_many(["ONE", "TWO"], [TEMP, ntu], START, end)
+    assert counts == {("ONE", TEMP): 0, ("TWO", TEMP): 1, ("ONE", ntu): 1}
+
+
+@pytest.mark.parametrize(
+    ("cache", "expected"),
+    [
+        ([(0, 15), (180, 15), (240, 15)], 1),  # No reading at 02:00
+        ([(45, 15), (75, 15), (180, 15), (240, 15)], 1),  # Quarter hours
+        ([(0, 0), (120, 15), (180, 15)], 1),  # Implausible left value
+        ([(0, 15), (45, 30), (75, 30), (120, 15), (180, 15)], 0),
+    ],
+)
+def test_recovery_needs_adjacent_plausible_clock_ticks(store, cache, expected):
+    held = [Value(START + minutes * 60, v) for minutes, v in cache]
+    store.put_values("cdec", "ONE", TEMP, "degC", held)
+    client = Client([], [temperature(1, 30.0)])
+    assert fetch_temperature(store, client, START + 5 * HOUR, False) == expected
+
+
+def test_ordinary_chunk_revision_precedes_stored_context(store, monkeypatch):
+    # A 04:00 chunk boundary puts the same calendar day in both requests.
+    # The next regular page revises 02:00 and supports the 03:00 peak.
+    midnight = START + 24 * HOUR
+    held = [Value(midnight + h * HOUR, 15.0) for h in (1, 2)]
+    store.put_values("cdec", "ONE", TEMP, "degC", held)
+    monkeypatch.setattr(cdec, "CHUNK_DAYS", 1)
+    recovered = [temperature(3, 30.0, date="2026-06-16 03:00")]
+    ordinary = [
+        temperature(2, 30.0, date="2026-06-16 02:00"),
+        temperature(4, 15.0, date="2026-06-16 04:00"),
+    ]
+    client = Client([], recovered, ordinary)
+    adapter = cdec.CdecAdapter(store, client)
+    end = midnight + 5 * HOUR
+    assert adapter.fetch_values("ONE", TEMP, START + 4 * HOUR, end) == 3
+    assert len(client.calls) == 3
+    values = store.values("cdec", "ONE", TEMP, midnight, end)
+    assert [v.value for v in values] == [15.0, 30.0, 30.0, 15.0]
+
+
+@pytest.mark.parametrize("ordinary_first", [False, True])
+@pytest.mark.parametrize("batch", [False, True], ids=["single", "batch"])
+def test_ordinary_chunk_beats_duplicate_from_probe(store, monkeypatch, ordinary_first, batch):
+    # Requests use whole dates. A clock near 04:00 on the overlapping date
+    # can be returned by both pages before anything is committed to SQLite.
+    midnight = START + 24 * HOUR
+    hour = 5 if ordinary_first else 1
+    held = [Value(midnight + h * HOUR, 15.0) for h in (hour - 1, hour + 1, hour + 2)]
+    store.put_values("cdec", "ONE", TEMP, "degC", held)
+    monkeypatch.setattr(cdec, "CHUNK_DAYS", 1)
+    stamp = f"2026-06-16 0{hour}:00"
+    ordinary = [temperature(hour, 17.0, date=stamp)]
+    recovered = [temperature(hour, 16.0, date=stamp)]
+    pages = [ordinary, [], recovered] if ordinary_first else [[], recovered, ordinary]
+    client = Client(*pages)
+    end = midnight + 8 * HOUR
+    adapter = cdec.CdecAdapter(store, client)
+    if batch:
+        assert adapter.fetch_many(["ONE"], [TEMP], START + 4 * HOUR, end) == {("ONE", TEMP): 1}
+    else:
+        assert adapter.fetch_values("ONE", TEMP, START + 4 * HOUR, end) == 1
+    values = store.values("cdec", "ONE", TEMP, midnight, end)
+    assert [v.value for v in values] == [15.0, 17.0, 15.0, 15.0]

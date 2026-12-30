@@ -17,9 +17,10 @@ from __future__ import annotations
 
 import logging
 from calendar import timegm
+from collections import defaultdict
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from threading import Lock
 from time import monotonic, sleep, strptime
 from urllib.parse import urlencode
@@ -32,6 +33,12 @@ from .units import AF, CFS, FT, MPH, PLAUSIBLE, PST
 BASE = "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet"
 SOURCE = "cdec"
 CHUNK_DAYS = 90  # one request per 90 days keeps each answer small
+_REPORTING_STEP = {"E": 900, "H": 3600, "D": 86400}
+# For each recovered time, hold only observations on adjacent reporting ticks.
+_Neighbours = dict[int, tuple[Value, ...]]
+# None marks an ordinary response. An empty tuple marks a recovery with no
+# adjacent stored values, which must still defer to ordinary observations.
+_PageRow = tuple[dict, tuple[Value, ...] | None]
 
 
 @dataclass(frozen=True)
@@ -93,7 +100,7 @@ def to_utc(date: str) -> int:
 
 def day(t: int) -> str:
     """The calendar day (CDEC's own time) holding t, as CDEC's Start and End take it."""
-    return datetime.fromtimestamp(t - PST, timezone.utc).strftime("%Y-%m-%d")
+    return datetime.fromtimestamp(t - PST, UTC).strftime("%Y-%m-%d")
 
 
 def end_day(t: int) -> str:
@@ -104,18 +111,54 @@ def end_day(t: int) -> str:
     return day(t + 86_400)
 
 
-def screen(values: Sequence[Value], low: float, high: float, max_spike: float) -> list[Value]:
+def screen(values: Sequence[Value], low: float, high: float, max_spike: float, *,
+           neighbours: _Neighbours | None = None) -> list[Value]:
     """Drop readings outside [low, high], then lone spikes: a reading more than
-    `max_spike` above both neighbours, or below both."""
+    `max_spike` above both neighbours, or below both. On a recovery, adjacent
+    stored readings are evidence only. They never enter the returned rows."""
     ok = [v for v in values if v.value is not None and low <= v.value <= high]
     out = []
     for i, v in enumerate(ok):
-        if 0 < i < len(ok) - 1:
-            a, b = v.value - ok[i - 1].value, v.value - ok[i + 1].value
+        left = ok[i - 1] if i else None
+        right = ok[i + 1] if i + 1 < len(ok) else None
+        if neighbours:
+            for held in neighbours.get(v.t, ()):
+                if held.value is None or not low <= held.value <= high:
+                    continue
+                # Prefer a closer or equally timed reading from an ordinary
+                # page, which may contain a legitimate revision.
+                if held.t < v.t and (left is None or left.t < held.t):
+                    left = held
+                if held.t > v.t and (right is None or right.t > held.t):
+                    right = held
+        if left is not None and right is not None:
+            a, b = v.value - left.value, v.value - right.value
             if (a > max_spike and b > max_spike) or (a < -max_spike and b < -max_spike):
                 continue
         out.append(v)
     return out
+
+
+class _Series:
+    """Screen a station and sensor once, after merging overlapping calendar days."""
+
+    def __init__(self) -> None:
+        self.values: dict[int, Value] = {}
+        self.recovered: _Neighbours = {}
+
+    def add(self, value: Value, adjacent: tuple[Value, ...] | None) -> None:
+        t = value.t
+        if adjacent is None:
+            self.recovered.pop(t, None)
+        else:
+            if t in self.values and t not in self.recovered:
+                return  # An ordinary page already supplied this time.
+            self.recovered[t] = adjacent
+        self.values[t] = value
+
+    def screened(self, sensor: Sensor) -> list[Value]:
+        ordered = [self.values[t] for t in sorted(self.values)]
+        return screen(ordered, *sensor.plausible, sensor.max_spike, neighbours=self.recovered)
 
 
 # A successful CDEC request can temporarily return [] even for known data.
@@ -142,7 +185,7 @@ class CdecAdapter:
 
     def _has_recoverable_gap(self, stations: Sequence[str], parameters: Sequence[str], duration: str, start: int, end: int) -> bool:
         """The store has no duration column. Require consecutive readings on this clock."""
-        step = {"E": 900, "H": 3600, "D": 86400}.get(duration)
+        step = _REPORTING_STEP.get(duration)
         if step is None or end - start <= step:
             return False
         for site in stations:
@@ -164,7 +207,7 @@ class CdecAdapter:
         return False
 
     def _probe(self, url: str, stations: Sequence[str], by_number: dict[int, str],
-               duration: str, start: int, end: int) -> Iterator[dict]:
+               duration: str, start: int, end: int) -> Iterator[_PageRow]:
         """Try once after a suspicious empty page. Only fill genuinely unoccupied times."""
         sleep(BACKOFF_S)
         client = self.client
@@ -179,7 +222,8 @@ class CdecAdapter:
         if not isinstance(recovery, list) or not recovery:
             _log.warning("CDEC returned no usable page over previously observed times.")
             return
-        known: dict[tuple[str, str], set[int]] = {}
+        step = _REPORTING_STEP[duration]  # _has_recoverable_gap established the clock
+        known: dict[tuple[str, str], dict[int, Value]] = {}
         for row in recovery:
             if not isinstance(row, dict) or not row.get("date"):
                 continue
@@ -191,12 +235,19 @@ class CdecAdapter:
                 continue
             key = (station, name)
             if key not in known:
-                known[key] = {v.t for v in self.store.values(SOURCE, station, name, start, end, present=True)}
-            if stamp not in known[key]:
-                yield row
+                known[key] = {v.t: v for v in self.store.values(SOURCE, station, name, start, end, present=True)}
+            held = known[key]
+            if stamp in held:
+                continue
+            # The store has no duration column. Do not use a distant or
+            # off-clock reading to manufacture the other side of a spike.
+            adjacent = ()
+            if (stamp - PST) % step == 0:
+                adjacent = tuple(held[t] for t in (stamp - step, stamp + step) if t in held)
+            yield row, adjacent
 
     def _pages(self, stations: Sequence[str], by_number: dict[int, str], start: int,
-               end: int, duration: str) -> Iterator[dict]:
+               end: int, duration: str) -> Iterator[_PageRow]:
         parameters = tuple(by_number.values())
         probed = False
         t = start
@@ -211,15 +262,16 @@ class CdecAdapter:
                 probed = True
                 yield from self._probe(url, stations, by_number, duration, t, t1)
             else:
-                yield from rows or ()
+                for row in rows or ():
+                    yield row, None
             t = t1
 
     def fetch_values(self, station: str, parameter: str, start: int, end: int, duration: str = "H") -> int:
         """Fetch one sensor at one station for [start, end) (s since 1970), store it,
         and return how many readings were kept."""
         sensor = SENSORS[parameter]
-        raw: dict[int, Value] = {}  # by time: chunks share their boundary day
-        for r in self._pages((station,), {sensor.number: parameter}, start, end, duration):
+        series = _Series()
+        for r, adjacent in self._pages((station,), {sensor.number: parameter}, start, end, duration):
             v, unit = r.get("value"), (r.get("units") or "").strip()
             if v is None or v in MISSING:
                 continue
@@ -227,9 +279,9 @@ class CdecAdapter:
                 raise ValueError(f"CDEC {station} sensor {sensor.number}: unexpected unit {unit!r}")
             ts = to_utc(r["date"])
             if start <= ts < end:
-                raw[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
-        kept = screen([raw[k] for k in sorted(raw)], *sensor.plausible, sensor.max_spike)
-        return self.store.put_values(SOURCE, station, parameter, sensor.unit, kept)
+                value = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+                series.add(value, adjacent)
+        return self.store.put_values(SOURCE, station, parameter, sensor.unit, series.screened(sensor))
 
     def fetch_many(self, stations: Sequence[str], parameters: Sequence[str], start: int, end: int, duration: str = "H") -> dict[tuple[str, str], int]:
         """Several sensors at several stations for [start, end), in one request
@@ -248,8 +300,8 @@ class CdecAdapter:
         if twice:
             raise ValueError(f"CDEC: one sensor number asked for more than one parameter in one request: {', '.join(twice)}")
         by_number = dict(wanted)
-        raw: dict[tuple[str, str], dict[int, Value]] = {}
-        for r in self._pages(stations, by_number, start, end, duration):
+        raw: defaultdict[tuple[str, str], _Series] = defaultdict(_Series)
+        for r, adjacent in self._pages(stations, by_number, start, end, duration):
             p = by_number.get(r.get("SENSOR_NUM"))
             v, unit = r.get("value"), (r.get("units") or "").strip()
             if p is None or v is None or v in MISSING:
@@ -260,10 +312,10 @@ class CdecAdapter:
             ts = to_utc(r["date"])
             if start <= ts < end:
                 key = (str(r.get("stationId")), p)
-                raw.setdefault(key, {})[ts] = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+                value = Value(ts, float(sensor.convert[unit](v)), (r.get("dataFlag") or "").strip() or None)
+                raw[key].add(value, adjacent)
         out = {}
-        for (st, p), vals in raw.items():
-            s = SENSORS[p]
-            kept = screen([vals[k] for k in sorted(vals)], *s.plausible, s.max_spike)
-            out[(st, p)] = self.store.put_values(SOURCE, st, p, s.unit, kept)
+        for (st, p), series in raw.items():
+            sensor = SENSORS[p]
+            out[(st, p)] = self.store.put_values(SOURCE, st, p, sensor.unit, series.screened(sensor))
         return out

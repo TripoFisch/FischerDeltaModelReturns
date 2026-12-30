@@ -1,0 +1,7 @@
+# The observation clock at a Delta forecast boundary
+
+Registered before testing on 30 December 2026. Inspect the live Delta worker only. Keep the request timestamp of explicit retrospective runs, the network start, the published quarter hour, names of live working directories, forecast durations and all historical archives unchanged. No comparison against reserved periods or actual station records.
+
+The control gives the observation readers the wall time of a run started between quarter hours. The candidate gives them the published issue time. Add one observed value between those two times while holding all earlier values fixed. Use generated nonzero samples at regular timestamps around UTC noon, then repeat with an observation exactly at noon. Check weather, inflow temperature, suspended sediment and serialized quality inputs. Include both independent inputs and wrappers. The trigger is interpolation across noon when the right observation is later than noon. A forecast valid after issue is different from a late measurement. Its publication vintage is outside this test.
+
+Retain a change only if the extra observation changes the old forcing, cannot change the candidate, exact-boundary observations are used and the run at an exact quarter is unaffected. Check the runner and observation readers with isolated synthetic inputs. Stop on changed archive or issue identity. This checks input causality only, with no field accuracy, tide or sediment skill claims.

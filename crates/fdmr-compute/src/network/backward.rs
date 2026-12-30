@@ -44,7 +44,7 @@ impl NetworkTracer {
     pub fn step_back_to(&mut self, t: f64) {
         self.back = true;
         while self.time > t {
-            let dt = (self.time - t).min(MAX_DT);
+            let dt = -self.pool_step((t - self.time).max(-MAX_DT));
             let end = self.time - dt;
             let Some(mut now) = self.back_conditions(self.time - dt / 2.0) else {
                 self.time = end;

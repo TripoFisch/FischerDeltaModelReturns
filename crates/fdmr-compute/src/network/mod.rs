@@ -27,6 +27,8 @@ use crate::{series::Series, MAX_DT};
 
 mod backward;
 mod banks;
+#[cfg(test)]
+mod gaps;
 mod joins;
 mod places;
 mod pool_banks;
@@ -472,16 +474,21 @@ impl NetworkTracer {
         let fields: Vec<_> = names
             .iter()
             .map(|&name| {
-                let per_channel = if self.quality.has(name) {
-                    self.quality.field_at(self.time, name, less_mean)
-                } else if self.channels.has(name) {
-                    self.channels.field_at(self.time, name, less_mean)
+                // Use the quality file when it declares the requested field
+                // on this day. Do not replace an unknown sample with another
+                // source or bridge a gap between nonadjacent days.
+                let channel = if self.quality.has_at(self.time, name) {
+                    &self.quality
+                } else {
+                    &self.channels
+                };
+                let per_channel = if channel.covered(self.time) {
+                    channel.field_at(self.time, name, less_mean)
                 } else {
                     None
                 };
-                // A pool's own value, where the junction-and-pool file holds the field
-                // (a pool's salinity, from QUAL); else none, and the UI draws it grey.
-                let per_node = if self.nodes.has(name) {
+                // Pools occupy the tail of the junction and pool file.
+                let per_node = if self.nodes.covered(self.time) {
                     self.nodes.field_at(self.time, name, less_mean)
                 } else {
                     None
@@ -706,7 +713,7 @@ impl NetworkTracer {
     #[allow(clippy::too_many_lines)]
     pub fn step_to(&mut self, t: f64) {
         while self.time < t {
-            let dt = (t - self.time).min(MAX_DT);
+            let dt = self.pool_step((t - self.time).min(MAX_DT));
             let Some(mut now) = self.conditions(self.time + dt / 2.0) else {
                 self.time += dt;
                 continue;

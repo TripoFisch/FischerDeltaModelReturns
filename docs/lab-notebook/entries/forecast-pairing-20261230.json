@@ -1,0 +1,77 @@
+{
+  "id": "forecast-pairing-20261230",
+  "title": "Are the daily error comparisons using the right forecasts and the same readings?",
+  "question": "Are the daily error comparisons using the right forecasts and the same readings?",
+  "date": "2026-12-30",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "summary": "The calendar used the held reading to draw a bar even when the score compared the original estimate. Stations without the chosen baseline could change the displayed errors.",
+  "method": [
+    "Use known errors for each estimate. Inspect the station and lead summaries for the same issue and target."
+  ],
+  "measured": [
+    "Compare skill, pair counts and the two errors displayed for matching observations."
+  ],
+  "limitations": [
+    "Synthetic records test aggregation and labels only."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the controls before running the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the comparison repair. Preserve each recorded score. Draw the pair of error bars only when the observations match."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test cases and acceptance rule",
+      "path": "tools/validation/forecast_pairing_20261230/plan.md"
+    },
+    {
+      "label": "Methods and limits",
+      "path": "tools/validation/forecast_pairing_20261230/README.md"
+    },
+    {
+      "label": "after.json",
+      "path": "tools/validation/forecast_pairing_20261230/after.json"
+    },
+    {
+      "label": "before.json",
+      "path": "tools/validation/forecast_pairing_20261230/before.json"
+    },
+    {
+      "label": "browser.json",
+      "path": "tools/validation/forecast_pairing_20261230/browser.json"
+    },
+    {
+      "label": "browser.py",
+      "path": "tools/validation/forecast_pairing_20261230/browser.py"
+    },
+    {
+      "label": "check.mjs",
+      "path": "tools/validation/forecast_pairing_20261230/check.mjs"
+    },
+    {
+      "label": "tidal.json",
+      "path": "tools/validation/forecast_pairing_20261230/tidal.json"
+    }
+  ],
+  "physics": "Only the handling of existing forecast errors is under test.",
+  "prediction": "No field performance is inferred.",
+  "decision": "Retain the comparison repair. Preserve each recorded score. Draw the pair of error bars only when the observations match.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "For a model error of 2 and a source error of 4, skill was correctly 0.5. The displayed comparison error was 1 before the repair and 4 afterward. Holding the last reading still gave 1.",
+    "Adding a station without a source comparison previously changed the displayed model error from 2 to 51 and doubled the count. The repaired comparison keeps 2 and 24 observations. Raw error still includes both stations.",
+    "With six matched readings out of 24 the comparison shows six. The model error for all 24 is no longer compared with the six-reading baseline. Separate bars are unavailable on this subset.",
+    "All 77 viewer tests passed after restoring the date key. Chromium verified both controls and the existing four tidal histories."
+  ],
+  "reproduction": [
+    "Run the Node and offline Chromium checks in the linked methods using the synthetic rows and local calendar fixtures."
+  ]
+}

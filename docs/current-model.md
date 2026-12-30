@@ -52,17 +52,36 @@ comparisons. These historical periods overlap.
   A fast central stream through channels 259 and 258 carried a larger
   pulse but worsened days three to five. It stays out of the forecast.
 
-The 2.1.4 Delta map lacks temperature and sediment. The local experiment adds
-independent temperature and suspended sediment layers from Sturgeon's flows when
-inputs and conservation checks pass. These layers still need forecast validation.
-Six development replays support testing an alternative heat calculation when
-weather forecasts are missing. The last thermometer reading still wins overall
-where both are available. Sediment checks use a turbidity conversion. The
-optional station file pairs local estimates with the existing channel means.
-Floodplain display now follows changing cell volume. A controlled New Hope
-test verified display and drawdown, while actual flood timing remains unverified.
-NOAA supplies the Bay and
-offshore currents. Copernicus supplies the sea off the Rhine–Meuse.
+## Delta water quality and floodplain coverage in this checkout
+
+Check the fields and issue time in the running viewer. The 2.1.4 Delta
+map lacks temperature and sediment. This source adds experimental layers
+for both, subject to input and conservation checks. Each uses Sturgeon's
+own flows. They still need independent forecast validation.
+
+* **Temperature.** A [short-term check](../tools/validation/delta_turner_velocity_20261230/README.md)
+  found that the recent temperature changes at nearby gauges can help
+  over the next hour. Yesterday's change at the same time was stronger
+  from three through twelve hours. These comparisons use archived
+  measurements and do not establish forecast skill through day 14.
+* **Sediment.** Observations use turbidity converted to estimated sediment
+  concentration. A [longer warm-up with updated inputs](../tools/validation/delta_holland_remap_20261230/README.md)
+  reduced the error at Holland Cut but made Rio Vista worse. That change
+  remains outside the model. The optional station file compares two
+  modeled values at a gauge, a local sample and the channel mean.
+* **Tidal currents.** [Turner Cut](../tools/validation/delta_turner_pressure_20261230/README.md)
+  reversed too early. Changing the island geometry and storage reduced
+  the average flow error while leaving the wrong direction on 144 of
+  278 rising intervals in the October 18 replay. Those changes remain trials.
+* **Floodplain.** The map follows changing water volume in modeled storage
+  cells. A controlled New Hope test verified display and drawdown.
+  [Historical imagery](../tools/validation/delta_flood_storage_20261230/README.md)
+  shows enough uncertainty in the water boundary to affect which drainage
+  calculation appears closest. Flood timing still needs field verification.
+
+## Other waters
+
+NOAA supplies the Bay and offshore currents. Copernicus supplies the sea off the Rhine–Meuse.
 The other eight tidal networks all use Sturgeon. See the
 [publication policy](format.md#model-versions-172) and
 [high-flow fork evidence](../tools/validation/scorecard_20261225/twentythird/README.md).
