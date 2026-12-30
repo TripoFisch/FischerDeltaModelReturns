@@ -1,0 +1,20 @@
+{
+  "id": "shoreline-collection-audit-20261230",
+  "question": "Do the nine regional water maps contain overlapping pieces that break geometric checks or create ambiguous water boundaries?",
+  "method": [
+    "Evaluate all nine regional display_water.json assets in the current local checkout with the native validator and independent GEOS validity for individual parts and assembled features. Keep coordinates, reach membership, source information, connectivity notes and overlay properties unchanged. Report individual defects and every invalid feature. Count overlapping interiors and shared edge segments separately from point contacts. Test whether the browser uses union or parity across different polygons. No external data or issued caches.",
+    "Use a spatial index for candidate pairs. Compare an explicit union of valid parts to the summed area in a common equal-area projection for each region. Count same-feature conflicts and overlaps with separate features. Check the evidence for the Bay, then apply the same screens to the other regions. Do not silently repair a self-intersecting component, collapse a hole or infer hydraulic connectivity from coincident map features.",
+    "If defects are confined to feature grouping, investigate a lossless partition in a separate follow-up. If a water mask or geometry use is affected, reproduce it on synthetic and real examples before an implementation change. Preserve the original files and document any failed checks."
+  ],
+  "measured": [
+    "Feature and part counts and validity, positive overlap, shared edge contacts, duplicate area, browser conventions and geometric operation failures."
+  ],
+  "limitations": [
+    "Display regions intentionally include multiple independent overlays. The union of polygons does not establish wetting depth, navigability or a model connection."
+  ],
+  "reproduction": [
+    "Use the approved local data and controlled offline environments, report input hashes, and repeat quantitative checks independently."
+  ],
+  "registered_at": "2026-12-30T17:59:58.491390+00:00",
+  "baseline": "4961e07881e97abb934c0bab617109528fb391ba"
+}
