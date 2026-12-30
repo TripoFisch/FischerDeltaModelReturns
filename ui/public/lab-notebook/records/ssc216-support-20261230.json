@@ -1,0 +1,62 @@
+{
+  "id": "ssc216-support-20261230",
+  "title": "Is the tidal signal actually doing the work?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Limiting extrapolation helped when readings were recent. The large delayed error persisted even when nearly every prediction stayed within earlier concentration limits.",
+  "question": "Would simply choosing a recent median at the same times beat predicting the tidal variation?",
+  "method": [
+    "Keep the earlier decisions identical. Compare the local power forecast with range guards, nearby analogues and a constant recent level."
+  ],
+  "measured": [
+    "Check forecast ranges against earlier support, actual optical records, delays and sensitivity to omitting a station or start."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "These follow-ups use the same dates that exposed the failure. A range check cannot protect against a changing source at the same speed."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:28 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:33 UTC. Reject range checks alone. Examine repeatable tidal events and sensitivity to one extreme training reading before allowing these fits."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/support.md"
+    },
+    {
+      "label": "Separate concentration, feature, analogue and level checks",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/range_compare.py"
+    },
+    {
+      "label": "Ranges, omissions, extreme readings and paired scores",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/support.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_phase_sensor_20261230/README.md"
+    }
+  ],
+  "physics": "In the delayed November 19 Old River case the earlier maximum was 87.6 mg/L equivalent. The model reached 39.9 and the later optical peak reached 105.0. Only six predicted quarters were outside the earlier concentration range.",
+  "prediction": "Using the recent median when either flow feature was outside earlier support yielded absolute and root mean square errors of 2.046 and 4.708 mg/L immediately, 2.006 and 4.658 after two hours and 3.707 and 6.264 after six.",
+  "decision": "Reject range checks alone. Examine repeatable tidal events and sensitivity to one extreme training reading before allowing these fits.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "Choosing the recent median at the very same active stations gave 2.061 and 4.734 immediately and 2.038 and 4.728 at two hours. Much of the improvement came from level selection.",
+    "At six hours a concentration range guard still gave 3.896 and 6.487. Nearest past conditions gave 3.386 and 6.093. Even the less ambitious comparison with holding required beating 2.910 and 5.289.",
+    "Only 4, 7 and 3 of the 13 station periods had active fits with immediate, two-hour and six-hour evidence. All retained the earlier station and target support."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

@@ -1,0 +1,130 @@
+{
+  "id": "heat216-changedrops-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Which heat terms account for the missed temperature changes?",
+  "summary": "At the ten newer thermometers the paired weather estimate missed a little more of the daily change. The difference came chiefly from changes in the daily average rather than swings within a day.",
+  "question": "Are the errors in daily changes caused by the arrival of heat from other channels, by local water exchange, or by the timing of the solar and tidal cycles?",
+  "method": [
+    "A point estimate consists of the starting temperature, the local air-driven water response, heat carried from other channels and the response to sunlight and tide. Splitting a modeled change into these contributions can distinguish a regional daily bias from errors within a day."
+  ],
+  "measured": [
+    "Recheck the seven historical 2026 launches through 334 hours at the first six and 332 on 19 November. The original six gauges supplied 50,345 readings and 46,089 exact 24-hour pairs. The added ten supplied 18,031 readings and 16,612 pairs. Five further gauges with 12,884 readings are reported separately."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At ten sites with fresh reports, error in 24-hour changes rose from 0.35217 to 0.35313°C. The change at the earlier six went from 0.24729 to 0.24711°C. The corresponding differences at both groups could be positive or negative under whole-launch resampling.",
+    "At ten gauges with fresh reports, extra squared error averaged 0.000436°C². Changes in daily means contributed +0.000594°C² and within-day variations −0.000158°C². A second partition gave +0.000360°C² from the transferred trend, +0.000077°C² from light and tide and about −0.000001°C² from bulk water. The individual launches had much larger, opposing bulk-water effects.",
+    "For the newer gauges, squared change error fell 0.000701°C² in week one and rose 0.001416°C² later. Both day and night worsened. The same signs appeared with a four-hour delay and at the five gauges present on every launch."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The complete subset of additional thermometers has only five gauges. Their repeated observations within a forecast are correlated. Treat the difference of two gauge readings as another uncertain measurement. Tiny numerical differences can be much smaller than sensor uncertainty."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changedrops.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The additive calculation reconciles changes of the full fitted reading. The two partitions share the same errors and cannot be added to one another. Their magnitudes depend on the covariance of terms and provide no causal hydraulic attribution.",
+  "prediction": "The paired weather still improved temperatures overall. A 0.001°C difference in daily changes cannot distinguish a sensor limitation from a model fault, let alone establish superiority.",
+  "decision": "Investigate how donor temperatures enter the slower signal and how heat arrives through the different branches. Avoid calibrating a time shift to a gauge.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:34:28.647660+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Investigate how donor temperatures enter the slower signal and how heat arrives through the different branches. Avoid calibrating a time shift to a gauge. Recorded at 2026-12-30T18:37:46.458230+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changedrops.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changedrops.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changedrops.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changedrops-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changedrops.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/history_lock.py",
+      "label": "Assemble and verify prior support"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/point_stats.py",
+      "label": "Public denominators and uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/terms.py",
+      "label": "Additive heat components"
+    }
+  ]
+}

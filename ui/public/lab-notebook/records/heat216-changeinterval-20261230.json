@@ -1,0 +1,189 @@
+{
+  "id": "heat216-changeinterval-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "How large a gauge error could hide the gain from the new weather?",
+  "summary": "At ten gauges the new weather advantage survived ±0.10°C perturbations in the verification readings. At six the smaller daily-change advantage remained sensitive.",
+  "question": "Can the smaller squared errors of the serial air forecast survive uncertain readings shared between consecutive changes?",
+  "method": [
+    "The general uncertainty calculation compares the earlier pair with the original. The serial air calculation separately improves levels and daily changes. Establish sensitivity of that improvement before attributing the change to physics."
+  ],
+  "measured": [
+    "Recheck the seven historical 2026 launches through 334 hours at the first six and 332 on 19 November. The original six gauges supplied 50,345 readings and 46,089 exact 24-hour pairs. The added ten supplied 18,031 readings and 16,612 pairs. Five further gauges with 12,884 readings are reported separately."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "For fresh reported temperatures the equal-launch mean squared error fell by 0.02388°C² at six and 0.03713°C² at ten versus the earlier pair. Independent errors could reverse the difference only at bounds reaching 0.261 and 0.384°C, respectively.",
+    "For 24-hour changes the gains were 0.00229 and 0.00463°C². The smallest worst-case error bounds capable of erasing them were 0.0810°C and 0.1136°C. Four-hour delays gave respective thresholds of 0.0776 and 0.1122°C. The fixed five remained above 0.11°C at both cutoffs."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The complete subset of additional thermometers has only five gauges. Their repeated observations within a forecast are correlated. Treat the difference of two gauge readings as another uncertain measurement. Tiny numerical differences can be much smaller than sensor uncertainty."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changeinterval.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Adjacent daily changes share readings. A coherent station offset cancels. Allowing a distinct sign at every measurement gives the most conservative sign-reversal bound on this fixed-prediction comparison.",
+  "prediction": "These calculations concern a secondary squared-error measure. They say nothing about the probability of a hardware fault, the uncertainty in the launch conditions or how errors in the incoming data might have altered the two forecasts.",
+  "decision": "Keep the ten-site result as evidence for testing the model further. Maintain caution on daily changes at the earlier six and do not promote based on a worst-case sensitivity calculation.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:53:25.385636+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the ten-site result as evidence for testing the model further. Maintain caution on daily changes at the earlier six and do not promote based on a worst-case sensitivity calculation. Recorded at 2026-12-30T18:57:03.001259+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changeinterval.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "label": "Exact partition of 24-hour error changes",
+      "path": "tools/validation/heat216_change_20261230/changedrops.json"
+    },
+    {
+      "label": "Evidence of coherent air and water errors",
+      "path": "tools/validation/heat216_change_20261230/changeair.json"
+    },
+    {
+      "label": "Regional weather sources and issue checks",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.py"
+    },
+    {
+      "label": "Earlier daily air and station errors",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.json"
+    },
+    {
+      "label": "Atmospheric methods and limitations",
+      "path": "tools/validation/delta_marine_air_20261230/README.md"
+    },
+    {
+      "label": "Atmospheric comparisons for changeaccum",
+      "path": "tools/validation/heat216_change_20261230/changeaccum-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changefront",
+      "path": "tools/validation/heat216_change_20261230/changefront-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changecycle",
+      "path": "tools/validation/heat216_change_20261230/changecycle-checks.json"
+    },
+    {
+      "label": "Registered air forecasts and heat solution receipts",
+      "path": "tools/validation/heat216_change_20261230/changeforcing.json"
+    },
+    {
+      "label": "Matched level and change outcomes",
+      "path": "tools/validation/heat216_change_20261230/changeforcing-checks.json"
+    },
+    {
+      "label": "Weather brackets at supported times",
+      "path": "tools/validation/heat216_change_20261230/interpolation.md"
+    },
+    {
+      "label": "Predeclared sensor uncertainty method",
+      "path": "tools/validation/heat216_change_20261230/changebound.md"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeinterval.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeinterval.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeinterval-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changeinterval.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/history_lock.py",
+      "label": "Assemble and verify prior support"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/point_stats.py",
+      "label": "Public denominators and uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/terms.py",
+      "label": "Additive heat components"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changebound.py",
+      "label": "Reading-level perturbation identity"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changebound.py",
+      "label": "Joint bounds across launches"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changesupply.py",
+      "label": "Reconstitute all matched input cases"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "mccormack-measured-stage-20261230",
+  "question": "With the observed river level and the original opening elevations, can the surveyed basin explain open water seen on the one overlapping optical scene?",
+  "method": [
+    "Use only the original January 20 through March 15 2025 hourly BEN record in the earlier flooded-ground study. Reuse its Saint-Venant single-tract experiment with no new forcing. Pass in the actual dated structures, use the recorded five-minute step and stop scoring at the February 22 Sentinel-2 acquisition. Reject any accidental substitution of modelled river levels. Document the difference between total water stored and the footprint inferred from a level surface.",
+    "Use the existing archive projection and compare the gauge-driven volume allocated over the terrain from the lowest cells up against two alternatives. Assign equal volume using the minimum entrance sill required to reach each cell, and use instantaneous external stage without dynamic storage. A fourth calculation, conditional on cell-level native water depths being accessible, tests direct native inundation. Preserve timing by bracketing the pass and compare a one-hour shift and a 10 cm shift as sensitivity only. Do not optimize a water threshold.",
+    "Reproduce all counts, report both directions of disagreement and ambiguity from optical support, and compare the stored volume to the capacity of the apparently wet terrain. Contrast with the fixed map without attributing a gauge-driven replay to forecast skill. One scene cannot promote an operating change. No use of disqualified radar data."
+  ],
+  "measured": [
+    "Storage, stage, wet area, false dry, false wet, marker and cell support, disagreement at acquisition time, step and datum sensitivity."
+  ],
+  "limitations": [
+    "Optical open water excludes some inundated vegetation. The external river stage is prescribed to multiple faces. Matching one image cannot establish true depth or a unique water surface."
+  ],
+  "reproduction": [
+    "Run only on the authorized private guest, replay the archived input and store compact numeric evidence with source identities."
+  ],
+  "registered_at": "2026-12-30T18:49:24.614825+00:00",
+  "baseline": "a3fdcb9893032eda2d3e2dc96e6ce83eb4961fd8"
+}

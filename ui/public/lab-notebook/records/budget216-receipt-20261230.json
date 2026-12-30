@@ -1,0 +1,67 @@
+{
+  "id": "budget216-receipt-20261230",
+  "title": "When could the exceptional Vernalis point have reached a fallback forecast?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "The exceptional Vernalis point appears alone at its surviving write time. Revised receipt stamps prevent reconstructing how long it was truly the latest report.",
+  "question": "Did a later valid reading arrive alongside the unusual report, or could the fallback still have held that value at a possible issue time?",
+  "method": [
+    "Open only the authorized November 19 Vernalis discharge window in the two immutable snapshots. Preserve the difference between the latest surviving write time and unknown first availability.",
+    "At each receipt process a batch atomically. Reject unavailable rows from the information set. Compare the raw fallback, a previous-reading alternative when available, and synthetic input delays without modifying observations."
+  ],
+  "measured": [
+    "Report simultaneous and later receipts, possible exposure duration, grid-aligned cutoffs, available preceding context and paired raw reference errors for the subsequent hour, day and remaining panel."
+  ],
+  "limitations": [
+    "Only the final version of a reading survives here. Earlier receipts, corrections that vanished and the existence or content of a real forecast issue cannot be reconstructed from a final snapshot.",
+    "These are reconstructed opportunities for an exceptional observation to affect a fallback. No published forecast or first-ingestion history was available."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:33 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:35 UTC. Keep this as a conditional exposure diagnostic only. Require preserved issue inputs before attributing it to live forecasts. Compare portable alerts with and without a trusted previous reading."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_receipt_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_receipt_20261230/inlet_receipt.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_receipt_20261230/check_receipt.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_receipt_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_receipt_20261230/README.md"
+    }
+  ],
+  "physics": "Measurement time, first availability and the surviving write time are distinct. The surrounding readings share a later batch stamp.",
+  "prediction": "Under a literal replay of surviving stamps, the first no-agency hold would have missed the following day by 535.18 cubic metres per second. No prior observation was visible to supply a fair alternative then.",
+  "decision": "Keep this as a conditional exposure diagnostic only. Require preserved issue inputs before attributing it to live forecasts. Compare portable alerts with and without a trusted previous reading.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "results": [
+    "The next surviving batch appears 9 hours 39 minutes 44 seconds after the provisional point. The literal replay includes 38 quarter-hour and nine hourly cutoffs during that interval.",
+    "All five uniform-delay cases left only 15 minutes of potential exposure, with the previous reading available. That illustrates the sensitivity to unknown overwrite history.",
+    "Neither test changed the original 11.330 cubic metres per second hold score or treated any observed target as invalid."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

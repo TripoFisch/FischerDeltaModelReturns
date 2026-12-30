@@ -1,0 +1,80 @@
+{
+  "id": "hope216-outlets-gravity-20261230",
+  "title": "How much water cannot leave through a passive outlet?",
+  "question": "On the mapped storage curve, how much of the inferred decline is below the lowest sampled receiving level even with an unlimited one-way outlet?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Even the lowest sampled receiver level leaves substantial water below a purely passive outlet.",
+  "method": [
+    "Use archived BEN hourly spot levels and independent fitted levels on each training half in the three historical intervals. Use the exact acquisition times and a fixed UTC minus eight clock convention. Repeat after moving the clock one hour either way. Count open intervals, gaps and the largest gap. Use no interpolation to claim coverage.",
+    "Give a hypothetical passive path its best sampled receiving level for the whole interval and zero friction. At that minimum, compute the volume above hydraulic equilibrium and the volume below it. Integrate the ideal lift work for the latter with the exact storage curve. Repeat with a local tailwater 0.30 and 0.60 metres lower, then solve for the shift needed to finish entirely by gravity. Also allow unobserved hours to have arbitrary levels with finite 300 and 780 cubic feet per second caps taken only as engineering comparison scales.",
+    "Test conservation, zero and equal levels, a synthetic constant basin area, translation invariance and bounds for arbitrary gaps. Treat a second gravity path, infiltration or evaporation as possible competing terms."
+  ],
+  "measured": [
+    "Report minimum passive shortfall, gap sensitivity and ideal work conditional on the removal reaching that receiver. These do not estimate actual pumping."
+  ],
+  "limitations": [
+    "A point gauge can miss low tides. Its datum, position and sampling cannot establish local outlet conditions. Actual work could be lower if water leaves by other paths.",
+    "BEN is not the outlet. Short tidal minima between samples, unknown ground elevations and losses to the ground or atmosphere remain possible."
+  ],
+  "physics": "Gravity discharge cannot lower a well-connected basin below the receiver without another pathway. A falling tide or a lower remote waterway can change the result.",
+  "prediction": "The study compares historical development records and explicit sensitivity cases. Issued forecasts and competitor models were outside this test.",
+  "decision": "Require site-specific tailwater levels and an outlet survey before specifying a passive boundary or interpreting the work as pumping.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Keeping BEN at its sampled minimum for the whole interval leaves 11.75–12.23 million m³ unexplained for 21 March to 6 April and 8.85–8.86 million m³ for 6 to 22 April.",
+    "Allowing 74 missing hours in the latter interval to empty at a comparison ceiling of 780 ft³/s with arbitrary favorable head still leaves about 2.97 million m³. With no unsampled lows, the local receiver would need to be about 0.78 m lower to finish at the last fitted water level.",
+    "If all the remaining water crossed the same receiver at its sampled minimum, even ideal lifting would average about 21 kW for the later interval. This calculation excludes friction and equipment loss."
+  ],
+  "reproduction": [
+    "Use the New Hope terrain, public weather and historical event inputs and the separate Twitchell meter files documented in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_outlets_20261230/verify216.py SURVEY_CACHE EVENT_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T18:35:07.015705+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T18:58:28.530350+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_outlets_20261230/outlets-gravity.md"
+    },
+    {
+      "path": "tools/validation/hope216_outlets_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_outlets_20261230/passive_release.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_outlets_20261230/gravity.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_outlets_20261230/budget.json",
+      "label": "Endpoint storage and elapsed intervals"
+    },
+    {
+      "path": "tools/validation/hope216_outlets_20261230/inventory.json",
+      "label": "Stage support and station datum"
+    },
+    {
+      "path": "tools/validation/hope216_outlets_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_outlets_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

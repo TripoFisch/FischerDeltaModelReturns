@@ -1,0 +1,99 @@
+{
+  "id": "heat216-margin-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can heat stored beside a tidal channel improve a thermometer forecast?",
+  "summary": "The shallow margin improved four dates out of seven. A slower response without extra surface heat was more consistent, but its average gain was only 0.0014°C.",
+  "question": "Does a slowly exchanged shoreline compartment help temperature and 24-hour changes at the same measured points?",
+  "method": [
+    "A sheltered margin can warm faster than the deeper moving channel, receive fresh water while levels rise and drain at a different temperature on the ebb. The lateral compartment is a hypothetical observation model. It never feeds unmeasured energy or mass back into the network."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "On 50,345 accepted comparisons across 39 station and start combinations, equal-start mean station root mean square error was 0.54180°C for the previous point estimate, 0.84688°C for holding the last reading, 0.81555°C for the corrected channel calculation and 0.87128°C for the original archived weather calculation. Only three starts lacked a paired hold, all at OH4. None of 26,663 pre-issue measurements had a timely archive retrieval receipt.",
+    "The active margin scored 0.54037°C, passive exchange 0.54040°C and three active residence times 0.53715°C. The primary estimate won four dates and four station means. The broad residence mix won only three dates. Both needed five. Passive exchange met the numerical gates but was a control.",
+    "The active margin reduced first-day error from 0.21747 to 0.20682°C. Available week-two error barely changed from 0.64055 to 0.64002°C. At OH4 and TRN full-period error rose 0.0003 and 0.0037°C. At a hypothetical common +0.1°C thermometer offset, both active options lost their small overall advantage over the previous estimate.",
+    "The estimated tidal share ranged from 8.2% to 26.4%. Maximum water and energy residual fractions stayed under four parts in a quadrillion. Modelled volumes and assumed depths do not show where a real thermometer sits."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "A thermometer and a channel average represent different volumes. Earlier development dates were reused. The last available day ends two or four hours early."
+  ],
+  "reproduction": [
+    "Use the private reconstruction commands in the guide and check each source receipt. From the repository root run python -I tools/validation/heat216_margin_20261230/judge.py margin to recheck paired reductions, control errors, omissions and decision gates using the public evidence."
+  ],
+  "physics": "Separate bank columns balanced their heat and water accounts. Their direction of effect is plausible, but the exchange fraction and shallow depths remain unmeasured.",
+  "prediction": "The active margin missed the date threshold. Passive exchange showed a small consistent numerical benefit. No independent forecast period was available.",
+  "decision": "Reject a change to the model. Keep the passive calculation as a comparison and test daily heating separately from ebb return.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:17:51.776549+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject a change to the model. Keep the passive calculation as a comparison and test daily heating separately from ebb return. Recorded at 2026-12-30T15:20:50.659759+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_margin_20261230/margin.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_margin_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Candidate calculation",
+      "path": "tools/validation/heat216_margin_20261230/margin.py"
+    },
+    {
+      "label": "Paired scores, diagnostics and input receipts",
+      "path": "tools/validation/heat216_margin_20261230/margin.json"
+    },
+    {
+      "label": "Frozen water, weather and starting data",
+      "path": "tools/validation/heat216_margin_20261230/inputs.py"
+    },
+    {
+      "label": "Common forecast and measurement comparison",
+      "path": "tools/validation/heat216_margin_20261230/score.py"
+    },
+    {
+      "label": "Public reduction and decision checks",
+      "path": "tools/validation/heat216_margin_20261230/judge.py"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/README.md",
+      "label": "Reconstruction and interpretation"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/audit.py",
+      "label": "Checks against earlier reports"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/checks.py",
+      "label": "Synthetic clock and heat tests"
+    }
+  ]
+}

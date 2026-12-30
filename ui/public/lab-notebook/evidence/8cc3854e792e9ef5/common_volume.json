@@ -1,0 +1,1672 @@
+{
+  "dates": [
+    "1986-03-21",
+    "1986-04-06",
+    "1986-04-22"
+  ],
+  "direction": "Positive change means the later mean net loss exceeds the preceding one.",
+  "interval_s": [
+    1382380.037938,
+    1382378.018012
+  ],
+  "linear_program_checks": 144,
+  "support": "Dry controls and all three dates, paired clear or with a two-pixel invalid-edge guard. Any means all possible assignments to disagreement pixels.",
+  "tests": [
+    {
+      "alpha": 0.5,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": 0.047825976191639086,
+        "minimum_m3s": 0.03941985058454556
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21963,
+          21963
+        ],
+        [
+          16714,
+          16714
+        ],
+        [
+          5129,
+          5129
+        ]
+      ],
+      "extra_for_fixed": 271,
+      "extra_fraction": 0.00018939991792670224,
+      "extra_per_date": 6,
+      "fixed_fraction": 0.008554562959689383,
+      "region": "pooled",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": -0.02602048559013781,
+        "minimum_m3s": -0.02770198733652407
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21776,
+          21776
+        ],
+        [
+          16470,
+          16470
+        ],
+        [
+          4881,
+          4881
+        ]
+      ],
+      "extra_for_fixed": 168,
+      "extra_fraction": 0.00022096657091448595,
+      "extra_per_date": 7,
+      "fixed_fraction": 0.005303197701947662,
+      "region": "pooled",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": 0.9876387832641988,
+        "minimum_m3s": -0.9629290628634504
+      },
+      "constant_m3s": [
+        8.579932514678891,
+        9.008488252093128
+      ],
+      "counts": [
+        [
+          21716,
+          22023
+        ],
+        [
+          16390,
+          16794
+        ],
+        [
+          4825,
+          5185
+        ]
+      ],
+      "extra_for_fixed": 64,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0020202657912181572,
+      "region": "pooled",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 16232,
+      "change_m3s": {
+        "maximum_m3s": -0.0704983374188135,
+        "minimum_m3s": -0.07366713463507502
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          11622,
+          11622
+        ],
+        [
+          8924,
+          8924
+        ],
+        [
+          2781,
+          2781
+        ]
+      ],
+      "extra_for_fixed": 195,
+      "extra_fraction": 0.0003080335140463282,
+      "extra_per_date": 5,
+      "fixed_fraction": 0.012013307047806801,
+      "region": "half0",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 16232,
+      "change_m3s": null,
+      "constant_m3s": null,
+      "counts": [
+        [
+          11512,
+          11512
+        ],
+        [
+          8824,
+          8824
+        ],
+        [
+          2635,
+          2635
+        ]
+      ],
+      "extra_for_fixed": 137,
+      "extra_fraction": 0.00018482010842779694,
+      "extra_per_date": 3,
+      "fixed_fraction": 0.008440118284869394,
+      "region": "half0",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 16232,
+      "change_m3s": {
+        "maximum_m3s": 1.027037374464241,
+        "minimum_m3s": -1.229048078470539
+      },
+      "constant_m3s": [
+        8.731581889570718,
+        9.147247718523365
+      ],
+      "counts": [
+        [
+          11496,
+          11638
+        ],
+        [
+          8766,
+          8982
+        ],
+        [
+          2621,
+          2795
+        ]
+      ],
+      "extra_for_fixed": 93,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.005729423361261705,
+      "region": "half0",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": 0.21485379649250902,
+        "minimum_m3s": 0.19508600071101334
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          10341,
+          10341
+        ],
+        [
+          7790,
+          7790
+        ],
+        [
+          2348,
+          2348
+        ]
+      ],
+      "extra_for_fixed": 84,
+      "extra_fraction": 0.0011005373211626854,
+      "extra_per_date": 17,
+      "fixed_fraction": 0.005437949116333269,
+      "region": "half1",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": 0.016972030881342803,
+        "minimum_m3s": 0.012320003553083936
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          10264,
+          10264
+        ],
+        [
+          7646,
+          7646
+        ],
+        [
+          2246,
+          2246
+        ]
+      ],
+      "extra_for_fixed": 35,
+      "extra_fraction": 0.00012947497896031592,
+      "extra_per_date": 2,
+      "fixed_fraction": 0.0022658121318055286,
+      "region": "half1",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": 0.9807251078799606,
+        "minimum_m3s": -0.8016599178055746
+      },
+      "constant_m3s": [
+        8.4032374847283,
+        8.893032812978843
+      ],
+      "counts": [
+        [
+          10220,
+          10385
+        ],
+        [
+          7624,
+          7812
+        ],
+        [
+          2204,
+          2390
+        ]
+      ],
+      "extra_for_fixed": 0,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0,
+      "region": "half1",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 30090,
+      "change_m3s": {
+        "maximum_m3s": 0.1340151949313224,
+        "minimum_m3s": 0.13168476187070866
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21182,
+          21182
+        ],
+        [
+          16150,
+          16150
+        ],
+        [
+          4865,
+          4865
+        ]
+      ],
+      "extra_for_fixed": 265,
+      "extra_fraction": 0.000897308075772682,
+      "extra_per_date": 27,
+      "fixed_fraction": 0.008806912595546694,
+      "region": "pooled",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 30090,
+      "change_m3s": {
+        "maximum_m3s": -0.025622700371322082,
+        "minimum_m3s": -0.033023752658646544
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21014,
+          21014
+        ],
+        [
+          15886,
+          15886
+        ],
+        [
+          4638,
+          4638
+        ]
+      ],
+      "extra_for_fixed": 171,
+      "extra_fraction": 0.0002326354270521768,
+      "extra_per_date": 7,
+      "fixed_fraction": 0.005682951146560319,
+      "region": "pooled",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 30090,
+      "change_m3s": {
+        "maximum_m3s": 0.9608502120774443,
+        "minimum_m3s": -0.8249988288395294
+      },
+      "constant_m3s": [
+        8.604061903593394,
+        9.004548195218412
+      ],
+      "counts": [
+        [
+          20962,
+          21234
+        ],
+        [
+          15839,
+          16197
+        ],
+        [
+          4583,
+          4920
+        ]
+      ],
+      "extra_for_fixed": 79,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0026254569624459953,
+      "region": "pooled",
+      "rule": "any",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 15493,
+      "change_m3s": {
+        "maximum_m3s": 0.22454877805744822,
+        "minimum_m3s": 0.21310779011372816
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          11204,
+          11204
+        ],
+        [
+          8600,
+          8600
+        ],
+        [
+          2650,
+          2650
+        ]
+      ],
+      "extra_for_fixed": 197,
+      "extra_fraction": 0.0009681791776931518,
+      "extra_per_date": 15,
+      "fixed_fraction": 0.012715419867036726,
+      "region": "half0",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 15493,
+      "change_m3s": {
+        "maximum_m3s": 0.00907919499742782,
+        "minimum_m3s": 0.0005741342003346972
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          11101,
+          11101
+        ],
+        [
+          8479,
+          8479
+        ],
+        [
+          2519,
+          2519
+        ]
+      ],
+      "extra_for_fixed": 139,
+      "extra_fraction": 6.454527851287678e-05,
+      "extra_per_date": 1,
+      "fixed_fraction": 0.008971793713289872,
+      "region": "half0",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 15493,
+      "change_m3s": {
+        "maximum_m3s": 1.0383704463579697,
+        "minimum_m3s": -0.8961502089470201
+      },
+      "constant_m3s": [
+        8.750717520203045,
+        9.137493763784876
+      ],
+      "counts": [
+        [
+          11088,
+          11217
+        ],
+        [
+          8451,
+          8628
+        ],
+        [
+          2505,
+          2664
+        ]
+      ],
+      "extra_for_fixed": 95,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.006131801458723295,
+      "region": "half0",
+      "rule": "any",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": 0.21719497308321145,
+        "minimum_m3s": 0.2135385390078799
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          9978,
+          9978
+        ],
+        [
+          7550,
+          7550
+        ],
+        [
+          2215,
+          2215
+        ]
+      ],
+      "extra_for_fixed": 79,
+      "extra_fraction": 0.0011646228677125437,
+      "extra_per_date": 17,
+      "fixed_fraction": 0.005412070973487703,
+      "region": "half1",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": -0.03701595008905123,
+        "minimum_m3s": -0.039449023764658975
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          9913,
+          9913
+        ],
+        [
+          7407,
+          7407
+        ],
+        [
+          2119,
+          2119
+        ]
+      ],
+      "extra_for_fixed": 38,
+      "extra_fraction": 0.0002055216825375077,
+      "extra_per_date": 3,
+      "fixed_fraction": 0.0026032746454750975,
+      "region": "half1",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.5,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": 0.9348718627288601,
+        "minimum_m3s": -0.7834575932980918
+      },
+      "constant_m3s": [
+        8.422209263543458,
+        8.878715025807198
+      ],
+      "counts": [
+        [
+          9874,
+          10017
+        ],
+        [
+          7388,
+          7569
+        ],
+        [
+          2078,
+          2256
+        ]
+      ],
+      "extra_for_fixed": 0,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0,
+      "region": "half1",
+      "rule": "any",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": -0.17475163999344545,
+        "minimum_m3s": -0.17752843334782575
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21963,
+          21963
+        ],
+        [
+          16714,
+          16714
+        ],
+        [
+          5129,
+          5129
+        ]
+      ],
+      "extra_for_fixed": 91,
+      "extra_fraction": 0.0009154329366457274,
+      "extra_per_date": 29,
+      "fixed_fraction": 0.0028725654218883174,
+      "region": "pooled",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": -0.3336862831953802,
+        "minimum_m3s": -0.34228780309712903
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21776,
+          21776
+        ],
+        [
+          16470,
+          16470
+        ],
+        [
+          4881,
+          4881
+        ]
+      ],
+      "extra_for_fixed": 94,
+      "extra_fraction": 0.00195713248524259,
+      "extra_per_date": 62,
+      "fixed_fraction": 0.002967265380851668,
+      "region": "pooled",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": 0.6792908163003659,
+        "minimum_m3s": -1.1833197815741379
+      },
+      "constant_m3s": [
+        8.352484690152888,
+        8.75068268450181
+      ],
+      "counts": [
+        [
+          21716,
+          22023
+        ],
+        [
+          16390,
+          16794
+        ],
+        [
+          4825,
+          5185
+        ]
+      ],
+      "extra_for_fixed": 0,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0,
+      "region": "pooled",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 16232,
+      "change_m3s": {
+        "maximum_m3s": -0.428966939160043,
+        "minimum_m3s": -0.4314571897151751
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          11622,
+          11622
+        ],
+        [
+          8924,
+          8924
+        ],
+        [
+          2781,
+          2781
+        ]
+      ],
+      "extra_for_fixed": 99,
+      "extra_fraction": 0.002094627895515032,
+      "extra_per_date": 34,
+      "fixed_fraction": 0.006099063578117299,
+      "region": "half0",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 16232,
+      "change_m3s": {
+        "maximum_m3s": -0.5188481604827242,
+        "minimum_m3s": -0.5219870259550969
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          11512,
+          11512
+        ],
+        [
+          8824,
+          8824
+        ],
+        [
+          2635,
+          2635
+        ]
+      ],
+      "extra_for_fixed": 43,
+      "extra_fraction": 0.002587481517989157,
+      "extra_per_date": 42,
+      "fixed_fraction": 0.002649088220798423,
+      "region": "half0",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 16232,
+      "change_m3s": {
+        "maximum_m3s": 0.5966189284636094,
+        "minimum_m3s": -1.541444266407228
+      },
+      "constant_m3s": [
+        8.477339899840151,
+        8.840880898638334
+      ],
+      "counts": [
+        [
+          11496,
+          11638
+        ],
+        [
+          8766,
+          8982
+        ],
+        [
+          2621,
+          2795
+        ]
+      ],
+      "extra_for_fixed": 0,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0,
+      "region": "half0",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": 0.043238609685596785,
+        "minimum_m3s": 0.03385789014780194
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          10341,
+          10341
+        ],
+        [
+          7790,
+          7790
+        ],
+        [
+          2348,
+          2348
+        ]
+      ],
+      "extra_for_fixed": 12,
+      "extra_fraction": 6.473748948015796e-05,
+      "extra_per_date": 1,
+      "fixed_fraction": 0.0007768498737618955,
+      "region": "half1",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": -0.20842658248343682,
+        "minimum_m3s": -0.2148537419235872
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          10264,
+          10264
+        ],
+        [
+          7646,
+          7646
+        ],
+        [
+          2246,
+          2246
+        ]
+      ],
+      "extra_for_fixed": 72,
+      "extra_fraction": 0.0013594872790833172,
+      "extra_per_date": 21,
+      "fixed_fraction": 0.004661099242571373,
+      "region": "half1",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": 0.7481244291479348,
+        "minimum_m3s": -0.9588563115188808
+      },
+      "constant_m3s": [
+        8.209622036144783,
+        8.63404804612499
+      ],
+      "counts": [
+        [
+          10220,
+          10385
+        ],
+        [
+          7624,
+          7812
+        ],
+        [
+          2204,
+          2390
+        ]
+      ],
+      "extra_for_fixed": 0,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0,
+      "region": "half1",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 30090,
+      "change_m3s": {
+        "maximum_m3s": -0.054861570471691934,
+        "minimum_m3s": -0.058969829907729476
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21182,
+          21182
+        ],
+        [
+          16150,
+          16150
+        ],
+        [
+          4865,
+          4865
+        ]
+      ],
+      "extra_for_fixed": 89,
+      "extra_fraction": 0.00019940179461615153,
+      "extra_per_date": 6,
+      "fixed_fraction": 0.002957793286806248,
+      "region": "pooled",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 30090,
+      "change_m3s": null,
+      "constant_m3s": null,
+      "counts": [
+        [
+          21014,
+          21014
+        ],
+        [
+          15886,
+          15886
+        ],
+        [
+          4638,
+          4638
+        ]
+      ],
+      "extra_for_fixed": 82,
+      "extra_fraction": 0.00196078431372549,
+      "extra_per_date": 59,
+      "fixed_fraction": 0.002725157859754071,
+      "region": "pooled",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 30090,
+      "change_m3s": {
+        "maximum_m3s": 0.6797070908283427,
+        "minimum_m3s": -1.0855730954540217
+      },
+      "constant_m3s": [
+        8.365096042818028,
+        8.74170851531034
+      ],
+      "counts": [
+        [
+          20962,
+          21234
+        ],
+        [
+          15839,
+          16197
+        ],
+        [
+          4583,
+          4920
+        ]
+      ],
+      "extra_for_fixed": 0,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0,
+      "region": "pooled",
+      "rule": "any",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 15493,
+      "change_m3s": {
+        "maximum_m3s": -0.17113491729872266,
+        "minimum_m3s": -0.19753076839655925
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          11204,
+          11204
+        ],
+        [
+          8600,
+          8600
+        ],
+        [
+          2650,
+          2650
+        ]
+      ],
+      "extra_for_fixed": 97,
+      "extra_fraction": 0.000903633899180275,
+      "extra_per_date": 14,
+      "fixed_fraction": 0.006260892015749048,
+      "region": "half0",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 15493,
+      "change_m3s": {
+        "maximum_m3s": -0.4706263381157889,
+        "minimum_m3s": -0.48600484488797413
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          11101,
+          11101
+        ],
+        [
+          8479,
+          8479
+        ],
+        [
+          2519,
+          2519
+        ]
+      ],
+      "extra_for_fixed": 39,
+      "extra_fraction": 0.002323630026463564,
+      "extra_per_date": 36,
+      "fixed_fraction": 0.0025172658620021948,
+      "region": "half0",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 15493,
+      "change_m3s": {
+        "maximum_m3s": 0.6159339457905624,
+        "minimum_m3s": -1.265132074370591
+      },
+      "constant_m3s": [
+        8.494279051877346,
+        8.840333805053072
+      ],
+      "counts": [
+        [
+          11088,
+          11217
+        ],
+        [
+          8451,
+          8628
+        ],
+        [
+          2505,
+          2664
+        ]
+      ],
+      "extra_for_fixed": 0,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0,
+      "region": "half0",
+      "rule": "any",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": 0.04197414716825598,
+        "minimum_m3s": 0.03835883736299728
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          9978,
+          9978
+        ],
+        [
+          7550,
+          7550
+        ],
+        [
+          2215,
+          2215
+        ]
+      ],
+      "extra_for_fixed": 14,
+      "extra_fraction": 0.0002740289100500103,
+      "extra_per_date": 4,
+      "fixed_fraction": 0.000959101185175036,
+      "region": "half1",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": -0.2414824529654851,
+        "minimum_m3s": -0.2450724726401674
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          9913,
+          9913
+        ],
+        [
+          7407,
+          7407
+        ],
+        [
+          2119,
+          2119
+        ]
+      ],
+      "extra_for_fixed": 74,
+      "extra_fraction": 0.0016441734603000616,
+      "extra_per_date": 24,
+      "fixed_fraction": 0.00506953483592519,
+      "region": "half1",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.25,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": 0.7188556362874419,
+        "minimum_m3s": -0.9567798765293976
+      },
+      "constant_m3s": [
+        8.217682806205234,
+        8.623083270045733
+      ],
+      "counts": [
+        [
+          9874,
+          10017
+        ],
+        [
+          7388,
+          7569
+        ],
+        [
+          2078,
+          2256
+        ]
+      ],
+      "extra_for_fixed": 0,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0,
+      "region": "half1",
+      "rule": "any",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": 0.03568561747022159,
+        "minimum_m3s": 0.02984789896073181
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21963,
+          21963
+        ],
+        [
+          16714,
+          16714
+        ],
+        [
+          5129,
+          5129
+        ]
+      ],
+      "extra_for_fixed": 532,
+      "extra_fraction": 0.00012626661195113483,
+      "extra_per_date": 4,
+      "fixed_fraction": 0.01679345938950093,
+      "region": "pooled",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": -0.04101445628996814,
+        "minimum_m3s": -0.04638535536137667
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21776,
+          21776
+        ],
+        [
+          16470,
+          16470
+        ],
+        [
+          4881,
+          4881
+        ]
+      ],
+      "extra_for_fixed": 423,
+      "extra_fraction": 0.00025253322390226965,
+      "extra_per_date": 8,
+      "fixed_fraction": 0.013352694213832507,
+      "region": "pooled",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 31679,
+      "change_m3s": {
+        "maximum_m3s": 0.9514103972861037,
+        "minimum_m3s": -0.9268780211971226
+      },
+      "constant_m3s": [
+        8.907283572319653,
+        9.344234320084379
+      ],
+      "counts": [
+        [
+          21716,
+          22023
+        ],
+        [
+          16390,
+          16794
+        ],
+        [
+          4825,
+          5185
+        ]
+      ],
+      "extra_for_fixed": 320,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.010101328956090786,
+      "region": "pooled",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 16232,
+      "change_m3s": null,
+      "constant_m3s": null,
+      "counts": [
+        [
+          11622,
+          11622
+        ],
+        [
+          8924,
+          8924
+        ],
+        [
+          2781,
+          2781
+        ]
+      ],
+      "extra_for_fixed": 321,
+      "extra_fraction": 0.0009241005421389847,
+      "extra_per_date": 15,
+      "fixed_fraction": 0.019775751601774274,
+      "region": "half0",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 16232,
+      "change_m3s": null,
+      "constant_m3s": null,
+      "counts": [
+        [
+          11512,
+          11512
+        ],
+        [
+          8824,
+          8824
+        ],
+        [
+          2635,
+          2635
+        ]
+      ],
+      "extra_for_fixed": 254,
+      "extra_fraction": 0.0008624938393297191,
+      "extra_per_date": 14,
+      "fixed_fraction": 0.015648102513553475,
+      "region": "half0",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 16232,
+      "change_m3s": {
+        "maximum_m3s": 1.2798851292154687,
+        "minimum_m3s": -0.8575860549882819
+      },
+      "constant_m3s": [
+        9.025859103239583,
+        9.413268814909351
+      ],
+      "counts": [
+        [
+          11496,
+          11638
+        ],
+        [
+          8766,
+          8982
+        ],
+        [
+          2621,
+          2795
+        ]
+      ],
+      "extra_for_fixed": 209,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.01287580088713652,
+      "region": "half0",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": -0.0022387946370105993,
+        "minimum_m3s": -0.007377326712497023
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          10341,
+          10341
+        ],
+        [
+          7790,
+          7790
+        ],
+        [
+          2348,
+          2348
+        ]
+      ],
+      "extra_for_fixed": 208,
+      "extra_fraction": 6.473748948015796e-05,
+      "extra_per_date": 1,
+      "fixed_fraction": 0.013465397811872856,
+      "region": "half1",
+      "rule": "qa",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": -0.12924391036664318,
+        "minimum_m3s": -0.1332847961298036
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          10264,
+          10264
+        ],
+        [
+          7646,
+          7646
+        ],
+        [
+          2246,
+          2246
+        ]
+      ],
+      "extra_for_fixed": 172,
+      "extra_fraction": 0.0009710623422023694,
+      "extra_per_date": 15,
+      "fixed_fraction": 0.011134848190587169,
+      "region": "half1",
+      "rule": "ledaps",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 15447,
+      "change_m3s": {
+        "maximum_m3s": 0.8309770714499081,
+        "minimum_m3s": -0.9443747688974167
+      },
+      "constant_m3s": [
+        8.773132603874197,
+        9.262393098600194
+      ],
+      "counts": [
+        [
+          10220,
+          10385
+        ],
+        [
+          7624,
+          7812
+        ],
+        [
+          2204,
+          2390
+        ]
+      ],
+      "extra_for_fixed": 104,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.006732698905936428,
+      "region": "half1",
+      "rule": "any",
+      "screen": "pair_clear"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 30090,
+      "change_m3s": {
+        "maximum_m3s": 0.14567993018927972,
+        "minimum_m3s": 0.1408382642641346
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21182,
+          21182
+        ],
+        [
+          16150,
+          16150
+        ],
+        [
+          4865,
+          4865
+        ]
+      ],
+      "extra_for_fixed": 505,
+      "extra_fraction": 0.0005649717514124294,
+      "extra_per_date": 17,
+      "fixed_fraction": 0.016782984380192757,
+      "region": "pooled",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 30090,
+      "change_m3s": {
+        "maximum_m3s": -0.056880526075373083,
+        "minimum_m3s": -0.06039770477048911
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          21014,
+          21014
+        ],
+        [
+          15886,
+          15886
+        ],
+        [
+          4638,
+          4638
+        ]
+      ],
+      "extra_for_fixed": 412,
+      "extra_fraction": 0.00039880358923230307,
+      "extra_per_date": 12,
+      "fixed_fraction": 0.013692256563642407,
+      "region": "pooled",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 30090,
+      "change_m3s": {
+        "maximum_m3s": 0.913192153094565,
+        "minimum_m3s": -0.8372634949092976
+      },
+      "constant_m3s": [
+        8.927005302108673,
+        9.338638172300314
+      ],
+      "counts": [
+        [
+          20962,
+          21234
+        ],
+        [
+          15839,
+          16197
+        ],
+        [
+          4583,
+          4920
+        ]
+      ],
+      "extra_for_fixed": 316,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.010501827849783981,
+      "region": "pooled",
+      "rule": "any",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 15493,
+      "change_m3s": null,
+      "constant_m3s": null,
+      "counts": [
+        [
+          11204,
+          11204
+        ],
+        [
+          8600,
+          8600
+        ],
+        [
+          2650,
+          2650
+        ]
+      ],
+      "extra_for_fixed": 315,
+      "extra_fraction": 0.002194539469437811,
+      "extra_per_date": 34,
+      "fixed_fraction": 0.020331762731556187,
+      "region": "half0",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 15493,
+      "change_m3s": null,
+      "constant_m3s": null,
+      "counts": [
+        [
+          11101,
+          11101
+        ],
+        [
+          8479,
+          8479
+        ],
+        [
+          2519,
+          2519
+        ]
+      ],
+      "extra_for_fixed": 249,
+      "extra_fraction": 0.0009681791776931518,
+      "extra_per_date": 15,
+      "fixed_fraction": 0.01607177434970632,
+      "region": "half0",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 15493,
+      "change_m3s": {
+        "maximum_m3s": 1.2978749874612685,
+        "minimum_m3s": -0.6739775022684871
+      },
+      "constant_m3s": [
+        9.039114295164827,
+        9.410285907822308
+      ],
+      "counts": [
+        [
+          11088,
+          11217
+        ],
+        [
+          8451,
+          8628
+        ],
+        [
+          2505,
+          2664
+        ]
+      ],
+      "extra_for_fixed": 212,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.013683599044729877,
+      "region": "half0",
+      "rule": "any",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": -0.00335938694687421,
+        "minimum_m3s": -0.013247567089612389
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          9978,
+          9978
+        ],
+        [
+          7550,
+          7550
+        ],
+        [
+          2215,
+          2215
+        ]
+      ],
+      "extra_for_fixed": 190,
+      "extra_fraction": 0.00013701445502500514,
+      "extra_per_date": 2,
+      "fixed_fraction": 0.013016373227375488,
+      "region": "half1",
+      "rule": "qa",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": -0.20204370894647816,
+        "minimum_m3s": -0.20409797690154718
+      },
+      "constant_m3s": null,
+      "counts": [
+        [
+          9913,
+          9913
+        ],
+        [
+          7407,
+          7407
+        ],
+        [
+          2119,
+          2119
+        ]
+      ],
+      "extra_for_fixed": 165,
+      "extra_fraction": 0.0013701445502500515,
+      "extra_per_date": 20,
+      "fixed_fraction": 0.011303692539562924,
+      "region": "half1",
+      "rule": "ledaps",
+      "screen": "pair_buffer"
+    },
+    {
+      "alpha": 0.75,
+      "cells": 14597,
+      "change_m3s": {
+        "maximum_m3s": 0.7617698824442076,
+        "minimum_m3s": -0.9651584387147611
+      },
+      "constant_m3s": [
+        8.780585476604841,
+        9.236104803509408
+      ],
+      "counts": [
+        [
+          9874,
+          10017
+        ],
+        [
+          7388,
+          7569
+        ],
+        [
+          2078,
+          2256
+        ]
+      ],
+      "extra_for_fixed": 102,
+      "extra_fraction": 0.0,
+      "extra_per_date": 0,
+      "fixed_fraction": 0.0069877372062752624,
+      "region": "half1",
+      "rule": "any",
+      "screen": "pair_buffer"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "heat216-heatdelay-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "How long does a day's heat stay near the thermometer?",
+  "summary": "The lagged solar signal helped when the water was allowed to retain heat locally. Flushing it completely through each reach hurt.",
+  "question": "Could physical storage of the local surface heat cycle improve the swings that remain after the slow rolling estimate?",
+  "method": [
+    "A bank-level sensor may respond to surface heating with a lag that depends on depth, flow and exchange across the reach. A fixed daily sinusoid cannot represent a specific incoming cloudy day. Use the simulated volume, depth and water speed as geometry. Keep the pre-issue local temperature history as the only fitted input."
+  ],
+  "measured": [
+    "Compare temperatures on matching UTC quarters across seven 2026 issue dates. The original six sites contribute 50,345 readings, the ten other sites 18,031. Five more sensors are reported separately with 12,884 readings. Water and forecast weather agree through 334 hours on six starts and 332 hours on the last."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Allowing flow and a one-day exchange time raised error to 0.543°C at the earlier six and 0.748°C at ten other sites. Flow alone also worsened both groups.",
+    "The thermal column without flow reduced errors to 0.528°C and 0.720°C from 0.531°C and 0.723°C. At Bacon Island it reduced 0.503°C to 0.498°C. One unflushed response failed the nonnegative heat condition and kept the prior estimate."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The later positions are map projections rather than surveyed sensor depths. Some sites have only one or three usable launches. Hourly observations never receive extra weight by interpolation. These are retrospective estimates of sensor temperatures."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_heatdelay.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A reach may receive water with the same solar history as its surroundings. Washing away every local temperature anomaly as soon as water traverses a short channel can exaggerate heat loss.",
+  "prediction": "A local solar signal helped slightly. Gains reversed in an omission check at the ten thermometers, which still scored four joint wins out of seven.",
+  "decision": "Reject the reach-length flushing rule. Check the unflushed solar signal jointly with simulated tidal motion.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:58:34.094233+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the reach-length flushing rule. Check the unflushed solar signal jointly with simulated tidal motion. Recorded at 2026-12-30T18:05:03.618475+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/heatdelay.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier matched temperature controls and issue clocks",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json"
+    },
+    {
+      "label": "Earlier mapped channels and stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Siting and predeclared coverage",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Frozen rolling point prediction",
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py"
+    },
+    {
+      "label": "Extended site receipts and paired thermal controls",
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.json"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/heatdelay.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/heatdelay.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/heatdelay-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_heatdelay.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/sections.py",
+      "label": "Sensor geometry and flow phases"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/phase_check.py",
+      "label": "Phase denominator check"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/compare.py",
+      "label": "Matched controls, omissions and launch resampling"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/targets.py",
+      "label": "Issue-time observations and location locks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/replay_sites.py",
+      "label": "Thermometry and section capture"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/scenes.py",
+      "label": "Thermal signal and depth response"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.py",
+      "label": "Time bands and interval checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tideflow.py",
+      "label": "Causal stage anomaly and fit"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

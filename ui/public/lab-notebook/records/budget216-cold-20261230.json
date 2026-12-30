@@ -1,0 +1,67 @@
+{
+  "id": "budget216-cold-20261230",
+  "title": "Can arriving tributary water inform a gauge with no history?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "No usable upstream reading could establish a discrepancy at the first surviving Vernalis report. The regular-delay scenario had all three branches.",
+  "question": "Was any independent upstream measurement available to support a warning at the first surviving Vernalis report, and how well could that rule transfer at a cold start?",
+  "method": [
+    "Use the same 14 receiving gauges as the earlier route check and both admission clocks, without any local history. Include every unaltered new latest update and a separate single-observation challenge.",
+    "Reconstruct a possible incoming flow range using only earlier measurements belonging to the mapped feeder stations, available by each downstream receipt. Require all feeder keys for each speed."
+  ],
+  "measured": [
+    "Record complete, partial and missing support across the three travel speeds. Separate cold-start notices, large discrepancies and ordinary warnings. Keep the real Vernalis event and both discharge clocks explicit."
+  ],
+  "limitations": [
+    "Upstream and receiving discharges need not be equal. Withdrawals, unmeasured inflow, tidal reversal, shifts and delayed storage make a large discrepancy uncertain. The historical final write can erase older contexts.",
+    "Storage, diversion, side inflow and revisions may explain differences. The one-hour freshness criterion and three speeds are diagnostic assumptions."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 19:07 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 19:09 UTC. Keep a distinct missing-history advisory. Do not infer availability by backdating later reports or use a regular reporting assumption as historical evidence."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_cold_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_cold_20261230/upstream_cold.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_cold_20261230/check_cold.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_cold_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_cold_20261230/README.md"
+    }
+  ],
+  "physics": "Earlier water can reach a receiving gauge before its telemetry is available. The branch sums are a broad consistency check, not a hydraulic reconstruction.",
+  "prediction": "At 21:04:19 UTC on November 25 the surviving-write comparison had no prior support at any of three travel speeds. No verified issue-time correction was possible.",
+  "decision": "Keep a distinct missing-history advisory. Do not infer availability by backdating later reports or use a regular reporting assumption as historical evidence.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "At uniform 15-minute latency the three arriving sums were 22.94–23.33 m³/s. The unusual receiving flow exceeded all three thresholds.",
+    "At 14 receiving sites, the surviving clock provided 2,609 complete, 56 partial and 55 unsupported branch comparisons.",
+    "The two-times rule caught 2,607 of 2,609 controlled large tenfold changes on complete surviving support. The real point lacked that support."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

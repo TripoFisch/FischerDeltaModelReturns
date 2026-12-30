@@ -1,0 +1,3500 @@
+{
+  "comparison_sha256": "a56c0f5872185fccd86043bb3729d0963c762b229b96be468befed4d13b922f7",
+  "gates": [
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "curve",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "fixed",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "gross",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": false,
+      "labels_and_folds_both": false,
+      "law": "linear",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "linear_large",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": false,
+      "labels_and_folds_both": false,
+      "law": "opening",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "opening_large",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "power",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "previous",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": false,
+      "labels_and_folds_both": false,
+      "law": "spill",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "spill_large",
+      "source": "airport"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "curve",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "fixed",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "gross",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": false,
+      "labels_and_folds_both": false,
+      "law": "linear",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "linear_large",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": false,
+      "labels_and_folds_both": false,
+      "law": "opening",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "opening_large",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "power",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "previous",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": false,
+      "labels_and_folds_both": false,
+      "law": "spill",
+      "source": "Daymet"
+    },
+    {
+      "case": "primary",
+      "direct_both": false,
+      "feasible_dynamic": true,
+      "labels_and_folds_both": false,
+      "law": "spill_large",
+      "source": "Daymet"
+    }
+  ],
+  "replay_sha256": "0e3b49c62d31f3d20c05767c25e9e2fa913971b497771b0198de3aa2925cbc50",
+  "scores": {
+    "Daymet": {
+      "primary": {
+        "1986-04-06": {
+          "curve": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 698,
+                "missed": 415,
+                "n": 30182,
+                "wrong": 1113
+              },
+              "pair_buffer_qa": {
+                "false": 533,
+                "missed": 514,
+                "n": 30182,
+                "wrong": 1047
+              },
+              "pair_clear_ledaps": {
+                "false": 716,
+                "missed": 427,
+                "n": 31690,
+                "wrong": 1143
+              },
+              "pair_clear_qa": {
+                "false": 579,
+                "missed": 533,
+                "n": 31690,
+                "wrong": 1112
+              },
+              "triple_buffer_ledaps": {
+                "false": 698,
+                "missed": 415,
+                "n": 30155,
+                "wrong": 1113
+              },
+              "triple_buffer_qa": {
+                "false": 533,
+                "missed": 514,
+                "n": 30155,
+                "wrong": 1047
+              },
+              "triple_buffer_spectral": {
+                "false": 199,
+                "missed": 974,
+                "n": 30155,
+                "wrong": 1173
+              },
+              "triple_clear_ledaps": {
+                "false": 716,
+                "missed": 427,
+                "n": 31662,
+                "wrong": 1143
+              },
+              "triple_clear_qa": {
+                "false": 579,
+                "missed": 533,
+                "n": 31662,
+                "wrong": 1112
+              },
+              "triple_clear_spectral": {
+                "false": 205,
+                "missed": 1018,
+                "n": 31662,
+                "wrong": 1223
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 601,
+              "missed": 559,
+              "n": 33765,
+              "wrong": 1160
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 458,
+                "missed": 101,
+                "n": 16871,
+                "wrong": 559
+              },
+              {
+                "false": 143,
+                "missed": 458,
+                "n": 16894,
+                "wrong": 601
+              }
+            ],
+            "refined": {
+              "false": 601,
+              "missed": 559,
+              "n": 33765,
+              "wrong": 1160
+            },
+            "refined_changes": 0
+          },
+          "fixed": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 611,
+                "missed": 276,
+                "n": 30182,
+                "wrong": 887
+              },
+              "pair_buffer_qa": {
+                "false": 456,
+                "missed": 385,
+                "n": 30182,
+                "wrong": 841
+              },
+              "pair_clear_ledaps": {
+                "false": 629,
+                "missed": 288,
+                "n": 31690,
+                "wrong": 917
+              },
+              "pair_clear_qa": {
+                "false": 502,
+                "missed": 404,
+                "n": 31690,
+                "wrong": 906
+              },
+              "triple_buffer_ledaps": {
+                "false": 611,
+                "missed": 276,
+                "n": 30155,
+                "wrong": 887
+              },
+              "triple_buffer_qa": {
+                "false": 456,
+                "missed": 385,
+                "n": 30155,
+                "wrong": 841
+              },
+              "triple_buffer_spectral": {
+                "false": 155,
+                "missed": 878,
+                "n": 30155,
+                "wrong": 1033
+              },
+              "triple_clear_ledaps": {
+                "false": 629,
+                "missed": 288,
+                "n": 31662,
+                "wrong": 917
+              },
+              "triple_clear_qa": {
+                "false": 502,
+                "missed": 404,
+                "n": 31662,
+                "wrong": 906
+              },
+              "triple_clear_spectral": {
+                "false": 161,
+                "missed": 922,
+                "n": 31662,
+                "wrong": 1083
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 519,
+              "missed": 432,
+              "n": 33765,
+              "wrong": 951
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 308,
+                "missed": 170,
+                "n": 16871,
+                "wrong": 478
+              },
+              {
+                "false": 211,
+                "missed": 262,
+                "n": 16894,
+                "wrong": 473
+              }
+            ],
+            "refined": {
+              "false": 519,
+              "missed": 432,
+              "n": 33765,
+              "wrong": 951
+            },
+            "refined_changes": 0
+          },
+          "gross": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 4116,
+                "missed": 57,
+                "n": 30182,
+                "wrong": 4173
+              },
+              "pair_buffer_qa": {
+                "false": 3880,
+                "missed": 85,
+                "n": 30182,
+                "wrong": 3965
+              },
+              "pair_clear_ledaps": {
+                "false": 4250,
+                "missed": 62,
+                "n": 31690,
+                "wrong": 4312
+              },
+              "pair_clear_qa": {
+                "false": 4038,
+                "missed": 93,
+                "n": 31690,
+                "wrong": 4131
+              },
+              "triple_buffer_ledaps": {
+                "false": 4116,
+                "missed": 57,
+                "n": 30155,
+                "wrong": 4173
+              },
+              "triple_buffer_qa": {
+                "false": 3880,
+                "missed": 85,
+                "n": 30155,
+                "wrong": 3965
+              },
+              "triple_buffer_spectral": {
+                "false": 3235,
+                "missed": 234,
+                "n": 30155,
+                "wrong": 3469
+              },
+              "triple_clear_ledaps": {
+                "false": 4250,
+                "missed": 62,
+                "n": 31662,
+                "wrong": 4312
+              },
+              "triple_clear_qa": {
+                "false": 4038,
+                "missed": 93,
+                "n": 31662,
+                "wrong": 4131
+              },
+              "triple_clear_spectral": {
+                "false": 3344,
+                "missed": 258,
+                "n": 31662,
+                "wrong": 3602
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 4245,
+              "missed": 111,
+              "n": 33765,
+              "wrong": 4356
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 2587,
+                "missed": 32,
+                "n": 16871,
+                "wrong": 2619
+              },
+              {
+                "false": 1658,
+                "missed": 79,
+                "n": 16894,
+                "wrong": 1737
+              }
+            ],
+            "refined": {
+              "false": 4245,
+              "missed": 111,
+              "n": 33765,
+              "wrong": 4356
+            },
+            "refined_changes": 0
+          },
+          "linear": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 2733,
+                "missed": 67,
+                "n": 30182,
+                "wrong": 2800
+              },
+              "pair_buffer_qa": {
+                "false": 2495,
+                "missed": 93,
+                "n": 30182,
+                "wrong": 2588
+              },
+              "pair_clear_ledaps": {
+                "false": 2799,
+                "missed": 72,
+                "n": 31690,
+                "wrong": 2871
+              },
+              "pair_clear_qa": {
+                "false": 2585,
+                "missed": 101,
+                "n": 31690,
+                "wrong": 2686
+              },
+              "triple_buffer_ledaps": {
+                "false": 2733,
+                "missed": 67,
+                "n": 30155,
+                "wrong": 2800
+              },
+              "triple_buffer_qa": {
+                "false": 2495,
+                "missed": 93,
+                "n": 30155,
+                "wrong": 2588
+              },
+              "triple_buffer_spectral": {
+                "false": 1865,
+                "missed": 257,
+                "n": 30155,
+                "wrong": 2122
+              },
+              "triple_clear_ledaps": {
+                "false": 2799,
+                "missed": 72,
+                "n": 31662,
+                "wrong": 2871
+              },
+              "triple_clear_qa": {
+                "false": 2585,
+                "missed": 101,
+                "n": 31662,
+                "wrong": 2686
+              },
+              "triple_clear_spectral": {
+                "false": 1906,
+                "missed": 281,
+                "n": 31662,
+                "wrong": 2187
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 2690,
+              "missed": 119,
+              "n": 33765,
+              "wrong": 2809
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 1652,
+                "missed": 37,
+                "n": 16871,
+                "wrong": 1689
+              },
+              {
+                "false": 1038,
+                "missed": 82,
+                "n": 16894,
+                "wrong": 1120
+              }
+            ],
+            "refined": {
+              "false": 2690,
+              "missed": 119,
+              "n": 33765,
+              "wrong": 2809
+            },
+            "refined_changes": 0
+          },
+          "linear_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 953,
+                "missed": 163,
+                "n": 30182,
+                "wrong": 1116
+              },
+              "pair_buffer_qa": {
+                "false": 763,
+                "missed": 237,
+                "n": 30182,
+                "wrong": 1000
+              },
+              "pair_clear_ledaps": {
+                "false": 977,
+                "missed": 173,
+                "n": 31690,
+                "wrong": 1150
+              },
+              "pair_clear_qa": {
+                "false": 813,
+                "missed": 252,
+                "n": 31690,
+                "wrong": 1065
+              },
+              "triple_buffer_ledaps": {
+                "false": 953,
+                "missed": 163,
+                "n": 30155,
+                "wrong": 1116
+              },
+              "triple_buffer_qa": {
+                "false": 763,
+                "missed": 237,
+                "n": 30155,
+                "wrong": 1000
+              },
+              "triple_buffer_spectral": {
+                "false": 323,
+                "missed": 591,
+                "n": 30155,
+                "wrong": 914
+              },
+              "triple_clear_ledaps": {
+                "false": 977,
+                "missed": 173,
+                "n": 31662,
+                "wrong": 1150
+              },
+              "triple_clear_qa": {
+                "false": 813,
+                "missed": 252,
+                "n": 31662,
+                "wrong": 1065
+              },
+              "triple_clear_spectral": {
+                "false": 330,
+                "missed": 628,
+                "n": 31662,
+                "wrong": 958
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 839,
+              "missed": 274,
+              "n": 33765,
+              "wrong": 1113
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 584,
+                "missed": 78,
+                "n": 16871,
+                "wrong": 662
+              },
+              {
+                "false": 255,
+                "missed": 196,
+                "n": 16894,
+                "wrong": 451
+              }
+            ],
+            "refined": {
+              "false": 841,
+              "missed": 274,
+              "n": 33765,
+              "wrong": 1115
+            },
+            "refined_changes": 2
+          },
+          "opening": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 3259,
+                "missed": 60,
+                "n": 30182,
+                "wrong": 3319
+              },
+              "pair_buffer_qa": {
+                "false": 3023,
+                "missed": 88,
+                "n": 30182,
+                "wrong": 3111
+              },
+              "pair_clear_ledaps": {
+                "false": 3341,
+                "missed": 65,
+                "n": 31690,
+                "wrong": 3406
+              },
+              "pair_clear_qa": {
+                "false": 3129,
+                "missed": 96,
+                "n": 31690,
+                "wrong": 3225
+              },
+              "triple_buffer_ledaps": {
+                "false": 3259,
+                "missed": 60,
+                "n": 30155,
+                "wrong": 3319
+              },
+              "triple_buffer_qa": {
+                "false": 3023,
+                "missed": 88,
+                "n": 30155,
+                "wrong": 3111
+              },
+              "triple_buffer_spectral": {
+                "false": 2385,
+                "missed": 244,
+                "n": 30155,
+                "wrong": 2629
+              },
+              "triple_clear_ledaps": {
+                "false": 3341,
+                "missed": 65,
+                "n": 31662,
+                "wrong": 3406
+              },
+              "triple_clear_qa": {
+                "false": 3129,
+                "missed": 96,
+                "n": 31662,
+                "wrong": 3225
+              },
+              "triple_clear_spectral": {
+                "false": 2442,
+                "missed": 268,
+                "n": 31662,
+                "wrong": 2710
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 3260,
+              "missed": 114,
+              "n": 33765,
+              "wrong": 3374
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 1980,
+                "missed": 34,
+                "n": 16871,
+                "wrong": 2014
+              },
+              {
+                "false": 1280,
+                "missed": 80,
+                "n": 16894,
+                "wrong": 1360
+              }
+            ],
+            "refined": {
+              "false": 3261,
+              "missed": 114,
+              "n": 33765,
+              "wrong": 3375
+            },
+            "refined_changes": 1
+          },
+          "opening_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1903,
+                "missed": 79,
+                "n": 30182,
+                "wrong": 1982
+              },
+              "pair_buffer_qa": {
+                "false": 1676,
+                "missed": 116,
+                "n": 30182,
+                "wrong": 1792
+              },
+              "pair_clear_ledaps": {
+                "false": 1953,
+                "missed": 84,
+                "n": 31690,
+                "wrong": 2037
+              },
+              "pair_clear_qa": {
+                "false": 1751,
+                "missed": 125,
+                "n": 31690,
+                "wrong": 1876
+              },
+              "triple_buffer_ledaps": {
+                "false": 1903,
+                "missed": 79,
+                "n": 30155,
+                "wrong": 1982
+              },
+              "triple_buffer_qa": {
+                "false": 1676,
+                "missed": 116,
+                "n": 30155,
+                "wrong": 1792
+              },
+              "triple_buffer_spectral": {
+                "false": 1081,
+                "missed": 315,
+                "n": 30155,
+                "wrong": 1396
+              },
+              "triple_clear_ledaps": {
+                "false": 1953,
+                "missed": 84,
+                "n": 31662,
+                "wrong": 2037
+              },
+              "triple_clear_qa": {
+                "false": 1751,
+                "missed": 125,
+                "n": 31662,
+                "wrong": 1876
+              },
+              "triple_clear_spectral": {
+                "false": 1107,
+                "missed": 340,
+                "n": 31662,
+                "wrong": 1447
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1809,
+              "missed": 144,
+              "n": 33765,
+              "wrong": 1953
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 1212,
+                "missed": 38,
+                "n": 16871,
+                "wrong": 1250
+              },
+              {
+                "false": 597,
+                "missed": 106,
+                "n": 16894,
+                "wrong": 703
+              }
+            ],
+            "refined": {
+              "false": 1811,
+              "missed": 144,
+              "n": 33765,
+              "wrong": 1955
+            },
+            "refined_changes": 2
+          },
+          "power": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 3100,
+                "missed": 62,
+                "n": 30182,
+                "wrong": 3162
+              },
+              "pair_buffer_qa": {
+                "false": 2865,
+                "missed": 91,
+                "n": 30182,
+                "wrong": 2956
+              },
+              "pair_clear_ledaps": {
+                "false": 3183,
+                "missed": 67,
+                "n": 31690,
+                "wrong": 3250
+              },
+              "pair_clear_qa": {
+                "false": 2972,
+                "missed": 99,
+                "n": 31690,
+                "wrong": 3071
+              },
+              "triple_buffer_ledaps": {
+                "false": 3100,
+                "missed": 62,
+                "n": 30155,
+                "wrong": 3162
+              },
+              "triple_buffer_qa": {
+                "false": 2865,
+                "missed": 91,
+                "n": 30155,
+                "wrong": 2956
+              },
+              "triple_buffer_spectral": {
+                "false": 2231,
+                "missed": 251,
+                "n": 30155,
+                "wrong": 2482
+              },
+              "triple_clear_ledaps": {
+                "false": 3183,
+                "missed": 67,
+                "n": 31662,
+                "wrong": 3250
+              },
+              "triple_clear_qa": {
+                "false": 2972,
+                "missed": 99,
+                "n": 31662,
+                "wrong": 3071
+              },
+              "triple_clear_spectral": {
+                "false": 2289,
+                "missed": 275,
+                "n": 31662,
+                "wrong": 2564
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 3109,
+              "missed": 117,
+              "n": 33765,
+              "wrong": 3226
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 2145,
+                "missed": 33,
+                "n": 16871,
+                "wrong": 2178
+              },
+              {
+                "false": 964,
+                "missed": 84,
+                "n": 16894,
+                "wrong": 1048
+              }
+            ],
+            "refined": {
+              "false": 3109,
+              "missed": 117,
+              "n": 33765,
+              "wrong": 3226
+            },
+            "refined_changes": 0
+          },
+          "previous": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 4560,
+                "missed": 55,
+                "n": 30182,
+                "wrong": 4615
+              },
+              "pair_buffer_qa": {
+                "false": 4322,
+                "missed": 81,
+                "n": 30182,
+                "wrong": 4403
+              },
+              "pair_clear_ledaps": {
+                "false": 4715,
+                "missed": 60,
+                "n": 31690,
+                "wrong": 4775
+              },
+              "pair_clear_qa": {
+                "false": 4501,
+                "missed": 89,
+                "n": 31690,
+                "wrong": 4590
+              },
+              "triple_buffer_ledaps": {
+                "false": 4560,
+                "missed": 55,
+                "n": 30155,
+                "wrong": 4615
+              },
+              "triple_buffer_qa": {
+                "false": 4322,
+                "missed": 81,
+                "n": 30155,
+                "wrong": 4403
+              },
+              "triple_buffer_spectral": {
+                "false": 3674,
+                "missed": 227,
+                "n": 30155,
+                "wrong": 3901
+              },
+              "triple_clear_ledaps": {
+                "false": 4715,
+                "missed": 60,
+                "n": 31662,
+                "wrong": 4775
+              },
+              "triple_clear_qa": {
+                "false": 4501,
+                "missed": 89,
+                "n": 31662,
+                "wrong": 4590
+              },
+              "triple_clear_spectral": {
+                "false": 3804,
+                "missed": 251,
+                "n": 31662,
+                "wrong": 4055
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 4730,
+              "missed": 107,
+              "n": 33765,
+              "wrong": 4837
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 2790,
+                "missed": 32,
+                "n": 16871,
+                "wrong": 2822
+              },
+              {
+                "false": 1940,
+                "missed": 75,
+                "n": 16894,
+                "wrong": 2015
+              }
+            ],
+            "refined": {
+              "false": 4730,
+              "missed": 107,
+              "n": 33765,
+              "wrong": 4837
+            },
+            "refined_changes": 0
+          },
+          "spill": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1734,
+                "missed": 83,
+                "n": 30182,
+                "wrong": 1817
+              },
+              "pair_buffer_qa": {
+                "false": 1509,
+                "missed": 122,
+                "n": 30182,
+                "wrong": 1631
+              },
+              "pair_clear_ledaps": {
+                "false": 1779,
+                "missed": 88,
+                "n": 31690,
+                "wrong": 1867
+              },
+              "pair_clear_qa": {
+                "false": 1580,
+                "missed": 132,
+                "n": 31690,
+                "wrong": 1712
+              },
+              "triple_buffer_ledaps": {
+                "false": 1734,
+                "missed": 83,
+                "n": 30155,
+                "wrong": 1817
+              },
+              "triple_buffer_qa": {
+                "false": 1509,
+                "missed": 122,
+                "n": 30155,
+                "wrong": 1631
+              },
+              "triple_buffer_spectral": {
+                "false": 923,
+                "missed": 330,
+                "n": 30155,
+                "wrong": 1253
+              },
+              "triple_clear_ledaps": {
+                "false": 1779,
+                "missed": 88,
+                "n": 31662,
+                "wrong": 1867
+              },
+              "triple_clear_qa": {
+                "false": 1580,
+                "missed": 132,
+                "n": 31662,
+                "wrong": 1712
+              },
+              "triple_clear_spectral": {
+                "false": 945,
+                "missed": 356,
+                "n": 31662,
+                "wrong": 1301
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1632,
+              "missed": 152,
+              "n": 33765,
+              "wrong": 1784
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 1080,
+                "missed": 41,
+                "n": 16871,
+                "wrong": 1121
+              },
+              {
+                "false": 552,
+                "missed": 111,
+                "n": 16894,
+                "wrong": 663
+              }
+            ],
+            "refined": {
+              "false": 1632,
+              "missed": 152,
+              "n": 33765,
+              "wrong": 1784
+            },
+            "refined_changes": 0
+          },
+          "spill_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 53,
+                "missed": 8688,
+                "n": 30182,
+                "wrong": 8741
+              },
+              "pair_buffer_qa": {
+                "false": 31,
+                "missed": 8930,
+                "n": 30182,
+                "wrong": 8961
+              },
+              "pair_clear_ledaps": {
+                "false": 54,
+                "missed": 8943,
+                "n": 31690,
+                "wrong": 8997
+              },
+              "pair_clear_qa": {
+                "false": 49,
+                "missed": 9181,
+                "n": 31690,
+                "wrong": 9230
+              },
+              "triple_buffer_ledaps": {
+                "false": 53,
+                "missed": 8671,
+                "n": 30155,
+                "wrong": 8724
+              },
+              "triple_buffer_qa": {
+                "false": 31,
+                "missed": 8913,
+                "n": 30155,
+                "wrong": 8944
+              },
+              "triple_buffer_spectral": {
+                "false": 4,
+                "missed": 9680,
+                "n": 30155,
+                "wrong": 9684
+              },
+              "triple_clear_ledaps": {
+                "false": 54,
+                "missed": 8925,
+                "n": 31662,
+                "wrong": 8979
+              },
+              "triple_clear_qa": {
+                "false": 49,
+                "missed": 9163,
+                "n": 31662,
+                "wrong": 9212
+              },
+              "triple_clear_spectral": {
+                "false": 4,
+                "missed": 9977,
+                "n": 31662,
+                "wrong": 9981
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 53,
+              "missed": 9541,
+              "n": 33765,
+              "wrong": 9594
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 28,
+                "missed": 4229,
+                "n": 16871,
+                "wrong": 4257
+              },
+              {
+                "false": 25,
+                "missed": 5312,
+                "n": 16894,
+                "wrong": 5337
+              }
+            ],
+            "refined": {
+              "false": 53,
+              "missed": 9541,
+              "n": 33765,
+              "wrong": 9594
+            },
+            "refined_changes": 0
+          }
+        },
+        "1986-04-22": {
+          "curve": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1073,
+                "missed": 283,
+                "n": 37095,
+                "wrong": 1356
+              },
+              "pair_buffer_qa": {
+                "false": 883,
+                "missed": 366,
+                "n": 37095,
+                "wrong": 1249
+              },
+              "pair_clear_ledaps": {
+                "false": 1074,
+                "missed": 285,
+                "n": 37380,
+                "wrong": 1359
+              },
+              "pair_clear_qa": {
+                "false": 883,
+                "missed": 369,
+                "n": 37380,
+                "wrong": 1252
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 883,
+              "missed": 371,
+              "n": 38353,
+              "wrong": 1254
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 293,
+                "missed": 133,
+                "n": 18705,
+                "wrong": 426
+              },
+              {
+                "false": 590,
+                "missed": 238,
+                "n": 19648,
+                "wrong": 828
+              }
+            ],
+            "refined": {
+              "false": 885,
+              "missed": 368,
+              "n": 38353,
+              "wrong": 1253
+            },
+            "refined_changes": 5
+          },
+          "fixed": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 837,
+                "missed": 540,
+                "n": 37095,
+                "wrong": 1377
+              },
+              "pair_buffer_qa": {
+                "false": 684,
+                "missed": 660,
+                "n": 37095,
+                "wrong": 1344
+              },
+              "pair_clear_ledaps": {
+                "false": 838,
+                "missed": 542,
+                "n": 37380,
+                "wrong": 1380
+              },
+              "pair_clear_qa": {
+                "false": 684,
+                "missed": 663,
+                "n": 37380,
+                "wrong": 1347
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 684,
+              "missed": 665,
+              "n": 38353,
+              "wrong": 1349
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 213,
+                "missed": 293,
+                "n": 18705,
+                "wrong": 506
+              },
+              {
+                "false": 471,
+                "missed": 372,
+                "n": 19648,
+                "wrong": 843
+              }
+            ],
+            "refined": {
+              "false": 684,
+              "missed": 665,
+              "n": 38353,
+              "wrong": 1349
+            },
+            "refined_changes": 0
+          },
+          "gross": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 792,
+                "missed": 738,
+                "n": 37095,
+                "wrong": 1530
+              },
+              "pair_buffer_qa": {
+                "false": 655,
+                "missed": 874,
+                "n": 37095,
+                "wrong": 1529
+              },
+              "pair_clear_ledaps": {
+                "false": 792,
+                "missed": 741,
+                "n": 37380,
+                "wrong": 1533
+              },
+              "pair_clear_qa": {
+                "false": 655,
+                "missed": 879,
+                "n": 37380,
+                "wrong": 1534
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 655,
+              "missed": 881,
+              "n": 38353,
+              "wrong": 1536
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 162,
+                "missed": 558,
+                "n": 18705,
+                "wrong": 720
+              },
+              {
+                "false": 493,
+                "missed": 323,
+                "n": 19648,
+                "wrong": 816
+              }
+            ],
+            "refined": {
+              "false": 655,
+              "missed": 881,
+              "n": 38353,
+              "wrong": 1536
+            },
+            "refined_changes": 0
+          },
+          "linear": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1510,
+                "missed": 119,
+                "n": 37095,
+                "wrong": 1629
+              },
+              "pair_buffer_qa": {
+                "false": 1297,
+                "missed": 179,
+                "n": 37095,
+                "wrong": 1476
+              },
+              "pair_clear_ledaps": {
+                "false": 1512,
+                "missed": 120,
+                "n": 37380,
+                "wrong": 1632
+              },
+              "pair_clear_qa": {
+                "false": 1298,
+                "missed": 181,
+                "n": 37380,
+                "wrong": 1479
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1298,
+              "missed": 183,
+              "n": 38353,
+              "wrong": 1481
+            },
+            "dynamic_fit_failures": 2,
+            "folds": [
+              {
+                "false": 436,
+                "missed": 63,
+                "n": 18705,
+                "wrong": 499
+              },
+              {
+                "false": 862,
+                "missed": 120,
+                "n": 19648,
+                "wrong": 982
+              }
+            ],
+            "refined": {
+              "false": 1298,
+              "missed": 183,
+              "n": 38353,
+              "wrong": 1481
+            },
+            "refined_changes": 0
+          },
+          "linear_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 741,
+                "missed": 689,
+                "n": 37095,
+                "wrong": 1430
+              },
+              "pair_buffer_qa": {
+                "false": 606,
+                "missed": 827,
+                "n": 37095,
+                "wrong": 1433
+              },
+              "pair_clear_ledaps": {
+                "false": 742,
+                "missed": 692,
+                "n": 37380,
+                "wrong": 1434
+              },
+              "pair_clear_qa": {
+                "false": 606,
+                "missed": 831,
+                "n": 37380,
+                "wrong": 1437
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 606,
+              "missed": 833,
+              "n": 38353,
+              "wrong": 1439
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 184,
+                "missed": 400,
+                "n": 18705,
+                "wrong": 584
+              },
+              {
+                "false": 422,
+                "missed": 433,
+                "n": 19648,
+                "wrong": 855
+              }
+            ],
+            "refined": {
+              "false": 607,
+              "missed": 830,
+              "n": 38353,
+              "wrong": 1437
+            },
+            "refined_changes": 4
+          },
+          "opening": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1510,
+                "missed": 119,
+                "n": 37095,
+                "wrong": 1629
+              },
+              "pair_buffer_qa": {
+                "false": 1297,
+                "missed": 179,
+                "n": 37095,
+                "wrong": 1476
+              },
+              "pair_clear_ledaps": {
+                "false": 1512,
+                "missed": 120,
+                "n": 37380,
+                "wrong": 1632
+              },
+              "pair_clear_qa": {
+                "false": 1298,
+                "missed": 181,
+                "n": 37380,
+                "wrong": 1479
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1298,
+              "missed": 183,
+              "n": 38353,
+              "wrong": 1481
+            },
+            "dynamic_fit_failures": 2,
+            "folds": [
+              {
+                "false": 436,
+                "missed": 63,
+                "n": 18705,
+                "wrong": 499
+              },
+              {
+                "false": 862,
+                "missed": 120,
+                "n": 19648,
+                "wrong": 982
+              }
+            ],
+            "refined": {
+              "false": 1298,
+              "missed": 183,
+              "n": 38353,
+              "wrong": 1481
+            },
+            "refined_changes": 0
+          },
+          "opening_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 680,
+                "missed": 880,
+                "n": 37095,
+                "wrong": 1560
+              },
+              "pair_buffer_qa": {
+                "false": 564,
+                "missed": 1037,
+                "n": 37095,
+                "wrong": 1601
+              },
+              "pair_clear_ledaps": {
+                "false": 680,
+                "missed": 883,
+                "n": 37380,
+                "wrong": 1563
+              },
+              "pair_clear_qa": {
+                "false": 564,
+                "missed": 1042,
+                "n": 37380,
+                "wrong": 1606
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 564,
+              "missed": 1044,
+              "n": 38353,
+              "wrong": 1608
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 162,
+                "missed": 569,
+                "n": 18705,
+                "wrong": 731
+              },
+              {
+                "false": 402,
+                "missed": 475,
+                "n": 19648,
+                "wrong": 877
+              }
+            ],
+            "refined": {
+              "false": 565,
+              "missed": 1038,
+              "n": 38353,
+              "wrong": 1603
+            },
+            "refined_changes": 7
+          },
+          "power": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 647,
+                "missed": 981,
+                "n": 37095,
+                "wrong": 1628
+              },
+              "pair_buffer_qa": {
+                "false": 533,
+                "missed": 1140,
+                "n": 37095,
+                "wrong": 1673
+              },
+              "pair_clear_ledaps": {
+                "false": 647,
+                "missed": 984,
+                "n": 37380,
+                "wrong": 1631
+              },
+              "pair_clear_qa": {
+                "false": 533,
+                "missed": 1145,
+                "n": 37380,
+                "wrong": 1678
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 533,
+              "missed": 1147,
+              "n": 38353,
+              "wrong": 1680
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 156,
+                "missed": 616,
+                "n": 18705,
+                "wrong": 772
+              },
+              {
+                "false": 377,
+                "missed": 531,
+                "n": 19648,
+                "wrong": 908
+              }
+            ],
+            "refined": {
+              "false": 535,
+              "missed": 1145,
+              "n": 38353,
+              "wrong": 1680
+            },
+            "refined_changes": 4
+          },
+          "previous": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 741,
+                "missed": 883,
+                "n": 37095,
+                "wrong": 1624
+              },
+              "pair_buffer_qa": {
+                "false": 614,
+                "missed": 1029,
+                "n": 37095,
+                "wrong": 1643
+              },
+              "pair_clear_ledaps": {
+                "false": 741,
+                "missed": 887,
+                "n": 37380,
+                "wrong": 1628
+              },
+              "pair_clear_qa": {
+                "false": 614,
+                "missed": 1035,
+                "n": 37380,
+                "wrong": 1649
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 614,
+              "missed": 1037,
+              "n": 38353,
+              "wrong": 1651
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 153,
+                "missed": 657,
+                "n": 18705,
+                "wrong": 810
+              },
+              {
+                "false": 461,
+                "missed": 380,
+                "n": 19648,
+                "wrong": 841
+              }
+            ],
+            "refined": {
+              "false": 614,
+              "missed": 1037,
+              "n": 38353,
+              "wrong": 1651
+            },
+            "refined_changes": 0
+          },
+          "spill": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1510,
+                "missed": 119,
+                "n": 37095,
+                "wrong": 1629
+              },
+              "pair_buffer_qa": {
+                "false": 1297,
+                "missed": 179,
+                "n": 37095,
+                "wrong": 1476
+              },
+              "pair_clear_ledaps": {
+                "false": 1512,
+                "missed": 120,
+                "n": 37380,
+                "wrong": 1632
+              },
+              "pair_clear_qa": {
+                "false": 1298,
+                "missed": 181,
+                "n": 37380,
+                "wrong": 1479
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1298,
+              "missed": 183,
+              "n": 38353,
+              "wrong": 1481
+            },
+            "dynamic_fit_failures": 2,
+            "folds": [
+              {
+                "false": 436,
+                "missed": 63,
+                "n": 18705,
+                "wrong": 499
+              },
+              {
+                "false": 862,
+                "missed": 120,
+                "n": 19648,
+                "wrong": 982
+              }
+            ],
+            "refined": {
+              "false": 1298,
+              "missed": 183,
+              "n": 38353,
+              "wrong": 1481
+            },
+            "refined_changes": 0
+          },
+          "spill_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 0,
+                "missed": 5502,
+                "n": 37095,
+                "wrong": 5502
+              },
+              "pair_buffer_qa": {
+                "false": 0,
+                "missed": 5775,
+                "n": 37095,
+                "wrong": 5775
+              },
+              "pair_clear_ledaps": {
+                "false": 0,
+                "missed": 5509,
+                "n": 37380,
+                "wrong": 5509
+              },
+              "pair_clear_qa": {
+                "false": 0,
+                "missed": 5784,
+                "n": 37380,
+                "wrong": 5784
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 0,
+              "missed": 5786,
+              "n": 38353,
+              "wrong": 5786
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 0,
+                "missed": 2832,
+                "n": 18705,
+                "wrong": 2832
+              },
+              {
+                "false": 0,
+                "missed": 2954,
+                "n": 19648,
+                "wrong": 2954
+              }
+            ],
+            "refined": {
+              "false": 0,
+              "missed": 5786,
+              "n": 38353,
+              "wrong": 5786
+            },
+            "refined_changes": 0
+          }
+        }
+      }
+    },
+    "airport": {
+      "primary": {
+        "1986-04-06": {
+          "curve": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 630,
+                "missed": 479,
+                "n": 30182,
+                "wrong": 1109
+              },
+              "pair_buffer_qa": {
+                "false": 473,
+                "missed": 586,
+                "n": 30182,
+                "wrong": 1059
+              },
+              "pair_clear_ledaps": {
+                "false": 647,
+                "missed": 494,
+                "n": 31690,
+                "wrong": 1141
+              },
+              "pair_clear_qa": {
+                "false": 518,
+                "missed": 608,
+                "n": 31690,
+                "wrong": 1126
+              },
+              "triple_buffer_ledaps": {
+                "false": 630,
+                "missed": 479,
+                "n": 30155,
+                "wrong": 1109
+              },
+              "triple_buffer_qa": {
+                "false": 473,
+                "missed": 586,
+                "n": 30155,
+                "wrong": 1059
+              },
+              "triple_buffer_spectral": {
+                "false": 164,
+                "missed": 1071,
+                "n": 30155,
+                "wrong": 1235
+              },
+              "triple_clear_ledaps": {
+                "false": 647,
+                "missed": 494,
+                "n": 31662,
+                "wrong": 1141
+              },
+              "triple_clear_qa": {
+                "false": 518,
+                "missed": 608,
+                "n": 31662,
+                "wrong": 1126
+              },
+              "triple_clear_spectral": {
+                "false": 169,
+                "missed": 1118,
+                "n": 31662,
+                "wrong": 1287
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 535,
+              "missed": 635,
+              "n": 33765,
+              "wrong": 1170
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 400,
+                "missed": 120,
+                "n": 16871,
+                "wrong": 520
+              },
+              {
+                "false": 135,
+                "missed": 515,
+                "n": 16894,
+                "wrong": 650
+              }
+            ],
+            "refined": {
+              "false": 537,
+              "missed": 634,
+              "n": 33765,
+              "wrong": 1171
+            },
+            "refined_changes": 3
+          },
+          "fixed": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 611,
+                "missed": 276,
+                "n": 30182,
+                "wrong": 887
+              },
+              "pair_buffer_qa": {
+                "false": 456,
+                "missed": 385,
+                "n": 30182,
+                "wrong": 841
+              },
+              "pair_clear_ledaps": {
+                "false": 629,
+                "missed": 288,
+                "n": 31690,
+                "wrong": 917
+              },
+              "pair_clear_qa": {
+                "false": 502,
+                "missed": 404,
+                "n": 31690,
+                "wrong": 906
+              },
+              "triple_buffer_ledaps": {
+                "false": 611,
+                "missed": 276,
+                "n": 30155,
+                "wrong": 887
+              },
+              "triple_buffer_qa": {
+                "false": 456,
+                "missed": 385,
+                "n": 30155,
+                "wrong": 841
+              },
+              "triple_buffer_spectral": {
+                "false": 155,
+                "missed": 878,
+                "n": 30155,
+                "wrong": 1033
+              },
+              "triple_clear_ledaps": {
+                "false": 629,
+                "missed": 288,
+                "n": 31662,
+                "wrong": 917
+              },
+              "triple_clear_qa": {
+                "false": 502,
+                "missed": 404,
+                "n": 31662,
+                "wrong": 906
+              },
+              "triple_clear_spectral": {
+                "false": 161,
+                "missed": 922,
+                "n": 31662,
+                "wrong": 1083
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 519,
+              "missed": 432,
+              "n": 33765,
+              "wrong": 951
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 308,
+                "missed": 170,
+                "n": 16871,
+                "wrong": 478
+              },
+              {
+                "false": 211,
+                "missed": 262,
+                "n": 16894,
+                "wrong": 473
+              }
+            ],
+            "refined": {
+              "false": 519,
+              "missed": 432,
+              "n": 33765,
+              "wrong": 951
+            },
+            "refined_changes": 0
+          },
+          "gross": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 4003,
+                "missed": 57,
+                "n": 30182,
+                "wrong": 4060
+              },
+              "pair_buffer_qa": {
+                "false": 3768,
+                "missed": 86,
+                "n": 30182,
+                "wrong": 3854
+              },
+              "pair_clear_ledaps": {
+                "false": 4127,
+                "missed": 62,
+                "n": 31690,
+                "wrong": 4189
+              },
+              "pair_clear_qa": {
+                "false": 3916,
+                "missed": 94,
+                "n": 31690,
+                "wrong": 4010
+              },
+              "triple_buffer_ledaps": {
+                "false": 4003,
+                "missed": 57,
+                "n": 30155,
+                "wrong": 4060
+              },
+              "triple_buffer_qa": {
+                "false": 3768,
+                "missed": 86,
+                "n": 30155,
+                "wrong": 3854
+              },
+              "triple_buffer_spectral": {
+                "false": 3122,
+                "missed": 234,
+                "n": 30155,
+                "wrong": 3356
+              },
+              "triple_clear_ledaps": {
+                "false": 4127,
+                "missed": 62,
+                "n": 31662,
+                "wrong": 4189
+              },
+              "triple_clear_qa": {
+                "false": 3916,
+                "missed": 94,
+                "n": 31662,
+                "wrong": 4010
+              },
+              "triple_clear_spectral": {
+                "false": 3221,
+                "missed": 258,
+                "n": 31662,
+                "wrong": 3479
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 4109,
+              "missed": 112,
+              "n": 33765,
+              "wrong": 4221
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 2518,
+                "missed": 33,
+                "n": 16871,
+                "wrong": 2551
+              },
+              {
+                "false": 1591,
+                "missed": 79,
+                "n": 16894,
+                "wrong": 1670
+              }
+            ],
+            "refined": {
+              "false": 4109,
+              "missed": 112,
+              "n": 33765,
+              "wrong": 4221
+            },
+            "refined_changes": 0
+          },
+          "linear": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 2620,
+                "missed": 68,
+                "n": 30182,
+                "wrong": 2688
+              },
+              "pair_buffer_qa": {
+                "false": 2382,
+                "missed": 94,
+                "n": 30182,
+                "wrong": 2476
+              },
+              "pair_clear_ledaps": {
+                "false": 2679,
+                "missed": 73,
+                "n": 31690,
+                "wrong": 2752
+              },
+              "pair_clear_qa": {
+                "false": 2465,
+                "missed": 102,
+                "n": 31690,
+                "wrong": 2567
+              },
+              "triple_buffer_ledaps": {
+                "false": 2620,
+                "missed": 68,
+                "n": 30155,
+                "wrong": 2688
+              },
+              "triple_buffer_qa": {
+                "false": 2382,
+                "missed": 94,
+                "n": 30155,
+                "wrong": 2476
+              },
+              "triple_buffer_spectral": {
+                "false": 1755,
+                "missed": 261,
+                "n": 30155,
+                "wrong": 2016
+              },
+              "triple_clear_ledaps": {
+                "false": 2679,
+                "missed": 73,
+                "n": 31662,
+                "wrong": 2752
+              },
+              "triple_clear_qa": {
+                "false": 2465,
+                "missed": 102,
+                "n": 31662,
+                "wrong": 2567
+              },
+              "triple_clear_spectral": {
+                "false": 1789,
+                "missed": 285,
+                "n": 31662,
+                "wrong": 2074
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 2567,
+              "missed": 120,
+              "n": 33765,
+              "wrong": 2687
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 1590,
+                "missed": 37,
+                "n": 16871,
+                "wrong": 1627
+              },
+              {
+                "false": 977,
+                "missed": 83,
+                "n": 16894,
+                "wrong": 1060
+              }
+            ],
+            "refined": {
+              "false": 2567,
+              "missed": 120,
+              "n": 33765,
+              "wrong": 2687
+            },
+            "refined_changes": 0
+          },
+          "linear_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 874,
+                "missed": 192,
+                "n": 30182,
+                "wrong": 1066
+              },
+              "pair_buffer_qa": {
+                "false": 690,
+                "missed": 272,
+                "n": 30182,
+                "wrong": 962
+              },
+              "pair_clear_ledaps": {
+                "false": 895,
+                "missed": 202,
+                "n": 31690,
+                "wrong": 1097
+              },
+              "pair_clear_qa": {
+                "false": 739,
+                "missed": 289,
+                "n": 31690,
+                "wrong": 1028
+              },
+              "triple_buffer_ledaps": {
+                "false": 874,
+                "missed": 192,
+                "n": 30155,
+                "wrong": 1066
+              },
+              "triple_buffer_qa": {
+                "false": 690,
+                "missed": 272,
+                "n": 30155,
+                "wrong": 962
+              },
+              "triple_buffer_spectral": {
+                "false": 281,
+                "missed": 657,
+                "n": 30155,
+                "wrong": 938
+              },
+              "triple_clear_ledaps": {
+                "false": 895,
+                "missed": 202,
+                "n": 31662,
+                "wrong": 1097
+              },
+              "triple_clear_qa": {
+                "false": 739,
+                "missed": 289,
+                "n": 31662,
+                "wrong": 1028
+              },
+              "triple_clear_spectral": {
+                "false": 288,
+                "missed": 697,
+                "n": 31662,
+                "wrong": 985
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 765,
+              "missed": 313,
+              "n": 33765,
+              "wrong": 1078
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 540,
+                "missed": 83,
+                "n": 16871,
+                "wrong": 623
+              },
+              {
+                "false": 225,
+                "missed": 230,
+                "n": 16894,
+                "wrong": 455
+              }
+            ],
+            "refined": {
+              "false": 766,
+              "missed": 312,
+              "n": 33765,
+              "wrong": 1078
+            },
+            "refined_changes": 2
+          },
+          "opening": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 3150,
+                "missed": 60,
+                "n": 30182,
+                "wrong": 3210
+              },
+              "pair_buffer_qa": {
+                "false": 2914,
+                "missed": 88,
+                "n": 30182,
+                "wrong": 3002
+              },
+              "pair_clear_ledaps": {
+                "false": 3226,
+                "missed": 65,
+                "n": 31690,
+                "wrong": 3291
+              },
+              "pair_clear_qa": {
+                "false": 3014,
+                "missed": 96,
+                "n": 31690,
+                "wrong": 3110
+              },
+              "triple_buffer_ledaps": {
+                "false": 3150,
+                "missed": 60,
+                "n": 30155,
+                "wrong": 3210
+              },
+              "triple_buffer_qa": {
+                "false": 2914,
+                "missed": 88,
+                "n": 30155,
+                "wrong": 3002
+              },
+              "triple_buffer_spectral": {
+                "false": 2277,
+                "missed": 245,
+                "n": 30155,
+                "wrong": 2522
+              },
+              "triple_clear_ledaps": {
+                "false": 3226,
+                "missed": 65,
+                "n": 31662,
+                "wrong": 3291
+              },
+              "triple_clear_qa": {
+                "false": 3014,
+                "missed": 96,
+                "n": 31662,
+                "wrong": 3110
+              },
+              "triple_clear_spectral": {
+                "false": 2328,
+                "missed": 269,
+                "n": 31662,
+                "wrong": 2597
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 3144,
+              "missed": 114,
+              "n": 33765,
+              "wrong": 3258
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 1927,
+                "missed": 34,
+                "n": 16871,
+                "wrong": 1961
+              },
+              {
+                "false": 1217,
+                "missed": 80,
+                "n": 16894,
+                "wrong": 1297
+              }
+            ],
+            "refined": {
+              "false": 3144,
+              "missed": 114,
+              "n": 33765,
+              "wrong": 3258
+            },
+            "refined_changes": 0
+          },
+          "opening_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1825,
+                "missed": 82,
+                "n": 30182,
+                "wrong": 1907
+              },
+              "pair_buffer_qa": {
+                "false": 1599,
+                "missed": 120,
+                "n": 30182,
+                "wrong": 1719
+              },
+              "pair_clear_ledaps": {
+                "false": 1871,
+                "missed": 87,
+                "n": 31690,
+                "wrong": 1958
+              },
+              "pair_clear_qa": {
+                "false": 1671,
+                "missed": 130,
+                "n": 31690,
+                "wrong": 1801
+              },
+              "triple_buffer_ledaps": {
+                "false": 1825,
+                "missed": 82,
+                "n": 30155,
+                "wrong": 1907
+              },
+              "triple_buffer_qa": {
+                "false": 1599,
+                "missed": 120,
+                "n": 30155,
+                "wrong": 1719
+              },
+              "triple_buffer_spectral": {
+                "false": 1008,
+                "missed": 323,
+                "n": 30155,
+                "wrong": 1331
+              },
+              "triple_clear_ledaps": {
+                "false": 1871,
+                "missed": 87,
+                "n": 31662,
+                "wrong": 1958
+              },
+              "triple_clear_qa": {
+                "false": 1671,
+                "missed": 130,
+                "n": 31662,
+                "wrong": 1801
+              },
+              "triple_clear_spectral": {
+                "false": 1031,
+                "missed": 349,
+                "n": 31662,
+                "wrong": 1380
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1728,
+              "missed": 150,
+              "n": 33765,
+              "wrong": 1878
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 1164,
+                "missed": 39,
+                "n": 16871,
+                "wrong": 1203
+              },
+              {
+                "false": 564,
+                "missed": 111,
+                "n": 16894,
+                "wrong": 675
+              }
+            ],
+            "refined": {
+              "false": 1728,
+              "missed": 150,
+              "n": 33765,
+              "wrong": 1878
+            },
+            "refined_changes": 0
+          },
+          "power": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 3005,
+                "missed": 62,
+                "n": 30182,
+                "wrong": 3067
+              },
+              "pair_buffer_qa": {
+                "false": 2775,
+                "missed": 96,
+                "n": 30182,
+                "wrong": 2871
+              },
+              "pair_clear_ledaps": {
+                "false": 3086,
+                "missed": 67,
+                "n": 31690,
+                "wrong": 3153
+              },
+              "pair_clear_qa": {
+                "false": 2880,
+                "missed": 104,
+                "n": 31690,
+                "wrong": 2984
+              },
+              "triple_buffer_ledaps": {
+                "false": 3005,
+                "missed": 62,
+                "n": 30155,
+                "wrong": 3067
+              },
+              "triple_buffer_qa": {
+                "false": 2775,
+                "missed": 96,
+                "n": 30155,
+                "wrong": 2871
+              },
+              "triple_buffer_spectral": {
+                "false": 2142,
+                "missed": 257,
+                "n": 30155,
+                "wrong": 2399
+              },
+              "triple_clear_ledaps": {
+                "false": 3086,
+                "missed": 67,
+                "n": 31662,
+                "wrong": 3153
+              },
+              "triple_clear_qa": {
+                "false": 2880,
+                "missed": 104,
+                "n": 31662,
+                "wrong": 2984
+              },
+              "triple_clear_spectral": {
+                "false": 2198,
+                "missed": 281,
+                "n": 31662,
+                "wrong": 2479
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 3010,
+              "missed": 122,
+              "n": 33765,
+              "wrong": 3132
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 2100,
+                "missed": 33,
+                "n": 16871,
+                "wrong": 2133
+              },
+              {
+                "false": 910,
+                "missed": 89,
+                "n": 16894,
+                "wrong": 999
+              }
+            ],
+            "refined": {
+              "false": 3010,
+              "missed": 122,
+              "n": 33765,
+              "wrong": 3132
+            },
+            "refined_changes": 0
+          },
+          "previous": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 4560,
+                "missed": 55,
+                "n": 30182,
+                "wrong": 4615
+              },
+              "pair_buffer_qa": {
+                "false": 4322,
+                "missed": 81,
+                "n": 30182,
+                "wrong": 4403
+              },
+              "pair_clear_ledaps": {
+                "false": 4715,
+                "missed": 60,
+                "n": 31690,
+                "wrong": 4775
+              },
+              "pair_clear_qa": {
+                "false": 4501,
+                "missed": 89,
+                "n": 31690,
+                "wrong": 4590
+              },
+              "triple_buffer_ledaps": {
+                "false": 4560,
+                "missed": 55,
+                "n": 30155,
+                "wrong": 4615
+              },
+              "triple_buffer_qa": {
+                "false": 4322,
+                "missed": 81,
+                "n": 30155,
+                "wrong": 4403
+              },
+              "triple_buffer_spectral": {
+                "false": 3674,
+                "missed": 227,
+                "n": 30155,
+                "wrong": 3901
+              },
+              "triple_clear_ledaps": {
+                "false": 4715,
+                "missed": 60,
+                "n": 31662,
+                "wrong": 4775
+              },
+              "triple_clear_qa": {
+                "false": 4501,
+                "missed": 89,
+                "n": 31662,
+                "wrong": 4590
+              },
+              "triple_clear_spectral": {
+                "false": 3804,
+                "missed": 251,
+                "n": 31662,
+                "wrong": 4055
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 4730,
+              "missed": 107,
+              "n": 33765,
+              "wrong": 4837
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 2790,
+                "missed": 32,
+                "n": 16871,
+                "wrong": 2822
+              },
+              {
+                "false": 1940,
+                "missed": 75,
+                "n": 16894,
+                "wrong": 2015
+              }
+            ],
+            "refined": {
+              "false": 4730,
+              "missed": 107,
+              "n": 33765,
+              "wrong": 4837
+            },
+            "refined_changes": 0
+          },
+          "spill": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1618,
+                "missed": 87,
+                "n": 30182,
+                "wrong": 1705
+              },
+              "pair_buffer_qa": {
+                "false": 1395,
+                "missed": 128,
+                "n": 30182,
+                "wrong": 1523
+              },
+              "pair_clear_ledaps": {
+                "false": 1660,
+                "missed": 92,
+                "n": 31690,
+                "wrong": 1752
+              },
+              "pair_clear_qa": {
+                "false": 1463,
+                "missed": 138,
+                "n": 31690,
+                "wrong": 1601
+              },
+              "triple_buffer_ledaps": {
+                "false": 1618,
+                "missed": 87,
+                "n": 30155,
+                "wrong": 1705
+              },
+              "triple_buffer_qa": {
+                "false": 1395,
+                "missed": 128,
+                "n": 30155,
+                "wrong": 1523
+              },
+              "triple_buffer_spectral": {
+                "false": 816,
+                "missed": 343,
+                "n": 30155,
+                "wrong": 1159
+              },
+              "triple_clear_ledaps": {
+                "false": 1660,
+                "missed": 92,
+                "n": 31662,
+                "wrong": 1752
+              },
+              "triple_clear_qa": {
+                "false": 1463,
+                "missed": 138,
+                "n": 31662,
+                "wrong": 1601
+              },
+              "triple_clear_spectral": {
+                "false": 835,
+                "missed": 369,
+                "n": 31662,
+                "wrong": 1204
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1512,
+              "missed": 158,
+              "n": 33765,
+              "wrong": 1670
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 1002,
+                "missed": 41,
+                "n": 16871,
+                "wrong": 1043
+              },
+              {
+                "false": 510,
+                "missed": 117,
+                "n": 16894,
+                "wrong": 627
+              }
+            ],
+            "refined": {
+              "false": 1512,
+              "missed": 158,
+              "n": 33765,
+              "wrong": 1670
+            },
+            "refined_changes": 0
+          },
+          "spill_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 51,
+                "missed": 9026,
+                "n": 30182,
+                "wrong": 9077
+              },
+              "pair_buffer_qa": {
+                "false": 29,
+                "missed": 9268,
+                "n": 30182,
+                "wrong": 9297
+              },
+              "pair_clear_ledaps": {
+                "false": 52,
+                "missed": 9306,
+                "n": 31690,
+                "wrong": 9358
+              },
+              "pair_clear_qa": {
+                "false": 47,
+                "missed": 9544,
+                "n": 31690,
+                "wrong": 9591
+              },
+              "triple_buffer_ledaps": {
+                "false": 51,
+                "missed": 9009,
+                "n": 30155,
+                "wrong": 9060
+              },
+              "triple_buffer_qa": {
+                "false": 29,
+                "missed": 9251,
+                "n": 30155,
+                "wrong": 9280
+              },
+              "triple_buffer_spectral": {
+                "false": 3,
+                "missed": 10019,
+                "n": 30155,
+                "wrong": 10022
+              },
+              "triple_clear_ledaps": {
+                "false": 52,
+                "missed": 9288,
+                "n": 31662,
+                "wrong": 9340
+              },
+              "triple_clear_qa": {
+                "false": 47,
+                "missed": 9526,
+                "n": 31662,
+                "wrong": 9573
+              },
+              "triple_clear_spectral": {
+                "false": 3,
+                "missed": 10341,
+                "n": 31662,
+                "wrong": 10344
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 51,
+              "missed": 9913,
+              "n": 33765,
+              "wrong": 9964
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 28,
+                "missed": 4356,
+                "n": 16871,
+                "wrong": 4384
+              },
+              {
+                "false": 23,
+                "missed": 5557,
+                "n": 16894,
+                "wrong": 5580
+              }
+            ],
+            "refined": {
+              "false": 51,
+              "missed": 9913,
+              "n": 33765,
+              "wrong": 9964
+            },
+            "refined_changes": 0
+          }
+        },
+        "1986-04-22": {
+          "curve": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1210,
+                "missed": 214,
+                "n": 37095,
+                "wrong": 1424
+              },
+              "pair_buffer_qa": {
+                "false": 1017,
+                "missed": 294,
+                "n": 37095,
+                "wrong": 1311
+              },
+              "pair_clear_ledaps": {
+                "false": 1211,
+                "missed": 216,
+                "n": 37380,
+                "wrong": 1427
+              },
+              "pair_clear_qa": {
+                "false": 1017,
+                "missed": 297,
+                "n": 37380,
+                "wrong": 1314
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1017,
+              "missed": 299,
+              "n": 38353,
+              "wrong": 1316
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 340,
+                "missed": 102,
+                "n": 18705,
+                "wrong": 442
+              },
+              {
+                "false": 677,
+                "missed": 197,
+                "n": 19648,
+                "wrong": 874
+              }
+            ],
+            "refined": {
+              "false": 1017,
+              "missed": 299,
+              "n": 38353,
+              "wrong": 1316
+            },
+            "refined_changes": 0
+          },
+          "fixed": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 837,
+                "missed": 540,
+                "n": 37095,
+                "wrong": 1377
+              },
+              "pair_buffer_qa": {
+                "false": 684,
+                "missed": 660,
+                "n": 37095,
+                "wrong": 1344
+              },
+              "pair_clear_ledaps": {
+                "false": 838,
+                "missed": 542,
+                "n": 37380,
+                "wrong": 1380
+              },
+              "pair_clear_qa": {
+                "false": 684,
+                "missed": 663,
+                "n": 37380,
+                "wrong": 1347
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 684,
+              "missed": 665,
+              "n": 38353,
+              "wrong": 1349
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 213,
+                "missed": 293,
+                "n": 18705,
+                "wrong": 506
+              },
+              {
+                "false": 471,
+                "missed": 372,
+                "n": 19648,
+                "wrong": 843
+              }
+            ],
+            "refined": {
+              "false": 684,
+              "missed": 665,
+              "n": 38353,
+              "wrong": 1349
+            },
+            "refined_changes": 0
+          },
+          "gross": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 876,
+                "missed": 596,
+                "n": 37095,
+                "wrong": 1472
+              },
+              "pair_buffer_qa": {
+                "false": 724,
+                "missed": 717,
+                "n": 37095,
+                "wrong": 1441
+              },
+              "pair_clear_ledaps": {
+                "false": 877,
+                "missed": 599,
+                "n": 37380,
+                "wrong": 1476
+              },
+              "pair_clear_qa": {
+                "false": 724,
+                "missed": 721,
+                "n": 37380,
+                "wrong": 1445
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 724,
+              "missed": 723,
+              "n": 38353,
+              "wrong": 1447
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 172,
+                "missed": 457,
+                "n": 18705,
+                "wrong": 629
+              },
+              {
+                "false": 552,
+                "missed": 266,
+                "n": 19648,
+                "wrong": 818
+              }
+            ],
+            "refined": {
+              "false": 724,
+              "missed": 723,
+              "n": 38353,
+              "wrong": 1447
+            },
+            "refined_changes": 0
+          },
+          "linear": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1332,
+                "missed": 169,
+                "n": 37095,
+                "wrong": 1501
+              },
+              "pair_buffer_qa": {
+                "false": 1125,
+                "missed": 235,
+                "n": 37095,
+                "wrong": 1360
+              },
+              "pair_clear_ledaps": {
+                "false": 1333,
+                "missed": 171,
+                "n": 37380,
+                "wrong": 1504
+              },
+              "pair_clear_qa": {
+                "false": 1125,
+                "missed": 238,
+                "n": 37380,
+                "wrong": 1363
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1125,
+              "missed": 240,
+              "n": 38353,
+              "wrong": 1365
+            },
+            "dynamic_fit_failures": 2,
+            "folds": [
+              {
+                "false": 378,
+                "missed": 83,
+                "n": 18705,
+                "wrong": 461
+              },
+              {
+                "false": 747,
+                "missed": 157,
+                "n": 19648,
+                "wrong": 904
+              }
+            ],
+            "refined": {
+              "false": 1125,
+              "missed": 240,
+              "n": 38353,
+              "wrong": 1365
+            },
+            "refined_changes": 0
+          },
+          "linear_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 813,
+                "missed": 575,
+                "n": 37095,
+                "wrong": 1388
+              },
+              "pair_buffer_qa": {
+                "false": 663,
+                "missed": 698,
+                "n": 37095,
+                "wrong": 1361
+              },
+              "pair_clear_ledaps": {
+                "false": 814,
+                "missed": 578,
+                "n": 37380,
+                "wrong": 1392
+              },
+              "pair_clear_qa": {
+                "false": 663,
+                "missed": 702,
+                "n": 37380,
+                "wrong": 1365
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 663,
+              "missed": 704,
+              "n": 38353,
+              "wrong": 1367
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 199,
+                "missed": 328,
+                "n": 18705,
+                "wrong": 527
+              },
+              {
+                "false": 464,
+                "missed": 376,
+                "n": 19648,
+                "wrong": 840
+              }
+            ],
+            "refined": {
+              "false": 666,
+              "missed": 701,
+              "n": 38353,
+              "wrong": 1367
+            },
+            "refined_changes": 6
+          },
+          "opening": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1332,
+                "missed": 169,
+                "n": 37095,
+                "wrong": 1501
+              },
+              "pair_buffer_qa": {
+                "false": 1125,
+                "missed": 235,
+                "n": 37095,
+                "wrong": 1360
+              },
+              "pair_clear_ledaps": {
+                "false": 1333,
+                "missed": 171,
+                "n": 37380,
+                "wrong": 1504
+              },
+              "pair_clear_qa": {
+                "false": 1125,
+                "missed": 238,
+                "n": 37380,
+                "wrong": 1363
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1125,
+              "missed": 240,
+              "n": 38353,
+              "wrong": 1365
+            },
+            "dynamic_fit_failures": 2,
+            "folds": [
+              {
+                "false": 378,
+                "missed": 83,
+                "n": 18705,
+                "wrong": 461
+              },
+              {
+                "false": 747,
+                "missed": 157,
+                "n": 19648,
+                "wrong": 904
+              }
+            ],
+            "refined": {
+              "false": 1125,
+              "missed": 240,
+              "n": 38353,
+              "wrong": 1365
+            },
+            "refined_changes": 0
+          },
+          "opening_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 725,
+                "missed": 722,
+                "n": 37095,
+                "wrong": 1447
+              },
+              "pair_buffer_qa": {
+                "false": 598,
+                "missed": 868,
+                "n": 37095,
+                "wrong": 1466
+              },
+              "pair_clear_ledaps": {
+                "false": 726,
+                "missed": 725,
+                "n": 37380,
+                "wrong": 1451
+              },
+              "pair_clear_qa": {
+                "false": 598,
+                "missed": 872,
+                "n": 37380,
+                "wrong": 1470
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 598,
+              "missed": 874,
+              "n": 38353,
+              "wrong": 1472
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 170,
+                "missed": 461,
+                "n": 18705,
+                "wrong": 631
+              },
+              {
+                "false": 428,
+                "missed": 413,
+                "n": 19648,
+                "wrong": 841
+              }
+            ],
+            "refined": {
+              "false": 599,
+              "missed": 872,
+              "n": 38353,
+              "wrong": 1471
+            },
+            "refined_changes": 3
+          },
+          "power": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 684,
+                "missed": 835,
+                "n": 37095,
+                "wrong": 1519
+              },
+              "pair_buffer_qa": {
+                "false": 565,
+                "missed": 989,
+                "n": 37095,
+                "wrong": 1554
+              },
+              "pair_clear_ledaps": {
+                "false": 685,
+                "missed": 838,
+                "n": 37380,
+                "wrong": 1523
+              },
+              "pair_clear_qa": {
+                "false": 565,
+                "missed": 993,
+                "n": 37380,
+                "wrong": 1558
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 565,
+              "missed": 995,
+              "n": 38353,
+              "wrong": 1560
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 164,
+                "missed": 518,
+                "n": 18705,
+                "wrong": 682
+              },
+              {
+                "false": 401,
+                "missed": 477,
+                "n": 19648,
+                "wrong": 878
+              }
+            ],
+            "refined": {
+              "false": 567,
+              "missed": 992,
+              "n": 38353,
+              "wrong": 1559
+            },
+            "refined_changes": 5
+          },
+          "previous": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 741,
+                "missed": 883,
+                "n": 37095,
+                "wrong": 1624
+              },
+              "pair_buffer_qa": {
+                "false": 614,
+                "missed": 1029,
+                "n": 37095,
+                "wrong": 1643
+              },
+              "pair_clear_ledaps": {
+                "false": 741,
+                "missed": 887,
+                "n": 37380,
+                "wrong": 1628
+              },
+              "pair_clear_qa": {
+                "false": 614,
+                "missed": 1035,
+                "n": 37380,
+                "wrong": 1649
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 614,
+              "missed": 1037,
+              "n": 38353,
+              "wrong": 1651
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 153,
+                "missed": 657,
+                "n": 18705,
+                "wrong": 810
+              },
+              {
+                "false": 461,
+                "missed": 380,
+                "n": 19648,
+                "wrong": 841
+              }
+            ],
+            "refined": {
+              "false": 614,
+              "missed": 1037,
+              "n": 38353,
+              "wrong": 1651
+            },
+            "refined_changes": 0
+          },
+          "spill": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 1332,
+                "missed": 169,
+                "n": 37095,
+                "wrong": 1501
+              },
+              "pair_buffer_qa": {
+                "false": 1125,
+                "missed": 235,
+                "n": 37095,
+                "wrong": 1360
+              },
+              "pair_clear_ledaps": {
+                "false": 1333,
+                "missed": 171,
+                "n": 37380,
+                "wrong": 1504
+              },
+              "pair_clear_qa": {
+                "false": 1125,
+                "missed": 238,
+                "n": 37380,
+                "wrong": 1363
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 1125,
+              "missed": 240,
+              "n": 38353,
+              "wrong": 1365
+            },
+            "dynamic_fit_failures": 2,
+            "folds": [
+              {
+                "false": 378,
+                "missed": 83,
+                "n": 18705,
+                "wrong": 461
+              },
+              {
+                "false": 747,
+                "missed": 157,
+                "n": 19648,
+                "wrong": 904
+              }
+            ],
+            "refined": {
+              "false": 1125,
+              "missed": 240,
+              "n": 38353,
+              "wrong": 1365
+            },
+            "refined_changes": 0
+          },
+          "spill_large": {
+            "alternate": {
+              "pair_buffer_ledaps": {
+                "false": 0,
+                "missed": 5502,
+                "n": 37095,
+                "wrong": 5502
+              },
+              "pair_buffer_qa": {
+                "false": 0,
+                "missed": 5775,
+                "n": 37095,
+                "wrong": 5775
+              },
+              "pair_clear_ledaps": {
+                "false": 0,
+                "missed": 5509,
+                "n": 37380,
+                "wrong": 5509
+              },
+              "pair_clear_qa": {
+                "false": 0,
+                "missed": 5784,
+                "n": 37380,
+                "wrong": 5784
+              }
+            },
+            "better_than_static": false,
+            "direct": {
+              "false": 0,
+              "missed": 5786,
+              "n": 38353,
+              "wrong": 5786
+            },
+            "dynamic_fit_failures": 0,
+            "folds": [
+              {
+                "false": 0,
+                "missed": 2832,
+                "n": 18705,
+                "wrong": 2832
+              },
+              {
+                "false": 0,
+                "missed": 2954,
+                "n": 19648,
+                "wrong": 2954
+              }
+            ],
+            "refined": {
+              "false": 0,
+              "missed": 5786,
+              "n": 38353,
+              "wrong": 5786
+            },
+            "refined_changes": 0
+          }
+        }
+      }
+    }
+  }
+}

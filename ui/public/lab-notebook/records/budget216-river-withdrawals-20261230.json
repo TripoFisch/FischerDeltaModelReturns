@@ -1,0 +1,69 @@
+{
+  "id": "budget216-river-withdrawals-20261230",
+  "title": "How much of the Colusa deficit could actual 2026 diversions explain?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "The public intake table did not identify an overlapping month. No amount of the Colusa deficit can yet be assigned from these records.",
+  "question": "Do independent published monthly Sacramento diversion volumes coincide with the gap between Bend and Colusa?",
+  "method": [
+    "Locate agency 2026 monthly diversion tables and station definitions before selecting terms. Accept only withdrawals with identified river source between Bend Bridge and Colusa."
+  ],
+  "measured": [
+    "Report monthly volumes, common sampled hours, equivalent monthly rates, signed gaps and the residual with and without the authorized components. Repeat at 5% gauge stress and by travel scenario."
+  ],
+  "limitations": [
+    "A monthly total cannot establish hourly water use, net basin depletion, the full reach return or availability at forecast issue.",
+    "The review used the retrieved text. A later official file or clearer table rendering might resolve absent column labels or supply additional months."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:56 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:01 UTC. Keep actual withdrawals unknown. Seek revised monthly or timestamped measured intake records before attempting allocation."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_river_withdrawals_20261230/protocol.md"
+    },
+    {
+      "label": "Month and station overlap",
+      "path": "tools/validation/budget216_river_withdrawals_20261230/timely.py"
+    },
+    {
+      "label": "Civil time and source controls",
+      "path": "tools/validation/budget216_river_withdrawals_20261230/check_coverage.py"
+    },
+    {
+      "label": "Manual agency inventory",
+      "path": "tools/validation/budget216_river_withdrawals_20261230/documents.json"
+    },
+    {
+      "label": "Matched measurement coverage",
+      "path": "tools/validation/budget216_river_withdrawals_20261230/overlap.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_river_withdrawals_20261230/README.md"
+    }
+  ],
+  "physics": "The Red Bluff intake could remove water within the reach. Downstream distribution accounting could count the same water twice.",
+  "prediction": "No trial was scored. The evidence rule needs at least two months with both measured flow and an identified diversion.",
+  "decision": "Keep actual withdrawals unknown. Seek revised monthly or timestamped measured intake records before attempting allocation.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "September had 672 of 720 paired hours, October 696 of 744 and November 605 of 721.",
+    "No eligible diversion amount was identified for those three months in the reviewed preliminary table."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

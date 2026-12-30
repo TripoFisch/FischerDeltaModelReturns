@@ -1,0 +1,66 @@
+{
+  "id": "budget216-balances-20261230",
+  "title": "Where do measured river inflows fail to add up?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Four river sections delivered persistently less flow than their measured upstream inputs. The whole lower San Joaquin showed an excess at Vernalis.",
+  "question": "Which freshwater reaches have a persistent signed gap after accounting for the time water spends between gauges?",
+  "method": [
+    "Measure outlet volume minus summed incoming volume on paired hourly intervals. Account for storage under three conservative transit scenarios and a one-hour timing perturbation."
+  ],
+  "measured": [
+    "Compute coverage, signed mean and volume, flow error, uncertainty sensitivity, consistency by week and comparison with denser measured time steps."
+  ],
+  "limitations": [
+    "Future measured inflows make this a retrospective attribution check only. The unexplained term includes consumption, storm supply, stage change, omitted tributaries, diversions and measurement error.",
+    "Monitored branches omit ungauged transfers. The one metre per second delay is a sensitivity assumption. The outer measurement envelopes do not specify actual uncertainty."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:53 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:59 UTC. Investigate verified withdrawals, travel times and presence of compensating flows. Do not book the gap as lost water."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_balances_20261230/protocol.md"
+    },
+    {
+      "label": "Signed transit and inventory equations",
+      "path": "tools/validation/budget216_balances_20261230/ledger_cases.py"
+    },
+    {
+      "label": "Synthetic flow, gap, position and storage checks",
+      "path": "tools/validation/budget216_balances_20261230/check_ledgers.py"
+    },
+    {
+      "label": "Matched budgets, stress tests and measured clock controls",
+      "path": "tools/validation/budget216_balances_20261230/budgets.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_balances_20261230/README.md"
+    }
+  ],
+  "physics": "The deficit below Bend averaged about 47 m³/s with a fixed travel delay. At Stevinson the smaller deficit survived the 10% stress test on all seven starts. Independent withdrawal, storage and return observations are needed.",
+  "prediction": "The comparison uses actual future inflows and cannot be scored as a forecast.",
+  "decision": "Investigate verified withdrawals, travel times and presence of compensating flows. Do not book the gap as lost water.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "At one metre per second the supported starts averaged deficits of 46.96 m³/s to Colusa, 10.45 to Marysville, 2.77 to Ripon and 2.45 to Stevinson.",
+    "All four retained the same deficit direction in at least six of seven periods under every timing variant and opposing 5% gauge errors. The whole San Joaquin had a surplus on five of seven under that test.",
+    "Across matched intervals with independently calculable queue inventories the largest relative water discrepancy was below 7 × 10⁻¹⁵. Quarter-hour integration changed the mean simultaneous balance on these four reaches by under 0.03 m³/s."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

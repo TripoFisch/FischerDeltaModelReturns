@@ -1,0 +1,792 @@
+{
+  "additional": {
+    "all": {
+      "n": 18031,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.9793103348399529,
+        "damped": 0.7887623125826698,
+        "hold4": 1.0775716715329726,
+        "local4": 1.1252116937101684,
+        "original0": 0.7693907811922196,
+        "pulse0": 0.7936634759531751,
+        "swing0": 0.7930594340907214,
+        "change0": 0.8129925936157418,
+        "original4": 0.7924394737370332,
+        "pulse4": 0.8116480631502538,
+        "swing4": 0.8062214607540612,
+        "change4": 0.8308578436991617,
+        "hold": 0.9831816678090821
+      }
+    },
+    "hour_one": {
+      "n": 55,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.8819762023809988,
+        "damped": 0.05908322723405184,
+        "hold4": 0.3038104614410527,
+        "local4": 0.2757437617918666,
+        "original0": 0.06818113981930361,
+        "pulse0": 0.06867417672536809,
+        "swing0": 0.0685552907997426,
+        "change0": 0.06818113981930361,
+        "original4": 0.2954228311143747,
+        "pulse4": 0.2960432220489245,
+        "swing4": 0.2964993200985128,
+        "change4": 0.2954228311143747,
+        "hold": 0.0520097202786694
+      }
+    },
+    "day_one": {
+      "n": 1152,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.9246685116232352,
+        "damped": 0.3823566936554492,
+        "hold4": 0.44315249099454146,
+        "local4": 0.4494218542057325,
+        "original0": 0.32056726028453914,
+        "pulse0": 0.3253721344587838,
+        "swing0": 0.3250312681511928,
+        "change0": 0.32256074394141393,
+        "original4": 0.37737442048958636,
+        "pulse4": 0.3812565199457807,
+        "swing4": 0.38287918135489096,
+        "change4": 0.3788061967369182,
+        "hold": 0.4064482176738376
+      }
+    },
+    "days_2_7": {
+      "n": 7847,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.8428407606395302,
+        "damped": 0.58145046397354,
+        "hold4": 0.8554470516373681,
+        "local4": 0.8668814632361773,
+        "original0": 0.5781541266503398,
+        "pulse0": 0.6128681435155611,
+        "swing0": 0.6108643892544373,
+        "change0": 0.622877675133241,
+        "original4": 0.6335074492441706,
+        "pulse4": 0.6533870468527392,
+        "swing4": 0.6669435350254492,
+        "change4": 0.6750011539961597,
+        "hold": 0.7934068860730309
+      }
+    },
+    "days_8_14": {
+      "n": 9032,
+      "pairs": 40,
+      "mean": {
+        "channel": 1.0127525534166713,
+        "damped": 0.9358082219286346,
+        "hold4": 1.2505916479146897,
+        "local4": 1.3200132862732465,
+        "original0": 0.9118684026835212,
+        "pulse0": 0.9353521576621521,
+        "swing0": 0.93454826934504,
+        "change0": 0.9625228519318396,
+        "original4": 0.9180812148574787,
+        "pulse4": 0.9390629815621085,
+        "swing4": 0.923014441813163,
+        "change4": 0.96242345558829,
+        "hold": 1.1297220827297234
+      }
+    },
+    "changes": {
+      "n": 16612,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.374014829062732,
+        "damped": 0.3597922041459289,
+        "hold4": 0.36209010578582157,
+        "local4": 0.37401482906273203,
+        "original0": 0.3556217453285047,
+        "pulse0": 0.365647029607194,
+        "swing0": 0.3628043376774111,
+        "change0": 0.3698536811464441,
+        "original4": 0.35500168017169415,
+        "pulse4": 0.36485458089140604,
+        "swing4": 0.3617259073823055,
+        "change4": 0.3697346195352508,
+        "hold": 0.36209010578582157
+      }
+    },
+    "tests": {
+      "pulse0": {
+        "full": {
+          "mean": -0.1856468588867778,
+          "dates": 4,
+          "stations": 9,
+          "date_omission": -0.04953998103709678,
+          "site_omission": -0.12342951414074788
+        },
+        "week": {
+          "mean": -0.07740039575451918,
+          "dates": 2,
+          "stations": 8,
+          "date_omission": -0.011466171967010497,
+          "site_omission": -0.06061082262144357
+        },
+        "changes": {
+          "mean": 0.003556923821372404,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": 0.010207692165523086,
+          "site_omission": 0.00926394560049465
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": false,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": false,
+          "fixed": false,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "swing0": {
+        "full": {
+          "mean": -0.18625090074923145,
+          "dates": 4,
+          "stations": 8,
+          "date_omission": -0.04814136787006351,
+          "site_omission": -0.12504696410968363
+        },
+        "week": {
+          "mean": -0.07820428407163127,
+          "dates": 2,
+          "stations": 7,
+          "date_omission": -0.0108147474278667,
+          "site_omission": -0.06129109283352352
+        },
+        "changes": {
+          "mean": 0.000714231891589534,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.007845232537431412,
+          "site_omission": 0.006017041877416862
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": false,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": false,
+          "fixed": false,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "change0": {
+        "full": {
+          "mean": -0.16631774122421106,
+          "dates": 4,
+          "stations": 8,
+          "date_omission": -0.04659290845254471,
+          "site_omission": -0.10617031933107701
+        },
+        "week": {
+          "mean": -0.050229701484831635,
+          "dates": 1,
+          "stations": 7,
+          "date_omission": -0.010133546497854917,
+          "site_omission": -0.0250014180200413
+        },
+        "changes": {
+          "mean": 0.007763575360622554,
+          "dates": 4,
+          "stations": 6,
+          "date_omission": 0.016796964788441227,
+          "site_omission": 0.013981321900821242
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": false,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": false,
+          "fixed": false,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "pulse4": {
+        "full": {
+          "mean": -0.16766227168969905,
+          "dates": 4,
+          "stations": 8,
+          "date_omission": -0.09739081325453558,
+          "site_omission": -0.11790747063638096
+        },
+        "week": {
+          "mean": -0.07368957185456271,
+          "dates": 4,
+          "stations": 8,
+          "date_omission": -0.05440413924889809,
+          "site_omission": -0.046357853497281054
+        },
+        "changes": {
+          "mean": 0.002764475105584474,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.009620713210187093,
+          "site_omission": 0.008535724985877735
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": false,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "swing4": {
+        "full": {
+          "mean": -0.1730888740858917,
+          "dates": 4,
+          "stations": 9,
+          "date_omission": -0.09794307830486437,
+          "site_omission": -0.1256387118318545
+        },
+        "week": {
+          "mean": -0.08973811160350831,
+          "dates": 4,
+          "stations": 7,
+          "date_omission": -0.07106679180546804,
+          "site_omission": -0.06602996126230332
+        },
+        "changes": {
+          "mean": -0.0003641984035160917,
+          "dates": 4,
+          "stations": 6,
+          "date_omission": 0.006235458441609165,
+          "site_omission": 0.005174384476429483
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "change4": {
+        "full": {
+          "mean": -0.14845249114079118,
+          "dates": 4,
+          "stations": 8,
+          "date_omission": -0.09982851693098438,
+          "site_omission": -0.09686357988096261
+        },
+        "week": {
+          "mean": -0.05032909782838124,
+          "dates": 3,
+          "stations": 7,
+          "date_omission": -0.01367563010575068,
+          "site_omission": -0.014544061402582908
+        },
+        "changes": {
+          "mean": 0.007644513749429205,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.016626002011192575,
+          "site_omission": 0.014373874718553115
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": false,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      }
+    }
+  },
+  "fixed": {
+    "all": {
+      "n": 11659,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.9896132444839346,
+        "damped": 0.7947121149002702,
+        "hold4": 1.0831444672312305,
+        "local4": 1.14960441155023,
+        "original0": 0.7810277992631827,
+        "pulse0": 0.8100334800896141,
+        "swing0": 0.8082233028039809,
+        "change0": 0.8287012168152597,
+        "original4": 0.8006900605504107,
+        "pulse4": 0.8274918261182144,
+        "swing4": 0.8212551843101717,
+        "change4": 0.8458059483274258,
+        "hold": 0.9977888141114482
+      }
+    },
+    "hour_one": {
+      "n": 35,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.8709945981464686,
+        "damped": 0.06071149759432143,
+        "hold4": 0.2920634920634915,
+        "local4": 0.26090461488754,
+        "original0": 0.07201617132070821,
+        "pulse0": 0.07240115660065151,
+        "swing0": 0.07229037403209168,
+        "change0": 0.07201617132070821,
+        "original4": 0.29026579878020836,
+        "pulse4": 0.290832789483878,
+        "swing4": 0.29129914431739173,
+        "change4": 0.29026579878020836,
+        "hold": 0.0571428571428576
+      }
+    },
+    "day_one": {
+      "n": 822,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.912691394397789,
+        "damped": 0.3655645066880725,
+        "hold4": 0.4413053357077573,
+        "local4": 0.4501376919222424,
+        "original0": 0.31848741778639417,
+        "pulse0": 0.3230365387076202,
+        "swing0": 0.3228515293861296,
+        "change0": 0.32039266992926063,
+        "original4": 0.37104668033697624,
+        "pulse4": 0.37465884850888226,
+        "swing4": 0.37636106145819376,
+        "change4": 0.37247990263320174,
+        "hold": 0.3953234576938475
+      }
+    },
+    "days_2_7": {
+      "n": 5037,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.8492384886052797,
+        "damped": 0.5861875335216478,
+        "hold4": 0.8688818337968556,
+        "local4": 0.9063407693126121,
+        "original0": 0.5868435089939789,
+        "pulse0": 0.6240934601905176,
+        "swing0": 0.6208701745328058,
+        "change0": 0.6461965454034402,
+        "original4": 0.6367044854548818,
+        "pulse4": 0.66009537211817,
+        "swing4": 0.6726451499632475,
+        "change4": 0.6953377004859344,
+        "hold": 0.8139327688212915
+      }
+    },
+    "days_8_14": {
+      "n": 5800,
+      "pairs": 35,
+      "mean": {
+        "channel": 1.0272735297513156,
+        "damped": 0.942290770587222,
+        "hold4": 1.2497667022280778,
+        "local4": 1.3324813782388834,
+        "original0": 0.9237954358594311,
+        "pulse0": 0.9545120219635159,
+        "swing0": 0.952023543896085,
+        "change0": 0.9733425235142071,
+        "original4": 0.9302274272925376,
+        "pulse4": 0.960691326436809,
+        "swing4": 0.9438046988504301,
+        "change4": 0.9768330283654949,
+        "hold": 1.1405996502677456
+      }
+    },
+    "changes": {
+      "n": 10816,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.3823731799800899,
+        "damped": 0.36714855795091356,
+        "hold4": 0.36887281528801863,
+        "local4": 0.3823731799800899,
+        "original0": 0.3620850807919747,
+        "pulse0": 0.3733631497366235,
+        "swing0": 0.37010855100077894,
+        "change0": 0.3780074560556658,
+        "original4": 0.36151649101848005,
+        "pulse4": 0.372765990981179,
+        "swing4": 0.369297006466434,
+        "change4": 0.37791945614621264,
+        "hold": 0.36887281528801863
+      }
+    }
+  },
+  "earlier": {
+    "all": {
+      "n": 50345,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.8155520208484716,
+        "damped": 0.5821855910972374,
+        "hold4": 0.9402579537103417,
+        "local4": 0.8005788086047755,
+        "original0": 0.5763443539547938,
+        "pulse0": 0.5785244808473733,
+        "swing0": 0.5827350920574593,
+        "change0": 0.5975345538022941,
+        "original4": 0.584668237645057,
+        "pulse4": 0.5848559567787407,
+        "swing4": 0.577257337322928,
+        "change4": 0.6034741182159745,
+        "hold": 0.846878807805946
+      }
+    },
+    "hour_one": {
+      "n": 156,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.689196682992017,
+        "damped": 0.039134870651244366,
+        "hold4": 0.22373508674889678,
+        "local4": 0.21524038140436935,
+        "original0": 0.04297717323733174,
+        "pulse0": 0.04323329175630804,
+        "swing0": 0.04322077498160461,
+        "change0": 0.04297717323733174,
+        "original4": 0.15234009251935085,
+        "pulse4": 0.15246852877246028,
+        "swing4": 0.15255099277924292,
+        "change4": 0.15234009251935085,
+        "hold": 0.040389423042963626
+      }
+    },
+    "day_one": {
+      "n": 3587,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.7456718033541321,
+        "damped": 0.22221916011783785,
+        "hold4": 0.29605618162370906,
+        "local4": 0.2930130233396298,
+        "original0": 0.213944475466269,
+        "pulse0": 0.2102051388269035,
+        "swing0": 0.21097526553141102,
+        "change0": 0.2141695055769969,
+        "original4": 0.23209754706466906,
+        "pulse4": 0.23016641452046382,
+        "swing4": 0.2303796138273948,
+        "change4": 0.2321492052730576,
+        "hold": 0.2588465086788544
+      }
+    },
+    "days_2_7": {
+      "n": 22081,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.7269350427238618,
+        "damped": 0.4479160555281468,
+        "hold4": 0.8046748966897733,
+        "local4": 0.5974289249136769,
+        "original0": 0.46526690374896157,
+        "pulse0": 0.4449454161201679,
+        "swing0": 0.4497639834680851,
+        "change0": 0.4683571969724349,
+        "original4": 0.48887766624483797,
+        "pulse4": 0.46422876737616176,
+        "swing4": 0.4605581693215656,
+        "change4": 0.4902456130631074,
+        "hold": 0.7224763060232465
+      }
+    },
+    "days_8_14": {
+      "n": 24677,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.8369098917769259,
+        "damped": 0.6849858825584656,
+        "hold4": 1.0802938759402692,
+        "local4": 0.9448684930782011,
+        "original0": 0.6645265896532356,
+        "pulse0": 0.6851179580758846,
+        "swing0": 0.6891389694497375,
+        "change0": 0.6994832870432207,
+        "original4": 0.65549888515833,
+        "pulse4": 0.6802460769071728,
+        "swing4": 0.6702281195757743,
+        "change4": 0.6882021574232785,
+        "hold": 0.9651610332618947
+      }
+    },
+    "changes": {
+      "n": 46089,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.25501573369409364,
+        "damped": 0.25045574278956245,
+        "hold4": 0.26786537460488935,
+        "local4": 0.25501573369409364,
+        "original0": 0.24773955693811037,
+        "pulse0": 0.24814809555116796,
+        "swing0": 0.2479723942544033,
+        "change0": 0.2484066728071379,
+        "original4": 0.24772804970723641,
+        "pulse4": 0.2483842192657479,
+        "swing4": 0.24755174621495638,
+        "change4": 0.24847872928023867,
+        "hold": 0.26786537460488935
+      }
+    },
+    "tests": {
+      "pulse0": {
+        "full": {
+          "mean": -0.23702754000109827,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.10052342854269258,
+          "site_omission": -0.16554126577291584
+        },
+        "week": {
+          "mean": -0.15179193370104127,
+          "dates": 3,
+          "stations": 4,
+          "date_omission": -0.05188385762669201,
+          "site_omission": -0.09818206800178964
+        },
+        "changes": {
+          "mean": -0.0068676381429256805,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0040590723150075725,
+          "site_omission": -0.005660804249729978
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "swing0": {
+        "full": {
+          "mean": -0.23281692879101223,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.09671889877615114,
+          "site_omission": -0.16200579834014306
+        },
+        "week": {
+          "mean": -0.14777092232718836,
+          "dates": 3,
+          "stations": 4,
+          "date_omission": -0.04830810016234177,
+          "site_omission": -0.09442549846413983
+        },
+        "changes": {
+          "mean": -0.007043339439690349,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0043697213545420555,
+          "site_omission": -0.005827805382632667
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": false,
+          "original_point": false,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "change0": {
+        "full": {
+          "mean": -0.21801746704617742,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.09885799645199222,
+          "site_omission": -0.15500774884446344
+        },
+        "week": {
+          "mean": -0.13742660473370516,
+          "dates": 2,
+          "stations": 5,
+          "date_omission": -0.05802404782420756,
+          "site_omission": -0.08842703631262083
+        },
+        "changes": {
+          "mean": -0.006609060886955731,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0041129758479529765,
+          "site_omission": -0.005419166602751574
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": false,
+          "original_point": false,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "pulse4": {
+        "full": {
+          "mean": -0.23069606406973087,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.17539869957269782,
+          "site_omission": -0.1526746002846383
+        },
+        "week": {
+          "mean": -0.15666381486975312,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.13416045117844932,
+          "site_omission": -0.10395073668927635
+        },
+        "changes": {
+          "mean": -0.006631514428345725,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0036647901515307613,
+          "site_omission": -0.005255747865695104
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      },
+      "swing4": {
+        "full": {
+          "mean": -0.2382946835255435,
+          "dates": 4,
+          "stations": 6,
+          "date_omission": -0.18166376903644788,
+          "site_omission": -0.16009811686531816
+        },
+        "week": {
+          "mean": -0.16668177220115155,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.1448998678701019,
+          "site_omission": -0.11554583365869275
+        },
+        "changes": {
+          "mean": -0.007463987479137263,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.004513549455606725,
+          "site_omission": -0.0061670987703811575
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false,
+          "symmetry": true,
+          "harmonic": true
+        },
+        "passes": false
+      },
+      "change4": {
+        "full": {
+          "mean": -0.21207790263249704,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.17211522462375095,
+          "site_omission": -0.14380085354870265
+        },
+        "week": {
+          "mean": -0.14870773435364737,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.12496303839653278,
+          "site_omission": -0.10255027396674843
+        },
+        "changes": {
+          "mean": -0.006537004413854963,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0038226566162746223,
+          "site_omission": -0.0051701882794377985
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false,
+          "symmetry": true,
+          "harmonic": false
+        },
+        "passes": false
+      }
+    }
+  },
+  "physical": {
+    "max_relative_error": 3.6612730581922027e-09,
+    "nonlinear": 0.0044498443603515625,
+    "limited": 59,
+    "samples": 168192
+  }
+}

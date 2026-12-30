@@ -1,0 +1,59 @@
+{
+  "id": "hope216-poolpath-20261230",
+  "title": "Does one continuous pool trajectory remove the abrupt jump at equilibrium?",
+  "question": "Can integrating the same submerged-flow trajectory before and after equalization avoid the large transfer discontinuity while conserving water and correctly handling adjacent intervals?",
+  "phase": "Whole-system quality assessment",
+  "status": "running",
+  "summary": "The event-only switch failed its approach to equilibrium. Retest the same independent cases using one integrated trajectory, with a stricter time-partition check.",
+  "method": [
+    "Reuse the entire previously disclosed synthetic transfer matrix including all 207 records, all 19 refusal cases and all 18 near-arrival pairs. Keep the existing three uniform pool controls, two directions, equal-level case, native gate-law checks and fixed boundary preconditions. No field, forecast or reserved observations. This is a remedial test on known adverse evidence.",
+    "Integrate the continuous time equation over the square root of absolute head for the whole interval, inverting travel time before arrival. Use a numerical quadrature and safeguarded bracket or inversion for both orifices and weirs. Keep signed integrated volume, local head and end flow separate. Preserve a resting state for any duration after arrival. Compare every result against the independent analytical references in the prior matrix. Never use the analytical target to determine a candidate or cutoff.",
+    "Test composition by advancing each interval once, in two equal parts and in eight equal parts. Carry the local difference through subsequent parts. Compare the earlier event-only switch and the existing discrete references against the same continuous values. Include the change across 99.9 percent to 100 percent of arrival and the 75, 150 and 300 second controls. Reject an unsupported numerical update.",
+    "Retain as an offline reference only if all eligible cases meet 1e-6 cubic metres in transfer and closure, 1e-8 cubic metres per second in end flow and 1e-10 metres in level, including both partitions. Require all negative controls to refuse. Record residuals and all failures. No solver or operational changes."
+  ],
+  "measured": [
+    "Maximum volume, level, instantaneous flow and time-partition differences, near-arrival change in exchanged volume, unchanged unsupported cases, net budget and registered timing limits."
+  ],
+  "limitations": [
+    "A single prescribed exterior level over a complete time interval and fixed hydraulic connections are strong assumptions. A measured plateau does not by itself validate them. The test has no field score or deployment implications.",
+    "Retesting known failures is an engineering check, not a new independent field validation. Carrying the local difference between substeps is part of the proposed method."
+  ],
+  "reproduction": [
+    "Run the bounded offline comparisons on the existing native extension. Preserve source and input hashes and repeat against the frozen receipts."
+  ],
+  "physics": "A continuous trajectory should compose over a fixed boundary interval.",
+  "physics_verdict": "diagnostic",
+  "prediction": "No forecast score or comparison to another model.",
+  "prediction_verdict": "not-evaluated",
+  "decision": "Retain all current settings pending evidence.",
+  "decision_verdict": "research",
+  "results": [
+    "Pending offline checks."
+  ],
+  "date": "2026-12-30",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T19:27:49.093746+00:00 before evaluating new results."
+    }
+  ],
+  "inputs": {
+    "crates/fdmr-math/src/saint_venant/gate.rs": "c531e6794930907131208c2f1cb1848e70fa1bd1cebede26c905db7e5c47c7de",
+    "crates/fdmr-math/src/saint_venant/mod.rs": "a16fa947449c9bd01a2439774f1d5a51bfbdaa8834d2d40b962111d4b6555f7e",
+    "crates/fdmr-math/src/saint_venant/section.rs": "85821c623ad16a68e03b1e1d0cbc8b8449e6007f647d82a9bda9683a696a9df8",
+    "crates/fdmr-math/src/saint_venant/tests.rs": "5ac02f7e30670c844c3d832834bbd5c8e85ee3af747d7c4e730e778f1dd6f48d",
+    "crates/fdmr-py/src/lib.rs": "2bde89b7efd88900fb92aa218420a3eeb6ca3d313808d8663d2de1f0792ff9b7",
+    "python/tests/test_breach.py": "3d04f2225de2d4f3f1d930ee57725dee42226d647beecbbe7d422f595689473e",
+    "crates/fdmr-math/src/lib.rs": "e06372121b0633ee34cbc8797dc55c3eea7897c8f0421061ebd4136421eb3632",
+    "tools/validation/hope216_equilibrium_20261230/equilibrium.py": "804cfe0463408f3cb0a154b9204dcd162bab89508396e894dbecef34563f6be7",
+    "tools/validation/hope216_equilibrium_20261230/case216.py": "060f03b624024c568a4d8ac3ed9d42f73c3487213a69d139c13f077878974812",
+    "tools/validation/hope216_settling_20261230/trajectories.py": "d8df32a54e4d9fdc2692a5e0ce47f0b8042a3e42c2f80aaea45fe47e13d24ea0",
+    "tools/validation/hope216_settling_20261230/relax.py": "a231e6462b16d8c72043b000280d9743020d1903a4da0f00b13fe92f75b5ac99",
+    "tools/validation/hope216_settling_20261230/checks.json": "cab74cca674d8f0528ccbcc97007a16cd094b6e7dca7835152961f4882ace054",
+    "tools/validation/hope216_pooltransfer_20261230/matrix.py": "ee313402315b5219ba794bec123ae606e4bc60fd36d365456d7a640479cbb9ea",
+    "tools/validation/hope216_pooltransfer_20261230/local_event.py": "a2c1479f541a0b85456dae426b89e8fb5c634cc9fd4aab877cee8ae4a160a23a",
+    "tools/validation/hope216_pooltransfer_20261230/matrix.json": "34118f6d582d29e0677617da547919ff98f327c60cb3c9bf872b89d4eb814ca6",
+    "tools/validation/hope216_pooltransfer_20261230/checks.json": "ccd0b7b66d7e051bc304d0d8ada95d29344ed94e6f9cf6a40cc79b6b8ddc2b3a",
+    "tools/validation/hope216_pooltransfer_20261230/plan.json": "24bcdd5f6d532a3a3c5812992c694b27458d7da8fcea6a7f28006965073285e9"
+  }
+}

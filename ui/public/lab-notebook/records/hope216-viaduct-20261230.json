@@ -1,0 +1,75 @@
+{
+  "id": "hope216-viaduct-20261230",
+  "title": "Is there another surveyed transport structure across the floodway?",
+  "question": "Does the larger upstream water-level change align with a separately mapped local road, rail crossing or physical structure omitted from the highway test?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The level change is clearer close to East Main Street and the neighbouring rail alignment.",
+  "method": [
+    "Use only the two remaining local road and rail layers of Census TIGERweb within the declared footprint. Report all across-floodway alignments spanning at least the sampled western kilometre. Keep roads and rail separate even where co-located. No selection on observed water heights. Check for physical evidence independent of the water label by projecting non-water source laser returns onto mapped alignments. Report ground and other classifications separately. A feature above water is not evidence of a continuous wall.",
+    "For each spanning alignment compare the same paired-column contrasts and displaced controls as the highway trial. Compare observed 100 m square medians with held-strip two-level, flat, plane and fixed split controls. Summarize near-structure changes on 10 m columns, holding lateral position fixed. Require at least 20 common columns per flight on both sides, 20 to 100 m from the centre. Repeat at 150 m."
+  ],
+  "measured": [
+    "Require at least a 0.12 m difference aligned with the alternative structure on both flights, off-centre changes weaker and improvement against all earlier controls on both strips. Tabulate actual support gaps. If no single spanning name exists use the whole network by mapped feature class, requiring a single narrow crossing and no nearest-fit to the affected row."
+  ],
+  "limitations": [
+    "The high water itself and earlier road test motivated this search, so it remains retrospective. No structure is a hydraulic barrier or operational control without evidence of the submerged cross-section.",
+    "A prior look at longitudinal profiles prompted this examination. Neither alignment provides dates of operation, crest height or the opening area."
+  ],
+  "physics": "The crossing location is a candidate for spatial separation, with insufficient independent support to attribute a loss. A transport deck can contaminate nominal water returns.",
+  "prediction": "The road and rail maps identify positions only. No flow was advanced through the structure.",
+  "decision": "Discard any assumption of a measured bridge loss. Repeat outside the combined corridor as an instrument check.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Both East Main Street and the mapped Sierra railroad span the sampled western kilometre. On either side of East Main Street, paired ten-metre columns 20 to 100 m away gave median differences of 49.5 and 51.1 cm.",
+    "Only 35 columns on one strip and eight on the other supported this test. Increasing the width to 150 m gave 46.5 and 51.0 cm. The railroad results depended strongly on the chosen width.",
+    "Within 20 m of the rail alignment the first strip includes water-labelled returns with median elevation 8.94 m. This exceeds the contemporary station reading by more than a metre, warning against interpreting returns on the structure."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_margin_20261230/verify216.py STUDY_CACHE EARLIER_ROOT with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T16:15:25.628257+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T16:21:14.933261+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_margin_20261230/viaduct.md"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/viaduct216.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/rail.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/local216.py",
+      "label": "Independent local road and rail queries"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

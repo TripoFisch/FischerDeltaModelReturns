@@ -1,0 +1,813 @@
+{
+  "direction_repeats": false,
+  "arm_supported": {
+    "88": false,
+    "92": false
+  },
+  "rows": {
+    "10-18": {
+      "nodes": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "interval": {
+        "measured": {},
+        "simulated_same": {},
+        "simulated_full": {}
+      },
+      "agreement": {
+        "all": {
+          "n": 0,
+          "different": 0
+        },
+        "high": {
+          "n": 0,
+          "different": 0
+        }
+      },
+      "missing_bounds": {
+        "negative": null,
+        "positive": null
+      },
+      "mixed": {
+        "accounting": {
+          "cells": [
+            1,
+            1,
+            1
+          ],
+          "most_substeps": 1,
+          "worst_volume_error": 9.051725910464423e-16
+        },
+        "all_clocks": {
+          "n": 1344,
+          "fractions": [
+            0.3698416556287721,
+            0.6290928411636166,
+            0.0010655032076109252
+          ]
+        },
+        "ordinary": {
+          "n": 0,
+          "fractions": null
+        },
+        "high": {
+          "n": 0,
+          "fractions": null
+        },
+        "sustained": {
+          "n": 0,
+          "fractions": null
+        }
+      },
+      "original": {
+        "accounting": {
+          "cells": [
+            7,
+            6,
+            7
+          ],
+          "most_substeps": 1,
+          "worst_volume_error": 1.314979050588935e-15
+        },
+        "all_clocks": {
+          "n": 1344,
+          "fractions": [
+            0.3442758198325949,
+            0.6547399642794852,
+            0.0009842158879191558
+          ]
+        },
+        "ordinary": {
+          "n": 0,
+          "fractions": null
+        },
+        "high": {
+          "n": 0,
+          "fractions": null
+        },
+        "sustained": {
+          "n": 0,
+          "fractions": null
+        }
+      },
+      "fine": {
+        "accounting": {
+          "cells": [
+            14,
+            12,
+            14
+          ],
+          "most_substeps": 2,
+          "worst_volume_error": 1.5419244621096872e-15
+        },
+        "all_clocks": {
+          "n": 1344,
+          "fractions": [
+            0.34513434011983835,
+            0.6538921580711465,
+            0.0009735018090148037
+          ]
+        },
+        "ordinary": {
+          "n": 0,
+          "fractions": null
+        },
+        "high": {
+          "n": 0,
+          "fractions": null
+        },
+        "sustained": {
+          "n": 0,
+          "fractions": null
+        }
+      }
+    },
+    "11-02": {
+      "nodes": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "interval": {
+        "measured": {
+          "all": {
+            "positive": {
+              "n": 277,
+              "high": 4,
+              "fraction": 0.01444043321299639
+            },
+            "negative": {
+              "n": 336,
+              "high": 155,
+              "fraction": 0.46130952380952384
+            },
+            "qualifies": true
+          },
+          "after_omission": {
+            "positive": {
+              "n": 277,
+              "high": 4,
+              "fraction": 0.01444043321299639
+            },
+            "negative": {
+              "n": 316,
+              "high": 135,
+              "fraction": 0.4272151898734177
+            },
+            "qualifies": true
+          },
+          "faster": {
+            "positive": {
+              "n": 94,
+              "high": 3,
+              "fraction": 0.031914893617021274
+            },
+            "negative": {
+              "n": 212,
+              "high": 133,
+              "fraction": 0.6273584905660378
+            },
+            "qualifies": true
+          },
+          "slower": {
+            "positive": {
+              "n": 183,
+              "high": 1,
+              "fraction": 0.00546448087431694
+            },
+            "negative": {
+              "n": 124,
+              "high": 22,
+              "fraction": 0.1774193548387097
+            },
+            "qualifies": true
+          },
+          "threshold_m3_s": 164.80404716544
+        },
+        "simulated_same": {
+          "all": {
+            "positive": {
+              "n": 283,
+              "high": 4,
+              "fraction": 0.014134275618374558
+            },
+            "negative": {
+              "n": 330,
+              "high": 155,
+              "fraction": 0.4696969696969697
+            },
+            "qualifies": true
+          },
+          "after_omission": {
+            "positive": {
+              "n": 283,
+              "high": 4,
+              "fraction": 0.014134275618374558
+            },
+            "negative": {
+              "n": 310,
+              "high": 135,
+              "fraction": 0.43548387096774194
+            },
+            "qualifies": true
+          },
+          "faster": {
+            "positive": {
+              "n": 107,
+              "high": 4,
+              "fraction": 0.037383177570093455
+            },
+            "negative": {
+              "n": 199,
+              "high": 125,
+              "fraction": 0.628140703517588
+            },
+            "qualifies": true
+          },
+          "slower": {
+            "positive": {
+              "n": 176,
+              "high": 0,
+              "fraction": 0.0
+            },
+            "negative": {
+              "n": 131,
+              "high": 30,
+              "fraction": 0.22900763358778625
+            },
+            "qualifies": true
+          },
+          "threshold_m3_s": 172.57534029708978
+        },
+        "simulated_full": {
+          "all": {
+            "positive": {
+              "n": 283,
+              "high": 4,
+              "fraction": 0.014134275618374558
+            },
+            "negative": {
+              "n": 334,
+              "high": 155,
+              "fraction": 0.46407185628742514
+            },
+            "qualifies": true
+          },
+          "after_omission": {
+            "positive": {
+              "n": 283,
+              "high": 4,
+              "fraction": 0.014134275618374558
+            },
+            "negative": {
+              "n": 314,
+              "high": 135,
+              "fraction": 0.4299363057324841
+            },
+            "qualifies": true
+          },
+          "faster": {
+            "positive": {
+              "n": 106,
+              "high": 4,
+              "fraction": 0.03773584905660377
+            },
+            "negative": {
+              "n": 202,
+              "high": 124,
+              "fraction": 0.6138613861386139
+            },
+            "qualifies": true
+          },
+          "slower": {
+            "positive": {
+              "n": 177,
+              "high": 0,
+              "fraction": 0.0
+            },
+            "negative": {
+              "n": 132,
+              "high": 31,
+              "fraction": 0.23484848484848486
+            },
+            "qualifies": true
+          },
+          "threshold_m3_s": 173.02144602529944
+        }
+      },
+      "agreement": {
+        "all": {
+          "n": 613,
+          "different": 28
+        },
+        "high": {
+          "n": 159,
+          "different": 0
+        }
+      },
+      "missing_bounds": {
+        "negative": {
+          "positive": {
+            "n": 277,
+            "high": 4,
+            "fraction": 0.01444043321299639
+          },
+          "negative": {
+            "n": 340,
+            "high": 155,
+            "fraction": 0.45588235294117646
+          },
+          "qualifies": true
+        },
+        "positive": {
+          "positive": {
+            "n": 281,
+            "high": 4,
+            "fraction": 0.014234875444839857
+          },
+          "negative": {
+            "n": 336,
+            "high": 155,
+            "fraction": 0.46130952380952384
+          },
+          "qualifies": true
+        }
+      },
+      "mixed": {
+        "accounting": {
+          "cells": [
+            1,
+            1,
+            1
+          ],
+          "most_substeps": 1,
+          "worst_volume_error": 9.929507074746357e-16
+        },
+        "all_clocks": {
+          "n": 1344,
+          "fractions": [
+            0.4007767947353444,
+            0.598624519792525,
+            0.0005986854721301315
+          ]
+        },
+        "ordinary": {
+          "n": 458,
+          "fractions": [
+            0.425356474914216,
+            0.5739872429843784,
+            0.0006562821014056544
+          ]
+        },
+        "high": {
+          "n": 159,
+          "fractions": [
+            0.17487255428575274,
+            0.8241798125719976,
+            0.0009476331422496837
+          ]
+        },
+        "sustained": {
+          "n": 92,
+          "fractions": [
+            0.16340427948412256,
+            0.8356451984117158,
+            0.0009505221041618569
+          ]
+        }
+      },
+      "original": {
+        "accounting": {
+          "cells": [
+            7,
+            6,
+            7
+          ],
+          "most_substeps": 1,
+          "worst_volume_error": 1.103578776278505e-15
+        },
+        "all_clocks": {
+          "n": 1344,
+          "fractions": [
+            0.3828052856542416,
+            0.6166360446777036,
+            0.0005586696680547024
+          ]
+        },
+        "ordinary": {
+          "n": 458,
+          "fractions": [
+            0.401079910066139,
+            0.5983282926530331,
+            0.000591797280827724
+          ]
+        },
+        "high": {
+          "n": 159,
+          "fractions": [
+            0.09356146621946733,
+            0.9054280189228343,
+            0.001010514857698068
+          ]
+        },
+        "sustained": {
+          "n": 92,
+          "fractions": [
+            0.07076876831210478,
+            0.928241113844798,
+            0.0009901178430965576
+          ]
+        }
+      },
+      "fine": {
+        "accounting": {
+          "cells": [
+            14,
+            12,
+            14
+          ],
+          "most_substeps": 2,
+          "worst_volume_error": 1.4803021871637498e-15
+        },
+        "all_clocks": {
+          "n": 1344,
+          "fractions": [
+            0.38360281989468786,
+            0.6158413589301838,
+            0.0005558211751276002
+          ]
+        },
+        "ordinary": {
+          "n": 458,
+          "fractions": [
+            0.3993918141860897,
+            0.6000232781630064,
+            0.0005849076509035307
+          ]
+        },
+        "high": {
+          "n": 159,
+          "fractions": [
+            0.08497497177971414,
+            0.9139970303838474,
+            0.001027997836438303
+          ]
+        },
+        "sustained": {
+          "n": 92,
+          "fractions": [
+            0.05738826847003024,
+            0.94160461433918,
+            0.00100711719079024
+          ]
+        }
+      }
+    },
+    "11-19": {
+      "nodes": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "interval": {
+        "measured": {
+          "all": {
+            "positive": {
+              "n": 417,
+              "high": 4,
+              "fraction": 0.009592326139088728
+            },
+            "negative": {
+              "n": 815,
+              "high": 22,
+              "fraction": 0.026993865030674847
+            },
+            "qualifies": true
+          },
+          "after_omission": {
+            "positive": {
+              "n": 417,
+              "high": 4,
+              "fraction": 0.009592326139088728
+            },
+            "negative": {
+              "n": 800,
+              "high": 7,
+              "fraction": 0.00875
+            },
+            "qualifies": false
+          },
+          "faster": {
+            "positive": {
+              "n": 44,
+              "high": 0,
+              "fraction": 0.0
+            },
+            "negative": {
+              "n": 572,
+              "high": 19,
+              "fraction": 0.033216783216783216
+            },
+            "qualifies": true
+          },
+          "slower": {
+            "positive": {
+              "n": 373,
+              "high": 4,
+              "fraction": 0.010723860589812333
+            },
+            "negative": {
+              "n": 243,
+              "high": 3,
+              "fraction": 0.012345679012345678
+            },
+            "qualifies": false
+          },
+          "threshold_m3_s": 167.91890029056
+        },
+        "simulated_same": {
+          "all": {
+            "positive": {
+              "n": 517,
+              "high": 5,
+              "fraction": 0.009671179883945842
+            },
+            "negative": {
+              "n": 715,
+              "high": 21,
+              "fraction": 0.02937062937062937
+            },
+            "qualifies": true
+          },
+          "after_omission": {
+            "positive": {
+              "n": 516,
+              "high": 4,
+              "fraction": 0.007751937984496124
+            },
+            "negative": {
+              "n": 701,
+              "high": 7,
+              "fraction": 0.009985734664764621
+            },
+            "qualifies": false
+          },
+          "faster": {
+            "positive": {
+              "n": 92,
+              "high": 0,
+              "fraction": 0.0
+            },
+            "negative": {
+              "n": 524,
+              "high": 15,
+              "fraction": 0.02862595419847328
+            },
+            "qualifies": true
+          },
+          "slower": {
+            "positive": {
+              "n": 425,
+              "high": 5,
+              "fraction": 0.011764705882352941
+            },
+            "negative": {
+              "n": 191,
+              "high": 6,
+              "fraction": 0.031413612565445025
+            },
+            "qualifies": true
+          },
+          "threshold_m3_s": 160.82225002699292
+        },
+        "simulated_full": {
+          "all": {
+            "positive": {
+              "n": 548,
+              "high": 17,
+              "fraction": 0.03102189781021898
+            },
+            "negative": {
+              "n": 758,
+              "high": 53,
+              "fraction": 0.06992084432717678
+            },
+            "qualifies": true
+          },
+          "after_omission": {
+            "positive": {
+              "n": 536,
+              "high": 5,
+              "fraction": 0.009328358208955223
+            },
+            "negative": {
+              "n": 733,
+              "high": 28,
+              "fraction": 0.03819918144611187
+            },
+            "qualifies": true
+          },
+          "faster": {
+            "positive": {
+              "n": 95,
+              "high": 0,
+              "fraction": 0.0
+            },
+            "negative": {
+              "n": 558,
+              "high": 41,
+              "fraction": 0.07347670250896057
+            },
+            "qualifies": true
+          },
+          "slower": {
+            "positive": {
+              "n": 453,
+              "high": 17,
+              "fraction": 0.037527593818984545
+            },
+            "negative": {
+              "n": 200,
+              "high": 12,
+              "fraction": 0.06
+            },
+            "qualifies": false
+          },
+          "threshold_m3_s": 159.72335789737434
+        }
+      },
+      "agreement": {
+        "all": {
+          "n": 1232,
+          "different": 156
+        },
+        "high": {
+          "n": 26,
+          "different": 1
+        }
+      },
+      "missing_bounds": {
+        "negative": {
+          "positive": {
+            "n": 417,
+            "high": 4,
+            "fraction": 0.009592326139088728
+          },
+          "negative": {
+            "n": 889,
+            "high": 66,
+            "fraction": 0.07424071991001124
+          },
+          "qualifies": true
+        },
+        "positive": {
+          "positive": {
+            "n": 491,
+            "high": 48,
+            "fraction": 0.09775967413441955
+          },
+          "negative": {
+            "n": 815,
+            "high": 22,
+            "fraction": 0.026993865030674847
+          },
+          "qualifies": false
+        }
+      },
+      "mixed": {
+        "accounting": {
+          "cells": [
+            1,
+            1,
+            1
+          ],
+          "most_substeps": 1,
+          "worst_volume_error": 1.1332522009792906e-15
+        },
+        "all_clocks": {
+          "n": 1328,
+          "fractions": [
+            0.2431363116790646,
+            0.7546694425413442,
+            0.0021942457795914748
+          ]
+        },
+        "ordinary": {
+          "n": 1236,
+          "fractions": [
+            0.24695721726847722,
+            0.7507580374725642,
+            0.0022847452589591943
+          ]
+        },
+        "high": {
+          "n": 70,
+          "fractions": [
+            0.20611921469001612,
+            0.7928899546126985,
+            0.0009908306972852435
+          ]
+        },
+        "sustained": {
+          "n": 63,
+          "fractions": [
+            0.1792848136132181,
+            0.8198459561232628,
+            0.0008692302635187259
+          ]
+        }
+      },
+      "original": {
+        "accounting": {
+          "cells": [
+            7,
+            6,
+            7
+          ],
+          "most_substeps": 2,
+          "worst_volume_error": 1.3224551032102609e-15
+        },
+        "all_clocks": {
+          "n": 1328,
+          "fractions": [
+            0.2342173299547177,
+            0.7637176477359716,
+            0.0020650223093102043
+          ]
+        },
+        "ordinary": {
+          "n": 1236,
+          "fractions": [
+            0.24037449993895277,
+            0.7574796194904893,
+            0.002145880570557584
+          ]
+        },
+        "high": {
+          "n": 70,
+          "fractions": [
+            0.1639060179397151,
+            0.8351217210619546,
+            0.000972260998330114
+          ]
+        },
+        "sustained": {
+          "n": 63,
+          "fractions": [
+            0.12188904329667483,
+            0.8772066610812691,
+            0.0009042956220560226
+          ]
+        }
+      },
+      "fine": {
+        "accounting": {
+          "cells": [
+            14,
+            12,
+            14
+          ],
+          "most_substeps": 3,
+          "worst_volume_error": 1.4809434097805978e-15
+        },
+        "all_clocks": {
+          "n": 1328,
+          "fractions": [
+            0.23477413203602304,
+            0.7631776321070118,
+            0.002048235856965837
+          ]
+        },
+        "ordinary": {
+          "n": 1236,
+          "fractions": [
+            0.24126339111061842,
+            0.7566088654035009,
+            0.002127743485881038
+          ]
+        },
+        "high": {
+          "n": 70,
+          "fractions": [
+            0.15862525791284085,
+            0.8404036742165949,
+            0.0009710678705642469
+          ]
+        },
+        "sustained": {
+          "n": 63,
+          "fractions": [
+            0.11068136889224925,
+            0.8884014712644629,
+            0.0009171598432880085
+          ]
+        }
+      }
+    }
+  }
+}

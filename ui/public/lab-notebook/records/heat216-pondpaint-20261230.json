@@ -1,0 +1,122 @@
+{
+  "id": "heat216-pondpaint-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does the published pool geometry cover the same water as the browser particles?",
+  "summary": "The display geometry is invalid at three of six mapped pools. Two miss substantial areas even far from their drawn boundaries.",
+  "question": "When the viewer closes each outline fragment as its own polygon, how much mapped water and how many holes change?",
+  "method": [
+    "The [edge closure test](pondoutline.md) examined crossing parity. The browser emits a separate GeoJSON exterior for every stored piece. A union can hide holes or leave some islands out even if parity is correct. These checks describe submitted geometry, not actual pixels."
+  ],
+  "measured": [
+    "Exterior-ring validity, areas, overlaps and containment of 6,963 sample points across six mapped water bodies."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Franks Tract, Discovery Bay and McCormack–Williamson use invalid multipolygons. The first two contain gaps in their stored exterior segments.",
+    "A geometric repair sensitivity leaves 121 of 1,500 Franks Tract sample points and 265 of 645 Discovery Bay points outside the resulting union. Of these, 105 and 195 respectively lie more than 15 m from the displayed edge. All 1,500 McCormack–Williamson points are contained despite its invalid ring.",
+    "The map generator samples original water before simplifying individual pieces. The viewer and editor then close those pieces as separate exteriors. Holding the original sample coordinates fixed separates the display defect from hydraulic transport."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "This analysis inspected submitted geometry. It did not render browser pixels. Areas for invalid rings are a geometric repair sensitivity and depend on the polygon repair operator."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_pondpaint.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Locations sampled from unsimplified water are not guaranteed to remain wet in a representation that closes each fragment as a separate polygon.",
+  "prediction": "Affects geographic interpretation of the displayed pool. No evidence of altered water circulation or measured temperature skill.",
+  "decision": "Reject fragment closure. Reconstruct connected rings with proper holes upstream of simplification and verify the geometry entering the viewer.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:35:17.111713+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject fragment closure. Reconstruct connected rings with proper holes upstream of simplification and verify the geometry entering the viewer. Recorded at 2026-12-30T16:41:11.987242+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Pinned the measured outlines, generator and browser consumers to their exact source when the audit ran. Repeated the analysis from the snapshots and verified identical results."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/pondpaint.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Published map construction",
+      "path": "docs/lab-notebook/snapshots/heat216-pondpaint-20261230/ui/src/ui/map.ts"
+    },
+    {
+      "label": "Pool geometry in the editor",
+      "path": "docs/lab-notebook/snapshots/heat216-pondpaint-20261230/ui/src/ui/editor/model.ts"
+    },
+    {
+      "label": "Pool selection geometry",
+      "path": "docs/lab-notebook/snapshots/heat216-pondpaint-20261230/ui/src/ui/editor/parts.ts"
+    },
+    {
+      "label": "Mapped water points and outlines",
+      "path": "docs/lab-notebook/snapshots/heat216-pondpaint-20261230/python/fdmr_runner/pool_water.py"
+    },
+    {
+      "label": "Source outline and particle locations",
+      "path": "docs/lab-notebook/snapshots/heat216-pondpaint-20261230/regions/sf-bay-delta/pool_water.json"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondpaint.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondpaint.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondpaint-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_pondpaint.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondoutline.json",
+      "label": "Original point counts and closure audit"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

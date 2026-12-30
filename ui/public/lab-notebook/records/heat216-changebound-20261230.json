@@ -1,0 +1,133 @@
+{
+  "id": "heat216-changebound-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "How uncertain is the change comparison when a thermometer is imperfect?",
+  "summary": "Small time-varying errors could reverse the apparent daily-change difference. Reversing the gain in overall temperature would require larger shifts.",
+  "question": "Could bounded, time-varying errors in otherwise accepted readings reverse a conclusion about daily changes?",
+  "method": [
+    "A constant station bias cancels when two readings are differenced. Independent transients or drift across days do not. The same reading can contribute to the end of one daily change and the start of the next, so it must have the same perturbation in both uses."
+  ],
+  "measured": [
+    "Recheck the seven historical 2026 launches through 334 hours at the first six and 332 on 19 November. The original six gauges supplied 50,345 readings and 46,089 exact 24-hour pairs. The added ten supplied 18,031 readings and 16,612 pairs. Five further gauges with 12,884 readings are reported separately."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The extra mean squared error in changes at the added ten fresh thermometers was 0.000436°C². A worst-case pattern of individual reading errors of only 0.0063°C could neutralize that difference. A constant bias at any gauge cancels altogether when changes are measured.",
+    "For the full levels, reversing the advantage of the paired estimate over the original physical estimate required at least 0.138°C at the earlier six and 0.244°C at the ten under independent shifts. The corresponding thresholds with four-hour reporting delays were 0.1005 and 0.2400°C."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The complete subset of additional thermometers has only five gauges. Their repeated observations within a forecast are correlated. Treat the difference of two gauge readings as another uncertain measurement. Tiny numerical differences can be much smaller than sensor uncertainty."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changebound.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The sign pattern follows an exact linear identity for the difference of squared errors with fixed predictions. Each accepted reading is perturbed once, even when it appears in consecutive 24-hour differences. This preserves cancellation across neighboring days.",
+  "prediction": "These are worst-case bounds on a secondary squared metric. They neither estimate field errors nor imply that observation noise caused any particular miss. Separate effects on pre-issue assimilation are excluded.",
+  "decision": "Retain the level and change comparisons together and flag the change difference as sensitive to small, varying measurement errors.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:52:10.762159+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the level and change comparisons together and flag the change difference as sensitive to small, varying measurement errors. Recorded at 2026-12-30T18:55:40.299764+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changebound.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "label": "Exact partition of 24-hour error changes",
+      "path": "tools/validation/heat216_change_20261230/changedrops.json"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changebound.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changebound.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changebound-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changebound.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/history_lock.py",
+      "label": "Assemble and verify prior support"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/point_stats.py",
+      "label": "Public denominators and uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/terms.py",
+      "label": "Additive heat components"
+    }
+  ]
+}

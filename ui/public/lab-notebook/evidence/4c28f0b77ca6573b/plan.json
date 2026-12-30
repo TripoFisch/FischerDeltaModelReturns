@@ -1,0 +1,20 @@
+{
+  "id": "salt-delivery-20261230",
+  "question": "Does matching the water observed at launch still help if all inputs have to end earlier, or one reading is unreliable?",
+  "method": [
+    "Use only the previously studied 13 pairs of 43-station historical clocks. Rebuild the equal lag and guarded echo forecast from each eligible history. Repeat at exact launch, at one hour and six hours earlier with all input windows moved back and the forecast advanced to exactly the original verification times, and at launch with only the last finite reading raised by 30 percent as a stress test. Include the same holding and single reading offset references at each cutoff. Check that nominal inputs reproduce the frozen point estimates and original eligibility before scoring.",
+    "First alternative uses the median of the last hour of mismatches from a backwards projection of the forecast slope, requiring four of five observations. Relax over half a 12.4206 hour tide. The second tests a moving front. Infer a bounded time correction of at most one hour from that mismatch and the local slope only when forecast and observed slopes agree. Move the wave in time and relax the shift over one tide. No under-zero conductivity or observation after the cutoff. Freeze forecast hashes in a separate process from observation checks.",
+    "Check day-one RMSE and absolute error first, then days one to five, day 14, whole windows and the earlier starts. Keep calendars separate and count lost support. Require gains in both metrics across later calendars, no reversals at earlier starts or delayed inputs and no individual deterioration over 5 percent for adoption. Do not claim genuine operational delivery times. For the historical competitor subset use identical five-day and full-window clocks and verified target counts. Show holding, hydraulic, station, midpoint and QUAL scores with the five better located sites apart from all seven. No promotion from those replay comparisons."
+  ],
+  "measured": [
+    "Equal-weight site-start errors in µS/cm under the dense rule, counts and coverage. Competitor subsets only where observation timestamps match existing records."
+  ],
+  "limitations": [
+    "Artificial outages and disturbances do not quantify the site's instrument uncertainty. The hydraulic forcing differs between replays. Reused dates are development checks. No new protected clock or live prediction."
+  ],
+  "reproduction": [
+    "Use pinned predictor histories and the same released comparison files as the two earlier salt wave studies. Test the full refit with synthetic curves and isolated archives."
+  ],
+  "registered_at": "2026-12-30T16:48:19.025345+00:00",
+  "baseline": "d77120d77905b97fecb30812dcd21922f92d07e6"
+}

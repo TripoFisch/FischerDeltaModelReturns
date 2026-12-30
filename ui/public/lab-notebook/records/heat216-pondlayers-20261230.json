@@ -1,0 +1,126 @@
+{
+  "id": "heat216-pondlayers-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can daytime pool stratification explain the trade-off between inland warming and western cooling?",
+  "summary": "A warmer surface layer changes how much heat the pools lose but does not repair channel temperatures.",
+  "question": "Can finite thermal mixing within the storage pools improve temperature levels and changes by modifying the surface energy flux while keeping every hydraulic exchange unchanged?",
+  "method": [
+    "A warm upper layer loses more heat to the air than a uniform water column at the same inventory. This feedback need not follow channel travel time. Keep water and total heat in the existing hydraulic pools. Reconstruct the surface temperature from a conserved pair of equal and opposite layer heat anomalies. Incoming flow carries the simulated incoming heat and exports sample both layers proportionally. Mix any adverse freshwater density gradient immediately, leave the outlet mixed, and never let a shallow pool expose a lower layer of negative volume."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "With a one-metre layer and a mixing time of one semidiurnal tide the average channel error rose from 0.81555 to 0.83120°C and point error rose from 0.54180 to 0.54195°C. The mixed pool calculation without layers scored 0.82451 and 0.54262°C respectively. The layered result still beats holding at 0.84688°C.",
+    "The inland error worsened by 0.02630°C and the western by 0.00742°C. All six sites lost at channel level. Daily-change error improved from 0.25123 to 0.24979°C, but second-week performance failed the safeguard.",
+    "The primary test computed 72,538 overturns among 176,032 pool steps with two active layers and reached a 2.72°C instantaneous contrast. With convective overturn alone, peak contrast was 3.63°C and channel error 0.83559°C. A two-metre upper layer reached 1.41°C and 0.82634°C."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The pressure and velocity fields remain mixed. A thermal inversion in freshwater does not establish convective overturn in brackish water. Tidal mixing here is a time-scale test, not a measured rate."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_residence.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Equal and opposite heat anomalies leave the stored bulk heat unchanged until the atmosphere reacts to the reconstructed surface. All three water and energy checks closed. These are simulated contrasts, with neither salinity stratification nor preferential outlet depth measured.",
+  "prediction": "Slightly better daily changes do not outweigh a loss in channel temperature level at every earlier site.",
+  "decision": "Reject the layered surface calculation as a universal improvement. Any further test needs bed, outlet depth or observed vertical-temperature support.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:39:25.140340+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the layered surface calculation as a universal improvement. Any further test needs bed, outlet depth or observed vertical-temperature support. Recorded at 2026-12-30T16:47:48.937632+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/pondlayers.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier storage-pool atmosphere",
+      "path": "tools/validation/heat216_residence_20261230/pondflux.py"
+    },
+    {
+      "label": "Pool removal and export accounting",
+      "path": "tools/validation/heat216_residence_20261230/pondmemory.py"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/batch.py",
+      "label": "Direct heat replay and exact restored control"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondlayers.py",
+      "label": "Tested physical alternatives"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/measure_optics.py",
+      "label": "Identical measurements and earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondlayers-levels.json",
+      "label": "Matched stations, source receipts and heat ledgers"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondlayers-changes.json",
+      "label": "Daily temperature changes and timing"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondlayers-checks.json",
+      "label": "Decisions under the registered criteria"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_residence.py",
+      "label": "Recompute safeguards from public evidence"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/ponds.py",
+      "label": "Wetted pool surface"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/ponds.json",
+      "label": "Hydraulic receipts"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondflux-checks.json",
+      "label": "Uniform atmospheric treatment"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

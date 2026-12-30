@@ -1,0 +1,74 @@
+{
+  "id": "hope216-fields-controls-20261230",
+  "title": "Is there a mapped bank, road or drainage link along this line?",
+  "question": "Can the named cross-channel, levee or road features identify where water enters and leaves this reported edge?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "A parallel waterway is mapped beside the line. No mapped structure establishes a crossing there.",
+  "method": [
+    "Check original unshifted geometry, public station references, date-vintage and entity classes. Use all earlier hydrographic, embankment, rail, road, ditch and canal sources whose spatial coverage contains the area. Report clipped or incomplete geometry. Keep all coordinates on the same projected frame. Include nearby line endpoints, crossing count, closest distances and orientation. Report any tied evidence without substituting nearby features.",
+    "Compare the 370 m boundary with the other earlier long reported boundaries and matched parallel offsets. Treat routes as physically credible candidates only if a crossing has direct mapped structural support in addition to a converging line. Require verified operating conditions separately. Do not infer a barrier or outlet by map distance alone."
+  ],
+  "measured": [
+    "Report supported field crossings, candidate direction when supplied, conflicting evidence, nearest distances and missing layers. Distinguish lack of evidence from a known absence."
+  ],
+  "limitations": [
+    "A line can predate some operating changes. Its direction need not identify drainage direction during a flood or under pumping.",
+    "The public records cover selected mapped features. The absence of a recorded gate does not rule out a small culvert, siphon or buried connection."
+  ],
+  "physics": "A ditch beside a field can distribute or remove water without crossing the field boundary. Proximity alone cannot specify which direction the water moves.",
+  "prediction": "The study uses observed conditions or field sections to test a mechanism. It does not measure an issued forecast or performance against a competitor.",
+  "decision": "Check the actual route before adding an outlet or a barrier. Preserve the observed distinctions between maps.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The nearest mapped county waterway comes within 3.27 m and is about 0.64 degrees from parallel. All 37 sampled centers are within ten metres.",
+    "The nearest federal ditch is 27.77 m from the line, the named canal is about 1.05 km away and the nearest mapped gate is about 1.29 km away. No checked long patch edge had direct control-structure support."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_fields_20261230/verify216.py STUDY_CACHE EARLIER_ROOT MODERATE_CACHE CHANNEL_CACHE FIELDS_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T17:34:51.738936+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T18:04:11.916657+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_fields_20261230/fields-controls.md"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/edge_routes.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/controls.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/mappedflows.py",
+      "label": "Hydrography and control records"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

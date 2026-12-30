@@ -1,0 +1,118 @@
+{
+  "id": "heat216-shadow-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can actual channel bends change how much of the water is shaded?",
+  "summary": "The mapped bends changed the estimates only slightly compared with rotating all banks. Every shading treatment improved the western channels and made the inland channels worse.",
+  "question": "Does the height of an idealized bank combined with the mapped orientation of the water improve the timing and amount of solar uptake compared with open water?",
+  "method": [
+    "A low sun nearly aligned with a channel casts little shade across it. The same sun can shade a wide strip when crossing the banks. A reach may include several differently oriented bends."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Mapped centerlines for 551 of 553 reaches covered 98.71–99.18% of modeled surface area across starts. Two added Cosumnes reaches kept open-sky heating. With two-metre banks the projected shade intercepted 0.64–1.13% of incident sunlight and removed 0.78–1.99 W/m² averaged over full forecast steps.",
+    "Mean channel error increased from 0.81555°C to 0.82001°C. The result improved by 0.01272°C in the west and worsened by 0.02520°C inland. Only one of seven starts improved on direct channels.",
+    "Point error fell from 0.54180°C to 0.53467°C against holding at 0.84688°C. Rotated banks and uniformly distributed bearings gave 0.53459°C and 0.53464°C. Daily change error fell slightly from 0.25123°C to 0.25083°C for mapped bearings."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The map fixes centerline directions, without a survey of height, canopy or bank-face angles. The upstream Cosumnes identifiers are tuples and were recorded as unsupported after the initial reporter expected integers. The complete seven-date experiment ran after this reporting repair."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_optics.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Beam occlusion affects shortwave heating. The bearing controls reproduced almost all the effect here. Mapped direction alone does not establish actual shade over the water.",
+  "prediction": "The point estimates lost to both controls, and direct channels failed in one region. No placement or temperature gain can be attributed to real bends from this comparison.",
+  "decision": "Reject universal two-metre beam shading. Preserve mapped and rotated controls as sensitivity tests.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:46:19.224555+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject universal two-metre beam shading. Preserve mapped and rotated controls as sensitivity tests. Recorded at 2026-12-30T15:59:56.152950+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/shadow.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Grid archive receipt",
+      "path": "tools/validation/delta_turner_maps_20261230/map.json"
+    },
+    {
+      "label": "Earlier idealized bank height",
+      "path": "tools/validation/delta_heat_branches_20261230/exchange.md"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/batch.py",
+      "label": "Direct heat replay and exact restored control"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/shadow.py",
+      "label": "Tested physical alternatives"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/measure_optics.py",
+      "label": "Identical measurements and earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/shadow-levels.json",
+      "label": "Matched stations, source receipts and heat ledgers"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/shadow-changes.json",
+      "label": "Daily temperature changes and timing"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/shadow-checks.json",
+      "label": "Decisions under the registered criteria"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_optics.py",
+      "label": "Recompute safeguards from public evidence"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/reflection.py",
+      "label": "Regional solar clock and incidence"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

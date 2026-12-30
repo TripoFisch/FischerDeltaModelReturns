@@ -1,0 +1,70 @@
+{
+  "id": "ssc216-phase-20261230",
+  "title": "Can bed stress lead the reversing current?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "An earlier response of the bed to the changing tide helped Rio Vista and Turner Cut. It also pushed errors higher at Mallard and Holland.",
+  "question": "Can vertical diffusion explain an earlier sediment pulse without changing the water or fitting a tidal offset?",
+  "method": [
+    "Freeze the same hydrodynamic starts and bed. Change only the post-issue stress used for erosion, then repeat with twice as many vertical components."
+  ],
+  "measured": [
+    "Verify the analytical response, sediment mass and erosion timing. Compare five optical stations, holding, each week and numerical refinement."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "The water does not respond to this stress modification. A lead in bed stress alone cannot establish the correct momentum or observed erosion timing."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:08 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:24 UTC. Do not adopt the earlier stress response. Repair the failed high-frequency calculation and ask whether the assumed velocity profile matches field measurements."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_phase_20261230/protocol.md"
+    },
+    {
+      "label": "Original acceleration and finite-column experiment",
+      "path": "tools/validation/ssc216_phase_20261230/oscillatory.py"
+    },
+    {
+      "label": "Numerical and station checks",
+      "path": "tools/validation/ssc216_phase_20261230/verify_phase.py"
+    },
+    {
+      "label": "Original results and failed resolution limits",
+      "path": "tools/validation/ssc216_phase_20261230/results.json"
+    },
+    {
+      "label": "Analytical controls including the preserved failure",
+      "path": "tools/validation/ssc216_phase_20261230/check_modes.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_phase_20261230/README.md"
+    }
+  ],
+  "physics": "At the October start, 61.9% of all eroded mass entered the water while flow was strengthening. The single relaxation increased this to 65.7%. The original many-component approximation failed the fast response check and changed some station estimates too much on refinement.",
+  "prediction": "The original regional root mean square error was 6.261 mg/L. The leading derivative gave 6.253, a single decaying component 6.204 and the two sixteen-component columns 6.215 and 6.225. The single component improved Turner Cut from 6.489 to 6.071 but worsened Holland Cut from 2.895 to 3.202.",
+  "decision": "Do not adopt the earlier stress response. Repair the failed high-frequency calculation and ask whether the assumed velocity profile matches field measurements.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "results": [
+    "All 21 replays used the same initialized states. The unmodified control reproduced all three original channel fingerprints. Comparisons covered 17,745 matched optical quarters at five stations.",
+    "Using the single relaxation reduced Rio Vista error from 7.638 to 7.373 mg/L but raised Mallard error from 4.752 to 4.887. On the 13 station-periods with a prior observation its 5.566 mg/L still lost to holding at 4.799.",
+    "The fast harmonic check missed its 0.04% tolerance with a relative error of 0.0446%. Going from eight to sixteen modes changed individual estimates by as much as 0.427 and 0.089 mg/L against a 0.05 limit. Both aggregate changes were below 0.1%."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

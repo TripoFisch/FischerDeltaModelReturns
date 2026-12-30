@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-ebb-20261230",
+  "title": "Does the difference between branches survive within one ebb?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The branch that appeared to carry less deep sediment always dominated earlier in the ebb. The data cannot separate a branch effect from tidal timing.",
+  "question": "Does the smaller median sediment contrast under channel 454 dominance reflect the branch or the time in a tide?",
+  "method": [
+    "Keep the fork study measurements and the modeled port directions. Give each complete paired ebb one vote. Check sampling time, gaps and station offsets."
+  ],
+  "measured": [
+    "Count eligible ebbs, negative differences, elapsed tide fractions and paired switches in both directions."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "This was a follow-up to a pattern in reused observations. The ebb and branch classifications depend on modeled port directions. The 72 events are not necessarily independent."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:04 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:06 UTC. Reject a branch-dependent correction. Seek an independent lateral current profile or separate measurements in the two arms before using their apparent source differences."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_fork_20261230/ebb.md"
+    },
+    {
+      "label": "Within-ebb and directional pairing",
+      "path": "tools/validation/ssc216_fork_20261230/ebb.py"
+    },
+    {
+      "label": "Paired support, time separation and sensitivities",
+      "path": "tools/validation/ssc216_fork_20261230/ebb.json"
+    },
+    {
+      "label": "Censored tides, missing samples and direction tests",
+      "path": "tools/validation/ssc216_fork_20261230/check_ebb.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_fork_20261230/README.md"
+    }
+  ],
+  "physics": "Every one of 72 complete paired ebbs had its channel 454 majority earlier than its 440 majority. The median time separation was about 41% of the ebb duration in all three periods. Seventy ebbs had a sustained direct switch from 454 to 440. None had the reverse.",
+  "prediction": "When each tide had one vote, the median sediment differences were −2.25, −1.55 and −0.05 mg/L. The last comparison changed sign with a 15-minute timing shift or a wider majority margin. The previously pooled medians overstated the consistency of the association.",
+  "decision": "Reject a branch-dependent correction. Seek an independent lateral current profile or separate measurements in the two arms before using their apparent source differences.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "results": [
+    "Of 78 complete ebbs, four lacked valid pairs and two lacked enough readings from the less frequent class. Of the remaining 22, 24 and 26 ebbs by start, 17, 16 and 13 had a smaller lower sediment excess when 454 dominated.",
+    "In the second week of the final start, the median was 1.60 mg/L higher with a 454 majority. All five sensitivity tests preserved that direction for that week.",
+    "At sustained switches from 454 to 440 the paired medians, oriented as 454 minus 440, were −0.425, −0.525 and −1.60 mg/L. Reverse switches are essential to distinguish a changing tide from different sediment sources. No start had the required evidence."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

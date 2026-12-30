@@ -1,0 +1,81 @@
+{
+  "id": "ssc216-shadow-20261230",
+  "title": "Can one tidal signal serve both sensor heights?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A portable source prediction reproduced the earlier wake. Two ways of sharing the tidal change each left at least one October drift failure.",
+  "question": "Can a portable source-only forecast improve on the previous depth-specific prediction under meter drift?",
+  "method": [
+    "Test one common absolute excursion and one common fractional excursion. Require eligible pairs at or before issue and repeat both clock and drift checks."
+  ],
+  "measured": [
+    "Check independent numerical reproduction, rejection of missing data, paired incoming errors and each sensor's performance."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "The archive cannot demonstrate real-time historical performance. Observations in both heights can share errors. The standalone function has no live data or publication connection."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 15:30 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 15:36 UTC. Retain the isolated function for prospective shadow evaluation only. Keep all three variants out of the issued model."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_benicia_20261230/shadow.md"
+    },
+    {
+      "label": "Full stress matrix",
+      "path": "tools/validation/ssc216_benicia_20261230/shadow.json"
+    },
+    {
+      "label": "Portable source-only prediction",
+      "path": "tools/validation/ssc216_benicia_20261230/tide_wake.py"
+    },
+    {
+      "label": "Standalone synthetic tests",
+      "path": "tools/validation/ssc216_benicia_20261230/check_shadow.py"
+    },
+    {
+      "label": "Independent comparison",
+      "path": "tools/validation/ssc216_benicia_20261230/shadow.py"
+    },
+    {
+      "label": "Stress scenarios",
+      "path": "tools/validation/ssc216_benicia_20261230/gaps.py"
+    },
+    {
+      "label": "Original source forecast",
+      "path": "tools/validation/ssc216_benicia_20261230/benicia.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_memory_20261230/README.md"
+    },
+    {
+      "label": "Reproduction driver",
+      "path": "tools/validation/ssc216_memory_20261230/reproduce.py"
+    }
+  ],
+  "physics": "The portable function accepts flow and two earlier concentration series. It requires explicit receipt times, support and an identifiable tide. It returns a prediction for each height, separate from transport.",
+  "prediction": "The maximum difference from the earlier implementation was below 0.000008 mg/L. Neither sharing absolute changes nor sharing fractional changes passed every sensor test.",
+  "decision": "Retain the isolated function for prospective shadow evaluation only. Keep all three variants out of the issued model.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "All variants refused the eight-hour gap. The independent calculation used perfect delivery only as a hypothetical scenario. The historical receipt-time test still had no eligible pairs.",
+    "Of ten eligible history scenarios per start, separate predictions failed one each on October 18 and November 2. Shared absolute changes failed two in October. Shared fractional changes failed one in October. All three passed the ten November 19 scenarios."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, then replay and score the trusted archived inputs. The driver checks the numerical evidence against its recorded digest."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

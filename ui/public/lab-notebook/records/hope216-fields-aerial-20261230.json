@@ -1,0 +1,78 @@
+{
+  "id": "hope216-fields-aerial-20261230",
+  "title": "Is this rice-field division visible on independent aerial surveys?",
+  "question": "Does high-resolution imagery acquired before the flood show a stable strip or break along the mapped division?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "A narrow strip was visible in pre-flood aerial surveys, including two seasons that clear the contrast controls.",
+  "method": [
+    "Check the public USDA NAIP catalog for the fixed UTM strip, limited to 2018 through 2022 for physical layout. Do not retrieve weather, hydrology or any protected verification. Use the original registered line, preserving its endpoints. Select all complete, compatible four-band summer mosaics with acquisition before the target. Read only narrow official image windows extending at most 600 m north or south, with an ephemeral anonymous public link as needed and no saved signatures. Preserve survey registration, date, URL, window and original units.",
+    "Require a consistent along-line step in RGB and near infrared or a local strip narrower than 20 m in two or more different acquisitions. Compare paired color and vegetation-index contrasts in 3 m, 10 m and 20 m strips. Use 40 to 500 m parallel control lines, retain raw amplitudes and offset uncertainty without fitting the flood labels. Do not choose a plane from field response."
+  ],
+  "measured": [
+    "Require 80 percent usable line samples and at least 90 percent of 40 to 500 m translated controls weaker for physical evidence. Compare annual observations, sensor validity, grid and support. Retain secondary conflicting evidence."
+  ],
+  "limitations": [
+    "Color boundaries can indicate crops, paths, planted margins or a channel. A water-control structure requires separate evidence. NAIP brightness is not absolute radiometry, a surveyed bed or proof of standing water.",
+    "Raw brightness is meaningful within an image. Different flights need not share exposure, crop state or exact alignment."
+  ],
+  "physics": "The line was visible before the flood. A path, ditch, crop margin or check can have a similar color pattern.",
+  "prediction": "The study uses observed conditions or field sections to test a mechanism. It does not measure an issued forecast or performance against a competitor.",
+  "decision": "Retain physical separation as an offline hypothesis. Do not assign an elevation or water transfer from aerial brightness.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The public 0.6 m aerial images date to 15 July 2018, 17 June 2020 and 21 June 2022. The center ten metres were brighter than neighboring strips by about 25, 15 and 21 digital units. The vegetation index was lower by 0.174, 0.065 and 0.079.",
+    "The combined ten-metre strip checks passed in 2018 and 2022. In 2020 the vegetation comparison fell just below the 80 percent consistency test, at about 79.5 percent."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_fields_20261230/verify216.py STUDY_CACHE EARLIER_ROOT MODERATE_CACHE CHANNEL_CACHE FIELDS_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T17:36:53.394836+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T18:04:11.916657+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_fields_20261230/fields-aerial.md"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/orthostep.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/aerial.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/orthoindex.py",
+      "label": "Survey footprints and dates"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/orthostrips.py",
+      "label": "Local aerial window extraction"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

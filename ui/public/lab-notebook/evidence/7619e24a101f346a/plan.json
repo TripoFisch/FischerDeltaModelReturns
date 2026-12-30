@@ -1,0 +1,20 @@
+{
+  "id": "sutter-head-budget-20261230",
+  "question": "Can an excessive incoming tide alone explain the seasonal flow swings at Sutter and Steamboat, or is their local response to head also different?",
+  "method": [
+    "Use the clean pair and all unedited season clocks of sutter-meter-physics-20261230, with identical coverage gates. Resolve the twice-daily harmonic into a common elevation signal (mean of the two levels), a differential one and the local flow at each station. Decompose complex flow error into a stage contribution and a transfer contribution at the measured head. Use the two opposite factor orderings and their midpoint. Never apply a reconstruction to an actual forecast or fit a coefficient to the result.",
+    "As an optimistic diagnostic only, impose the observed complex common level wave on the modeled flow using the simulation's unchanged flow-to-level transfer. Also impose local level and the two-station difference separately. Compute complex error per start versus unchanged flow amplitude and phase. Report small differential denominators below 1 cm as unresolved. Test both model archives and each week. A level-only explanation requires at least a halving of excess at Sutter on all supported starts, without an increase at Steamboat.",
+    "Check linear continuity of the decomposition, exact clock, measurement sensitivity at ±1 cm of harmonic head, and direct comparison with per-site flow at the two forks. Attribute no cause in the presence of ambiguity."
+  ],
+  "measured": [
+    "Signed complex harmonic residuals, flow amplitude and phase, attribution under both orderings and uncertainty."
+  ],
+  "limitations": [
+    "These hypothetical tide substitutions require future measurements. The two sloughs are not a straight connecting reach and their mean water level is only a shared signal proxy."
+  ],
+  "reproduction": [
+    "Use the signed water series and recovered public CDEC level snapshots in the other two meter studies. No additional service downloads."
+  ],
+  "registered_at": "2026-12-30T16:09:57.112838+00:00",
+  "baseline": "ed9bfca79a042c3bfa4f7196e4e1bf5d17dcc82d"
+}

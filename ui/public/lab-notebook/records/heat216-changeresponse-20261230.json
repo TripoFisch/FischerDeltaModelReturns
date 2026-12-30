@@ -1,0 +1,199 @@
+{
+  "id": "heat216-changeresponse-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does a different thermometer response interval reverse the change in error?",
+  "summary": "The mean improvement persisted for instantaneous and averaged water readings. The reporting interval alone does not explain the launch differences.",
+  "question": "Are the water-temperature and daily-change comparisons stable to the observation support assumed for each verification reading?",
+  "method": [
+    "A nominal value at a reporting time can represent an instantaneous reading or a temporal average. The recorded clock does not identify a sensor's time constant. Test a range of one-sided response kernels on the simulated water line only. Do not shift real measurements or infer improved accuracy by choosing a new clock."
+  ],
+  "measured": [
+    "The seven development launches yield 50,189 matched temperatures and 45,941 exact changes at the earlier sites, and 17,976 and 16,566 at the ten others. The five-site subset has 11,624 and 10,782. At both observation cutoffs each interval uses this identical mask at the reported time."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At six fresh thermometers, error in daily changes was 0.2440°C for point sampling and 0.2438°C for a one-hour trailing average. At ten it was 0.3484 and 0.3482°C. Earlier paired estimates at ten missed by 0.3533 and 0.3531°C, respectively.",
+    "At ten fresh sites, the full water-temperature error ranged from 0.6512 to 0.6519°C under all four kernels versus 0.6744 to 0.6750°C for the earlier pair. Each new mean improved its full, late and change scores over both earlier point methods and holding for both clocks and both main groups.",
+    "For fresh inputs, every ten-site central 95% change contrast against the pair still included a loss. At six sites the improvement could also disappear after leaving out one launch."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The complete subset of additional thermometers has only five gauges. Their repeated observations within a forecast are correlated. Treat the difference of two gauge readings as another uncertain measurement. Tiny numerical differences can be much smaller than sensor uncertainty.",
+    "All intervals are hypothetical. Support is limited to forecast times strictly after the first hour even for the point reference. An initial clock assertion correctly stopped before scoring when pre-launch time slots were included by mistake. The final implementation verifies the forecast-only axis and refuses historical samples in every window."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changeresponse.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A slowly responding or interval-reporting thermometer effectively weights more than one instant of modeled water. Integrating the same forecast over the previous quarter hour or hour has a small effect relative to these mean errors. A response kernel cannot resolve spatial representativeness or sensor drift.",
+  "prediction": "The average ranking was insensitive to the four prescribed response assumptions on common support. This does not infer any actual instrument response time.",
+  "decision": "Retain the original timestamps and prior pairing. Keep the trailing responses as uncertainty checks only.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T19:09:40.908933+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the original timestamps and prior pairing. Keep the trailing responses as uncertainty checks only. Recorded at 2026-12-30T19:13:43.629174+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changeresponse.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "label": "Exact partition of 24-hour error changes",
+      "path": "tools/validation/heat216_change_20261230/changedrops.json"
+    },
+    {
+      "label": "Evidence of coherent air and water errors",
+      "path": "tools/validation/heat216_change_20261230/changeair.json"
+    },
+    {
+      "label": "Regional weather sources and issue checks",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.py"
+    },
+    {
+      "label": "Earlier daily air and station errors",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.json"
+    },
+    {
+      "label": "Atmospheric methods and limitations",
+      "path": "tools/validation/delta_marine_air_20261230/README.md"
+    },
+    {
+      "label": "Atmospheric comparisons for changeaccum",
+      "path": "tools/validation/heat216_change_20261230/changeaccum-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changefront",
+      "path": "tools/validation/heat216_change_20261230/changefront-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changecycle",
+      "path": "tools/validation/heat216_change_20261230/changecycle-checks.json"
+    },
+    {
+      "label": "Registered air forecasts and heat solution receipts",
+      "path": "tools/validation/heat216_change_20261230/changeforcing.json"
+    },
+    {
+      "label": "Matched level and change outcomes",
+      "path": "tools/validation/heat216_change_20261230/changeforcing-checks.json"
+    },
+    {
+      "label": "Weather brackets at supported times",
+      "path": "tools/validation/heat216_change_20261230/interpolation.md"
+    },
+    {
+      "label": "Measurement perturbation comparison",
+      "path": "tools/validation/heat216_change_20261230/changeinterval.json"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeresponse.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeresponse.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeresponse-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changeresponse.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/history_lock.py",
+      "label": "Assemble and verify prior support"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/point_stats.py",
+      "label": "Public denominators and uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/terms.py",
+      "label": "Additive heat components"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/trial.py",
+      "label": "Matched forecasts and unadjusted water"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/assess.py",
+      "label": "Across-site and across-launch checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changesupply.py",
+      "label": "Exact support and instrument controls"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeforcing.py",
+      "label": "Reconstruct the registered thermal solutions"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/check_numerics.py",
+      "label": "Synthetic response and retention checks"
+    }
+  ]
+}

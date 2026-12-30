@@ -1,0 +1,74 @@
+{
+  "id": "ssc216-memory-20261230",
+  "title": "Does sediment release remember a reversing tide?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "All three delayed responses increased the average sediment error. Turner Cut lost the most with the signed response.",
+  "question": "Can delayed bed stress improve the timing and size of suspended sediment changes in a tidal channel?",
+  "method": [
+    "Keep water and the initial suspended and stored sediment fixed. Compare lagged stress, signed friction velocity and a nonlinear turbulence reservoir on the three open Delta replays."
+  ],
+  "measured": [
+    "Check sediment accounting, absolute and squared errors against five optical stations, errors by week and station and a last-reading forecast."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "No turbulent energy measurements were available. The proposed relaxation times describe working hypotheses about current reversals."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 15:18 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 15:35 UTC. Keep the existing erosion calculation. Check the numerical decay of the energy store separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_memory_20261230/protocol.md"
+    },
+    {
+      "label": "Matched errors, sensitivity and mass ledgers",
+      "path": "tools/validation/ssc216_memory_20261230/results.json"
+    },
+    {
+      "label": "Three candidate closures",
+      "path": "tools/validation/ssc216_memory_20261230/memory.py"
+    },
+    {
+      "label": "Common verification",
+      "path": "tools/validation/ssc216_memory_20261230/grade.py"
+    },
+    {
+      "label": "Reversal and decay checks",
+      "path": "tools/validation/ssc216_memory_20261230/check_memory.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_memory_20261230/README.md"
+    },
+    {
+      "label": "Reproduction driver",
+      "path": "tools/validation/ssc216_memory_20261230/reproduce.py"
+    }
+  ],
+  "physics": "Each candidate started from the same bed and water inventories. The largest relative sediment imbalance was below 4.1 parts per billion. Memory changed erosion timing even where the bed almost emptied at every strong tide.",
+  "prediction": "Across all five stations, the current root mean square error was 6.261 mg/L. Lagged stress gave 6.299, signed velocity 6.305 and the nonlinear energy store 6.283.",
+  "decision": "Keep the existing erosion calculation. Check the numerical decay of the energy store separately.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "results": [
+    "The controls reproduced the earlier channel fingerprints for all three starts. Across 17,745 matched quarters, mean absolute error rose from 3.502 mg/L to 3.547, 3.554 and 3.527 respectively.",
+    "At Turner Cut the signed response raised root mean square error from 6.489 to 6.583 mg/L. At Holland Cut it changed 2.895 to 2.903. The energy store passed the station tolerance and missed the overall target.",
+    "On the 13 station-periods where a comparison was possible, holding the most recent observation gave 4.799 mg/L against 5.609 for the original model and 5.631 for the energy store."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, then replay and score the trusted archived inputs. The driver checks the numerical evidence against its recorded digest."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "budget216-calibration-20261230",
+  "title": "How much could a gauge calibration shift change the apparent gains?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Independent but time-consistent station scale errors preserved all eight original and later comparisons at ±5%. Allowing receiver drift changed two conclusions.",
+  "question": "Are the upstream delivery advantages robust to unknown but consistent station calibration, and how vulnerable are they to drift between the issue and verification?",
+  "method": [
+    "Rebuild the independent fixed route for both inlets under one-hour reporting lag. Reproduce the original seven full releases and all shifted daily and weekly errors before using response decompositions.",
+    "Try every combination of independent 5% station gain signs with a common gain at the same gauge over both prefix and verification. Separately, allow the receiver to change gain across the cutoff. Keep the same frozen prediction method and no retuning."
+  ],
+  "measured": [
+    "Show unperturbed RMSE and volume accounting, corner-specific paired squared-error gain, least favorable calibration and break-even stress. Leave all ordinary scores unchanged."
+  ],
+  "limitations": [
+    "Five percent is an explicit stress scenario, not a certified uncertainty for any gauge. Timing, depth, fouling, random outliers and missing reports require other controls.",
+    "The combinations are a sensitivity calculation. Counts of box corners do not estimate a probability or sensor precision."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 19:08 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 19:10 UTC. Keep the raw score and independent-target safeguards. Track stable calibration separately from possible drift, without inferring a real instrument fault."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_calibration_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_calibration_20261230/calibration_box.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_calibration_20261230/check_calibration.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_calibration_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_calibration_20261230/README.md"
+    }
+  ],
+  "physics": "A common station calibration affects both the prior hold and its later verification. A discontinuity changes their difference much more directly.",
+  "prediction": "Under the constructed discontinuity, three of sixteen Freeport daily combinations and four weekly combinations erased the direct-route advantage. No original Freeport or Vernalis comparison reversed at 5%.",
+  "decision": "Keep the raw score and independent-target safeguards. Track stable calibration separately from possible drift, without inferring a real instrument fault.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "results": [
+    "Across the original seven starts and later daily and weekly issues, all eight fixed-calibration comparisons retained positive paired squared-error advantage.",
+    "The earliest adverse discontinuity for later Freeport starts was ±4.72% on the first day and ±3.64% over a week. These are independent scale bounds on the two sides of issue.",
+    "The least favorable Vernalis first-day discontinuity reached break-even at ±5.24% on the original starts."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

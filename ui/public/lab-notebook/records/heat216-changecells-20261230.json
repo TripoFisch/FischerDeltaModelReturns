@@ -1,0 +1,186 @@
+{
+  "id": "heat216-changecells-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Is one forecast weather cell responsible for the air improvement?",
+  "summary": "Omitting any one of three weather cells retained the average air advantage, though only a few launch comparisons were decisive.",
+  "question": "What happens if we omit the western or one of the two inland weather cells when computing the serial regional mean?",
+  "method": [
+    "The two western station observations share a model cell. The three weather trajectories have equal weight in the standard method. Dropping a trajectory reveals whether the improvement relies on one geographic regime. It is not permission to report a missing forecast as complete."
+  ],
+  "measured": [
+    "Seven existing runs, with water and weather forecasts overlapping 334 hours on six and 332 on the last. At 30-minute tolerance there are 753 Sacramento, 748 Stockton, 733 Travis and 334 Rush Ranch air temperature matches. At 15 minutes Sacramento has 752. The daily check uses 94 monitored days with at least four time slots and at least two air stations each."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At 30-minute matching, air error was 3.7112°C for the earlier pair and 3.6208°C for the full persistent mixture. Leaving out the western, southern or northern cell gave 3.6560, 3.6704 and 3.6145°C respectively.",
+    "The same ordering relative to the earlier pair held at 15 minutes and in the second week. With the western cell removed the forecast improved full-period error on four starts. The southern and northern omissions improved it on four and five, respectively.",
+    "Both western measured stations remain in every test. Removing one forecast trajectory does not remove its paired measurement."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "Travis and Rush Ranch have different observed temperatures and share a model forecast grid cell. These are air temperature errors at reporting sites. Actual late deliveries remain unknown. The same development dates have informed earlier tests."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changecells.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Equal geographic weights limit the influence of any one trajectory. The two western stations still occupy a shared forecast cell, so three grid values cannot resolve local differences in cooling or marine air.",
+  "prediction": "The average air result cleared the registered trigger for a separate water study. Performance over individual starts did not support a general reliability claim.",
+  "decision": "Proceed to a controlled water sensitivity study under all three omissions. Keep the strict missing-cell refusal in the offline interface.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T19:02:35.689960+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Proceed to a controlled water sensitivity study under all three omissions. Keep the strict missing-cell refusal in the offline interface. Recorded at 2026-12-30T19:10:16.906729+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changecells.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "label": "Exact partition of 24-hour error changes",
+      "path": "tools/validation/heat216_change_20261230/changedrops.json"
+    },
+    {
+      "label": "Evidence of coherent air and water errors",
+      "path": "tools/validation/heat216_change_20261230/changeair.json"
+    },
+    {
+      "label": "Regional weather sources and issue checks",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.py"
+    },
+    {
+      "label": "Earlier daily air and station errors",
+      "path": "tools/validation/heat216_tidal_20261230/aircells.json"
+    },
+    {
+      "label": "Atmospheric methods and limitations",
+      "path": "tools/validation/delta_marine_air_20261230/README.md"
+    },
+    {
+      "label": "Atmospheric comparisons for changeaccum",
+      "path": "tools/validation/heat216_change_20261230/changeaccum-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changefront",
+      "path": "tools/validation/heat216_change_20261230/changefront-checks.json"
+    },
+    {
+      "label": "Atmospheric comparisons for changecycle",
+      "path": "tools/validation/heat216_change_20261230/changecycle-checks.json"
+    },
+    {
+      "label": "Registered air forecasts and heat solution receipts",
+      "path": "tools/validation/heat216_change_20261230/changeforcing.json"
+    },
+    {
+      "label": "Matched level and change outcomes",
+      "path": "tools/validation/heat216_change_20261230/changeforcing-checks.json"
+    },
+    {
+      "label": "Weather brackets at supported times",
+      "path": "tools/validation/heat216_change_20261230/interpolation.md"
+    },
+    {
+      "label": "Three-cell mixed air verification controls",
+      "path": "tools/validation/heat216_change_20261230/changeregime.json"
+    },
+    {
+      "label": "Source support and weather read adapter",
+      "path": "tools/validation/heat216_change_20261230/changeissue.json"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changecells.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changecells.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changecells-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changecells.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/weather_lock.py",
+      "label": "Air inputs and timing"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/point_stats.py",
+      "label": "Frozen controls"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/air_stats.py",
+      "label": "Station and daily checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeaccum.py",
+      "label": "Atmospheric memory"
+    }
+  ]
+}

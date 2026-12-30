@@ -1,0 +1,20 @@
+{
+  "id": "slough-planform-20261230",
+  "question": "Do the mapped banks along the slough routes imply abrupt cross-section changes that the reach-averaged flow misses, and where are such estimates defensible?",
+  "method": [
+    "Freeze the original regional bank polygon, hydraulic axes and archived effective widths and depths of the three meter starts. Examine every channel 375 to 390, plus flows through 418 to 423 as main-stem controls. Include Turner, Holland, Middle and Old River control channels 172,117,144,106,90. No different station selection after outcomes. Recover the contiguous wetted chord containing the directed axis at regular intervals of 0.5, 1 and 2 nominal top widths. Use only within-reach chords at least one nominal width away from a junction. Locate the chord by intersection with the connected mapped water through the axis. Flag absent, broad or clipped chords rather than silently borrowing another waterway.",
+    "A reach needs at least five valid interior samples with at least 90% support, median width between 0.5 and 2 times the replay mean and each retained width between 0.4 and 2.5 times the median. Report reasons for omission. Compare signed sudden-expansion loss proxies as the sum of squares of positive normalized velocity drops along the sampled river, with velocity inversely proportional to width, depth fixed. Normalize by the harmonic mean so mean relative velocity is one. Reverse the full profile for negative flow. Bound the interpretation as a sudden expansion sensitivity. Do not add an adjustable multiplier or claim bathymetric validation.",
+    "Verify against hand-built constant-width, expansion, contraction and side-channel shapes. Test convergence across spatial samples and score no simulated outcome until the mechanism is separately registered."
+  ],
+  "measured": [
+    "Widths in metres, supported lengths, loss coefficients in both directions and consistency between resolutions."
+  ],
+  "limitations": [
+    "Mapped edges do not determine water depth, bridge piers or hydraulic losses. A smooth expansion has less separation than the sudden limit."
+  ],
+  "reproduction": [
+    "Use the original extract.zip and regional shoreline from the station projection study plus frozen Turner flow network files, no new field or withheld inputs."
+  ],
+  "registered_at": "2026-12-30T16:18:12.156035+00:00",
+  "baseline": "cdc5a7b131431e7123b10076a9060fae39cf2526"
+}

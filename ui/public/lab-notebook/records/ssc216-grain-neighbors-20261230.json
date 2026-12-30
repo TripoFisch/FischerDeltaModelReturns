@@ -1,0 +1,65 @@
+{
+  "id": "ssc216-grain-neighbors-20261230",
+  "title": "Do nearby Delta optical gauges miss in opposite directions on the same field visits?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Old River and Holland Cut were never sampled on the same date among the accepted optical and bottle pairs. Differences between days could matter.",
+  "question": "Could different collection days and methods explain the Old River and Holland Cut disagreement?",
+  "method": [
+    "Hold Old River versus Holland Cut as the primary contrast. Report the same comparison at all other combinations within each optical unit."
+  ],
+  "measured": [
+    "Compare sign and magnitude, with simultaneous timing, whole-bottle reading stresses and one-visit omissions."
+  ],
+  "limitations": [
+    "These are regional gauge conversions at separate sites. A persistent difference cannot identify particle size, instrument bias or a station coordinate.",
+    "Method and gauge location can be confounded. A seven-day match cannot establish an instantaneous hydraulic or sediment connection."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:12 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:19 UTC. Withhold a site effect. A coordinated multi-site campaign on the same tide, clock and laboratory method is needed to test the contrast."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/neighbors.md"
+    },
+    {
+      "label": "Non-reusing time and method matches",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/neighbors.py"
+    },
+    {
+      "label": "Clock, pairing, ordering and stress checks",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/check_neighbors.py"
+    },
+    {
+      "label": "Every eligible station combination",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/neighbors.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/README.md"
+    }
+  ],
+  "physics": "A two-hour same-method screen gave only one matched visit across all four eligible station comparisons. That visit paired Old River and Turner Cut. The primary comparison had zero.",
+  "prediction": "With the much looser seven-day rule the typical measured-to-estimated factor at Holland Cut was 2.30 times the Old River factor over eight paired visits. These are different days with potentially different water.",
+  "decision": "Withhold a site effect. A coordinated multi-site campaign on the same tide, clock and laboratory method is needed to test the contrast.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "Holland Cut and Turner Cut had three same-day pairs and 16 within seven days. Their median ratio on the latter was 1.71.",
+    "Mallard Island and Rio Vista had four same-day pairs but no compatible same-method matches in the seven-day comparison. In total none of the four comparisons reached the threshold of eight primary pairs."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

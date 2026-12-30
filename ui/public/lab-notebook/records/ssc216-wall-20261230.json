@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-wall-20261230",
+  "title": "Does the assumed wall friction fit actual lower currents?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Measured lower currents varied far less from the mean than the first theory assumed. A moving lower layer gave much closer semidiurnal estimates.",
+  "question": "Can a finite vertical resistance explain the measured strength and timing of the tidal current near the bed?",
+  "method": [
+    "Use only the earlier seasonal velocity windows. Set the speed scale from the first fortnight. Compare predicted and measured complex tidal coefficients in the second."
+  ],
+  "measured": [
+    "Count supported records, amplitude and phase differences and complex velocity errors against uniform flow and a steady vertical profile."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "These are conditional harmonic estimates from sampled depths at other stations and times. They cannot establish a Benicia velocity profile or the current through an entire channel."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:14 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:33 UTC. Use both effective wall laws for a separate transport experiment. Keep the observed mean current and this conditional test out of issued predictions."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_wall_20261230/protocol.md"
+    },
+    {
+      "label": "Complex tidal gain and station comparisons",
+      "path": "tools/validation/ssc216_wall_20261230/wall.py"
+    },
+    {
+      "label": "Supported periods, timing and current errors",
+      "path": "tools/validation/ssc216_wall_20261230/results.json"
+    },
+    {
+      "label": "Physical and numerical controls",
+      "path": "tools/validation/ssc216_wall_20261230/check_wall.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_wall_20261230/README.md"
+    }
+  ],
+  "physics": "The viscosity inferred from a depth-averaged mixing law and a wall matched to a log velocity profile both passed the primary six profile comparisons. The mass of mud at Benicia was never used to set the wall parameters.",
+  "prediction": "On the second fortnight the mean complex error in the lower semidiurnal current was 0.0790 m/s for equal velocities, 0.1574 with zero velocity at the bed, 0.0235 for the log-matched wall and 0.0213 for the eddy-matched wall.",
+  "decision": "Use both effective wall laws for a separate transport experiment. Keep the observed mean current and this conditional test out of issued predictions.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "Six of nine station-months met support requirements. On the first fortnight the same errors were 0.0642, 0.1732, 0.0233 and 0.0251 m/s respectively.",
+    "Both effective walls beat plug flow on all six second fortnights at the main frequency. The relative timing had the measured sign in five.",
+    "At 1,490 minutes, second-fortnight mean errors were 0.0197 m/s for uniform velocity, 0.0126 for the logarithmic wall and 0.0135 for the eddy wall. Only three of six comparisons improved and only one had the measured timing direction."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

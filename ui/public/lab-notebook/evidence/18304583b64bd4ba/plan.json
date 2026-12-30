@@ -1,0 +1,20 @@
+{
+  "id": "salt-clock-transition-20261230",
+  "question": "Can we avoid an abrupt shift near launch and keep the timing gains over the following tides?",
+  "method": [
+    "Keep the earlier continuous correction and wave and rate midpoint. Use the four delivery masks and the six historic starts. Test three independent changes to the midpoint difference before clipping, and a fourth control with a constant discount. No change to hydraulic or station forecasts, timing selection or data requirements.",
+    "First, introduce the midpoint change with a raised cosine starting at zero at issue and reaching one over the next double M2 period. Second, compare the earlier station projection with the hydraulic estimate over the first 100 predicted quarters. Both must come from the same scenario. Project the centered difference between station and hydraulic estimates onto the centered midpoint change before averaging the point estimates. Bound the fraction to the interval from zero to one. Third, let that fraction change with the local 100-quarter window across the forecast. For an unavailable station or zero correction energy use no timing change in projection methods. Compare to half the initial midpoint change throughout to isolate any effect of shrinking the change.",
+    "Check all earlier forecast controls exactly. Inspect both main horizons, first and final days, wins against holding and QUAL on the 21 and 15 matches, large losses relative to both controls and per-date joint improvements. For each method quantify the first 15-minute change from a measured launch reading when observed at nominal time. Recheck on a known periodic pulse and on conflicting, missing and flat estimates. Require lower paired mean RMSE and MAE at five days and overall under all masks, four or more dates improving on both, no large losses on those two windows or on day one, and no lost matched wins against holding or QUAL compared with the continuous control. Retain day-one average gains. Check the effect on agreement with the first measured state."
+  ],
+  "measured": [
+    "Early and late error, maximum and mean launch step, health of first-day comparisons, matched competitor and station outcomes."
+  ],
+  "limitations": [
+    "The forecast of the station is available in this replay from prelaunch data. It shares that history with the hydraulic adjustment. It is not an independent sensor. A smaller first step can still be less accurate."
+  ],
+  "reproduction": [
+    "Use earlier locked predictions and scenario controls. Freeze two independent runs before scoring. Preserve the earlier failures and controls."
+  ],
+  "registered_at": "2026-12-30T17:40:34.138791+00:00",
+  "baseline": "227edc1cae87a8300e0cd794357a95d8d216e424"
+}

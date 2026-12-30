@@ -1,0 +1,67 @@
+{
+  "id": "budget216-finite-20261230",
+  "title": "What if the upstream pulse ends while it is still traveling down the river?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Ending the incoming disturbance rescued Colusa but erased much of the longer gain elsewhere. No fixed duration met the prior conditions.",
+  "question": "Can finite-duration inflows preserve the first-day gain from parallel routes without carrying a false rise or fall for the rest of the fortnight?",
+  "method": [
+    "Use the prior constrained three-speed mixture and the same prefix-only measurements. Add a documented one-speed fallback if its history is insufficient.",
+    "End the observed pulse abruptly after cutoff, return gradually over one mean transit or approach the measured prior 72-hour mean in one day. Keep every unit of water in transit on the same paths."
+  ],
+  "measured": [
+    "Compare the held receiver and permanent inflow rule with the three finite-wave trials on common daily, first-day and 14-day scores. Include sparse, late and adverse cases and require budget closure."
+  ],
+  "limitations": [
+    "The incoming continuation beyond cutoff is hypothetical. A measured post-issue withdrawal or release schedule was unavailable.",
+    "An unobserved future inflow is assumed explicitly. The measured history does not contain a sealed issue-time record."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:08 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:10 UTC. Keep the finite-wave rules experimental. Distinguish regulated releases from short pulses before choosing a continuation."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_finite_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_finite_20261230/finite_boundary.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_finite_20261230/check_finite.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_finite_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_finite_20261230/README.md"
+    }
+  ],
+  "physics": "Every inlet and final inventory was recomputed. Numerical closure stayed within six parts in a quadrillion across all 105 cases.",
+  "prediction": "Ending the pulse immediately improved the four-site full score by 0.44%, short of 1%. Decaying over one travel time helped the first day by 20.45% but left full-period error virtually unchanged.",
+  "decision": "Keep the finite-wave rules experimental. Distinguish regulated releases from short pulses before choosing a continuation.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "At Colusa a sudden end reduced 14-day error from 45.35 to 24.74 cubic metres per second. Holding measured 25.54.",
+    "Gradual decay improved the first day for all seven Vernalis starts and six of seven Ripon starts. The advantage at Marysville was numerically negligible over two weeks.",
+    "All seven starts and fifteen routes had matched support. November 19 at Freeport used one path."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

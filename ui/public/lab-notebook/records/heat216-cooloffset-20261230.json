@@ -1,0 +1,176 @@
+{
+  "id": "heat216-cooloffset-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Could small sensor offsets reverse the cooling-window result?",
+  "summary": "The rolling estimate retained its average advantage under the tested sustained thermometer offsets. This diagnostic does not establish instrument calibration in the field.",
+  "question": "Does the small forecast advantage over earlier temperature guidance survive plausible independent thermometer offsets, including the donor instruments?",
+  "method": [
+    "Shifting initialization alone confuses a possible persistent sensor calibration offset with a physical heating event. A fixed bias changes the measured series before and after issue together. It also alters the control point forecast and any peer contribution from that thermometer."
+  ],
+  "measured": [
+    "Pair the fixed seven launch windows and exact UTC readings on separate additional and earlier groups of ten and six Delta gauges. The 18,031 and 50,345 observations cover 40 and 39 station-launch pairs. Each station's temperature root mean square error in °C is averaged within its start, then over the seven starts equally. The same sample support applies to channel, point and holding.",
+    "Use the shorter of archived water and meteorological support. This reaches hour 334 at six starts or hour 332 on 19 November. The final day is partial. Test day-to-day changes only between actual readings 24 hours apart."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "For six routine thermometers, all 64 combinations of persistent +0.1°C and −0.1°C shifts were used. Each offset affected its pre-issue point history, holding and verification temperature together. At ten additional thermometers, both local endpoint shifts were included with the same shared donor pattern and a fixed sign across dates.",
+    "Before shifting anything, reproduced the earlier channel, holding, matched previous point method and rolling estimate at every gauge and launch. The signs were alternatives for testing only. No recorded measurement or archived physical water was changed.",
+    "At the original six the rolling method's full-period mean error stayed between 0.004 and 0.020°C lower than the earlier point method, and between 0.305 and 0.326°C below holding. The additional gauges retained 0.052 to 0.081°C lower average error than the prior method, and 0.248 to 0.271°C below holding.",
+    "In the second week the smallest remaining gains over the earlier point methods were 0.029°C at the original sites and 0.059°C at additional sites. These are finite endpoint scenarios, not bounds for arbitrary sensor defects."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The ±0.1°C scenarios are illustrative. Constant instrument bias is different from drift, timing errors, fouling or a spatial sampling mismatch. The existing hydraulic and heat restart stays fixed in this conditional comparison."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_weather_20261230/audit_cooloffset.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A persistent thermometer offset shifts its own history and measured outcome together. It can also alter every nearby point forecast using its signal. The test keeps that shared effect coherent across all seven launches.",
+  "prediction": "The mean difference has some robustness to these assumed static offsets. This cannot resolve the sampling uncertainty across dates or infer what field instruments actually did.",
+  "decision": "Retain the observation-offset check with the research evidence. No calibration correction, model promotion or scorecard update is justified.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:32:57.003442+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the observation-offset check with the research evidence. No calibration correction, model promotion or scorecard update is justified. Recorded at 2026-12-30T17:34:14.046341+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_weather_20261230/cooloffset.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_weather_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Frozen rolling thermal comparison",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.md"
+    },
+    {
+      "label": "Earlier target-only offset assumptions",
+      "path": "tools/validation/heat216_residence_20261230/thermreceipt.md"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/cooloffset.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/cooloffset.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/cooloffset-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_cooloffset.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/campaign.py",
+      "label": "Exact water, contact temperature and thermal sensitivities"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather_review.py",
+      "label": "Common launch, station, omission and daily change tests"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/networklag.py",
+      "label": "Earlier point model and delayed data controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/heatimpulse.py",
+      "label": "Thermal response for forecast increments"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.py",
+      "label": "Admissible pre-issue gap treatment"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.py",
+      "label": "Paired daily and tidal estimate"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.json",
+      "label": "Identical forecast comparison"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/clockgrid.py",
+      "label": "Separated donor and target inputs"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/pointbias.py",
+      "label": "Exact separation of point changes and offsets"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_pointbias.py",
+      "label": "Matched launch comparisons and block uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermblocks.py",
+      "label": "Launch resampling procedure"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/convective.py",
+      "label": "Exact source flux and derivative"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder.py",
+      "label": "Thermal window integration"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder.json",
+      "label": "Historical thermal response controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py",
+      "label": "Standalone NumPy estimate and clock checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/cooldonors.py",
+      "label": "Matched earlier and extra-site controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_cooldonors.py",
+      "label": "Support, omissions and paired uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json",
+      "label": "Unshifted matched scores"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/rebuild.py",
+      "label": "Recomputed source-gauge guidance"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

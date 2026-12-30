@@ -1,0 +1,79 @@
+{
+  "id": "hope216-channels-footprint-20261230",
+  "title": "Does the missed water follow closed floodplain shelves or managed boundaries?",
+  "question": "Which spatial mechanism could resolve the large February and May misses without raising the river artificially?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Over half of later missed water lay above the gauge even using the lowest measured ground in each cell and a half-metre allowance.",
+  "method": [
+    "Work on the same 26 scenes. Partition missed water and newly visible water by measured height relative to the floodplain, mapped marsh, open water and neither. Keep the original reach and external gauge level with 0.12 m and 0.50 m stress bands. Count strong optical support separately.",
+    "Within earlier and later periods compare missing optical components to the named canal, median unconditioned ground, prior observed water and features with long straight edges. Use an eight-neighbor alternative and require paired support on all 26 days. Compare the original elevation to an independently recomputed local one-metre bottom instead of hiding differences with a datum correction."
+  ],
+  "measured": [
+    "For 1 hectare or larger patches report maximum area and dominant long straight boundaries. Summarize fraction of each miss group disagreeing with water level under both terrain summaries. Check reversing masks and a direct open-water threshold."
+  ],
+  "limitations": [
+    "Bare-earth lidar may be hydroflattened and includes no historical outlet schedule. Straight edges are compatible with engineered use, sensor artifacts or the site boundary, not proof of irrigation.",
+    "The local minimum and median derive from the same survey. A straight edge does not identify a specific drain, crop or control structure. The strong optical test still uses related channels on the same sensor."
+  ],
+  "physics": "The elevation product contains a large flat shelf. Independent resampling of the same product cannot reveal depressions removed during survey processing. Some boundaries follow long straight segments even after excluding cloud and frame edges.",
+  "prediction": "The study uses observed conditions or field sections to test a mechanism. It does not measure an issued forecast or performance against a competitor.",
+  "decision": "Keep local exposure and lateral water supply as separate hypotheses. Seek genuinely new ground shots and field histories on both sides of the straight edges. Do not raise the gauge or channel bed.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Among 18,514 later misses, the ten-metre median terrain stood at least half a metre above the gauge in 10,601 cells. The one-metre minimum in each cell still gave 10,521. Of the misses, 13,473 were outside the mapped wetland classes used here.",
+    "On 13 February 2023 all 7,402 missed cells exceeded the half-metre allowance by either terrain measure. Of these, 5,753 had agreement across the screened indicators. A contiguous patch included 2,130 cells and had a 370 m straight edge against observed dry ground.",
+    "On 24 May 2023 all 2,500 missed cells exceeded the allowance but just 372 survived the stronger optical check. In contrast the April 14 minimum-ground test found zero such cells among 2,445 misses."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_channels_20261230/verify216.py STUDY_CACHE EARLIER_ROOT MODERATE_CACHE CHANNEL_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T17:23:13.357764+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T17:31:03.696956+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_channels_20261230/channels-footprint.md"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/footprint.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/footprint.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/retention.json",
+      "label": "Original and repeated detections"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/geometry.json",
+      "label": "Paired reach and grid"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

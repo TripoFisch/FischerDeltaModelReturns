@@ -1,0 +1,111 @@
+{
+  "id": "heat216-windbias-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Could an unknown thermometer offset erase the relative-wind advantage?",
+  "summary": "The relative-wind station gain survives the assumed gauge errors. The direct channel advantage is fragile when a single August launch or an influential gauge is omitted.",
+  "question": "For fixed temperature forecasts, how large would observation offsets need to be to reverse the apparent improvement from the relative direction of water and wind?",
+  "method": [
+    "Subtraction of squared errors cancels the quadratic term in a shared observation error. The resulting paired advantage is linear in any hypothetical temperature offset. Independent bounded offsets for each gauge, shorter periods of fouling, or measurement-by-measurement quantization can have different leverage. This sensitivity concerns evaluation only and does not address assimilation of inaccurate inputs."
+  ],
+  "measured": [
+    "Direct and adjusted estimates with the earlier matched station errors, plus exact worst-case bounds on the equally weighted mean squared error difference at fixed forecasts."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "All 39 station-start combinations and 50,345 temperatures reproduced the earlier paired biases and RMSE values. For this sensitivity only, equal-start mean squared error favored relative wind by 0.003016°C² for the station forecast and 0.003144°C² in the channel solver against their respective controls.",
+    "With all launches, reversing those gains via independently chosen fixed offsets per gauge requires at least 0.224°C at stations and 0.233°C in channels. Allowing a different sign for every 25-hour period lowers those thresholds to 0.216°C and 0.224°C respectively.",
+    "Omitting August 19 reduced the channel threshold for persistent offsets to 0.0245°C. Omitting BDL reduced it to 0.0442°C and dropping MAL to 0.0875°C. Against holding, the direct channel threshold was 0.0626°C overall. Holding already performed better in squared error if October 18, November 19 or Rio Vista was omitted individually.",
+    "The adjusted station estimate beat its unchanged, perpendicular and reversed wind controls and holding under both offset stress levels and every individual date or station omission. Both station and channel estimates passed those tests against the two directional controls."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The perturbations apply only to the verifying observations. They do not change the values used to start forecasts. The bounds are stress tests and are unrelated to any certified sensor tolerance."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_windbias.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A shared observation offset changes the difference in squared errors in proportion to how far apart the predictions are. A slight improvement can therefore be stable against sensor error. Omission sensitivity still limits the evidence for the modeled water itself.",
+  "prediction": "The station comparison alone passed these tests. The regional and coverage failures of the original experiment still govern its decision.",
+  "decision": "Retain the directional result for research. Reject a claim of robust improvement for the simulated channel across these starts.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:11:02.666836+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the directional result for research. Reject a claim of robust improvement for the simulated channel across these starts. Recorded at 2026-12-30T16:12:56.189037+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/windbias.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Frozen wind comparisons",
+      "path": "tools/validation/heat216_optics_20261230/slip-levels.json"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/windbias.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/windbias.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/windbias-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_windbias.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip.py",
+      "label": "Fixed forecast calculation"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/density.py",
+      "label": "Thermometer acceptance rules"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/density.json",
+      "label": "Frozen observation digest"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

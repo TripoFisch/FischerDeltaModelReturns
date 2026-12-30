@@ -1,0 +1,138 @@
+{
+  "id": "heat216-changeblend-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Should the temperature forecast switch air scenarios as the water loses its starting heat?",
+  "summary": "Retaining some of the original weather until the water equilibrated helped daily temperature changes. It lost part of the temperature gain at the newer gauges.",
+  "question": "Can a gradual shift between forecasts keep the paired level improvement and the earlier daily response?",
+  "method": [
+    "The amount of starting heat retained by the modeled water decays with surface heat-loss slope divided by its heat capacity per unit area. In the early stages one air solution may retain local history, whereas later a spatially averaged weather estimate could be less sensitive to long-lived air bias."
+  ],
+  "measured": [
+    "Recheck the seven historical 2026 launches through 334 hours at the first six and 332 on 19 November. The original six gauges supplied 50,345 readings and 46,089 exact 24-hour pairs. The added ten supplied 18,031 readings and 16,612 pairs. Five further gauges with 12,884 readings are reported separately."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At the original six, fresh error reached 0.5063°C for temperatures and 0.2448°C for changes, versus 0.5066 and 0.2471°C with both new air forecasts alone. At the newer ten it reached 0.6786°C and 0.3516°C, versus 0.6740 and 0.3531°C.",
+    "Retaining the original driver too long increased week-two error at both groups. At the ten gauges with four-hour delays the level missed by 0.7026°C and changes by 0.3510°C. Reversing the blend increased the fresh level error to 0.6912°C.",
+    "A one-day switch gave 0.5061 and 0.6737°C on fresh levels but 0.3531°C on daily changes in the ten-gauge group. Leaving out one launch or gauge could erase the daily-change advantage."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The complete subset of additional thermometers has only five gauges. Their repeated observations within a forecast are correlated. Treat the difference of two gauge readings as another uncertain measurement. Tiny numerical differences can be much smaller than sensor uncertainty."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changeblend.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A local heat-loss derivative gives a physically meaningful scale for the water response. It cannot tell us how air forecast skill changes with lead time. The test averaged thermometer predictions and separately averaged water at the same weights.",
+  "prediction": "A slight change improvement in the two groups was offset by poorer second-week forecasts. The original six reached six joint wins on fresh reports and seven with delays. The ten reached five at both cutoffs.",
+  "decision": "Reject the switch as a replacement. Trace the atmospheric contribution and test whether changing the arrival of the thermal signal can improve both targets.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:34:38.684158+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the switch as a replacement. Trace the atmospheric contribution and test whether changing the arrival of the thermal signal can improve both targets. Recorded at 2026-12-30T18:38:51.282622+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changeblend.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeblend.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeblend.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changeblend-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changeblend.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/history_lock.py",
+      "label": "Assemble and verify prior support"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/point_stats.py",
+      "label": "Public denominators and uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/terms.py",
+      "label": "Additive heat components"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/trial.py",
+      "label": "Matched forecasts and unadjusted water"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/assess.py",
+      "label": "Across-site and across-launch checks"
+    }
+  ]
+}

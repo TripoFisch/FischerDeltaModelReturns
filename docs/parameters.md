@@ -4079,9 +4079,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/overlays.py:320](../python/fdmr_runner/overlays.py#L320) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:321](../python/fdmr_runner/overlays.py#L321) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
 | [python/fdmr_runner/overlays.py:322](../python/fdmr_runner/overlays.py#L322) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
-| [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
-| [python/fdmr_runner/pool_water.py:40](../python/fdmr_runner/pool_water.py#L40) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
-| [python/fdmr_runner/pool_water.py:42](../python/fdmr_runner/pool_water.py#L42) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |
+| [python/fdmr_runner/pool_water.py:42](../python/fdmr_runner/pool_water.py#L42) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
+| [python/fdmr_runner/pool_water.py:43](../python/fdmr_runner/pool_water.py#L43) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
+| [python/fdmr_runner/pool_water.py:45](../python/fdmr_runner/pool_water.py#L45) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |
 | [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
 | [python/fdmr_runner/publish.py:54](../python/fdmr_runner/publish.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
@@ -4100,8 +4100,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/scenario.py:45](../python/fdmr_runner/scenario.py#L45) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/scenario.py:216](../python/fdmr_runner/scenario.py#L216) | `SUB_S` | `60` | s: the pool's step inside each 15-minute step |
 | [python/fdmr_runner/schedule.py:48](../python/fdmr_runner/schedule.py#L48) | `MIN_GAP_MIN` | `5` | minutes between two regions' cycle starts |
-| [python/fdmr_runner/sea.py:59](../python/fdmr_runner/sea.py#L59) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/sea.py:60](../python/fdmr_runner/sea.py#L60) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/sea.py:64](../python/fdmr_runner/sea.py#L64) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/sea.py:65](../python/fdmr_runner/sea.py#L65) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:54](../python/fdmr_runner/shadow.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:55](../python/fdmr_runner/shadow.py#L55) | `EC_STEP` | `900` | s: DWR's study writes its stations' EC every 15 minutes (output.STATION_INTERVAL) |
 | [python/fdmr_runner/soil.py:33](../python/fdmr_runner/soil.py#L33) | `POINT_SPACING_M` | `2_000.0` | centreline points kept for a corridor: far closer than its 9 km cells |

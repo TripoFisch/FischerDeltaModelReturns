@@ -1,0 +1,1386 @@
+{
+  "catalog": {
+    "2017": {
+      "sha256": "49f0de179a6874d9fbcc556393cb8bf7dae0146ab619dfc8c8452bc49229c5f8",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=-121.664%2C38.667%2C-121.625%2C38.688&datetime=2017-01-01T08%3A00%3A00Z%2F2017-05-31T23%3A59%3A59Z&limit=100"
+    },
+    "2019": {
+      "sha256": "49f48f99c006fc6a872d5fc8a22c05315e3f5805f8a98303f3273c52303268b1",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=-121.664%2C38.667%2C-121.625%2C38.688&datetime=2019-01-01T08%3A00%3A00Z%2F2019-05-31T23%3A59%3A59Z&limit=100"
+    },
+    "2023": {
+      "sha256": "c43c7261f37953218d2924f875d3fde9b9d2d0acc554c94eae137026f2b40f80",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=-121.664%2C38.667%2C-121.625%2C38.688&datetime=2023-01-01T08%3A00%3A00Z%2F2023-05-31T23%3A59%3A59Z&limit=100"
+    }
+  },
+  "field_differences_m": {
+    "mae": 0.007784253333333416,
+    "maximum": 0.04572000000000065,
+    "n": 14
+  },
+  "field_inputs": {
+    "flow": "a11eb8285577da82fa7391cf0b426fb2db1318e7e22a381b32eb7d296c0e4845",
+    "height": "2e533a2632acef08cad0e53645f013ac47183a1b432f92526702c844ef434791"
+  },
+  "inventory": {
+    "metadata": {
+      "sha256": "0d254993e8a60f7416218516846fd35d8f3c9d542e4003db440e4d2fa640120d",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?monitoring_location_id=USGS-11453000&limit=300&f=json"
+    },
+    "site": {
+      "sha256": "9f3d33750fc979bd6a32f76fd6481a0ddc107f1e2fdeb0e5885759ecf19706ca",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-11453000?f=json"
+    }
+  },
+  "rows": [
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 775.0,
+        "later_s": 847.25149,
+        "prior": 770.0,
+        "prior_s": -52.74851,
+        "supported": true,
+        "value": 770.2930472777778
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 14.9,
+        "later_s": 847.25149,
+        "prior": 14.88,
+        "prior_s": -52.74851,
+        "supported": true,
+        "value": 14.881172189111112
+      },
+      "item": "LC08_L2SP_044033_20170105_02_T1",
+      "sha256": "f6a8705e0c78506cb2dd7090dd32382209c7d691b0df7e7d97698953f5b22fbc",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-01-05T18%3A00%3A52Z%2F2017-01-05T19%3A30%3A52Z&limit=300&f=json",
+      "when": "2017-01-05T18:45:52.748510+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 74400.0,
+        "later_s": 851.872723,
+        "prior": 73300.0,
+        "prior_s": -48.127277,
+        "supported": true,
+        "value": 73358.82222744444
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 27.84,
+        "later_s": 851.872723,
+        "prior": 27.81,
+        "prior_s": -48.127277,
+        "supported": true,
+        "value": 27.811604242566663
+      },
+      "item": "LC08_L2SP_044033_20170121_02_T1",
+      "sha256": "13e1821277d3f7682efb225ea42a4a56c824e53de2d16146fe3bcf73587c5e92",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-01-21T18%3A00%3A48Z%2F2017-01-21T19%3A30%3A48Z&limit=300&f=json",
+      "when": "2017-01-21T18:45:48.127277+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 55600.0,
+        "later_s": 859.77483,
+        "prior": 55900.0,
+        "prior_s": -40.22517,
+        "supported": true,
+        "value": 55886.591609999996
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 27.02,
+        "later_s": 859.77483,
+        "prior": 27.03,
+        "prior_s": -40.22517,
+        "supported": true,
+        "value": 27.029553053666664
+      },
+      "item": "LC08_L2SP_044033_20170206_02_T1",
+      "sha256": "2682150e89be9370d57214aab3311c614fe469376166673a7b866d7c44cd320a",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-02-06T18%3A00%3A40Z%2F2017-02-06T19%3A30%3A40Z&limit=300&f=json",
+      "when": "2017-02-06T18:45:40.225170+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 191000.0,
+        "later_s": 865.193143,
+        "prior": 190000.0,
+        "prior_s": -34.806857,
+        "supported": true,
+        "value": 190038.67428555555
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 31.17,
+        "later_s": 865.193143,
+        "prior": 31.16,
+        "prior_s": -34.806857,
+        "supported": true,
+        "value": 31.160386742855557
+      },
+      "item": "LC08_L2SP_044033_20170222_02_T1",
+      "sha256": "467ecc817241a1cbfaf4aa9f73cb87e58fb1d56c97a296b05f3f1720ab9e001b",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-02-22T18%3A00%3A34Z%2F2017-02-22T19%3A30%3A34Z&limit=300&f=json",
+      "when": "2017-02-22T18:45:34.806857+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 12200.0,
+        "later_s": 872.931437,
+        "prior": 12400.0,
+        "prior_s": -27.068563,
+        "supported": true,
+        "value": 12393.984763777775
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 23.63,
+        "later_s": 872.931437,
+        "prior": 23.66,
+        "prior_s": -27.068563,
+        "supported": true,
+        "value": 23.659097714566666
+      },
+      "item": "LC08_L2SP_044033_20170310_02_T1",
+      "sha256": "f1a13743efddfd67772291d7084c668057403e3b914a4caad748dc431e7ba839",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-03-10T18%3A00%3A27Z%2F2017-03-10T19%3A30%3A27Z&limit=300&f=json",
+      "when": "2017-03-10T18:45:27.068563+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 29600.0,
+        "later_s": 882.56634,
+        "prior": 29600.0,
+        "prior_s": -17.43366,
+        "supported": true,
+        "value": 29600.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 25.9,
+        "later_s": 882.56634,
+        "prior": 25.9,
+        "prior_s": -17.43366,
+        "supported": true,
+        "value": 25.899999999999995
+      },
+      "item": "LC08_L2SP_044033_20170326_02_T1",
+      "sha256": "c3e630c593681bea7d8b74b56ca3e381c7babc167a2c780f08491b71c5300533",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-03-26T18%3A00%3A17Z%2F2017-03-26T19%3A30%3A17Z&limit=300&f=json",
+      "when": "2017-03-26T18:45:17.433660+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 8190.0,
+        "later_s": 889.751667,
+        "prior": 8260.0,
+        "prior_s": -10.248333,
+        "supported": true,
+        "value": 8259.202907433333
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 22.55,
+        "later_s": 889.751667,
+        "prior": 22.57,
+        "prior_s": -10.248333,
+        "supported": true,
+        "value": 22.569772259266667
+      },
+      "item": "LC08_L2SP_044033_20170411_02_T2",
+      "sha256": "7a00d5aa41ff75d9da33d27c7d2d58cd5140c374e8f65bcbf5d0b35bb2f53f16",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-04-11T18%3A00%3A10Z%2F2017-04-11T19%3A30%3A10Z&limit=300&f=json",
+      "when": "2017-04-11T18:45:10.248333+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 25100.0,
+        "later_s": 0.538707,
+        "prior": 25100.0,
+        "prior_s": -899.461293,
+        "supported": true,
+        "value": 25099.999999999996
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 25.48,
+        "later_s": 0.538707,
+        "prior": 25.48,
+        "prior_s": -899.461293,
+        "supported": true,
+        "value": 25.48
+      },
+      "item": "LC08_L2SP_044033_20170427_02_T1",
+      "sha256": "8dd1c7c311241f410467fbcfbf5c1c900022951cfb6809529663264089bf29df",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-04-27T17%3A59%3A59Z%2F2017-04-27T19%3A29%3A59Z&limit=300&f=json",
+      "when": "2017-04-27T18:44:59.461293+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 136.0,
+        "later_s": 894.362216,
+        "prior": 136.0,
+        "prior_s": -5.637784,
+        "supported": true,
+        "value": 136.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 11.05,
+        "later_s": 894.362216,
+        "prior": 11.05,
+        "prior_s": -5.637784,
+        "supported": true,
+        "value": 11.05
+      },
+      "item": "LC08_L2SP_044033_20170513_02_T1",
+      "sha256": "69e790e5176a412a5d11515ee498a8e8aad6ef1f3f07f2b3250c29c61d1408af",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-05-13T18%3A00%3A05Z%2F2017-05-13T19%3A30%3A05Z&limit=300&f=json",
+      "when": "2017-05-13T18:45:05.637784+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 291.0,
+        "later_s": 884.125921,
+        "prior": 289.0,
+        "prior_s": -15.874079,
+        "supported": true,
+        "value": 289.0352757311111
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 12.07,
+        "later_s": 884.125921,
+        "prior": 12.06,
+        "prior_s": -15.874079,
+        "supported": true,
+        "value": 12.060176378655557
+      },
+      "item": "LC08_L2SP_044033_20170529_02_T1",
+      "sha256": "2579832213b8c950f4146700a8daf0bc0b6b2ba3e2e9ee529db117eeb524533f",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-05-29T18%3A00%3A15Z%2F2017-05-29T19%3A30%3A15Z&limit=300&f=json",
+      "when": "2017-05-29T18:45:15.874079+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 1430.0,
+        "later_s": 868.224768,
+        "prior": 1430.0,
+        "prior_s": -31.775232,
+        "supported": true,
+        "value": 1430.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 16.81,
+        "later_s": 868.224768,
+        "prior": 16.81,
+        "prior_s": -31.775232,
+        "supported": true,
+        "value": 16.81
+      },
+      "item": "LC08_L2SP_044033_20190111_02_T1",
+      "sha256": "e529a2baf51a446de890c33f02ad7a312696db19576974047187f06b8dc6c15b",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-01-11T18%3A00%3A31Z%2F2019-01-11T19%3A30%3A31Z&limit=300&f=json",
+      "when": "2019-01-11T18:45:31.775232+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 3290.0,
+        "later_s": 872.178004,
+        "prior": 3290.0,
+        "prior_s": -27.821996,
+        "supported": true,
+        "value": 3289.9999999999995
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 19.84,
+        "later_s": 872.178004,
+        "prior": 19.84,
+        "prior_s": -27.821996,
+        "supported": true,
+        "value": 19.84
+      },
+      "item": "LC08_L2SP_044033_20190127_02_T1",
+      "sha256": "80c9587b34933dbf643a6ed6c17bcf80145f343cfe3e5e3ffe0a37d4d2417cfd",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-01-27T18%3A00%3A27Z%2F2019-01-27T19%3A30%3A27Z&limit=300&f=json",
+      "when": "2019-01-27T18:45:27.821996+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 3230.0,
+        "later_s": 874.244267,
+        "prior": 3240.0,
+        "prior_s": -25.755733,
+        "supported": true,
+        "value": 3239.7138251888887
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 19.77,
+        "later_s": 874.244267,
+        "prior": 19.78,
+        "prior_s": -25.755733,
+        "supported": true,
+        "value": 19.779713825188892
+      },
+      "item": "LC08_L2SP_044033_20190212_02_T2",
+      "sha256": "d55d9099214501c6fa9953ff740be8d849bb5d98591cf053de8fc33ea86f85a7",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-02-12T18%3A00%3A25Z%2F2019-02-12T19%3A30%3A25Z&limit=300&f=json",
+      "when": "2019-02-12T18:45:25.755733+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 52300.0,
+        "later_s": 878.053944,
+        "prior": 52800.0,
+        "prior_s": -21.946056,
+        "supported": true,
+        "value": 52787.80774666666
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 27.49,
+        "later_s": 878.053944,
+        "prior": 27.51,
+        "prior_s": -21.946056,
+        "supported": true,
+        "value": 27.50951230986667
+      },
+      "item": "LC08_L2SP_044033_20190228_02_T1",
+      "sha256": "c9a75bf96487e8528d0b810306a90c5e9a704097e62a357f172326542c49d69f",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-02-28T18%3A00%3A21Z%2F2019-02-28T19%3A30%3A21Z&limit=300&f=json",
+      "when": "2019-02-28T18:45:21.946056+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 24800.0,
+        "later_s": 883.642229,
+        "prior": 24900.0,
+        "prior_s": -16.357771,
+        "supported": true,
+        "value": 24898.182469888892
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 25.61,
+        "later_s": 883.642229,
+        "prior": 25.62,
+        "prior_s": -16.357771,
+        "supported": true,
+        "value": 25.619818246988892
+      },
+      "item": "LC08_L2SP_044033_20190316_02_T1",
+      "sha256": "87c6fb9794e0c32d98bc8c93e90254758bb149c32ed3f16a11c9d3a4936ba977",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-03-16T18%3A00%3A16Z%2F2019-03-16T19%3A30%3A16Z&limit=300&f=json",
+      "when": "2019-03-16T18:45:16.357771+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 13900.0,
+        "later_s": 886.746071,
+        "prior": 14000.0,
+        "prior_s": -13.253929,
+        "supported": true,
+        "value": 13998.527341222223
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 23.89,
+        "later_s": 886.746071,
+        "prior": 23.91,
+        "prior_s": -13.253929,
+        "supported": true,
+        "value": 23.909705468244447
+      },
+      "item": "LC08_L2SP_044033_20190401_02_T1",
+      "sha256": "39f6b4521d24176e1288e85fde463c3eaad4ce5b7f046995da99ed29d9840184",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-04-01T18%3A00%3A13Z%2F2019-04-01T19%3A30%3A13Z&limit=300&f=json",
+      "when": "2019-04-01T18:45:13.253929+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 11600.0,
+        "later_s": 892.42523,
+        "prior": 11700.0,
+        "prior_s": -7.57477,
+        "supported": true,
+        "value": 11699.158358888892
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 23.37,
+        "later_s": 892.42523,
+        "prior": 23.41,
+        "prior_s": -7.57477,
+        "supported": true,
+        "value": 23.409663343555557
+      },
+      "item": "LC08_L2SP_044033_20190417_02_T1",
+      "sha256": "e740e6c054890e6f084cdf773bf8a4a6e3ea52cfd959010ffe11e98689751369",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-04-17T18%3A00%3A07Z%2F2019-04-17T19%3A30%3A07Z&limit=300&f=json",
+      "when": "2019-04-17T18:45:07.574770+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 281.0,
+        "later_s": 892.737985,
+        "prior": 281.0,
+        "prior_s": -7.262015,
+        "supported": true,
+        "value": 281.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 11.84,
+        "later_s": 892.737985,
+        "prior": 11.84,
+        "prior_s": -7.262015,
+        "supported": true,
+        "value": 11.84
+      },
+      "item": "LC08_L2SP_044033_20190503_02_T1",
+      "sha256": "7a46368bb106a4ce5058ad7299a7f82c9d9358e49bcd2386ae05b273b98c8c4e",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-05-03T18%3A00%3A07Z%2F2019-05-03T19%3A30%3A07Z&limit=300&f=json",
+      "when": "2019-05-03T18:45:07.262015+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 737.0,
+        "later_s": 882.111729,
+        "prior": 729.0,
+        "prior_s": -17.888271,
+        "supported": true,
+        "value": 729.1590068533333
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 14.19,
+        "later_s": 882.111729,
+        "prior": 14.16,
+        "prior_s": -17.888271,
+        "supported": true,
+        "value": 14.160596275700001
+      },
+      "item": "LC08_L2SP_044033_20190519_02_T1",
+      "sha256": "b31553dc13048a47faaa476db6fa26ca9557df743cb9afb14b09b3d4b3728b40",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-05-19T18%3A00%3A17Z%2F2019-05-19T19%3A30%3A17Z&limit=300&f=json",
+      "when": "2019-05-19T18:45:17.888271+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 1790.0,
+        "later_s": 834.827561,
+        "prior": 1790.0,
+        "prior_s": -65.172439,
+        "supported": true,
+        "value": 1789.9999999999998
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 19.09,
+        "later_s": 834.827561,
+        "prior": 19.09,
+        "prior_s": -65.172439,
+        "supported": true,
+        "value": 19.09
+      },
+      "item": "LC08_L2SP_044033_20230106_02_T1",
+      "sha256": "2ca652c369e1bf307977fb75bc016047877ac6e0e9760d530075d41561b45fd6",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-01-06T18%3A01%3A05Z%2F2023-01-06T19%3A31%3A05Z&limit=300&f=json",
+      "when": "2023-01-06T18:46:05.172439+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 36100.0,
+        "later_s": 835.780084,
+        "prior": 36000.0,
+        "prior_s": -64.219916,
+        "supported": true,
+        "value": 36007.13554622222
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 26.6,
+        "later_s": 835.780084,
+        "prior": 26.59,
+        "prior_s": -64.219916,
+        "supported": true,
+        "value": 26.590713554622223
+      },
+      "item": "LC09_L2SP_044033_20230114_02_T1",
+      "sha256": "0f1a6536e890d8bab6fddac47c0c6f3a04ab972a9dcbe2134c8c1c79e96591e4",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-01-14T18%3A01%3A04Z%2F2023-01-14T19%3A31%3A04Z&limit=300&f=json",
+      "when": "2023-01-14T18:46:04.219916+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 3430.0,
+        "later_s": 838.56739,
+        "prior": 3450.0,
+        "prior_s": -61.43261,
+        "supported": true,
+        "value": 3448.634830888889
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 21.06,
+        "later_s": 838.56739,
+        "prior": 21.07,
+        "prior_s": -61.43261,
+        "supported": true,
+        "value": 21.069317415444445
+      },
+      "item": "LC08_L2SP_044033_20230122_02_T1",
+      "sha256": "beb81e426411fe0d5a73d30e75d61360f6ee3bd91f4f9cf759d7840e2e22292e",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-01-22T18%3A01%3A01Z%2F2023-01-22T19%3A31%3A01Z&limit=300&f=json",
+      "when": "2023-01-22T18:46:01.432610+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 843.0,
+        "later_s": 831.933473,
+        "prior": 849.0,
+        "prior_s": -68.066527,
+        "supported": true,
+        "value": 848.5462231533332
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 16.68,
+        "later_s": 831.933473,
+        "prior": 16.71,
+        "prior_s": -68.066527,
+        "supported": true,
+        "value": 16.707731115766666
+      },
+      "item": "LC09_L2SP_044033_20230130_02_T1",
+      "sha256": "7811322f41d0742b633dd509f420d564c4a240c50c760d13c7278c2ee315ff6f",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-01-30T18%3A01%3A08Z%2F2023-01-30T19%3A31%3A08Z&limit=300&f=json",
+      "when": "2023-01-30T18:46:08.066527+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 229.0,
+        "later_s": 837.651054,
+        "prior": 229.0,
+        "prior_s": -62.348946,
+        "supported": true,
+        "value": 229.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 12.31,
+        "later_s": 837.651054,
+        "prior": 12.31,
+        "prior_s": -62.348946,
+        "supported": true,
+        "value": 12.31
+      },
+      "item": "LC08_L2SP_044033_20230207_02_T1",
+      "sha256": "33e33183b3a46df0df65341b4cb116073573bcc834622633b36977c9744ae849",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-02-07T18%3A01%3A02Z%2F2023-02-07T19%3A31%3A02Z&limit=300&f=json",
+      "when": "2023-02-07T18:46:02.348946+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 218.0,
+        "later_s": 832.009559,
+        "prior": 219.0,
+        "prior_s": -67.990441,
+        "supported": true,
+        "value": 218.92445506555555
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 12.19,
+        "later_s": 832.009559,
+        "prior": 12.2,
+        "prior_s": -67.990441,
+        "supported": true,
+        "value": 12.199244550655555
+      },
+      "item": "LC09_L2SP_044033_20230215_02_T1",
+      "sha256": "84c4ea4fa41a328fecedc8fdebf6eb71509cbb72636b9e87271fb495d60a25d5",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-02-15T18%3A01%3A07Z%2F2023-02-15T19%3A31%3A07Z&limit=300&f=json",
+      "when": "2023-02-15T18:46:07.990441+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 136.0,
+        "later_s": 854.15289,
+        "prior": 136.0,
+        "prior_s": -45.84711,
+        "supported": true,
+        "value": 135.99999999999997
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 11.12,
+        "later_s": 854.15289,
+        "prior": 11.12,
+        "prior_s": -45.84711,
+        "supported": true,
+        "value": 11.12
+      },
+      "item": "LC08_L2SP_044033_20230223_02_T1",
+      "sha256": "9c26b0bbeddba61457aa35773d2f036d47d4d6916d7d8fc475f368d445245321",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-02-23T18%3A00%3A45Z%2F2023-02-23T19%3A30%3A45Z&limit=300&f=json",
+      "when": "2023-02-23T18:45:45.847110+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 848.0,
+        "later_s": 844.848752,
+        "prior": 850.0,
+        "prior_s": -55.151248,
+        "supported": true,
+        "value": 849.8774416711111
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 16.71,
+        "later_s": 844.848752,
+        "prior": 16.72,
+        "prior_s": -55.151248,
+        "supported": true,
+        "value": 16.719387208355556
+      },
+      "item": "LC09_L2SP_044033_20230303_02_T1",
+      "sha256": "daa58243769a20c3665db8a879cd88e703bbf2b739b9b6462eb423c508064969",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-03-03T18%3A00%3A55Z%2F2023-03-03T19%3A30%3A55Z&limit=300&f=json",
+      "when": "2023-03-03T18:45:55.151248+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 2840.0,
+        "later_s": 860.33568,
+        "prior": 2850.0,
+        "prior_s": -39.66432,
+        "supported": true,
+        "value": 2849.5592853333337
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 20.54,
+        "later_s": 860.33568,
+        "prior": 20.55,
+        "prior_s": -39.66432,
+        "supported": true,
+        "value": 20.549559285333334
+      },
+      "item": "LC08_L2SP_044033_20230311_02_T2",
+      "sha256": "483bcc33ba045815b76a3157603d6550f32fb9e97fdf0f46344ab8ff20a8fd74",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-03-11T18%3A00%3A39Z%2F2023-03-11T19%3A30%3A39Z&limit=300&f=json",
+      "when": "2023-03-11T18:45:39.664320+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 39200.0,
+        "later_s": 851.533,
+        "prior": 39400.0,
+        "prior_s": -48.467,
+        "supported": true,
+        "value": 39389.229555555554
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 26.79,
+        "later_s": 851.533,
+        "prior": 26.8,
+        "prior_s": -48.467,
+        "supported": true,
+        "value": 26.799461477777776
+      },
+      "item": "LC09_L2SP_044033_20230319_02_T2",
+      "sha256": "d24d1b7a4fd356d747fb15ff5394547c6cd599aaa2f64a3f504f70f7901dcadd",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-03-19T18%3A00%3A48Z%2F2023-03-19T19%3A30%3A48Z&limit=300&f=json",
+      "when": "2023-03-19T18:45:48.467000+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 4250.0,
+        "later_s": 869.875797,
+        "prior": 4260.0,
+        "prior_s": -30.124203,
+        "supported": true,
+        "value": 4259.665286633333
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 21.6,
+        "later_s": 869.875797,
+        "prior": 21.61,
+        "prior_s": -30.124203,
+        "supported": true,
+        "value": 21.609665286633334
+      },
+      "item": "LC08_L2SP_044033_20230327_02_T1",
+      "sha256": "45d26c48654dcef56fd2f6fcfa916f7c9df6f19fa74351755dbfa459e0d05406",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-03-27T18%3A00%3A30Z%2F2023-03-27T19%3A30%3A30Z&limit=300&f=json",
+      "when": "2023-03-27T18:45:30.124203+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 2870.0,
+        "later_s": 861.94514,
+        "prior": 2870.0,
+        "prior_s": -38.05486,
+        "supported": true,
+        "value": 2870.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 20.57,
+        "later_s": 861.94514,
+        "prior": 20.57,
+        "prior_s": -38.05486,
+        "supported": true,
+        "value": 20.570000000000004
+      },
+      "item": "LC09_L2SP_044033_20230404_02_T1",
+      "sha256": "3cbfe7592398193dee2a7d1ef20484848a6d1ee27a3aafb02ec9232dcb476b1f",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-04-04T18%3A00%3A38Z%2F2023-04-04T19%3A30%3A38Z&limit=300&f=json",
+      "when": "2023-04-04T18:45:38.054860+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 1690.0,
+        "later_s": 885.482982,
+        "prior": 1690.0,
+        "prior_s": -14.517018,
+        "supported": true,
+        "value": 1690.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 18.79,
+        "later_s": 885.482982,
+        "prior": 18.79,
+        "prior_s": -14.517018,
+        "supported": true,
+        "value": 18.789999999999996
+      },
+      "item": "LC08_L2SP_044033_20230412_02_T1",
+      "sha256": "24626f087c514096d9e3e823895d3959c3152184200f35730e2e90863f33368b",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-04-12T18%3A00%3A14Z%2F2023-04-12T19%3A30%3A14Z&limit=300&f=json",
+      "when": "2023-04-12T18:45:14.517018+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 812.0,
+        "later_s": 868.13808,
+        "prior": 814.0,
+        "prior_s": -31.86192,
+        "supported": true,
+        "value": 813.9291957333334
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 16.52,
+        "later_s": 868.13808,
+        "prior": 16.53,
+        "prior_s": -31.86192,
+        "supported": true,
+        "value": 16.529645978666665
+      },
+      "item": "LC09_L2SP_044033_20230420_02_T1",
+      "sha256": "5df06076a4b825c863065899b897fc417e25b6eea1e38c2d1ad933ed836e3b56",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-04-20T18%3A00%3A31Z%2F2023-04-20T19%3A30%3A31Z&limit=300&f=json",
+      "when": "2023-04-20T18:45:31.861920+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 433.0,
+        "later_s": 889.347545,
+        "prior": 433.0,
+        "prior_s": -10.652455,
+        "supported": true,
+        "value": 432.99999999999994
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 14.16,
+        "later_s": 889.347545,
+        "prior": 14.16,
+        "prior_s": -10.652455,
+        "supported": true,
+        "value": 14.16
+      },
+      "item": "LC08_L2SP_044033_20230428_02_T1",
+      "sha256": "fe6f2b1988e5b3fa80ad15454357fcce7d435eb77a1e687d691e1a714b71ec25",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-04-28T18%3A00%3A10Z%2F2023-04-28T19%3A30%3A10Z&limit=300&f=json",
+      "when": "2023-04-28T18:45:10.652455+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 505.0,
+        "later_s": 880.011206,
+        "prior": 504.0,
+        "prior_s": -19.988794,
+        "supported": true,
+        "value": 504.02220977111114
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 14.68,
+        "later_s": 880.011206,
+        "prior": 14.67,
+        "prior_s": -19.988794,
+        "supported": true,
+        "value": 14.670222097711113
+      },
+      "item": "LC09_L2SP_044033_20230506_02_T1",
+      "sha256": "f84b0c8f5978fe05c7f60580e015b4ac99d8ee355c868ab9b475cb6065dc5bd2",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-05-06T18%3A00%3A19Z%2F2023-05-06T19%3A30%3A19Z&limit=300&f=json",
+      "when": "2023-05-06T18:45:19.988794+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 163.0,
+        "later_s": 2.379382,
+        "prior": 163.0,
+        "prior_s": -897.620618,
+        "supported": true,
+        "value": 163.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 11.5,
+        "later_s": 2.379382,
+        "prior": 11.5,
+        "prior_s": -897.620618,
+        "supported": true,
+        "value": 11.5
+      },
+      "item": "LC08_L2SP_044033_20230514_02_T1",
+      "sha256": "74f9bec70188b6386bc1a5a2de8c73f3157bd8d6d36655b638b6d1c0b34d7249",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-05-14T17%3A59%3A57Z%2F2023-05-14T19%3A29%3A57Z&limit=300&f=json",
+      "when": "2023-05-14T18:44:57.620618+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 62.5,
+        "later_s": 888.745561,
+        "prior": 66.8,
+        "prior_s": -11.254439,
+        "supported": true,
+        "value": 66.74622879144444
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 10.01,
+        "later_s": 888.745561,
+        "prior": 10.08,
+        "prior_s": -11.254439,
+        "supported": true,
+        "value": 10.079124654744442
+      },
+      "item": "LC09_L2SP_044033_20230522_02_T1",
+      "sha256": "37002747efb9510522a9e156f0e9b9dae46dce3a6c66b9182324f62a2a2c3f90",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-05-22T18%3A00%3A11Z%2F2023-05-22T19%3A30%3A11Z&limit=300&f=json",
+      "when": "2023-05-22T18:45:11.254439+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 205.0,
+        "later_s": 0.564386,
+        "prior": 200.0,
+        "prior_s": -899.435614,
+        "supported": true,
+        "value": 204.9968645222222
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 12.03,
+        "later_s": 0.564386,
+        "prior": 11.98,
+        "prior_s": -899.435614,
+        "supported": true,
+        "value": 12.02996864522222
+      },
+      "item": "LC08_L2SP_044033_20230530_02_T1",
+      "sha256": "710494ec7f42e2fb6314ea4fec43c303aafea27102c9edf4d7272b11fb9edade",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-05-30T17%3A59%3A59Z%2F2023-05-30T19%3A29%3A59Z&limit=300&f=json",
+      "when": "2023-05-30T18:44:59.435614+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 19500.0,
+        "later_s": 25.0,
+        "prior": 19600.0,
+        "prior_s": -875.0,
+        "supported": true,
+        "value": 19502.777777777777
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 24.95,
+        "later_s": 25.0,
+        "prior": 24.96,
+        "prior_s": -875.0,
+        "supported": true,
+        "value": 24.950277777777778
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 18500.0,
+        "height": 24.82
+      },
+      "sha256": "8f72bb77ead157efc505ce8efb1e0136b24c778a1f084ad9427e121500552e32",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-01-31T18%3A44%3A35Z%2F2017-01-31T20%3A14%3A35Z&limit=300&f=json",
+      "stage_delta_m": 0.03970866666666665,
+      "when": "2017-01-31T19:29:35+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 22700.0,
+        "later_s": 621.0,
+        "prior": 22700.0,
+        "prior_s": -279.0,
+        "supported": true,
+        "value": 22700.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 25.23,
+        "later_s": 621.0,
+        "prior": 25.23,
+        "prior_s": -279.0,
+        "supported": true,
+        "value": 25.23
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 22500.0,
+        "height": 25.08
+      },
+      "sha256": "a35e98a46c75bd194990fed42d419f92ba2d0f08b55486f59c8f1da3ad5e34bd",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-03-08T20%3A04%3A39Z%2F2017-03-08T21%3A34%3A39Z&limit=300&f=json",
+      "stage_delta_m": 0.04572000000000065,
+      "when": "2017-03-08T20:49:39+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 162.0,
+        "later_s": 715.0,
+        "prior": 160.0,
+        "prior_s": -185.0,
+        "supported": true,
+        "value": 160.4111111111111
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 11.26,
+        "later_s": 715.0,
+        "prior": 11.25,
+        "prior_s": -185.0,
+        "supported": true,
+        "value": 11.252055555555556
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 162.0,
+        "height": 11.27
+      },
+      "sha256": "ad30e2719aca7912fb8d61d6ece52f12bb53543eb8ef4da1f66818b3fe7cac2d",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2017-05-16T16%3A48%3A05Z%2F2017-05-16T18%3A18%3A05Z&limit=300&f=json",
+      "stage_delta_m": -0.005469466666666493,
+      "when": "2017-05-16T17:33:05+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 681.0,
+        "later_s": 725.0,
+        "prior": 693.0,
+        "prior_s": -175.0,
+        "supported": true,
+        "value": 690.6666666666666
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 15.33,
+        "later_s": 725.0,
+        "prior": 15.38,
+        "prior_s": -175.0,
+        "supported": true,
+        "value": 15.370277777777778
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 691.0,
+        "height": 15.37
+      },
+      "sha256": "02d157c0ba3b6e5dc9b97007699a0e6501fca095f10acc51892d3a967a4c1ca6",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-02-01T21%3A17%3A55Z%2F2019-02-01T22%3A47%3A55Z&limit=300&f=json",
+      "stage_delta_m": 8.466666666695063e-05,
+      "when": "2019-02-01T22:02:55+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 3280.0,
+        "later_s": 267.0,
+        "prior": 3260.0,
+        "prior_s": -633.0,
+        "supported": true,
+        "value": 3274.0666666666666
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 19.83,
+        "later_s": 267.0,
+        "prior": 19.81,
+        "prior_s": -633.0,
+        "supported": true,
+        "value": 19.824066666666667
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 3300.0,
+        "height": 19.82
+      },
+      "sha256": "c82f0330c5df1e112baabe1cd5c20e5d3ba743cb6837c9a6d4828c0b21c753d1",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-02-05T18%3A25%3A33Z%2F2019-02-05T19%3A55%3A33Z&limit=300&f=json",
+      "stage_delta_m": 0.001239519999999999,
+      "when": "2019-02-05T19:10:33+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 9160.0,
+        "later_s": 789.0,
+        "prior": 9060.0,
+        "prior_s": -111.0,
+        "supported": true,
+        "value": 9072.333333333334
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 22.72,
+        "later_s": 789.0,
+        "prior": 22.69,
+        "prior_s": -111.0,
+        "supported": true,
+        "value": 22.693700000000003
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 8980.0,
+        "height": 22.69
+      },
+      "sha256": "3f2231fdb57bbc7800c40e622ecddf8f78faa1e0328e5fe7839508ce27106741",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-02-14T18%3A01%3A51Z%2F2019-02-14T19%3A31%3A51Z&limit=300&f=json",
+      "stage_delta_m": 0.0011277600000006204,
+      "when": "2019-02-14T18:46:51+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 31600.0,
+        "later_s": 840.0,
+        "prior": 30600.0,
+        "prior_s": -60.0,
+        "supported": true,
+        "value": 30666.666666666668
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 26.29,
+        "later_s": 840.0,
+        "prior": 26.22,
+        "prior_s": -60.0,
+        "supported": true,
+        "value": 26.224666666666668
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 27700.0,
+        "height": 26.22
+      },
+      "sha256": "60d16ea4d88225b2ca5e1fff46f6baed67236dfa4bdbb20c9283fa72125c688a",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-02-15T21%3A01%3A00Z%2F2019-02-15T22%3A31%3A00Z&limit=300&f=json",
+      "stage_delta_m": 0.0014224000000006556,
+      "when": "2019-02-15T21:46:00+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 28200.0,
+        "later_s": 628.0,
+        "prior": 28200.0,
+        "prior_s": -272.0,
+        "supported": true,
+        "value": 28200.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 26.01,
+        "later_s": 628.0,
+        "prior": 26.01,
+        "prior_s": -272.0,
+        "supported": true,
+        "value": 26.01
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 28900.0,
+        "height": 26.02
+      },
+      "sha256": "eaaa7c8e798979eacbd77803ef8337a3debb1b89de6867882c5b81abbd626fab",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-02-19T19%3A34%3A32Z%2F2019-02-19T21%3A04%3A32Z&limit=300&f=json",
+      "stage_delta_m": -0.0030479999999993936,
+      "when": "2019-02-19T20:19:32+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 51900.0,
+        "later_s": 690.0,
+        "prior": 51900.0,
+        "prior_s": -210.0,
+        "supported": true,
+        "value": 51900.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 27.47,
+        "later_s": 690.0,
+        "prior": 27.47,
+        "prior_s": -210.0,
+        "supported": true,
+        "value": 27.47
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 53000.0,
+        "height": 27.48
+      },
+      "sha256": "e5ae5d0e2ea0408f5865158031aded926f82719e5cd8b32e1da446b43cb96616",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-02-28T19%3A33%3A30Z%2F2019-02-28T21%3A03%3A30Z&limit=300&f=json",
+      "stage_delta_m": -0.0030480000000004765,
+      "when": "2019-02-28T20:18:30+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 333.0,
+        "later_s": 327.0,
+        "prior": 333.0,
+        "prior_s": -573.0,
+        "supported": true,
+        "value": 333.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 12.18,
+        "later_s": 327.0,
+        "prior": 12.18,
+        "prior_s": -573.0,
+        "supported": true,
+        "value": 12.18
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 333.0,
+        "height": 12.18
+      },
+      "sha256": "ade38ebe164cf8d45e551f87875eb19ab1d0c545ce7fd284c4baab649ca953ab",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2019-05-02T17%3A54%3A33Z%2F2019-05-02T19%3A24%3A33Z&limit=300&f=json",
+      "stage_delta_m": 0.0,
+      "when": "2019-05-02T18:39:33+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 971.0,
+        "later_s": 320.0,
+        "prior": 965.0,
+        "prior_s": -580.0,
+        "supported": true,
+        "value": 968.8666666666667
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 17.06,
+        "later_s": 320.0,
+        "prior": 17.04,
+        "prior_s": -580.0,
+        "supported": true,
+        "value": 17.052888888888887
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 897.0,
+        "height": 17.04
+      },
+      "sha256": "de02192799b7e750cd5a4b4ce248ce1e40a1d63ea25ccb37338489ed59cea396",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-01-05T17%3A39%3A40Z%2F2023-01-05T19%3A09%3A40Z&limit=300&f=json",
+      "stage_delta_m": 0.003928533333333081,
+      "when": "2023-01-05T18:24:40+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 34500.0,
+        "later_s": 840.0,
+        "prior": 34700.0,
+        "prior_s": -60.0,
+        "supported": true,
+        "value": 34686.666666666664
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 26.49,
+        "later_s": 840.0,
+        "prior": 26.5,
+        "prior_s": -60.0,
+        "supported": true,
+        "value": 26.499333333333336
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 36600.0,
+        "height": 26.51
+      },
+      "sha256": "525b351c69c408d9077d8d38b3a7a16b07f19bbadc80827e39f02b32e155cfff",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-01-11T20%3A46%3A00Z%2F2023-01-11T22%3A16%3A00Z&limit=300&f=json",
+      "stage_delta_m": -0.0032511999999996423,
+      "when": "2023-01-11T21:31:00+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 187.0,
+        "later_s": 625.0,
+        "prior": 187.0,
+        "prior_s": -275.0,
+        "supported": true,
+        "value": 187.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 11.82,
+        "later_s": 625.0,
+        "prior": 11.81,
+        "prior_s": -275.0,
+        "supported": true,
+        "value": 11.813055555555556
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 188.0,
+        "height": 11.81
+      },
+      "sha256": "d394b91d469ff294c09956cbb9779af5570683e305ea0ef2dea62533262e3a6d",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-02-24T18%3A19%3A35Z%2F2023-02-24T19%3A49%3A35Z&limit=300&f=json",
+      "stage_delta_m": 0.0009313333333332083,
+      "when": "2023-02-24T19:04:35+00:00"
+    },
+    {
+      "flow_cfs": {
+        "excluded": [],
+        "later": 1350.0,
+        "later_s": 476.0,
+        "prior": 1350.0,
+        "prior_s": -424.0,
+        "supported": true,
+        "value": 1350.0
+      },
+      "height_ft": {
+        "excluded": [],
+        "later": 18.08,
+        "later_s": 476.0,
+        "prior": 18.08,
+        "prior_s": -424.0,
+        "supported": true,
+        "value": 18.08
+      },
+      "item": "field",
+      "measured": {
+        "datum": "None",
+        "flow": 1440.0,
+        "height": 18.08
+      },
+      "sha256": "7c3e0d35a1360419faa7510c45a3833cb478cd1b32efecb1eabf60efe3c413ff",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?monitoring_location_id=USGS-11453000&datetime=2023-04-14T16%3A22%3A04Z%2F2023-04-14T17%3A52%3A04Z&limit=300&f=json",
+      "stage_delta_m": 0.0,
+      "when": "2023-04-14T17:07:04+00:00"
+    }
+  ],
+  "site": {
+    "altitude": -1.46,
+    "altitude_accuracy": 0.26,
+    "horizontal_positional_accuracy": "Accurate to + or - 5 sec.",
+    "monitoring_location_name": "YOLO BYPASS NR WOODLAND CA",
+    "vertical_datum": "NAVD88"
+  },
+  "stage_units": {
+    "00060": {
+      "name": "Discharge",
+      "unit": "ft^3/s"
+    },
+    "00065": {
+      "name": "Gage height",
+      "unit": "ft"
+    }
+  }
+}

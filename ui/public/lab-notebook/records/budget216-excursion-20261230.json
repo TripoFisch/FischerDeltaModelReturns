@@ -1,0 +1,67 @@
+{
+  "id": "budget216-excursion-20261230",
+  "title": "Could the exceptional Vernalis quarter be a real river pulse?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "The provisional Vernalis point followed three missing quarters. The adjacent valid measurements agreed exactly and were 535.188 cubic metres per second below it.",
+  "question": "Does the provisional November 25 departure return to its prior level across a short gap, and can the measured upstream changes support a pulse of that scale?",
+  "method": [
+    "Use nearest valid measurements on both sides with fixed limits and separately test a preceding-only alarm. Preserve missed coverage and false positives on known synthetic pulses.",
+    "Compare the registered upper San Joaquin inputs at plausible arrival times. Calculate the required flow change and equivalent water for an isolated quarter, separately from observed volumes."
+  ],
+  "measured": [
+    "Count alerts across all available flow gauges at the original seven starts. Record gaps, flag provenance, neighbor-relative changes, signed direction, source support, measurement clocks and uncertainty."
+  ],
+  "limitations": [
+    "A flow reading is instantaneous. A one-quarter volume is only an equivalent scale. Unmonitored inflows, sensor location and tidal influence limit attribution. This cannot support censorship or changing a score.",
+    "A real isolated release could also trigger the rule. Unmonitored lateral inputs remain possible, and both observation snapshots may share an instrument error."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:31 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:32 UTC. Flag for review without censoring the observation. Check actual archived arrival clocks before concluding that the provisional report could have reached an issued forecast."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_excursion_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_excursion_20261230/excursion_check.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_excursion_20261230/check_excursions.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_excursion_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_excursion_20261230/README.md"
+    }
+  ],
+  "physics": "The sum of observed upstream ranges was at most 0.680 cubic metres per second. Even allowing opposing 5% gauge changes left over 501 cubic metres per second unexplained.",
+  "prediction": "The original 11.330 cubic metres per second hold error includes this point. Its 23.70% share of squared error remains reported.",
+  "decision": "Flag for review without censoring the observation. Check actual archived arrival clocks before concluding that the provisional report could have reached an issued forecast.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "The gap-aware major-return rule found one event among 254,433 supported checks. The preceding-only alarm fired 15 times, including 14 at tidal Freeport.",
+    "The earlier and later valid Vernalis readings were one hour before and fifteen minutes after the point. The large excursion remained visible at all three maximum gaps.",
+    "Attributing the point to a block of flow lasting 900 seconds would imply 0.482 million cubic metres. That duration is unobserved."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

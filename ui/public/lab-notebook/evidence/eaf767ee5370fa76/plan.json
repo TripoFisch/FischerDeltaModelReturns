@@ -1,0 +1,20 @@
+{
+  "id": "storage-volume-bounds-20261230",
+  "question": "Centering an elevation step reduced average error at every surveyed site but increased the worst storage error for two. Can a physically constrained table prevent those local losses?",
+  "method": [
+    "Keep measured geometry, area endpoints, row counts, vertical coordinates and the 49-row input ceiling fixed. Fit table areas to the known volume integral only. No site names, observed water levels, forecast scores or guessed tide enter table construction. Test two portable alternatives. First restrict centered areas to a single interpolation with the current table optimized for the largest absolute storage error. Then solve for monotone knot areas minimizing the maximum such error subject to non-increasing worst surface error and preserved endpoints.",
+    "Construct both candidates from bed elevations and table levels alone. Evaluate on a separate uniform grid, discrete bed knots, just below jumps and four storage swings using the prior study. Include rounding to actual feet and acres, and test the original table on the identical grid. Compare raw and serialized diagnostics at each survey. Do not relax thresholds or refit against failures.",
+    "A pass needs lower median typical and maximum errors, no worse per-site maximum volume or surface errors, and no worse typical swing error. To consider deployment require realistic network sensitivity and portable numerical behavior separately. A counterexample disqualifies automatic replacement. Keep runtime dependencies unchanged."
+  ],
+  "measured": [
+    "Surface, stored volume and exchanged water errors across seven geometries before and after serialization, upper bounds, failures and cross-site changes."
+  ],
+  "limitations": [
+    "All seven surveys have already been inspected. A storage compression result is a mathematical test, not an independent test of hydraulic truth or a live forecast."
+  ],
+  "reproduction": [
+    "Use the same public sample sets and offline current tables as surveyed-storage-20261230. Run twice on the private guest using one solver thread."
+  ],
+  "registered_at": "2026-12-30T19:11:45.289216+00:00",
+  "baseline": "eb8c116e2f66a20442300746825cf6ac99624a55"
+}

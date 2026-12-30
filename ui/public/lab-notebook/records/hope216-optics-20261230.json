@@ -1,0 +1,77 @@
+{
+  "id": "hope216-optics-20261230",
+  "title": "Do the apparent gains survive alternative water labels?",
+  "question": "Does extending storage improve water placement where two mapping methods or measured reflectance agree?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The total April gain survives a second Landsat water flag. A recurring interior loss remains, and there is no alternate May label in the local archive.",
+  "method": [
+    "Reuse cached, previously studied green and shortwave infrared imagery plus the second water flag layer on the available dates from the three registered transfers. Keep all previous issue levels, rates, observations, training halves and dry autumn masks. Do not estimate a new water level from the alternative labels.",
+    "Compare the first delivered QA flag, LEDAPS water flag and positive green minus shortwave infrared signal on visible terrain with both reflectances between zero and one and a positive sum. Repeat under a two-pixel cloud buffer. Retain their unanimous vote as a stricter subset. Use the exact 30 m sampled footprint vote and both earlier-date rate estimators. Exclude unsupported terrain and report common area and label conflicts.",
+    "Report the area and label conflicts among the pixels where the candidate changes a prediction. Do not use disagreement to delete errors from the original score."
+  ],
+  "measured": [
+    "Measure total, interior and margin errors, paired fixes and regressions on identical coverage for each label method. Require lower April errors under both rates across all label constructions with dry agreement before calling an effect robust. Report any repeated interior harm and loss of coverage separately."
+  ],
+  "limitations": [
+    "These products reuse the same Landsat sensor and time, and may reuse the same bands. They check label uncertainty, not independent historical truth. No protected scenes or new geographic areas.",
+    "The archive has two April water flags and one 6 April reflectance pair. It lacks the second April spectral pair and all alternate 8 May labels. An unsupported check earns no gain."
+  ],
+  "physics": "Two water flags and a reflectance rule can distinguish some mixed-pixel effects. The sensors and much of their input overlap.",
+  "prediction": "All available April interpretations reduced total error, including the cloud-buffered subsets. The alternative dry-season test and independent-event test remain open.",
+  "decision": "Retain the optical cross-check. Do not use agreement on selected pixels to replace the original score or authorize a model change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "results": [
+    "Using both quality masks left 31,690 and 37,380 April pixels. The original water flag gave 36 and 44 fewer mistakes under fixed loss. The alternative LEDAPS label gave 26 and 26 fewer. Fifteen of the 112 altered pixels on 22 April had conflicting flags.",
+    "On the 31,285 and 36,975 pixels where both agreed, the fixed-rate result changed from 743 to 712 and 1,197 to 1,162. At inferred loss the changes were 4,514 to 4,490 and 1,455 to 1,448.",
+    "The 6 April three-way subset retained 31,662 pixels. The green and shortwave infrared comparison gave 54 fewer mistakes at fixed loss and 30 fewer at inferred loss. A two-pixel cloud margin retained 30,155 and cut the respective gains to 48 and 25.",
+    "In the core the secondary flag showed six more fixed-rate errors on 6 April, then eight fewer on 22 April. It showed one and eleven additional errors under inferred loss. Coverage outside the first edge remains limited."
+  ],
+  "reproduction": [
+    "Use the separate survey and event archives described in the field guide, with the earlier event, partition and optical data beside each other. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_geometry_20261230/verify216.py SURVEY_CACHE EVENT_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T15:37:37.705751+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T15:41:43.648839+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_geometry_20261230/optics.md"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/flags.json",
+      "label": "Coverage, disagreements and corrections"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/optics216.py",
+      "label": "Matched optical verification"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/balanced.json",
+      "label": "Frozen paired replays"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

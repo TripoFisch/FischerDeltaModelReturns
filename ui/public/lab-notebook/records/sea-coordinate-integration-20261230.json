@@ -1,0 +1,69 @@
+{
+  "id": "sea-coordinate-integration-20261230",
+  "title": "Can an incomplete offshore grid recover without changing the forecast clock?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "summary": "A complete list of hourly values can still lack the grid needed to place them. The runner now checks the required axes and retries only the affected product.",
+  "question": "Can the coordinate checks established in the isolated hourly product trial be used safely with the combined runner?",
+  "method": [
+    "Pin the current control and the coordinate trial patch, preserve the previous evidence, then test fresh and already stored synthetic datasets for each missing coordinate. Compare with the earlier missing-variable and retention checks. Include valid depth-free level fields and invalid shifted grids.",
+    "Adopt only if the 68 synthetic cases and the existing sea and Copernicus reader checks pass. Rerun the package suite, keep the original study reproducible and reject any change that could shift a forecast clock or substitute data."
+  ],
+  "measured": [
+    "Isolated versus integrated pass counts, targeted recovery, preserved publication, file and clock guards."
+  ],
+  "results": [
+    "The isolated comparison recovered 4 of 30 missing-axis cases before the change and 30 of 30 after it. Its 38 other checks passed in both arms. The accepted publication and the oldest contributing clock survived all targeted recovery cases.",
+    "The installed source matched the tested candidate exactly. All 70 integrated tests passed, including the 68 study checks and two additional geographic tests. All 11 cycle tests also passed. A two-dimensional level product still works without depth and a shifted coordinate array still fails.",
+    "The previous runner is preserved with the retry retention record. No provider request, operational cache change or hindcast substitution was needed."
+  ],
+  "limitations": [
+    "The package test cannot establish live service availability or accuracy of the values in a complete file."
+  ],
+  "reproduction": [
+    "From the project root with python and python/tests on PYTHONPATH run python -m pytest -p no:cacheprovider -q tools/validation/heat216_coordinates_20261230/checks.py python/tests/test_sea*.py python/tests/test_cycle.py. The accompanying frozen replay instructions cover the paired trial."
+  ],
+  "physics": "A horizontal position and time are required to place the field on its grid. A three-dimensional field also needs depth. Presence alone cannot establish physical validity.",
+  "prediction": "This is a recovery test with fabricated data. It gives no forecast skill estimate.",
+  "decision": "Keep the coordinate checks at intake and at the read of an existing file. Retain the rejection of shifted coordinates. Treat a missing three-dimensional axis as an incomplete response and preserve any earlier accepted publication.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Recorded controls, acceptance criteria and exclusions before inspecting the new test results."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Applied the pinned change and reproduced recovery with the installed hourly reader. Kept the older study source intact."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered design",
+      "path": "tools/validation/sea_coordinate_integration_20261230/plan.json"
+    },
+    {
+      "label": "Paired replay",
+      "path": "tools/validation/heat216_coordinates_20261230/README.md"
+    },
+    {
+      "label": "Cases",
+      "path": "tools/validation/heat216_coordinates_20261230/checks.py"
+    },
+    {
+      "label": "Earlier runner results",
+      "path": "tools/validation/heat216_coordinates_20261230/control.json"
+    },
+    {
+      "label": "Candidate results",
+      "path": "tools/validation/heat216_coordinates_20261230/candidate.json"
+    },
+    {
+      "label": "Integrated hourly reader",
+      "path": "python/fdmr_runner/sea.py"
+    }
+  ]
+}

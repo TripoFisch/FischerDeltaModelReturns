@@ -1,0 +1,106 @@
+{
+  "id": "heat216-buoyancy-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can a tidal temperature swing matter even where salt barely varies?",
+  "summary": "The measured temperature swing alone rarely reached the density effect of half a unit of salinity. Neither model captured the few large swings.",
+  "question": "How large is the measured daily thermal density range compared with the density change from half a unit of salinity? Can the model anticipate that range without observing future salt?",
+  "method": [
+    "A temperature contrast affects water density even when no separate saline end member is present. A fixed freshwater reference isolates thermal buoyancy and allows observation at gauges with little conductance coverage. Temporal change at a single sensor does not demonstrate simultaneous stratification."
+  ],
+  "measured": [
+    "At the six gauge locations compare thermal density ranges of accepted temperatures in 25-hour blocks using identical times for the simulated channel, point estimate and held reading."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The comparison retained 475 disjoint 25-hour blocks. One freshwater case out of 475 exceeded the comparison level. It was at Beldon Landing. At fixed background salinity of 10 psu there were three such cases. Contracting the temperature range by up to 0.2°C left one in each calculation. There were none for the interquartile range.",
+    "Freshwater range error was 0.05182 kg/m³ for the channel model, 0.05293 for the point estimate and 0.13016 for holding. The point estimate had a negative bias of 0.01191 kg/m³. It beat both alternatives on three of seven dates and two of six station means.",
+    "The estimated span at 10 psu missed by 0.05788 kg/m³ against 0.05659 for the channel and 0.14039 for holding. The middle half of observations improved slightly with the point treatment but failed the five-start test in both cases."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The reference salinities are scenarios, without a later salt measurement. There is no observation of a density profile in this check."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_buoyancy.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "These gauges usually showed less variation from heating than the nominal 0.5 psu comparison. This says little about shallow margins or vertical separation at an instant.",
+  "prediction": "The point treatment lost the primary comparison in both scenarios. A constant forecast mathematically has no within-day variation.",
+  "decision": "Reject substituting the point estimate for direct channel temperature in the density diagnostic. Keep the missed large variations visible.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:52:11.450115+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject substituting the point estimate for direct channel temperature in the density diagnostic. Keep the missed large variations visible. Recorded at 2026-12-30T15:55:33.897445+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/buoyancy.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Fresh water and brackish density contrasts",
+      "path": "python/fdmr_plugins/stratification.py"
+    },
+    {
+      "label": "Earlier paired exposure test",
+      "path": "tools/validation/heat216_optics_20261230/density.md"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/buoyancy.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/buoyancy.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/buoyancy-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_buoyancy.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/density.py",
+      "label": "Shared archive screening"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

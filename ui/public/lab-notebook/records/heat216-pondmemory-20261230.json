@@ -1,0 +1,126 @@
+{
+  "id": "heat216-pondmemory-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does pre-issue exchange leave a temperature anomaly in storage pools?",
+  "summary": "Giving the pools a thermal history improves daily changes but does not repair the forecast. Ignoring heat carried out of storage is physically untenable.",
+  "question": "Can a thermally consistent starting state account for the temperature losses from turning on pool exchange only after launch?",
+  "method": [
+    "The downstream channels carry temperatures accumulated during the earlier simulation. A pool initialized without a surface term also has that history. The first trial switched the atmosphere on at issue and improved daily changes while worsening temperature levels. Estimate the missing pool heat through the earlier restart window before allowing this heat to flow downstream."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The 143 or 147 hours of pre-issue history produced estimated pool temperature increments between −4.50 and +0.80°C. The weighted pool anomaly and tracked export closed to the registered tolerance.",
+    "Carrying the anomaly with continued surface exchange gave 0.83110°C channel and 0.54220°C point error, versus 0.81555 and 0.54180°C in unchanged forecasts. Starting with no earlier pool heat had scored 0.82451 and 0.54262°C. Daily-change error fell to 0.24957°C.",
+    "The launch-only intervention gave 0.53627°C at the point but 0.82076°C in channels. Channel error rose inland by 0.01882°C and only one station's channel improved. The no-export sensitivity crossed the allowed temperature bounds on five of seven starts. Its recorded scores include those five required unchanged initializations and cannot validate zero export."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "Storage volumes and flow directions are represented by the archived hydraulic replay. Exported temperatures and return pathways are not independently observed."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_residence.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The initial accounting estimates heat still present at launch after passage through each storage volume. It excludes heat that already left, so it cannot reconstruct earlier warming in nearby channels.",
+  "prediction": "The earlier thermal state alone has a small point advantage. The transported channel error, regional and second-week criteria fail.",
+  "decision": "Reject these initial conditions. Keep the explicit outflow test and the energy guard for future storage experiments.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:34:48.653743+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject these initial conditions. Keep the explicit outflow test and the energy guard for future storage experiments. Recorded at 2026-12-30T16:45:11.107739+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/pondmemory.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier pool heat process",
+      "path": "tools/validation/heat216_residence_20261230/pondflux.py"
+    },
+    {
+      "label": "Earlier pool-temperature controls",
+      "path": "tools/validation/heat216_residence_20261230/pondflux-levels.json"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/batch.py",
+      "label": "Direct heat replay and exact restored control"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondmemory.py",
+      "label": "Tested physical alternatives"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/measure_optics.py",
+      "label": "Identical measurements and earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondmemory-levels.json",
+      "label": "Matched stations, source receipts and heat ledgers"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondmemory-changes.json",
+      "label": "Daily temperature changes and timing"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondmemory-checks.json",
+      "label": "Decisions under the registered criteria"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_residence.py",
+      "label": "Recompute safeguards from public evidence"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondmemory-guard.md",
+      "label": "Pre-scoring rejection and comparison rule"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondflux-checks.json",
+      "label": "Cold-start comparator"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/ponds.json",
+      "label": "Verified hydraulic support"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

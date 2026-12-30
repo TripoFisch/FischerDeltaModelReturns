@@ -1,0 +1,158 @@
+{
+  "rivers": {
+    "hourly": {
+      "hold": 1.5504621077047422,
+      "confidence": 1.1512779429890947,
+      "short": 1.079953663539125,
+      "direct": 1.0594071453449916,
+      "daily": 1.0594109200864779,
+      "lunar": 1.0594034022879437,
+      "both": 1.0594071909429381
+    },
+    "mean_day": {
+      "hold": 1.4551825798765758,
+      "confidence": 1.074112181758068,
+      "short": 0.9983429375242507,
+      "direct": 0.9763893113841601,
+      "daily": 0.9763891280203183,
+      "lunar": 0.9763889584838911,
+      "both": 0.9763887741480154
+    },
+    "parts": {
+      "day": {
+        "hours": 136035,
+        "hold": 1.5966654008084165,
+        "short": 1.0883309657346358,
+        "direct": 1.0686082546372995,
+        "daily": 1.0686381831959324,
+        "lunar": 1.0686167246649187,
+        "both": 1.0686468374350648
+      },
+      "night": {
+        "hours": 134750,
+        "hold": 1.5023776021440727,
+        "short": 1.0714300355531867,
+        "direct": 1.0500365126958657,
+        "daily": 1.0500134168483128,
+        "lunar": 1.050020221579232,
+        "both": 1.0499969640415425
+      }
+    },
+    "tests": {
+      "daily": {
+        "hourly_wins": 4,
+        "checks": {
+          "all": false,
+          "week2": true,
+          "day14": true,
+          "day": false,
+          "night": true,
+          "stations": true
+        },
+        "passes": false
+      },
+      "lunar": {
+        "hourly_wins": 3,
+        "checks": {
+          "all": true,
+          "week2": true,
+          "day14": true,
+          "day": false,
+          "night": true,
+          "stations": false
+        },
+        "passes": false
+      },
+      "both": {
+        "hourly_wins": 5,
+        "checks": {
+          "all": false,
+          "week2": true,
+          "day14": true,
+          "day": false,
+          "night": true,
+          "stations": true
+        },
+        "passes": false
+      }
+    }
+  },
+  "interior": {
+    "hourly": {
+      "hold": 1.3057140505706826,
+      "confidence": 1.0230989181858599,
+      "short": 0.9534901910240781,
+      "direct": 0.9270305941147388,
+      "daily": 0.9270078841639091,
+      "lunar": 0.9270314765400124,
+      "both": 0.9270087773441152
+    },
+    "mean_day": {
+      "hold": 1.28206046945363,
+      "confidence": 1.0072333051307454,
+      "short": 0.9361468760273403,
+      "direct": 0.909303996793047,
+      "daily": 0.9092996443193814,
+      "lunar": 0.9093040295410522,
+      "both": 0.9092996769114639
+    },
+    "parts": {
+      "day": {
+        "hours": 131122,
+        "hold": 1.309052308439518,
+        "short": 0.9500767250877945,
+        "direct": 0.9238911840505504,
+        "daily": 0.9239044217876304,
+        "lunar": 0.9238894814613381,
+        "both": 0.9239028891907402
+      },
+      "night": {
+        "hours": 131662,
+        "hold": 1.3023809802578843,
+        "short": 0.9568775549754301,
+        "direct": 0.930146597259226,
+        "daily": 0.9300883261973995,
+        "lunar": 0.9301500367862695,
+        "both": 0.9300916191470534
+      }
+    },
+    "tests": {
+      "daily": {
+        "hourly_wins": 5,
+        "checks": {
+          "all": true,
+          "week2": true,
+          "day14": true,
+          "day": false,
+          "night": true,
+          "stations": true
+        },
+        "passes": false
+      },
+      "lunar": {
+        "hourly_wins": 4,
+        "checks": {
+          "all": false,
+          "week2": false,
+          "day14": true,
+          "day": true,
+          "night": false,
+          "stations": true
+        },
+        "passes": false
+      },
+      "both": {
+        "hourly_wins": 6,
+        "checks": {
+          "all": true,
+          "week2": true,
+          "day14": true,
+          "day": false,
+          "night": true,
+          "stations": true
+        },
+        "passes": false
+      }
+    }
+  }
+}

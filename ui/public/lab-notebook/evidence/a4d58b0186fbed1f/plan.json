@@ -1,0 +1,20 @@
+{
+  "id": "marsh-calendar-transfer-20261230",
+  "question": "Can prior-year observations distinguish the next year's wet and dry positions more reliably than the fixed shoreline, without model inputs from future days?",
+  "method": [
+    "Use all 1,500 archived positions at each of Liberty and McCormack-Williamson. Allow only the four 2025 scenes as predictors of those four months in 2026, on every interpretable centre in the 2026 scene. No fill of later labels. Contrast each candidate with the current fixed map and a static prior-year majority. Split dates and sites explicitly. The existing conservative additions used 2025 and already checked 2026, so all results remain descriptive.",
+    "Compare a same-month centre label, majority water in the 3-by-3 previous-year window requiring at least five valid neighbours including the centre when valid, and a seasonal prior over the previous February/March or July/September pair of neighbourhoods requiring at least nine clear cells. All ties and thin evidence fall back to a prior-year majority of the four centre labels, then the original pre-addition mask on ties. No threshold fitting. Preserve separate false wet, false dry, missing and fallback counts.",
+    "A candidate must reduce total mistakes versus both references in both places and at least three dates per place, without more than five percent additional false water in either place. Also show the consequence of a one-pixel location uncertainty on matched supports. No map promotion with reused scenes. If transfer fails, quantify the changing water count separately from spatial arrangement."
+  ],
+  "measured": [
+    "Paired same-position mistakes by direction, date and source, clear counts, class imbalance and minimum unavoidable water count mismatch."
+  ],
+  "limitations": [
+    "Images have been examined before and interpretation can vary by vegetation. This is a map classification stress test, not a future gauge forecast. No new dates or input retrieval."
+  ],
+  "reproduction": [
+    "Replay the previous eight classifications and masks from their archived receipts in separate directories."
+  ],
+  "registered_at": "2026-12-30T18:32:56.951627+00:00",
+  "baseline": "df5759cfbac575c9d644bd0e4f87422484e0c23d"
+}

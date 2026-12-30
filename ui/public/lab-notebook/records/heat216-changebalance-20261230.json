@@ -1,0 +1,149 @@
+{
+  "id": "heat216-changebalance-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can one forecast guide average temperature and another guide daily changes?",
+  "summary": "The constrained reconstruction made small improvements in average levels and daily changes. Its apparent gain did not persist when a launch was omitted.",
+  "question": "Does requiring consistent levels and successive changes along each forecast clock improve both targets?",
+  "method": [
+    "A forecast can move in the right direction but start at the wrong temperature, or predict the right mean while daily movements are wrong. The paired forecast carried the better average temperature and showed weaker daily changes at some gauges. Both estimates exist at issue. A constrained reconstruction can reconcile a thermometer trajectory without moving a water parcel or changing any forecast time."
+  ],
+  "measured": [
+    "Recheck the seven historical 2026 launches through 334 hours at the first six and 332 on 19 November. The original six gauges supplied 50,345 readings and 46,089 exact 24-hour pairs. The added ten supplied 18,031 readings and 16,612 pairs. Five further gauges with 12,884 readings are reported separately."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Fitting the paired forecast in level and the original in daily changes gave fresh level errors of 0.50625 and 0.67383°C. The unchanged pair had 0.50656 and 0.67401°C. Changes reached 0.24616 and 0.35154°C.",
+    "Balancing changes every quarter hour gave 0.50597 and 0.67367°C. Borrowing daily changes from the median across weather cases reached 0.50567 and 0.67349°C. Its change error at the ten was 0.35254°C, worse than the original physical estimate."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The complete subset of additional thermometers has only five gauges. Their repeated observations within a forecast are correlated. Treat the difference of two gauge readings as another uncertain measurement. Tiny numerical differences can be much smaller than sensor uncertainty."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_change_20261230/audit_changebalance.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The tridiagonal solution reconciled two issued time series at fixed measurement times. It preserved the initial value and solved the constrained equations without prescribing a thermal source.",
+  "prediction": "The improvements were tiny. They did not survive every leave-one-out or whole-launch uncertainty check. A balanced curve cannot be used to infer an improved energy balance in the channel.",
+  "decision": "Reject the curve reconstruction and pursue improvements in the weather-driven physical replay.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:51:50.843971+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the curve reconstruction and pursue improvements in the weather-driven physical replay. Recorded at 2026-12-30T18:55:31.894825+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_change_20261230/changebalance.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_change_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier thermal study",
+      "path": "tools/validation/heat216_tidal_20261230/README.md"
+    },
+    {
+      "label": "Preceding point comparison",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow.json"
+    },
+    {
+      "label": "Earlier site and launch differences",
+      "path": "tools/validation/heat216_tidal_20261230/pairshadow-checks.json"
+    },
+    {
+      "label": "Contemporaneous single-air controls",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "label": "Single-weather forecast",
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py"
+    },
+    {
+      "label": "Paired portable forecast",
+      "path": "tools/validation/heat216_tidal_20261230/paired_point.py"
+    },
+    {
+      "label": "Clock-locked controls and site mask",
+      "path": "tools/validation/heat216_tidal_20261230/targets.py"
+    },
+    {
+      "label": "Earlier survey and source support",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Independent atmospheric verification",
+      "path": "tools/validation/heat216_tidal_20261230/energybias.json"
+    },
+    {
+      "label": "Exact partition of 24-hour error changes",
+      "path": "tools/validation/heat216_change_20261230/changedrops.json"
+    },
+    {
+      "label": "Median donor trend control",
+      "path": "tools/validation/heat216_change_20261230/changecross.json"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changebalance.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changebalance.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changebalance-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/audit_changebalance.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/history_lock.py",
+      "label": "Assemble and verify prior support"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/point_stats.py",
+      "label": "Public denominators and uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/terms.py",
+      "label": "Additive heat components"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/trial.py",
+      "label": "Matched forecasts and unadjusted water"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/assess.py",
+      "label": "Across-site and across-launch checks"
+    },
+    {
+      "path": "tools/validation/heat216_change_20261230/changecross.py",
+      "label": "Median transfer estimate"
+    }
+  ]
+}

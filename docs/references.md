@@ -14,6 +14,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026; parameters read from the full 
 
 Used in:
 
+- `docs/lab-notebook/snapshots/delta-cutoff-observed-20261230/python/fdmr_runner/delta.py:201`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `python/fdmr_plugins/dsm2/sediment.py:16`: Roelvink and Jaffe (2015, ref:achete2015), whose calibrated values the region gives
 - `python/fdmr_plugins/registry.py:213`: "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 "
 - `python/fdmr_plugins/registry.py:217`: "Delta sediment parameters (ref:achete2015) and shear erosion (ref:partheniades1965)",
@@ -859,6 +860,8 @@ Used in:
 - `crates/fdmr-math/src/saint_venant/tests.rs:645`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
 - `docs/lab-notebook/snapshots/delta-flood-flux-20261230/crates/fdmr-math/src/saint_venant/tests.rs:645`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
 - `docs/lab-notebook/snapshots/delta-flood-parts-20261230/python/fdmr_plugins/tidal_network/__init__.py:52`: by default, common/common_vars.f90; ref:dsm2)."""
+- `docs/lab-notebook/snapshots/delta-pump-driver-20261230/python/fdmr_plugins/tidal_network/__init__.py:52`: by default, common/common_vars.f90; ref:dsm2)."""
+- `docs/lab-notebook/snapshots/delta-pump-steps-20261230/python/fdmr_plugins/tidal_network/__init__.py:52`: by default, common/common_vars.f90; ref:dsm2)."""
 - `python/fdmr_plugins/dsm2/driver.py:11`: DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed
 - `python/fdmr_plugins/dsm2/layout.py:11`: follows DSM2 8.5.1's code (ref:dsm2; paths under its dsm2/src):
 - `python/fdmr_plugins/dsm2/layout.py:65`: The format's version and DSM2's fixed limits, as HYDRO v8.5.1 writes them (ref:dsm2).
@@ -1738,6 +1741,7 @@ Used in:
 - `regions/sf-bay-delta/places.toml:21`: SPM (1/m, SPM in mg/L; ref:cloern1987, Fig. 2), applied in the Delta's
 - `regions/sf-bay-delta/places.toml:27`: ke0 = { value = 0.77, source = "ref:cloern1987" }
 - `regions/sf-bay-delta/places.toml:28`: ke_per_ssc = { value = 0.06, source = "ref:cloern1987" }
+- `tools/validation/heat216_optics_20261230/sedlight.py:18`: assert cfg["ke0"]["source"] == cfg["ke_per_ssc"]["source"] == "ref:cloern1987"
 
 ## cloern2016wq
 
@@ -2134,7 +2138,10 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 
 Used in:
 
-- `python/fdmr_runner/pool_water.py:18`: (Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
+- `docs/lab-notebook/snapshots/heat216-pondoutline-20261230/python/fdmr_runner/pool_water.py:18`: (Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
+- `docs/lab-notebook/snapshots/heat216-pondpaint-20261230/python/fdmr_runner/pool_water.py:18`: (Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
+- `docs/lab-notebook/snapshots/heat216-pondsites-20261230/python/fdmr_runner/pool_water.py:18`: (Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
+- `python/fdmr_runner/pool_water.py:19`: Douglas and Peucker simplifier (ref:douglas1973) remains available to
 
 ## east2015
 
@@ -2580,7 +2587,8 @@ Used in:
 - `crates/fdmr-math/src/signal.rs:169`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:117`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `docs/format.md:180`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
-- `docs/format.md:243`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `docs/format.md:245`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `docs/lab-notebook/snapshots/delta-cutoff-observed-20261230/python/fdmr_runner/delta.py:349`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `docs/lab-notebook/snapshots/delta-series-samples-20261230/crates/fdmr-compute/src/series.rs:232`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
 - `python/fdmr_plugins/biology/sidecar.py:38`: SYNODIC_MONTH_DAYS = 29.530_588_853  # mean synodic lunar month, days (ref:godin1972)
 - `python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
@@ -5641,6 +5649,8 @@ Checked: PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conc
 Used in:
 
 - `docs/lab-notebook/snapshots/delta-flood-parts-20261230/python/fdmr_plugins/tidal_network/__init__.py:110`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+- `docs/lab-notebook/snapshots/delta-pump-driver-20261230/python/fdmr_plugins/tidal_network/__init__.py:114`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+- `docs/lab-notebook/snapshots/delta-pump-steps-20261230/python/fdmr_plugins/tidal_network/__init__.py:114`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
 - `python/fdmr_plugins/tidal_network/__init__.py:114`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
 - `tools/validation/solver/README.md:105`: Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:
 - `tools/validation/solver/resolution_41.py:4`: Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) find DSM2's points
@@ -5730,7 +5740,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (2940)</a><h3>On this page</h3><ul><
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (3365)</a><h3>On this page</h3><ul><
 - `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md:5`: Executed four Wave-2 follow-up experiments (C88-C91) testing the specific numerical and physical hypotheses raised by C83-C86 across 5-climate California and Rotterdam suites. (1) C88 added 2nd-order
 
 ## sweet2018htf
@@ -6062,6 +6072,9 @@ Checked: Service description read (its data as published to 23 Nov 2026) and ima
 
 Used in:
 
+- `docs/lab-notebook/snapshots/heat216-pondoutline-20261230/python/fdmr_runner/pool_water.py:171`: return out, float(d["dx"]), 0, (f"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)"
+- `docs/lab-notebook/snapshots/heat216-pondpaint-20261230/python/fdmr_runner/pool_water.py:171`: return out, float(d["dx"]), 0, (f"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)"
+- `docs/lab-notebook/snapshots/heat216-pondsites-20261230/python/fdmr_runner/pool_water.py:171`: return out, float(d["dx"]), 0, (f"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)"
 - `python/fdmr_adapters/usgs3dep.py:18`: References: ref:usgs3dep_image (references.toml). Public domain (USGS).
 - `python/fdmr_plugins/flooded/ground.py:111`: def block_json(b: Block, a: dict, sources: str = "USGS 3DEP (ref:usgs3dep_image) and the network's channels") -> dict:
 - `python/fdmr_plugins/registry.py:144`: "(ref:usgs3dep_image)",
@@ -6072,7 +6085,7 @@ Used in:
 - `python/fdmr_runner/ground_build.py:34`: GROUND = {"usgs3dep": (usgs3dep.grid, "USGS 3DEP (ref:usgs3dep_image)")}  # ground.toml `ground`: the bare-earth source
 - `python/fdmr_runner/marsh_build.py:11`: (ref:usgs3dep_image) on 3.3 m cells (`fdmr_runner.ground_build`), and the
 - `python/fdmr_runner/marsh_build.py:290`: "outlines, ref:osm), USGS 3DEP's bare earth (ref:usgs3dep_image), the Bay mesh of "
-- `python/fdmr_runner/pool_water.py:171`: return out, float(d["dx"]), 0, (f"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)"
+- `python/fdmr_runner/pool_water.py:174`: return out, float(d["dx"]), 0, (f"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)"
 - `python/fdmr_runner/river_channels.py:205`: f"line's {start:.0f} m to node {river['node']}, from USGS 3DEP (ref:usgs3dep_image): at each level the ground "
 - `python/tests/test_whatif.py:455`: at_m = { value = 20000.0, source = "ref:usgs3dep_image" }
 - `python/tests/test_whatif.py:456`: crest_m = { value = 30.0, source = "ref:usgs3dep_image" }
@@ -6861,7 +6874,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (2940)</a><h3>On this page</h
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (3365)</a><h3>On this page</h
 - `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md:5`: Executed five multi-climate post-v1.4.0 physics and attribution campaigns (C83-C87) across California, the Columbia River, Rotterdam, and Istanbul's Bosphorus. (1) C84 filled the missing cell in the 2
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 

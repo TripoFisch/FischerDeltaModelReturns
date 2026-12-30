@@ -1,0 +1,5376 @@
+{
+  "baseline": "581308430112830e10bc01eb92187d07df7cebb6baa54d6300ef9158f82124e2",
+  "controls": {
+    "angles": true,
+    "individual_values": 256,
+    "maps": 4,
+    "no_wrapping": true
+  },
+  "gates": {
+    "cardinal_versus_area": {
+      "failures": [
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ],
+        [
+          "volume",
+          "1986-04-22",
+          "missed"
+        ]
+      ],
+      "passed": false
+    },
+    "cardinal_versus_center": {
+      "failures": [
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ]
+      ],
+      "passed": false
+    },
+    "cardinal_versus_single_symmetric": {
+      "failures": [
+        [
+          "jones",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ]
+      ],
+      "passed": false
+    },
+    "cardinal_versus_symmetric": {
+      "failures": [
+        [
+          "jones",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ]
+      ],
+      "passed": false
+    },
+    "independent_versus_area": {
+      "failures": [
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ],
+        [
+          "volume",
+          "1986-04-22",
+          "missed"
+        ]
+      ],
+      "passed": false
+    },
+    "independent_versus_center": {
+      "failures": [
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ]
+      ],
+      "passed": false
+    },
+    "independent_versus_single_symmetric": {
+      "failures": [
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ]
+      ],
+      "passed": false
+    },
+    "independent_versus_symmetric": {
+      "failures": [
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ]
+      ],
+      "passed": false
+    },
+    "quarter_versus_area": {
+      "failures": [
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ],
+        [
+          "volume",
+          "1986-04-22",
+          "missed"
+        ]
+      ],
+      "passed": false
+    },
+    "quarter_versus_center": {
+      "failures": [],
+      "passed": true
+    },
+    "quarter_versus_single_symmetric": {
+      "failures": [
+        [
+          "jones",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "jones",
+          "1986-04-06",
+          "wrong"
+        ],
+        [
+          "jones",
+          "1986-04-06",
+          "square"
+        ],
+        [
+          "jones",
+          "1986-04-22",
+          "false"
+        ],
+        [
+          "jones",
+          "1986-04-22",
+          "wrong"
+        ],
+        [
+          "jones",
+          "1986-04-22",
+          "square"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "square"
+        ],
+        [
+          "volume",
+          "1986-04-22",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-22",
+          "square"
+        ]
+      ],
+      "passed": false
+    },
+    "quarter_versus_symmetric": {
+      "failures": [
+        [
+          "jones",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "jones",
+          "1986-04-06",
+          "wrong"
+        ],
+        [
+          "jones",
+          "1986-04-06",
+          "square"
+        ],
+        [
+          "jones",
+          "1986-04-22",
+          "false"
+        ],
+        [
+          "jones",
+          "1986-04-22",
+          "square"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "wrong"
+        ],
+        [
+          "volume",
+          "1986-04-06",
+          "square"
+        ],
+        [
+          "volume",
+          "1986-04-22",
+          "false"
+        ],
+        [
+          "volume",
+          "1986-04-22",
+          "square"
+        ]
+      ],
+      "passed": false
+    }
+  },
+  "ledger": [
+    {
+      "active": 950038,
+      "added": 0,
+      "day": "1986-04-06",
+      "fine_cells": 195572,
+      "intersection": {
+        "absolute_fraction_change": 154.84368427809466,
+        "area_error_m2": 3.725290298461914e-09,
+        "binary_changes": 109,
+        "observed_m2": 19002609.12659641,
+        "omitted_m2": 2545.4114517528396,
+        "planar_difference_m2": 75372.85877851024,
+        "projected_m2": 19002609.126596414
+      },
+      "invalid": 588,
+      "mode": "jones",
+      "planar_m2": 18927236.267817903,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 2976.741525470476
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 3647.4008674257093
+        },
+        "quarter": {
+          "area_error_m2": 3.725290298461914e-09,
+          "omitted_m2": 2601.187123726426
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 4.440892098500626e-16,
+          "omitted_m2": 2545.4114517528396,
+          "ties": 0
+        }
+      },
+      "removed": 361,
+      "support": {
+        "symmetric": {
+          "changed": 136,
+          "increment_m2": 6350.0,
+          "projected_m2": 19002575.0,
+          "switches": 4
+        },
+        "vote": {
+          "changed": 26,
+          "increment_m2": 4900.0,
+          "projected_m2": 19005600.0,
+          "switches": 3
+        }
+      },
+      "training": 0
+    },
+    {
+      "active": 1202874,
+      "added": 0,
+      "day": "1986-04-06",
+      "fine_cells": 247737,
+      "intersection": {
+        "absolute_fraction_change": 141.90904376670198,
+        "area_error_m2": 0.0,
+        "binary_changes": 78,
+        "observed_m2": 24070468.02578571,
+        "omitted_m2": 9831.025486096521,
+        "planar_difference_m2": 94762.24336080253,
+        "projected_m2": 24070468.02578571
+      },
+      "invalid": 588,
+      "mode": "volume",
+      "planar_m2": 23975705.782424908,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 11410.876093718742
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 13227.144024243333
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 10298.813585454567
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 4.440892098500626e-16,
+          "omitted_m2": 9831.025486096523,
+          "ties": 0
+        }
+      },
+      "removed": 595,
+      "support": {
+        "symmetric": {
+          "changed": 219,
+          "increment_m2": 10812.500000000004,
+          "projected_m2": 24060075.0,
+          "switches": 7
+        },
+        "vote": {
+          "changed": 46,
+          "increment_m2": 9000.0,
+          "projected_m2": 24064400.0,
+          "switches": 4
+        }
+      },
+      "training": 0
+    },
+    {
+      "active": 936319,
+      "added": 0,
+      "day": "1986-04-06",
+      "fine_cells": 192738,
+      "intersection": {
+        "absolute_fraction_change": 157.7912035416626,
+        "area_error_m2": 0.0,
+        "binary_changes": 118,
+        "observed_m2": 18727278.519496173,
+        "omitted_m2": 1917.4181005861828,
+        "planar_difference_m2": 74313.55627706647,
+        "projected_m2": 18727278.519496173
+      },
+      "invalid": 588,
+      "mode": "jones",
+      "planar_m2": 18652964.963219106,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 2324.309955767483
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 2974.232727697453
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 1966.3751514081093
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 4.440892098500626e-16,
+          "omitted_m2": 1917.4181005861828,
+          "ties": 0
+        }
+      },
+      "removed": 358,
+      "support": {
+        "symmetric": {
+          "changed": 134,
+          "increment_m2": 6275.0,
+          "projected_m2": 18727812.5,
+          "switches": 4
+        },
+        "vote": {
+          "changed": 25,
+          "increment_m2": 4800.000000000001,
+          "projected_m2": 18730200.0,
+          "switches": 3
+        }
+      },
+      "training": 1
+    },
+    {
+      "active": 1127912,
+      "added": 0,
+      "day": "1986-04-06",
+      "fine_cells": 232248,
+      "intersection": {
+        "absolute_fraction_change": 157.53936254187693,
+        "area_error_m2": 0.0,
+        "binary_changes": 83,
+        "observed_m2": 22565688.64010662,
+        "omitted_m2": 7268.943298847892,
+        "planar_difference_m2": 88990.70416398719,
+        "projected_m2": 22565688.64010662
+      },
+      "invalid": 588,
+      "mode": "volume",
+      "planar_m2": 22476697.93594263,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 8077.552463376006
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 9176.145960326085
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 7410.606966603331
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 4.440892098500626e-16,
+          "omitted_m2": 7268.943298847892,
+          "ties": 0
+        }
+      },
+      "removed": 510,
+      "support": {
+        "symmetric": {
+          "changed": 194,
+          "increment_m2": 9150.000000000002,
+          "projected_m2": 22560625.0,
+          "switches": 8
+        },
+        "vote": {
+          "changed": 37,
+          "increment_m2": 7400.000000000001,
+          "projected_m2": 22564600.0,
+          "switches": 3
+        }
+      },
+      "training": 1
+    },
+    {
+      "active": 315802,
+      "added": 0,
+      "day": "1986-04-22",
+      "fine_cells": 64974,
+      "intersection": {
+        "absolute_fraction_change": 156.043275350692,
+        "area_error_m2": 0.0,
+        "binary_changes": 70,
+        "observed_m2": 6314011.590767293,
+        "omitted_m2": 18.852258189681585,
+        "planar_difference_m2": 25901.58900221251,
+        "projected_m2": 6314011.590767293
+      },
+      "invalid": 588,
+      "mode": "jones",
+      "planar_m2": 6288110.001765081,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 188.30279753061964
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 492.87469306141634
+        },
+        "quarter": {
+          "area_error_m2": 9.313225746154785e-10,
+          "omitted_m2": 44.200675777300994
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 4.440892098500626e-16,
+          "omitted_m2": 18.852258189681578,
+          "ties": 0
+        }
+      },
+      "removed": 221,
+      "support": {
+        "symmetric": {
+          "changed": 79,
+          "increment_m2": 3962.5,
+          "projected_m2": 6316024.999999999,
+          "switches": 1
+        },
+        "vote": {
+          "changed": 17,
+          "increment_m2": 3200.0,
+          "projected_m2": 6316000.0,
+          "switches": 1
+        }
+      },
+      "training": 0
+    },
+    {
+      "active": 270190,
+      "added": 0,
+      "day": "1986-04-22",
+      "fine_cells": 55622,
+      "intersection": {
+        "absolute_fraction_change": 145.7427566591329,
+        "area_error_m2": 0.0,
+        "binary_changes": 72,
+        "observed_m2": 5405273.970477901,
+        "omitted_m2": 18.852258189681585,
+        "planar_difference_m2": 22239.91811576672,
+        "projected_m2": 5405273.970477901
+      },
+      "invalid": 588,
+      "mode": "volume",
+      "planar_m2": 5383034.052362135,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 9.313225746154785e-10,
+          "omitted_m2": 170.17723025993956
+        },
+        "independent": {
+          "area_error_m2": 9.313225746154785e-10,
+          "omitted_m2": 445.47500262001336
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 40.211319269610264
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 4.440892098500626e-16,
+          "omitted_m2": 18.852258189681578,
+          "ties": 0
+        }
+      },
+      "removed": 216,
+      "support": {
+        "symmetric": {
+          "changed": 75,
+          "increment_m2": 3862.5000000000005,
+          "projected_m2": 5404212.499999999,
+          "switches": 1
+        },
+        "vote": {
+          "changed": 16,
+          "increment_m2": 3100.0,
+          "projected_m2": 5404900.0,
+          "switches": 1
+        }
+      },
+      "training": 0
+    },
+    {
+      "active": 324664,
+      "added": 0,
+      "day": "1986-04-22",
+      "fine_cells": 66825,
+      "intersection": {
+        "absolute_fraction_change": 159.3133748549106,
+        "area_error_m2": 0.0,
+        "binary_changes": 82,
+        "observed_m2": 6493869.8713699225,
+        "omitted_m2": 18.852258189681585,
+        "planar_difference_m2": 26622.189713389613,
+        "projected_m2": 6493869.8713699225
+      },
+      "invalid": 588,
+      "mode": "jones",
+      "planar_m2": 6467247.681656533,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 9.313225746154785e-10,
+          "omitted_m2": 188.8651759018376
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 493.73170288112493
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 44.200675777300994
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 3.3306690738754696e-16,
+          "omitted_m2": 18.852258189681578,
+          "ties": 0
+        }
+      },
+      "removed": 225,
+      "support": {
+        "symmetric": {
+          "changed": 79,
+          "increment_m2": 4012.5000000000005,
+          "projected_m2": 6492350.0,
+          "switches": 1
+        },
+        "vote": {
+          "changed": 17,
+          "increment_m2": 3200.0,
+          "projected_m2": 6490800.0,
+          "switches": 1
+        }
+      },
+      "training": 1
+    },
+    {
+      "active": 323642,
+      "added": 0,
+      "day": "1986-04-22",
+      "fine_cells": 66610,
+      "intersection": {
+        "absolute_fraction_change": 158.90367429647807,
+        "area_error_m2": 0.0,
+        "binary_changes": 74,
+        "observed_m2": 6472978.345130271,
+        "omitted_m2": 18.852258189681585,
+        "planar_difference_m2": 26538.11953892652,
+        "projected_m2": 6472978.345130271
+      },
+      "invalid": 588,
+      "mode": "volume",
+      "planar_m2": 6446440.225591345,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 188.8651759018376
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 493.73170288112493
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 44.200675777300994
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 3.3306690738754696e-16,
+          "omitted_m2": 18.852258189681578,
+          "ties": 0
+        }
+      },
+      "removed": 225,
+      "support": {
+        "symmetric": {
+          "changed": 79,
+          "increment_m2": 4012.5000000000005,
+          "projected_m2": 6471850.0,
+          "switches": 1
+        },
+        "vote": {
+          "changed": 17,
+          "increment_m2": 3200.0,
+          "projected_m2": 6470200.0,
+          "switches": 1
+        }
+      },
+      "training": 1
+    },
+    {
+      "active": 0,
+      "added": 0,
+      "day": "1986-05-08",
+      "fine_cells": 0,
+      "intersection": {
+        "absolute_fraction_change": 0.0,
+        "area_error_m2": 0.0,
+        "binary_changes": 0,
+        "observed_m2": 0.0,
+        "omitted_m2": 0.0,
+        "planar_difference_m2": 0.0,
+        "projected_m2": 0.0
+      },
+      "invalid": 588,
+      "mode": "jones",
+      "planar_m2": 0.0,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 0.0,
+          "omitted_m2": 0.0,
+          "ties": 0
+        }
+      },
+      "removed": 0,
+      "support": {
+        "symmetric": {
+          "changed": 0,
+          "increment_m2": 0.0,
+          "projected_m2": 0.0,
+          "switches": 0
+        },
+        "vote": {
+          "changed": 0,
+          "increment_m2": 0.0,
+          "projected_m2": 0.0,
+          "switches": 0
+        }
+      },
+      "training": 0
+    },
+    {
+      "active": 0,
+      "added": 0,
+      "day": "1986-05-08",
+      "fine_cells": 0,
+      "intersection": {
+        "absolute_fraction_change": 0.0,
+        "area_error_m2": 0.0,
+        "binary_changes": 0,
+        "observed_m2": 0.0,
+        "omitted_m2": 0.0,
+        "planar_difference_m2": 0.0,
+        "projected_m2": 0.0
+      },
+      "invalid": 588,
+      "mode": "volume",
+      "planar_m2": 0.0,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 0.0,
+          "omitted_m2": 0.0,
+          "ties": 0
+        }
+      },
+      "removed": 0,
+      "support": {
+        "symmetric": {
+          "changed": 0,
+          "increment_m2": 0.0,
+          "projected_m2": 0.0,
+          "switches": 0
+        },
+        "vote": {
+          "changed": 0,
+          "increment_m2": 0.0,
+          "projected_m2": 0.0,
+          "switches": 0
+        }
+      },
+      "training": 0
+    },
+    {
+      "active": 0,
+      "added": 0,
+      "day": "1986-05-08",
+      "fine_cells": 0,
+      "intersection": {
+        "absolute_fraction_change": 0.0,
+        "area_error_m2": 0.0,
+        "binary_changes": 0,
+        "observed_m2": 0.0,
+        "omitted_m2": 0.0,
+        "planar_difference_m2": 0.0,
+        "projected_m2": 0.0
+      },
+      "invalid": 588,
+      "mode": "jones",
+      "planar_m2": 0.0,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 0.0,
+          "omitted_m2": 0.0,
+          "ties": 0
+        }
+      },
+      "removed": 0,
+      "support": {
+        "symmetric": {
+          "changed": 0,
+          "increment_m2": 0.0,
+          "projected_m2": 0.0,
+          "switches": 0
+        },
+        "vote": {
+          "changed": 0,
+          "increment_m2": 0.0,
+          "projected_m2": 0.0,
+          "switches": 0
+        }
+      },
+      "training": 1
+    },
+    {
+      "active": 0,
+      "added": 0,
+      "day": "1986-05-08",
+      "fine_cells": 0,
+      "intersection": {
+        "absolute_fraction_change": 0.0,
+        "area_error_m2": 0.0,
+        "binary_changes": 0,
+        "observed_m2": 0.0,
+        "omitted_m2": 0.0,
+        "planar_difference_m2": 0.0,
+        "projected_m2": 0.0
+      },
+      "invalid": 588,
+      "mode": "volume",
+      "planar_m2": 0.0,
+      "poses": {
+        "cardinal": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "independent": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "quarter": {
+          "area_error_m2": 0.0,
+          "omitted_m2": 0.0
+        },
+        "reference": {
+          "area_error_m2": 0.0,
+          "max_change": 0.0,
+          "omitted_m2": 0.0,
+          "ties": 0
+        }
+      },
+      "removed": 0,
+      "support": {
+        "symmetric": {
+          "changed": 0,
+          "increment_m2": 0.0,
+          "projected_m2": 0.0,
+          "switches": 0
+        },
+        "vote": {
+          "changed": 0,
+          "increment_m2": 0.0,
+          "projected_m2": 0.0,
+          "switches": 0
+        }
+      },
+      "training": 1
+    }
+  ],
+  "projection": "5654ce31174abe048ab70032a274f40fcc7afb045b0554eec329db30afa5d207",
+  "scores": {
+    "jones": {
+      "1986-04-06": {
+        "area": {
+          "core": {
+            "false": 516,
+            "missed": 345,
+            "n": 27771,
+            "square": 708.3943421063102,
+            "wrong": 861
+          },
+          "far": {
+            "false": 0,
+            "missed": 68,
+            "n": 5458,
+            "square": 67.54624724819678,
+            "wrong": 68
+          },
+          "fringe": {
+            "false": 3,
+            "missed": 87,
+            "n": 5994,
+            "square": 86.52112939028436,
+            "wrong": 90
+          },
+          "total": {
+            "false": 519,
+            "missed": 432,
+            "n": 33765,
+            "square": 794.9154714965946,
+            "wrong": 951
+          }
+        },
+        "cardinal": {
+          "core": {
+            "false": 511,
+            "missed": 340,
+            "n": 27771,
+            "square": 679.1633769896096,
+            "wrong": 851
+          },
+          "far": {
+            "false": 0,
+            "missed": 68,
+            "n": 5458,
+            "square": 67.41142527781497,
+            "wrong": 68
+          },
+          "fringe": {
+            "false": 2,
+            "missed": 87,
+            "n": 5994,
+            "square": 86.36942387990354,
+            "wrong": 89
+          },
+          "total": {
+            "false": 513,
+            "missed": 427,
+            "n": 33765,
+            "square": 765.532800869513,
+            "wrong": 940
+          }
+        },
+        "center": {
+          "core": {
+            "false": 518,
+            "missed": 351,
+            "n": 27771,
+            "square": 733.679012345679,
+            "wrong": 869
+          },
+          "far": {
+            "false": 0,
+            "missed": 68,
+            "n": 5458,
+            "square": 67.85185185185185,
+            "wrong": 68
+          },
+          "fringe": {
+            "false": 2,
+            "missed": 88,
+            "n": 5994,
+            "square": 88.82716049382717,
+            "wrong": 90
+          },
+          "total": {
+            "false": 520,
+            "missed": 439,
+            "n": 33765,
+            "square": 822.5061728395062,
+            "wrong": 959
+          }
+        },
+        "independent": {
+          "core": {
+            "false": 486,
+            "missed": 332,
+            "n": 27771,
+            "square": 660.484862323061,
+            "wrong": 818
+          },
+          "far": {
+            "false": 0,
+            "missed": 69,
+            "n": 5458,
+            "square": 67.3080693047277,
+            "wrong": 69
+          },
+          "fringe": {
+            "false": 2,
+            "missed": 88,
+            "n": 5994,
+            "square": 86.74105592155553,
+            "wrong": 90
+          },
+          "total": {
+            "false": 488,
+            "missed": 420,
+            "n": 33765,
+            "square": 747.2259182446165,
+            "wrong": 908
+          }
+        },
+        "once": {
+          "core": {
+            "false": 518,
+            "missed": 351,
+            "n": 27771,
+            "square": 733.9012345679012,
+            "wrong": 869
+          },
+          "far": {
+            "false": 0,
+            "missed": 68,
+            "n": 5458,
+            "square": 67.85185185185185,
+            "wrong": 68
+          },
+          "fringe": {
+            "false": 2,
+            "missed": 86,
+            "n": 5994,
+            "square": 87.69135802469135,
+            "wrong": 88
+          },
+          "total": {
+            "false": 520,
+            "missed": 437,
+            "n": 33765,
+            "square": 821.5925925925926,
+            "wrong": 957
+          }
+        },
+        "quarter": {
+          "core": {
+            "false": 516,
+            "missed": 342,
+            "n": 27771,
+            "square": 698.9597800616738,
+            "wrong": 858
+          },
+          "far": {
+            "false": 0,
+            "missed": 68,
+            "n": 5458,
+            "square": 67.54276732705637,
+            "wrong": 68
+          },
+          "fringe": {
+            "false": 3,
+            "missed": 87,
+            "n": 5994,
+            "square": 86.4502786693802,
+            "wrong": 90
+          },
+          "total": {
+            "false": 519,
+            "missed": 429,
+            "n": 33765,
+            "square": 785.4100587310538,
+            "wrong": 948
+          }
+        },
+        "single_symmetric": {
+          "core": {
+            "false": 508,
+            "missed": 347,
+            "n": 27771,
+            "square": 692.3219521604938,
+            "wrong": 855
+          },
+          "far": {
+            "false": 0,
+            "missed": 68,
+            "n": 5458,
+            "square": 67.55150462962963,
+            "wrong": 68
+          },
+          "fringe": {
+            "false": 2,
+            "missed": 86,
+            "n": 5994,
+            "square": 86.89583333333334,
+            "wrong": 88
+          },
+          "total": {
+            "false": 510,
+            "missed": 433,
+            "n": 33765,
+            "square": 779.2177854938273,
+            "wrong": 943
+          }
+        },
+        "symmetric": {
+          "core": {
+            "false": 508,
+            "missed": 347,
+            "n": 27771,
+            "square": 692.2393904320987,
+            "wrong": 855
+          },
+          "far": {
+            "false": 0,
+            "missed": 68,
+            "n": 5458,
+            "square": 67.55150462962963,
+            "wrong": 68
+          },
+          "fringe": {
+            "false": 2,
+            "missed": 88,
+            "n": 5994,
+            "square": 87.7548225308642,
+            "wrong": 90
+          },
+          "total": {
+            "false": 510,
+            "missed": 435,
+            "n": 33765,
+            "square": 779.994212962963,
+            "wrong": 945
+          }
+        }
+      },
+      "1986-04-22": {
+        "area": {
+          "core": {
+            "false": 680,
+            "missed": 646,
+            "n": 30655,
+            "square": 1145.4682377731128,
+            "wrong": 1326
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.571323853911966,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 19,
+            "n": 7698,
+            "square": 21.12334253689471,
+            "wrong": 23
+          },
+          "total": {
+            "false": 684,
+            "missed": 665,
+            "n": 38353,
+            "square": 1166.5915803100077,
+            "wrong": 1349
+          }
+        },
+        "cardinal": {
+          "core": {
+            "false": 667,
+            "missed": 639,
+            "n": 30655,
+            "square": 1108.687315219911,
+            "wrong": 1306
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.672146266975426,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 19,
+            "n": 7698,
+            "square": 21.212256485211523,
+            "wrong": 23
+          },
+          "total": {
+            "false": 671,
+            "missed": 658,
+            "n": 38353,
+            "square": 1129.8995717051225,
+            "wrong": 1329
+          }
+        },
+        "center": {
+          "core": {
+            "false": 681,
+            "missed": 644,
+            "n": 30655,
+            "square": 1171.4938271604938,
+            "wrong": 1325
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.567901234567902,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 21,
+            "n": 7698,
+            "square": 21.567901234567902,
+            "wrong": 25
+          },
+          "total": {
+            "false": 685,
+            "missed": 665,
+            "n": 38353,
+            "square": 1193.061728395062,
+            "wrong": 1350
+          }
+        },
+        "independent": {
+          "core": {
+            "false": 664,
+            "missed": 628,
+            "n": 30655,
+            "square": 1082.15707725192,
+            "wrong": 1292
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.765600082463106,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 19,
+            "n": 7698,
+            "square": 21.68093605669586,
+            "wrong": 23
+          },
+          "total": {
+            "false": 668,
+            "missed": 647,
+            "n": 38353,
+            "square": 1103.838013308616,
+            "wrong": 1315
+          }
+        },
+        "once": {
+          "core": {
+            "false": 681,
+            "missed": 644,
+            "n": 30655,
+            "square": 1171.7777777777778,
+            "wrong": 1325
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.567901234567902,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 20,
+            "n": 7698,
+            "square": 20.567901234567902,
+            "wrong": 24
+          },
+          "total": {
+            "false": 685,
+            "missed": 664,
+            "n": 38353,
+            "square": 1192.3456790123457,
+            "wrong": 1349
+          }
+        },
+        "quarter": {
+          "core": {
+            "false": 676,
+            "missed": 644,
+            "n": 30655,
+            "square": 1133.663413220303,
+            "wrong": 1320
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.590632967991441,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 19,
+            "n": 7698,
+            "square": 21.08764266708122,
+            "wrong": 23
+          },
+          "total": {
+            "false": 680,
+            "missed": 663,
+            "n": 38353,
+            "square": 1154.7510558873842,
+            "wrong": 1343
+          }
+        },
+        "single_symmetric": {
+          "core": {
+            "false": 668,
+            "missed": 651,
+            "n": 30655,
+            "square": 1122.4940200617284,
+            "wrong": 1319
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.649305555555557,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 20,
+            "n": 7698,
+            "square": 20.79398148148148,
+            "wrong": 24
+          },
+          "total": {
+            "false": 672,
+            "missed": 671,
+            "n": 38353,
+            "square": 1143.28800154321,
+            "wrong": 1343
+          }
+        },
+        "symmetric": {
+          "core": {
+            "false": 668,
+            "missed": 651,
+            "n": 30655,
+            "square": 1122.4342206790125,
+            "wrong": 1319
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.649305555555557,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 21,
+            "n": 7698,
+            "square": 21.335841049382715,
+            "wrong": 25
+          },
+          "total": {
+            "false": 672,
+            "missed": 672,
+            "n": 38353,
+            "square": 1143.7700617283951,
+            "wrong": 1344
+          }
+        }
+      },
+      "1986-05-08": {
+        "area": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "cardinal": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "center": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "independent": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "once": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "quarter": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "single_symmetric": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "symmetric": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        }
+      }
+    },
+    "volume": {
+      "1986-04-06": {
+        "area": {
+          "core": {
+            "false": 4717,
+            "missed": 23,
+            "n": 27771,
+            "square": 4449.50140287288,
+            "wrong": 4740
+          },
+          "far": {
+            "false": 0,
+            "missed": 67,
+            "n": 5458,
+            "square": 67.94113796003197,
+            "wrong": 67
+          },
+          "fringe": {
+            "false": 13,
+            "missed": 84,
+            "n": 5994,
+            "square": 95.79353284228984,
+            "wrong": 97
+          },
+          "total": {
+            "false": 4730,
+            "missed": 107,
+            "n": 33765,
+            "square": 4545.29493571517,
+            "wrong": 4837
+          }
+        },
+        "cardinal": {
+          "core": {
+            "false": 4725,
+            "missed": 21,
+            "n": 27771,
+            "square": 4402.22634424424,
+            "wrong": 4746
+          },
+          "far": {
+            "false": 0,
+            "missed": 67,
+            "n": 5458,
+            "square": 67.72707392616427,
+            "wrong": 67
+          },
+          "fringe": {
+            "false": 13,
+            "missed": 84,
+            "n": 5994,
+            "square": 95.07646111525631,
+            "wrong": 97
+          },
+          "total": {
+            "false": 4738,
+            "missed": 105,
+            "n": 33765,
+            "square": 4497.302805359496,
+            "wrong": 4843
+          }
+        },
+        "center": {
+          "core": {
+            "false": 4724,
+            "missed": 24,
+            "n": 27771,
+            "square": 4475.728395061728,
+            "wrong": 4748
+          },
+          "far": {
+            "false": 2,
+            "missed": 68,
+            "n": 5458,
+            "square": 68.60493827160494,
+            "wrong": 70
+          },
+          "fringe": {
+            "false": 13,
+            "missed": 88,
+            "n": 5994,
+            "square": 97.5679012345679,
+            "wrong": 101
+          },
+          "total": {
+            "false": 4737,
+            "missed": 112,
+            "n": 33765,
+            "square": 4573.296296296296,
+            "wrong": 4849
+          }
+        },
+        "independent": {
+          "core": {
+            "false": 4737,
+            "missed": 17,
+            "n": 27771,
+            "square": 4364.4317171054045,
+            "wrong": 4754
+          },
+          "far": {
+            "false": 0,
+            "missed": 67,
+            "n": 5458,
+            "square": 67.58160201698811,
+            "wrong": 67
+          },
+          "fringe": {
+            "false": 14,
+            "missed": 84,
+            "n": 5994,
+            "square": 95.05049528568676,
+            "wrong": 98
+          },
+          "total": {
+            "false": 4751,
+            "missed": 101,
+            "n": 33765,
+            "square": 4459.482212391091,
+            "wrong": 4852
+          }
+        },
+        "once": {
+          "core": {
+            "false": 4725,
+            "missed": 24,
+            "n": 27771,
+            "square": 4476.580246913581,
+            "wrong": 4749
+          },
+          "far": {
+            "false": 2,
+            "missed": 68,
+            "n": 5458,
+            "square": 68.60493827160494,
+            "wrong": 70
+          },
+          "fringe": {
+            "false": 13,
+            "missed": 86,
+            "n": 5994,
+            "square": 97.65432098765432,
+            "wrong": 99
+          },
+          "total": {
+            "false": 4738,
+            "missed": 110,
+            "n": 33765,
+            "square": 4574.234567901234,
+            "wrong": 4848
+          }
+        },
+        "quarter": {
+          "core": {
+            "false": 4719,
+            "missed": 23,
+            "n": 27771,
+            "square": 4435.551453278185,
+            "wrong": 4742
+          },
+          "far": {
+            "false": 1,
+            "missed": 67,
+            "n": 5458,
+            "square": 67.90769231701557,
+            "wrong": 68
+          },
+          "fringe": {
+            "false": 14,
+            "missed": 84,
+            "n": 5994,
+            "square": 95.47881001039154,
+            "wrong": 98
+          },
+          "total": {
+            "false": 4733,
+            "missed": 107,
+            "n": 33765,
+            "square": 4531.030263288577,
+            "wrong": 4840
+          }
+        },
+        "single_symmetric": {
+          "core": {
+            "false": 4719,
+            "missed": 22,
+            "n": 27771,
+            "square": 4415.715084876543,
+            "wrong": 4741
+          },
+          "far": {
+            "false": 1,
+            "missed": 68,
+            "n": 5458,
+            "square": 68.0287422839506,
+            "wrong": 69
+          },
+          "fringe": {
+            "false": 13,
+            "missed": 86,
+            "n": 5994,
+            "square": 95.96161265432099,
+            "wrong": 99
+          },
+          "total": {
+            "false": 4732,
+            "missed": 108,
+            "n": 33765,
+            "square": 4511.676697530865,
+            "wrong": 4840
+          }
+        },
+        "symmetric": {
+          "core": {
+            "false": 4718,
+            "missed": 22,
+            "n": 27771,
+            "square": 4414.7181712962965,
+            "wrong": 4740
+          },
+          "far": {
+            "false": 1,
+            "missed": 68,
+            "n": 5458,
+            "square": 68.0287422839506,
+            "wrong": 69
+          },
+          "fringe": {
+            "false": 13,
+            "missed": 87,
+            "n": 5994,
+            "square": 95.67843364197532,
+            "wrong": 100
+          },
+          "total": {
+            "false": 4731,
+            "missed": 109,
+            "n": 33765,
+            "square": 4510.396604938272,
+            "wrong": 4840
+          }
+        }
+      },
+      "1986-04-22": {
+        "area": {
+          "core": {
+            "false": 610,
+            "missed": 1018,
+            "n": 30655,
+            "square": 1424.0899901963269,
+            "wrong": 1628
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.547747822503096,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 19,
+            "n": 7698,
+            "square": 20.949085179549407,
+            "wrong": 23
+          },
+          "total": {
+            "false": 614,
+            "missed": 1037,
+            "n": 38353,
+            "square": 1445.039075375876,
+            "wrong": 1651
+          }
+        },
+        "cardinal": {
+          "core": {
+            "false": 602,
+            "missed": 1020,
+            "n": 30655,
+            "square": 1383.6515025566605,
+            "wrong": 1622
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.640160634668163,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 19,
+            "n": 7698,
+            "square": 21.07338933409421,
+            "wrong": 23
+          },
+          "total": {
+            "false": 606,
+            "missed": 1039,
+            "n": 38353,
+            "square": 1404.7248918907549,
+            "wrong": 1645
+          }
+        },
+        "center": {
+          "core": {
+            "false": 617,
+            "missed": 1023,
+            "n": 30655,
+            "square": 1453.061728395062,
+            "wrong": 1640
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.530864197530864,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 21,
+            "n": 7698,
+            "square": 21.40740740740741,
+            "wrong": 25
+          },
+          "total": {
+            "false": 621,
+            "missed": 1044,
+            "n": 38353,
+            "square": 1474.469135802469,
+            "wrong": 1665
+          }
+        },
+        "independent": {
+          "core": {
+            "false": 599,
+            "missed": 1024,
+            "n": 30655,
+            "square": 1353.0714127678366,
+            "wrong": 1623
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.73190429791305,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 19,
+            "n": 7698,
+            "square": 21.526877104853995,
+            "wrong": 23
+          },
+          "total": {
+            "false": 603,
+            "missed": 1043,
+            "n": 38353,
+            "square": 1374.5982898726904,
+            "wrong": 1646
+          }
+        },
+        "once": {
+          "core": {
+            "false": 617,
+            "missed": 1023,
+            "n": 30655,
+            "square": 1453.3456790123457,
+            "wrong": 1640
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.530864197530864,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 20,
+            "n": 7698,
+            "square": 20.40740740740741,
+            "wrong": 24
+          },
+          "total": {
+            "false": 621,
+            "missed": 1043,
+            "n": 38353,
+            "square": 1473.7530864197531,
+            "wrong": 1664
+          }
+        },
+        "quarter": {
+          "core": {
+            "false": 607,
+            "missed": 1019,
+            "n": 30655,
+            "square": 1411.441011167512,
+            "wrong": 1626
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.565966767701541,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 19,
+            "n": 7698,
+            "square": 20.939194802100864,
+            "wrong": 23
+          },
+          "total": {
+            "false": 611,
+            "missed": 1038,
+            "n": 38353,
+            "square": 1432.3802059696127,
+            "wrong": 1649
+          }
+        },
+        "single_symmetric": {
+          "core": {
+            "false": 606,
+            "missed": 1029,
+            "n": 30655,
+            "square": 1400.8341049382716,
+            "wrong": 1635
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.606288580246915,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 20,
+            "n": 7698,
+            "square": 20.66087962962963,
+            "wrong": 24
+          },
+          "total": {
+            "false": 610,
+            "missed": 1049,
+            "n": 38353,
+            "square": 1421.4949845679012,
+            "wrong": 1659
+          }
+        },
+        "symmetric": {
+          "core": {
+            "false": 606,
+            "missed": 1029,
+            "n": 30655,
+            "square": 1400.7636959876545,
+            "wrong": 1635
+          },
+          "far": {
+            "false": 0,
+            "missed": 11,
+            "n": 6967,
+            "square": 10.606288580246915,
+            "wrong": 11
+          },
+          "fringe": {
+            "false": 4,
+            "missed": 21,
+            "n": 7698,
+            "square": 21.222608024691358,
+            "wrong": 25
+          },
+          "total": {
+            "false": 610,
+            "missed": 1050,
+            "n": 38353,
+            "square": 1421.9863040123457,
+            "wrong": 1660
+          }
+        }
+      },
+      "1986-05-08": {
+        "area": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "cardinal": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "center": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "independent": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "once": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "quarter": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "single_symmetric": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        },
+        "symmetric": {
+          "core": {
+            "false": 0,
+            "missed": 22,
+            "n": 30660,
+            "square": 22.0,
+            "wrong": 22
+          },
+          "far": {
+            "false": 0,
+            "missed": 5,
+            "n": 6967,
+            "square": 5.0,
+            "wrong": 5
+          },
+          "fringe": {
+            "false": 0,
+            "missed": 10,
+            "n": 7698,
+            "square": 10.0,
+            "wrong": 10
+          },
+          "total": {
+            "false": 0,
+            "missed": 32,
+            "n": 38358,
+            "square": 32.0,
+            "wrong": 32
+          }
+        }
+      }
+    }
+  },
+  "secondary": {
+    "1986-04-06": {
+      "jones": {
+        "pair_buffer": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 4,
+                "errors": [
+                  6.0,
+                  14.0
+                ],
+                "square": [
+                  18.28618252078029,
+                  35.80798501604667
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 9,
+                "errors": [
+                  26.0,
+                  44.0
+                ],
+                "square": [
+                  27.416938754594966,
+                  60.739776014533845
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 1,
+                "errors": [
+                  1.0,
+                  3.0
+                ],
+                "square": [
+                  6.070286215844966,
+                  11.293224993160207
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 6,
+                "errors": [
+                  -4.0,
+                  8.0
+                ],
+                "square": [
+                  3.60589518341087,
+                  22.89839091338954
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 11,
+                "errors": [
+                  16.0,
+                  38.0
+                ],
+                "square": [
+                  16.330216008936997,
+                  44.23661732016526
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 3,
+                "errors": [
+                  -9.0,
+                  -3.0
+                ],
+                "square": [
+                  -16.078100203151166,
+                  5.851729972129787
+                ]
+              }
+            },
+            "disputed": 362,
+            "n": 30182,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  30182,
+                  611,
+                  276,
+                  721.9306823601139
+                ],
+                "cardinal": [
+                  30182,
+                  606,
+                  269,
+                  694.8972579519843
+                ],
+                "center": [
+                  30182,
+                  605,
+                  278,
+                  748.1358024691358
+                ],
+                "independent": [
+                  30182,
+                  588,
+                  263,
+                  677.6111056130974
+                ],
+                "once": [
+                  30182,
+                  606,
+                  277,
+                  747.4567901234568
+                ],
+                "quarter": [
+                  30182,
+                  611,
+                  273,
+                  713.2830980847205
+                ],
+                "single_symmetric": [
+                  30182,
+                  601,
+                  276,
+                  708.3096064814815
+                ],
+                "symmetric": [
+                  30182,
+                  600,
+                  277,
+                  708.912037037037
+                ]
+              },
+              "qa": {
+                "area": [
+                  30182,
+                  456,
+                  385,
+                  700.3166064873202
+                ],
+                "cardinal": [
+                  30182,
+                  453,
+                  380,
+                  673.2558633586226
+                ],
+                "center": [
+                  30182,
+                  455,
+                  392,
+                  724.3580246913581
+                ],
+                "independent": [
+                  30182,
+                  434,
+                  373,
+                  656.4794684652077
+                ],
+                "once": [
+                  30182,
+                  455,
+                  390,
+                  723.4567901234568
+                ],
+                "quarter": [
+                  30182,
+                  457,
+                  383,
+                  691.6006795537082
+                ],
+                "single_symmetric": [
+                  30182,
+                  447,
+                  386,
+                  684.9207175925926
+                ],
+                "symmetric": [
+                  30182,
+                  447,
+                  388,
+                  685.7453703703704
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  29820,
+                  425,
+                  258,
+                  566.6708571619248
+                ],
+                "cardinal": [
+                  29820,
+                  420,
+                  253,
+                  543.8340584956561
+                ],
+                "center": [
+                  29820,
+                  423,
+                  261,
+                  588.5555555555555
+                ],
+                "independent": [
+                  29820,
+                  401,
+                  247,
+                  529.9688858180691
+                ],
+                "once": [
+                  29820,
+                  423,
+                  260,
+                  587.6913580246915
+                ],
+                "quarter": [
+                  29820,
+                  425,
+                  256,
+                  559.2072475845512
+                ],
+                "single_symmetric": [
+                  29820,
+                  415,
+                  259,
+                  554.6583719135803
+                ],
+                "symmetric": [
+                  29820,
+                  415,
+                  260,
+                  555.412037037037
+                ]
+              }
+            }
+          }
+        },
+        "pair_clear": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 5,
+                "errors": [
+                  5.0,
+                  15.0
+                ],
+                "square": [
+                  19.278976568659772,
+                  37.10752646341648
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 10,
+                "errors": [
+                  29.0,
+                  49.0
+                ],
+                "square": [
+                  29.12296671896746,
+                  63.00666337860691
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 1,
+                "errors": [
+                  1.0,
+                  3.0
+                ],
+                "square": [
+                  6.46167833386189,
+                  11.732223446929051
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 6,
+                "errors": [
+                  -2.0,
+                  10.0
+                ],
+                "square": [
+                  4.624696679033006,
+                  24.506522072206863
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 11,
+                "errors": [
+                  22.0,
+                  44.0
+                ],
+                "square": [
+                  18.11401327296935,
+                  46.760332543768655
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 4,
+                "errors": [
+                  -8.0,
+                  0.0
+                ],
+                "square": [
+                  -15.72692973514255,
+                  6.665547235097115
+                ]
+              }
+            },
+            "disputed": 405,
+            "n": 31690,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  31690,
+                  629,
+                  288,
+                  746.5668599972046
+                ],
+                "cardinal": [
+                  31690,
+                  623,
+                  281,
+                  718.4610746285625
+                ],
+                "center": [
+                  31690,
+                  625,
+                  290,
+                  774.7037037037038
+                ],
+                "independent": [
+                  31690,
+                  601,
+                  275,
+                  700.3875057377282
+                ],
+                "once": [
+                  31690,
+                  626,
+                  289,
+                  774.0123456790125
+                ],
+                "quarter": [
+                  31690,
+                  629,
+                  285,
+                  737.5240000144038
+                ],
+                "single_symmetric": [
+                  31690,
+                  620,
+                  288,
+                  732.9998070987654
+                ],
+                "symmetric": [
+                  31690,
+                  619,
+                  289,
+                  733.636574074074
+                ]
+              },
+              "qa": {
+                "area": [
+                  31690,
+                  502,
+                  404,
+                  758.5726835428911
+                ],
+                "cardinal": [
+                  31690,
+                  499,
+                  400,
+                  730.2919658794569
+                ],
+                "center": [
+                  31690,
+                  503,
+                  411,
+                  785.0370370370372
+                ],
+                "independent": [
+                  31690,
+                  476,
+                  393,
+                  712.6224077047931
+                ],
+                "once": [
+                  31690,
+                  503,
+                  409,
+                  784.1234567901236
+                ],
+                "quarter": [
+                  31690,
+                  503,
+                  402,
+                  749.4216417449009
+                ],
+                "single_symmetric": [
+                  31690,
+                  495,
+                  406,
+                  743.3609182098766
+                ],
+                "symmetric": [
+                  31690,
+                  495,
+                  408,
+                  744.2476851851852
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  31285,
+                  440,
+                  269,
+                  588.2903469086802
+                ],
+                "cardinal": [
+                  31285,
+                  435,
+                  264,
+                  564.3752786757584
+                ],
+                "center": [
+                  31285,
+                  440,
+                  272,
+                  612.3086419753085
+                ],
+                "independent": [
+                  31285,
+                  412,
+                  258,
+                  549.7113137998789
+                ],
+                "once": [
+                  31285,
+                  440,
+                  271,
+                  611.4320987654321
+                ],
+                "quarter": [
+                  31285,
+                  440,
+                  267,
+                  580.4243640732514
+                ],
+                "single_symmetric": [
+                  31285,
+                  432,
+                  270,
+                  576.4510030864197
+                ],
+                "symmetric": [
+                  31285,
+                  432,
+                  271,
+                  577.2445987654321
+                ]
+              }
+            }
+          }
+        },
+        "triple_buffer": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 6,
+                "errors": [
+                  6.0,
+                  18.0
+                ],
+                "square": [
+                  2.725573532509369,
+                  58.84064900568932
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 18,
+                "errors": [
+                  22.0,
+                  58.0
+                ],
+                "square": [
+                  -2.049364490239441,
+                  105.08170407367535
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 1,
+                "errors": [
+                  1.0,
+                  3.0
+                ],
+                "square": [
+                  1.3316872019102335,
+                  18.206703016221763
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 20,
+                "errors": [
+                  -12.0,
+                  28.0
+                ],
+                "square": [
+                  -16.812747806560804,
+                  42.48344727479421
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 32,
+                "errors": [
+                  4.0,
+                  68.0
+                ],
+                "square": [
+                  -10.040950344282773,
+                  77.17776685775341
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 15,
+                "errors": [
+                  -17.0,
+                  13.0
+                ],
+                "square": [
+                  -41.88919322812186,
+                  25.53206037628857
+                ]
+              }
+            },
+            "disputed": 1146,
+            "n": 30155,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  30155,
+                  611,
+                  276,
+                  721.9306823601137
+                ],
+                "cardinal": [
+                  30155,
+                  606,
+                  269,
+                  694.8972579519843
+                ],
+                "center": [
+                  30155,
+                  605,
+                  278,
+                  748.1358024691358
+                ],
+                "independent": [
+                  30155,
+                  588,
+                  263,
+                  677.6111056130974
+                ],
+                "once": [
+                  30155,
+                  606,
+                  277,
+                  747.4567901234568
+                ],
+                "quarter": [
+                  30155,
+                  611,
+                  273,
+                  713.2830980847205
+                ],
+                "single_symmetric": [
+                  30155,
+                  601,
+                  276,
+                  708.3096064814815
+                ],
+                "symmetric": [
+                  30155,
+                  600,
+                  277,
+                  708.912037037037
+                ]
+              },
+              "qa": {
+                "area": [
+                  30155,
+                  456,
+                  385,
+                  700.3166064873202
+                ],
+                "cardinal": [
+                  30155,
+                  453,
+                  380,
+                  673.2558633586226
+                ],
+                "center": [
+                  30155,
+                  455,
+                  392,
+                  724.358024691358
+                ],
+                "independent": [
+                  30155,
+                  434,
+                  373,
+                  656.4794684652077
+                ],
+                "once": [
+                  30155,
+                  455,
+                  390,
+                  723.4567901234568
+                ],
+                "quarter": [
+                  30155,
+                  457,
+                  383,
+                  691.6006795537083
+                ],
+                "single_symmetric": [
+                  30155,
+                  447,
+                  386,
+                  684.9207175925926
+                ],
+                "symmetric": [
+                  30155,
+                  447,
+                  388,
+                  685.7453703703703
+                ]
+              },
+              "spectral": {
+                "area": [
+                  30155,
+                  155,
+                  878,
+                  857.9961319947095
+                ],
+                "cardinal": [
+                  30155,
+                  148,
+                  869,
+                  822.735348693984
+                ],
+                "center": [
+                  30155,
+                  158,
+                  889,
+                  880.3580246913581
+                ],
+                "independent": [
+                  30155,
+                  126,
+                  859,
+                  797.7427614446528
+                ],
+                "once": [
+                  30155,
+                  158,
+                  887,
+                  879.0123456790125
+                ],
+                "quarter": [
+                  30155,
+                  155,
+                  875,
+                  846.9711586813085
+                ],
+                "single_symmetric": [
+                  30155,
+                  149,
+                  882,
+                  833.7818287037037
+                ],
+                "symmetric": [
+                  30155,
+                  149,
+                  884,
+                  835.0787037037037
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  29009,
+                  150,
+                  249,
+                  329.6953181234346
+                ],
+                "cardinal": [
+                  29009,
+                  143,
+                  244,
+                  315.0724232414791
+                ],
+                "center": [
+                  29009,
+                  153,
+                  252,
+                  344.5185185185186
+                ],
+                "independent": [
+                  29009,
+                  121,
+                  238,
+                  307.0246921654376
+                ],
+                "once": [
+                  29009,
+                  153,
+                  251,
+                  343.46913580246917
+                ],
+                "quarter": [
+                  29009,
+                  150,
+                  247,
+                  324.76950054080766
+                ],
+                "single_symmetric": [
+                  29009,
+                  144,
+                  250,
+                  321.8684413580247
+                ],
+                "symmetric": [
+                  29009,
+                  144,
+                  251,
+                  322.7957175925926
+                ]
+              }
+            }
+          }
+        },
+        "triple_clear": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 7,
+                "errors": [
+                  5.0,
+                  19.0
+                ],
+                "square": [
+                  3.1501045405737074,
+                  60.965137014590205
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 20,
+                "errors": [
+                  23.0,
+                  63.0
+                ],
+                "square": [
+                  -1.4466381778562045,
+                  109.02840184355904
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 1,
+                "errors": [
+                  1.0,
+                  3.0
+                ],
+                "square": [
+                  1.529896331203334,
+                  18.876161878884865
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 22,
+                "errors": [
+                  -14.0,
+                  30.0
+                ],
+                "square": [
+                  -17.036072796141394,
+                  44.41251249678658
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 35,
+                "errors": [
+                  4.0,
+                  74.0
+                ],
+                "square": [
+                  -9.911354309080885,
+                  80.75431612026497
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 18,
+                "errors": [
+                  -20.0,
+                  16.0
+                ],
+                "square": [
+                  -42.95524384071249,
+                  26.62250019628195
+                ]
+              }
+            },
+            "disputed": 1222,
+            "n": 31662,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  31662,
+                  629,
+                  288,
+                  746.5486481488682
+                ],
+                "cardinal": [
+                  31662,
+                  623,
+                  281,
+                  718.4271042392053
+                ],
+                "center": [
+                  31662,
+                  625,
+                  290,
+                  774.6913580246915
+                ],
+                "independent": [
+                  31662,
+                  601,
+                  275,
+                  700.3337718217792
+                ],
+                "once": [
+                  31662,
+                  626,
+                  289,
+                  774.0000000000001
+                ],
+                "quarter": [
+                  31662,
+                  629,
+                  285,
+                  737.5007103123177
+                ],
+                "single_symmetric": [
+                  31662,
+                  620,
+                  288,
+                  732.9672067901236
+                ],
+                "symmetric": [
+                  31662,
+                  619,
+                  289,
+                  733.6039737654321
+                ]
+              },
+              "qa": {
+                "area": [
+                  31662,
+                  502,
+                  404,
+                  758.5544716945546
+                ],
+                "cardinal": [
+                  31662,
+                  499,
+                  400,
+                  730.2579954900997
+                ],
+                "center": [
+                  31662,
+                  503,
+                  411,
+                  785.0246913580247
+                ],
+                "independent": [
+                  31662,
+                  476,
+                  393,
+                  712.5686737888441
+                ],
+                "once": [
+                  31662,
+                  503,
+                  409,
+                  784.1111111111111
+                ],
+                "quarter": [
+                  31662,
+                  503,
+                  402,
+                  749.3983520428148
+                ],
+                "single_symmetric": [
+                  31662,
+                  495,
+                  406,
+                  743.3283179012346
+                ],
+                "symmetric": [
+                  31662,
+                  495,
+                  408,
+                  744.2150848765432
+                ]
+              },
+              "spectral": {
+                "area": [
+                  31662,
+                  161,
+                  922,
+                  900.2439821458617
+                ],
+                "cardinal": [
+                  31662,
+                  154,
+                  914,
+                  863.5661801522592
+                ],
+                "center": [
+                  31662,
+                  164,
+                  931,
+                  923.8024691358025
+                ],
+                "independent": [
+                  31662,
+                  129,
+                  905,
+                  837.4168817430711
+                ],
+                "once": [
+                  31662,
+                  164,
+                  929,
+                  922.4444444444445
+                ],
+                "quarter": [
+                  31662,
+                  161,
+                  919,
+                  888.7516943438536
+                ],
+                "single_symmetric": [
+                  31662,
+                  155,
+                  925,
+                  875.0783179012346
+                ],
+                "symmetric": [
+                  31662,
+                  155,
+                  927,
+                  876.4373070987655
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  30440,
+                  156,
+                  260,
+                  343.9001459322559
+                ],
+                "cardinal": [
+                  30440,
+                  149,
+                  255,
+                  328.5897430961568
+                ],
+                "center": [
+                  30440,
+                  159,
+                  263,
+                  359.6172839506173
+                ],
+                "independent": [
+                  30440,
+                  124,
+                  249,
+                  320.0406222315103
+                ],
+                "once": [
+                  30440,
+                  159,
+                  262,
+                  358.55555555555554
+                ],
+                "quarter": [
+                  30440,
+                  156,
+                  258,
+                  338.71787762492625
+                ],
+                "single_symmetric": [
+                  30440,
+                  150,
+                  261,
+                  335.8273533950618
+                ],
+                "symmetric": [
+                  30440,
+                  150,
+                  262,
+                  336.7945601851852
+                ]
+              }
+            }
+          }
+        }
+      },
+      "volume": {
+        "pair_buffer": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 2,
+                "errors": [
+                  -9.0,
+                  -5.0
+                ],
+                "square": [
+                  41.85909318442677,
+                  46.163327114953454
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 3,
+                "errors": [
+                  -18.0,
+                  -12.0
+                ],
+                "square": [
+                  74.63839291999498,
+                  82.7650660967759
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 0,
+                "errors": [
+                  -3.0,
+                  -3.0
+                ],
+                "square": [
+                  12.603685618005967,
+                  13.724222314319094
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 4,
+                "errors": [
+                  -6.0,
+                  2.0
+                ],
+                "square": [
+                  11.40750671843918,
+                  15.68101108516361
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 5,
+                "errors": [
+                  -15.0,
+                  -5.0
+                ],
+                "square": [
+                  45.244076146299285,
+                  51.22548037469417
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 2,
+                "errors": [
+                  0.0,
+                  4.0
+                ],
+                "square": [
+                  -19.934473620367154,
+                  -14.671520943085218
+                ]
+              }
+            },
+            "disputed": 362,
+            "n": 30182,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  30182,
+                  4560,
+                  55,
+                  4344.886587750689
+                ],
+                "cardinal": [
+                  30182,
+                  4569,
+                  53,
+                  4300.6502927112
+                ],
+                "center": [
+                  30182,
+                  4566,
+                  59,
+                  4372.098765432099
+                ],
+                "independent": [
+                  30182,
+                  4581,
+                  48,
+                  4265.740057856466
+                ],
+                "once": [
+                  30182,
+                  4568,
+                  58,
+                  4372.666666666666
+                ],
+                "quarter": [
+                  30182,
+                  4563,
+                  55,
+                  4331.611673039444
+                ],
+                "single_symmetric": [
+                  30182,
+                  4564,
+                  56,
+                  4315.026234567901
+                ],
+                "symmetric": [
+                  30182,
+                  4562,
+                  56,
+                  4314.525270061728
+                ]
+              },
+              "qa": {
+                "area": [
+                  30182,
+                  4322,
+                  81,
+                  4137.764521535212
+                ],
+                "cardinal": [
+                  30182,
+                  4331,
+                  79,
+                  4093.978396275321
+                ],
+                "center": [
+                  30182,
+                  4330,
+                  87,
+                  4164.543209876543
+                ],
+                "independent": [
+                  30182,
+                  4344,
+                  75,
+                  4059.5075924126645
+                ],
+                "once": [
+                  30182,
+                  4331,
+                  85,
+                  4164.888888888889
+                ],
+                "quarter": [
+                  30182,
+                  4325,
+                  81,
+                  4124.711528314131
+                ],
+                "single_symmetric": [
+                  30182,
+                  4327,
+                  83,
+                  4107.4706790123455
+                ],
+                "symmetric": [
+                  30182,
+                  4326,
+                  84,
+                  4107.191936728395
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  29820,
+                  4277,
+                  51,
+                  4069.481308219257
+                ],
+                "cardinal": [
+                  29820,
+                  4285,
+                  50,
+                  4026.4604329361787
+                ],
+                "center": [
+                  29820,
+                  4285,
+                  55,
+                  4095.765432098766
+                ],
+                "independent": [
+                  29820,
+                  4297,
+                  46,
+                  3992.492668788893
+                ],
+                "once": [
+                  29820,
+                  4286,
+                  54,
+                  4096.148148148148
+                ],
+                "quarter": [
+                  29820,
+                  4280,
+                  51,
+                  4056.5559025906937
+                ],
+                "single_symmetric": [
+                  29820,
+                  4282,
+                  52,
+                  4039.9143518518517
+                ],
+                "symmetric": [
+                  29820,
+                  4281,
+                  52,
+                  4039.586612654321
+                ]
+              }
+            }
+          }
+        },
+        "pair_clear": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 2,
+                "errors": [
+                  -9.0,
+                  -5.0
+                ],
+                "square": [
+                  42.93690555507886,
+                  47.40635333416938
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 3,
+                "errors": [
+                  -17.0,
+                  -11.0
+                ],
+                "square": [
+                  76.50520746914292,
+                  84.92596704736926
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 0,
+                "errors": [
+                  -3.0,
+                  -3.0
+                ],
+                "square": [
+                  12.945440922446439,
+                  14.098571021460904
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 4,
+                "errors": [
+                  -9.0,
+                  -1.0
+                ],
+                "square": [
+                  11.205104725054223,
+                  15.600666486474863
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 5,
+                "errors": [
+                  -17.0,
+                  -7.0
+                ],
+                "square": [
+                  45.847626192549804,
+                  52.04606064624321
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 2,
+                "errors": [
+                  -3.0,
+                  1.0
+                ],
+                "square": [
+                  -20.93543267996373,
+                  -15.558043053848083
+                ]
+              }
+            },
+            "disputed": 405,
+            "n": 31690,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  31690,
+                  4715,
+                  60,
+                  4493.1168661424745
+                ],
+                "cardinal": [
+                  31690,
+                  4724,
+                  58,
+                  4447.718638476001
+                ],
+                "center": [
+                  31690,
+                  4720,
+                  63,
+                  4520.333333333333
+                ],
+                "independent": [
+                  31690,
+                  4735,
+                  53,
+                  4411.935281186859
+                ],
+                "once": [
+                  31690,
+                  4722,
+                  62,
+                  4520.888888888889
+                ],
+                "quarter": [
+                  31690,
+                  4718,
+                  60,
+                  4479.496312654597
+                ],
+                "single_symmetric": [
+                  31690,
+                  4717,
+                  60,
+                  4461.888888888889
+                ],
+                "symmetric": [
+                  31690,
+                  4715,
+                  60,
+                  4461.408950617284
+                ]
+              },
+              "qa": {
+                "area": [
+                  31690,
+                  4501,
+                  89,
+                  4312.432967214256
+                ],
+                "cardinal": [
+                  31690,
+                  4510,
+                  87,
+                  4267.487935991482
+                ],
+                "center": [
+                  31690,
+                  4508,
+                  94,
+                  4339.333333333333
+                ],
+                "independent": [
+                  31690,
+                  4522,
+                  83,
+                  4232.183377653361
+                ],
+                "once": [
+                  31690,
+                  4509,
+                  92,
+                  4339.666666666666
+                ],
+                "quarter": [
+                  31690,
+                  4504,
+                  89,
+                  4299.009508758227
+                ],
+                "single_symmetric": [
+                  31690,
+                  4504,
+                  90,
+                  4280.833333333334
+                ],
+                "symmetric": [
+                  31690,
+                  4503,
+                  91,
+                  4280.603395061728
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  31285,
+                  4424,
+                  56,
+                  4209.632672611766
+                ],
+                "cardinal": [
+                  31285,
+                  4432,
+                  55,
+                  4165.508380059184
+                ],
+                "center": [
+                  31285,
+                  4431,
+                  59,
+                  4235.95061728395
+                ],
+                "independent": [
+                  31285,
+                  4443,
+                  51,
+                  4130.73318580212
+                ],
+                "once": [
+                  31285,
+                  4432,
+                  58,
+                  4236.320987654321
+                ],
+                "quarter": [
+                  31285,
+                  4427,
+                  56,
+                  4196.357236754326
+                ],
+                "single_symmetric": [
+                  31285,
+                  4427,
+                  56,
+                  4178.773533950617
+                ],
+                "symmetric": [
+                  31285,
+                  4426,
+                  56,
+                  4178.474729938272
+                ]
+              }
+            }
+          }
+        },
+        "triple_buffer": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 6,
+                "errors": [
+                  -11.0,
+                  1.0
+                ],
+                "square": [
+                  35.562504157567034,
+                  54.665057410083264
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 8,
+                "errors": [
+                  -20.0,
+                  -4.0
+                ],
+                "square": [
+                  62.546026512691526,
+                  98.91941971722821
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 2,
+                "errors": [
+                  -5.0,
+                  -1.0
+                ],
+                "square": [
+                  10.89405451368869,
+                  16.076183315190704
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 11,
+                "errors": [
+                  -14.0,
+                  8.0
+                ],
+                "square": [
+                  4.357979003772687,
+                  23.30316336509903
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 13,
+                "errors": [
+                  -23.0,
+                  3.0
+                ],
+                "square": [
+                  35.79194683172458,
+                  63.10708019941657
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 5,
+                "errors": [
+                  -6.0,
+                  4.0
+                ],
+                "square": [
+                  -28.87946320237659,
+                  -6.716718167522593
+                ]
+              }
+            },
+            "disputed": 1146,
+            "n": 30155,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  30155,
+                  4560,
+                  55,
+                  4344.886587750689
+                ],
+                "cardinal": [
+                  30155,
+                  4569,
+                  53,
+                  4300.650292711201
+                ],
+                "center": [
+                  30155,
+                  4566,
+                  59,
+                  4372.098765432099
+                ],
+                "independent": [
+                  30155,
+                  4581,
+                  48,
+                  4265.740057856466
+                ],
+                "once": [
+                  30155,
+                  4568,
+                  58,
+                  4372.666666666667
+                ],
+                "quarter": [
+                  30155,
+                  4563,
+                  55,
+                  4331.611673039444
+                ],
+                "single_symmetric": [
+                  30155,
+                  4564,
+                  56,
+                  4315.026234567901
+                ],
+                "symmetric": [
+                  30155,
+                  4562,
+                  56,
+                  4314.525270061728
+                ]
+              },
+              "qa": {
+                "area": [
+                  30155,
+                  4322,
+                  81,
+                  4137.764521535213
+                ],
+                "cardinal": [
+                  30155,
+                  4331,
+                  79,
+                  4093.978396275321
+                ],
+                "center": [
+                  30155,
+                  4330,
+                  87,
+                  4164.543209876543
+                ],
+                "independent": [
+                  30155,
+                  4344,
+                  75,
+                  4059.5075924126645
+                ],
+                "once": [
+                  30155,
+                  4331,
+                  85,
+                  4164.888888888889
+                ],
+                "quarter": [
+                  30155,
+                  4325,
+                  81,
+                  4124.711528314131
+                ],
+                "single_symmetric": [
+                  30155,
+                  4327,
+                  83,
+                  4107.4706790123455
+                ],
+                "symmetric": [
+                  30155,
+                  4326,
+                  84,
+                  4107.191936728395
+                ]
+              },
+              "spectral": {
+                "area": [
+                  30155,
+                  3674,
+                  227,
+                  3616.8278604833004
+                ],
+                "cardinal": [
+                  30155,
+                  3680,
+                  222,
+                  3570.790236374149
+                ],
+                "center": [
+                  30155,
+                  3679,
+                  230,
+                  3643.6543209876545
+                ],
+                "independent": [
+                  30155,
+                  3691,
+                  216,
+                  3534.4028651829312
+                ],
+                "once": [
+                  30155,
+                  3680,
+                  228,
+                  3643.5555555555557
+                ],
+                "quarter": [
+                  30155,
+                  3677,
+                  227,
+                  3603.0792626403536
+                ],
+                "single_symmetric": [
+                  30155,
+                  3676,
+                  226,
+                  3584.554012345679
+                ],
+                "symmetric": [
+                  30155,
+                  3675,
+                  227,
+                  3584.8586033950614
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  29009,
+                  3666,
+                  43,
+                  3462.475981218303
+                ],
+                "cardinal": [
+                  29009,
+                  3672,
+                  42,
+                  3422.9052144181023
+                ],
+                "center": [
+                  29009,
+                  3671,
+                  47,
+                  3486.222222222222
+                ],
+                "independent": [
+                  29009,
+                  3683,
+                  38,
+                  3391.751812323547
+                ],
+                "once": [
+                  29009,
+                  3672,
+                  46,
+                  3486.41975308642
+                ],
+                "quarter": [
+                  29009,
+                  3669,
+                  43,
+                  3450.5531763631097
+                ],
+                "single_symmetric": [
+                  29009,
+                  3668,
+                  44,
+                  3435.324459876543
+                ],
+                "symmetric": [
+                  29009,
+                  3667,
+                  44,
+                  3435.2268518518517
+                ]
+              }
+            }
+          }
+        },
+        "triple_clear": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 6,
+                "errors": [
+                  -11.0,
+                  1.0
+                ],
+                "square": [
+                  36.46056378732938,
+                  56.66767311774624
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 8,
+                "errors": [
+                  -19.0,
+                  -3.0
+                ],
+                "square": [
+                  64.07080274264109,
+                  102.60653441645448
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 2,
+                "errors": [
+                  -5.0,
+                  -1.0
+                ],
+                "square": [
+                  11.192784087905052,
+                  16.668563562708066
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 11,
+                "errors": [
+                  -17.0,
+                  5.0
+                ],
+                "square": [
+                  3.6829222220624285,
+                  23.798004664824553
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 13,
+                "errors": [
+                  -25.0,
+                  1.0
+                ],
+                "square": [
+                  36.03040462338754,
+                  64.99962251751938
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 5,
+                "errors": [
+                  -9.0,
+                  1.0
+                ],
+                "square": [
+                  -30.58395766260582,
+                  -7.202004704969722
+                ]
+              }
+            },
+            "disputed": 1222,
+            "n": 31662,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  31662,
+                  4715,
+                  60,
+                  4493.116777144281
+                ],
+                "cardinal": [
+                  31662,
+                  4724,
+                  58,
+                  4447.716080985888
+                ],
+                "center": [
+                  31662,
+                  4720,
+                  63,
+                  4520.333333333333
+                ],
+                "independent": [
+                  31662,
+                  4735,
+                  53,
+                  4411.926656708816
+                ],
+                "once": [
+                  31662,
+                  4722,
+                  62,
+                  4520.888888888889
+                ],
+                "quarter": [
+                  31662,
+                  4718,
+                  60,
+                  4479.4958856606345
+                ],
+                "single_symmetric": [
+                  31662,
+                  4717,
+                  60,
+                  4461.885802469136
+                ],
+                "symmetric": [
+                  31662,
+                  4715,
+                  60,
+                  4461.405864197531
+                ]
+              },
+              "qa": {
+                "area": [
+                  31662,
+                  4501,
+                  89,
+                  4312.432878216063
+                ],
+                "cardinal": [
+                  31662,
+                  4510,
+                  87,
+                  4267.485378501369
+                ],
+                "center": [
+                  31662,
+                  4508,
+                  94,
+                  4339.333333333333
+                ],
+                "independent": [
+                  31662,
+                  4522,
+                  83,
+                  4232.174753175318
+                ],
+                "once": [
+                  31662,
+                  4509,
+                  92,
+                  4339.666666666666
+                ],
+                "quarter": [
+                  31662,
+                  4504,
+                  89,
+                  4299.009081764265
+                ],
+                "single_symmetric": [
+                  31662,
+                  4504,
+                  90,
+                  4280.830246913581
+                ],
+                "symmetric": [
+                  31662,
+                  4503,
+                  91,
+                  4280.600308641975
+                ]
+              },
+              "spectral": {
+                "area": [
+                  31662,
+                  3804,
+                  251,
+                  3756.60641684739
+                ],
+                "cardinal": [
+                  31662,
+                  3810,
+                  246,
+                  3708.8325185197173
+                ],
+                "center": [
+                  31662,
+                  3808,
+                  253,
+                  3783.888888888889
+                ],
+                "independent": [
+                  31662,
+                  3820,
+                  240,
+                  3671.013121159087
+                ],
+                "once": [
+                  31662,
+                  3809,
+                  251,
+                  3783.777777777778
+                ],
+                "quarter": [
+                  31662,
+                  3807,
+                  251,
+                  3742.3126859551116
+                ],
+                "single_symmetric": [
+                  31662,
+                  3804,
+                  249,
+                  3722.5524691358028
+                ],
+                "symmetric": [
+                  31662,
+                  3803,
+                  250,
+                  3722.9058641975307
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  30440,
+                  3796,
+                  48,
+                  3585.4974642827497
+                ],
+                "cardinal": [
+                  30440,
+                  3802,
+                  47,
+                  3544.900790709793
+                ],
+                "center": [
+                  30440,
+                  3800,
+                  51,
+                  3609.1975308641977
+                ],
+                "independent": [
+                  30440,
+                  3812,
+                  43,
+                  3512.9617792614936
+                ],
+                "once": [
+                  30440,
+                  3801,
+                  50,
+                  3609.3827160493825
+                ],
+                "quarter": [
+                  30440,
+                  3799,
+                  48,
+                  3573.2420228899987
+                ],
+                "single_symmetric": [
+                  30440,
+                  3796,
+                  48,
+                  3557.063850308642
+                ],
+                "symmetric": [
+                  30440,
+                  3795,
+                  48,
+                  3556.9951774691363
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "1986-04-22": {
+      "jones": {
+        "pair_buffer": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 8,
+                "errors": [
+                  9.0,
+                  25.0
+                ],
+                "square": [
+                  27.43390124796607,
+                  46.88987053270171
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 17,
+                "errors": [
+                  12.0,
+                  46.0
+                ],
+                "square": [
+                  44.91790070731921,
+                  82.54428563770969
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 3,
+                "errors": [
+                  2.0,
+                  8.0
+                ],
+                "square": [
+                  8.958774382016344,
+                  14.987300562747254
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 10,
+                "errors": [
+                  0.0,
+                  20.0
+                ],
+                "square": [
+                  3.8523643537775367,
+                  24.372698427398205
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 17,
+                "errors": [
+                  5.0,
+                  39.0
+                ],
+                "square": [
+                  24.977881287590673,
+                  56.385596057946216
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 7,
+                "errors": [
+                  -9.0,
+                  5.0
+                ],
+                "square": [
+                  -21.981522102803254,
+                  -0.17111195192518736
+                ]
+              }
+            },
+            "disputed": 403,
+            "n": 37095,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  37095,
+                  837,
+                  540,
+                  1178.1402735959518
+                ],
+                "cardinal": [
+                  37095,
+                  828,
+                  536,
+                  1140.2815368188965
+                ],
+                "center": [
+                  37095,
+                  838,
+                  540,
+                  1205.111111111111
+                ],
+                "independent": [
+                  37095,
+                  827,
+                  528,
+                  1113.0405516735466
+                ],
+                "once": [
+                  37095,
+                  838,
+                  539,
+                  1204.8395061728395
+                ],
+                "quarter": [
+                  37095,
+                  834,
+                  539,
+                  1165.9611941419776
+                ],
+                "single_symmetric": [
+                  37095,
+                  823,
+                  544,
+                  1154.5408950617284
+                ],
+                "symmetric": [
+                  37095,
+                  823,
+                  545,
+                  1154.578510802469
+                ]
+              },
+              "qa": {
+                "area": [
+                  37095,
+                  684,
+                  660,
+                  1161.8932347862565
+                ],
+                "cardinal": [
+                  37095,
+                  671,
+                  652,
+                  1125.4281997826438
+                ],
+                "center": [
+                  37095,
+                  685,
+                  660,
+                  1188.5555555555557
+                ],
+                "independent": [
+                  37095,
+                  667,
+                  641,
+                  1099.5307703636327
+                ],
+                "once": [
+                  37095,
+                  685,
+                  659,
+                  1187.8395061728395
+                ],
+                "quarter": [
+                  37095,
+                  680,
+                  658,
+                  1150.1262392954668
+                ],
+                "single_symmetric": [
+                  37095,
+                  672,
+                  666,
+                  1138.8742283950617
+                ],
+                "symmetric": [
+                  37095,
+                  672,
+                  667,
+                  1139.3562885802469
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  36692,
+                  661,
+                  498,
+                  1004.4892182983805
+                ],
+                "cardinal": [
+                  36692,
+                  648,
+                  494,
+                  972.4876257224623
+                ],
+                "center": [
+                  36692,
+                  662,
+                  498,
+                  1027.2345679012346
+                ],
+                "independent": [
+                  36692,
+                  644,
+                  486,
+                  949.8687213786382
+                ],
+                "once": [
+                  36692,
+                  662,
+                  497,
+                  1026.8148148148148
+                ],
+                "quarter": [
+                  36692,
+                  657,
+                  497,
+                  994.1594693343606
+                ],
+                "single_symmetric": [
+                  36692,
+                  649,
+                  502,
+                  984.0115740740741
+                ],
+                "symmetric": [
+                  36692,
+                  649,
+                  503,
+                  984.2293595679012
+                ]
+              }
+            }
+          }
+        },
+        "pair_clear": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 8,
+                "errors": [
+                  8.0,
+                  24.0
+                ],
+                "square": [
+                  27.581444279252295,
+                  47.25181706580367
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 17,
+                "errors": [
+                  10.0,
+                  44.0
+                ],
+                "square": [
+                  45.13782308480276,
+                  83.17684400189566
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 3,
+                "errors": [
+                  2.0,
+                  8.0
+                ],
+                "square": [
+                  9.03225655236092,
+                  15.084644027424947
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 10,
+                "errors": [
+                  -1.0,
+                  19.0
+                ],
+                "square": [
+                  3.574995150875008,
+                  24.36317834662816
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 17,
+                "errors": [
+                  3.0,
+                  37.0
+                ],
+                "square": [
+                  24.92745297803466,
+                  56.492126261111004
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 7,
+                "errors": [
+                  -9.0,
+                  5.0
+                ],
+                "square": [
+                  -22.523494374130046,
+                  -0.25469289363687153
+                ]
+              }
+            },
+            "disputed": 405,
+            "n": 37380,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  37380,
+                  838,
+                  542,
+                  1181.010297661002
+                ],
+                "cardinal": [
+                  37380,
+                  829,
+                  539,
+                  1142.8690449208311
+                ],
+                "center": [
+                  37380,
+                  839,
+                  542,
+                  1207.6172839506173
+                ],
+                "independent": [
+                  37380,
+                  829,
+                  531,
+                  1115.4491975756953
+                ],
+                "once": [
+                  37380,
+                  839,
+                  541,
+                  1207.3456790123457
+                ],
+                "quarter": [
+                  37380,
+                  835,
+                  541,
+                  1168.7339215038392
+                ],
+                "single_symmetric": [
+                  37380,
+                  824,
+                  546,
+                  1156.899112654321
+                ],
+                "symmetric": [
+                  37380,
+                  824,
+                  547,
+                  1156.9367283950617
+                ]
+              },
+              "qa": {
+                "area": [
+                  37380,
+                  684,
+                  663,
+                  1164.5915803100079
+                ],
+                "cardinal": [
+                  37380,
+                  671,
+                  656,
+                  1127.8995717051225
+                ],
+                "center": [
+                  37380,
+                  685,
+                  663,
+                  1191.0617283950617
+                ],
+                "independent": [
+                  37380,
+                  668,
+                  645,
+                  1101.8380133086162
+                ],
+                "once": [
+                  37380,
+                  685,
+                  662,
+                  1190.3456790123457
+                ],
+                "quarter": [
+                  37380,
+                  680,
+                  661,
+                  1152.7510558873844
+                ],
+                "single_symmetric": [
+                  37380,
+                  672,
+                  669,
+                  1141.28800154321
+                ],
+                "symmetric": [
+                  37380,
+                  672,
+                  670,
+                  1141.7700617283951
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  36975,
+                  661,
+                  500,
+                  1006.6202883704456
+                ],
+                "cardinal": [
+                  36975,
+                  648,
+                  497,
+                  974.4188083966937
+                ],
+                "center": [
+                  36975,
+                  662,
+                  500,
+                  1029.1851851851852
+                ],
+                "independent": [
+                  36975,
+                  645,
+                  489,
+                  951.6674566988161
+                ],
+                "once": [
+                  36975,
+                  662,
+                  499,
+                  1028.7654320987656
+                ],
+                "quarter": [
+                  36975,
+                  657,
+                  499,
+                  996.2125271779269
+                ],
+                "single_symmetric": [
+                  36975,
+                  649,
+                  504,
+                  985.8505015432099
+                ],
+                "symmetric": [
+                  36975,
+                  649,
+                  505,
+                  986.068287037037
+                ]
+              }
+            }
+          }
+        }
+      },
+      "volume": {
+        "pair_buffer": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 8,
+                "errors": [
+                  0.0,
+                  16.0
+                ],
+                "square": [
+                  31.04869310709168,
+                  48.90560180933382
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 16,
+                "errors": [
+                  -11.0,
+                  21.0
+                ],
+                "square": [
+                  52.51091070737786,
+                  87.1757056417512
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 2,
+                "errors": [
+                  2.0,
+                  6.0
+                ],
+                "square": [
+                  9.943068464914887,
+                  15.36763009460752
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 10,
+                "errors": [
+                  2.0,
+                  22.0
+                ],
+                "square": [
+                  7.93888209247433,
+                  26.497352922775292
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 14,
+                "errors": [
+                  -5.0,
+                  23.0
+                ],
+                "square": [
+                  33.15602891271608,
+                  61.0125275352371
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 10,
+                "errors": [
+                  -2.0,
+                  18.0
+                ],
+                "square": [
+                  -20.580383210556818,
+                  0.37302186890335065
+                ]
+              }
+            },
+            "disputed": 403,
+            "n": 37095,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  37095,
+                  741,
+                  883,
+                  1414.7759399910256
+                ],
+                "cardinal": [
+                  37095,
+                  731,
+                  883,
+                  1374.9781159884405
+                ],
+                "center": [
+                  37095,
+                  746,
+                  887,
+                  1444.0864197530866
+                ],
+                "independent": [
+                  37095,
+                  730,
+                  889,
+                  1345.2534235098535
+                ],
+                "once": [
+                  37095,
+                  746,
+                  886,
+                  1443.814814814815
+                ],
+                "quarter": [
+                  37095,
+                  736,
+                  882,
+                  1402.101063745065
+                ],
+                "single_symmetric": [
+                  37095,
+                  733,
+                  890,
+                  1392.0962577160494
+                ],
+                "symmetric": [
+                  37095,
+                  733,
+                  891,
+                  1392.1709104938273
+                ]
+              },
+              "qa": {
+                "area": [
+                  37095,
+                  614,
+                  1029,
+                  1439.1394964533602
+                ],
+                "cardinal": [
+                  37095,
+                  606,
+                  1031,
+                  1398.9830255395198
+                ],
+                "center": [
+                  37095,
+                  621,
+                  1035,
+                  1468.641975308642
+                ],
+                "independent": [
+                  37095,
+                  603,
+                  1035,
+                  1368.9753965854031
+                ],
+                "once": [
+                  37095,
+                  621,
+                  1034,
+                  1467.9259259259259
+                ],
+                "quarter": [
+                  37095,
+                  611,
+                  1030,
+                  1426.5036741397985
+                ],
+                "single_symmetric": [
+                  37095,
+                  610,
+                  1040,
+                  1415.7351466049383
+                ],
+                "symmetric": [
+                  37095,
+                  610,
+                  1041,
+                  1416.2264660493827
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  36692,
+                  597,
+                  835,
+                  1258.6301818369748
+                ],
+                "cardinal": [
+                  36692,
+                  589,
+                  835,
+                  1223.321191860606
+                ],
+                "center": [
+                  36692,
+                  604,
+                  839,
+                  1284.8641975308642
+                ],
+                "independent": [
+                  36692,
+                  586,
+                  841,
+                  1197.0967016545947
+                ],
+                "once": [
+                  36692,
+                  604,
+                  838,
+                  1284.4444444444446
+                ],
+                "quarter": [
+                  36692,
+                  594,
+                  834,
+                  1247.4331739260433
+                ],
+                "single_symmetric": [
+                  36692,
+                  593,
+                  842,
+                  1238.3908179012346
+                ],
+                "symmetric": [
+                  36692,
+                  593,
+                  843,
+                  1238.6265432098764
+                ]
+              }
+            }
+          }
+        },
+        "pair_clear": {
+          "total": {
+            "bounds": {
+              "area_minus_cardinal": {
+                "disputed_flips": 8,
+                "errors": [
+                  0.0,
+                  16.0
+                ],
+                "square": [
+                  31.145149707552314,
+                  49.14325367375146
+                ]
+              },
+              "area_minus_independent": {
+                "disputed_flips": 16,
+                "errors": [
+                  -11.0,
+                  21.0
+                ],
+                "square": [
+                  52.661126119567726,
+                  87.60198225067575
+                ]
+              },
+              "area_minus_quarter": {
+                "disputed_flips": 2,
+                "errors": [
+                  2.0,
+                  6.0
+                ],
+                "square": [
+                  9.96611549983073,
+                  15.410791829359615
+                ]
+              },
+              "symmetric_minus_cardinal": {
+                "disputed_flips": 10,
+                "errors": [
+                  3.0,
+                  23.0
+                ],
+                "square": [
+                  7.801951425657933,
+                  26.581577827229957
+                ]
+              },
+              "symmetric_minus_independent": {
+                "disputed_flips": 14,
+                "errors": [
+                  -4.0,
+                  24.0
+                ],
+                "square": [
+                  33.207722990406594,
+                  61.150511251420994
+                ]
+              },
+              "symmetric_minus_quarter": {
+                "disputed_flips": 10,
+                "errors": [
+                  -1.0,
+                  19.0
+                ],
+                "square": [
+                  -20.911804007038757,
+                  0.3838372078132277
+                ]
+              }
+            },
+            "disputed": 405,
+            "n": 37380,
+            "scores": {
+              "ledaps": {
+                "area": [
+                  37380,
+                  741,
+                  887,
+                  1418.088406777231
+                ],
+                "cardinal": [
+                  37380,
+                  731,
+                  887,
+                  1378.1141868810487
+                ],
+                "center": [
+                  37380,
+                  746,
+                  892,
+                  1447.2469135802469
+                ],
+                "independent": [
+                  37380,
+                  730,
+                  893,
+                  1348.2660839101734
+                ],
+                "once": [
+                  37380,
+                  746,
+                  891,
+                  1446.9753086419753
+                ],
+                "quarter": [
+                  37380,
+                  736,
+                  886,
+                  1405.370368854304
+                ],
+                "single_symmetric": [
+                  37380,
+                  733,
+                  895,
+                  1395.161651234568
+                ],
+                "symmetric": [
+                  37380,
+                  733,
+                  896,
+                  1395.2363040123457
+                ]
+              },
+              "qa": {
+                "area": [
+                  37380,
+                  614,
+                  1035,
+                  1443.039075375876
+                ],
+                "cardinal": [
+                  37380,
+                  606,
+                  1037,
+                  1402.7248918907549
+                ],
+                "center": [
+                  37380,
+                  621,
+                  1042,
+                  1472.469135802469
+                ],
+                "independent": [
+                  37380,
+                  603,
+                  1041,
+                  1372.5982898726904
+                ],
+                "once": [
+                  37380,
+                  621,
+                  1041,
+                  1471.7530864197531
+                ],
+                "quarter": [
+                  37380,
+                  611,
+                  1036,
+                  1430.380205969613
+                ],
+                "single_symmetric": [
+                  37380,
+                  610,
+                  1047,
+                  1419.4949845679012
+                ],
+                "symmetric": [
+                  37380,
+                  610,
+                  1048,
+                  1419.9863040123457
+                ]
+              },
+              "unanimous": {
+                "area": [
+                  36975,
+                  597,
+                  839,
+                  1261.6791247174137
+                ],
+                "cardinal": [
+                  36975,
+                  589,
+                  839,
+                  1226.2096125939388
+                ],
+                "center": [
+                  36975,
+                  604,
+                  844,
+                  1287.8024691358025
+                ],
+                "independent": [
+                  36975,
+                  586,
+                  845,
+                  1199.8675025216255
+                ],
+                "once": [
+                  36975,
+                  604,
+                  843,
+                  1287.3827160493827
+                ],
+                "quarter": [
+                  36975,
+                  594,
+                  838,
+                  1250.4476413519633
+                ],
+                "single_symmetric": [
+                  36975,
+                  593,
+                  847,
+                  1241.2430555555554
+                ],
+                "symmetric": [
+                  36975,
+                  593,
+                  848,
+                  1241.4787808641975
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "secondary_gates": {
+    "cardinal_versus_area": {
+      "gains": 26,
+      "labels": 40,
+      "no_component_loss": 24,
+      "paired": 12,
+      "passed": false,
+      "worst_binary": 6,
+      "worst_squared": 12
+    },
+    "cardinal_versus_symmetric": {
+      "gains": 26,
+      "labels": 40,
+      "no_component_loss": 14,
+      "paired": 12,
+      "passed": false,
+      "worst_binary": 2,
+      "worst_squared": 10
+    },
+    "independent_versus_area": {
+      "gains": 26,
+      "labels": 40,
+      "no_component_loss": 20,
+      "paired": 12,
+      "passed": false,
+      "worst_binary": 6,
+      "worst_squared": 10
+    },
+    "independent_versus_symmetric": {
+      "gains": 26,
+      "labels": 40,
+      "no_component_loss": 24,
+      "paired": 12,
+      "passed": false,
+      "worst_binary": 6,
+      "worst_squared": 10
+    },
+    "quarter_versus_area": {
+      "gains": 26,
+      "labels": 40,
+      "no_component_loss": 20,
+      "paired": 12,
+      "passed": false,
+      "worst_binary": 8,
+      "worst_squared": 12
+    },
+    "quarter_versus_symmetric": {
+      "gains": 0,
+      "labels": 40,
+      "no_component_loss": 3,
+      "paired": 12,
+      "passed": false,
+      "worst_binary": 0,
+      "worst_squared": 0
+    }
+  }
+}

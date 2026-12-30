@@ -1,0 +1,122 @@
+{
+  "id": "heat216-liberty-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does Liberty Island warm like its storage pool or like Cache Slough?",
+  "summary": "The Liberty Island thermometer favors the heated channel for absolute temperature on one start. The same calculation misses more of the day-to-day changes.",
+  "question": "Do modeled pool or channel temperatures better match the thermometer registered at the edge of Liberty Island?",
+  "method": [
+    "The CDEC LIB point lies about 20 m inside the mapped water polygon, compared with a 15 m outline simplification tolerance. Its name and conductance assignment put it in Cache Slough. Both support interpretations remain plausible and neither represents an independent measurement of the entire pool."
+  ],
+  "measured": [
+    "CDEC LIB temperature at the edge of Liberty Island, matched to channel 404, the nearby modeled transport cells and the adjacent storage pool."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Only 19 November qualifies. On 1,325 measurements channel mean RMSE fell from 0.8231 to 0.4711°C with heating, and the local channel cell estimate went from 0.8233 to 0.4716°C. Mean pool error fell from 0.9243 to 0.5195°C. Holding scored 1.0150°C.",
+    "On 1,229 changes over 24 hours, the heated pool scored 0.2662°C versus 0.1800°C for the unchanged pool and 0.2400°C for holding. Channel change error rose from 0.1918 to 0.2567°C.",
+    "The registered point is 184 m from its hydraulic channel centerline but only about 20 m from the mapped pool edge. Its temperature cannot identify the entire pool."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The conductivity registry sets along-channel position. Later weather support ends at 332 hours for this start. Successive 24-hour changes overlap and are not independent trials."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_liberty.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A single shoreline thermometer can favor the temperature level of one nearby water mass and the daily changes of another. Agreement in mean temperature does not identify exchange through an opening.",
+  "prediction": "The heated pool loses to both channel estimates for temperature levels and to holding for daily changes. Six dates lack sufficient joint support.",
+  "decision": "Do not reassign the station, infer a bulk-pool temperature or promote a heating law from this launch.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:32:12.549948+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Do not reassign the station, infer a bulk-pool temperature or promote a heating law from this launch. Recorded at 2026-12-30T16:45:19.919675+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/liberty.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Mapped location and archive test",
+      "path": "tools/validation/heat216_residence_20261230/pondsites.py"
+    },
+    {
+      "label": "Channel 404 station information",
+      "path": "regions/sf-bay-delta/dsm2.toml"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/liberty.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/liberty.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/liberty-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_liberty.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/capture.py",
+      "label": "Capture unadjusted mixed and nearby temperatures"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.py",
+      "label": "Independent gauge and time matching"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json",
+      "label": "Exact matched channel reference"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_pondchannels.py",
+      "label": "Shared score arithmetic"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondsites-checks.json",
+      "label": "Initial closed-polygon location"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

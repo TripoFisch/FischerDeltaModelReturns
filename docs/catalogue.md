@@ -1632,6 +1632,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bay_marsh_heat_exchange_20261228/marsh-held-air-plan.md`](../tools/validation/bay_marsh_heat_exchange_20261228/marsh-held-air-plan.md)
 - [`tools/validation/bay_marsh_heat_exchange_20261228/marsh-observed-air-plan.md`](../tools/validation/bay_marsh_heat_exchange_20261228/marsh-observed-air-plan.md)
 
+## Validation archive / bay_marsh_residual_water_20261230
+
+- [`tools/validation/bay_marsh_residual_water_20261230/rules.md`](../tools/validation/bay_marsh_residual_water_20261230/rules.md)
+
 ## Validation archive / bay_marsh_restart_20261228
 
 - [`tools/validation/bay_marsh_restart_20261228/README.md`](../tools/validation/bay_marsh_restart_20261228/README.md)
@@ -3583,6 +3587,239 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/breach_sites/README.md`](../tools/validation/breach_sites/README.md)
 
+## Validation archive / budget216_admission_20261230
+
+- [`tools/validation/budget216_admission_20261230/README.md`](../tools/validation/budget216_admission_20261230/README.md)
+- [`tools/validation/budget216_admission_20261230/protocol.md`](../tools/validation/budget216_admission_20261230/protocol.md)
+
+## Validation archive / budget216_advisory_20261230
+
+- [`tools/validation/budget216_advisory_20261230/README.md`](../tools/validation/budget216_advisory_20261230/README.md)
+- [`tools/validation/budget216_advisory_20261230/protocol.md`](../tools/validation/budget216_advisory_20261230/protocol.md)
+
+## Validation archive / budget216_arrival_20261230
+
+- [`tools/validation/budget216_arrival_20261230/protocol.md`](../tools/validation/budget216_arrival_20261230/protocol.md)
+
+## Validation archive / budget216_arrival_review_20261230
+
+- [`tools/validation/budget216_arrival_review_20261230/README.md`](../tools/validation/budget216_arrival_review_20261230/README.md)
+- [`tools/validation/budget216_arrival_review_20261230/protocol.md`](../tools/validation/budget216_arrival_review_20261230/protocol.md)
+
+## Validation archive / budget216_balances_20261230
+
+- [`tools/validation/budget216_balances_20261230/README.md`](../tools/validation/budget216_balances_20261230/README.md)
+- [`tools/validation/budget216_balances_20261230/protocol.md`](../tools/validation/budget216_balances_20261230/protocol.md)
+
+## Validation archive / budget216_bank_20261230
+
+- [`tools/validation/budget216_bank_20261230/README.md`](../tools/validation/budget216_bank_20261230/README.md)
+- [`tools/validation/budget216_bank_20261230/protocol.md`](../tools/validation/budget216_bank_20261230/protocol.md)
+
+## Validation archive / budget216_batch_20261230
+
+- [`tools/validation/budget216_batch_20261230/README.md`](../tools/validation/budget216_batch_20261230/README.md)
+- [`tools/validation/budget216_batch_20261230/protocol.md`](../tools/validation/budget216_batch_20261230/protocol.md)
+
+## Validation archive / budget216_boundary_evidence_20261230
+
+- [`tools/validation/budget216_boundary_evidence_20261230/README.md`](../tools/validation/budget216_boundary_evidence_20261230/README.md)
+- [`tools/validation/budget216_boundary_evidence_20261230/protocol.md`](../tools/validation/budget216_boundary_evidence_20261230/protocol.md)
+
+## Validation archive / budget216_bridge_20261230
+
+- [`tools/validation/budget216_bridge_20261230/README.md`](../tools/validation/budget216_bridge_20261230/README.md)
+- [`tools/validation/budget216_bridge_20261230/protocol.md`](../tools/validation/budget216_bridge_20261230/protocol.md)
+
+## Validation archive / budget216_bypass_20261230
+
+- [`tools/validation/budget216_bypass_20261230/README.md`](../tools/validation/budget216_bypass_20261230/README.md)
+- [`tools/validation/budget216_bypass_20261230/protocol.md`](../tools/validation/budget216_bypass_20261230/protocol.md)
+
+## Validation archive / budget216_calibration_20261230
+
+- [`tools/validation/budget216_calibration_20261230/README.md`](../tools/validation/budget216_calibration_20261230/README.md)
+- [`tools/validation/budget216_calibration_20261230/protocol.md`](../tools/validation/budget216_calibration_20261230/protocol.md)
+
+## Validation archive / budget216_celerity_20261230
+
+- [`tools/validation/budget216_celerity_20261230/README.md`](../tools/validation/budget216_celerity_20261230/README.md)
+- [`tools/validation/budget216_celerity_20261230/protocol.md`](../tools/validation/budget216_celerity_20261230/protocol.md)
+
+## Validation archive / budget216_centering_20261230
+
+- [`tools/validation/budget216_centering_20261230/README.md`](../tools/validation/budget216_centering_20261230/README.md)
+- [`tools/validation/budget216_centering_20261230/protocol.md`](../tools/validation/budget216_centering_20261230/protocol.md)
+
+## Validation archive / budget216_clock_20261230
+
+- [`tools/validation/budget216_clock_20261230/README.md`](../tools/validation/budget216_clock_20261230/README.md)
+- [`tools/validation/budget216_clock_20261230/protocol.md`](../tools/validation/budget216_clock_20261230/protocol.md)
+
+## Validation archive / budget216_coherence_20261230
+
+- [`tools/validation/budget216_coherence_20261230/README.md`](../tools/validation/budget216_coherence_20261230/README.md)
+- [`tools/validation/budget216_coherence_20261230/protocol.md`](../tools/validation/budget216_coherence_20261230/protocol.md)
+
+## Validation archive / budget216_cold_20261230
+
+- [`tools/validation/budget216_cold_20261230/README.md`](../tools/validation/budget216_cold_20261230/README.md)
+- [`tools/validation/budget216_cold_20261230/protocol.md`](../tools/validation/budget216_cold_20261230/protocol.md)
+
+## Validation archive / budget216_context_20261230
+
+- [`tools/validation/budget216_context_20261230/README.md`](../tools/validation/budget216_context_20261230/README.md)
+- [`tools/validation/budget216_context_20261230/protocol.md`](../tools/validation/budget216_context_20261230/protocol.md)
+
+## Validation archive / budget216_curvature_20261230
+
+- [`tools/validation/budget216_curvature_20261230/README.md`](../tools/validation/budget216_curvature_20261230/README.md)
+- [`tools/validation/budget216_curvature_20261230/protocol.md`](../tools/validation/budget216_curvature_20261230/protocol.md)
+
+## Validation archive / budget216_days_20261230
+
+- [`tools/validation/budget216_days_20261230/README.md`](../tools/validation/budget216_days_20261230/README.md)
+- [`tools/validation/budget216_days_20261230/protocol.md`](../tools/validation/budget216_days_20261230/protocol.md)
+
+## Validation archive / budget216_duration_20261230
+
+- [`tools/validation/budget216_duration_20261230/README.md`](../tools/validation/budget216_duration_20261230/README.md)
+- [`tools/validation/budget216_duration_20261230/protocol.md`](../tools/validation/budget216_duration_20261230/protocol.md)
+
+## Validation archive / budget216_events_20261230
+
+- [`tools/validation/budget216_events_20261230/README.md`](../tools/validation/budget216_events_20261230/README.md)
+- [`tools/validation/budget216_events_20261230/protocol.md`](../tools/validation/budget216_events_20261230/protocol.md)
+
+## Validation archive / budget216_excursion_20261230
+
+- [`tools/validation/budget216_excursion_20261230/README.md`](../tools/validation/budget216_excursion_20261230/README.md)
+- [`tools/validation/budget216_excursion_20261230/protocol.md`](../tools/validation/budget216_excursion_20261230/protocol.md)
+
+## Validation archive / budget216_feasibility_20261230
+
+- [`tools/validation/budget216_feasibility_20261230/README.md`](../tools/validation/budget216_feasibility_20261230/README.md)
+- [`tools/validation/budget216_feasibility_20261230/protocol.md`](../tools/validation/budget216_feasibility_20261230/protocol.md)
+
+## Validation archive / budget216_finite_20261230
+
+- [`tools/validation/budget216_finite_20261230/README.md`](../tools/validation/budget216_finite_20261230/README.md)
+- [`tools/validation/budget216_finite_20261230/protocol.md`](../tools/validation/budget216_finite_20261230/protocol.md)
+
+## Validation archive / budget216_flags_20261230
+
+- [`tools/validation/budget216_flags_20261230/README.md`](../tools/validation/budget216_flags_20261230/README.md)
+- [`tools/validation/budget216_flags_20261230/protocol.md`](../tools/validation/budget216_flags_20261230/protocol.md)
+
+## Validation archive / budget216_hours_20261230
+
+- [`tools/validation/budget216_hours_20261230/README.md`](../tools/validation/budget216_hours_20261230/README.md)
+- [`tools/validation/budget216_hours_20261230/protocol.md`](../tools/validation/budget216_hours_20261230/protocol.md)
+
+## Validation archive / budget216_injection_20261230
+
+- [`tools/validation/budget216_injection_20261230/README.md`](../tools/validation/budget216_injection_20261230/README.md)
+- [`tools/validation/budget216_injection_20261230/protocol.md`](../tools/validation/budget216_injection_20261230/protocol.md)
+
+## Validation archive / budget216_inlets_20261230
+
+- [`tools/validation/budget216_inlets_20261230/README.md`](../tools/validation/budget216_inlets_20261230/README.md)
+- [`tools/validation/budget216_inlets_20261230/protocol.md`](../tools/validation/budget216_inlets_20261230/protocol.md)
+
+## Validation archive / budget216_innovation_20261230
+
+- [`tools/validation/budget216_innovation_20261230/README.md`](../tools/validation/budget216_innovation_20261230/README.md)
+- [`tools/validation/budget216_innovation_20261230/protocol.md`](../tools/validation/budget216_innovation_20261230/protocol.md)
+
+## Validation archive / budget216_inventory_20261230
+
+- [`tools/validation/budget216_inventory_20261230/README.md`](../tools/validation/budget216_inventory_20261230/README.md)
+- [`tools/validation/budget216_inventory_20261230/protocol.md`](../tools/validation/budget216_inventory_20261230/protocol.md)
+
+## Validation archive / budget216_latency_20261230
+
+- [`tools/validation/budget216_latency_20261230/README.md`](../tools/validation/budget216_latency_20261230/README.md)
+- [`tools/validation/budget216_latency_20261230/protocol.md`](../tools/validation/budget216_latency_20261230/protocol.md)
+
+## Validation archive / budget216_map_20261230
+
+- [`tools/validation/budget216_map_20261230/protocol.md`](../tools/validation/budget216_map_20261230/protocol.md)
+
+## Validation archive / budget216_misses_20261230
+
+- [`tools/validation/budget216_misses_20261230/README.md`](../tools/validation/budget216_misses_20261230/README.md)
+- [`tools/validation/budget216_misses_20261230/protocol.md`](../tools/validation/budget216_misses_20261230/protocol.md)
+
+## Validation archive / budget216_offclock_20261230
+
+- [`tools/validation/budget216_offclock_20261230/README.md`](../tools/validation/budget216_offclock_20261230/README.md)
+- [`tools/validation/budget216_offclock_20261230/protocol.md`](../tools/validation/budget216_offclock_20261230/protocol.md)
+
+## Validation archive / budget216_offshore_20261230
+
+- [`tools/validation/budget216_offshore_20261230/README.md`](../tools/validation/budget216_offshore_20261230/README.md)
+- [`tools/validation/budget216_offshore_20261230/protocol.md`](../tools/validation/budget216_offshore_20261230/protocol.md)
+
+## Validation archive / budget216_packetreview_20261230
+
+- [`tools/validation/budget216_packetreview_20261230/README.md`](../tools/validation/budget216_packetreview_20261230/README.md)
+- [`tools/validation/budget216_packetreview_20261230/protocol.md`](../tools/validation/budget216_packetreview_20261230/protocol.md)
+
+## Validation archive / budget216_packetstream_20261230
+
+- [`tools/validation/budget216_packetstream_20261230/README.md`](../tools/validation/budget216_packetstream_20261230/README.md)
+- [`tools/validation/budget216_packetstream_20261230/protocol.md`](../tools/validation/budget216_packetstream_20261230/protocol.md)
+
+## Validation archive / budget216_paths_20261230
+
+- [`tools/validation/budget216_paths_20261230/README.md`](../tools/validation/budget216_paths_20261230/README.md)
+- [`tools/validation/budget216_paths_20261230/protocol.md`](../tools/validation/budget216_paths_20261230/protocol.md)
+
+## Validation archive / budget216_phase_20261230
+
+- [`tools/validation/budget216_phase_20261230/README.md`](../tools/validation/budget216_phase_20261230/README.md)
+- [`tools/validation/budget216_phase_20261230/protocol.md`](../tools/validation/budget216_phase_20261230/protocol.md)
+
+## Validation archive / budget216_pulse_20261230
+
+- [`tools/validation/budget216_pulse_20261230/README.md`](../tools/validation/budget216_pulse_20261230/README.md)
+- [`tools/validation/budget216_pulse_20261230/protocol.md`](../tools/validation/budget216_pulse_20261230/protocol.md)
+
+## Validation archive / budget216_receipt_20261230
+
+- [`tools/validation/budget216_receipt_20261230/README.md`](../tools/validation/budget216_receipt_20261230/README.md)
+- [`tools/validation/budget216_receipt_20261230/protocol.md`](../tools/validation/budget216_receipt_20261230/protocol.md)
+
+## Validation archive / budget216_river_withdrawals_20261230
+
+- [`tools/validation/budget216_river_withdrawals_20261230/README.md`](../tools/validation/budget216_river_withdrawals_20261230/README.md)
+- [`tools/validation/budget216_river_withdrawals_20261230/protocol.md`](../tools/validation/budget216_river_withdrawals_20261230/protocol.md)
+
+## Validation archive / budget216_rolling_20261230
+
+- [`tools/validation/budget216_rolling_20261230/README.md`](../tools/validation/budget216_rolling_20261230/README.md)
+- [`tools/validation/budget216_rolling_20261230/protocol.md`](../tools/validation/budget216_rolling_20261230/protocol.md)
+
+## Validation archive / budget216_signal_20261230
+
+- [`tools/validation/budget216_signal_20261230/README.md`](../tools/validation/budget216_signal_20261230/README.md)
+- [`tools/validation/budget216_signal_20261230/protocol.md`](../tools/validation/budget216_signal_20261230/protocol.md)
+
+## Validation archive / budget216_sources_20261230
+
+- [`tools/validation/budget216_sources_20261230/README.md`](../tools/validation/budget216_sources_20261230/README.md)
+- [`tools/validation/budget216_sources_20261230/protocol.md`](../tools/validation/budget216_sources_20261230/protocol.md)
+
+## Validation archive / budget216_storage_20261230
+
+- [`tools/validation/budget216_storage_20261230/README.md`](../tools/validation/budget216_storage_20261230/README.md)
+- [`tools/validation/budget216_storage_20261230/protocol.md`](../tools/validation/budget216_storage_20261230/protocol.md)
+
+## Validation archive / budget216_stress_20261230
+
+- [`tools/validation/budget216_stress_20261230/README.md`](../tools/validation/budget216_stress_20261230/README.md)
+- [`tools/validation/budget216_stress_20261230/protocol.md`](../tools/validation/budget216_stress_20261230/protocol.md)
+
 ## Validation archive / buoy10_20261227
 
 - [`tools/validation/buoy10_20261227/README.md`](../tools/validation/buoy10_20261227/README.md)
@@ -4133,6 +4370,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_parcel_rng_20261230/README.md`](../tools/validation/delta_parcel_rng_20261230/README.md)
 - [`tools/validation/delta_parcel_rng_20261230/rng.md`](../tools/validation/delta_parcel_rng_20261230/rng.md)
 
+## Validation archive / delta_pool_topology_20261230
+
+- [`tools/validation/delta_pool_topology_20261230/README.md`](../tools/validation/delta_pool_topology_20261230/README.md)
+
 ## Validation archive / delta_private_sediment_20261230
 
 - [`tools/validation/delta_private_sediment_20261230/cycle.md`](../tools/validation/delta_private_sediment_20261230/cycle.md)
@@ -4165,6 +4406,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_series_samples_20261230/forks.md`](../tools/validation/delta_series_samples_20261230/forks.md)
 - [`tools/validation/delta_series_samples_20261230/protocol.md`](../tools/validation/delta_series_samples_20261230/protocol.md)
 - [`tools/validation/delta_series_samples_20261230/unaligned.md`](../tools/validation/delta_series_samples_20261230/unaligned.md)
+
+## Validation archive / delta_shear_transfer_20261230
+
+- [`tools/validation/delta_shear_transfer_20261230/README.md`](../tools/validation/delta_shear_transfer_20261230/README.md)
 
 ## Validation archive / delta_sky_extra_20261230
 
@@ -4563,6 +4808,164 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/harbor_heat_20261227/decay.md`](../tools/validation/harbor_heat_20261227/decay.md)
 - [`tools/validation/harbor_heat_20261227/protocol.md`](../tools/validation/harbor_heat_20261227/protocol.md)
 
+## Validation archive / heat216_change_20261230
+
+- [`tools/validation/heat216_change_20261230/README.md`](../tools/validation/heat216_change_20261230/README.md)
+- [`tools/validation/heat216_change_20261230/changeaccum.md`](../tools/validation/heat216_change_20261230/changeaccum.md)
+- [`tools/validation/heat216_change_20261230/changeair.md`](../tools/validation/heat216_change_20261230/changeair.md)
+- [`tools/validation/heat216_change_20261230/changebalance.md`](../tools/validation/heat216_change_20261230/changebalance.md)
+- [`tools/validation/heat216_change_20261230/changeblend.md`](../tools/validation/heat216_change_20261230/changeblend.md)
+- [`tools/validation/heat216_change_20261230/changebound.md`](../tools/validation/heat216_change_20261230/changebound.md)
+- [`tools/validation/heat216_change_20261230/changecells.md`](../tools/validation/heat216_change_20261230/changecells.md)
+- [`tools/validation/heat216_change_20261230/changecross.md`](../tools/validation/heat216_change_20261230/changecross.md)
+- [`tools/validation/heat216_change_20261230/changecycle.md`](../tools/validation/heat216_change_20261230/changecycle.md)
+- [`tools/validation/heat216_change_20261230/changedrops.md`](../tools/validation/heat216_change_20261230/changedrops.md)
+- [`tools/validation/heat216_change_20261230/changeevents.md`](../tools/validation/heat216_change_20261230/changeevents.md)
+- [`tools/validation/heat216_change_20261230/changeforcing.md`](../tools/validation/heat216_change_20261230/changeforcing.md)
+- [`tools/validation/heat216_change_20261230/changefront.md`](../tools/validation/heat216_change_20261230/changefront.md)
+- [`tools/validation/heat216_change_20261230/changeinterval.md`](../tools/validation/heat216_change_20261230/changeinterval.md)
+- [`tools/validation/heat216_change_20261230/changeissue.md`](../tools/validation/heat216_change_20261230/changeissue.md)
+- [`tools/validation/heat216_change_20261230/changenormal.md`](../tools/validation/heat216_change_20261230/changenormal.md)
+- [`tools/validation/heat216_change_20261230/changepeaks.md`](../tools/validation/heat216_change_20261230/changepeaks.md)
+- [`tools/validation/heat216_change_20261230/changeregime.md`](../tools/validation/heat216_change_20261230/changeregime.md)
+- [`tools/validation/heat216_change_20261230/changeregion.md`](../tools/validation/heat216_change_20261230/changeregion.md)
+- [`tools/validation/heat216_change_20261230/changeresponse.md`](../tools/validation/heat216_change_20261230/changeresponse.md)
+- [`tools/validation/heat216_change_20261230/changestorage.md`](../tools/validation/heat216_change_20261230/changestorage.md)
+- [`tools/validation/heat216_change_20261230/changesupply.md`](../tools/validation/heat216_change_20261230/changesupply.md)
+- [`tools/validation/heat216_change_20261230/changetanks.md`](../tools/validation/heat216_change_20261230/changetanks.md)
+- [`tools/validation/heat216_change_20261230/changewaves.md`](../tools/validation/heat216_change_20261230/changewaves.md)
+- [`tools/validation/heat216_change_20261230/changeyear.md`](../tools/validation/heat216_change_20261230/changeyear.md)
+- [`tools/validation/heat216_change_20261230/design.md`](../tools/validation/heat216_change_20261230/design.md)
+- [`tools/validation/heat216_change_20261230/interpolation.md`](../tools/validation/heat216_change_20261230/interpolation.md)
+
+## Validation archive / heat216_coordinates_20261230
+
+- [`tools/validation/heat216_coordinates_20261230/README.md`](../tools/validation/heat216_coordinates_20261230/README.md)
+- [`tools/validation/heat216_coordinates_20261230/design.md`](../tools/validation/heat216_coordinates_20261230/design.md)
+
+## Validation archive / heat216_margin_20261230
+
+- [`tools/validation/heat216_margin_20261230/README.md`](../tools/validation/heat216_margin_20261230/README.md)
+- [`tools/validation/heat216_margin_20261230/attribution.md`](../tools/validation/heat216_margin_20261230/attribution.md)
+- [`tools/validation/heat216_margin_20261230/coherent.md`](../tools/validation/heat216_margin_20261230/coherent.md)
+- [`tools/validation/heat216_margin_20261230/cycles.md`](../tools/validation/heat216_margin_20261230/cycles.md)
+- [`tools/validation/heat216_margin_20261230/design.md`](../tools/validation/heat216_margin_20261230/design.md)
+- [`tools/validation/heat216_margin_20261230/dissent.md`](../tools/validation/heat216_margin_20261230/dissent.md)
+- [`tools/validation/heat216_margin_20261230/dropout.md`](../tools/validation/heat216_margin_20261230/dropout.md)
+- [`tools/validation/heat216_margin_20261230/earned.md`](../tools/validation/heat216_margin_20261230/earned.md)
+- [`tools/validation/heat216_margin_20261230/ebb.md`](../tools/validation/heat216_margin_20261230/ebb.md)
+- [`tools/validation/heat216_margin_20261230/kinship.md`](../tools/validation/heat216_margin_20261230/kinship.md)
+- [`tools/validation/heat216_margin_20261230/lateness.md`](../tools/validation/heat216_margin_20261230/lateness.md)
+- [`tools/validation/heat216_margin_20261230/margin.md`](../tools/validation/heat216_margin_20261230/margin.md)
+- [`tools/validation/heat216_margin_20261230/response.md`](../tools/validation/heat216_margin_20261230/response.md)
+- [`tools/validation/heat216_margin_20261230/transfer.md`](../tools/validation/heat216_margin_20261230/transfer.md)
+
+## Validation archive / heat216_optics_20261230
+
+- [`tools/validation/heat216_optics_20261230/README.md`](../tools/validation/heat216_optics_20261230/README.md)
+- [`tools/validation/heat216_optics_20261230/buoyancy.md`](../tools/validation/heat216_optics_20261230/buoyancy.md)
+- [`tools/validation/heat216_optics_20261230/chainage.md`](../tools/validation/heat216_optics_20261230/chainage.md)
+- [`tools/validation/heat216_optics_20261230/density.md`](../tools/validation/heat216_optics_20261230/density.md)
+- [`tools/validation/heat216_optics_20261230/design.md`](../tools/validation/heat216_optics_20261230/design.md)
+- [`tools/validation/heat216_optics_20261230/fetch.md`](../tools/validation/heat216_optics_20261230/fetch.md)
+- [`tools/validation/heat216_optics_20261230/hourly.md`](../tools/validation/heat216_optics_20261230/hourly.md)
+- [`tools/validation/heat216_optics_20261230/instrument.md`](../tools/validation/heat216_optics_20261230/instrument.md)
+- [`tools/validation/heat216_optics_20261230/localwind.md`](../tools/validation/heat216_optics_20261230/localwind.md)
+- [`tools/validation/heat216_optics_20261230/redistribution.md`](../tools/validation/heat216_optics_20261230/redistribution.md)
+- [`tools/validation/heat216_optics_20261230/reflection.md`](../tools/validation/heat216_optics_20261230/reflection.md)
+- [`tools/validation/heat216_optics_20261230/sedlight.md`](../tools/validation/heat216_optics_20261230/sedlight.md)
+- [`tools/validation/heat216_optics_20261230/shadow.md`](../tools/validation/heat216_optics_20261230/shadow.md)
+- [`tools/validation/heat216_optics_20261230/slip.md`](../tools/validation/heat216_optics_20261230/slip.md)
+- [`tools/validation/heat216_optics_20261230/windbias.md`](../tools/validation/heat216_optics_20261230/windbias.md)
+- [`tools/validation/heat216_optics_20261230/windcells.md`](../tools/validation/heat216_optics_20261230/windcells.md)
+- [`tools/validation/heat216_optics_20261230/windfield.md`](../tools/validation/heat216_optics_20261230/windfield.md)
+
+## Validation archive / heat216_residence_20261230
+
+- [`tools/validation/heat216_residence_20261230/README.md`](../tools/validation/heat216_residence_20261230/README.md)
+- [`tools/validation/heat216_residence_20261230/design.md`](../tools/validation/heat216_residence_20261230/design.md)
+- [`tools/validation/heat216_residence_20261230/donorheat.md`](../tools/validation/heat216_residence_20261230/donorheat.md)
+- [`tools/validation/heat216_residence_20261230/donorhour.md`](../tools/validation/heat216_residence_20261230/donorhour.md)
+- [`tools/validation/heat216_residence_20261230/harbortrend.md`](../tools/validation/heat216_residence_20261230/harbortrend.md)
+- [`tools/validation/heat216_residence_20261230/liberty.md`](../tools/validation/heat216_residence_20261230/liberty.md)
+- [`tools/validation/heat216_residence_20261230/pondchannels.md`](../tools/validation/heat216_residence_20261230/pondchannels.md)
+- [`tools/validation/heat216_residence_20261230/pondflux.md`](../tools/validation/heat216_residence_20261230/pondflux.md)
+- [`tools/validation/heat216_residence_20261230/pondlayers.md`](../tools/validation/heat216_residence_20261230/pondlayers.md)
+- [`tools/validation/heat216_residence_20261230/pondmemory-guard.md`](../tools/validation/heat216_residence_20261230/pondmemory-guard.md)
+- [`tools/validation/heat216_residence_20261230/pondmemory.md`](../tools/validation/heat216_residence_20261230/pondmemory.md)
+- [`tools/validation/heat216_residence_20261230/pondoutline.md`](../tools/validation/heat216_residence_20261230/pondoutline.md)
+- [`tools/validation/heat216_residence_20261230/pondpaint.md`](../tools/validation/heat216_residence_20261230/pondpaint.md)
+- [`tools/validation/heat216_residence_20261230/ponds.md`](../tools/validation/heat216_residence_20261230/ponds.md)
+- [`tools/validation/heat216_residence_20261230/pondsites.md`](../tools/validation/heat216_residence_20261230/pondsites.md)
+- [`tools/validation/heat216_residence_20261230/rri.md`](../tools/validation/heat216_residence_20261230/rri.md)
+- [`tools/validation/heat216_residence_20261230/rritemp.md`](../tools/validation/heat216_residence_20261230/rritemp.md)
+- [`tools/validation/heat216_residence_20261230/thermblocks.md`](../tools/validation/heat216_residence_20261230/thermblocks.md)
+- [`tools/validation/heat216_residence_20261230/thermdecay.md`](../tools/validation/heat216_residence_20261230/thermdecay.md)
+- [`tools/validation/heat216_residence_20261230/thermfront-gates.md`](../tools/validation/heat216_residence_20261230/thermfront-gates.md)
+- [`tools/validation/heat216_residence_20261230/thermfront.md`](../tools/validation/heat216_residence_20261230/thermfront.md)
+- [`tools/validation/heat216_residence_20261230/thermpulse.md`](../tools/validation/heat216_residence_20261230/thermpulse.md)
+- [`tools/validation/heat216_residence_20261230/thermreceipt.md`](../tools/validation/heat216_residence_20261230/thermreceipt.md)
+
+## Validation archive / heat216_tidal_20261230
+
+- [`tools/validation/heat216_tidal_20261230/README.md`](../tools/validation/heat216_tidal_20261230/README.md)
+- [`tools/validation/heat216_tidal_20261230/activeheat.md`](../tools/validation/heat216_tidal_20261230/activeheat.md)
+- [`tools/validation/heat216_tidal_20261230/aircells.md`](../tools/validation/heat216_tidal_20261230/aircells.md)
+- [`tools/validation/heat216_tidal_20261230/airsplit.md`](../tools/validation/heat216_tidal_20261230/airsplit.md)
+- [`tools/validation/heat216_tidal_20261230/coherentbias.md`](../tools/validation/heat216_tidal_20261230/coherentbias.md)
+- [`tools/validation/heat216_tidal_20261230/design.md`](../tools/validation/heat216_tidal_20261230/design.md)
+- [`tools/validation/heat216_tidal_20261230/energybias.md`](../tools/validation/heat216_tidal_20261230/energybias.md)
+- [`tools/validation/heat216_tidal_20261230/heatdelay.md`](../tools/validation/heat216_tidal_20261230/heatdelay.md)
+- [`tools/validation/heat216_tidal_20261230/jointclock.md`](../tools/validation/heat216_tidal_20261230/jointclock.md)
+- [`tools/validation/heat216_tidal_20261230/jointlag.md`](../tools/validation/heat216_tidal_20261230/jointlag.md)
+- [`tools/validation/heat216_tidal_20261230/moistpoint.md`](../tools/validation/heat216_tidal_20261230/moistpoint.md)
+- [`tools/validation/heat216_tidal_20261230/moisture.md`](../tools/validation/heat216_tidal_20261230/moisture.md)
+- [`tools/validation/heat216_tidal_20261230/newwater.md`](../tools/validation/heat216_tidal_20261230/newwater.md)
+- [`tools/validation/heat216_tidal_20261230/pairedair.md`](../tools/validation/heat216_tidal_20261230/pairedair.md)
+- [`tools/validation/heat216_tidal_20261230/pairshadow.md`](../tools/validation/heat216_tidal_20261230/pairshadow.md)
+- [`tools/validation/heat216_tidal_20261230/phaseproof.md`](../tools/validation/heat216_tidal_20261230/phaseproof.md)
+- [`tools/validation/heat216_tidal_20261230/physicalbias.md`](../tools/validation/heat216_tidal_20261230/physicalbias.md)
+- [`tools/validation/heat216_tidal_20261230/physicalclock.md`](../tools/validation/heat216_tidal_20261230/physicalclock.md)
+- [`tools/validation/heat216_tidal_20261230/physicalshadow.md`](../tools/validation/heat216_tidal_20261230/physicalshadow.md)
+- [`tools/validation/heat216_tidal_20261230/pulsepath.md`](../tools/validation/heat216_tidal_20261230/pulsepath.md)
+- [`tools/validation/heat216_tidal_20261230/regionalheat.md`](../tools/validation/heat216_tidal_20261230/regionalheat.md)
+- [`tools/validation/heat216_tidal_20261230/regionalpoint.md`](../tools/validation/heat216_tidal_20261230/regionalpoint.md)
+- [`tools/validation/heat216_tidal_20261230/routeshape.md`](../tools/validation/heat216_tidal_20261230/routeshape.md)
+- [`tools/validation/heat216_tidal_20261230/sectiontide.md`](../tools/validation/heat216_tidal_20261230/sectiontide.md)
+- [`tools/validation/heat216_tidal_20261230/splitlayer.md`](../tools/validation/heat216_tidal_20261230/splitlayer.md)
+- [`tools/validation/heat216_tidal_20261230/tidalreach.md`](../tools/validation/heat216_tidal_20261230/tidalreach.md)
+- [`tools/validation/heat216_tidal_20261230/tideflow.md`](../tools/validation/heat216_tidal_20261230/tideflow.md)
+- [`tools/validation/heat216_tidal_20261230/timeanchor.md`](../tools/validation/heat216_tidal_20261230/timeanchor.md)
+- [`tools/validation/heat216_tidal_20261230/weaklaunch.md`](../tools/validation/heat216_tidal_20261230/weaklaunch.md)
+- [`tools/validation/heat216_tidal_20261230/yearcycle.md`](../tools/validation/heat216_tidal_20261230/yearcycle.md)
+- [`tools/validation/heat216_tidal_20261230/yearinputs.md`](../tools/validation/heat216_tidal_20261230/yearinputs.md)
+- [`tools/validation/heat216_tidal_20261230/yearpulse.md`](../tools/validation/heat216_tidal_20261230/yearpulse.md)
+- [`tools/validation/heat216_tidal_20261230/yearrobust.md`](../tools/validation/heat216_tidal_20261230/yearrobust.md)
+- [`tools/validation/heat216_tidal_20261230/yearsignal.md`](../tools/validation/heat216_tidal_20261230/yearsignal.md)
+
+## Validation archive / heat216_weather_20261230
+
+- [`tools/validation/heat216_weather_20261230/README.md`](../tools/validation/heat216_weather_20261230/README.md)
+- [`tools/validation/heat216_weather_20261230/advective.md`](../tools/validation/heat216_weather_20261230/advective.md)
+- [`tools/validation/heat216_weather_20261230/bundletail.md`](../tools/validation/heat216_weather_20261230/bundletail.md)
+- [`tools/validation/heat216_weather_20261230/clockgrid.md`](../tools/validation/heat216_weather_20261230/clockgrid.md)
+- [`tools/validation/heat216_weather_20261230/convective.md`](../tools/validation/heat216_weather_20261230/convective.md)
+- [`tools/validation/heat216_weather_20261230/coolcut.md`](../tools/validation/heat216_weather_20261230/coolcut.md)
+- [`tools/validation/heat216_weather_20261230/cooldonors.md`](../tools/validation/heat216_weather_20261230/cooldonors.md)
+- [`tools/validation/heat216_weather_20261230/cooloffset.md`](../tools/validation/heat216_weather_20261230/cooloffset.md)
+- [`tools/validation/heat216_weather_20261230/coolorder.md`](../tools/validation/heat216_weather_20261230/coolorder.md)
+- [`tools/validation/heat216_weather_20261230/coolwindow.md`](../tools/validation/heat216_weather_20261230/coolwindow.md)
+- [`tools/validation/heat216_weather_20261230/dailyrange.md`](../tools/validation/heat216_weather_20261230/dailyrange.md)
+- [`tools/validation/heat216_weather_20261230/design.md`](../tools/validation/heat216_weather_20261230/design.md)
+- [`tools/validation/heat216_weather_20261230/gapbridge.md`](../tools/validation/heat216_weather_20261230/gapbridge.md)
+- [`tools/validation/heat216_weather_20261230/heatimpulse.md`](../tools/validation/heat216_weather_20261230/heatimpulse.md)
+- [`tools/validation/heat216_weather_20261230/networklag.md`](../tools/validation/heat216_weather_20261230/networklag.md)
+- [`tools/validation/heat216_weather_20261230/pointbias.md`](../tools/validation/heat216_weather_20261230/pointbias.md)
+- [`tools/validation/heat216_weather_20261230/shortweather.md`](../tools/validation/heat216_weather_20261230/shortweather.md)
+- [`tools/validation/heat216_weather_20261230/skyspan.md`](../tools/validation/heat216_weather_20261230/skyspan.md)
+- [`tools/validation/heat216_weather_20261230/synoptic.md`](../tools/validation/heat216_weather_20261230/synoptic.md)
+- [`tools/validation/heat216_weather_20261230/weather-tail.md`](../tools/validation/heat216_weather_20261230/weather-tail.md)
+
 ## Validation archive / hefs_sacramento
 
 - [`tools/validation/hefs_sacramento/README.md`](../tools/validation/hefs_sacramento/README.md)
@@ -4579,6 +4982,179 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / history
 
 - [`tools/validation/history/README.md`](../tools/validation/history/README.md)
+
+## Validation archive / hope216_channels_20261230
+
+- [`tools/validation/hope216_channels_20261230/README.md`](../tools/validation/hope216_channels_20261230/README.md)
+- [`tools/validation/hope216_channels_20261230/channels-activation.md`](../tools/validation/hope216_channels_20261230/channels-activation.md)
+- [`tools/validation/hope216_channels_20261230/channels-backwater.md`](../tools/validation/hope216_channels_20261230/channels-backwater.md)
+- [`tools/validation/hope216_channels_20261230/channels-borrow.md`](../tools/validation/hope216_channels_20261230/channels-borrow.md)
+- [`tools/validation/hope216_channels_20261230/channels-bounds.md`](../tools/validation/hope216_channels_20261230/channels-bounds.md)
+- [`tools/validation/hope216_channels_20261230/channels-coincidence.md`](../tools/validation/hope216_channels_20261230/channels-coincidence.md)
+- [`tools/validation/hope216_channels_20261230/channels-dates.md`](../tools/validation/hope216_channels_20261230/channels-dates.md)
+- [`tools/validation/hope216_channels_20261230/channels-duration.md`](../tools/validation/hope216_channels_20261230/channels-duration.md)
+- [`tools/validation/hope216_channels_20261230/channels-footprint.md`](../tools/validation/hope216_channels_20261230/channels-footprint.md)
+- [`tools/validation/hope216_channels_20261230/channels-geometry.md`](../tools/validation/hope216_channels_20261230/channels-geometry.md)
+- [`tools/validation/hope216_channels_20261230/channels-hydraulics.md`](../tools/validation/hope216_channels_20261230/channels-hydraulics.md)
+- [`tools/validation/hope216_channels_20261230/channels-joins.md`](../tools/validation/hope216_channels_20261230/channels-joins.md)
+- [`tools/validation/hope216_channels_20261230/channels-measure.md`](../tools/validation/hope216_channels_20261230/channels-measure.md)
+- [`tools/validation/hope216_channels_20261230/channels-obscuration.md`](../tools/validation/hope216_channels_20261230/channels-obscuration.md)
+- [`tools/validation/hope216_channels_20261230/channels-pocket.md`](../tools/validation/hope216_channels_20261230/channels-pocket.md)
+- [`tools/validation/hope216_channels_20261230/channels-protocol.md`](../tools/validation/hope216_channels_20261230/channels-protocol.md)
+- [`tools/validation/hope216_channels_20261230/channels-radar.md`](../tools/validation/hope216_channels_20261230/channels-radar.md)
+- [`tools/validation/hope216_channels_20261230/channels-radiometry.md`](../tools/validation/hope216_channels_20261230/channels-radiometry.md)
+- [`tools/validation/hope216_channels_20261230/channels-retention.md`](../tools/validation/hope216_channels_20261230/channels-retention.md)
+- [`tools/validation/hope216_channels_20261230/channels-transfer.md`](../tools/validation/hope216_channels_20261230/channels-transfer.md)
+- [`tools/validation/hope216_channels_20261230/channels-wiring.md`](../tools/validation/hope216_channels_20261230/channels-wiring.md)
+
+## Validation archive / hope216_empty_20261230
+
+- [`tools/validation/hope216_empty_20261230/README.md`](../tools/validation/hope216_empty_20261230/README.md)
+- [`tools/validation/hope216_empty_20261230/empty.md`](../tools/validation/hope216_empty_20261230/empty.md)
+
+## Validation archive / hope216_equilibrium_20261230
+
+- [`tools/validation/hope216_equilibrium_20261230/README.md`](../tools/validation/hope216_equilibrium_20261230/README.md)
+
+## Validation archive / hope216_fields_20261230
+
+- [`tools/validation/hope216_fields_20261230/README.md`](../tools/validation/hope216_fields_20261230/README.md)
+- [`tools/validation/hope216_fields_20261230/fields-aerial.md`](../tools/validation/hope216_fields_20261230/fields-aerial.md)
+- [`tools/validation/hope216_fields_20261230/fields-atlas.md`](../tools/validation/hope216_fields_20261230/fields-atlas.md)
+- [`tools/validation/hope216_fields_20261230/fields-balance.md`](../tools/validation/hope216_fields_20261230/fields-balance.md)
+- [`tools/validation/hope216_fields_20261230/fields-contrast.md`](../tools/validation/hope216_fields_20261230/fields-contrast.md)
+- [`tools/validation/hope216_fields_20261230/fields-controls.md`](../tools/validation/hope216_fields_20261230/fields-controls.md)
+- [`tools/validation/hope216_fields_20261230/fields-frame.md`](../tools/validation/hope216_fields_20261230/fields-frame.md)
+- [`tools/validation/hope216_fields_20261230/fields-junction.md`](../tools/validation/hope216_fields_20261230/fields-junction.md)
+- [`tools/validation/hope216_fields_20261230/fields-land.md`](../tools/validation/hope216_fields_20261230/fields-land.md)
+- [`tools/validation/hope216_fields_20261230/fields-memory.md`](../tools/validation/hope216_fields_20261230/fields-memory.md)
+- [`tools/validation/hope216_fields_20261230/fields-newdates.md`](../tools/validation/hope216_fields_20261230/fields-newdates.md)
+- [`tools/validation/hope216_fields_20261230/fields-path.md`](../tools/validation/hope216_fields_20261230/fields-path.md)
+- [`tools/validation/hope216_fields_20261230/fields-planting.md`](../tools/validation/hope216_fields_20261230/fields-planting.md)
+- [`tools/validation/hope216_fields_20261230/fields-policy.md`](../tools/validation/hope216_fields_20261230/fields-policy.md)
+- [`tools/validation/hope216_fields_20261230/fields-prior.md`](../tools/validation/hope216_fields_20261230/fields-prior.md)
+- [`tools/validation/hope216_fields_20261230/fields-radar.md`](../tools/validation/hope216_fields_20261230/fields-radar.md)
+- [`tools/validation/hope216_fields_20261230/fields-redistribution.md`](../tools/validation/hope216_fields_20261230/fields-redistribution.md)
+- [`tools/validation/hope216_fields_20261230/fields-rice.md`](../tools/validation/hope216_fields_20261230/fields-rice.md)
+- [`tools/validation/hope216_fields_20261230/fields-surveys.md`](../tools/validation/hope216_fields_20261230/fields-surveys.md)
+- [`tools/validation/hope216_fields_20261230/fields-targets.md`](../tools/validation/hope216_fields_20261230/fields-targets.md)
+- [`tools/validation/hope216_fields_20261230/fields-weather.md`](../tools/validation/hope216_fields_20261230/fields-weather.md)
+
+## Validation archive / hope216_geometry_20261230
+
+- [`tools/validation/hope216_geometry_20261230/README.md`](../tools/validation/hope216_geometry_20261230/README.md)
+- [`tools/validation/hope216_geometry_20261230/balance.md`](../tools/validation/hope216_geometry_20261230/balance.md)
+- [`tools/validation/hope216_geometry_20261230/barriers.md`](../tools/validation/hope216_geometry_20261230/barriers.md)
+- [`tools/validation/hope216_geometry_20261230/benchmarks.md`](../tools/validation/hope216_geometry_20261230/benchmarks.md)
+- [`tools/validation/hope216_geometry_20261230/district.md`](../tools/validation/hope216_geometry_20261230/district.md)
+- [`tools/validation/hope216_geometry_20261230/optics.md`](../tools/validation/hope216_geometry_20261230/optics.md)
+- [`tools/validation/hope216_geometry_20261230/relief.md`](../tools/validation/hope216_geometry_20261230/relief.md)
+- [`tools/validation/hope216_geometry_20261230/shoreline.md`](../tools/validation/hope216_geometry_20261230/shoreline.md)
+- [`tools/validation/hope216_geometry_20261230/survey.md`](../tools/validation/hope216_geometry_20261230/survey.md)
+- [`tools/validation/hope216_geometry_20261230/transfer.md`](../tools/validation/hope216_geometry_20261230/transfer.md)
+
+## Validation archive / hope216_margin_20261230
+
+- [`tools/validation/hope216_margin_20261230/README.md`](../tools/validation/hope216_margin_20261230/README.md)
+- [`tools/validation/hope216_margin_20261230/backscatter.md`](../tools/validation/hope216_margin_20261230/backscatter.md)
+- [`tools/validation/hope216_margin_20261230/banks.md`](../tools/validation/hope216_margin_20261230/banks.md)
+- [`tools/validation/hope216_margin_20261230/causeway.md`](../tools/validation/hope216_margin_20261230/causeway.md)
+- [`tools/validation/hope216_margin_20261230/flattening.md`](../tools/validation/hope216_margin_20261230/flattening.md)
+- [`tools/validation/hope216_margin_20261230/gauge.md`](../tools/validation/hope216_margin_20261230/gauge.md)
+- [`tools/validation/hope216_margin_20261230/hypsometry.md`](../tools/validation/hope216_margin_20261230/hypsometry.md)
+- [`tools/validation/hope216_margin_20261230/hysteresis.md`](../tools/validation/hope216_margin_20261230/hysteresis.md)
+- [`tools/validation/hope216_margin_20261230/lidartime.md`](../tools/validation/hope216_margin_20261230/lidartime.md)
+- [`tools/validation/hope216_margin_20261230/pointcloud.md`](../tools/validation/hope216_margin_20261230/pointcloud.md)
+- [`tools/validation/hope216_margin_20261230/radar.md`](../tools/validation/hope216_margin_20261230/radar.md)
+- [`tools/validation/hope216_margin_20261230/registration.md`](../tools/validation/hope216_margin_20261230/registration.md)
+- [`tools/validation/hope216_margin_20261230/relay.md`](../tools/validation/hope216_margin_20261230/relay.md)
+- [`tools/validation/hope216_margin_20261230/separation.md`](../tools/validation/hope216_margin_20261230/separation.md)
+- [`tools/validation/hope216_margin_20261230/statehistory.md`](../tools/validation/hope216_margin_20261230/statehistory.md)
+- [`tools/validation/hope216_margin_20261230/topography.md`](../tools/validation/hope216_margin_20261230/topography.md)
+- [`tools/validation/hope216_margin_20261230/twoclocks.md`](../tools/validation/hope216_margin_20261230/twoclocks.md)
+- [`tools/validation/hope216_margin_20261230/viaduct.md`](../tools/validation/hope216_margin_20261230/viaduct.md)
+- [`tools/validation/hope216_margin_20261230/visibility.md`](../tools/validation/hope216_margin_20261230/visibility.md)
+- [`tools/validation/hope216_margin_20261230/waterline.md`](../tools/validation/hope216_margin_20261230/waterline.md)
+- [`tools/validation/hope216_margin_20261230/widths.md`](../tools/validation/hope216_margin_20261230/widths.md)
+- [`tools/validation/hope216_margin_20261230/woodland.md`](../tools/validation/hope216_margin_20261230/woodland.md)
+- [`tools/validation/hope216_margin_20261230/zero.md`](../tools/validation/hope216_margin_20261230/zero.md)
+
+## Validation archive / hope216_moderate_20261230
+
+- [`tools/validation/hope216_moderate_20261230/README.md`](../tools/validation/hope216_moderate_20261230/README.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-anchor.md`](../tools/validation/hope216_moderate_20261230/moderate-anchor.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-antecedent.md`](../tools/validation/hope216_moderate_20261230/moderate-antecedent.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-budget.md`](../tools/validation/hope216_moderate_20261230/moderate-budget.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-capacity.md`](../tools/validation/hope216_moderate_20261230/moderate-capacity.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-compartments.md`](../tools/validation/hope216_moderate_20261230/moderate-compartments.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-continuity.md`](../tools/validation/hope216_moderate_20261230/moderate-continuity.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-domain.md`](../tools/validation/hope216_moderate_20261230/moderate-domain.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-flood.md`](../tools/validation/hope216_moderate_20261230/moderate-flood.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-fringe.md`](../tools/validation/hope216_moderate_20261230/moderate-fringe.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-isolation.md`](../tools/validation/hope216_moderate_20261230/moderate-isolation.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-legacy.md`](../tools/validation/hope216_moderate_20261230/moderate-legacy.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-pool.md`](../tools/validation/hope216_moderate_20261230/moderate-pool.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-protocol.md`](../tools/validation/hope216_moderate_20261230/moderate-protocol.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-rating.md`](../tools/validation/hope216_moderate_20261230/moderate-rating.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-reach.md`](../tools/validation/hope216_moderate_20261230/moderate-reach.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-section.md`](../tools/validation/hope216_moderate_20261230/moderate-section.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-support.md`](../tools/validation/hope216_moderate_20261230/moderate-support.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-topology.md`](../tools/validation/hope216_moderate_20261230/moderate-topology.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-verification.md`](../tools/validation/hope216_moderate_20261230/moderate-verification.md)
+- [`tools/validation/hope216_moderate_20261230/moderate-wet.md`](../tools/validation/hope216_moderate_20261230/moderate-wet.md)
+
+## Validation archive / hope216_outlets_20261230
+
+- [`tools/validation/hope216_outlets_20261230/README.md`](../tools/validation/hope216_outlets_20261230/README.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-budget.md`](../tools/validation/hope216_outlets_20261230/outlets-budget.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-closure.md`](../tools/validation/hope216_outlets_20261230/outlets-closure.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-depletion.md`](../tools/validation/hope216_outlets_20261230/outlets-depletion.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-energy.md`](../tools/validation/hope216_outlets_20261230/outlets-energy.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-exchange.md`](../tools/validation/hope216_outlets_20261230/outlets-exchange.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-gravity.md`](../tools/validation/hope216_outlets_20261230/outlets-gravity.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-hypsometry.md`](../tools/validation/hope216_outlets_20261230/outlets-hypsometry.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-inventory.md`](../tools/validation/hope216_outlets_20261230/outlets-inventory.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-inversion.md`](../tools/validation/hope216_outlets_20261230/outlets-inversion.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-leak.md`](../tools/validation/hope216_outlets_20261230/outlets-leak.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-middle.md`](../tools/validation/hope216_outlets_20261230/outlets-middle.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-precision.md`](../tools/validation/hope216_outlets_20261230/outlets-precision.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-shared.md`](../tools/validation/hope216_outlets_20261230/outlets-shared.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-single.md`](../tools/validation/hope216_outlets_20261230/outlets-single.md)
+- [`tools/validation/hope216_outlets_20261230/outlets-supply.md`](../tools/validation/hope216_outlets_20261230/outlets-supply.md)
+
+## Validation archive / hope216_poolpath_20261230
+
+- [`tools/validation/hope216_poolpath_20261230/README.md`](../tools/validation/hope216_poolpath_20261230/README.md)
+
+## Validation archive / hope216_pooltransfer_20261230
+
+- [`tools/validation/hope216_pooltransfer_20261230/README.md`](../tools/validation/hope216_pooltransfer_20261230/README.md)
+
+## Validation archive / hope216_rebank_20261230
+
+- [`tools/validation/hope216_rebank_20261230/README.md`](../tools/validation/hope216_rebank_20261230/README.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-baseline.md`](../tools/validation/hope216_rebank_20261230/rebank-baseline.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-ceiling.md`](../tools/validation/hope216_rebank_20261230/rebank-ceiling.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-distance.md`](../tools/validation/hope216_rebank_20261230/rebank-distance.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-labels.md`](../tools/validation/hope216_rebank_20261230/rebank-labels.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-owner.md`](../tools/validation/hope216_rebank_20261230/rebank-owner.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-projection.md`](../tools/validation/hope216_rebank_20261230/rebank-projection.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-registration.md`](../tools/validation/hope216_rebank_20261230/rebank-registration.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-subcell.md`](../tools/validation/hope216_rebank_20261230/rebank-subcell.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-symmetric.md`](../tools/validation/hope216_rebank_20261230/rebank-symmetric.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-uncertain.md`](../tools/validation/hope216_rebank_20261230/rebank-uncertain.md)
+- [`tools/validation/hope216_rebank_20261230/rebank-withdrawal.md`](../tools/validation/hope216_rebank_20261230/rebank-withdrawal.md)
+
+## Validation archive / hope216_settling_20261230
+
+- [`tools/validation/hope216_settling_20261230/README.md`](../tools/validation/hope216_settling_20261230/README.md)
+
+## Validation archive / hope216_step_20261230
+
+- [`tools/validation/hope216_step_20261230/README.md`](../tools/validation/hope216_step_20261230/README.md)
+- [`tools/validation/hope216_step_20261230/headloss.md`](../tools/validation/hope216_step_20261230/headloss.md)
+- [`tools/validation/hope216_step_20261230/overflow.md`](../tools/validation/hope216_step_20261230/overflow.md)
+- [`tools/validation/hope216_step_20261230/shelf.md`](../tools/validation/hope216_step_20261230/shelf.md)
 
 ## Validation archive / hudson_bass_20261227
 
@@ -5070,6 +5646,77 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/salinity_verification_update/README.md`](../tools/validation/salinity_verification_update/README.md)
 - [`tools/validation/salinity_verification_update/RESULTS.md`](../tools/validation/salinity_verification_update/RESULTS.md)
 
+## Validation archive / salt_clock_reaches_20261230
+
+- [`tools/validation/salt_clock_reaches_20261230/README.md`](../tools/validation/salt_clock_reaches_20261230/README.md)
+- [`tools/validation/salt_clock_reaches_20261230/screens.md`](../tools/validation/salt_clock_reaches_20261230/screens.md)
+
+## Validation archive / salt_clock_transition_20261230
+
+- [`tools/validation/salt_clock_transition_20261230/README.md`](../tools/validation/salt_clock_transition_20261230/README.md)
+
+## Validation archive / salt_delivery_20261230
+
+- [`tools/validation/salt_delivery_20261230/README.md`](../tools/validation/salt_delivery_20261230/README.md)
+
+## Validation archive / salt_emmaton_depth_clock_20261230
+
+- [`tools/validation/salt_emmaton_depth_clock_20261230/README.md`](../tools/validation/salt_emmaton_depth_clock_20261230/README.md)
+- [`tools/validation/salt_emmaton_depth_clock_20261230/clock.md`](../tools/validation/salt_emmaton_depth_clock_20261230/clock.md)
+
+## Validation archive / salt_emmaton_geography_20261230
+
+- [`tools/validation/salt_emmaton_geography_20261230/README.md`](../tools/validation/salt_emmaton_geography_20261230/README.md)
+
+## Validation archive / salt_front_diagnosis_20261230
+
+- [`tools/validation/salt_front_diagnosis_20261230/README.md`](../tools/validation/salt_front_diagnosis_20261230/README.md)
+- [`tools/validation/salt_front_diagnosis_20261230/screen.md`](../tools/validation/salt_front_diagnosis_20261230/screen.md)
+
+## Validation archive / salt_front_memory_20261230
+
+- [`tools/validation/salt_front_memory_20261230/README.md`](../tools/validation/salt_front_memory_20261230/README.md)
+
+## Validation archive / salt_front_replay_20261230
+
+- [`tools/validation/salt_front_replay_20261230/README.md`](../tools/validation/salt_front_replay_20261230/README.md)
+
+## Validation archive / salt_lunar_duration_20261230
+
+- [`tools/validation/salt_lunar_duration_20261230/README.md`](../tools/validation/salt_lunar_duration_20261230/README.md)
+
+## Validation archive / salt_lunar_transfer_20261230
+
+- [`tools/validation/salt_lunar_transfer_20261230/README.md`](../tools/validation/salt_lunar_transfer_20261230/README.md)
+
+## Validation archive / salt_phase_delivery_20261230
+
+- [`tools/validation/salt_phase_delivery_20261230/README.md`](../tools/validation/salt_phase_delivery_20261230/README.md)
+
+## Validation archive / salt_pulse_clock_20261230
+
+- [`tools/validation/salt_pulse_clock_20261230/README.md`](../tools/validation/salt_pulse_clock_20261230/README.md)
+
+## Validation archive / salt_pulse_latency_20261230
+
+- [`tools/validation/salt_pulse_latency_20261230/README.md`](../tools/validation/salt_pulse_latency_20261230/README.md)
+
+## Validation archive / salt_pulse_veto_20261230
+
+- [`tools/validation/salt_pulse_veto_20261230/README.md`](../tools/validation/salt_pulse_veto_20261230/README.md)
+
+## Validation archive / salt_rank_transfer_20261230
+
+- [`tools/validation/salt_rank_transfer_20261230/README.md`](../tools/validation/salt_rank_transfer_20261230/README.md)
+
+## Validation archive / salt_station_phase_20261230
+
+- [`tools/validation/salt_station_phase_20261230/README.md`](../tools/validation/salt_station_phase_20261230/README.md)
+
+## Validation archive / salt_wave_shape_20261230
+
+- [`tools/validation/salt_wave_shape_20261230/README.md`](../tools/validation/salt_wave_shape_20261230/README.md)
+
 ## Validation archive / salt_wedge
 
 - [`tools/validation/salt_wedge/README.md`](../tools/validation/salt_wedge/README.md)
@@ -5195,6 +5842,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/scorecard_20261225/twentythird/protocol.md`](../tools/validation/scorecard_20261225/twentythird/protocol.md)
 - [`tools/validation/scorecard_20261225/twentythird/selection.md`](../tools/validation/scorecard_20261225/twentythird/selection.md)
 
+## Validation archive / sea_refresh_outage_20261230
+
+- [`tools/validation/sea_refresh_outage_20261230/README.md`](../tools/validation/sea_refresh_outage_20261230/README.md)
+- [`tools/validation/sea_refresh_outage_20261230/schedule.md`](../tools/validation/sea_refresh_outage_20261230/schedule.md)
+
 ## Validation archive / seamless_day1to14_hefs_csanady_ensembles_c25_20261208
 
 - [`tools/validation/seamless_day1to14_hefs_csanady_ensembles_c25_20261208/PRE_REGISTRATION.md`](../tools/validation/seamless_day1to14_hefs_csanady_ensembles_c25_20261208/PRE_REGISTRATION.md)
@@ -5219,6 +5871,22 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/shockfree_assimilation_c10_20261208/PRE_REGISTRATION.md`](../tools/validation/shockfree_assimilation_c10_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/shockfree_assimilation_c10_20261208/RESULTS.md`](../tools/validation/shockfree_assimilation_c10_20261208/RESULTS.md)
 
+## Validation archive / shoreline_browser_guard_20261230
+
+- [`tools/validation/shoreline_browser_guard_20261230/README.md`](../tools/validation/shoreline_browser_guard_20261230/README.md)
+
+## Validation archive / shoreline_pool_replay_20261230
+
+- [`tools/validation/shoreline_pool_replay_20261230/README.md`](../tools/validation/shoreline_pool_replay_20261230/README.md)
+
+## Validation archive / slough_planform_20261230
+
+- [`tools/validation/slough_planform_20261230/README.md`](../tools/validation/slough_planform_20261230/README.md)
+
+## Validation archive / slough_width_resistance_20261230
+
+- [`tools/validation/slough_width_resistance_20261230/README.md`](../tools/validation/slough_width_resistance_20261230/README.md)
+
 ## Validation archive / solver
 
 - [`tools/validation/solver/README.md`](../tools/validation/solver/README.md)
@@ -5235,6 +5903,220 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / spill_crosscheck
 
 - [`tools/validation/spill_crosscheck/README.md`](../tools/validation/spill_crosscheck/README.md)
+
+## Validation archive / ssc216_benicia_20261230
+
+- [`tools/validation/ssc216_benicia_20261230/gaps.md`](../tools/validation/ssc216_benicia_20261230/gaps.md)
+- [`tools/validation/ssc216_benicia_20261230/protocol.md`](../tools/validation/ssc216_benicia_20261230/protocol.md)
+- [`tools/validation/ssc216_benicia_20261230/shadow.md`](../tools/validation/ssc216_benicia_20261230/shadow.md)
+- [`tools/validation/ssc216_benicia_20261230/transfer.md`](../tools/validation/ssc216_benicia_20261230/transfer.md)
+- [`tools/validation/ssc216_benicia_20261230/weights.md`](../tools/validation/ssc216_benicia_20261230/weights.md)
+
+## Validation archive / ssc216_bottle_intervals_20261230
+
+- [`tools/validation/ssc216_bottle_intervals_20261230/README.md`](../tools/validation/ssc216_bottle_intervals_20261230/README.md)
+- [`tools/validation/ssc216_bottle_intervals_20261230/protocol.md`](../tools/validation/ssc216_bottle_intervals_20261230/protocol.md)
+
+## Validation archive / ssc216_collisions_20261230
+
+- [`tools/validation/ssc216_collisions_20261230/protocol.md`](../tools/validation/ssc216_collisions_20261230/protocol.md)
+
+## Validation archive / ssc216_confluence_work_20261230
+
+- [`tools/validation/ssc216_confluence_work_20261230/README.md`](../tools/validation/ssc216_confluence_work_20261230/README.md)
+- [`tools/validation/ssc216_confluence_work_20261230/bed.md`](../tools/validation/ssc216_confluence_work_20261230/bed.md)
+- [`tools/validation/ssc216_confluence_work_20261230/protocol.md`](../tools/validation/ssc216_confluence_work_20261230/protocol.md)
+
+## Validation archive / ssc216_detector_20261230
+
+- [`tools/validation/ssc216_detector_20261230/README.md`](../tools/validation/ssc216_detector_20261230/README.md)
+- [`tools/validation/ssc216_detector_20261230/protocol.md`](../tools/validation/ssc216_detector_20261230/protocol.md)
+- [`tools/validation/ssc216_detector_20261230/replay.md`](../tools/validation/ssc216_detector_20261230/replay.md)
+
+## Validation archive / ssc216_fork_20261230
+
+- [`tools/validation/ssc216_fork_20261230/README.md`](../tools/validation/ssc216_fork_20261230/README.md)
+- [`tools/validation/ssc216_fork_20261230/depth.md`](../tools/validation/ssc216_fork_20261230/depth.md)
+- [`tools/validation/ssc216_fork_20261230/ebb.md`](../tools/validation/ssc216_fork_20261230/ebb.md)
+- [`tools/validation/ssc216_fork_20261230/protocol.md`](../tools/validation/ssc216_fork_20261230/protocol.md)
+
+## Validation archive / ssc216_freeport_scale_20261230
+
+- [`tools/validation/ssc216_freeport_scale_20261230/README.md`](../tools/validation/ssc216_freeport_scale_20261230/README.md)
+- [`tools/validation/ssc216_freeport_scale_20261230/protocol.md`](../tools/validation/ssc216_freeport_scale_20261230/protocol.md)
+
+## Validation archive / ssc216_freeport_spread_20261230
+
+- [`tools/validation/ssc216_freeport_spread_20261230/README.md`](../tools/validation/ssc216_freeport_spread_20261230/README.md)
+- [`tools/validation/ssc216_freeport_spread_20261230/protocol.md`](../tools/validation/ssc216_freeport_spread_20261230/protocol.md)
+
+## Validation archive / ssc216_grain_evidence_20261230
+
+- [`tools/validation/ssc216_grain_evidence_20261230/README.md`](../tools/validation/ssc216_grain_evidence_20261230/README.md)
+- [`tools/validation/ssc216_grain_evidence_20261230/clock.md`](../tools/validation/ssc216_grain_evidence_20261230/clock.md)
+- [`tools/validation/ssc216_grain_evidence_20261230/neighbors.md`](../tools/validation/ssc216_grain_evidence_20261230/neighbors.md)
+- [`tools/validation/ssc216_grain_evidence_20261230/protocol.md`](../tools/validation/ssc216_grain_evidence_20261230/protocol.md)
+
+## Validation archive / ssc216_interface_20261230
+
+- [`tools/validation/ssc216_interface_20261230/README.md`](../tools/validation/ssc216_interface_20261230/README.md)
+- [`tools/validation/ssc216_interface_20261230/protocol.md`](../tools/validation/ssc216_interface_20261230/protocol.md)
+
+## Validation archive / ssc216_junction_lift_20261230
+
+- [`tools/validation/ssc216_junction_lift_20261230/README.md`](../tools/validation/ssc216_junction_lift_20261230/README.md)
+- [`tools/validation/ssc216_junction_lift_20261230/protocol.md`](../tools/validation/ssc216_junction_lift_20261230/protocol.md)
+
+## Validation archive / ssc216_measurement_bounds_20261230
+
+- [`tools/validation/ssc216_measurement_bounds_20261230/README.md`](../tools/validation/ssc216_measurement_bounds_20261230/README.md)
+- [`tools/validation/ssc216_measurement_bounds_20261230/protocol.md`](../tools/validation/ssc216_measurement_bounds_20261230/protocol.md)
+
+## Validation archive / ssc216_memory_20261230
+
+- [`tools/validation/ssc216_memory_20261230/README.md`](../tools/validation/ssc216_memory_20261230/README.md)
+- [`tools/validation/ssc216_memory_20261230/protocol.md`](../tools/validation/ssc216_memory_20261230/protocol.md)
+- [`tools/validation/ssc216_memory_20261230/refinement.md`](../tools/validation/ssc216_memory_20261230/refinement.md)
+
+## Validation archive / ssc216_mixing_plume_20261230
+
+- [`tools/validation/ssc216_mixing_plume_20261230/README.md`](../tools/validation/ssc216_mixing_plume_20261230/README.md)
+- [`tools/validation/ssc216_mixing_plume_20261230/protocol.md`](../tools/validation/ssc216_mixing_plume_20261230/protocol.md)
+
+## Validation archive / ssc216_mobile_bed_20261230
+
+- [`tools/validation/ssc216_mobile_bed_20261230/README.md`](../tools/validation/ssc216_mobile_bed_20261230/README.md)
+- [`tools/validation/ssc216_mobile_bed_20261230/protocol.md`](../tools/validation/ssc216_mobile_bed_20261230/protocol.md)
+
+## Validation archive / ssc216_monitor_bank_20261230
+
+- [`tools/validation/ssc216_monitor_bank_20261230/README.md`](../tools/validation/ssc216_monitor_bank_20261230/README.md)
+- [`tools/validation/ssc216_monitor_bank_20261230/identity.md`](../tools/validation/ssc216_monitor_bank_20261230/identity.md)
+- [`tools/validation/ssc216_monitor_bank_20261230/protocol.md`](../tools/validation/ssc216_monitor_bank_20261230/protocol.md)
+
+## Validation archive / ssc216_monitor_point_20261230
+
+- [`tools/validation/ssc216_monitor_point_20261230/README.md`](../tools/validation/ssc216_monitor_point_20261230/README.md)
+- [`tools/validation/ssc216_monitor_point_20261230/protocol.md`](../tools/validation/ssc216_monitor_point_20261230/protocol.md)
+
+## Validation archive / ssc216_old_export_20261230
+
+- [`tools/validation/ssc216_old_export_20261230/README.md`](../tools/validation/ssc216_old_export_20261230/README.md)
+- [`tools/validation/ssc216_old_export_20261230/protocol.md`](../tools/validation/ssc216_old_export_20261230/protocol.md)
+
+## Validation archive / ssc216_old_kernel_20261230
+
+- [`tools/validation/ssc216_old_kernel_20261230/README.md`](../tools/validation/ssc216_old_kernel_20261230/README.md)
+- [`tools/validation/ssc216_old_kernel_20261230/protocol.md`](../tools/validation/ssc216_old_kernel_20261230/protocol.md)
+
+## Validation archive / ssc216_old_return_20261230
+
+- [`tools/validation/ssc216_old_return_20261230/protocol.md`](../tools/validation/ssc216_old_return_20261230/protocol.md)
+
+## Validation archive / ssc216_old_river_20261230
+
+- [`tools/validation/ssc216_old_river_20261230/README.md`](../tools/validation/ssc216_old_river_20261230/README.md)
+- [`tools/validation/ssc216_old_river_20261230/availability.md`](../tools/validation/ssc216_old_river_20261230/availability.md)
+- [`tools/validation/ssc216_old_river_20261230/protocol.md`](../tools/validation/ssc216_old_river_20261230/protocol.md)
+- [`tools/validation/ssc216_old_river_20261230/thermal.md`](../tools/validation/ssc216_old_river_20261230/thermal.md)
+
+## Validation archive / ssc216_old_routes_20261230
+
+- [`tools/validation/ssc216_old_routes_20261230/README.md`](../tools/validation/ssc216_old_routes_20261230/README.md)
+- [`tools/validation/ssc216_old_routes_20261230/junction.md`](../tools/validation/ssc216_old_routes_20261230/junction.md)
+- [`tools/validation/ssc216_old_routes_20261230/protocol.md`](../tools/validation/ssc216_old_routes_20261230/protocol.md)
+
+## Validation archive / ssc216_old_supply_20261230
+
+- [`tools/validation/ssc216_old_supply_20261230/README.md`](../tools/validation/ssc216_old_supply_20261230/README.md)
+- [`tools/validation/ssc216_old_supply_20261230/protocol.md`](../tools/validation/ssc216_old_supply_20261230/protocol.md)
+
+## Validation archive / ssc216_optics_20261230
+
+- [`tools/validation/ssc216_optics_20261230/README.md`](../tools/validation/ssc216_optics_20261230/README.md)
+- [`tools/validation/ssc216_optics_20261230/proportions.md`](../tools/validation/ssc216_optics_20261230/proportions.md)
+- [`tools/validation/ssc216_optics_20261230/protocol.md`](../tools/validation/ssc216_optics_20261230/protocol.md)
+- [`tools/validation/ssc216_optics_20261230/uncertainty.md`](../tools/validation/ssc216_optics_20261230/uncertainty.md)
+
+## Validation archive / ssc216_phase_20261230
+
+- [`tools/validation/ssc216_phase_20261230/README.md`](../tools/validation/ssc216_phase_20261230/README.md)
+- [`tools/validation/ssc216_phase_20261230/protocol.md`](../tools/validation/ssc216_phase_20261230/protocol.md)
+- [`tools/validation/ssc216_phase_20261230/residue.md`](../tools/validation/ssc216_phase_20261230/residue.md)
+
+## Validation archive / ssc216_phase_sensor_20261230
+
+- [`tools/validation/ssc216_phase_sensor_20261230/README.md`](../tools/validation/ssc216_phase_sensor_20261230/README.md)
+- [`tools/validation/ssc216_phase_sensor_20261230/cycle.md`](../tools/validation/ssc216_phase_sensor_20261230/cycle.md)
+- [`tools/validation/ssc216_phase_sensor_20261230/latency.md`](../tools/validation/ssc216_phase_sensor_20261230/latency.md)
+- [`tools/validation/ssc216_phase_sensor_20261230/protocol.md`](../tools/validation/ssc216_phase_sensor_20261230/protocol.md)
+- [`tools/validation/ssc216_phase_sensor_20261230/support.md`](../tools/validation/ssc216_phase_sensor_20261230/support.md)
+
+## Validation archive / ssc216_plume_precision_20261230
+
+- [`tools/validation/ssc216_plume_precision_20261230/README.md`](../tools/validation/ssc216_plume_precision_20261230/README.md)
+- [`tools/validation/ssc216_plume_precision_20261230/protocol.md`](../tools/validation/ssc216_plume_precision_20261230/protocol.md)
+
+## Validation archive / ssc216_plume_split_20261230
+
+- [`tools/validation/ssc216_plume_split_20261230/README.md`](../tools/validation/ssc216_plume_split_20261230/README.md)
+- [`tools/validation/ssc216_plume_split_20261230/protocol.md`](../tools/validation/ssc216_plume_split_20261230/protocol.md)
+
+## Validation archive / ssc216_retention_20261230
+
+- [`tools/validation/ssc216_retention_20261230/README.md`](../tools/validation/ssc216_retention_20261230/README.md)
+- [`tools/validation/ssc216_retention_20261230/protocol.md`](../tools/validation/ssc216_retention_20261230/protocol.md)
+
+## Validation archive / ssc216_river_bottles_20261230
+
+- [`tools/validation/ssc216_river_bottles_20261230/README.md`](../tools/validation/ssc216_river_bottles_20261230/README.md)
+- [`tools/validation/ssc216_river_bottles_20261230/protocol.md`](../tools/validation/ssc216_river_bottles_20261230/protocol.md)
+
+## Validation archive / ssc216_section_20261230
+
+- [`tools/validation/ssc216_section_20261230/README.md`](../tools/validation/ssc216_section_20261230/README.md)
+- [`tools/validation/ssc216_section_20261230/protocol.md`](../tools/validation/ssc216_section_20261230/protocol.md)
+
+## Validation archive / ssc216_signal_20261230
+
+- [`tools/validation/ssc216_signal_20261230/protocol.md`](../tools/validation/ssc216_signal_20261230/protocol.md)
+
+## Validation archive / ssc216_transect_20261230
+
+- [`tools/validation/ssc216_transect_20261230/README.md`](../tools/validation/ssc216_transect_20261230/README.md)
+- [`tools/validation/ssc216_transect_20261230/protocol.md`](../tools/validation/ssc216_transect_20261230/protocol.md)
+
+## Validation archive / ssc216_turner_sediment_20261230
+
+- [`tools/validation/ssc216_turner_sediment_20261230/inlet.md`](../tools/validation/ssc216_turner_sediment_20261230/inlet.md)
+- [`tools/validation/ssc216_turner_sediment_20261230/protocol.md`](../tools/validation/ssc216_turner_sediment_20261230/protocol.md)
+
+## Validation archive / ssc216_vernalis_single_20261230
+
+- [`tools/validation/ssc216_vernalis_single_20261230/README.md`](../tools/validation/ssc216_vernalis_single_20261230/README.md)
+- [`tools/validation/ssc216_vernalis_single_20261230/protocol.md`](../tools/validation/ssc216_vernalis_single_20261230/protocol.md)
+
+## Validation archive / ssc216_vernalis_transfer_20261230
+
+- [`tools/validation/ssc216_vernalis_transfer_20261230/README.md`](../tools/validation/ssc216_vernalis_transfer_20261230/README.md)
+- [`tools/validation/ssc216_vernalis_transfer_20261230/protocol.md`](../tools/validation/ssc216_vernalis_transfer_20261230/protocol.md)
+
+## Validation archive / ssc216_wake_bed_20261230
+
+- [`tools/validation/ssc216_wake_bed_20261230/README.md`](../tools/validation/ssc216_wake_bed_20261230/README.md)
+- [`tools/validation/ssc216_wake_bed_20261230/protocol.md`](../tools/validation/ssc216_wake_bed_20261230/protocol.md)
+
+## Validation archive / ssc216_wall_20261230
+
+- [`tools/validation/ssc216_wall_20261230/README.md`](../tools/validation/ssc216_wall_20261230/README.md)
+- [`tools/validation/ssc216_wall_20261230/bed.md`](../tools/validation/ssc216_wall_20261230/bed.md)
+- [`tools/validation/ssc216_wall_20261230/protocol.md`](../tools/validation/ssc216_wall_20261230/protocol.md)
+
+## Validation archive / ssc216_watercolumn_20261230
+
+- [`tools/validation/ssc216_watercolumn_20261230/README.md`](../tools/validation/ssc216_watercolumn_20261230/README.md)
+- [`tools/validation/ssc216_watercolumn_20261230/current.md`](../tools/validation/ssc216_watercolumn_20261230/current.md)
+- [`tools/validation/ssc216_watercolumn_20261230/vertical.md`](../tools/validation/ssc216_watercolumn_20261230/vertical.md)
 
 ## Validation archive / storm_inflow
 
@@ -5274,6 +6156,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/survey_wq/README.md`](../tools/validation/survey_wq/README.md)
 
+## Validation archive / sutter_meter_coverage_20261230
+
+- [`tools/validation/sutter_meter_coverage_20261230/README.md`](../tools/validation/sutter_meter_coverage_20261230/README.md)
+- [`tools/validation/sutter_meter_coverage_20261230/SOURCES.md`](../tools/validation/sutter_meter_coverage_20261230/SOURCES.md)
+
+## Validation archive / sutter_meter_location_20261230
+
+- [`tools/validation/sutter_meter_location_20261230/README.md`](../tools/validation/sutter_meter_location_20261230/README.md)
+
 ## Validation archive / terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208
 
 - [`tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/PRE_REGISTRATION.md`](../tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/PRE_REGISTRATION.md)
@@ -5306,6 +6197,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / transport
 
 - [`tools/validation/transport/README.md`](../tools/validation/transport/README.md)
+
+## Validation archive / turner_routes_20261230
+
+- [`tools/validation/turner_routes_20261230/README.md`](../tools/validation/turner_routes_20261230/README.md)
+
+## Validation archive / turner_shear_20261230
+
+- [`tools/validation/turner_shear_20261230/README.md`](../tools/validation/turner_shear_20261230/README.md)
 
 ## Validation archive / twoway_flow_to_biosidecar_scour_timing_enso_c40_20261208
 

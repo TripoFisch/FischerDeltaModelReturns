@@ -1,0 +1,20 @@
+{
+  "id": "salt-pulse-latency-20261230",
+  "question": "Do wave and rate shifts help when both the station estimate and hydraulic adjustment lose the last hour or six hours, or the last reading is distorted?",
+  "method": [
+    "Keep the four phase delivery inputs for all six recent starts. Verify past-only masks, original time axis, issue and cutoff, the earlier continuous controls and all nominal clock predictions exactly. Apply the same three signed shifts determined separately under each mask. Compare a fourth approach requiring wave and rate agreement, with the smaller supported shift. Two other alternatives are an equal midpoint of the two shifted anomalies and a confidence adjustment applying the smaller shift scaled by one minus their absolute shift difference divided by eight, with no adjustment on disagreement of direction.",
+    "Use independent graded predictions after freezing twice. Compare each with its own continuous control on identical readings. Keep 80% dense coverage and the original QUAL comparison. Show one day, five days, both weeks, day 14, station counts, raw losses over 5 percent, wins against holding and comparator, case changes, Emmaton, Mallard, Jersey Point, Collinsville and Rio Vista. Include the intersection of the four modes, gaps in coverage and both competitor masks. Repeat omission of each site and each date.",
+    "Require lower paired RMSE and MAE on at least four dates at both main horizons with a better overall mean for both errors. No large losses or lost individual wins against QUAL or holding. Highlight extremes on individual days. Treat all six historical dates as previously seen. Do not promote to issued predictions."
+  ],
+  "measured": [
+    "Error, uncertainty over delivery scenarios, lag choices, temporal and geographic sensitivity."
+  ],
+  "limitations": [
+    "The four masks share outcomes. They cannot establish true receipt times or forecast forcing."
+  ],
+  "reproduction": [
+    "Use stress and pulse predictions pinned to the previous studies. Synthetic checks must include no consensus and partial agreement."
+  ],
+  "registered_at": "2026-12-30T17:33:20.790379+00:00",
+  "baseline": "f2548e1e91fb622fc2c605880efa9cca15d8e20b"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "budget216-inventory-20261230",
+  "title": "Can a temporary inventory correction preserve the delivered water?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Shifting delivery temporarily when upstream and local changes agreed improved short-delay results. It failed the earlier-start and stale-input checks against fixed travel.",
+  "question": "Can a phase estimate guide delivery from the in-transit freshwater inventory without changing the total 14-day water volume?",
+  "method": [
+    "On the same seven open starts and six ages, rebuild the original pre-issue fixed routing ledger. Compare its current filtered change since the held mean with the phase-derived update using the same prior clock.",
+    "Test a half residual timing shift, a full inventory shift and a gated agreement version requiring both estimates to move water in the same direction. Apply the change to raw flow before filtering. Keep starting and terminal water inventory exact."
+  ],
+  "measured": [
+    "Require volume closure, finite nonnegative inventory and flow, supported gates against the earlier hold and independent safeguards versus the unchanged fixed-arrival estimate."
+  ],
+  "limitations": [
+    "A plausible travel inventory is not bathymetric evidence of storage capacity. The clocks use artificial reporting delays and preserve earlier storm leverage.",
+    "Earlier fixed-path fallbacks at long lags are deliberately preserved. This is a conservative diagnostic, with no measured cross-section providing a new capacity."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 19:00 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 19:05 UTC. Retain the original control and reject the broad timing change. Separate the support requirement for a fixed route from a calibration requirement in a new test."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_inventory_20261230/protocol.md"
+    },
+    {
+      "label": "Conservative timing perturbation",
+      "path": "tools/validation/budget216_inventory_20261230/timing_ledger.py"
+    },
+    {
+      "label": "Age and paired forecast controls",
+      "path": "tools/validation/budget216_inventory_20261230/inventory_trials.py"
+    },
+    {
+      "label": "Water amount, sign and timing tests",
+      "path": "tools/validation/budget216_inventory_20261230/check_inventory.py"
+    },
+    {
+      "label": "Complete forecast and inventory results",
+      "path": "tools/validation/budget216_inventory_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_inventory_20261230/README.md"
+    }
+  ],
+  "physics": "Water already in transit sets a finite budget. All timing changes returned the original final inventory. The largest temporary displacement was 4.14 million m³.",
+  "prediction": "At a one-hour reporting lag, agreement-based timing lowered first-day Freeport RMSE from 29.72 to 22.40 m³/s against fixed travel. Full-period RMSE moved from 63.42 to 63.36.",
+  "decision": "Retain the original control and reject the broad timing change. Separate the support requirement for a fixed route from a calibration requirement in a new test.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "At the nominal lag the agreement check acted on four of seven dates. The full estimate improved over holding on all seven first days and six full periods.",
+    "Without November 19, the earlier fixed estimate scored 6.38 m³/s on first days at three-hour lag. Directional timing worsened this to 11.86.",
+    "All timing interventions kept absolute net raw water changes under 0.000001 m³. Centered-filter edge differences are accounted for separately."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

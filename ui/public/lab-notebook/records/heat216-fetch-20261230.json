@@ -1,0 +1,122 @@
+{
+  "id": "heat216-fetch-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Do channels aligned with the wind lose more heat than crosswind channels?",
+  "summary": "Reducing wind exchange near banks improved average channel error by 0.00691°C, but harmed the station estimates and the western water. Rotated channels worked just as well.",
+  "question": "With one weather forecast, does limiting the exchange over the sheltered edge of each water strip improve Delta water temperatures?",
+  "method": [
+    "A following wind has more fetch over water than a wind crossing a narrow strip. The bank can shelter a near-surface layer, reducing the amount of open-water turbulent exchange. This differs from subtracting the speed of moving water. Test a fixed wake scale without assigning land cover or tuning the wake to observations."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The 20 m wake scenario reduced the wind-dependent exchange fraction by about 5.1% on average over supported area and time. Equivalent linear wind speed decreased by 0.095–0.228 m/s across starts and the equivalent quadratic speed by 0.049–0.119 m/s. RMS differences for the linear formulation were 0.170–0.417 m/s.",
+    "Channel error fell from 0.81555°C to 0.80864°C. The inland group improved by 0.03415°C but the western group worsened by 0.01747°C. Point error increased from 0.54180°C to 0.55171°C. Holding gave 0.84688°C.",
+    "Rotating the map by a quarter turn gave 0.80825°C channel error and 0.55186°C station error. Averaging all bearings gave 0.80837°C and 0.55169°C. The mapped direction did not beat either control for the simulated water."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The wake length, bank height and degree of shelter are scenario inputs. Equivalent winds isolate the exchange terms and do not estimate a measured local 10 m wind."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_optics.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The result is consistent with a sensitivity to the size of wind exchange. There is no evidence here that the mapped bearing explains it. An assumed wake on a uniform strip cannot resolve channel-side terrain or changing vegetation.",
+  "prediction": "Five channel launches improved. Only two station launches improved. Both event and second-week safeguards failed.",
+  "decision": "Reject a fixed 20 m shelter scenario. Retain the inland and western split for studies with measured exposure.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:06:57.173778+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject a fixed 20 m shelter scenario. Retain the inland and western split for studies with measured exposure. Recorded at 2026-12-30T16:17:14.889762+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/fetch.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "DWR geometry receipt",
+      "path": "tools/validation/delta_turner_maps_20261230/map.json"
+    },
+    {
+      "label": "Frozen weather receipts",
+      "path": "tools/validation/delta_marine_air_20261230/sources.json"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/batch.py",
+      "label": "Direct heat replay and exact restored control"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/fetch.py",
+      "label": "Tested physical alternatives"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/measure_optics.py",
+      "label": "Identical measurements and earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/fetch-levels.json",
+      "label": "Matched stations, source receipts and heat ledgers"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/fetch-changes.json",
+      "label": "Daily temperature changes and timing"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/fetch-checks.json",
+      "label": "Decisions under the registered criteria"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_optics.py",
+      "label": "Recompute safeguards from public evidence"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip.py",
+      "label": "Archived meteorological clocks"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/shadow.py",
+      "label": "Wetted strip and segment bearings"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

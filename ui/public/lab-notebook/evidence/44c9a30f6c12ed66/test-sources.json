@@ -1,0 +1,2766 @@
+{
+  "catalogue": {
+    "2020": {
+      "sha256": "f712f5e9acacffda33d0247bad59df8c9a0fb4b47587786b3f97ef089d393c50",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=-121.664%2C38.667%2C-121.625%2C38.688&datetime=2020-01-01T08%3A00%3A00Z%2F2020-05-31T23%3A59%3A59Z&limit=100"
+    },
+    "2021": {
+      "sha256": "53b1619b15b282d1d476a39d4c155563d016d0ec3292df122ae6d8d9637ff400",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=-121.664%2C38.667%2C-121.625%2C38.688&datetime=2021-01-01T08%3A00%3A00Z%2F2021-05-31T23%3A59%3A59Z&limit=100"
+    },
+    "2022": {
+      "sha256": "4de8bd113df6125d354f2e3647e09beaf3d3de1c420aa87b80055ababe647f31",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=-121.664%2C38.667%2C-121.625%2C38.688&datetime=2022-01-01T08%3A00%3A00Z%2F2022-05-31T23%3A59%3A59Z&limit=100"
+    }
+  },
+  "period": "test",
+  "records": {
+    "2020-01-14": {
+      "clear": 3596,
+      "clock": {
+        "seasonal": {
+          "discharge": 1.5574265625600001,
+          "flow": {
+            "after_s": 848.525732,
+            "before_s": -51.474268,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.5574265625600001
+          },
+          "height": {
+            "after_s": 848.525732,
+            "before_s": -51.474268,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.6907759999999996
+          },
+          "stage": 2.6907759999999996,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 1.5574265625600001,
+          "flow": {
+            "after_s": 848.525732,
+            "before_s": -51.474268,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.5574265625600001
+          },
+          "height": {
+            "after_s": 848.525732,
+            "before_s": -51.474268,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.6907759999999996
+          },
+          "stage": 2.6907759999999996,
+          "supported": true
+        }
+      },
+      "item": "LC08_L2SP_044033_20200114_02_T1",
+      "optical": {
+        "sha256": "2df4e14f750c8da7949b7e2bca577e2ace9664d0206855749092f1a8a0c4cdef",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200114_20200824_02_T1/LC08_L2SP_044033_20200114_20200824_02_T1_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "aa32bf9ef7291ab8ed6eef6f3d8f8840a235da909a30aaa91ef96683e288bbec",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-01-14&End=2020-01-15"
+      },
+      "utc": "2020-01-14T18:45:51.474268+00:00"
+    },
+    "2020-01-30": {
+      "clear": 0,
+      "clock": {
+        "seasonal": {
+          "discharge": 2.7452685083172623,
+          "flow": {
+            "after_s": 853.418189,
+            "before_s": -46.581811,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.7452685083172623
+          },
+          "height": {
+            "after_s": 853.418189,
+            "before_s": -46.581811,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.879594242933414
+          },
+          "stage": 2.879594242933414,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 2.7452685083172623,
+          "flow": {
+            "after_s": 853.418189,
+            "before_s": -46.581811,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.7452685083172623
+          },
+          "height": {
+            "after_s": 853.418189,
+            "before_s": -46.581811,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.879594242933414
+          },
+          "stage": 2.879594242933414,
+          "supported": true
+        }
+      },
+      "item": "LC08_L2SP_044033_20200130_02_T1",
+      "optical": {
+        "sha256": "8021527bb2e9e35512e95ea30b0ac45a4e622a40804e2ad0704a3865568ff7f8",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200130_20200823_02_T1/LC08_L2SP_044033_20200130_20200823_02_T1_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "a37a01a692a673212d6d6f42456b8f4890973f069ee53c84d84ffde7461a3369",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-01-30&End=2020-01-31"
+      },
+      "utc": "2020-01-30T18:45:46.581811+00:00"
+    },
+    "2020-02-15": {
+      "clear": 0,
+      "clock": {
+        "seasonal": {
+          "discharge": 2.0104961080320005,
+          "flow": {
+            "after_s": 857.259886,
+            "before_s": -42.740114,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.0104961080320005
+          },
+          "height": {
+            "after_s": 857.259886,
+            "before_s": -42.740114,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.770024000000001
+          },
+          "stage": 2.770024000000001,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 2.0104961080320005,
+          "flow": {
+            "after_s": 857.259886,
+            "before_s": -42.740114,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.0104961080320005
+          },
+          "height": {
+            "after_s": 857.259886,
+            "before_s": -42.740114,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.770024000000001
+          },
+          "stage": 2.770024000000001,
+          "supported": true
+        }
+      },
+      "item": "LC08_L2SP_044033_20200215_02_T1",
+      "optical": {
+        "sha256": "40cb7f938361bdff80381f1df5f889ad0346d68ada0bed54307970a725849434",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200215_20200823_02_T1/LC08_L2SP_044033_20200215_20200823_02_T1_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "ac9641b00b31707212c9ac2c826144cbc28e824c2f55828fe7d620940259ab64",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-02-15&End=2020-02-16"
+      },
+      "utc": "2020-02-15T18:45:42.740114+00:00"
+    },
+    "2020-03-02": {
+      "clear": 6599,
+      "clock": {
+        "seasonal": {
+          "discharge": 1.1043570170880002,
+          "flow": {
+            "after_s": 862.080227,
+            "before_s": -37.919773,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.1043570170880002
+          },
+          "height": {
+            "after_s": 862.080227,
+            "before_s": -37.919773,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5962880000000013
+          },
+          "stage": 2.5962880000000013,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 1.1043570170880002,
+          "flow": {
+            "after_s": 862.080227,
+            "before_s": -37.919773,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.1043570170880002
+          },
+          "height": {
+            "after_s": 862.080227,
+            "before_s": -37.919773,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5962880000000013
+          },
+          "stage": 2.5962880000000013,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6546,
+          234
+        ],
+        "qa": [
+          6599,
+          264
+        ],
+        "spectral": [
+          6599,
+          256
+        ]
+      },
+      "item": "LC08_L2SP_044033_20200302_02_T1",
+      "optical": {
+        "sha256": "8861c32fa73824d4b3077cb987e753220defe51644868ca24d549375a825af80",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200302_20200822_02_T1/LC08_L2SP_044033_20200302_20200822_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "b2934a9ba55ab7537cac97426afdd7df70c861de5051d25be9838f820d8c48dc",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-03-02&End=2020-03-03"
+      },
+      "sources": {
+        "green": {
+          "sha256": "60028e13a1d093f7c4e5bbc3a9129016759b658ad1b27e629bb214b468d89af3",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200302_20200822_02_T1/LC08_L2SP_044033_20200302_20200822_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "8861c32fa73824d4b3077cb987e753220defe51644868ca24d549375a825af80",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200302_20200822_02_T1/LC08_L2SP_044033_20200302_20200822_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "a49c2f8424e0fcc78ed9e865183bc6b68bba8ed6d81c395145dd1d86e8394302",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200302_20200822_02_T1/LC08_L2SP_044033_20200302_20200822_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "bf42834df4ccbff309bbba6fa8a639799af67a2bb1490a47625245f5fd153983",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200302_20200822_02_T1/LC08_L2SP_044033_20200302_20200822_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2020-03-02T18:45:37.919773+00:00"
+    },
+    "2020-03-18": {
+      "clear": 0,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.5097032386560001,
+          "flow": {
+            "after_s": 869.41996,
+            "before_s": -30.58004,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5097032386560001
+          },
+          "height": {
+            "after_s": 869.41996,
+            "before_s": -30.58004,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4226555644021337
+          },
+          "stage": 2.4226555644021337,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.5097032386560001,
+          "flow": {
+            "after_s": 869.41996,
+            "before_s": -30.58004,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5097032386560001
+          },
+          "height": {
+            "after_s": 869.41996,
+            "before_s": -30.58004,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4256
+          },
+          "stage": 2.4256,
+          "supported": true
+        }
+      },
+      "item": "LC08_L2SP_044033_20200318_02_T2",
+      "optical": {
+        "sha256": "50838afbc99d437de72771a61f510ee7822166314bdeef105e62a2f8727a2719",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200318_20200822_02_T2/LC08_L2SP_044033_20200318_20200822_02_T2_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "3d38416bf91eba45e1d593fb81ce3756dad8d202b51c0a50de293cd8c3d28e7e",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-03-18&End=2020-03-19"
+      },
+      "utc": "2020-03-18T18:45:30.580040+00:00"
+    },
+    "2020-04-03": {
+      "clear": 6599,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.9904254273053903,
+          "flow": {
+            "after_s": 878.88949,
+            "before_s": -21.11051,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.9904254273053903
+          },
+          "height": {
+            "after_s": 878.88949,
+            "before_s": -21.11051,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.370664505739467
+          },
+          "stage": 2.370664505739467,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 1.0187422738973901,
+          "flow": {
+            "after_s": 878.88949,
+            "before_s": -21.11051,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.0187422738973901
+          },
+          "height": {
+            "after_s": 878.88949,
+            "before_s": -21.11051,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.376689011478933
+          },
+          "stage": 2.376689011478933,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6549,
+          229
+        ],
+        "qa": [
+          6599,
+          236
+        ],
+        "spectral": [
+          6599,
+          269
+        ]
+      },
+      "item": "LC08_L2SP_044033_20200403_02_T1",
+      "optical": {
+        "sha256": "c3ecd636946e7143f8c5fc4c962c221d6d02b6434d38c3c653d64f58aa7b66f0",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200403_20200822_02_T1/LC08_L2SP_044033_20200403_20200822_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "4504fc2ca65f3efe561c60a559ebd051dfbac865ad655e3e1655822466bbeefc",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-04-03&End=2020-04-04"
+      },
+      "sources": {
+        "green": {
+          "sha256": "3dca2aee1933e8929fe9d8e04b4320162735380aaea7cfb63d13f7a51f0f1642",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200403_20200822_02_T1/LC08_L2SP_044033_20200403_20200822_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "c3ecd636946e7143f8c5fc4c962c221d6d02b6434d38c3c653d64f58aa7b66f0",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200403_20200822_02_T1/LC08_L2SP_044033_20200403_20200822_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "5050aa29100a1f3ba39c1380393ccc2b3000a95dd45b8a51869ae5c1b137d02d",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200403_20200822_02_T1/LC08_L2SP_044033_20200403_20200822_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "3cce4a43e2e613f9c32b9ea9a3473a5aa7d2ced876c6f10ae4658ff7de1d4bb9",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200403_20200822_02_T1/LC08_L2SP_044033_20200403_20200822_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2020-04-03T18:45:21.110510+00:00"
+    },
+    "2020-04-19": {
+      "clear": 6311,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.9906236597675155,
+          "flow": {
+            "after_s": 885.189952,
+            "before_s": -14.810048,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.9906236597675155
+          },
+          "height": {
+            "after_s": 885.189952,
+            "before_s": -14.810048,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.3706858433041065
+          },
+          "stage": 2.3706858433041065,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.9915556016724846,
+          "flow": {
+            "after_s": 885.189952,
+            "before_s": -14.810048,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.9915556016724846
+          },
+          "height": {
+            "after_s": 885.189952,
+            "before_s": -14.810048,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.373834156695894
+          },
+          "stage": 2.373834156695894,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6122,
+          72
+        ],
+        "qa": [
+          6311,
+          91
+        ],
+        "spectral": [
+          6311,
+          133
+        ]
+      },
+      "item": "LC08_L2SP_044033_20200419_02_T1",
+      "optical": {
+        "sha256": "be3a0eff676b5cf663ab88ac581371049e69d97b92ee45b5ac5318ed4a07d155",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200419_20200822_02_T1/LC08_L2SP_044033_20200419_20200822_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "6d6a1b9696c0b6ef04df048c95c7339e34a95f3f2d519c275c72d59d1e0e5a06",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-04-19&End=2020-04-20"
+      },
+      "sources": {
+        "green": {
+          "sha256": "7c440437f4b5e1f277ed9e4ff3fe1a9ee5b7e5633be76a79b23f49f24d16543c",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200419_20200822_02_T1/LC08_L2SP_044033_20200419_20200822_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "be3a0eff676b5cf663ab88ac581371049e69d97b92ee45b5ac5318ed4a07d155",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200419_20200822_02_T1/LC08_L2SP_044033_20200419_20200822_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "ae98eb690d5e6cd113e612ee681f05a392ae1f30eb30d5a61b0a53f5e1e054ec",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200419_20200822_02_T1/LC08_L2SP_044033_20200419_20200822_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "a4c63c74c143b889eca48c9572911c5683c5b284285bba780ace8e93f2d031c4",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200419_20200822_02_T1/LC08_L2SP_044033_20200419_20200822_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2020-04-19T18:45:14.810048+00:00"
+    },
+    "2020-05-05": {
+      "clear": 6600,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.7645548579840001,
+          "flow": {
+            "after_s": 894.051909,
+            "before_s": -5.948091,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.7645548579840001
+          },
+          "height": {
+            "after_s": 894.051909,
+            "before_s": -5.948091,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.361592
+          },
+          "stage": 2.361592,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.7645548579840001,
+          "flow": {
+            "after_s": 894.051909,
+            "before_s": -5.948091,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.7645548579840001
+          },
+          "height": {
+            "after_s": 894.051909,
+            "before_s": -5.948091,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.361592
+          },
+          "stage": 2.361592,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6541,
+          702
+        ],
+        "qa": [
+          6600,
+          704
+        ],
+        "spectral": [
+          6600,
+          759
+        ]
+      },
+      "item": "LC08_L2SP_044033_20200505_02_T1",
+      "optical": {
+        "sha256": "489fe88c42037054dc82ae57868f79ea67b888898c29d524d8b5e924e21b2e3f",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200505_20200820_02_T1/LC08_L2SP_044033_20200505_20200820_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "07dfa092fbdbe449c9a9f119f2e4de495fea512571018a8ec3084584f4413ea4",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-05-05&End=2020-05-06"
+      },
+      "sources": {
+        "green": {
+          "sha256": "337779a6751919098473e092a080ab30b26cee1e5a9aa60f4de1cfe58e9951b3",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200505_20200820_02_T1/LC08_L2SP_044033_20200505_20200820_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "489fe88c42037054dc82ae57868f79ea67b888898c29d524d8b5e924e21b2e3f",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200505_20200820_02_T1/LC08_L2SP_044033_20200505_20200820_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "6c7781a938e311bfd4340552bb84306909c751448a89244ceb4070d5ed8c9d3a",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200505_20200820_02_T1/LC08_L2SP_044033_20200505_20200820_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "87778a395a70e92e5401eda6de66f28a44db6d16b902009f1a2e76f02def67ed",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200505_20200820_02_T1/LC08_L2SP_044033_20200505_20200820_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2020-05-05T18:45:05.948091+00:00"
+    },
+    "2020-05-21": {
+      "clear": 6599,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.8778222443520002,
+          "flow": {
+            "after_s": 892.723215,
+            "before_s": -7.276785,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.8778222443520002
+          },
+          "height": {
+            "after_s": 892.723215,
+            "before_s": -7.276785,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.3920720000000006
+          },
+          "stage": 2.3920720000000006,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.9059101402723023,
+          "flow": {
+            "after_s": 892.723215,
+            "before_s": -7.276785,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.9059101402723023
+          },
+          "height": {
+            "after_s": 892.723215,
+            "before_s": -7.276785,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.3950953559547994
+          },
+          "stage": 2.3950953559547994,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6414,
+          619
+        ],
+        "qa": [
+          6599,
+          625
+        ],
+        "spectral": [
+          6599,
+          795
+        ]
+      },
+      "item": "LC08_L2SP_044033_20200521_02_T1",
+      "optical": {
+        "sha256": "595e0c711ac772d659e371885d7f83da07caacb551afef306bc69e1042378f39",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200521_20200820_02_T1/LC08_L2SP_044033_20200521_20200820_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "176208b833627ff0cbc498ec2ed573ae83af19cde509e22addad45d51a174e14",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2020-05-21&End=2020-05-22"
+      },
+      "sources": {
+        "green": {
+          "sha256": "8b443ddad7bf1f0cd05eda0feb6ef8921eb9b8e31cdcec5e68b5251b4330101d",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200521_20200820_02_T1/LC08_L2SP_044033_20200521_20200820_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "595e0c711ac772d659e371885d7f83da07caacb551afef306bc69e1042378f39",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200521_20200820_02_T1/LC08_L2SP_044033_20200521_20200820_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "55c40cde91ba3bbd24873750dc02fec28fa1bc9e53cbe33138531270761d65e8",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200521_20200820_02_T1/LC08_L2SP_044033_20200521_20200820_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "636b8b66072e6338909476de7f5db9777441f3c953bfc1a4f9d09fecefc7d61c",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/044/033/LC08_L2SP_044033_20200521_20200820_02_T1/LC08_L2SP_044033_20200521_20200820_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2020-05-21T18:45:07.276785+00:00"
+    },
+    "2021-01-16": {
+      "clear": 193,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.8778222443520002,
+          "flow": {
+            "after_s": 849.532915,
+            "before_s": -50.467085,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.8778222443520002
+          },
+          "height": {
+            "after_s": 849.532915,
+            "before_s": -50.467085,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.428648
+          },
+          "stage": 2.428648,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.8778222443520002,
+          "flow": {
+            "after_s": 849.532915,
+            "before_s": -50.467085,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.8778222443520002
+          },
+          "height": {
+            "after_s": 849.532915,
+            "before_s": -50.467085,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.428648
+          },
+          "stage": 2.428648,
+          "supported": true
+        }
+      },
+      "item": "LC08_L2SP_044033_20210116_02_T1",
+      "optical": {
+        "sha256": "23235aa7b1fd5eab333308ca746a1822d7960becf4fcbf85e138a02d54a68d52",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210116_20210306_02_T1/LC08_L2SP_044033_20210116_20210306_02_T1_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "7a94e0473246fbc52e294240c5fb6629798217de4d869db7abad80ebc6eb8157",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-01-16&End=2021-01-17"
+      },
+      "utc": "2021-01-16T18:45:50.467085+00:00"
+    },
+    "2021-02-01": {
+      "clear": 0,
+      "clock": {
+        "seasonal": {
+          "discharge": 5.265405526542524,
+          "flow": {
+            "after_s": 851.437191,
+            "before_s": -48.562809,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 5.265405526542524
+          },
+          "height": {
+            "after_s": 851.437191,
+            "before_s": -48.562809,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 3.0411315339535197
+          },
+          "stage": 3.0411315339535197,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 5.265405526542524,
+          "flow": {
+            "after_s": 851.437191,
+            "before_s": -48.562809,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 5.265405526542524
+          },
+          "height": {
+            "after_s": 851.437191,
+            "before_s": -48.562809,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 3.0411315339535197
+          },
+          "stage": 3.0411315339535197,
+          "supported": true
+        }
+      },
+      "item": "LC08_L2SP_044033_20210201_02_T1",
+      "optical": {
+        "sha256": "4bd706796ab1db663712787afed356267e93b585adaf83f130bb2824c4942017",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210201_20210302_02_T1/LC08_L2SP_044033_20210201_20210302_02_T1_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "a19f279060342977711dddcea79060a816fef89b95d38ffd81fe9d65c6fd5546",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-02-01&End=2021-02-02"
+      },
+      "utc": "2021-02-01T18:45:48.562809+00:00"
+    },
+    "2021-02-17": {
+      "clear": 6600,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.6243767167306445,
+          "flow": {
+            "after_s": 855.309906,
+            "before_s": -44.690094,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.6243767167306445
+          },
+          "height": {
+            "after_s": 855.309906,
+            "before_s": -44.690094,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5476713504516804
+          },
+          "stage": 2.5476713504516804,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.6243767167306445,
+          "flow": {
+            "after_s": 855.309906,
+            "before_s": -44.690094,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.6243767167306445
+          },
+          "height": {
+            "after_s": 855.309906,
+            "before_s": -44.690094,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5476713504516804
+          },
+          "stage": 2.5476713504516804,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6563,
+          239
+        ],
+        "qa": [
+          6600,
+          271
+        ],
+        "spectral": [
+          6600,
+          244
+        ]
+      },
+      "item": "LC08_L2SP_044033_20210217_02_T1",
+      "optical": {
+        "sha256": "3ef7b9ff719aad6ea2fd5df367c922224e7c9690826a0a437fe5d7192c071c42",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210217_20210302_02_T1/LC08_L2SP_044033_20210217_20210302_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "1f9bdc1f9b4a21ea847a95ce8a0d92a181c9b7888cdc81992b84d6b132ab1e50",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-02-17&End=2021-02-18"
+      },
+      "sources": {
+        "green": {
+          "sha256": "ce9e5e578bd181132e85e087ab2e76a7b47f86cb7a69f011231f71c00a09995e",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210217_20210302_02_T1/LC08_L2SP_044033_20210217_20210302_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "3ef7b9ff719aad6ea2fd5df367c922224e7c9690826a0a437fe5d7192c071c42",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210217_20210302_02_T1/LC08_L2SP_044033_20210217_20210302_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "8faa12b20b8061ed3b15d0376ef170950d1972182f2ebb17e2cb4225f4e541b9",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210217_20210302_02_T1/LC08_L2SP_044033_20210217_20210302_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "fa2b6a680a02633709623664595806ed0887d960e4da0cfe330b32a7a7925ea9",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210217_20210302_02_T1/LC08_L2SP_044033_20210217_20210302_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2021-02-17T18:45:44.690094+00:00"
+    },
+    "2021-03-05": {
+      "clear": 6600,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.28316846592000006,
+          "flow": {
+            "after_s": 862.380515,
+            "before_s": -37.619485,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.28316846592000006
+          },
+          "height": {
+            "after_s": 862.380515,
+            "before_s": -37.619485,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.401216
+          },
+          "stage": 2.401216,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.28316846592000006,
+          "flow": {
+            "after_s": 862.380515,
+            "before_s": -37.619485,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.28316846592000006
+          },
+          "height": {
+            "after_s": 862.380515,
+            "before_s": -37.619485,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.401216
+          },
+          "stage": 2.401216,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6585,
+          221
+        ],
+        "qa": [
+          6600,
+          231
+        ],
+        "spectral": [
+          6600,
+          226
+        ]
+      },
+      "item": "LC08_L2SP_044033_20210305_02_T1",
+      "optical": {
+        "sha256": "b359e25eba0bbc7a92a6779a1d1181855d1712f8ec065e536092125fe0eb5fa6",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210305_20210312_02_T1/LC08_L2SP_044033_20210305_20210312_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "fb999932bf9d170f9b914add8cafa77727be3610546ba0d6a9b263df787ca02f",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-03-05&End=2021-03-06"
+      },
+      "sources": {
+        "green": {
+          "sha256": "deb3c1174b2160984b75ce03071a6c25c838a8ee082e3cdb73924abcc80db4b3",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210305_20210312_02_T1/LC08_L2SP_044033_20210305_20210312_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "b359e25eba0bbc7a92a6779a1d1181855d1712f8ec065e536092125fe0eb5fa6",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210305_20210312_02_T1/LC08_L2SP_044033_20210305_20210312_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "8faa12b20b8061ed3b15d0376ef170950d1972182f2ebb17e2cb4225f4e541b9",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210305_20210312_02_T1/LC08_L2SP_044033_20210305_20210312_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "fb1c54fb7897e888345cd59ad1e494127600e4997e7a09c549c411a0787268c6",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210305_20210312_02_T1/LC08_L2SP_044033_20210305_20210312_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2021-03-05T18:45:37.619485+00:00"
+    },
+    "2021-03-21": {
+      "clear": 6600,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.5663369318400001,
+          "flow": {
+            "after_s": 870.342683,
+            "before_s": -29.657317,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5663369318400001
+          },
+          "height": {
+            "after_s": 870.342683,
+            "before_s": -29.657317,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5201884394469065
+          },
+          "stage": 2.5201884394469065,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.5663369318400001,
+          "flow": {
+            "after_s": 870.342683,
+            "before_s": -29.657317,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5663369318400001
+          },
+          "height": {
+            "after_s": 870.342683,
+            "before_s": -29.657317,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.523035560553093
+          },
+          "stage": 2.523035560553093,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6589,
+          219
+        ],
+        "qa": [
+          6600,
+          223
+        ],
+        "spectral": [
+          6600,
+          226
+        ]
+      },
+      "item": "LC08_L2SP_044033_20210321_02_T1",
+      "optical": {
+        "sha256": "4e38d008b62dd875df2c42df7b4f06a393acf61ad6278fea9aba310f2adb45aa",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210321_20210401_02_T1/LC08_L2SP_044033_20210321_20210401_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "4eee989ed039d5bf4d2dbf11f6a496c6dd2725a94cc06ed7fe2c434446d61f07",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-03-21&End=2021-03-22"
+      },
+      "sources": {
+        "green": {
+          "sha256": "dc88df3cc96d59fdca9f732cb750a16afba49d4ec5b8e075187c998fa167ac78",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210321_20210401_02_T1/LC08_L2SP_044033_20210321_20210401_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "4e38d008b62dd875df2c42df7b4f06a393acf61ad6278fea9aba310f2adb45aa",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210321_20210401_02_T1/LC08_L2SP_044033_20210321_20210401_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "65dde78db3c3809220d847adcb943ce396d8264b023be90d368e1e262528d67b",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210321_20210401_02_T1/LC08_L2SP_044033_20210321_20210401_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "4f73d9f00e39f8a98e110aab77e2b4284fa26bc1cfd9412e76bde1fa5de8ba0d",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210321_20210401_02_T1/LC08_L2SP_044033_20210321_20210401_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2021-03-21T18:45:29.657317+00:00"
+    },
+    "2021-04-06": {
+      "clear": 6597,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.31148531251200007,
+          "flow": {
+            "after_s": 874.393864,
+            "before_s": -25.606136,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.31148531251200007
+          },
+          "height": {
+            "after_s": 874.393864,
+            "before_s": -25.606136,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4195040000000008
+          },
+          "stage": 2.4195040000000008,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.31148531251200007,
+          "flow": {
+            "after_s": 874.393864,
+            "before_s": -25.606136,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.31148531251200007
+          },
+          "height": {
+            "after_s": 874.393864,
+            "before_s": -25.606136,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4195040000000008
+          },
+          "stage": 2.4195040000000008,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6560,
+          197
+        ],
+        "qa": [
+          6597,
+          210
+        ],
+        "spectral": [
+          6597,
+          223
+        ]
+      },
+      "item": "LC08_L2SP_044033_20210406_02_T1",
+      "optical": {
+        "sha256": "99994a189577c8eaa9c1e652be0eec9bc1b111813c0822e7c131fcc50b715a79",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210406_20210415_02_T1/LC08_L2SP_044033_20210406_20210415_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "3c24fef449d3f64e2037b77c8c6bb7920e1cff3bc637586ff62d4ee6252ce1d2",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-04-06&End=2021-04-07"
+      },
+      "sources": {
+        "green": {
+          "sha256": "5e3741aafea0418f5f6700e7aafddc17746cad3946ae6c6bedb6a4eaafe8a786",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210406_20210415_02_T1/LC08_L2SP_044033_20210406_20210415_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "99994a189577c8eaa9c1e652be0eec9bc1b111813c0822e7c131fcc50b715a79",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210406_20210415_02_T1/LC08_L2SP_044033_20210406_20210415_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "387bf69212ac9b2de8a48b3bdf429fe7a8d2b43f181b9167300776de31a9ab63",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210406_20210415_02_T1/LC08_L2SP_044033_20210406_20210415_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "b723ecf3dba90c61f053b9128bd0ebe4052eb0914b287f1dc3321d4c06558a52",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210406_20210415_02_T1/LC08_L2SP_044033_20210406_20210415_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2021-04-06T18:45:25.606136+00:00"
+    },
+    "2021-04-22": {
+      "clear": 6599,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.566920464932049,
+          "flow": {
+            "after_s": 881.453451,
+            "before_s": -18.546549,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.566920464932049
+          },
+          "height": {
+            "after_s": 881.453451,
+            "before_s": -18.546549,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5292948109792794
+          },
+          "stage": 2.5292948109792794,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.5946537784320001,
+          "flow": {
+            "after_s": 881.453451,
+            "before_s": -18.546549,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5946537784320001
+          },
+          "height": {
+            "after_s": 881.453451,
+            "before_s": -18.546549,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.532279999999999
+          },
+          "stage": 2.532279999999999,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6552,
+          205
+        ],
+        "qa": [
+          6599,
+          212
+        ],
+        "spectral": [
+          6599,
+          243
+        ]
+      },
+      "item": "LC08_L2SP_044033_20210422_02_T1",
+      "optical": {
+        "sha256": "2e0229997c0ffbae9f2479e4292031bb0af15fb9926c34188010d3ca49df6a2f",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210422_20210430_02_T1/LC08_L2SP_044033_20210422_20210430_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "dc89d7908b62a3cfb48a8ccca569bc5d4718c2ba068cf3a546be2904766ccf60",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-04-22&End=2021-04-23"
+      },
+      "sources": {
+        "green": {
+          "sha256": "efcbbfb547c3145d7c2949c337dd363911b3194b092fb6e95e17254b29cfb410",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210422_20210430_02_T1/LC08_L2SP_044033_20210422_20210430_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "2e0229997c0ffbae9f2479e4292031bb0af15fb9926c34188010d3ca49df6a2f",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210422_20210430_02_T1/LC08_L2SP_044033_20210422_20210430_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "11f1b6dafdde7cb28fe3bf64d7ef5ad0c44ea1976715ac56981b87ea45b62769",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210422_20210430_02_T1/LC08_L2SP_044033_20210422_20210430_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "b91ab59faa6d4b5ceb6c7c7107e29c37453af04f7e96542424bd4cb622a59a2e",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210422_20210430_02_T1/LC08_L2SP_044033_20210422_20210430_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2021-04-22T18:45:18.546549+00:00"
+    },
+    "2021-05-08": {
+      "clear": 6598,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.3111294580988999,
+          "flow": {
+            "after_s": 888.689808,
+            "before_s": -11.310192,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.3111294580988999
+          },
+          "height": {
+            "after_s": 888.689808,
+            "before_s": -11.310192,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4133696961497604
+          },
+          "stage": 2.4133696961497604,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.3111294580988999,
+          "flow": {
+            "after_s": 888.689808,
+            "before_s": -11.310192,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.3111294580988999
+          },
+          "height": {
+            "after_s": 888.689808,
+            "before_s": -11.310192,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4133696961497604
+          },
+          "stage": 2.4133696961497604,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6474,
+          567
+        ],
+        "qa": [
+          6598,
+          581
+        ],
+        "spectral": [
+          6598,
+          679
+        ]
+      },
+      "item": "LC08_L2SP_044033_20210508_02_T1",
+      "optical": {
+        "sha256": "03784863b71131e1d2c0d71d845ac681d7d28fd4f66e3a209847c60fe56537c5",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210508_20210518_02_T1/LC08_L2SP_044033_20210508_20210518_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "36d4735d392e3678263e063366cf7211d56f74167f690d73fd2349861d9c3ec8",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-05-08&End=2021-05-09"
+      },
+      "sources": {
+        "green": {
+          "sha256": "1d0942fea858c06cba1b5bf0eb96324f729f198b4768bfb66f02132d8f18da6b",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210508_20210518_02_T1/LC08_L2SP_044033_20210508_20210518_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "03784863b71131e1d2c0d71d845ac681d7d28fd4f66e3a209847c60fe56537c5",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210508_20210518_02_T1/LC08_L2SP_044033_20210508_20210518_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "4c8dcd115faf55ec3793506bd60c0e2a0b862731142480c3f6b0a42ed496a404",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210508_20210518_02_T1/LC08_L2SP_044033_20210508_20210518_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "a5ab8f1bf2de617d3c0c23e404a410a1f9a1604c0b9bc14e05d17f5cba205b8a",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210508_20210518_02_T1/LC08_L2SP_044033_20210508_20210518_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2021-05-08T18:45:11.310192+00:00"
+    },
+    "2021-05-24": {
+      "clear": 6600,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.28316846592000006,
+          "flow": {
+            "after_s": 878.257794,
+            "before_s": -21.742206,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.28316846592000006
+          },
+          "height": {
+            "after_s": 878.257794,
+            "before_s": -21.742206,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.41036
+          },
+          "stage": 2.41036,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.28316846592000006,
+          "flow": {
+            "after_s": 878.257794,
+            "before_s": -21.742206,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.28316846592000006
+          },
+          "height": {
+            "after_s": 878.257794,
+            "before_s": -21.742206,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.41036
+          },
+          "stage": 2.41036,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6140,
+          281
+        ],
+        "qa": [
+          6600,
+          286
+        ],
+        "spectral": [
+          6600,
+          736
+        ]
+      },
+      "item": "LC08_L2SP_044033_20210524_02_T1",
+      "optical": {
+        "sha256": "6e93bf6dd91bd0898b8939c21a091d5e9fdad308800bc718da07f27d711756e0",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210524_20210529_02_T1/LC08_L2SP_044033_20210524_20210529_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "37335d8913254722f08ffa7de91f61719d18d8dc0e4e2f2ae05296dac2bb9656",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2021-05-24&End=2021-05-25"
+      },
+      "sources": {
+        "green": {
+          "sha256": "8d14ed46f747165d3832b9eb87c8b5f605650122050b456f2a96d6ca2bbf1e20",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210524_20210529_02_T1/LC08_L2SP_044033_20210524_20210529_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "6e93bf6dd91bd0898b8939c21a091d5e9fdad308800bc718da07f27d711756e0",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210524_20210529_02_T1/LC08_L2SP_044033_20210524_20210529_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "a2eb7530b9c214e325312d0a89a90b90a33542a5997f5021bf10ed56154744cc",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210524_20210529_02_T1/LC08_L2SP_044033_20210524_20210529_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "71309ea2d9502f091cc380132c9433d90e8ba36f33fba219cfe5750ec8cd8870",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2021/044/033/LC08_L2SP_044033_20210524_20210529_02_T1/LC08_L2SP_044033_20210524_20210529_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2021-05-24T18:45:21.742206+00:00"
+    },
+    "2022-01-03": {
+      "clear": 0,
+      "clock": {
+        "seasonal": {
+          "discharge": 9.51095849948186,
+          "flow": {
+            "after_s": 844.348325,
+            "before_s": -55.651675,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 9.51095849948186
+          },
+          "height": {
+            "after_s": 844.348325,
+            "before_s": -55.651675,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 3.492211526327334
+          },
+          "stage": 3.492211526327334,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 9.51095849948186,
+          "flow": {
+            "after_s": 844.348325,
+            "before_s": -55.651675,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 9.51095849948186
+          },
+          "height": {
+            "after_s": 844.348325,
+            "before_s": -55.651675,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 3.492211526327334
+          },
+          "stage": 3.492211526327334,
+          "supported": true
+        }
+      },
+      "item": "LC08_L2SP_044033_20220103_02_T1",
+      "optical": {
+        "sha256": "f49226756ce3adf7735e0cfabac39bb932e54a8bd683a11bb6547dbe5f160faf",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220103_20220113_02_T1/LC08_L2SP_044033_20220103_20220113_02_T1_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "b6e6519b964405dee4bf337331a284dc73eaf3a8e280ed7c6849ef0b4270322b",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-01-03&End=2022-01-04"
+      },
+      "utc": "2022-01-03T18:45:55.651675+00:00"
+    },
+    "2022-01-11": {
+      "clear": 6597,
+      "clock": {
+        "seasonal": {
+          "discharge": 1.6423771023360003,
+          "flow": {
+            "after_s": 844.71908,
+            "before_s": -55.28092,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.6423771023360003
+          },
+          "height": {
+            "after_s": 844.71908,
+            "before_s": -55.28092,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.7700240000000003
+          },
+          "stage": 2.7700240000000003,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 1.6423771023360003,
+          "flow": {
+            "after_s": 844.71908,
+            "before_s": -55.28092,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.6423771023360003
+          },
+          "height": {
+            "after_s": 844.71908,
+            "before_s": -55.28092,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.7700240000000003
+          },
+          "stage": 2.7700240000000003,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6244,
+          638
+        ],
+        "qa": [
+          6597,
+          677
+        ],
+        "spectral": [
+          6597,
+          941
+        ]
+      },
+      "item": "LC09_L2SP_044033_20220111_02_T1",
+      "optical": {
+        "sha256": "7f827c7104cf976512873e325d7137dd7ccd425ca5517e3f3db164d2e8fff582",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220111_20220122_02_T1/LC09_L2SP_044033_20220111_20220122_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "c7a61fda6634ea580f93ff7427eb5fc3351f167a11f541691dd3eb6f2b0e68ef",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-01-11&End=2022-01-12"
+      },
+      "sources": {
+        "green": {
+          "sha256": "033e17e421ef1db6de28bf2cd3495dd01c77e4b2ac72ffcd4790522e19c99feb",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220111_20220122_02_T1/LC09_L2SP_044033_20220111_20220122_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "7f827c7104cf976512873e325d7137dd7ccd425ca5517e3f3db164d2e8fff582",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220111_20220122_02_T1/LC09_L2SP_044033_20220111_20220122_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "a49c2f8424e0fcc78ed9e865183bc6b68bba8ed6d81c395145dd1d86e8394302",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220111_20220122_02_T1/LC09_L2SP_044033_20220111_20220122_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "c61e69afee5a3f413d634c7c97211b09332ddeca6d6c45f396908bca06ff8cb5",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220111_20220122_02_T1/LC09_L2SP_044033_20220111_20220122_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-01-11T18:45:55.280920+00:00"
+    },
+    "2022-01-19": {
+      "clear": 6596,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.5097032386560001,
+          "flow": {
+            "after_s": 847.251309,
+            "before_s": -52.748691,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5097032386560001
+          },
+          "height": {
+            "after_s": 847.251309,
+            "before_s": -52.748691,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.50771735776648
+          },
+          "stage": 2.50771735776648,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.5097032386560001,
+          "flow": {
+            "after_s": 847.251309,
+            "before_s": -52.748691,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5097032386560001
+          },
+          "height": {
+            "after_s": 847.251309,
+            "before_s": -52.748691,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.50771735776648
+          },
+          "stage": 2.50771735776648,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6270,
+          682
+        ],
+        "qa": [
+          6596,
+          717
+        ],
+        "spectral": [
+          6594,
+          957
+        ]
+      },
+      "item": "LC08_L2SP_044033_20220119_02_T1",
+      "optical": {
+        "sha256": "faa3225f1a717adcc203882a2317fb433e1e8d2d8f7ba133edc8a2072dd36c84",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220119_20220127_02_T1/LC08_L2SP_044033_20220119_20220127_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "92c059417680318493cc0d6a5dd9aeb6bc5d48b19844426a05277b48fcdbe3d1",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-01-19&End=2022-01-20"
+      },
+      "sources": {
+        "green": {
+          "sha256": "1cf318346698a512d740f370c2f23e1618cd3dbbf70899e286090fb5b03e5383",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220119_20220127_02_T1/LC08_L2SP_044033_20220119_20220127_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "faa3225f1a717adcc203882a2317fb433e1e8d2d8f7ba133edc8a2072dd36c84",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220119_20220127_02_T1/LC08_L2SP_044033_20220119_20220127_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "678183a65231039817b33b39364b82631af7e6acb4175f7b209d79574cb01781",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220119_20220127_02_T1/LC08_L2SP_044033_20220119_20220127_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "bad55fba2309acd890a1aea84ec3ac15511fa34f9c054bc027538736e0cd0917",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220119_20220127_02_T1/LC08_L2SP_044033_20220119_20220127_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-01-19T18:45:52.748691+00:00"
+    },
+    "2022-01-27": {
+      "clear": 6597,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.39643585228800005,
+          "flow": {
+            "after_s": 842.704519,
+            "before_s": -57.295481,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.39643585228800005
+          },
+          "height": {
+            "after_s": 842.704519,
+            "before_s": -57.295481,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4530320000000003
+          },
+          "stage": 2.4530320000000003,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.39643585228800005,
+          "flow": {
+            "after_s": 842.704519,
+            "before_s": -57.295481,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.39643585228800005
+          },
+          "height": {
+            "after_s": 842.704519,
+            "before_s": -57.295481,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4530320000000003
+          },
+          "stage": 2.4530320000000003,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6303,
+          689
+        ],
+        "qa": [
+          6597,
+          727
+        ],
+        "spectral": [
+          6597,
+          937
+        ]
+      },
+      "item": "LC09_L2SP_044033_20220127_02_T1",
+      "optical": {
+        "sha256": "fdcfa3201a9ae27d1a59cfd9e59e5154d1c0b4abd92570e21f73ca905888ab62",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220127_20220129_02_T1/LC09_L2SP_044033_20220127_20220129_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "1b6c5966c0107ab32c09738df30b66005d20a1f4863db2e383140e2894936df0",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-01-27&End=2022-01-28"
+      },
+      "sources": {
+        "green": {
+          "sha256": "e218b0884b0a00bfce5bc2ccb005cc77680c607c47416344c271147308218580",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220127_20220129_02_T1/LC09_L2SP_044033_20220127_20220129_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "fdcfa3201a9ae27d1a59cfd9e59e5154d1c0b4abd92570e21f73ca905888ab62",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220127_20220129_02_T1/LC09_L2SP_044033_20220127_20220129_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "efcb1724e0ce29c59ec8e9e9fb1ff6e1b2e7f72a8a9d8baae6eb3e44b1905764",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220127_20220129_02_T1/LC09_L2SP_044033_20220127_20220129_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "791b3f46c42051f20d1166402068d6ee56b7a408e1d8673c201c00a5852e83cd",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220127_20220129_02_T1/LC09_L2SP_044033_20220127_20220129_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-01-27T18:45:57.295481+00:00"
+    },
+    "2022-02-04": {
+      "clear": 6596,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.7362380113920001,
+          "flow": {
+            "after_s": 851.189988,
+            "before_s": -48.810012,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.7362380113920001
+          },
+          "height": {
+            "after_s": 851.189988,
+            "before_s": -48.810012,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5808826967593603
+          },
+          "stage": 2.5808826967593603,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.7362380113920001,
+          "flow": {
+            "after_s": 851.189988,
+            "before_s": -48.810012,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.7362380113920001
+          },
+          "height": {
+            "after_s": 851.189988,
+            "before_s": -48.810012,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5808826967593603
+          },
+          "stage": 2.5808826967593603,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6177,
+          532
+        ],
+        "qa": [
+          6596,
+          559
+        ],
+        "spectral": [
+          6596,
+          914
+        ]
+      },
+      "item": "LC08_L2SP_044033_20220204_02_T1",
+      "optical": {
+        "sha256": "734b6fedb9d90890b13ada6aa9031874c7330a1f202b1aea3a4757460c17eca5",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220204_20220212_02_T1/LC08_L2SP_044033_20220204_20220212_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "15ed5ed39734efe53235e7e56205bdde9c3d9dd83c37221ac5f9e41d2d0c4f3e",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-02-04&End=2022-02-05"
+      },
+      "sources": {
+        "green": {
+          "sha256": "2c1d891139c36390ada3af16caf4dcbb6403a0f38ed5b1acf242cab978ef8e71",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220204_20220212_02_T1/LC08_L2SP_044033_20220204_20220212_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "734b6fedb9d90890b13ada6aa9031874c7330a1f202b1aea3a4757460c17eca5",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220204_20220212_02_T1/LC08_L2SP_044033_20220204_20220212_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "4c8dcd115faf55ec3793506bd60c0e2a0b862731142480c3f6b0a42ed496a404",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220204_20220212_02_T1/LC08_L2SP_044033_20220204_20220212_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "1fab80f809608a8ee8ecc35acf75ba4621e2f268b06f50a996851844005c06dc",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220204_20220212_02_T1/LC08_L2SP_044033_20220204_20220212_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-02-04T18:45:48.810012+00:00"
+    },
+    "2022-02-12": {
+      "clear": 6593,
+      "clock": {
+        "seasonal": {
+          "discharge": 1.5291097159680005,
+          "flow": {
+            "after_s": 846.037218,
+            "before_s": -53.962782,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.5291097159680005
+          },
+          "height": {
+            "after_s": 846.037218,
+            "before_s": -53.962782,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.7515532460449608
+          },
+          "stage": 2.7515532460449608,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 1.5291097159680005,
+          "flow": {
+            "after_s": 846.037218,
+            "before_s": -53.962782,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 1.5291097159680005
+          },
+          "height": {
+            "after_s": 846.037218,
+            "before_s": -53.962782,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.7515532460449608
+          },
+          "stage": 2.7515532460449608,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          5988,
+          274
+        ],
+        "qa": [
+          6593,
+          298
+        ],
+        "spectral": [
+          6593,
+          832
+        ]
+      },
+      "item": "LC09_L2SP_044033_20220212_02_T1",
+      "optical": {
+        "sha256": "88c23f666e1dcef7a67f6e14b65aa6b4e49b611b6ef1e423162f71794e92df80",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220212_20220214_02_T1/LC09_L2SP_044033_20220212_20220214_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "36b00b8d4d7089cb945b0663158b25dfef4c64bacfb4746cf6ea87e343cdeb41",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-02-12&End=2022-02-13"
+      },
+      "sources": {
+        "green": {
+          "sha256": "276da72a87c78008aa6eb4965b2846b31469eb617a644425b31d94d9277ebd62",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220212_20220214_02_T1/LC09_L2SP_044033_20220212_20220214_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "88c23f666e1dcef7a67f6e14b65aa6b4e49b611b6ef1e423162f71794e92df80",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220212_20220214_02_T1/LC09_L2SP_044033_20220212_20220214_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "ae98eb690d5e6cd113e612ee681f05a392ae1f30eb30d5a61b0a53f5e1e054ec",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220212_20220214_02_T1/LC09_L2SP_044033_20220212_20220214_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "4043e54dee81de8bc2f4f303c63a4bfab80e7c8b75b9a141dfba01bf76cc674d",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220212_20220214_02_T1/LC09_L2SP_044033_20220212_20220214_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-02-12T18:45:53.962782+00:00"
+    },
+    "2022-02-20": {
+      "clear": 0,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.9344559375360003,
+          "flow": {
+            "after_s": 857.402094,
+            "before_s": -42.597906,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.9344559375360003
+          },
+          "height": {
+            "after_s": 857.402094,
+            "before_s": -42.597906,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.6328640000000005
+          },
+          "stage": 2.6328640000000005,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.9344559375360003,
+          "flow": {
+            "after_s": 857.402094,
+            "before_s": -42.597906,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.9344559375360003
+          },
+          "height": {
+            "after_s": 857.402094,
+            "before_s": -42.597906,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.6328640000000005
+          },
+          "stage": 2.6328640000000005,
+          "supported": true
+        }
+      },
+      "item": "LC08_L2SP_044033_20220220_02_T1",
+      "optical": {
+        "sha256": "468011b474926c87eaff0057009cdc9a7226545385083c7f9d6167d2b5687c7c",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220220_20220301_02_T1/LC08_L2SP_044033_20220220_20220301_02_T1_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "207750dd44fdff7b4b8aa6551e5e94778b0c3dbfcef2b0d5d84c847f2154f336",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-02-20&End=2022-02-21"
+      },
+      "utc": "2022-02-20T18:45:42.597906+00:00"
+    },
+    "2022-02-28": {
+      "clear": 6599,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.14158423296000003,
+          "flow": {
+            "after_s": 857.309813,
+            "before_s": -42.690187,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.14158423296000003
+          },
+          "height": {
+            "after_s": 857.309813,
+            "before_s": -42.690187,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4256
+          },
+          "stage": 2.4256,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.14158423296000003,
+          "flow": {
+            "after_s": 857.309813,
+            "before_s": -42.690187,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.14158423296000003
+          },
+          "height": {
+            "after_s": 857.309813,
+            "before_s": -42.690187,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4256
+          },
+          "stage": 2.4256,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6423,
+          217
+        ],
+        "qa": [
+          6599,
+          239
+        ],
+        "spectral": [
+          6599,
+          372
+        ]
+      },
+      "item": "LC09_L2SP_044033_20220228_02_T1",
+      "optical": {
+        "sha256": "11e544774fda26e1804051403dfed7b225dbc7b0c14cc479eeb355ddad2983af",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220228_20220302_02_T1/LC09_L2SP_044033_20220228_20220302_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "c8c0bc52baa54d97d6d8bc820447759f299f76e60eae59a807007232829fd441",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-02-28&End=2022-03-01"
+      },
+      "sources": {
+        "green": {
+          "sha256": "6927ce12219f641781f8b1c43755fe94d2508769b223deb859eebe2979445d63",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220228_20220302_02_T1/LC09_L2SP_044033_20220228_20220302_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "11e544774fda26e1804051403dfed7b225dbc7b0c14cc479eeb355ddad2983af",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220228_20220302_02_T1/LC09_L2SP_044033_20220228_20220302_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "8faa12b20b8061ed3b15d0376ef170950d1972182f2ebb17e2cb4225f4e541b9",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220228_20220302_02_T1/LC09_L2SP_044033_20220228_20220302_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "bfa40b86a5418fc793d26fef66bfa8666098a7f7865ec992d2470cf44d302de5",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220228_20220302_02_T1/LC09_L2SP_044033_20220228_20220302_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-02-28T18:45:42.690187+00:00"
+    },
+    "2022-03-08": {
+      "clear": 6596,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.254851619328,
+          "flow": {
+            "after_s": 859.878081,
+            "before_s": -40.121919,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.254851619328
+          },
+          "height": {
+            "after_s": 859.878081,
+            "before_s": -40.121919,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.486559999999999
+          },
+          "stage": 2.486559999999999,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.254851619328,
+          "flow": {
+            "after_s": 859.878081,
+            "before_s": -40.121919,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.254851619328
+          },
+          "height": {
+            "after_s": 859.878081,
+            "before_s": -40.121919,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.486559999999999
+          },
+          "stage": 2.486559999999999,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6464,
+          208
+        ],
+        "qa": [
+          6596,
+          225
+        ],
+        "spectral": [
+          6596,
+          303
+        ]
+      },
+      "item": "LC08_L2SP_044033_20220308_02_T1",
+      "optical": {
+        "sha256": "a151a65cb2af9fbec831c7e99396147230098c99248c1dd0be712d816301d9f4",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220308_20220315_02_T1/LC08_L2SP_044033_20220308_20220315_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "db9d831dbdb33596fe4109b864464dc39d893c109063ece4b09059ab917ba141",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-03-08&End=2022-03-09"
+      },
+      "sources": {
+        "green": {
+          "sha256": "420ad0f729a1e594d7c3c01a5e6c3fe26cdf9b39d29513709d0616f8e7c03bbe",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220308_20220315_02_T1/LC08_L2SP_044033_20220308_20220315_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "a151a65cb2af9fbec831c7e99396147230098c99248c1dd0be712d816301d9f4",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220308_20220315_02_T1/LC08_L2SP_044033_20220308_20220315_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "efcb1724e0ce29c59ec8e9e9fb1ff6e1b2e7f72a8a9d8baae6eb3e44b1905764",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220308_20220315_02_T1/LC08_L2SP_044033_20220308_20220315_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "8f816cf275c7c9aa9a838cb4f937064f1a6d1b87f44f1b773e86118f14b2fe74",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220308_20220315_02_T1/LC08_L2SP_044033_20220308_20220315_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-03-08T18:45:40.121919+00:00"
+    },
+    "2022-04-09": {
+      "clear": 6598,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.22560867385500924,
+          "flow": {
+            "after_s": 870.565614,
+            "before_s": -29.434386,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.22560867385500924
+          },
+          "height": {
+            "after_s": 870.565614,
+            "before_s": -29.434386,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4651243155460802
+          },
+          "stage": 2.4651243155460802,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.22560867385500924,
+          "flow": {
+            "after_s": 870.565614,
+            "before_s": -29.434386,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.22560867385500924
+          },
+          "height": {
+            "after_s": 870.565614,
+            "before_s": -29.434386,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4651243155460802
+          },
+          "stage": 2.4651243155460802,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6550,
+          206
+        ],
+        "qa": [
+          6598,
+          211
+        ],
+        "spectral": [
+          6598,
+          240
+        ]
+      },
+      "item": "LC08_L2SP_044033_20220409_02_T1",
+      "optical": {
+        "sha256": "e922c2abd203251d86b9a85fa42074fa4a74d2d71dc82ce9d71667140eba7db4",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220409_20220419_02_T1/LC08_L2SP_044033_20220409_20220419_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "ff382a675a249e44179d21e18ba140e0d077e5b72690858efadb547a58b7d30d",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-04-09&End=2022-04-10"
+      },
+      "sources": {
+        "green": {
+          "sha256": "de3173fcd0dcc4fcfda2da703b3e04e6d36a121a25f388cca1131c4ee45af775",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220409_20220419_02_T1/LC08_L2SP_044033_20220409_20220419_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "e922c2abd203251d86b9a85fa42074fa4a74d2d71dc82ce9d71667140eba7db4",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220409_20220419_02_T1/LC08_L2SP_044033_20220409_20220419_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "3029e577b5d9e4f8686b515bedb5aa028ab5adce0697487dab5ee0ad59ee8dfc",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220409_20220419_02_T1/LC08_L2SP_044033_20220409_20220419_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "b5efa028288af5fc7cb47860602a20deaea10bf4ed565245e006b2b0b324876a",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220409_20220419_02_T1/LC08_L2SP_044033_20220409_20220419_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-04-09T18:45:29.434386+00:00"
+    },
+    "2022-04-17": {
+      "clear": 6600,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.19821792614400002,
+          "flow": {
+            "after_s": 870.338609,
+            "before_s": -29.661391,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.19821792614400002
+          },
+          "height": {
+            "after_s": 870.338609,
+            "before_s": -29.661391,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.45608
+          },
+          "stage": 2.45608,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.19821792614400002,
+          "flow": {
+            "after_s": 870.338609,
+            "before_s": -29.661391,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.19821792614400002
+          },
+          "height": {
+            "after_s": 870.338609,
+            "before_s": -29.661391,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.459027546755813
+          },
+          "stage": 2.459027546755813,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6561,
+          215
+        ],
+        "qa": [
+          6600,
+          218
+        ],
+        "spectral": [
+          6600,
+          251
+        ]
+      },
+      "item": "LC09_L2SP_044033_20220417_02_T1",
+      "optical": {
+        "sha256": "3ff803f97be51f457dd006ab19187f162238463e189fed5c05c7ffe7ea85476b",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220417_20220419_02_T1/LC09_L2SP_044033_20220417_20220419_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "dd5d63f003cdc24537321d45875dfd9b102f0e82f8e8e7e339953faf4830d501",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-04-17&End=2022-04-18"
+      },
+      "sources": {
+        "green": {
+          "sha256": "4c43627186c7fa77fbf65f195b1d12c43bad82ee8624b78bbf5caab5e93e2df0",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220417_20220419_02_T1/LC09_L2SP_044033_20220417_20220419_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "3ff803f97be51f457dd006ab19187f162238463e189fed5c05c7ffe7ea85476b",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220417_20220419_02_T1/LC09_L2SP_044033_20220417_20220419_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "39d1cd1414f2aa768acdee45d87865332da835cf1531734789c102c9fb42e881",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220417_20220419_02_T1/LC09_L2SP_044033_20220417_20220419_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "89f09269f06a8f35322871076701a95a7102ed2529f43b0378d8c38d7b10091e",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220417_20220419_02_T1/LC09_L2SP_044033_20220417_20220419_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-04-17T18:45:29.661391+00:00"
+    },
+    "2022-04-25": {
+      "clear": 6600,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.5946537784320001,
+          "flow": {
+            "after_s": 872.306975,
+            "before_s": -27.693025,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5946537784320001
+          },
+          "height": {
+            "after_s": 872.306975,
+            "before_s": -27.693025,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4896080000000014
+          },
+          "stage": 2.4896080000000014,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.5946537784320001,
+          "flow": {
+            "after_s": 872.306975,
+            "before_s": -27.693025,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5946537784320001
+          },
+          "height": {
+            "after_s": 872.306975,
+            "before_s": -27.693025,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.486653787044667
+          },
+          "stage": 2.486653787044667,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6520,
+          322
+        ],
+        "qa": [
+          6600,
+          328
+        ],
+        "spectral": [
+          6600,
+          399
+        ]
+      },
+      "item": "LC08_L2SP_044033_20220425_02_T1",
+      "optical": {
+        "sha256": "36c939a8abd6eca6f34fca065260ecbce8bf6bb95b39b9e7d7729af08389cfc4",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220425_20220503_02_T1/LC08_L2SP_044033_20220425_20220503_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "10838902d61a13dabb79cf925ca93fe6f853bd2857fc2339dd6b798acadabbf4",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-04-25&End=2022-04-26"
+      },
+      "sources": {
+        "green": {
+          "sha256": "935ff2b5869b91a91d42f428b5b3fde0f71ab2ec8476fca221ff3bb594a222f0",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220425_20220503_02_T1/LC08_L2SP_044033_20220425_20220503_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "36c939a8abd6eca6f34fca065260ecbce8bf6bb95b39b9e7d7729af08389cfc4",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220425_20220503_02_T1/LC08_L2SP_044033_20220425_20220503_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "a49c2f8424e0fcc78ed9e865183bc6b68bba8ed6d81c395145dd1d86e8394302",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220425_20220503_02_T1/LC08_L2SP_044033_20220425_20220503_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "7962bbb30b8bb8818ebac5a428faeafc22c0e6c457b825f2abd23f2a0521b143",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220425_20220503_02_T1/LC08_L2SP_044033_20220425_20220503_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-04-25T18:45:27.693025+00:00"
+    },
+    "2022-05-03": {
+      "clear": 6598,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.5938919015925878,
+          "flow": {
+            "after_s": 875.785116,
+            "before_s": -24.214884,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5938919015925878
+          },
+          "height": {
+            "after_s": 875.785116,
+            "before_s": -24.214884,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4864779922595206
+          },
+          "stage": 2.4864779922595206,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.5938919015925878,
+          "flow": {
+            "after_s": 875.785116,
+            "before_s": -24.214884,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5938919015925878
+          },
+          "height": {
+            "after_s": 875.785116,
+            "before_s": -24.214884,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4864779922595206
+          },
+          "stage": 2.4864779922595206,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6484,
+          290
+        ],
+        "qa": [
+          6598,
+          302
+        ],
+        "spectral": [
+          6598,
+          389
+        ]
+      },
+      "item": "LC09_L2SP_044033_20220503_02_T1",
+      "optical": {
+        "sha256": "64448cc1d3b4859f624aa3fb379b94de3f71aec31e00470113d778beada04afc",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220503_20220505_02_T1/LC09_L2SP_044033_20220503_20220505_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "a40260932e3b97eddc798091330aa6007d49a6f1d84c6c7cc441c3fb39adbdf3",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-05-03&End=2022-05-04"
+      },
+      "sources": {
+        "green": {
+          "sha256": "613e72bfa0598728b66f6a00e8574f3ab488d5fca6019b39ea26a073f7b1c49d",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220503_20220505_02_T1/LC09_L2SP_044033_20220503_20220505_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "64448cc1d3b4859f624aa3fb379b94de3f71aec31e00470113d778beada04afc",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220503_20220505_02_T1/LC09_L2SP_044033_20220503_20220505_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "e401044b1ff878327c93d0d76733557e9f2d79e618d17c5ae316027f9ceb49bd",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220503_20220505_02_T1/LC09_L2SP_044033_20220503_20220505_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "4192a9e0c872b43257bbad8abb4214804ef9cb0068a651af081c2496c86c62d9",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220503_20220505_02_T1/LC09_L2SP_044033_20220503_20220505_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-05-03T18:45:24.214884+00:00"
+    },
+    "2022-05-11": {
+      "clear": 6598,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.6229706250240001,
+          "flow": {
+            "after_s": 864.858325,
+            "before_s": -35.141675,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.6229706250240001
+          },
+          "height": {
+            "after_s": 864.858325,
+            "before_s": -35.141675,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.495704
+          },
+          "stage": 2.495704,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.6229706250240001,
+          "flow": {
+            "after_s": 864.858325,
+            "before_s": -35.141675,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.6229706250240001
+          },
+          "height": {
+            "after_s": 864.858325,
+            "before_s": -35.141675,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.495704
+          },
+          "stage": 2.495704,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6478,
+          317
+        ],
+        "qa": [
+          6598,
+          330
+        ],
+        "spectral": [
+          6598,
+          417
+        ]
+      },
+      "item": "LC08_L2SP_044033_20220511_02_T1",
+      "optical": {
+        "sha256": "084018e714f25df28563d0c39e2f66fdea7ec04e5895cc6c44be6892552944f7",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220511_20220519_02_T1/LC08_L2SP_044033_20220511_20220519_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "eabfc8f6331a6165a1a5784b29b8f84326fb6215f8d70361da3366b5c377c4ca",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-05-11&End=2022-05-12"
+      },
+      "sources": {
+        "green": {
+          "sha256": "91daf8052259e14afc758eb8e462b07cdf368438ce032292a26f244702b55193",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220511_20220519_02_T1/LC08_L2SP_044033_20220511_20220519_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "084018e714f25df28563d0c39e2f66fdea7ec04e5895cc6c44be6892552944f7",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220511_20220519_02_T1/LC08_L2SP_044033_20220511_20220519_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "5050aa29100a1f3ba39c1380393ccc2b3000a95dd45b8a51869ae5c1b137d02d",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220511_20220519_02_T1/LC08_L2SP_044033_20220511_20220519_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "ef9a77faacd3bc5b65ae336fabf47ec2c9029cb747743854cfe601d18f5cc6a8",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220511_20220519_02_T1/LC08_L2SP_044033_20220511_20220519_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-05-11T18:45:35.141675+00:00"
+    },
+    "2022-05-19": {
+      "clear": 769,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.7079211648,
+          "flow": {
+            "after_s": 888.508889,
+            "before_s": -11.491111,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.7079211648
+          },
+          "height": {
+            "after_s": 888.508889,
+            "before_s": -11.491111,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5231749165625867
+          },
+          "stage": 2.5231749165625867,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.7079211648,
+          "flow": {
+            "after_s": 888.508889,
+            "before_s": -11.491111,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.7079211648
+          },
+          "height": {
+            "after_s": 888.508889,
+            "before_s": -11.491111,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.5261839999999998
+          },
+          "stage": 2.5261839999999998,
+          "supported": true
+        }
+      },
+      "item": "LC09_L2SP_044033_20220519_02_T1",
+      "optical": {
+        "sha256": "1880641f16d6983c349285e5be6e1f34115eb5165e8429b33036402a936479f5",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC09_L2SP_044033_20220519_20220521_02_T1/LC09_L2SP_044033_20220519_20220521_02_T1_QA_PIXEL.TIF"
+      },
+      "reason": "clear fraction",
+      "source": {
+        "sha256": "a5f4349a5633b5468a05b56963ffdd0685096b3a62bfb6f430f3d5827815988a",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-05-19&End=2022-05-20"
+      },
+      "utc": "2022-05-19T18:45:11.491111+00:00"
+    },
+    "2022-05-27": {
+      "clear": 6600,
+      "clock": {
+        "seasonal": {
+          "discharge": 0.5097032386560001,
+          "flow": {
+            "after_s": 863.967308,
+            "before_s": -36.032692,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5097032386560001
+          },
+          "height": {
+            "after_s": 863.967308,
+            "before_s": -36.032692,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.4619319385661864
+          },
+          "stage": 2.4619319385661864,
+          "supported": true
+        },
+        "standard": {
+          "discharge": 0.5097032386560001,
+          "flow": {
+            "after_s": 863.967308,
+            "before_s": -36.032692,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 0.5097032386560001
+          },
+          "height": {
+            "after_s": 863.967308,
+            "before_s": -36.032692,
+            "flagged": 0,
+            "n": 4,
+            "supported": true,
+            "value": 2.45608
+          },
+          "stage": 2.45608,
+          "supported": true
+        }
+      },
+      "counts": {
+        "agreement": [
+          6436,
+          225
+        ],
+        "qa": [
+          6600,
+          230
+        ],
+        "spectral": [
+          6600,
+          384
+        ]
+      },
+      "item": "LC08_L2SP_044033_20220527_02_T1",
+      "optical": {
+        "sha256": "78545c56b86e68409253ffdd627a546cd385f672caa37083a58b8ca14172e809",
+        "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220527_20220603_02_T1/LC08_L2SP_044033_20220527_20220603_02_T1_QA_PIXEL.TIF"
+      },
+      "source": {
+        "sha256": "77af957a1cc360c0baf01cbd860e83f3bf4e08e6eb46529123942f586871a5ef",
+        "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=YBY&SensorNums=1%2C20&dur_code=E&Start=2022-05-27&End=2022-05-28"
+      },
+      "sources": {
+        "green": {
+          "sha256": "9b8766da1e9f4f365b37e3e58b55d7007a059f14936da37f82c3fa61e20c979c",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220527_20220603_02_T1/LC08_L2SP_044033_20220527_20220603_02_T1_SR_B3.TIF"
+        },
+        "qa_pixel": {
+          "sha256": "78545c56b86e68409253ffdd627a546cd385f672caa37083a58b8ca14172e809",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220527_20220603_02_T1/LC08_L2SP_044033_20220527_20220603_02_T1_QA_PIXEL.TIF"
+        },
+        "qa_radsat": {
+          "sha256": "d57ab46f43f2e47261bbfec9cb12c9627141cd1c5082bbc92d26853403e1787e",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220527_20220603_02_T1/LC08_L2SP_044033_20220527_20220603_02_T1_QA_RADSAT.TIF"
+        },
+        "swir16": {
+          "sha256": "bd32a28308eb97d1b96b2a74a6b7ba8a2a5371916d942f6876080fa5198eff48",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2022/044/033/LC08_L2SP_044033_20220527_20220603_02_T1/LC08_L2SP_044033_20220527_20220603_02_T1_SR_B6.TIF"
+        }
+      },
+      "utc": "2022-05-27T18:45:36.032692+00:00"
+    }
+  }
+}

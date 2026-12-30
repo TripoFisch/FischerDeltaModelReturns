@@ -1,0 +1,17 @@
+# Temperature at the channel and the instrument
+
+Use the seven previously open historical starts of 2026 only. They begin August 19, September 3 and 18, October 3 and 18, November 2 and 19. Keep other dates, the reserved December study, other years and independent tests closed. This is an exploratory, repeated development comparison. It cannot promote a live forecast.
+
+## Reference
+
+Use code from Sturgeon 2.1.5 (ec061996c). Freeze the [combined point method](../delta_heat_events_20261230/combined.md) as the primary reference called pair. Keep the earlier projected signal and its channel control (base), persistence from the last accepted reading in 25 hours and the original weather estimate L. Preserve [weather and water receipts](../delta_water_tags_20261230/paths.json), source channels, issues and time support. Require the original control errors and counts to reproduce, or stop. Hash the private input files used. No feed updates, spatial retiming, future gauge values or calibration on scored dates. Forecast runs may use the full weather outlook already released at issue. A weather forecast clock precedes issue. Measurement timestamps through issue determine which archived observations may enter a starting estimate. Archive retrieval stamps do not prove data arrival by issue.
+
+## Measurements
+
+Compare accepted CDEC water temperatures on exact UTC quarters in degrees Celsius. Keep the [original instrument and flag screening](../delta_thermal_memory_20261230/memory.py), channels and [comparison windows](../delta_sky_heat_20261230/pairing.py). Require a held reading and 48 subsequent values. Preserve gaps. End at the earlier of the weather and simulation limits, 334 hours or 332 on November 19. These are partial 14-day comparisons. Expect 39 paired stations and starts with 50,345 readings. Report missing support and the share of earlier water observations with verified retrieval. Independent same-issue temperature predictions from a competitor are unavailable here.
+
+## Decision
+
+Score the root mean squared difference at each station within a start. Average the station errors, then average the seven start errors equally. Also report the first hour, first day, days 2 to 7, days 8 to 14 and available day 14, signed error, absolute error and change over 24 hours where two post-issue observations exist. Keep all sites in the aggregate. Evaluate average station error across starts and leave-one-start and leave-one-station changes. These are sensitivity checks. Repeated quarters and nearby stations are correlated. Do not count quarters as independent tests.
+
+Advance a primary method only to an independent trial if it improves on pair and persistence overall, on week two and in mean absolute error, wins at least five dates and four station means against pair, preserves its advantage after each single-start and single-site omission, worsens no station or lead band over 5% against pair and does not worsen 24-hour changes. Also stress the comparison with a hypothetical common thermometer error of plus or minus 0.1 degrees applied equally to the held and later readings, keeping all fitted point forecasts fixed. Report reversals separately. This is a sensitivity check on fixed forecasts and cannot bound uncertainty in starting measurements or water-temperature estimates. Keep adverse differences and rejected alternatives. No production release, site-specific offsets or winning-candidate substitutions.

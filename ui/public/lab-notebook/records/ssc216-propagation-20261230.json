@@ -1,0 +1,82 @@
+{
+  "id": "ssc216-propagation-20261230",
+  "title": "Does a better incoming estimate help inland gauges?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "More accurate incoming sensor estimates made Mallard Island worse. Most of the change came from the supplied amount.",
+  "question": "Does predicting the incoming tide at Benicia improve inland forecasts through its timing, total sediment supply or both?",
+  "method": [
+    "Change only the post-issue ocean boundary. Apply the wake, preserve original incoming mass over modeled tidal blocks, or retain new mass at a constant concentration per block."
+  ],
+  "measured": [
+    "Check initial mass, source accounting and inland verification at the same matching quarters, including both weeks and the paired last-reading benchmark."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "The positive flow used to split timing from amount is a modeled boundary quantity. Its block sum does not replace the solver's transport balance or measure actual cross-section load."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 15:28 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 15:36 UTC. Keep the current boundary. Investigate the fraction of the lower sensor signal actually transported into the Delta."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_benicia_20261230/transfer.md"
+    },
+    {
+      "label": "Station and load evidence",
+      "path": "tools/validation/ssc216_benicia_20261230/inland.json"
+    },
+    {
+      "label": "Post-issue input isolation",
+      "path": "tools/validation/ssc216_benicia_20261230/propagate.py"
+    },
+    {
+      "label": "Propagation scores",
+      "path": "tools/validation/ssc216_benicia_20261230/inland.py"
+    },
+    {
+      "label": "Original wake",
+      "path": "tools/validation/ssc216_benicia_20261230/benicia.py"
+    },
+    {
+      "label": "Block and precision tests",
+      "path": "tools/validation/ssc216_benicia_20261230/check_source.py"
+    },
+    {
+      "label": "Common verification",
+      "path": "tools/validation/ssc216_memory_20261230/grade.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_memory_20261230/README.md"
+    },
+    {
+      "label": "Reproduction driver",
+      "path": "tools/validation/ssc216_memory_20261230/reproduce.py"
+    }
+  ],
+  "physics": "All runs kept the same starting water and sediment. Preserving the prior incoming mass within 25-hour blocks did less harm than preserving the new mass at a constant concentration.",
+  "prediction": "The wake raised Mallard Island root mean square error from 4.752 to 5.140 mg/L. The timing-only trial gave 4.816 and the amount-only trial gave 5.094.",
+  "decision": "Keep the current boundary. Investigate the fraction of the lower sensor signal actually transported into the Delta.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "results": [
+    "The first block check caught rounding of a single-precision sum of flows. Repeating the sum in double precision preserved the stored water and passed the same mass tolerance. Each transport budget also closed.",
+    "The average increase in modeled concentration at Mallard was 1.62, 0.92 and 0.51 mg/L by start. October and November 2 errors increased. November 19 improved from 4.916 to 4.729 mg/L. The change in Rio Vista root mean square error was about 0.001 mg/L and the three remaining stations changed less.",
+    "On the paired inland set the new result was 5.687 mg/L against 5.609 for the original simulation and 4.799 for the most recent measurement. Neither alternative passed the checks."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, then replay and score the trusted archived inputs. The driver checks the numerical evidence against its recorded digest."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

@@ -1,0 +1,102 @@
+{
+  "id": "heat216-kinship-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can forecast water origins identify which thermometers should move together?",
+  "summary": "Pooling forecast changes by shared water sources reduced average error at all six sites. The main forecast improved 3.8% and the fixed-strength alternative improved 5.9%.",
+  "question": "Would similarly renewed water make a more appropriate guide to gradual temperature changes than every point in the basin?",
+  "method": [
+    "River, marine, drainage and previously stored water carry different temperature histories. Their measured-point concentrations in passive transport runs can change through a tide and need not resemble channel distance."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "On the same 50,345 readings the primary calculation scored 0.52103°C. The earlier point estimate scored 0.54180°C, initialized channel simulation 0.81555°C, original weather estimate 0.87128°C and holding 0.84688°C. For week two, the main comparison moved from 0.64055 to 0.61172°C.",
+    "The fixed half-strength alternative scored 0.50966°C, including 0.59218°C in week two and 0.69604°C during available day 14. Weighting by older water gave 0.52655°C, using the nearest water mixture 0.52717°C and the unweighted median half-shift 0.52941°C.",
+    "The two main weighted combinations each won six dates and six station means. The primary worsened November 2 by 0.0106°C and its stronger alternative lost 0.0167°C. The primary gain remained above 0.015°C after omitting each date and above 0.016°C after omitting each scoring site. Both improved 24-hour changes and both survived the ±0.1°C scoring sensitivity.",
+    "The maximum error in the sum of the six-site water fractions was 0.000289. Normalizing fractions restores a unit total for comparisons. It cannot prove the origin assignments."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed."
+  ],
+  "reproduction": [
+    "Use the private reconstruction commands in the guide and check each source receipt. From the repository root run python -I tools/validation/heat216_margin_20261230/judge.py kinship to recheck paired reductions, control errors, omissions and decision gates using the public evidence."
+  ],
+  "physics": "The tracked origins describe broad classes. A similar mixture cannot establish a direct water pathway or even similar exchange with the atmosphere.",
+  "prediction": "The main estimate and fixed-strength variation passed the numerical screens on repeated data. No separate period was opened.",
+  "decision": "Keep the weighted estimates for research. Test arithmetic averaging and shuffled water origins before interpreting the cause.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:24:10.761872+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the weighted estimates for research. Test arithmetic averaging and shuffled water origins before interpreting the cause. Recorded at 2026-12-30T15:26:32.283062+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_margin_20261230/kinship.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_margin_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Candidate calculation",
+      "path": "tools/validation/heat216_margin_20261230/kinship.py"
+    },
+    {
+      "label": "Paired scores, diagnostics and input receipts",
+      "path": "tools/validation/heat216_margin_20261230/kinship.json"
+    },
+    {
+      "label": "Frozen water, weather and starting data",
+      "path": "tools/validation/heat216_margin_20261230/inputs.py"
+    },
+    {
+      "label": "Common forecast and measurement comparison",
+      "path": "tools/validation/heat216_margin_20261230/score.py"
+    },
+    {
+      "label": "Public reduction and decision checks",
+      "path": "tools/validation/heat216_margin_20261230/judge.py"
+    },
+    {
+      "label": "Local slow changes and historical coverage",
+      "path": "tools/validation/heat216_margin_20261230/coherent.py"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/README.md",
+      "label": "Reconstruction and interpretation"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/audit.py",
+      "label": "Checks against earlier reports"
+    },
+    {
+      "path": "tools/validation/heat216_margin_20261230/checks.py",
+      "label": "Synthetic clock and heat tests"
+    }
+  ]
+}

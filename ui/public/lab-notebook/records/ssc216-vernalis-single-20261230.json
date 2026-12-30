@@ -1,0 +1,65 @@
+{
+  "id": "ssc216-vernalis-single-20261230",
+  "title": "Is the separate single-vertical collection series unambiguous at Vernalis?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "No date in the historical Vernalis response contained three eligible single-vertical samples. The Freeport variation bands remain unverified on a second river.",
+  "question": "If one multi-vertical activity has multiple results, does the original cross-river test still work on the exact single-vertical method, with all records accounted for?",
+  "method": [
+    "Audit the full roster by activity and result, count all non-target collections and enforce both key guards on the exact collection method before any use of measured concentrations."
+  ],
+  "measured": [
+    "Apply the unchanged cross-river test with the frozen Freeport estimates. Halt on any ambiguous result in the eligible series."
+  ],
+  "limitations": [
+    "A duplicated activity outside the target method cannot establish whether the sampling or reporting process was in error.",
+    "No other method, longer span or adjacent date has been used to fill these missing triplets."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:42 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:44 UTC. Require matching repeat visits and retain the separate identity and location checks."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_vernalis_single_20261230/protocol.md"
+    },
+    {
+      "label": "Full-roster identity check and exact-method selection",
+      "path": "tools/validation/ssc216_vernalis_single_20261230/protect_keys.py"
+    },
+    {
+      "label": "Cross-method collision and unrelated record tests",
+      "path": "tools/validation/ssc216_vernalis_single_20261230/check_keys.py"
+    },
+    {
+      "label": "Counts by method, timing, excluded activities and absent support",
+      "path": "tools/validation/ssc216_vernalis_single_20261230/check.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_vernalis_single_20261230/README.md"
+    }
+  ],
+  "physics": "Both locations used the same type of depth-integrating sampler for the target method. The sampling schedules differed.",
+  "prediction": "With no eligible triplets, the second river supplied no score. False pass flags reflect missing support.",
+  "decision": "Require matching repeat visits and retain the separate identity and location checks.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "The two records sharing an activity belonged to an excluded method. All 323 target samples had unique keys and used US D-74-AL equipment. They spanned 305 dates and none met the triplet count.",
+    "All 391 records were provisional and 385 of them had laboratory dates more than 90 days later. The median analysis delay was 376 days."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

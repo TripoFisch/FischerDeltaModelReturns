@@ -1,0 +1,20 @@
+{
+  "id": "shoreline-browser-guard-20261230",
+  "question": "Will the built viewer load only the tested bank edits, keep the original guard on failure and deliver the correct edges to a network worker?",
+  "method": [
+    "Integrate the four successful edits from the paired walk using their complete unmodified source and output identities. Keep the other regions, original map assets, archived historical tests, reaches, physics and all sample locations unchanged. Make edits optional and region independent, limited by input identity. Ensure an optional download cannot stall normal use indefinitely.",
+    "Build locally. Exercise the production packet creation, selected asset retrieval, application and transfer with regional display inputs and compare each digest to the walk receipts for the four accepted and to the original for the remaining five. Exercise stale, unavailable, malformed and delayed files. Test a changed map. Repeat under a real headless browser if available. Confirm there are no unexpected asset loads or mutation of the input file.",
+    "Require safe fallback and no packet mismatch. Run UI tests and type checks plus the local production build. Record failures and defer if the compiled viewer cannot load the correct file or changes the projection, hydraulic or tracer path. Check the real viewer page path and region subdirectories separately."
+  ],
+  "measured": [
+    "Browser input and output fingerprints, per-map loads, fallback packets, build results and test totals."
+  ],
+  "limitations": [
+    "The original two-seed geometry replay established coverage under the archived sample positions only. Testing viewer plumbing does not establish a forecast gain."
+  ],
+  "reproduction": [
+    "Use the existing offline region assets and replay receipts. Document the checks, error controls and any browser constraints."
+  ],
+  "registered_at": "2026-12-30T18:15:46.999561+00:00",
+  "baseline": "7c64c1378e34f96b1beea114fb3f276fb313c934"
+}

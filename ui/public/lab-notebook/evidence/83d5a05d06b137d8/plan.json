@@ -1,0 +1,20 @@
+{
+  "id": "openet-recovery-20261230",
+  "question": "Do protected recent probes or an alternating deep request recover useful weeks while preserving the ordinary retry cadence?",
+  "method": [
+    "Retain the original 0, 7 and 14 day rotation as control. Test both alternatives only after all three cutoffs return 404 or no data. For both, leave the following zero-day probes unchanged. A recent success, an unexpected error or an interruption immediately clears the special mode.",
+    "Candidate A alternates a cycle of 21 and 28 days with a cycle of the ordinary 7 and 14 days. Candidate B first tries 28 and 35 days then moves one week toward recent dates after an accepted older endpoint, with no change to the every-third fresh probe. Each site is independent. Stop special handling when ordinary support is restored. Never schedule an extra call.",
+    "Replay earlier cases and two offsets plus externally imposed recoveries after each possible attempt from day 6 to 28 following delays of 15, 21 and 32 days. Test recovery to zero, four and ten days. Include asymmetric failure at one box and alternating quota rejection. Use only previous poll results, no new observations. Compare common seven-day support to the original rotation, with no guard relaxation."
+  ],
+  "measured": [
+    "Time to full common day, number of missing weeks, lag in completed dates relative to known support, worst recovery penalty, request count and any change to short-lag outcomes."
+  ],
+  "limitations": [
+    "The ordinary 404 might have an entirely different cause. Scripted delayed endpoints model only one possible behavior. Do not deploy on a loss during service recovery."
+  ],
+  "reproduction": [
+    "Replay the earlier synthetic fixtures and the frozen transitions using the two new bounded schedules. Keep them out of the runner if either gate fails."
+  ],
+  "registered_at": "2026-12-30T15:29:19.231915+00:00",
+  "baseline": "51f0dfb474483c39ddb4fe6374f32724c60859f9"
+}

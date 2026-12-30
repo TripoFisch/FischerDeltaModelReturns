@@ -1,0 +1,114 @@
+{
+  "cache_bridge": 3000,
+  "control_terms": {},
+  "counts": {
+    "area": 4,
+    "crown": 5,
+    "embankment": 23,
+    "flow": 24,
+    "levee": 5,
+    "station": 1,
+    "wetlands": 24
+  },
+  "graph": [
+    "113899177",
+    "113899183",
+    "{5D634D96-FC35-4000-93CB-8A31CC215D19}"
+  ],
+  "handoff_length_m": 23977.651228390194,
+  "handoffs": {
+    "cache": "yolo",
+    "putah": "yolo",
+    "yolo": "delta"
+  },
+  "law": {
+    "channel": "power-law-hydraulic-geometry",
+    "decay": "first-order",
+    "dispersion": "cross-channel-shear",
+    "flow": "gauge-blend-lag-route",
+    "particles": "advection-random-walk",
+    "release": "held-or-rule",
+    "travel-time": "measured-release-waves",
+    "vertical": "well-mixed"
+  },
+  "maximum_mismatch_m": 0.04112991133662825,
+  "modeled_line_m": 993.0038230905615,
+  "official_line_m": 2013.746913844664,
+  "points": {
+    "county": {
+      "dist_to_canal": 28.74487758895195,
+      "dist_to_model": 28.741648954582327,
+      "gauge_distance": 25.282087009962318,
+      "north_m": 9.609816837124527,
+      "right_m": 27.090946974116378,
+      "station_m": 14.137491203138158
+    },
+    "federal": {
+      "dist_to_canal": 23.2058786245893,
+      "dist_to_model": 28.583648674649243,
+      "gauge_distance": 0.0,
+      "north_m": 2.621055887080729,
+      "right_m": 23.0573820885038,
+      "station_m": 0.0
+    },
+    "registered": {
+      "dist_to_canal": 23.207943101438495,
+      "dist_to_model": 28.58454924362138,
+      "gauge_distance": 0.0024546481168275314,
+      "north_m": 2.621289066039026,
+      "right_m": 23.059433354530483,
+      "station_m": 0.0
+    },
+    "release": {
+      "dist_to_canal": 0.0022232727908640787,
+      "dist_to_model": 0.0,
+      "gauge_distance": 28.583648674649243,
+      "north_m": 0.0002511143684387207,
+      "right_m": 0.0022090458078309894,
+      "station_m": 0.0
+    }
+  },
+  "polygon": "113925005",
+  "ports": {
+    "cache": {
+      "joins": "cache:port:mouth",
+      "quantities": [
+        "parcels"
+      ],
+      "role": "takes-flow"
+    },
+    "mouth": {
+      "joins": "delta:node:710",
+      "quantities": [
+        "parcels"
+      ],
+      "role": "takes-level"
+    },
+    "putah": {
+      "joins": "putah:port:mouth",
+      "quantities": [
+        "parcels"
+      ],
+      "role": "takes-flow"
+    },
+    "release": {
+      "joins": "boundary:inflow:usgs-11453000",
+      "quantities": [
+        "discharge"
+      ],
+      "role": "takes-flow"
+    }
+  },
+  "reference": "9f3d33750fc979bd6a32f76fd6481a0ddc107f1e2fdeb0e5885759ecf19706ca",
+  "shape_source": "9cc99e91ad05402beb5e716cb9c4a7a64d1b2e5817567b7e0ef490accf5faea4",
+  "source": {
+    "area": "b757edcd502c10b658a25e7679b212c5bb252e2d1e3e6ad559927686291ea9f1",
+    "bridge": "1ce7eb457779acd1dc230a1bcb4692d06f27533481f26cbfe0e9e599134c0cd4",
+    "crown": "442e9f633a601c73dae79352c1b565b605ecde6bd8a6a51518eb9691caef8bb1",
+    "embankment": "db2edb8ee4af030303cba784a66f9978c0ddde30247f95977f8a444442c69f9a",
+    "flow": "bc724e224314ba349186af2b824dfd6cd3956b25561c1419c6f0a75e13286af3",
+    "levee": "84d4888a6570fac653eb81a028bcf365788d7e7df16548cf35d9816ef7d7b8c1",
+    "station": "377c120eb227fd543699333c7f86541d34f8ef04cd5ca078cec45e77b9138164",
+    "wetlands": "ba34db742556625339a209425d47c819549b8cca183df5aa2bf58008d9be666c"
+  }
+}

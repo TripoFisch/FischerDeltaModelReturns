@@ -1,0 +1,20 @@
+{
+  "id": "sea-retry-retention-20261230",
+  "question": "A rejected replacement may repeat before a new ocean field is published. How much storage does that consume, and can the retry avoid growth without risking the valid forecast or losing evidence for the rejection?",
+  "method": [
+    "Use only synthetic files and a temporary ledger under the isolated test directory. Do not open, change or clean any actual feed cache. Inspect the current retry and publication ordering first. Force identical and varying rejected components repeatedly, inject a transport failure and then recover. Report counts and file sizes before and after. Verify timestamp, key, lead and public-product identity through failures.",
+    "Prefer not writing a replacement to durable storage before checking it. Compare safe approaches to keeping only bounded new forensic evidence during an outage while retaining the original and all accepted sibling components. Preserve the current refusal of stale, truncated or unusable sources. Do not hide exceptions or fabricate a new receipt. Never delete an existing user file to perform this study.",
+    "Only consider a local code correction if the original demonstrably grows, the corrected repeated retries have a bounded footprint, recovery succeeds, rejected input remains excluded and normal existing ocean tests pass. Preserve previous source evidence and require a rerun on the local corrected code."
+  ],
+  "measured": [
+    "Rejected and accepted objects, total bytes and ledger entries across attempts, timestamps, recovery, immutable valid and original source checks."
+  ],
+  "limitations": [
+    "Synthetic tests do not establish actual service availability. No model forecast is being scored, and no background data are edited."
+  ],
+  "reproduction": [
+    "Run only mock feed tests on the private guest. Do not fetch or read any operational input. Save deterministic results, not NetCDF files or credentials."
+  ],
+  "registered_at": "2026-12-30T19:21:53.259498+00:00",
+  "baseline": "2e8891a4081d8c7d7884dae596c3065caf7fb0c1"
+}

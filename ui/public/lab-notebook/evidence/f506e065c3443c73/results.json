@@ -1,0 +1,930 @@
+{
+  "11455780": {
+    "source_receipts": [
+      "inst-11455780-2015.csv",
+      "inst-11455780-2017.csv",
+      "inst-11455780-2019.csv",
+      "ts-11455780.json"
+    ],
+    "excluded_optical_readings": {},
+    "checks": {
+      "all": {
+        "visits": 46,
+        "observed": {
+          "n": 46,
+          "median_ratio": 1.6904761904761905,
+          "higher": 43,
+          "higher_even_reduced": 35,
+          "higher_when_enhanced": 45
+        },
+        "median_contrast_mg_L": 18.0,
+        "available_readings": {
+          "4": 32,
+          "0": 13,
+          "2": 1
+        },
+        "supported": 32,
+        "median_supported_contrast_mg_L": 21.0,
+        "optical": {
+          "at_sample_times": {
+            "n": 32,
+            "median_ratio": 1.4563071400527234,
+            "higher": 30,
+            "higher_even_reduced": 25,
+            "higher_when_enhanced": 31
+          },
+          "at_upper_collection": {
+            "n": 32,
+            "median_ratio": 1.4183878577790616,
+            "higher": 31,
+            "higher_even_reduced": 24,
+            "higher_when_enhanced": 31
+          },
+          "at_lower_collection": {
+            "n": 32,
+            "median_ratio": 1.5149097082883158,
+            "higher": 31,
+            "higher_even_reduced": 24,
+            "higher_when_enhanced": 31
+          },
+          "geometric_simultaneous": {
+            "n": 32,
+            "median_ratio": 1.4217187328655436,
+            "higher": 31,
+            "higher_even_reduced": 27,
+            "higher_when_enhanced": 31
+          },
+          "median_log_change": 0.004806002666204012,
+          "fraction_absolute_time": 0.16374648796777425,
+          "timing_changes_sign": 1,
+          "change_vs_upper_time": 1,
+          "change_vs_lower_time": 1,
+          "lab_sign_matches_simultaneous": 31
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 32,
+            "median_ratio": 1.737142857142857,
+            "higher": 30,
+            "higher_even_reduced": 26,
+            "higher_when_enhanced": 31,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 32,
+            "median_ratio": 1.720709522683865,
+            "higher": 31,
+            "higher_even_reduced": 25,
+            "higher_when_enhanced": 31,
+            "sign_changes": 1
+          },
+          "1.0": {
+            "n": 32,
+            "median_ratio": 1.6904264649489984,
+            "higher": 31,
+            "higher_even_reduced": 27,
+            "higher_when_enhanced": 31,
+            "sign_changes": 1
+          },
+          "1.5": {
+            "n": 32,
+            "median_ratio": 1.6734962575366807,
+            "higher": 31,
+            "higher_even_reduced": 26,
+            "higher_when_enhanced": 31,
+            "sign_changes": 1
+          }
+        }
+      },
+      "warm": {
+        "visits": 29,
+        "observed": {
+          "n": 29,
+          "median_ratio": 1.7142857142857142,
+          "higher": 28,
+          "higher_even_reduced": 24,
+          "higher_when_enhanced": 28
+        },
+        "median_contrast_mg_L": 18.0,
+        "available_readings": {
+          "0": 10,
+          "4": 19
+        },
+        "supported": 19,
+        "median_supported_contrast_mg_L": 22.0,
+        "optical": {
+          "at_sample_times": {
+            "n": 19,
+            "median_ratio": 1.4603174603174607,
+            "higher": 18,
+            "higher_even_reduced": 16,
+            "higher_when_enhanced": 18
+          },
+          "at_upper_collection": {
+            "n": 19,
+            "median_ratio": 1.434426229508197,
+            "higher": 18,
+            "higher_even_reduced": 15,
+            "higher_when_enhanced": 18
+          },
+          "at_lower_collection": {
+            "n": 19,
+            "median_ratio": 1.5272727272727271,
+            "higher": 18,
+            "higher_even_reduced": 15,
+            "higher_when_enhanced": 18
+          },
+          "geometric_simultaneous": {
+            "n": 19,
+            "median_ratio": 1.418835084195427,
+            "higher": 18,
+            "higher_even_reduced": 17,
+            "higher_when_enhanced": 18
+          },
+          "median_log_change": 0.013472697740625428,
+          "fraction_absolute_time": 0.12509899167687505,
+          "timing_changes_sign": 0,
+          "change_vs_upper_time": 0,
+          "change_vs_lower_time": 0,
+          "lab_sign_matches_simultaneous": 19
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 19,
+            "median_ratio": 1.7777777777777777,
+            "higher": 18,
+            "higher_even_reduced": 17,
+            "higher_when_enhanced": 18,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 19,
+            "median_ratio": 1.7265459878982643,
+            "higher": 18,
+            "higher_even_reduced": 17,
+            "higher_when_enhanced": 18,
+            "sign_changes": 0
+          },
+          "1.0": {
+            "n": 19,
+            "median_ratio": 1.7388939448577632,
+            "higher": 18,
+            "higher_even_reduced": 17,
+            "higher_when_enhanced": 18,
+            "sign_changes": 0
+          },
+          "1.5": {
+            "n": 19,
+            "median_ratio": 1.8337439876915198,
+            "higher": 18,
+            "higher_even_reduced": 16,
+            "higher_when_enhanced": 18,
+            "sign_changes": 0
+          }
+        }
+      },
+      "cool": {
+        "visits": 17,
+        "observed": {
+          "n": 17,
+          "median_ratio": 1.6666666666666667,
+          "higher": 15,
+          "higher_even_reduced": 11,
+          "higher_when_enhanced": 17
+        },
+        "median_contrast_mg_L": 18.0,
+        "available_readings": {
+          "4": 13,
+          "0": 3,
+          "2": 1
+        },
+        "supported": 13,
+        "median_supported_contrast_mg_L": 20.0,
+        "optical": {
+          "at_sample_times": {
+            "n": 13,
+            "median_ratio": 1.4522968197879864,
+            "higher": 12,
+            "higher_even_reduced": 9,
+            "higher_when_enhanced": 13
+          },
+          "at_upper_collection": {
+            "n": 13,
+            "median_ratio": 1.402349486049926,
+            "higher": 13,
+            "higher_even_reduced": 9,
+            "higher_when_enhanced": 13
+          },
+          "at_lower_collection": {
+            "n": 13,
+            "median_ratio": 1.4678571428571434,
+            "higher": 13,
+            "higher_even_reduced": 9,
+            "higher_when_enhanced": 13
+          },
+          "geometric_simultaneous": {
+            "n": 13,
+            "median_ratio": 1.4246023815356603,
+            "higher": 13,
+            "higher_even_reduced": 10,
+            "higher_when_enhanced": 13
+          },
+          "median_log_change": -0.008432871164476552,
+          "fraction_absolute_time": 0.22079014741243758,
+          "timing_changes_sign": 1,
+          "change_vs_upper_time": 1,
+          "change_vs_lower_time": 1,
+          "lab_sign_matches_simultaneous": 12
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 13,
+            "median_ratio": 1.6666666666666667,
+            "higher": 12,
+            "higher_even_reduced": 9,
+            "higher_when_enhanced": 13,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 13,
+            "median_ratio": 1.5823958657197092,
+            "higher": 13,
+            "higher_even_reduced": 8,
+            "higher_when_enhanced": 13,
+            "sign_changes": 1
+          },
+          "1.0": {
+            "n": 13,
+            "median_ratio": 1.422714020367516,
+            "higher": 13,
+            "higher_even_reduced": 10,
+            "higher_when_enhanced": 13,
+            "sign_changes": 1
+          },
+          "1.5": {
+            "n": 13,
+            "median_ratio": 1.3805610085258608,
+            "higher": 13,
+            "higher_even_reduced": 10,
+            "higher_when_enhanced": 13,
+            "sign_changes": 1
+          }
+        }
+      },
+      "upper_first": {
+        "visits": 15,
+        "observed": {
+          "n": 15,
+          "median_ratio": 1.6666666666666667,
+          "higher": 14,
+          "higher_even_reduced": 10,
+          "higher_when_enhanced": 15
+        },
+        "median_contrast_mg_L": 16.0,
+        "available_readings": {
+          "4": 10,
+          "0": 4,
+          "2": 1
+        },
+        "supported": 10,
+        "median_supported_contrast_mg_L": 19.0,
+        "optical": {
+          "at_sample_times": {
+            "n": 10,
+            "median_ratio": 1.4064762787464524,
+            "higher": 10,
+            "higher_even_reduced": 7,
+            "higher_when_enhanced": 10
+          },
+          "at_upper_collection": {
+            "n": 10,
+            "median_ratio": 1.4181059718969555,
+            "higher": 10,
+            "higher_even_reduced": 8,
+            "higher_when_enhanced": 10
+          },
+          "at_lower_collection": {
+            "n": 10,
+            "median_ratio": 1.3979285714285719,
+            "higher": 10,
+            "higher_even_reduced": 7,
+            "higher_when_enhanced": 10
+          },
+          "geometric_simultaneous": {
+            "n": 10,
+            "median_ratio": 1.4148793576817298,
+            "higher": 10,
+            "higher_even_reduced": 8,
+            "higher_when_enhanced": 10
+          },
+          "median_log_change": -0.04181208677853565,
+          "fraction_absolute_time": 0.19106465859888253,
+          "timing_changes_sign": 0,
+          "change_vs_upper_time": 0,
+          "change_vs_lower_time": 0,
+          "lab_sign_matches_simultaneous": 10
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 10,
+            "median_ratio": 1.8412698412698412,
+            "higher": 10,
+            "higher_even_reduced": 8,
+            "higher_when_enhanced": 10,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 10,
+            "median_ratio": 1.8949627543252665,
+            "higher": 10,
+            "higher_even_reduced": 8,
+            "higher_when_enhanced": 10,
+            "sign_changes": 0
+          },
+          "1.0": {
+            "n": 10,
+            "median_ratio": 1.9768320580264889,
+            "higher": 10,
+            "higher_even_reduced": 8,
+            "higher_when_enhanced": 10,
+            "sign_changes": 0
+          },
+          "1.5": {
+            "n": 10,
+            "median_ratio": 2.0633492867585925,
+            "higher": 10,
+            "higher_even_reduced": 8,
+            "higher_when_enhanced": 10,
+            "sign_changes": 0
+          }
+        }
+      },
+      "lower_first": {
+        "visits": 31,
+        "observed": {
+          "n": 31,
+          "median_ratio": 1.76,
+          "higher": 29,
+          "higher_even_reduced": 25,
+          "higher_when_enhanced": 30
+        },
+        "median_contrast_mg_L": 24.0,
+        "available_readings": {
+          "4": 22,
+          "0": 9
+        },
+        "supported": 22,
+        "median_supported_contrast_mg_L": 23.5,
+        "optical": {
+          "at_sample_times": {
+            "n": 22,
+            "median_ratio": 1.4790574085728267,
+            "higher": 20,
+            "higher_even_reduced": 18,
+            "higher_when_enhanced": 21
+          },
+          "at_upper_collection": {
+            "n": 22,
+            "median_ratio": 1.4702223620725818,
+            "higher": 21,
+            "higher_even_reduced": 16,
+            "higher_when_enhanced": 21
+          },
+          "at_lower_collection": {
+            "n": 22,
+            "median_ratio": 1.5481191222570532,
+            "higher": 21,
+            "higher_even_reduced": 17,
+            "higher_when_enhanced": 21
+          },
+          "geometric_simultaneous": {
+            "n": 22,
+            "median_ratio": 1.4217187328655436,
+            "higher": 21,
+            "higher_even_reduced": 19,
+            "higher_when_enhanced": 21
+          },
+          "median_log_change": 0.02842834784478354,
+          "fraction_absolute_time": 0.15314150390814973,
+          "timing_changes_sign": 1,
+          "change_vs_upper_time": 1,
+          "change_vs_lower_time": 1,
+          "lab_sign_matches_simultaneous": 21
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 22,
+            "median_ratio": 1.6772972972972973,
+            "higher": 20,
+            "higher_even_reduced": 18,
+            "higher_when_enhanced": 21,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 22,
+            "median_ratio": 1.583142406893535,
+            "higher": 21,
+            "higher_even_reduced": 17,
+            "higher_when_enhanced": 21,
+            "sign_changes": 1
+          },
+          "1.0": {
+            "n": 22,
+            "median_ratio": 1.6137246639857465,
+            "higher": 21,
+            "higher_even_reduced": 19,
+            "higher_when_enhanced": 21,
+            "sign_changes": 1
+          },
+          "1.5": {
+            "n": 22,
+            "median_ratio": 1.5299827739130805,
+            "higher": 21,
+            "higher_even_reduced": 18,
+            "higher_when_enhanced": 21,
+            "sign_changes": 1
+          }
+        }
+      },
+      "together": {
+        "visits": 0
+      }
+    },
+    "guards": {
+      "count": true,
+      "signs": true,
+      "uncertainty": true
+    },
+    "passes": true
+  },
+  "11185185": {
+    "source_receipts": [
+      "inst-11185185-2015.csv",
+      "inst-11185185-2017.csv",
+      "inst-11185185-2019.csv",
+      "inst-11185185-2021.csv",
+      "inst-11185185-2023.csv",
+      "ts-11185185.json"
+    ],
+    "excluded_optical_readings": {
+      "unknown_depth_or_out_of_range": 10
+    },
+    "checks": {
+      "all": {
+        "visits": 37,
+        "observed": {
+          "n": 37,
+          "median_ratio": 1.1071428571428572,
+          "higher": 27,
+          "higher_even_reduced": 14,
+          "higher_when_enhanced": 33
+        },
+        "median_contrast_mg_L": 3.0,
+        "available_readings": {
+          "2": 12,
+          "4": 20,
+          "1": 2,
+          "0": 1,
+          "3": 2
+        },
+        "supported": 20,
+        "median_supported_contrast_mg_L": 3.5,
+        "optical": {
+          "at_sample_times": {
+            "n": 20,
+            "median_ratio": 1.0340909090909092,
+            "higher": 12,
+            "higher_even_reduced": 3,
+            "higher_when_enhanced": 19
+          },
+          "at_upper_collection": {
+            "n": 20,
+            "median_ratio": 1.0229345789241622,
+            "higher": 10,
+            "higher_even_reduced": 1,
+            "higher_when_enhanced": 20
+          },
+          "at_lower_collection": {
+            "n": 20,
+            "median_ratio": 0.9836010055618508,
+            "higher": 9,
+            "higher_even_reduced": 1,
+            "higher_when_enhanced": 20
+          },
+          "geometric_simultaneous": {
+            "n": 20,
+            "median_ratio": 1.038558425724989,
+            "higher": 11,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 20
+          },
+          "median_log_change": 0.025737553747684938,
+          "fraction_absolute_time": 0.6011413351095188,
+          "timing_changes_sign": 5,
+          "change_vs_upper_time": 6,
+          "change_vs_lower_time": 7,
+          "lab_sign_matches_simultaneous": 6
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 20,
+            "median_ratio": 1.1473214285714286,
+            "higher": 14,
+            "higher_even_reduced": 7,
+            "higher_when_enhanced": 18,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 20,
+            "median_ratio": 1.1480097637325346,
+            "higher": 14,
+            "higher_even_reduced": 6,
+            "higher_when_enhanced": 19,
+            "sign_changes": 3
+          },
+          "1.0": {
+            "n": 20,
+            "median_ratio": 1.0848438079964757,
+            "higher": 14,
+            "higher_even_reduced": 6,
+            "higher_when_enhanced": 19,
+            "sign_changes": 3
+          },
+          "1.5": {
+            "n": 20,
+            "median_ratio": 1.0403341361388145,
+            "higher": 13,
+            "higher_even_reduced": 6,
+            "higher_when_enhanced": 19,
+            "sign_changes": 6
+          }
+        }
+      },
+      "warm": {
+        "visits": 18,
+        "observed": {
+          "n": 18,
+          "median_ratio": 1.1899038461538463,
+          "higher": 17,
+          "higher_even_reduced": 7,
+          "higher_when_enhanced": 17
+        },
+        "median_contrast_mg_L": 4.5,
+        "available_readings": {
+          "4": 11,
+          "2": 5,
+          "0": 1,
+          "3": 1
+        },
+        "supported": 11,
+        "median_supported_contrast_mg_L": 5.0,
+        "optical": {
+          "at_sample_times": {
+            "n": 11,
+            "median_ratio": 1.0303030303030305,
+            "higher": 6,
+            "higher_even_reduced": 2,
+            "higher_when_enhanced": 10
+          },
+          "at_upper_collection": {
+            "n": 11,
+            "median_ratio": 0.9799999999999995,
+            "higher": 5,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 11
+          },
+          "at_lower_collection": {
+            "n": 11,
+            "median_ratio": 0.9690721649484539,
+            "higher": 3,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 11
+          },
+          "geometric_simultaneous": {
+            "n": 11,
+            "median_ratio": 0.9742334829729489,
+            "higher": 5,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 11
+          },
+          "median_log_change": 0.034330570756053724,
+          "fraction_absolute_time": 0.7310161851087894,
+          "timing_changes_sign": 3,
+          "change_vs_upper_time": 3,
+          "change_vs_lower_time": 5,
+          "lab_sign_matches_simultaneous": 4
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 11,
+            "median_ratio": 1.1923076923076923,
+            "higher": 10,
+            "higher_even_reduced": 4,
+            "higher_when_enhanced": 10,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 11,
+            "median_ratio": 1.1676581559472234,
+            "higher": 10,
+            "higher_even_reduced": 4,
+            "higher_when_enhanced": 10,
+            "sign_changes": 0
+          },
+          "1.0": {
+            "n": 11,
+            "median_ratio": 1.1474242941401456,
+            "higher": 10,
+            "higher_even_reduced": 4,
+            "higher_when_enhanced": 10,
+            "sign_changes": 0
+          },
+          "1.5": {
+            "n": 11,
+            "median_ratio": 1.127896508172329,
+            "higher": 9,
+            "higher_even_reduced": 4,
+            "higher_when_enhanced": 10,
+            "sign_changes": 1
+          }
+        }
+      },
+      "cool": {
+        "visits": 19,
+        "observed": {
+          "n": 19,
+          "median_ratio": 1.0434782608695652,
+          "higher": 10,
+          "higher_even_reduced": 7,
+          "higher_when_enhanced": 16
+        },
+        "median_contrast_mg_L": 1.0,
+        "available_readings": {
+          "2": 7,
+          "4": 9,
+          "1": 2,
+          "3": 1
+        },
+        "supported": 9,
+        "median_supported_contrast_mg_L": 0.0,
+        "optical": {
+          "at_sample_times": {
+            "n": 9,
+            "median_ratio": 1.0625000000000002,
+            "higher": 6,
+            "higher_even_reduced": 1,
+            "higher_when_enhanced": 9
+          },
+          "at_upper_collection": {
+            "n": 9,
+            "median_ratio": 1.0546875,
+            "higher": 5,
+            "higher_even_reduced": 1,
+            "higher_when_enhanced": 9
+          },
+          "at_lower_collection": {
+            "n": 9,
+            "median_ratio": 1.0674157303370784,
+            "higher": 6,
+            "higher_even_reduced": 1,
+            "higher_when_enhanced": 9
+          },
+          "geometric_simultaneous": {
+            "n": 9,
+            "median_ratio": 1.0585865428721453,
+            "higher": 6,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 9
+          },
+          "median_log_change": 0.017144536739316152,
+          "fraction_absolute_time": 0.43424208642151785,
+          "timing_changes_sign": 2,
+          "change_vs_upper_time": 3,
+          "change_vs_lower_time": 2,
+          "lab_sign_matches_simultaneous": 2
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 9,
+            "median_ratio": 1.0,
+            "higher": 4,
+            "higher_even_reduced": 3,
+            "higher_when_enhanced": 8,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 9,
+            "median_ratio": 0.9981566741912851,
+            "higher": 4,
+            "higher_even_reduced": 2,
+            "higher_when_enhanced": 9,
+            "sign_changes": 3
+          },
+          "1.0": {
+            "n": 9,
+            "median_ratio": 0.9963167462326071,
+            "higher": 4,
+            "higher_even_reduced": 2,
+            "higher_when_enhanced": 9,
+            "sign_changes": 3
+          },
+          "1.5": {
+            "n": 9,
+            "median_ratio": 0.9944802098606216,
+            "higher": 4,
+            "higher_even_reduced": 2,
+            "higher_when_enhanced": 9,
+            "sign_changes": 5
+          }
+        }
+      },
+      "upper_first": {
+        "visits": 24,
+        "observed": {
+          "n": 24,
+          "median_ratio": 1.1405279503105592,
+          "higher": 18,
+          "higher_even_reduced": 9,
+          "higher_when_enhanced": 21
+        },
+        "median_contrast_mg_L": 3.5,
+        "available_readings": {
+          "2": 7,
+          "4": 14,
+          "1": 1,
+          "3": 2
+        },
+        "supported": 14,
+        "median_supported_contrast_mg_L": 4.0,
+        "optical": {
+          "at_sample_times": {
+            "n": 14,
+            "median_ratio": 1.0729016760023908,
+            "higher": 9,
+            "higher_even_reduced": 3,
+            "higher_when_enhanced": 13
+          },
+          "at_upper_collection": {
+            "n": 14,
+            "median_ratio": 1.0666845598282255,
+            "higher": 8,
+            "higher_even_reduced": 1,
+            "higher_when_enhanced": 14
+          },
+          "at_lower_collection": {
+            "n": 14,
+            "median_ratio": 1.038229128129239,
+            "higher": 8,
+            "higher_even_reduced": 1,
+            "higher_when_enhanced": 14
+          },
+          "geometric_simultaneous": {
+            "n": 14,
+            "median_ratio": 1.0579955191084216,
+            "higher": 9,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 14
+          },
+          "median_log_change": 0.027502991295515145,
+          "fraction_absolute_time": 0.6361751753725574,
+          "timing_changes_sign": 4,
+          "change_vs_upper_time": 5,
+          "change_vs_lower_time": 5,
+          "lab_sign_matches_simultaneous": 5
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 14,
+            "median_ratio": 1.1497252747252746,
+            "higher": 10,
+            "higher_even_reduced": 5,
+            "higher_when_enhanced": 12,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 14,
+            "median_ratio": 1.1480097637325346,
+            "higher": 10,
+            "higher_even_reduced": 4,
+            "higher_when_enhanced": 13,
+            "sign_changes": 1
+          },
+          "1.0": {
+            "n": 14,
+            "median_ratio": 1.0848438079964757,
+            "higher": 10,
+            "higher_even_reduced": 4,
+            "higher_when_enhanced": 13,
+            "sign_changes": 1
+          },
+          "1.5": {
+            "n": 14,
+            "median_ratio": 1.015948132821093,
+            "higher": 9,
+            "higher_even_reduced": 4,
+            "higher_when_enhanced": 13,
+            "sign_changes": 4
+          }
+        }
+      },
+      "lower_first": {
+        "visits": 13,
+        "observed": {
+          "n": 13,
+          "median_ratio": 1.0909090909090908,
+          "higher": 9,
+          "higher_even_reduced": 5,
+          "higher_when_enhanced": 12
+        },
+        "median_contrast_mg_L": 3.0,
+        "available_readings": {
+          "4": 6,
+          "2": 5,
+          "0": 1,
+          "1": 1
+        },
+        "supported": 6,
+        "median_supported_contrast_mg_L": 3.5,
+        "optical": {
+          "at_sample_times": {
+            "n": 6,
+            "median_ratio": 1.0013556555845111,
+            "higher": 3,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 6
+          },
+          "at_upper_collection": {
+            "n": 6,
+            "median_ratio": 0.985590828924162,
+            "higher": 2,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 6
+          },
+          "at_lower_collection": {
+            "n": 6,
+            "median_ratio": 0.9521834363659412,
+            "higher": 1,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 6
+          },
+          "geometric_simultaneous": {
+            "n": 6,
+            "median_ratio": 0.9687294299597853,
+            "higher": 2,
+            "higher_even_reduced": 0,
+            "higher_when_enhanced": 6
+          },
+          "median_log_change": 0.021667557161535234,
+          "fraction_absolute_time": 0.35175602506330983,
+          "timing_changes_sign": 1,
+          "change_vs_upper_time": 1,
+          "change_vs_lower_time": 2,
+          "lab_sign_matches_simultaneous": 1
+        },
+        "hypothetical_lab": {
+          "0.0": {
+            "n": 6,
+            "median_ratio": 1.1254960317460316,
+            "higher": 4,
+            "higher_even_reduced": 2,
+            "higher_when_enhanced": 6,
+            "sign_changes": 0
+          },
+          "0.5": {
+            "n": 6,
+            "median_ratio": 1.1151980214481632,
+            "higher": 4,
+            "higher_even_reduced": 2,
+            "higher_when_enhanced": 6,
+            "sign_changes": 2
+          },
+          "1.0": {
+            "n": 6,
+            "median_ratio": 1.1050720547804904,
+            "higher": 4,
+            "higher_even_reduced": 2,
+            "higher_when_enhanced": 6,
+            "sign_changes": 2
+          },
+          "1.5": {
+            "n": 6,
+            "median_ratio": 1.0951152049345807,
+            "higher": 4,
+            "higher_even_reduced": 2,
+            "higher_when_enhanced": 6,
+            "sign_changes": 2
+          }
+        }
+      },
+      "together": {
+        "visits": 0
+      }
+    },
+    "guards": {
+      "count": true,
+      "signs": false,
+      "uncertainty": false
+    },
+    "passes": false
+  }
+}

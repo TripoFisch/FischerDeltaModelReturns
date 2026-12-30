@@ -1,0 +1,114 @@
+{
+  "id": "heat216-tidalreach-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can the rolling thermal estimate predict an omitted Old River gauge and both Mallard branches?",
+  "summary": "At Old River near Bacon Island, the rolling estimate reduced error to 0.503°C. The two marsh branches gave different answers.",
+  "question": "Does the frozen trailing heat estimate help at additional thermometers it has never used?",
+  "method": [
+    "Old River at Bacon Island has support throughout the seven historical launches, and two Rush Ranch branches have three later windows each. They test river, slough and marsh water with very different exchange. Two channels at the Delta Cross Channel have only one start. No new site is eligible to become a donor here."
+  ],
+  "measured": [
+    "Compare temperatures on matching UTC quarters across seven 2026 issue dates. The original six sites contribute 50,345 readings, the ten other sites 18,031. Five more sensors are reported separately with 12,884 readings. Water and forecast weather agree through 334 hours on six starts and 332 hours on the last."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The Bacon Island thermometer gave 0.503°C root mean square error against 0.846°C for the simulated channel, 0.856°C for holding, 0.568°C for the damped estimate and 0.507°C for daily weighting. The rolling rule beat water and holding together on six of seven starts.",
+    "The rolling estimate reached 0.804°C at First Mallard and 0.853°C at Second Mallard. Channel errors were 0.799°C and 1.011°C. The two single-start locations gave 0.660°C and 0.809°C.",
+    "All earlier channel-temperature checks and 68,376 matched readings were retained. Maximum relative thermal ledger error stayed below four parts in a billion."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The later positions are map projections rather than surveyed sensor depths. Some sites have only one or three usable launches. Hourly observations never receive extra weight by interpolation. These are retrospective estimates of sensor temperatures."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_tidalreach.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Bacon Island supports the hypothesis that a local measured cycle and the recent heat exchange carry information missed by channel means. Each marsh branch has its own water exchange and the comparison cannot isolate that mechanism.",
+  "prediction": "One fully represented new site cannot establish reliable gains over daily weighting. The short marsh histories include a loss against unadjusted water.",
+  "decision": "Retain the rolling method for further offline tests. Keep new sites out of its donor set.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:41:31.484260+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the rolling method for further offline tests. Keep new sites out of its donor set. Recorded at 2026-12-30T17:58:06.422634+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier matched temperature controls and issue clocks",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json"
+    },
+    {
+      "label": "Earlier mapped channels and stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Siting and predeclared coverage",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Frozen rolling point prediction",
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_tidalreach.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/targets.py",
+      "label": "Issue-time eligibility and temperatures"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/replay_sites.py",
+      "label": "Unchanged solver and sensor capture"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

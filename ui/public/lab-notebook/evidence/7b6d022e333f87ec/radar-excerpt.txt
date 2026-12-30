@@ -1,0 +1,41 @@
+Radar classification correction and historical measurements
+
+Source: tools/validation/flooded_ground/README.md
+Original SHA-256: 6f11edc46887d53e722782f23acfb2c540895192c6cbcb493805e3f63706ae74
+Use the original repository file for numerical replay. These excerpts reproduce lines 1 through 5 and 67 through 93. The older scores are historical and have the classification limitations described below.
+
+# Flooded ground: the land beside the water, overtopped (#125, #164), the Cosumnes's flood (#175), and salt and parcels through the ground (#174)
+
+**4 December 2026 qualification of the historical radar comparisons below.** The former OPERA adapter confused S1 WTR with HLS classes: it accepted classes 1 and 2 as water and excluded S1 class 3 (inundated vegetation). The [official S1 specification, section 4.1](https://d2pn8kiwq2w21t.cloudfront.net/documents/OPERA_DSWx-S1_Product_Spec_v1.0.0_D-108761_RevA_2024-08-16_.pdf) defines water as classes 1 and 3; 250/251/255 are masked or missing. The version-2 adapter preserves original WTR pixels and source provenance, excludes old tiles from live summaries, and refetches them before reuse. Old binary-only mosaics, including `water_125.npz`, cannot be repaired from their pixels; `check.py` now rejects them. Historical scores remain recorded evidence under the old interpretation and require a new acquisition/replay before being treated as current validation. Class 0 may include land-cover masking, so even corrected classified non-water is not certain dry ground or evidence of no flooding beneath vegetation. The new adapter does not by itself establish flood depth, hydraulic connection or storage volume.
+
+In 1.0 the map draws land below the water's level as flooded, but the model does not route water onto it. Now the ground beside the network is a flooded-area block (docs/contract.md, `flooded-area`). It takes water only once the level outside is over its bank, and the network carries on with it.
+
+[Original lines 67 through 93]
+
+### 29 November 2026: the forced run against the radar (`check.py`, `results.json`)
+
+**The model.** Every bank face takes Benson's Ferry's stage.
+- The tract fills through its weir as the Mokelumne rises over it: 0.6 km² under water on 20 January (stage 1.5 m), the whole 4.4 km² from 25 January (1.9 m).
+- At the peak (3.68 m, 15 February) it holds 12 million m³. On 14 February alone it takes in 4.4 million m³, 51 m³/s averaged over the day.
+- It drains back to 3 to 4 million m³ by the end of February.
+
+**The radar** (OPERA DSWx-S1, 30 m), per pass over the tract's 439 cells:
+
+| Pass (UTC) | Radar water km² | Model water km² | Hits | Misses | False alarms | CSI |
+|---|---|---|---|---|---|---|
+| 2025-01-26 02:00 | 3.31 | 4.32 | 332 | 0 | 101 | 0.77 |
+| 2025-01-31 02:08 | 3.25 | 4.08 | 324 | 2 | 85 | 0.79 |
+| 2025-02-07 02:00 | 3.40 | 4.38 | 341 | 0 | 98 | 0.78 |
+| 2025-02-12 02:08 | 3.41 | 4.38 | 342 | 0 | 97 | 0.78 |
+| 2025-02-19 01:59 | 3.23 | 4.38 | 324 | 0 | 115 | 0.74 |
+| 2025-02-24 02:08 | 3.33 | 4.36 | 334 | 0 | 103 | 0.76 |
+| 2025-03-03 02:00 | 0.00 | 4.21 | 0 | 0 | 422 | 0.00 |
+| 2025-03-08 02:08 | 3.22 | 4.28 | 323 | 0 | 106 | 0.75 |
+| 2025-03-15 02:00 | 3.37 | 4.32 | 338 | 0 | 95 | 0.78 |
+
+(Every pass is in `results.json`.) On 3 March the radar read no water anywhere on the tract, against 3.2 km² on the passes either side: a pass the radar got wrong, kept as it is.
+
+**What this does and does not test.** The radar sees the tract as water on every pass, 2.8 to 3.4 km² of its 4.4. That includes the dry reference, September to November 2024, and the winter of 2025-26.
+- **The tract is open water all year.** Since its restoration it is tidal, through openings below the tide, so the agreement in February says the model has the tract wet, not that its weir works.
+- **The false alarms are the same 100 or so cells on every pass:** the tract's higher ground and marsh, which the radar does not see as open water.
+- **DWR's Delta grid has no water there at all** (no reservoir, no channel): a gap in the published model's network (#163).

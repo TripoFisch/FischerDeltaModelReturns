@@ -1,0 +1,20 @@
+{
+  "id": "storage-export-guard-20261230",
+  "question": "Can a geometry-only table fitted to the actual input precision retain the best volume gains, including over small tidal stage changes?",
+  "method": [
+    "Freeze the public survey set and current serialization. Treat the rounded levels as the real knots before fitting. Solve two alternatives with no survey names or forecast values. First minimize the maximum volume error at sampled bed and table levels with a surface constraint on both sides of every bed jump and a half-unit rounding margin in exported area. Second minimize the maximum of volume error and error of the local slope of the volume curve on uniform subintervals. Keep the volume objective and area constraints in both. No change in row count or end elevations. Test multiple distinct slopes using fixed vertical scales, not local tidal records.",
+    "Measure on the exact prior benchmark after exporting. Independently check volume extrema at bed grades, interpolation knots and crossings of the true and interpolated area within every open interval. Include shallows. Preserve raw and exported results, with a guard that the final serialized per-site maximum area, volume and typical swing errors must not increase even if the median improves. Include an explicit fallback to the original table at a site whenever a fixed method violates those guards. Compare universal and fallback outcomes separately.",
+    "If neither fixed proposal succeeds automatically, retain it for further scientific tests only. Demonstrate the amount and distribution of the fallback explicitly. Reject any hydraulic promotion until the installed source type, interface and coupling are validated in separate tests. No online optimization or operating input revisions."
+  ],
+  "measured": [
+    "Table widths, actual precision, median site gains, maximum volume and area, exact extrema, shallow errors, exchanged volume and skipped cases."
+  ],
+  "limitations": [
+    "An explicitly guarded fallback is a compression method using known geometry. It does not validate rainfall, the tide phase or an unobserved flood, and cannot be presented as independent forecast skill."
+  ],
+  "reproduction": [
+    "From the private research guest, rerun the frozen survey and bounded table harnesses first. Keep an offline reproducible solver with compact results."
+  ],
+  "registered_at": "2026-12-30T19:15:24.790717+00:00",
+  "baseline": "8612c6f1678ee2fbaf395fa45cd50e18fcaf792b"
+}

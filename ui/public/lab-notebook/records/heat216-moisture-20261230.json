@@ -1,0 +1,153 @@
+{
+  "id": "heat216-moisture-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Should atmospheric moisture follow a forecast front or the previous week?",
+  "summary": "All three changes to atmospheric moisture worsened the unadjusted water calculation on average.",
+  "question": "Could the missed multiday changes come from carrying the same near-surface moisture into a much warmer or colder air mass?",
+  "method": [
+    "The frozen calculation forecasts air temperature and wind but repeats a weekly local dew point, capped at the air temperature. This holds nearly the same absolute moisture through an abrupt change. If air arrives from a new source, conserving relative humidity, retaining the recent difference between air and dew point, or directly using the issued moisture trajectory each suggests a different latent and long-wave heat exchange."
+  ],
+  "measured": [
+    "Compare temperatures on matching UTC quarters across seven 2026 issue dates. The original six sites contribute 50,345 readings, the ten other sites 18,031. Five more sensors are reported separately with 12,884 readings. Water and forecast weather agree through 334 hours on six starts and 332 hours on the last."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Across the earlier six gauges, error rose from 0.816°C to 0.914°C with the preceding relative humidity, 0.921°C with the same air and dew temperature gap, and 0.896°C with the archived forecast dew point. At the other ten the corresponding values were 0.979°C, 1.089°C, 1.096°C and 1.037°C.",
+    "Only the archived moisture forecast improved any full-launch comparison, on two of seven in both groups. At ten sites it helped 3 October from 1.184°C to 1.058°C but worsened 3 September from 1.110°C to 1.301°C. All 21 replays kept the heat ledger within four parts in a billion."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The later positions are map projections rather than surveyed sensor depths. Some sites have only one or three usable launches. Hourly observations never receive extra weight by interpolation. These are retrospective estimates of sensor temperatures."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_moisture.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Changing vapor pressure affects evaporation and downward long-wave heat. A physically plausible change can repair one atmospheric transition and degrade many more.",
+  "prediction": "The three alternatives failed both groups. Energy closure verifies the accounting and does not certify the meteorological input.",
+  "decision": "Reject changing the simulated moisture supply. Check whether point corrections could account for the conflicting response.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:02:24.561178+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject changing the simulated moisture supply. Check whether point corrections could account for the conflicting response. Recorded at 2026-12-30T18:09:09.604894+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/moisture.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier matched temperature controls and issue clocks",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json"
+    },
+    {
+      "label": "Earlier mapped channels and stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Siting and predeclared coverage",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Frozen rolling point prediction",
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py"
+    },
+    {
+      "label": "Extended site receipts and paired thermal controls",
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.json"
+    },
+    {
+      "label": "Earlier surface weather hypotheses",
+      "path": "tools/validation/delta_sky_heat_20261230/delta-sky-local.md"
+    },
+    {
+      "label": "Weather issue and support receipts",
+      "path": "tools/validation/heat216_weather_20261230/skyspan.json"
+    },
+    {
+      "label": "Unchanged atmospheric controls and forcing",
+      "path": "tools/validation/heat216_weather_20261230/run_weather.py"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/moisture.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/moisture.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/moisture-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_moisture.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/sections.py",
+      "label": "Sensor geometry and flow phases"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/phase_check.py",
+      "label": "Phase denominator check"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/compare.py",
+      "label": "Matched controls, omissions and launch resampling"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/targets.py",
+      "label": "Issue-time observations and location locks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/replay_sites.py",
+      "label": "Thermometry and section capture"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/scenes.py",
+      "label": "Thermal signal and depth response"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.py",
+      "label": "Time bands and interval checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/moisture_runs.py",
+      "label": "Three fully coupled moisture trajectories"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

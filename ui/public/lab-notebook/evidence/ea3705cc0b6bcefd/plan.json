@@ -1,0 +1,20 @@
+{
+  "id": "shoreline-bank-filter-20261230",
+  "question": "Can pool symbols cross artificial seams without losing any real bank or island protection?",
+  "method": [
+    "Compare the original packet to three alternatives. First keep only one copy of duplicate edges. Then omit fully matched seams between polygons with water on opposite sides. Finally use the exposed boundary of a valid union, keeping every invalid component unchanged. Keep coverage boxes and explicit exclusion boundaries. Leave reach membership and water selection unchanged.",
+    "Recheck the archived 201 targeted paths and all nine masks. Use independent crossings over exterior and interior rings, plus synthetic islands, coincident boundaries, tiny land gaps and partial overlaps. Include unchanged controls away from water contacts and quantify effect near real Bay pool points. Check all exposed segments against an independent reference and preserve invalid components or revert if uncertain.",
+    "Advance only a portable candidate that improves Bay paths, never opens a tested land crossing, retains coverage and matches the wet boundary. Treat unproven overlays conservatively. Record packet size and offline computation cost. Test fallback to the original with stale or missing metadata before any adoption. No runtime geospatial dependency or new user data."
+  ],
+  "measured": [
+    "Accepted wet crossings, blocked land paths, exposed boundary retention, point proximity, packet length and build cost."
+  ],
+  "limitations": [
+    "A mapped channel does not imply a hydraulic connection. A location near a real pool does not establish how often the production renderer proposes that path. No forecast gain may be claimed."
+  ],
+  "reproduction": [
+    "Run against the original map hashes, archived probes and native collision harness. Save the generation procedure and repeat decisions with separate offline output directories."
+  ],
+  "registered_at": "2026-12-30T18:05:47.294353+00:00",
+  "baseline": "2df887b73d3522202dbf72839fbcd1cbeee45e53"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "budget216-phase-20261230",
+  "title": "Can a phase clock recognize tidal swings that stay above zero?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "A cycle of 24 hours 50 minutes recognized 41 of 54 Freeport warnings in the 15-minute scenario. The corresponding one-hour flow error fell by 39%.",
+  "question": "Can recurring movements identified with the past clock alone provide a safe reason to qualify a three-hour warning?",
+  "method": [
+    "Freeze all the preceding three-hour warnings independent of the new test. Replay complete station and receipt cutoffs. Use the same test at all stations and preserve every warning.",
+    "At each cutoff compare prior 24-hour, 12-hour-25-minute and 24-hour-50-minute movements to the current change. Compare previous-cycle changes against hold over the subsequent measured hour."
+  ],
+  "measured": [
+    "Review coverage by route, station, delay and timing hypothesis. Examine phase error and compare one-hour RMSE, MAE and event wins against fresh hold."
+  ],
+  "limitations": [
+    "A recurring swing may also be a repeated release. An episodic check cannot establish long-window skill or a sensor fault.",
+    "This is an episodic point-gauge test. The Delta inflow hold uses a 25-hour average and remains unchanged."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:45 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:46 UTC. Retain a phase explanation as a shadow diagnostic. Test every eligible update and longer leads before considering any change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_phase_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_phase_20261230/phase_at_issue.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_phase_20261230/check_phase.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_phase_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_phase_20261230/README.md"
+    }
+  ],
+  "physics": "Tide timing is consistent with many sharp Freeport changes, including those with both endpoints above zero. A phase match alone cannot identify the cause.",
+  "prediction": "Against the unchanged raw discharge targets the repeated tidal-day method beat fresh hold at Freeport on both timing scenarios. No phase explanation was assigned to the Gridley or Vernalis events.",
+  "decision": "Retain a phase explanation as a shadow diagnostic. Test every eligible update and longer leads before considering any change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "With uniform 15-minute delay the next-hour RMSE fell from 37.41 to 22.98 m³/s. The projected flow was closer at 38 of 54 episodes.",
+    "On surviving time stamps 9 of 11 episodes matched recurring tidal-day swings. RMSE fell from 39.72 to 20.91 m³/s and MAE from 35.45 to 13.70.",
+    "The 24-hour and half-tidal-day alternatives both missed the recurrence gate and increased error on surviving write times."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

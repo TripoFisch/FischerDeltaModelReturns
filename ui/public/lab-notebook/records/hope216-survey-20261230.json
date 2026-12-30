@@ -1,0 +1,113 @@
+{
+  "id": "hope216-survey-20261230",
+  "title": "Which surveys can independently check the New Hope water line?",
+  "question": "Can a separate terrain survey or historical mapped source test the shape of the failed bank and the low fields at New Hope?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The modern levee crest at the reported failure is 1.63 m higher on the detailed grid. Both lidar products trace to the same survey.",
+  "method": [
+    "Search the public NOAA coastal elevation and USGS National Map catalogs over the original New Hope rectangle, from 121.51 to 121.41 degrees west and 38.19 to 38.27 degrees north. Check metadata before sampling. Prioritize independent historical Delta elevation lidar, then the most recent available one metre survey. Use only bounded local windows. Record unavailable archives, source dates, projection and vertical units.",
+    "Compare to the 3DEP elevation service and prior 1986 levee failure location. A shared 3DEP parent or unknown flight history cannot count as independent terrain. Landsat photographs remain independent of survey elevation but were used in earlier analyses. Do not interpret elevation differences as measured subsidence.",
+    "Test the mapped bank along the short line between the recorded failure and the nearest supported interior cell. Compare local ridge height and horizontal position on the same footprint. Report modern changes and coverage gaps. Reject terrain for site hindcasts when the vertical datum is uncertain or support incomplete."
+  ],
+  "measured": [
+    "Record footprints, sources, age, checksums, usable area, bank height and profile differences in metres. Keep false precision out of decisions. No source can establish a new hydraulic connection from shape alone."
+  ],
+  "limitations": [
+    "The nearest located station is a different point. Current levees need not match the failed structure. Development imagery covers only the 1986 event. No protected validation imagery or gauges are opened.",
+    "These products were collected roughly three decades after the event. Shared lineage, vertical reference and ground change limit any interpretation of the difference at one point."
+  ],
+  "physics": "A narrow ridge can lose substantial height when sampled coarsely. The modern cross-section supports a crest here. Its position and height during the breach remain uncertain.",
+  "prediction": "No water level or forecast was scored. The two gridded products cannot give independent confirmation of the historical levee.",
+  "decision": "Keep modern terrain as a resolution control. Do not cut a breach or change a hydraulic threshold.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "USGS one-metre terrain covers all 55,125,000 samples in the study window. NOAA half-metre and USGS products use related 2017–18 lidar. The newer 2023 levee tiles supplied no usable ground in either set of 972 native probes or in the two profile windows.",
+    "The recorded failure lies 692 m from the nearest active cell centre. The detailed section begins at its highest point, 6.44 m NAVD88. The coarser service gives 4.81 m there. The active centre is 2.73 m on the detailed grid. The NOAA nearest-pixel result is 6.49 m at the failure.",
+    "A western NOAA tile supplied the final 49 of 693 samples. The median absolute height difference from the one-metre survey was 3.1 cm along that line. Across 311,026 interior ground samples the median absolute difference between the one-metre and older gridded service was 2.0 cm.",
+    "Some legacy metadata names failed. One preview showed no 2017 coverage despite complete native samples. The acquisition uses product-specific metadata, native samples and the adjacent tile."
+  ],
+  "reproduction": [
+    "Use the separate survey and event archives described in the field guide, with the earlier event, partition and optical data beside each other. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_geometry_20261230/verify216.py SURVEY_CACHE EVENT_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T15:16:56.507695+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T15:41:43.648839+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_geometry_20261230/survey.md"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/survey.json",
+      "label": "Source catalog, terrain coverage and profile"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/western.json",
+      "label": "Complete half-metre cross-section"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/compare.py",
+      "label": "Terrain and interpolation comparisons"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/segment.py",
+      "label": "Western profile check"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/surveys.py",
+      "label": "Catalog queries"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/metadata.py",
+      "label": "Archive metadata variants"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/coastal.py",
+      "label": "Coastal catalog"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/windows.py",
+      "label": "Small survey windows"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/coverage.py",
+      "label": "Metadata and native tile coverage"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/probes.py",
+      "label": "Native sample checks"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/strips.py",
+      "label": "Bounded one-metre acquisition"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/west.py",
+      "label": "Adjacent lidar tile"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_geometry_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

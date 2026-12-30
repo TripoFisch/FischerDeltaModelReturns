@@ -1,0 +1,137 @@
+{
+  "id": "heat216-yearcycle-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Do observed tidal oscillations help hourly temperatures in a second year?",
+  "summary": "Changing only the daily and tidal swings left hourly errors almost unchanged.",
+  "question": "Can the 2024 statistical forecasts better represent the warmer and cooler hours without changing a single full-day average?",
+  "method": [
+    "The full transfer of the 2026 point estimate lost on daily means in 2024. Testing fluctuations alone separates daily heating and tidal exchange from the much larger uncertainty of the underlying weather trajectory."
+  ],
+  "measured": [
+    "Compare 533,569 historical hourly readings on 22,471 site-days across 142 July to November 2024 launches at six interior gauges and six river or boundary gauges. Daily errors refer to means over identical observed hours."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Replacing both components reduced interior hourly error by only 0.000022°C. River error remained near 1.059°C. Daytime hourly errors failed at both groups.",
+    "The daily-only and tide-only alternatives each failed part of the hourly comparison. Full daily means were held fixed before verification. Incomplete days produced small changes."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "Many starts share the same weather, river events and instrument readings. Atmospheric guidance uses three issued air samples per day. The 2024 statistical water model cannot establish skill of the 2026 hydraulic forecast."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_yearcycle.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "An isolated change in the within-day cycle cannot repair a multi-day heat imbalance. The hour groups are fixed local standard time and do not measure sunlight.",
+  "prediction": "No credible hourly improvement emerged. Differences are smaller than plausible instrument and representativeness errors.",
+  "decision": "Reject replacing the fitted components in the historical weather method.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:55:10.341108+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject replacing the fitted components in the historical weather method. Recorded at 2026-12-30T17:58:31.776501+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/yearcycle.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Open 2024 thermometer dates and support",
+      "path": "tools/validation/heat216_margin_20261230/transfer.md"
+    },
+    {
+      "label": "Pre-issue climate control reconstruction",
+      "path": "tools/validation/heat216_margin_20261230/season.py"
+    },
+    {
+      "label": "Original fortnight air method",
+      "path": "tools/validation/bay_hybrid_20261228/extended_heat.py"
+    },
+    {
+      "label": "Historical issue and field provenance checks",
+      "path": "tools/validation/bay_hybrid_20261228/noaa_air.py"
+    },
+    {
+      "label": "2024 paired clocks and matched air-weather controls",
+      "path": "tools/validation/heat216_tidal_20261230/yearinputs.json"
+    },
+    {
+      "label": "Daily and tidal observation decomposition",
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.md"
+    },
+    {
+      "label": "Controls and first heat impulse experiment",
+      "path": "tools/validation/heat216_tidal_20261230/yearpulse.json"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearcycle.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearcycle.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearcycle-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_yearcycle.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/seasonal_check.py",
+      "label": "Checked archive and common support"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearinputs.py",
+      "label": "Issue clocks and frozen 2024 forecast"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_yearsignal.py",
+      "label": "Paired daily and hourly criteria"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearsignal.py",
+      "label": "Open launch clocks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_yearpulse.py",
+      "label": "Comparison to historical controls"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

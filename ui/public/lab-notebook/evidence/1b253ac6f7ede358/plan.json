@@ -1,0 +1,20 @@
+{
+  "id": "salt-lunar-transfer-20261230",
+  "question": "Can the same timing rule improve a forecast made only from the history at the gauge, including spring and autumn of earlier years?",
+  "method": [
+    "Use only the same 13 prior public station histories and their shifted-week starts. Use the existing mean of the lag and guarded echo. Freeze predictions from prelaunch observations only. No hydraulic series, transferred outcomes, or model training on observations after issue. A different earlier calendar tests portability of the timing method and cannot validate a hydraulic forecast.",
+    "Apply the same three-cycle wave and rate midpoint computed from the station prediction instead of hydraulics. Compare that direct correction, its gradual double M2 start, and the constant half effect. For a different physical alternative select the half-wave common to the component estimates. Infer the wave and rate midpoint separately for lag and guarded echo. At each quarter retain only same-direction changes and apply the smaller absolute correction to the original mean. Use the same 120-hour fading and nonnegative floor. Do not change estimate availability.",
+    "Use the existing 3354 historical controls and score definitions with matched DSM2 subsets only where available. Include five days, complete period, day one, day 14 and the earlier shifted week. Compare spring and autumn 2017 and 2018 separately from 2022 and 2023 and the six recent dates. Require lower dense RMSE and MAE in both later groups for the main windows, no large station losses or lost holding or competitor wins, and no reversal in the earlier week. Retain failures and changed counts."
+  ],
+  "measured": [
+    "Matched errors, eligibility and wins, including comparison with persistence and the 21 and 15 QUAL matches."
+  ],
+  "limitations": [
+    "All starts have been used before and earlier weeks can overlap. No additional hydraulic runs or new competitor coverage are available on the earlier dates."
+  ],
+  "reproduction": [
+    "Use two independent runs of the standard restricted station forecast and verifier. Confirm frozen hashes and scores before recording results."
+  ],
+  "registered_at": "2026-12-30T17:42:08.720697+00:00",
+  "baseline": "227edc1cae87a8300e0cd794357a95d8d216e424"
+}

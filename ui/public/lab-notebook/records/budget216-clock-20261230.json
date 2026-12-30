@@ -1,0 +1,67 @@
+{
+  "id": "budget216-clock-20261230",
+  "title": "Why does the Vernalis error grow on the quarter-hour record?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "One provisional reading during an incomplete hour accounted for 23.70% of all squared error against the held Vernalis flow.",
+  "question": "Does the gap between the hourly and quarter-hour test arise from missing support, isolated measurement excursions or sustained variability?",
+  "method": [
+    "Use the original seven starts and existing measurement copies. Match the same parent hour for the four phase comparisons and preserve each qualifier and timestamp count.",
+    "Identify an isolated excursion only with both immediate neighbors present and a separate return-to-level check. Apply an independent change screen at each comparison gauge."
+  ],
+  "measured": [
+    "Report counts, signed and squared errors, median absolute error, change timing, daily phase contributions, clock coverage, apparent measurement excursions and nearby variation."
+  ],
+  "limitations": [
+    "An isolated signal may be real. The archives can share a sensor error, and the tributaries are too far away to confirm an isolated reading at the same minute.",
+    "This retrospective concentration of error is not evidence of instrument failure on its own. Both archives can contain the same provisional report."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:29 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:30 UTC. Keep every observation in the benchmark and investigate the isolated interval with a gap-aware check before attributing it to either the river or the instrument."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_clock_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_clock_20261230/phase_review.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_clock_20261230/check_phase.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_clock_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_clock_20261230/README.md"
+    }
+  ],
+  "physics": "Testing only fully observed hours made the four phase errors nearly identical. A missing adjacent reading can prevent an immediate return test from firing.",
+  "prediction": "The primary score preserves all 9,375 readings, including the largest discrepancy. The held error remains 11.330 cubic metres per second and the stable-step reduction remains 3.42%.",
+  "decision": "Keep every observation in the benchmark and investigate the isolated interval with a gap-aware check before attributing it to either the river or the instrument.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "results": [
+    "On November 25 at 20:45 UTC a provisional reading missed the held value by 534.056 cubic metres per second, accounting for 95.91% of that start's squared error.",
+    "The 45-minute phase error was 14.814 across all available readings. On 2,333 complete hours all four phase errors were between 9.914 and 9.924.",
+    "The two archived copies agreed. No immediate-neighbor or short-group excursion was flagged at the outlet."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

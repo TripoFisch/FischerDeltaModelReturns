@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-confluence-support-20261230",
+  "title": "Do real Delta confluences direct turbulent mixing toward a monitored reach?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The model routes converging water toward Mallard Island much more often than toward Rio Vista. No three-way connection falls directly at either end of the Old River gauge reach.",
+  "question": "Can the horizontal angle between water entering a confluence plausibly affect suspended material near the Sacramento River and Mallard Island?",
+  "method": [
+    "Recover DWR centerlines and frozen network directions, then calculate the energy of velocity differences at converging ports without modifying flow."
+  ],
+  "measured": [
+    "Report supported junctions, outlet allocations, velocity and angular bounds and the response near all five instruments. Keep uncertain geography separate."
+  ],
+  "limitations": [
+    "The network describes channel approaches in plan. Actual velocity profiles, side flows, junction turbulence, water levels and drag partition are unknown.",
+    "Matching ends on the same modeled network does not establish true directions. Area-mean speeds and incomplete knowledge of other incoming and departing water limit the mechanical interpretation."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:15 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:25 UTC. Test a power-limited effect at every supported junction. Keep energy availability separate from actual release or measured strength."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_confluence_work_20261230/protocol.md"
+    },
+    {
+      "label": "Mapped directions, screening and port energy budgets",
+      "path": "tools/validation/ssc216_confluence_work_20261230/power.py"
+    },
+    {
+      "label": "Orientation, opposing vectors and power controls",
+      "path": "tools/validation/ssc216_confluence_work_20261230/check_power.py"
+    },
+    {
+      "label": "Geometry, support and energy by angle and site",
+      "path": "tools/validation/ssc216_confluence_work_20261230/power.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_confluence_work_20261230/README.md"
+    }
+  ],
+  "physics": "Mapped centerlines gave supported directions on 551 of 553 reaches. All 171 eligible junctions had consistent endpoints. At a typical arm the estimated direction changed by about 16 degrees between 50 and 500 m chords.",
+  "prediction": "The power screen supported a local test for both primary stations. It predicts potential mixing work without predicting the sediment response.",
+  "decision": "Test a power-limited effect at every supported junction. Keep energy availability separate from actual release or measured strength.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Of the 4,032 and 3,984 five-minute steps in the November replays, 4,001 and 3,946 supplied positive power to Mallard Island and 2,096 and 2,196 to Rio Vista.",
+    "Across the three runs Mallard received an estimated 430 to 484 GJ for the 250 m heading. At the first November start that estimate ranged from 351 to 513 GJ with the alternative headings.",
+    "The nominal regional mixing energy was about 3.5 to 4.3 terajoules. Assuming parallel vectors gave only 0.35 to 0.42 terajoules. Computed receiver shares closed with relative discrepancies below 2 × 10⁻¹⁵."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

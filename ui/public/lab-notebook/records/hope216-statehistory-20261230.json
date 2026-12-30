@@ -1,0 +1,80 @@
+{
+  "id": "hope216-statehistory-20261230",
+  "title": "Do independent state archive intervals clarify the role of flood memory?",
+  "question": "Can delays and drainage be tested across all three Woodland winters using the California event archive, separately from the limited federal window?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "A broader archive overturns the apparent gain from delaying the original bank response.",
+  "method": [
+    "Stop all further USGS retrieval after the federal service returned a rate limit after nine dates. Preserve that partial study separately. Request only YBY sensor 1 event readings for the three prior days attached to all twenty registered images, using the state archive path already checked. Use only times before the image and keep the common USGS optical level at the image clock. Compare Pacific standard time against seasonal Pacific time. Require 30 minute maximum gaps, independently for both. No interpolation through missing days.",
+    "Apply the same fixed two-day linear, fast-fill, slow-fill and peak memory tests and a one-day linear alternative. Compare with the instantaneous level over matched eligible days, repeat over all paired federal windows and record mixed results. Keep optical verification and time history distinct. The pressure scale is measured in metres, with no explicit pump, temperature or flow assumptions.",
+    "As an alternative use the change in stage across the preceding three days to identify rising and falling water. Compare nearby station levels across dates. Report direction and matched coverage without inventing a hysteresis correction."
+  ],
+  "measured": [
+    "Require lower error for all supported winters, both optical interpretations in strictly forward 2023, and no adverse high-flow shift before considering a delayed response for transfer. Preserve the source-specific exclusions and disagreements."
+  ],
+  "limitations": [
+    "The two portals probably share the same gauge. Timing and completeness may differ. A matched history is a check on reproducibility, not evidence of two independent gauges.",
+    "Similar agency histories may originate in the same sensor. The fitted offset and memory can trade off against each other."
+  ],
+  "physics": "Part of the gain depends on a compensating stage offset. The physical surface still overpredicts water after a peak.",
+  "prediction": "The 2023 cases use other winters to estimate offsets. Both arms know the observed station level at verification.",
+  "decision": "Do not install a fixed time response. Test the direction of draining and rising water at matched stage.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The state event archive supported 18 dates and 117,593 clear samples. A gap over 30 minutes excluded 5 January 2017 and 27 January 2019. Seven dates also had complete federal history.",
+    "Using standard time, one-day smoothing increased errors from 19,397 to 22,762. Holding the highest level for 72 hours increased them to 26,138.",
+    "With a separate offset learned outside each target year, holding the peak lowered 19,394 errors to 13,696. The spectral test in 2023 improved from 17,201 to 12,172. The 2017 result tied at 943, and on the seasonal clock 2019 also tied. No method qualified across winters."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_margin_20261230/verify216.py STUDY_CACHE EARLIER_ROOT with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T16:00:50.689639+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T16:21:14.933261+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_margin_20261230/statehistory.md"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/statelag216.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/statememory.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/lag216.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/lag.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

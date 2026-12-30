@@ -1,0 +1,11 @@
+# Can preserving the forecast heat anomaly rescue the independent-year transfer?
+
+Registered 2026-12-30T19:03:19.402364+00:00.
+
+Did the early-hour proxy in 2024 alter the mean temperature that the seasonal model expects?
+
+The seasonal calculation learns its atmospheric response against a defined GEFS mean. Replacing that quantity with a proxy can change the average energy signal even if day-to-day changes are plausible. This is structurally different from replaying a heat-budget solver.
+
+Keep the original direct GEFS correction and the seven-day three-phase proxy at all eligible earlier origins. Primary remove the mean of the proposed atmospheric anomaly perturbation over the entire issued 14 days before applying the original direct dose. Alternative recenter the first and second weeks independently. A different alternative uses the previously estimated thermal retention rate to subtract the constant perturbation needed for identical stored anomaly at day 14. Require exact conservation of the respective forecast integral, weekly integrals or modeled last-day effect. Retain the initial six unchanged. Compare the changes and all eligibility checks on the earlier direct seasonal prediction. This is an after-the-fact follow-up to a failure, never a repair using later observations. Use only the 142 earlier open daily starts in July through November 2024. The archive stores GEFS control air temperature at three phases at one point per day. It does not provide the 2026 distributed meteorology. Treat this as a transfer trial for a method, not an independent hydrodynamic validation. Check launch, weather cycle, source publication and the immutable controls. Keep the earlier forecasting equations, gain, damping, start and observation eligibility. No future measurements in forecasts. Score the earlier 12 stations in the same groups with 14 daily scores, weekly and final-day errors, initial and spaced launches, hourly RMSE, 24-hour changes, daily bias and absolute error, site and month subsets and omissions. Require earlier seasonal skill checks versus direct and holding, and improvement in error of hourly changes over 24 hours. Prevent a decision on the basis of one site, month or start offset. The seven 2026 replays cannot be pooled into the annual scores.
+
+See [shared controls and decision criteria](design.md).

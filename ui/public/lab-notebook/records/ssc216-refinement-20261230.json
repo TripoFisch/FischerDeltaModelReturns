@@ -1,0 +1,78 @@
+{
+  "id": "ssc216-refinement-20261230",
+  "title": "How much does the turbulence time step matter?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Evaluating turbulent decay midway through each step removed most of the numerical error. The same sediment forecast still lost.",
+  "question": "Can evaluating turbulent decay midway through the step prevent a slack-water numerical error from changing the sediment verdict?",
+  "method": [
+    "Compare one, four and eight midpoint steps with the original frozen-rate integral and unchanged instantaneous response."
+  ],
+  "measured": [
+    "Check the known slack solution, closure, modeled peaks, station errors and overall differences between refinements."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "The refinement isolates the energy step. The water, release and transport intervals remain five minutes."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 15:20 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 15:35 UTC. Preserve the numerical check. Do not introduce the experimental turbulent energy calculation."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_memory_20261230/refinement.md"
+    },
+    {
+      "label": "Refinement and station evidence",
+      "path": "tools/validation/ssc216_memory_20261230/refined.json"
+    },
+    {
+      "label": "Positive midpoint calculation",
+      "path": "tools/validation/ssc216_memory_20261230/refine.py"
+    },
+    {
+      "label": "Peak and error comparison",
+      "path": "tools/validation/ssc216_memory_20261230/grade_refine.py"
+    },
+    {
+      "label": "Original energy calculation",
+      "path": "tools/validation/ssc216_memory_20261230/memory.py"
+    },
+    {
+      "label": "Exact slack and convergence checks",
+      "path": "tools/validation/ssc216_memory_20261230/check_memory.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_memory_20261230/README.md"
+    },
+    {
+      "label": "Reproduction driver",
+      "path": "tools/validation/ssc216_memory_20261230/reproduce.py"
+    }
+  ],
+  "physics": "The first test lost 7.25% of the energy predicted by the exact slack solution in five minutes. Even 32 substeps missed the 0.1% tolerance. Four midpoint substeps gave a 0.044% error and eight gave 0.011%.",
+  "prediction": "Four and eight substeps agreed within 0.00012% on the tested error scores. Both gave a regional root mean square error of 6.2825 mg/L against 6.2614 for the control.",
+  "decision": "Preserve the numerical check. Do not introduce the experimental turbulent energy calculation.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "results": [
+    "The synthetic test used a four-metre column of water and an initial friction speed of 0.02 m/s. Its exact decay made the numerical shortfall visible without using a gauge.",
+    "The largest change at any of the five output stations between four and eight substeps was 0.00012 mg/L. The largest change in the peak itself was below 0.00005 mg/L. All replays passed mass accounting.",
+    "The paired root mean square error stayed at 5.631 mg/L against 4.799 for the most recent reading."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, then replay and score the trusted archived inputs. The driver checks the numerical evidence against its recorded digest."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

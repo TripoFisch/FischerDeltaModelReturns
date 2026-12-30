@@ -1,0 +1,138 @@
+{
+ "blocks": {
+  "mccormack_williamson": {
+   "cells": 627,
+   "kx": 87176.17589726165,
+   "eastward_median_m": 38.48673656938673,
+   "geod_m_min_median_max": [
+    32.65073189572918,
+    38.63787864437737,
+    50.62048966369571
+   ]
+  },
+  "new_hope": {
+   "cells": 3024,
+   "kx": 87188.16704456031,
+   "eastward_median_m": 60.92708928044867,
+   "geod_m_min_median_max": [
+    41.86990744960115,
+    61.186564402146445,
+    83.46346219927564
+   ]
+  },
+  "west_of_snodgrass": {
+   "cells": 75,
+   "kx": 87188.16704456031,
+   "eastward_median_m": 35.856612352096235,
+   "geod_m_min_median_max": [
+    32.48239411324363,
+    35.991784056952646,
+    37.16866681380456
+   ]
+  }
+ },
+ "pools": {
+  "little_franks_tract": {
+   "unchanged_bins": 447
+  },
+  "mccormack_williamson": {
+   "cells": 546,
+   "kx": 87176.17589726165,
+   "eastward_median_m": 37.293349390217884,
+   "geod_m_min_median_max": [
+    32.65073189572918,
+    37.452042272328654,
+    50.61924070666567
+   ],
+   "area_m2": 5449085.45997364,
+   "asset_sha256": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+   "samples_outside_true_cells": 77,
+   "legacy": {
+    "area_m2": 5426801.021349984,
+    "geographic_sampler_area_m2": 5522400.0,
+    "symmetric_difference_m2": 577565.6449635684,
+    "difference_vs_archived_m2": 0.0,
+    "source_centres_missed": 6,
+    "same_points": true,
+    "sample_count": 1500,
+    "outside": 77,
+    "on_mask": 858,
+    "older_points_outside": 0,
+    "water": [
+     1103,
+     1077,
+     1030,
+     942,
+     1034,
+     1021,
+     736,
+     902
+    ],
+    "land": [
+     396,
+     340,
+     424,
+     453,
+     466,
+     419,
+     533,
+     541
+    ]
+   },
+   "corrected": {
+    "area_m2": 5449085.460000481,
+    "geographic_sampler_area_m2": 5529600.0,
+    "symmetric_difference_m2": 2.810525350318424e-05,
+    "difference_vs_archived_m2": 577565.6449406537,
+    "source_centres_missed": 0,
+    "same_points": false,
+    "sample_count": 1500,
+    "outside": 0,
+    "on_mask": 828,
+    "older_points_outside": 80,
+    "water": [
+     1100,
+     1071,
+     1025,
+     918,
+     1028,
+     1020,
+     729,
+     887
+    ],
+    "land": [
+     398,
+     334,
+     426,
+     465,
+     471,
+     414,
+     540,
+     547
+    ]
+   }
+  }
+ },
+ "checks": {
+  "-31.0": {
+   "area_m2": 110000.00000001681,
+   "hole": true,
+   "stale": true
+  },
+  "38.235": {
+   "area_m2": 110000.00000013642,
+   "hole": true,
+   "stale": true
+  },
+  "52.0": {
+   "area_m2": 110000.00000013823,
+   "hole": true,
+   "stale": true
+  },
+  "61.0": {
+   "area_m2": 110000.0000001388,
+   "hole": true,
+   "stale": true
+  }
+ }
+}

@@ -13,6 +13,11 @@
    "citation": "Achete, F. M., van der Wegen, M., Roelvink, D., and Jaffe, B. (2015). A 2-D process-based model for suspended sediment dynamics: a first step towards ecological modeling. Hydrology and Earth System Sciences 19(6), 2837-2857. https://doi.org/10.5194/hess-19-2837-2015",
    "used": [
     {
+     "file": "docs/lab-notebook/snapshots/delta-cutoff-observed-20261230/python/fdmr_runner/delta.py",
+     "line": 201,
+     "text": "how += f\"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)\""
+    },
+    {
      "file": "python/fdmr_plugins/dsm2/sediment.py",
      "line": 16,
      "text": "Roelvink and Jaffe (2015, ref:achete2015), whose calibrated values the region gives"
@@ -2166,6 +2171,16 @@
     },
     {
      "file": "docs/lab-notebook/snapshots/delta-flood-parts-20261230/python/fdmr_plugins/tidal_network/__init__.py",
+     "line": 52,
+     "text": "by default, common/common_vars.f90; ref:dsm2).\"\"\""
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/delta-pump-driver-20261230/python/fdmr_plugins/tidal_network/__init__.py",
+     "line": 52,
+     "text": "by default, common/common_vars.f90; ref:dsm2).\"\"\""
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/delta-pump-steps-20261230/python/fdmr_plugins/tidal_network/__init__.py",
      "line": 52,
      "text": "by default, common/common_vars.f90; ref:dsm2).\"\"\""
     },
@@ -4905,6 +4920,11 @@
      "file": "regions/sf-bay-delta/places.toml",
      "line": 28,
      "text": "ke_per_ssc = { value = 0.06, source = \"ref:cloern1987\" }"
+    },
+    {
+     "file": "tools/validation/heat216_optics_20261230/sedlight.py",
+     "line": 18,
+     "text": "assert cfg[\"ke0\"][\"source\"] == cfg[\"ke_per_ssc\"][\"source\"] == \"ref:cloern1987\""
     }
    ]
   },
@@ -5780,9 +5800,24 @@
    "citation": "Douglas, D. H. and Peucker, T. K. (1973). Algorithms for the reduction of the number of points required to represent a digitized line or its caricature. Cartographica 10(2), 112-122. https://doi.org/10.3138/FM57-6770-U75U-7727",
    "used": [
     {
-     "file": "python/fdmr_runner/pool_water.py",
+     "file": "docs/lab-notebook/snapshots/heat216-pondoutline-20261230/python/fdmr_runner/pool_water.py",
      "line": 18,
      "text": "(Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's"
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/heat216-pondpaint-20261230/python/fdmr_runner/pool_water.py",
+     "line": 18,
+     "text": "(Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's"
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/heat216-pondsites-20261230/python/fdmr_runner/pool_water.py",
+     "line": 18,
+     "text": "(Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's"
+    },
+    {
+     "file": "python/fdmr_runner/pool_water.py",
+     "line": 19,
+     "text": "Douglas and Peucker simplifier (ref:douglas1973) remains available to"
     }
    ]
   },
@@ -6962,8 +6997,13 @@
     },
     {
      "file": "docs/format.md",
-     "line": 243,
+     "line": 245,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/delta-cutoff-observed-20261230/python/fdmr_runner/delta.py",
+     "line": 349,
+     "text": "Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily"
     },
     {
      "file": "docs/lab-notebook/snapshots/delta-series-samples-20261230/crates/fdmr-compute/src/series.rs",
@@ -15391,6 +15431,16 @@
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
     },
     {
+     "file": "docs/lab-notebook/snapshots/delta-pump-driver-20261230/python/fdmr_plugins/tidal_network/__init__.py",
+     "line": 114,
+     "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/delta-pump-steps-20261230/python/fdmr_plugins/tidal_network/__init__.py",
+     "line": 114,
+     "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
+    },
+    {
      "file": "python/fdmr_plugins/tidal_network/__init__.py",
      "line": 114,
      "text": "wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):"
@@ -15600,7 +15650,7 @@
     {
      "file": "ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html",
      "line": 28,
-     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-delta\">← Lab workbench (2940)</a><h3>On this page</h3><ul><"
+     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-delta\">← Lab workbench (3365)</a><h3>On this page</h3><ul><"
     },
     {
      "file": "ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md",
@@ -16427,6 +16477,21 @@
    "citation": "U.S. Geological Survey (2026). 3D Elevation Program (3DEP) Bare Earth DEM Dynamic service (ImageServer, exportImage). https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
    "used": [
     {
+     "file": "docs/lab-notebook/snapshots/heat216-pondoutline-20261230/python/fdmr_runner/pool_water.py",
+     "line": 171,
+     "text": "return out, float(d[\"dx\"]), 0, (f\"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)\""
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/heat216-pondpaint-20261230/python/fdmr_runner/pool_water.py",
+     "line": 171,
+     "text": "return out, float(d[\"dx\"]), 0, (f\"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)\""
+    },
+    {
+     "file": "docs/lab-notebook/snapshots/heat216-pondsites-20261230/python/fdmr_runner/pool_water.py",
+     "line": 171,
+     "text": "return out, float(d[\"dx\"]), 0, (f\"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)\""
+    },
+    {
      "file": "python/fdmr_adapters/usgs3dep.py",
      "line": 18,
      "text": "References: ref:usgs3dep_image (references.toml). Public domain (USGS)."
@@ -16478,7 +16543,7 @@
     },
     {
      "file": "python/fdmr_runner/pool_water.py",
-     "line": 171,
+     "line": 174,
      "text": "return out, float(d[\"dx\"]), 0, (f\"{src['cells']}: its {d['dx']:.0f} m cells of 3DEP ground (ref:usgs3dep_image)\""
     },
     {
@@ -18756,7 +18821,7 @@
     {
      "file": "ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html",
      "line": 28,
-     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-verification\">← Lab workbench (2940)</a><h3>On this page</h"
+     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-verification\">← Lab workbench (3365)</a><h3>On this page</h"
     },
     {
      "file": "ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md",

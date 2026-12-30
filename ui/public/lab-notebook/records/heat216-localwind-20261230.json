@@ -1,0 +1,130 @@
+{
+  "id": "heat216-localwind-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does a regional forecast of wind direction transfer to the moving-water heat calculation?",
+  "summary": "Local forecast vectors rotated the wind at the channel by 11–21° on average. That barely changed the water temperature score and left the inland error larger.",
+  "question": "With modeled current and the common wind speed held fixed, does spatial interpolation of pre-issue wind vectors improve the direction correction across Delta channels?",
+  "method": [
+    "The four weather stations have weak coverage, especially inland. They suggest that local forecast directions could improve on the center. A direct water calculation can test this without giving post-issue measured winds to the solver."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The five archived weather series represented four unique grid locations. The weighted directional difference from the center ranged from 11.14° to 20.73° by launch. The eligible water covered 98.72–99.18% of area and time inside native wind support. The relative speed change against the static calculation was 0.194–0.234 m/s RMS.",
+    "Inverse-distance interpolation gave channel RMSE of 0.81399°C and station RMSE of 0.53917°C, compared with 0.81396°C and 0.53922°C using the center direction. The nearest grid gave 0.81398°C and 0.53922°C. Uniform weighting gave 0.81422°C and 0.53929°C. The small differences have no established observational significance.",
+    "Compared to the static calculation at 0.81555°C channel and 0.54180°C station RMSE, local direction reduced western channel error by 0.00548°C and increased inland error by 0.00283°C. Three of the six station channels improved. Holding the last reading gave 0.84688°C."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "All cases keep a common forecast wind magnitude and a depth-average current. Meteorological grid locations differ from the water stations. Local wind exposure and vertical shear remain unresolved."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_optics.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The native forecast includes broad regional gradients. Relative wind speeds and transported temperatures changed too little with those directions to explain the regional error contrast.",
+  "prediction": "The candidate did not beat the earlier relative-wind calculation or the nearest grid across both scores. All three variants missed the existing station and regional safeguards.",
+  "decision": "Reject the spatial direction refinement for the present heat calculation. Preserve the air verification separately from the channel forecast.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:15:58.154512+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the spatial direction refinement for the present heat calculation. Preserve the air verification separately from the channel forecast. Recorded at 2026-12-30T16:24:09.638534+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/localwind.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Previous native wind receipts",
+      "path": "tools/validation/delta_marine_air_20261230/sources.json"
+    },
+    {
+      "label": "DWR line archive",
+      "path": "tools/validation/delta_turner_maps_20261230/map.json"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/batch.py",
+      "label": "Direct heat replay and exact restored control"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/localwind.py",
+      "label": "Tested physical alternatives"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/measure_optics.py",
+      "label": "Identical measurements and earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/localwind-levels.json",
+      "label": "Matched stations, source receipts and heat ledgers"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/localwind-changes.json",
+      "label": "Daily temperature changes and timing"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/localwind-checks.json",
+      "label": "Decisions under the registered criteria"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_optics.py",
+      "label": "Recompute safeguards from public evidence"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/windfield.py",
+      "label": "Archive reconstruction for the four grid cells"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip.py",
+      "label": "Common central direction control"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip-levels.json",
+      "label": "Prior paired temperatures"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/chainage.py",
+      "label": "Channel midpoint and direction geometry"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "budget216-signal-20261230",
+  "title": "Can a coherent signal survive conflicting travel times and gauge noise?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Allowing for previously unexplained variability helped Stevinson but weakened the first-day gain at Ripon. None of the three new methods survived the robustness checks.",
+  "question": "Will limiting the effect of an uncertain arrival reduce adverse outcomes without removing the measured gains at other stations?",
+  "method": [
+    "Require a direction robust to all three transit paths or a change exceeding a measurement deadband or earlier unresolved flow differences. Keep decisions independent of station names and measured outcomes after cutoff."
+  ],
+  "measured": [
+    "Use the original one-hour control, all twelve clock and instrument stresses, seven leave-one-date panels, stage-independent discharge and physical residuals. Record null changes and regressions."
+  ],
+  "limitations": [
+    "A change rejected by a signal check can still have carried water. The explicit implied outlet term shows the compensation required. The diagnostics cannot identify an actual inlet, bank or withdrawal.",
+    "Thresholds test uncertainty and do not measure a specific instrument. The additional water term has no independently verified origin."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:22 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:23 UTC. Reject a blanket signal cutoff. Test an explicit finite storage account for any delayed water before assigning it to the river."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_signal_20261230/protocol.md"
+    },
+    {
+      "label": "Uncertainty-screened delivery rules",
+      "path": "tools/validation/budget216_signal_20261230/signal_check.py"
+    },
+    {
+      "label": "Frozen clock and sensitivity checks",
+      "path": "tools/validation/budget216_signal_20261230/compare_rules.py"
+    },
+    {
+      "label": "Information and water controls",
+      "path": "tools/validation/budget216_signal_20261230/check_signal.py"
+    },
+    {
+      "label": "Cases, adverse sites and sensitivity scores",
+      "path": "tools/validation/budget216_signal_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_signal_20261230/README.md"
+    }
+  ],
+  "physics": "The upstream flow and in-flight inventories stayed fixed. The other water needed by the local screen accumulated to 7.33 million cubic metres of absolute adjustments at Colusa across seven starts.",
+  "prediction": "At Stevinson the first-day comparison changed from 10.88% worse than holding to 22.00% better. That win was concentrated in three starts. Ripon dropped from a 56.38% gain to 32.75%.",
+  "decision": "Reject a blanket signal cutoff. Test an explicit finite storage account for any delayed water before assigning it to the river.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "On the four deficit reaches, meter, timing-agreement and local variability screens improved full scores by 0.70%, 0.46% and 0.86%. Each fell below 1%.",
+    "The local rule passed one of twelve clock and instrument checks. The other two passed none. No alternative passed any omitted-date panel."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "salt-front-memory-20261230",
+  "question": "Can we discard a launch correction sooner when a different water mass arrives, while retaining it on slow reaches?",
+  "method": [
+    "Use the six recent simulations and the unchanged 43-gauge launch histories from the phase trust trial. First reproduce the continuous correction and its equal combination with station history. Only the raw simulated trajectory can influence subsequent memory. Do not use a site name, observed outcome or any fitted length scale. Change only the decaying level adjustment, preserving the previous pulse adjustment, half blend and nonnegative clipping.",
+    "Compute the moving 25-hour simulated mean using the same edge conventions as the continuous pulse calculation. Let the scale be the larger of the initial simulated 90th minus 10th percentile and the absolute initial level correction. If both vanish retain the control. Variant one treats the initial water as a gradually replaced parcel. Multiply the existing level correction by the exponential of minus cumulative absolute changes of moving mean divided by the scale. Second allow the original water to return, using absolute displacement from the initial mean in place of cumulative travel. Third test a different hypothesis. A persistent concentration ratio should shrink the correction during dilution. Multiply by the ratio of the moving to opening mean where smaller, keeping the control at zero initial mean. None can amplify the original correction.",
+    "Freeze forecasts and repeat independently before opening verification. Compare five days, full horizons, day one and daily trajectories. Use root mean square and absolute error, changes by date, number of losses above 5 percent, clipping, days 6 to 14, and margins versus holding and QUAL on all 21 and the stricter 15 matches. Highlight Collinsville, Jersey Point, Emmaton and Rio Vista. Require both errors to fall at both main horizons, at least four dates improving, neither a large station loss nor fewer comparator wins, also inspect the earlier and later starts separately. Test synthetic flat, reversing, dilution and near-zero examples."
+  ],
+  "measured": [
+    "Changes in level memory, error, mean bias, early and late gains and losses and matched benchmark differences."
+  ],
+  "limitations": [
+    "A changing modeled concentration is a proxy for replacement, not direct evidence of water age. Conditional replays use full modeled paths and previously examined dates. No alteration to the physical solver or issued forecasts."
+  ],
+  "reproduction": [
+    "Use the same immutable controls and independent evaluator as the phase trust comparison. Preserve the original method and input checksums."
+  ],
+  "registered_at": "2026-12-30T17:26:07.844650+00:00",
+  "baseline": "17f60c2b215e5e9c550160e665e1ed5267977a2e"
+}

@@ -1,0 +1,3 @@
+# Interpolating at the last supported instant
+
+Recorded 2026-12-30T18:47:21.908655+00:00. The first run stopped at the weather support assertion. On 19 November, paired air verification ends at the last three-hour sample at +330 h. Water and weather jointly support +332 h. The already issued weather archive includes +333 and +336. Verify every prior air forecast knot, then use the existing +333 h forecast knot only to interpolate between +330 and +332, following the archived water control. The +333 h sample is excluded from weather verification. Water verification still ends at +332 h. No measurement is carried forward and no additional time or source enters the comparison. This is an implementation note before evaluating the water comparison.

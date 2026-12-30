@@ -1,0 +1,200 @@
+{
+  "chromium": "156.0.8078.79",
+  "tests": [
+    {
+      "map": "sf-bay-delta",
+      "case": "regional",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "delta"
+        ],
+        "sha256": "815260f77ce82ce1275ebbd9038d40fb4b26833114ca09616f22a4b973efda12",
+        "edges": 131829
+      }
+    },
+    {
+      "map": "bosporus",
+      "case": "regional",
+      "asset_requests": 0,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "tidal"
+        ],
+        "sha256": "d1d88246e39d00297f3e66c4634b12fcc3584562e746cfe20ca3f99c6a914d64",
+        "edges": 5716
+      }
+    },
+    {
+      "map": "columbia",
+      "case": "regional",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "tidal"
+        ],
+        "sha256": "781640ab29585d8ec3df0d1cf264d0e4630e21229a26794431939a944114b0d7",
+        "edges": 40269
+      }
+    },
+    {
+      "map": "humboldt-bay",
+      "case": "regional",
+      "asset_requests": 0,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "tidal"
+        ],
+        "sha256": "4b2741314fc30e972632b5699f17e1fff797c8d097f8bdaf74467f2327d6da22",
+        "edges": 12996
+      }
+    },
+    {
+      "map": "mississippi-atchafalaya",
+      "case": "regional",
+      "asset_requests": 0,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "tidal"
+        ],
+        "sha256": "9bdb0cff101c2bc7bbae95c3414e57a14e2a9a3736c113a163f2878ba49a785d",
+        "edges": 349502
+      }
+    },
+    {
+      "map": "ny-harbor",
+      "case": "regional",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "tidal"
+        ],
+        "sha256": "83b0ca109882ea256fd1d373d9e5c9499ca4eecbc0f7f5f417d0dc8a8e7e68c3",
+        "edges": 37999
+      }
+    },
+    {
+      "map": "puget-sound",
+      "case": "regional",
+      "asset_requests": 0,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "tidal"
+        ],
+        "sha256": "d64cc74a98277e009f47054cb54d14606098ca3e22a90903974fd6f78eecd009",
+        "edges": 86721
+      }
+    },
+    {
+      "map": "rhine-meuse",
+      "case": "regional",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "tidal"
+        ],
+        "sha256": "aab7ed4c959a48d7790452a1e493eebd813b668ade8e91621ec532c09eba7081",
+        "edges": 575182
+      }
+    },
+    {
+      "map": "venice-lagoon",
+      "case": "regional",
+      "asset_requests": 0,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "tidal"
+        ],
+        "sha256": "1f8e231c134e18166e8fe36f4c35b7462c7c733812509fcbeb306e6f63832904",
+        "edges": 61138
+      }
+    },
+    {
+      "map": "sf-bay-delta",
+      "case": "generic",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "delta"
+        ],
+        "sha256": "815260f77ce82ce1275ebbd9038d40fb4b26833114ca09616f22a4b973efda12",
+        "edges": 131829
+      }
+    },
+    {
+      "map": "sf-bay-delta",
+      "case": "missing",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "delta"
+        ],
+        "sha256": "9c702577a8b35c005ef5850e22bd1cfb44a56999c60d1354f33af71e0e18abc3",
+        "edges": 161805
+      }
+    },
+    {
+      "map": "sf-bay-delta",
+      "case": "corrupt",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "delta"
+        ],
+        "sha256": "9c702577a8b35c005ef5850e22bd1cfb44a56999c60d1354f33af71e0e18abc3",
+        "edges": 161805
+      }
+    },
+    {
+      "map": "sf-bay-delta",
+      "case": "stale",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "delta"
+        ],
+        "sha256": "9c702577a8b35c005ef5850e22bd1cfb44a56999c60d1354f33af71e0e18abc3",
+        "edges": 161805
+      }
+    },
+    {
+      "map": "sf-bay-delta",
+      "case": "changed",
+      "asset_requests": 0,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "delta"
+        ],
+        "sha256": "5b3ab0c787c07ab182f8587b37c0296254803bf8aef2e2a948f2bc2d3bb54c5c",
+        "edges": 161805
+      }
+    },
+    {
+      "map": "sf-bay-delta",
+      "case": "slow",
+      "asset_requests": 1,
+      "worker": {
+        "wasm": true,
+        "reaches": [
+          "delta"
+        ],
+        "sha256": "9c702577a8b35c005ef5850e22bd1cfb44a56999c60d1354f33af71e0e18abc3",
+        "edges": 161805
+      }
+    }
+  ]
+}

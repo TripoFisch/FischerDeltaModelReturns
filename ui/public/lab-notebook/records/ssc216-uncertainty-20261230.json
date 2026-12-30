@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-uncertainty-20261230",
+  "title": "When should a small difference between instruments be ignored?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The conservative instrument checks avoided changing weak Mallard readings by declining every case. That provides no evidence of better estimates there.",
+  "question": "Can uncertainty at two heights and the time between samples identify when to withhold a depth correction?",
+  "method": [
+    "Use the same archived bottle and optical pairs. Keep the source concentration whenever the two optical signals do not resolve a difference."
+  ],
+  "measured": [
+    "Count changed and unchanged estimates, concentration and logarithmic errors and each uncertainty check at both sites."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "The offset tests represent sensitivity to possible systematic differences between instruments. They do not estimate the accuracy of the installed sensors."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:21 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:24 UTC. Keep an explicit low-confidence category for research comparisons. Do not report an improvement when the rule simply repeats the input in every case."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_optics_20261230/uncertainty.md"
+    },
+    {
+      "label": "Optical abstention and uncertainty rules",
+      "path": "tools/validation/ssc216_optics_20261230/prudent.py"
+    },
+    {
+      "label": "Active visits and errors under three allowances",
+      "path": "tools/validation/ssc216_optics_20261230/uncertainty.json"
+    },
+    {
+      "label": "Weak, reversed and changing readings",
+      "path": "tools/validation/ssc216_optics_20261230/check_prudent.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_optics_20261230/README.md"
+    }
+  ],
+  "physics": "Under the assumed 10% opposing optical offsets, the two Benicia levels agreed on a resolvable direction on 21 of 32 visits. At Mallard there were none. Even with a smaller 5% allowance only two Mallard visits survived the two-time agreement rule.",
+  "prediction": "At the main allowance, using the full ratio only when both times agreed yielded 31.58 mg/L lower-bottle error at Benicia. Repeating the original concentration gave 53.18, but using the uncontracted simultaneous ratio gave 30.33.",
+  "decision": "Keep an explicit low-confidence category for research comparisons. Do not report an improvement when the rule simply repeats the input in every case.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "For the reverse Benicia check, recovering the upper bottle with the agreement rule gave 29.42 mg/L against 26.27 for uncontracted simultaneous ratios. More conservative bounds increased the lower-bottle errors to 37.78 and 38.95.",
+    "At Mallard the primary and 15% allowances returned the source concentration on all 20 visits in both directions. Neither supports a new field calibration.",
+    "The agreement rule retained the advantage over the unmodified reference among Benicia visits in each half, both seasons, every individual omission and under independent laboratory stresses. Its additional benefit over the unrestricted optical ratio was absent."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

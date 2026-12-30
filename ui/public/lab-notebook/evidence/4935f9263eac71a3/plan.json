@@ -1,0 +1,20 @@
+{
+  "id": "sutter-meter-coverage-20261230",
+  "question": "Could the muted Sutter tide reflect a station mix-up, missing negative readings, a filter or a partly independent velocity measurement?",
+  "method": [
+    "Use the exact September 3, October 3 and November 2 starts and 14-day post-issue clocks of the prior public discharge checkpoint, no extra verification days. Begin with agency station location, equipment and public parameter metadata. Compare source and operator identities. Check original unit, sign, gap handling and flags. Do not infer an independent observation from two URLs or names. Check Steamboat alongside Sutter.",
+    "Use anonymous public USGS and CDEC metadata and already open CDEC station series. Only if the sites, parameters and historical clocks are confirmed, collect specific signed discharge or velocity and stage series over these same previously opened station windows. No credentials. Do not request new benchmark periods, change records, fit model parameters or post raw station data. Keep scripts, hashes and aggregate results.",
+    "Count common timestamps, coverage, upstream readings, amplitude, signed differences, resolution and thresholds. Test ±1 hour diagnostic lag on common support only, no retiming. Without distinct evidence, retain uncertainty. Distinguish cross-publication agreement from independent calibration and do not reject any gauge on an imperfect model fit."
+  ],
+  "measured": [
+    "Source names, location offsets, series and unit compatibility, matched counts, sign and clock agreement, missing or undocumented support."
+  ],
+  "limitations": [
+    "Provisional field data and shared instruments do not demonstrate independent section-wide truth. No new operational model change."
+  ],
+  "reproduction": [
+    "Read the published station and sensor descriptions first, then record the allowed sources, digests and reproducible checks."
+  ],
+  "registered_at": "2026-12-30T15:59:59.589169+00:00",
+  "baseline": "49d5bd45453daeb88d01d5e5df4611b8f65ffcbb"
+}

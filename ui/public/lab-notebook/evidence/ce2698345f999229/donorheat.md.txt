@@ -1,0 +1,11 @@
+# Do additional river thermometers improve downstream water temperature?
+
+Registered 2026-12-30T16:43:55.089621+00:00.
+
+Can measured upstream and neighboring channel temperatures at issue repair forecast errors elsewhere when only the measured water volume receives extra heat?
+
+The additional-observation comparison found several monitored channels with stronger thermal errors than those of the six original sites. Separate a real thermal state error from point representativeness by using a full diurnal and near-semidiurnal window. Apply observed differences to water already present in the measured channel, then let the existing transport solver move that water. Do not alter a river temperature boundary, discharge, transfer coefficient or a downstream channel directly.
+
+Freeze the same mapped CDEC channels and 500 m criterion as pondchannels but determine eligibility only from geometry and temperatures up to issue, never subsequent coverage. Exclude every original site and its entire model channel. Over the last 25 hours to issue require at least 48 accepted target quarters, spanning at least 16 hours and ending no more than four hours before issue. Calculate the mean simultaneous measured minus volume-mean channel temperature. Weight this difference by its squared mean divided by its mean square to discount inconsistent deviations. Apply a uniform temperature increment over that original channel at the first post-issue five-minute transport checkpoint. Preserve archived earlier states and record this one delayed initialization increment in joules. Carry the thermal anomaly without further corrections. Average coincident proposals per channel. Require valid temperature and transport closure. Alternatives are full mean difference and the weighted difference confined to the two transport cells bracketing the registered measurement distance. Score the previous six thermometers only, retaining the existing channel and point tests, omission and daily-change safeguards. Track the source cutoff and sensitivity to which donors actually qualified. Hold hydraulic and weather forcings, all other temperatures and future measurements fixed. Explicitly limit conclusions to analysis of retrospectively archived observations with unresolved publication delay.
+
+See [shared controls and decision criteria](design.md).

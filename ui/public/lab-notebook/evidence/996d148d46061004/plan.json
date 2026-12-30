@@ -1,0 +1,20 @@
+{
+  "id": "mccormack-stage-envelope-20261230",
+  "question": "Would giving every opening its own real local river level resolve the apparent flood-area error, or does the terrain itself put visible and hidden water in the wrong order?",
+  "method": [
+    "Before estimating local stage, give three simpler explanations the strongest possible chance. Exhaust every distinct terrain level, static connected spill level and common adjustment of native depth. Compare optimal binary footprints with the installed map, a no-adjustment baseline and an oracle area matched by total visible fraction. Include no wet cells and all wet cells. Never split ties to improve the score. Report false positive and negative counts, volume, required level and disagreement.",
+    "On February 22, 2025, evaluate both full-scene optimistic bounds and transfer a fitted level across disjoint western and eastern halves. Recheck all nine SCL placements and repeat on cells with a same-date bare or open-water majority to limit vegetation effects. Do not combine the latter diagnostic with the whole-tract result.",
+    "Separately give the model a deliberately excessive number of free water surfaces. Partition the grid into 2 by 2 and 4 by 4 rectangles at fixed projected-grid spans. Fit each rectangle independently to the image. Compare their impossible best cases, attainable area and volume with the single-level oracle. A locally improved score is a diagnostic of spatial structure and must not set real water levels."
+  ],
+  "measured": [
+    "Miss counts, transfer errors, level and volume implications, grouped spatial error floors and sensitivity to the image grid."
+  ],
+  "limitations": [
+    "Oracle levels look at the image they score. They bound what these simplified surface models could explain. Neither spatial partitions nor vegetation screening measure a true water level. The hydraulic model may support gradients beyond these families."
+  ],
+  "reproduction": [
+    "Use the same surveyed cells, native water and SCL archive as mccormack-cover-20261230. Replicate from both local input copies. No forcing changes."
+  ],
+  "registered_at": "2026-12-30T19:00:58.420264+00:00",
+  "baseline": "4aa80da97b9f6549fc5a2a915266f67c49604865"
+}

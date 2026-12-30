@@ -1,0 +1,58 @@
+{
+  "id": "hope216-settling-20261230",
+  "title": "Is the small flow reversal real when both sides of a gate settle?",
+  "question": "At constant outside level, how does the continuous storage equation compare with a theta-weighted discrete step near equilibrium, and how should the end flow and the integrated exchange be interpreted?",
+  "phase": "Whole-system quality assessment",
+  "status": "running",
+  "summary": "The preceding numerical experiment found that solving a single time step more accurately still left a tiny reversal at all six interrupted updates. Compare the continuous equation at the same fixed exterior stage before interpreting these reversals physically.",
+  "method": [
+    "Use the archived six all-gates pre-stop states and their earlier reference solutions in hope216-equilibrium. Include those six full steps and first 1/16 retry steps. Reuse all eleven manufactured cases, including exact rest and both ordinary two-centimetre offsets. No new measurements, field dates, reserved observations or live forecasts. The predicate is a constant outside stage over a single isolated step with all active weirs submerged and no imposed exchange other than those gates.",
+    "Compute the exact settling time from the volume curve and the active weir laws. Integrate the transformed differential equation on each piece of the actual area curve, split at storage knots, then invert time monotonically to find the end state. Verify times against independent numerical quadrature for both signs. Check no post-equilibrium overshoot, mass balance, stable endpoints and the time-varying role of dt. Retain any failed controls.",
+    "Compare the prior theta = 0.6 reference using recorded prior flows with a reconstructed theta = 0.6 using gate-law prior flows, a fully implicit endpoint diagnostic, and the continuous solution. Test whether the first two produce a change of flow direction without an imposed stage change. Compare end flow, theta-weighted net volume, full exchange scale if opposing terms were treated as gross flow, and actual storage difference. A weighted absolute sum is a diagnostic only. It is not a claim about how tracers were advanced.",
+    "At the two-centimetre offsets include a time-refinement control for the equation with the same constant stage. Reject a general change of time integration from these isolated tests even if a different rule performs better for the six flat boundary steps. Do not change production solvers, their tolerances, gate properties, releases or flags."
+  ],
+  "measured": [
+    "Settling time, head, signed end inflow, one-step storage change, weighted flux terms, sign reversals, quadrature difference in seconds, exact-equilibrium controls and ordinary-flow time refinement. Require time agreement within 1e-7 seconds or 1e-9 relative and numerical water closure within 1e-6 cubic metres on the reduced equations."
+  ],
+  "limitations": [
+    "Prescribed stage may actually represent rounded or interpolated gauge readings. Real water may continue to move due to inertia, local head differences or variable stage. These tests use an instantaneous weir law and a single well-mixed storage curve."
+  ],
+  "reproduction": [
+    "Run the bounded offline comparisons on the existing native extension. Preserve source and input hashes and repeat against the frozen receipts."
+  ],
+  "physics": "A continuous limit of an idealized weir equation is a mathematical reference only.",
+  "physics_verdict": "diagnostic",
+  "prediction": "No forecast score or comparison to another model.",
+  "prediction_verdict": "not-evaluated",
+  "decision": "Retain all current settings pending evidence.",
+  "decision_verdict": "research",
+  "results": [
+    "Pending offline checks."
+  ],
+  "date": "2026-12-30",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T19:18:52.602929+00:00 before evaluating new results."
+    }
+  ],
+  "inputs": {
+    "tools/validation/pool_precision_transition_20261230/precision.json": "9c7e027d2ee19a80a472785dd5f0d81d8f35eedecd7aacc9e204519e2fe9620b",
+    "tools/validation/pool_precision_transition_20261230/precision.py": "048d71a77892c381ba56f6fc440cffe771c10c75250cb8d5b71fc8687cc78abd",
+    "tools/validation/pool_precision_transition_20261230/plan.json": "fbf5f30bd8101778678d82cbb00b280a0ead6401a7cb15662e4b4e32fe90b2a7",
+    "tools/validation/mccormack_live_pool_20261230/pool.py": "d1d36553500b6c148d970d65219a6ec04015b3208810e251561a8b7d1441515b",
+    "crates/fdmr-math/src/saint_venant/gate.rs": "c531e6794930907131208c2f1cb1848e70fa1bd1cebede26c905db7e5c47c7de",
+    "crates/fdmr-math/src/saint_venant/mod.rs": "a16fa947449c9bd01a2439774f1d5a51bfbdaa8834d2d40b962111d4b6555f7e",
+    "crates/fdmr-math/src/saint_venant/section.rs": "85821c623ad16a68e03b1e1d0cbc8b8449e6007f647d82a9bda9683a696a9df8",
+    "crates/fdmr-py/src/lib.rs": "2bde89b7efd88900fb92aa218420a3eeb6ca3d313808d8663d2de1f0792ff9b7",
+    "tools/validation/flooded_ground/stage_ben.json": "f06e84616650f1e3fcff8d21903cfe4456d506ac6d4fc986a3f150f3afe0367e",
+    "python/fdmr_plugins/dsm2/operate.py": "ccacced7faabc30a7e9cac5abcdbd166fc6ce9874ea1d9d8148e18e960b31cb3",
+    "crates/fdmr-math/src/lib.rs": "e06372121b0633ee34cbc8797dc55c3eea7897c8f0421061ebd4136421eb3632",
+    "tools/validation/hope216_equilibrium_20261230/plan.json": "664f38c3beb35682f63f7273680c7900b3cc3fc1ce5db64742ef25b8fa26b58f",
+    "tools/validation/hope216_equilibrium_20261230/states.json": "15aaa3f25e5d73ced89d0852c0acb42d68df657c8648ab10dc00ee33048455b1",
+    "tools/validation/hope216_equilibrium_20261230/balance.json": "ef38b7e8a639f5dc4bd1b5bc8fe4e008436767e3dbd5c5ec918dd8d82770a7b4",
+    "tools/validation/hope216_equilibrium_20261230/equilibrium.py": "804cfe0463408f3cb0a154b9204dcd162bab89508396e894dbecef34563f6be7",
+    "tools/validation/hope216_equilibrium_20261230/case216.py": "060f03b624024c568a4d8ac3ed9d42f73c3487213a69d139c13f077878974812",
+    "tools/validation/hope216_equilibrium_20261230/balance.py": "785c20e401063659c25eaa1b659fd4e1f4c2b319fd0049545a90d4e10afa46ed"
+  }
+}

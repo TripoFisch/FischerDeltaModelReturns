@@ -1,0 +1,19 @@
+{
+  "id": "salt-lunar-duration-20261230",
+  "question": "Does a short clock correction help at a gauge without assuming the same mismatch throughout the forecast?",
+  "method": [
+    "Use the same frozen station data, six lunar cycles strictly before issue and 26 calendar clocks. Keep the station mean, direct shift and half-strength controls. Use no hydraulic series. Compare four prespecified alternatives for the wave and rate midpoint before clipping. First, replace the 120-hour decay with one double M2 period. Second, apply only half strength with that shorter memory. Third, use a continuously varying correction from the earlier three cycles. Project their centered residuals on the candidate opening change and use the median clipped fraction, with the same 62-slot coverage and the original five-day decay. Fourth, estimate the shift in both half-weeks. Require the signed wave and limb directions to agree across both intervals with no contradictory directions. Apply the smaller change common to both half-week proposals at each quarter and keep the original decay.",
+    "Evaluate the two later calendar groups, the 2017 and 2018 group, each preceding week and matched QUAL and holding rows on identical support. Check both errors, the first and last day and large station losses. Require lower RMSE and MAE on the five-day and complete horizons in the two later groups, no reversals on shifted-week dense comparisons, no lost matched wins or large station losses on main comparisons. No station-specific parameters."
+  ],
+  "measured": [
+    "Errors, large losses, matched margins, agreement of transfer date results."
+  ],
+  "limitations": [
+    "The same station histories recur. This is an offline comparison of timing rules. No new seasons, issued products or new hydraulic comparisons."
+  ],
+  "reproduction": [
+    "Reproduce all station and original timing controls from the prior restricted study. Run two separate forecasts before grading."
+  ],
+  "registered_at": "2026-12-30T17:44:46.420804+00:00",
+  "baseline": "283ac1f74efcf0efa9562c905d44ec86e6bccecc"
+}

@@ -1,0 +1,1932 @@
+{
+  "areas": {
+    "bank": {
+      "assigned": 477,
+      "broad": [
+        318,
+        148
+      ],
+      "classes": [
+        0,
+        0,
+        222,
+        0,
+        795,
+        175,
+        1,
+        157,
+        8,
+        0,
+        0,
+        0
+      ],
+      "clear": 971,
+      "disagree": 3,
+      "excess_after_unseen_wet": {
+        "nir": 88,
+        "swir": 87
+      },
+      "lift": 229,
+      "median_ndvi": 0.6859698973618611,
+      "nir": 2,
+      "nir_added": 21,
+      "paired": 971,
+      "rejected": 387,
+      "size": 1358,
+      "swir": 3,
+      "swir_added": 33,
+      "vegetation": 944
+    },
+    "channel": {
+      "assigned": 1139,
+      "broad": [
+        295,
+        246
+      ],
+      "classes": [
+        0,
+        0,
+        559,
+        0,
+        280,
+        24,
+        38,
+        239,
+        8,
+        0,
+        0,
+        0
+      ],
+      "clear": 342,
+      "disagree": 5,
+      "excess_after_unseen_wet": {
+        "nir": 292,
+        "swir": 291
+      },
+      "lift": 371,
+      "median_ndvi": 0.6021347045738786,
+      "nir": 41,
+      "nir_added": 88,
+      "paired": 342,
+      "rejected": 806,
+      "size": 1148,
+      "swir": 42,
+      "swir_added": 111,
+      "vegetation": 290
+    },
+    "other": {
+      "assigned": 0,
+      "broad": [
+        1458,
+        1372
+      ],
+      "classes": [
+        0,
+        0,
+        621,
+        0,
+        1945,
+        1280,
+        15,
+        550,
+        6,
+        0,
+        0,
+        0
+      ],
+      "clear": 3240,
+      "disagree": 0,
+      "excess_after_unseen_wet": {
+        "nir": -1192,
+        "swir": -1192
+      },
+      "lift": 445,
+      "median_ndvi": 0.5377935134774041,
+      "nir": 15,
+      "nir_added": 21,
+      "paired": 3240,
+      "rejected": 1177,
+      "size": 4417,
+      "swir": 15,
+      "swir_added": 25,
+      "vegetation": 2769
+    }
+  },
+  "columns": [
+    "clear",
+    "wet",
+    "false_wet",
+    "missed"
+  ],
+  "counts": {
+    "normal_nir": {
+      "contact": {
+        "balanced": 0.67680756,
+        "counts": [
+          4553,
+          58,
+          38,
+          37
+        ],
+        "false_wet_rate": 0.00845384,
+        "iou": 0.21875,
+        "missed_wet_rate": 0.63793103,
+        "precision": 0.3559322,
+        "wrong": 75
+      },
+      "reference": {
+        "balanced": 0.77703003,
+        "counts": [
+          4553,
+          58,
+          687,
+          17
+        ],
+        "false_wet_rate": 0.15283648,
+        "iou": 0.05503356,
+        "missed_wet_rate": 0.29310345,
+        "precision": 0.05631868,
+        "wrong": 704
+      },
+      "stage": {
+        "balanced": 0.79187987,
+        "counts": [
+          4553,
+          58,
+          631,
+          16
+        ],
+        "false_wet_rate": 0.1403782,
+        "iou": 0.06095791,
+        "missed_wet_rate": 0.27586207,
+        "precision": 0.06240713,
+        "wrong": 647
+      },
+      "static": {
+        "balanced": 0.81996663,
+        "counts": [
+          4553,
+          58,
+          301,
+          17
+        ],
+        "false_wet_rate": 0.06696329,
+        "iou": 0.11420613,
+        "missed_wet_rate": 0.29310345,
+        "precision": 0.11988304,
+        "wrong": 318
+      }
+    },
+    "normal_swir": {
+      "contact": {
+        "balanced": 0.67921582,
+        "counts": [
+          4553,
+          60,
+          37,
+          38
+        ],
+        "false_wet_rate": 0.00823503,
+        "iou": 0.22680412,
+        "missed_wet_rate": 0.63333333,
+        "precision": 0.37288136,
+        "wrong": 75
+      },
+      "reference": {
+        "balanced": 0.76521441,
+        "counts": [
+          4553,
+          60,
+          687,
+          19
+        ],
+        "false_wet_rate": 0.15290452,
+        "iou": 0.05488621,
+        "missed_wet_rate": 0.31666667,
+        "precision": 0.05631868,
+        "wrong": 706
+      },
+      "stage": {
+        "balanced": 0.77977966,
+        "counts": [
+          4553,
+          60,
+          631,
+          18
+        ],
+        "false_wet_rate": 0.14044069,
+        "iou": 0.06078148,
+        "missed_wet_rate": 0.3,
+        "precision": 0.06240713,
+        "wrong": 649
+      },
+      "static": {
+        "balanced": 0.81661473,
+        "counts": [
+          4553,
+          60,
+          300,
+          18
+        ],
+        "false_wet_rate": 0.06677053,
+        "iou": 0.11666667,
+        "missed_wet_rate": 0.3,
+        "precision": 0.12280702,
+        "wrong": 318
+      }
+    },
+    "sensitivity_nir": {
+      "contact": {
+        "balanced": 0.63502183,
+        "counts": [
+          5598,
+          188,
+          93,
+          134
+        ],
+        "false_wet_rate": 0.01719039,
+        "iou": 0.19217082,
+        "missed_wet_rate": 0.71276596,
+        "precision": 0.36734694,
+        "wrong": 227
+      },
+      "reference": {
+        "balanced": 0.79703661,
+        "counts": [
+          5598,
+          188,
+          1045,
+          40
+        ],
+        "false_wet_rate": 0.19316081,
+        "iou": 0.12003244,
+        "missed_wet_rate": 0.21276596,
+        "precision": 0.124057,
+        "wrong": 1085
+      },
+      "stage": {
+        "balanced": 0.80267432,
+        "counts": [
+          5598,
+          188,
+          984,
+          40
+        ],
+        "false_wet_rate": 0.1818854,
+        "iou": 0.12627986,
+        "missed_wet_rate": 0.21276596,
+        "precision": 0.13074205,
+        "wrong": 1024
+      },
+      "static": {
+        "balanced": 0.78911098,
+        "counts": [
+          5598,
+          188,
+          584,
+          59
+        ],
+        "false_wet_rate": 0.10794824,
+        "iou": 0.16709845,
+        "missed_wet_rate": 0.31382979,
+        "precision": 0.18092567,
+        "wrong": 643
+      }
+    },
+    "sensitivity_swir": {
+      "contact": {
+        "balanced": 0.6502207,
+        "counts": [
+          5598,
+          229,
+          75,
+          157
+        ],
+        "false_wet_rate": 0.01396908,
+        "iou": 0.23684211,
+        "missed_wet_rate": 0.68558952,
+        "precision": 0.48979592,
+        "wrong": 232
+      },
+      "reference": {
+        "balanced": 0.7827395,
+        "counts": [
+          5598,
+          229,
+          1020,
+          56
+        ],
+        "false_wet_rate": 0.18997951,
+        "iou": 0.13851081,
+        "missed_wet_rate": 0.24454148,
+        "precision": 0.14501257,
+        "wrong": 1076
+      },
+      "stage": {
+        "balanced": 0.77703759,
+        "counts": [
+          5598,
+          229,
+          964,
+          61
+        ],
+        "false_wet_rate": 0.17954926,
+        "iou": 0.14082146,
+        "missed_wet_rate": 0.26637555,
+        "precision": 0.14840989,
+        "wrong": 1025
+      },
+      "static": {
+        "balanced": 0.7819099,
+        "counts": [
+          5598,
+          229,
+          560,
+          76
+        ],
+        "false_wet_rate": 0.10430248,
+        "iou": 0.19391635,
+        "missed_wet_rate": 0.33187773,
+        "precision": 0.21458626,
+        "wrong": 636
+      }
+    }
+  },
+  "days": {
+    "2017-05-10": {
+      "areas": {
+        "bank": {
+          "assigned": 69,
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            100,
+            23,
+            0,
+            65,
+            6,
+            0,
+            0,
+            0
+          ],
+          "clear": 123,
+          "disagree": 0,
+          "index": 0.6123399301513388,
+          "lift": 31,
+          "nir": 0,
+          "nir_added": 2,
+          "paired": 123,
+          "reflectance": [
+            0.0798,
+            0.254,
+            0.1814,
+            0.0637
+          ],
+          "rejected": 71,
+          "size": 194,
+          "swir": 0,
+          "swir_added": 4,
+          "vegetation": 118
+        },
+        "channel": {
+          "assigned": 163,
+          "classes": [
+            0,
+            0,
+            0,
+            0,
+            29,
+            1,
+            0,
+            130,
+            4,
+            0,
+            0,
+            0
+          ],
+          "clear": 30,
+          "disagree": 0,
+          "index": 0.587641681626644,
+          "lift": 56,
+          "nir": 0,
+          "nir_added": 5,
+          "paired": 30,
+          "reflectance": [
+            0.08405,
+            0.2515,
+            0.16065000000000002,
+            0.0648
+          ],
+          "rejected": 134,
+          "size": 164,
+          "swir": 0,
+          "swir_added": 17,
+          "vegetation": 30
+        },
+        "other": {
+          "assigned": 0,
+          "classes": [
+            0,
+            0,
+            64,
+            0,
+            49,
+            233,
+            0,
+            279,
+            6,
+            0,
+            0,
+            0
+          ],
+          "clear": 282,
+          "disagree": 0,
+          "index": 0.2028618095970133,
+          "lift": 91,
+          "nir": 0,
+          "nir_added": 1,
+          "paired": 282,
+          "reflectance": [
+            0.10055,
+            0.19,
+            0.21484999999999999,
+            0.1094
+          ],
+          "rejected": 349,
+          "size": 631,
+          "swir": 0,
+          "swir_added": 2,
+          "vegetation": 95
+        }
+      },
+      "errors": {
+        "normal_nir": {
+          "contact": [
+            435,
+            0,
+            0,
+            0
+          ],
+          "reference": [
+            435,
+            0,
+            89,
+            0
+          ],
+          "stage": [
+            435,
+            0,
+            76,
+            0
+          ],
+          "static": [
+            435,
+            0,
+            30,
+            0
+          ]
+        },
+        "normal_swir": {
+          "contact": [
+            435,
+            0,
+            0,
+            0
+          ],
+          "reference": [
+            435,
+            0,
+            89,
+            0
+          ],
+          "stage": [
+            435,
+            0,
+            76,
+            0
+          ],
+          "static": [
+            435,
+            0,
+            30,
+            0
+          ]
+        },
+        "sensitivity_nir": {
+          "contact": [
+            613,
+            8,
+            0,
+            8
+          ],
+          "reference": [
+            613,
+            8,
+            154,
+            1
+          ],
+          "stage": [
+            613,
+            8,
+            136,
+            1
+          ],
+          "static": [
+            613,
+            8,
+            81,
+            3
+          ]
+        },
+        "sensitivity_swir": {
+          "contact": [
+            613,
+            23,
+            0,
+            23
+          ],
+          "reference": [
+            613,
+            23,
+            141,
+            3
+          ],
+          "stage": [
+            613,
+            23,
+            124,
+            4
+          ],
+          "static": [
+            613,
+            23,
+            69,
+            6
+          ]
+        }
+      },
+      "red": {
+        "dtype": "uint16",
+        "sha256": "ba00446d47065290350ab65e08c679f053308a1eb92071c8b5b224a5c5ad2b81",
+        "shape": [
+          198,
+          300
+        ],
+        "url": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/10/S/FH/2017/05/10/S2A_MSIL2A_20170510T184921_N0212_R113_T10SFH_20210209T143430.SAFE/GRANULE/L2A_T10SFH_A009834_20170510T185915/IMG_DATA/R10m/T10SFH_20170510T184921_B04_10m.tif"
+      }
+    },
+    "2018-01-20": {
+      "areas": {
+        "bank": {
+          "assigned": 55,
+          "classes": [
+            0,
+            0,
+            80,
+            0,
+            0,
+            88,
+            1,
+            25,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 89,
+          "disagree": 0,
+          "index": 0.3811320754716981,
+          "lift": 59,
+          "nir": 1,
+          "nir_added": 2,
+          "paired": 89,
+          "reflectance": [
+            0.0323,
+            0.0933,
+            0.1485,
+            0.0426
+          ],
+          "rejected": 105,
+          "size": 194,
+          "swir": 1,
+          "swir_added": 1,
+          "vegetation": 85
+        },
+        "channel": {
+          "assigned": 162,
+          "classes": [
+            0,
+            0,
+            133,
+            0,
+            0,
+            3,
+            18,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 21,
+          "disagree": 0,
+          "index": -0.4182825484764543,
+          "lift": 39,
+          "nir": 18,
+          "nir_added": 11,
+          "paired": 21,
+          "reflectance": [
+            0.0537,
+            0.021,
+            0.0286,
+            0.0516
+          ],
+          "rejected": 143,
+          "size": 164,
+          "swir": 18,
+          "swir_added": 5,
+          "vegetation": 3
+        },
+        "other": {
+          "assigned": 0,
+          "classes": [
+            0,
+            0,
+            91,
+            0,
+            14,
+            478,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 492,
+          "disagree": 0,
+          "index": 0.3985548485005259,
+          "lift": 55,
+          "nir": 0,
+          "nir_added": 0,
+          "paired": 492,
+          "reflectance": [
+            0.03105,
+            0.09065000000000001,
+            0.1556,
+            0.0386
+          ],
+          "rejected": 139,
+          "size": 631,
+          "swir": 0,
+          "swir_added": 0,
+          "vegetation": 454
+        }
+      },
+      "errors": {
+        "normal_nir": {
+          "contact": [
+            602,
+            19,
+            0,
+            19
+          ],
+          "reference": [
+            602,
+            19,
+            8,
+            2
+          ],
+          "stage": [
+            602,
+            19,
+            15,
+            1
+          ],
+          "static": [
+            602,
+            19,
+            3,
+            1
+          ]
+        },
+        "normal_swir": {
+          "contact": [
+            602,
+            19,
+            0,
+            19
+          ],
+          "reference": [
+            602,
+            19,
+            8,
+            2
+          ],
+          "stage": [
+            602,
+            19,
+            15,
+            1
+          ],
+          "static": [
+            602,
+            19,
+            3,
+            1
+          ]
+        },
+        "sensitivity_nir": {
+          "contact": [
+            755,
+            32,
+            0,
+            32
+          ],
+          "reference": [
+            755,
+            32,
+            54,
+            4
+          ],
+          "stage": [
+            755,
+            32,
+            69,
+            3
+          ],
+          "static": [
+            755,
+            32,
+            31,
+            3
+          ]
+        },
+        "sensitivity_swir": {
+          "contact": [
+            755,
+            25,
+            0,
+            25
+          ],
+          "reference": [
+            755,
+            25,
+            60,
+            3
+          ],
+          "stage": [
+            755,
+            25,
+            75,
+            2
+          ],
+          "static": [
+            755,
+            25,
+            37,
+            2
+          ]
+        }
+      },
+      "red": {
+        "dtype": "uint16",
+        "sha256": "f0ffc82909c879f9bb3be1c99545212b359550ccce3e380ed33a67c6ef340ad0",
+        "shape": [
+          198,
+          300
+        ],
+        "url": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/10/S/FH/2018/01/20/S2B_MSIL2A_20180120T185709_N0212_R113_T10SFH_20201014T072536.SAFE/GRANULE/L2A_T10SFH_A004572_20180120T185704/IMG_DATA/R10m/T10SFH_20180120T185709_B04_10m.tif"
+      }
+    },
+    "2018-03-26": {
+      "areas": {
+        "bank": {
+          "assigned": 69,
+          "classes": [
+            0,
+            0,
+            56,
+            0,
+            96,
+            36,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 132,
+          "disagree": 0,
+          "index": 0.5624015413596937,
+          "lift": 44,
+          "nir": 0,
+          "nir_added": 3,
+          "paired": 132,
+          "reflectance": [
+            0.04995,
+            0.17049999999999998,
+            0.1645,
+            0.046
+          ],
+          "rejected": 62,
+          "size": 194,
+          "swir": 0,
+          "swir_added": 6,
+          "vegetation": 129
+        },
+        "channel": {
+          "assigned": 163,
+          "classes": [
+            0,
+            0,
+            125,
+            0,
+            11,
+            10,
+            8,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 29,
+          "disagree": 0,
+          "index": 0.4484563055991628,
+          "lift": 52,
+          "nir": 8,
+          "nir_added": 13,
+          "paired": 29,
+          "reflectance": [
+            0.0597,
+            0.1498,
+            0.1466,
+            0.0561
+          ],
+          "rejected": 135,
+          "size": 164,
+          "swir": 8,
+          "swir_added": 10,
+          "vegetation": 21
+        },
+        "other": {
+          "assigned": 0,
+          "classes": [
+            0,
+            0,
+            21,
+            0,
+            342,
+            254,
+            0,
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 596,
+          "disagree": 0,
+          "index": 0.5377935134774041,
+          "lift": 23,
+          "nir": 0,
+          "nir_added": 1,
+          "paired": 596,
+          "reflectance": [
+            0.0518,
+            0.1704,
+            0.1831,
+            0.0472
+          ],
+          "rejected": 35,
+          "size": 631,
+          "swir": 0,
+          "swir_added": 0,
+          "vegetation": 579
+        }
+      },
+      "errors": {
+        "normal_nir": {
+          "contact": [
+            757,
+            8,
+            0,
+            0
+          ],
+          "reference": [
+            757,
+            8,
+            80,
+            0
+          ],
+          "stage": [
+            757,
+            8,
+            63,
+            0
+          ],
+          "static": [
+            757,
+            8,
+            21,
+            0
+          ]
+        },
+        "normal_swir": {
+          "contact": [
+            757,
+            8,
+            0,
+            0
+          ],
+          "reference": [
+            757,
+            8,
+            80,
+            0
+          ],
+          "stage": [
+            757,
+            8,
+            63,
+            0
+          ],
+          "static": [
+            757,
+            8,
+            21,
+            0
+          ]
+        },
+        "sensitivity_nir": {
+          "contact": [
+            876,
+            25,
+            0,
+            12
+          ],
+          "reference": [
+            876,
+            25,
+            140,
+            1
+          ],
+          "stage": [
+            876,
+            25,
+            119,
+            2
+          ],
+          "static": [
+            876,
+            25,
+            60,
+            4
+          ]
+        },
+        "sensitivity_swir": {
+          "contact": [
+            876,
+            24,
+            0,
+            11
+          ],
+          "reference": [
+            876,
+            24,
+            142,
+            2
+          ],
+          "stage": [
+            876,
+            24,
+            122,
+            4
+          ],
+          "static": [
+            876,
+            24,
+            63,
+            6
+          ]
+        }
+      },
+      "red": {
+        "dtype": "uint16",
+        "sha256": "0577b4e555b37269bd8580a8b7ddfe1948059de6addd129282e8eb5cc4a3a0f7",
+        "shape": [
+          198,
+          300
+        ],
+        "url": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/10/S/FH/2018/03/26/S2A_MSIL2A_20180326T185011_N0212_R113_T10SFH_20201013T143222.SAFE/GRANULE/L2A_T10SFH_A014410_20180326T190116/IMG_DATA/R10m/T10SFH_20180326T185011_B04_10m.tif"
+      }
+    },
+    "2018-04-25": {
+      "areas": {
+        "bank": {
+          "assigned": 61,
+          "classes": [
+            0,
+            0,
+            13,
+            0,
+            157,
+            11,
+            0,
+            11,
+            2,
+            0,
+            0,
+            0
+          ],
+          "clear": 168,
+          "disagree": 0,
+          "index": 0.7443470661882716,
+          "lift": 23,
+          "nir": 0,
+          "nir_added": 3,
+          "paired": 168,
+          "reflectance": [
+            0.0636,
+            0.28700000000000003,
+            0.15835,
+            0.042300000000000004
+          ],
+          "rejected": 26,
+          "size": 194,
+          "swir": 0,
+          "swir_added": 1,
+          "vegetation": 166
+        },
+        "channel": {
+          "assigned": 162,
+          "classes": [
+            0,
+            0,
+            77,
+            0,
+            63,
+            2,
+            0,
+            20,
+            2,
+            0,
+            0,
+            0
+          ],
+          "clear": 65,
+          "disagree": 0,
+          "index": 0.734658896126157,
+          "lift": 52,
+          "nir": 0,
+          "nir_added": 7,
+          "paired": 65,
+          "reflectance": [
+            0.0634,
+            0.2696,
+            0.1375,
+            0.0414
+          ],
+          "rejected": 99,
+          "size": 164,
+          "swir": 0,
+          "swir_added": 4,
+          "vegetation": 65
+        },
+        "other": {
+          "assigned": 0,
+          "classes": [
+            0,
+            0,
+            152,
+            0,
+            404,
+            30,
+            0,
+            45,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 434,
+          "disagree": 0,
+          "index": 0.6112163735151264,
+          "lift": 74,
+          "nir": 0,
+          "nir_added": 0,
+          "paired": 434,
+          "reflectance": [
+            0.0645,
+            0.223,
+            0.16375,
+            0.0509
+          ],
+          "rejected": 197,
+          "size": 631,
+          "swir": 0,
+          "swir_added": 0,
+          "vegetation": 428
+        }
+      },
+      "errors": {
+        "normal_nir": {
+          "contact": [
+            667,
+            0,
+            0,
+            0
+          ],
+          "reference": [
+            667,
+            0,
+            117,
+            0
+          ],
+          "stage": [
+            667,
+            0,
+            118,
+            0
+          ],
+          "static": [
+            667,
+            0,
+            65,
+            0
+          ]
+        },
+        "normal_swir": {
+          "contact": [
+            667,
+            0,
+            0,
+            0
+          ],
+          "reference": [
+            667,
+            0,
+            117,
+            0
+          ],
+          "stage": [
+            667,
+            0,
+            118,
+            0
+          ],
+          "static": [
+            667,
+            0,
+            65,
+            0
+          ]
+        },
+        "sensitivity_nir": {
+          "contact": [
+            816,
+            10,
+            0,
+            10
+          ],
+          "reference": [
+            816,
+            10,
+            167,
+            0
+          ],
+          "stage": [
+            816,
+            10,
+            168,
+            0
+          ],
+          "static": [
+            816,
+            10,
+            110,
+            3
+          ]
+        },
+        "sensitivity_swir": {
+          "contact": [
+            816,
+            5,
+            0,
+            5
+          ],
+          "reference": [
+            816,
+            5,
+            172,
+            0
+          ],
+          "stage": [
+            816,
+            5,
+            173,
+            0
+          ],
+          "static": [
+            816,
+            5,
+            113,
+            1
+          ]
+        }
+      },
+      "red": {
+        "dtype": "uint16",
+        "sha256": "1a12725a5b8931134fd393f9fa5d8ddbf6f7231e625042eb348927169aba7435",
+        "shape": [
+          198,
+          300
+        ],
+        "url": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/10/S/FH/2018/04/25/S2A_MSIL2A_20180425T185031_N0212_R113_T10SFH_20201026T074608.SAFE/GRANULE/L2A_T10SFH_A014839_20180425T185812/IMG_DATA/R10m/T10SFH_20180425T185031_B04_10m.tif"
+      }
+    },
+    "2018-05-15": {
+      "areas": {
+        "bank": {
+          "assigned": 55,
+          "classes": [
+            0,
+            0,
+            6,
+            0,
+            166,
+            4,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 170,
+          "disagree": 0,
+          "index": 0.8022968403759758,
+          "lift": 19,
+          "nir": 0,
+          "nir_added": 3,
+          "paired": 170,
+          "reflectance": [
+            0.06235,
+            0.3407,
+            0.1663,
+            0.0373
+          ],
+          "rejected": 24,
+          "size": 194,
+          "swir": 0,
+          "swir_added": 2,
+          "vegetation": 166
+        },
+        "channel": {
+          "assigned": 162,
+          "classes": [
+            0,
+            0,
+            32,
+            0,
+            80,
+            4,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 84,
+          "disagree": 1,
+          "index": 0.7771496152449497,
+          "lift": 48,
+          "nir": 1,
+          "nir_added": 14,
+          "paired": 84,
+          "reflectance": [
+            0.06505,
+            0.3135,
+            0.1431,
+            0.04005
+          ],
+          "rejected": 80,
+          "size": 164,
+          "swir": 2,
+          "swir_added": 11,
+          "vegetation": 78
+        },
+        "other": {
+          "assigned": 0,
+          "classes": [
+            0,
+            0,
+            17,
+            0,
+            556,
+            27,
+            0,
+            31,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 583,
+          "disagree": 0,
+          "index": 0.7094430992736078,
+          "lift": 26,
+          "nir": 0,
+          "nir_added": 2,
+          "paired": 583,
+          "reflectance": [
+            0.0724,
+            0.2968,
+            0.1815,
+            0.0485
+          ],
+          "rejected": 48,
+          "size": 631,
+          "swir": 0,
+          "swir_added": 2,
+          "vegetation": 577
+        }
+      },
+      "errors": {
+        "normal_nir": {
+          "contact": [
+            837,
+            1,
+            0,
+            1
+          ],
+          "reference": [
+            837,
+            1,
+            134,
+            0
+          ],
+          "stage": [
+            837,
+            1,
+            130,
+            0
+          ],
+          "static": [
+            837,
+            1,
+            83,
+            0
+          ]
+        },
+        "normal_swir": {
+          "contact": [
+            837,
+            2,
+            0,
+            2
+          ],
+          "reference": [
+            837,
+            2,
+            133,
+            0
+          ],
+          "stage": [
+            837,
+            2,
+            129,
+            0
+          ],
+          "static": [
+            837,
+            2,
+            82,
+            0
+          ]
+        },
+        "sensitivity_nir": {
+          "contact": [
+            930,
+            20,
+            0,
+            20
+          ],
+          "reference": [
+            930,
+            20,
+            171,
+            2
+          ],
+          "stage": [
+            930,
+            20,
+            167,
+            2
+          ],
+          "static": [
+            930,
+            20,
+            117,
+            5
+          ]
+        },
+        "sensitivity_swir": {
+          "contact": [
+            930,
+            17,
+            0,
+            17
+          ],
+          "reference": [
+            930,
+            17,
+            174,
+            2
+          ],
+          "stage": [
+            930,
+            17,
+            170,
+            2
+          ],
+          "static": [
+            930,
+            17,
+            119,
+            4
+          ]
+        }
+      },
+      "red": {
+        "dtype": "uint16",
+        "sha256": "1038cef62ebbf067fac4b39df46e74e6925a1bc7e5c32e1b54cc44f407dd76ae",
+        "shape": [
+          198,
+          300
+        ],
+        "url": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/10/S/FH/2018/05/15/S2A_MSIL2A_20180515T184941_N0212_R113_T10SFH_20201012T100933.SAFE/GRANULE/L2A_T10SFH_A015125_20180515T190003/IMG_DATA/R10m/T10SFH_20180515T184941_B04_10m.tif"
+      }
+    },
+    "2019-04-25": {
+      "areas": {
+        "bank": {
+          "assigned": 99,
+          "classes": [
+            0,
+            0,
+            46,
+            0,
+            117,
+            9,
+            0,
+            22,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 126,
+          "disagree": 1,
+          "index": 0.6859698973618611,
+          "lift": 30,
+          "nir": 0,
+          "nir_added": 4,
+          "paired": 126,
+          "reflectance": [
+            0.0694,
+            0.246,
+            0.155,
+            0.04675
+          ],
+          "rejected": 68,
+          "size": 194,
+          "swir": 1,
+          "swir_added": 8,
+          "vegetation": 122
+        },
+        "channel": {
+          "assigned": 164,
+          "classes": [
+            0,
+            0,
+            103,
+            0,
+            36,
+            2,
+            12,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 50,
+          "disagree": 2,
+          "index": 0.6021347045738786,
+          "lift": 68,
+          "nir": 13,
+          "nir_added": 20,
+          "paired": 50,
+          "reflectance": [
+            0.0737,
+            0.2094,
+            0.12295,
+            0.0521
+          ],
+          "rejected": 114,
+          "size": 164,
+          "swir": 13,
+          "swir_added": 39,
+          "vegetation": 36
+        },
+        "other": {
+          "assigned": 0,
+          "classes": [
+            0,
+            0,
+            236,
+            0,
+            79,
+            225,
+            15,
+            76,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 319,
+          "disagree": 0,
+          "index": 0.21432074546346244,
+          "lift": 116,
+          "nir": 15,
+          "nir_added": 16,
+          "paired": 319,
+          "reflectance": [
+            0.0819,
+            0.1612,
+            0.1934,
+            0.0854
+          ],
+          "rejected": 312,
+          "size": 631,
+          "swir": 15,
+          "swir_added": 12,
+          "vegetation": 120
+        }
+      },
+      "errors": {
+        "normal_nir": {
+          "contact": [
+            495,
+            28,
+            38,
+            15
+          ],
+          "reference": [
+            495,
+            28,
+            115,
+            15
+          ],
+          "stage": [
+            495,
+            28,
+            108,
+            15
+          ],
+          "static": [
+            495,
+            28,
+            37,
+            15
+          ]
+        },
+        "normal_swir": {
+          "contact": [
+            495,
+            29,
+            37,
+            15
+          ],
+          "reference": [
+            495,
+            29,
+            115,
+            16
+          ],
+          "stage": [
+            495,
+            29,
+            108,
+            16
+          ],
+          "static": [
+            495,
+            29,
+            37,
+            16
+          ]
+        },
+        "sensitivity_nir": {
+          "contact": [
+            709,
+            68,
+            90,
+            30
+          ],
+          "reference": [
+            709,
+            68,
+            170,
+            31
+          ],
+          "stage": [
+            709,
+            68,
+            162,
+            31
+          ],
+          "static": [
+            709,
+            68,
+            85,
+            35
+          ]
+        },
+        "sensitivity_swir": {
+          "contact": [
+            709,
+            88,
+            75,
+            35
+          ],
+          "reference": [
+            709,
+            88,
+            151,
+            32
+          ],
+          "stage": [
+            709,
+            88,
+            144,
+            33
+          ],
+          "static": [
+            709,
+            88,
+            66,
+            36
+          ]
+        }
+      },
+      "red": {
+        "dtype": "uint16",
+        "sha256": "0681d89475054daff211b3b7a524c4a0849973132146b5ab31dd2d11ac0288be",
+        "shape": [
+          198,
+          300
+        ],
+        "url": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/10/S/FH/2019/04/25/S2B_MSIL2A_20190425T184929_N0212_R113_T10SFH_20201105T183830.SAFE/GRANULE/L2A_T10SFH_A011150_20190425T190332/IMG_DATA/R10m/T10SFH_20190425T184929_B04_10m.tif"
+      }
+    },
+    "2019-05-30": {
+      "areas": {
+        "bank": {
+          "assigned": 69,
+          "classes": [
+            0,
+            0,
+            21,
+            0,
+            159,
+            4,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 163,
+          "disagree": 2,
+          "index": 0.7983025461807289,
+          "lift": 23,
+          "nir": 1,
+          "nir_added": 4,
+          "paired": 163,
+          "reflectance": [
+            0.0691,
+            0.358,
+            0.1635,
+            0.0405
+          ],
+          "rejected": 31,
+          "size": 194,
+          "swir": 1,
+          "swir_added": 11,
+          "vegetation": 158
+        },
+        "channel": {
+          "assigned": 163,
+          "classes": [
+            0,
+            0,
+            89,
+            0,
+            61,
+            2,
+            0,
+            10,
+            2,
+            0,
+            0,
+            0
+          ],
+          "clear": 63,
+          "disagree": 2,
+          "index": 0.6974642961235792,
+          "lift": 56,
+          "nir": 1,
+          "nir_added": 18,
+          "paired": 63,
+          "reflectance": [
+            0.0711,
+            0.2766,
+            0.1301,
+            0.0487
+          ],
+          "rejected": 101,
+          "size": 164,
+          "swir": 1,
+          "swir_added": 25,
+          "vegetation": 57
+        },
+        "other": {
+          "assigned": 0,
+          "classes": [
+            0,
+            0,
+            40,
+            0,
+            501,
+            33,
+            0,
+            57,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clear": 534,
+          "disagree": 0,
+          "index": 0.7808246980075326,
+          "lift": 60,
+          "nir": 0,
+          "nir_added": 1,
+          "paired": 534,
+          "reflectance": [
+            0.0913,
+            0.3822,
+            0.20035,
+            0.0492
+          ],
+          "rejected": 97,
+          "size": 631,
+          "swir": 0,
+          "swir_added": 9,
+          "vegetation": 516
+        }
+      },
+      "errors": {
+        "normal_nir": {
+          "contact": [
+            760,
+            2,
+            0,
+            2
+          ],
+          "reference": [
+            760,
+            2,
+            144,
+            0
+          ],
+          "stage": [
+            760,
+            2,
+            121,
+            0
+          ],
+          "static": [
+            760,
+            2,
+            62,
+            1
+          ]
+        },
+        "normal_swir": {
+          "contact": [
+            760,
+            2,
+            0,
+            2
+          ],
+          "reference": [
+            760,
+            2,
+            145,
+            1
+          ],
+          "stage": [
+            760,
+            2,
+            122,
+            1
+          ],
+          "static": [
+            760,
+            2,
+            62,
+            1
+          ]
+        },
+        "sensitivity_nir": {
+          "contact": [
+            899,
+            25,
+            3,
+            22
+          ],
+          "reference": [
+            899,
+            25,
+            189,
+            1
+          ],
+          "stage": [
+            899,
+            25,
+            163,
+            1
+          ],
+          "static": [
+            899,
+            25,
+            100,
+            6
+          ]
+        },
+        "sensitivity_swir": {
+          "contact": [
+            899,
+            47,
+            0,
+            41
+          ],
+          "reference": [
+            899,
+            47,
+            180,
+            14
+          ],
+          "stage": [
+            899,
+            47,
+            156,
+            16
+          ],
+          "static": [
+            899,
+            47,
+            93,
+            21
+          ]
+        }
+      },
+      "red": {
+        "dtype": "uint16",
+        "sha256": "7616a053607a574b4b720c78e3e2d1bbcd78f1babe82c2eeee1cde7484d5c292",
+        "shape": [
+          198,
+          300
+        ],
+        "url": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/10/S/FH/2019/05/30/S2A_MSIL2A_20190530T184921_N0212_R113_T10SFH_20201006T201018.SAFE/GRANULE/L2A_T10SFH_A020559_20190530T185716/IMG_DATA/R10m/T10SFH_20190530T184921_B04_10m.tif"
+      }
+    }
+  },
+  "input": "20887934786d8e9d09c66bb95481561960e7276fcf126996868d13d7682adea7",
+  "reflectance": [
+    "green",
+    "near_ir",
+    "shortwave_ir",
+    "red"
+  ]
+}

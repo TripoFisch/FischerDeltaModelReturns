@@ -1,0 +1,65 @@
+{
+  "id": "budget216-boundary-evidence-20261230",
+  "title": "What additional flow records can constrain the apparent losses?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Published maps show several possible water paths. The archives lack a qualifying original agency issue for every tested date and point.",
+  "question": "Do direct reach measurements, public operations evidence or contemporaneous agency forecasts support an independent explanation of the deficits?",
+  "method": [
+    "Audit the original measurement clocks and official release, diversion and gauge sources. Inspect only the approved discharge and flow forecast records for the earlier seven windows."
+  ],
+  "measured": [
+    "Require physical route, unit, clock and source compatibility. Count archived CNRFC issues only if they predate each cutoff and retain published native times."
+  ],
+  "limitations": [
+    "The absence of a matched series in one snapshot cannot establish that the authority makes no forecast or operates no instrument.",
+    "An archive interval is only potential coverage. No new gate-flow values were calculated."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:55 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:01 UTC. Keep all missing flow terms unresolved. Check the separate November bypass records and the position of Orange Blossom Bridge."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_boundary_evidence_20261230/protocol.md"
+    },
+    {
+      "label": "Provider, target and receipt clocks",
+      "path": "tools/validation/budget216_boundary_evidence_20261230/agency_window.py"
+    },
+    {
+      "label": "Source clock controls",
+      "path": "tools/validation/budget216_boundary_evidence_20261230/check_issues.py"
+    },
+    {
+      "label": "Window support and archived inputs",
+      "path": "tools/validation/budget216_boundary_evidence_20261230/clock.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_boundary_evidence_20261230/README.md"
+    }
+  ],
+  "physics": "An intake lies physically between Englebright and Marysville. The principal Goodwin diversion occurs upstream of Orange Blossom Bridge. Infrastructure alone does not give a measured net flow.",
+  "prediction": "All 98 River Forecast Center point and issue pairs lack preserved forecasts with an eligible provider time. The comparison is unavailable.",
+  "decision": "Keep all missing flow terms unresolved. Check the separate November bypass records and the position of Orange Blossom Bridge.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "No qualifying issue survived for 14 matching points across seven starts. The first surviving issues for the last start were dated five or six days later.",
+    "No named bypass measurements matched in either gauge snapshot. A separate study manifest spans 284 hours of the November 19 case."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

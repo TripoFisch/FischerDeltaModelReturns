@@ -1,0 +1,210 @@
+{
+  "id": "heat216-physicalshadow-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can a standalone solar and tide estimator reproduce the research calculation safely?",
+  "summary": "The portable estimate reproduced all 1,316 tested trajectories. It explicitly declined unverified arrivals unless retrospective reconstruction was enabled.",
+  "question": "Can a portable function reproduce all supported solar and tidal forecasts without access to a station list, verification records or implicit time corrections?",
+  "method": [
+    "A postprocessor should require explicit hydraulic and meteorological units and clocks. It can compare the thermal environment at two limiting sensor exposures without selecting a site-specific rule. Missing support should either decline the estimate or return a labeled fallback."
+  ],
+  "measured": [
+    "Compare temperatures on matching UTC quarters across seven 2026 issue dates. The original six sites contribute 50,345 readings, the ten other sites 18,031. Five more sensors are reported separately with 12,884 readings. Water and forecast weather agree through 334 hours on six starts and 332 hours on the last."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Each delivery clock provided 658 trajectories, including all six single-channel omissions. Maximum absolute difference was 2.14 × 10⁻¹³°C or less. Twelve delayed cases with fewer than three donors retained the labeled local fallback.",
+    "The verification blocked 2,914 inadmissible cases, including missing solar or heat fields, invalid times, absent receipts in strict mode and observations later than the cutoff."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "The later positions are map projections rather than surveyed sensor depths. Some sites have only one or three usable launches. Hourly observations never receive extra weight by interpolation. These are retrospective estimates of sensor temperatures.",
+    "A caller must establish a common solver clock, channel orientation, forecast support, weather publication and complete source provenance. The historical test uses unverified-receipt mode."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_physicalshadow.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "This estimator predicts a sensor response under two exposures to current. It does not adjust any modeled water, calculate a new energy budget or assimilate additional measurements.",
+  "prediction": "Portability tests demonstrate numerical reproduction on existing evidence. Unproved delivery times remain explicitly marked. These controls are distinct from a skill score.",
+  "decision": "Retain the independent NumPy implementation for retrospective research only. Keep live forecasts unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T18:17:41.450428+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the independent NumPy implementation for retrospective research only. Keep live forecasts unchanged. Recorded at 2026-12-30T18:25:20.673466+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/physicalshadow.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier matched temperature controls and issue clocks",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json"
+    },
+    {
+      "label": "Earlier mapped channels and stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Siting and predeclared coverage",
+      "path": "tools/validation/heat216_tidal_20261230/newwater.json"
+    },
+    {
+      "label": "Frozen rolling point prediction",
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py"
+    },
+    {
+      "label": "Extended site receipts and paired thermal controls",
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.json"
+    },
+    {
+      "label": "Mapped currents and temperature variations",
+      "path": "tools/validation/heat216_tidal_20261230/tideflow.json"
+    },
+    {
+      "label": "Local solar storage responses",
+      "path": "tools/validation/heat216_tidal_20261230/heatdelay.json"
+    },
+    {
+      "label": "Survey, light and current estimate under fresh inputs",
+      "path": "tools/validation/heat216_tidal_20261230/jointlag.json"
+    },
+    {
+      "label": "Prior simultaneous reporting lags and omissions",
+      "path": "tools/validation/heat216_tidal_20261230/jointclock.json"
+    },
+    {
+      "label": "Physical and harmonic timing alternatives",
+      "path": "tools/validation/heat216_tidal_20261230/phaseproof.json"
+    },
+    {
+      "label": "Active thermal response analysis",
+      "path": "tools/validation/heat216_tidal_20261230/activeheat.json"
+    },
+    {
+      "label": "Two physical components and both temperature clocks",
+      "path": "tools/validation/heat216_tidal_20261230/splitlayer.json"
+    },
+    {
+      "label": "Omitted upstream channels and all paired responses",
+      "path": "tools/validation/heat216_tidal_20261230/physicalclock.json"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/physicalshadow.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/physicalshadow.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/physicalshadow-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_physicalshadow.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/sections.py",
+      "label": "Sensor geometry and flow phases"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/phase_check.py",
+      "label": "Phase denominator check"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/compare.py",
+      "label": "Matched controls, omissions and launch resampling"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/targets.py",
+      "label": "Issue-time observations and location locks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/replay_sites.py",
+      "label": "Thermometry and section capture"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/scenes.py",
+      "label": "Thermal signal and depth response"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tidalreach.py",
+      "label": "Time bands and interval checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/tideflow.py",
+      "label": "Velocity and storage"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/heatdelay.py",
+      "label": "Solar inertia"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/jointlag.py",
+      "label": "Physical response fit"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/jointclock.py",
+      "label": "Simultaneous clock filter"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/clockset.py",
+      "label": "Matched temperature controls"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/delaycheck.py",
+      "label": "Clock and support checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/phaseproof.py",
+      "label": "Pre-issue comparison and equal physical option"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/splitlayer.py",
+      "label": "Separate thermal responses"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/thermal_point.py",
+      "label": "Standalone implementation and source checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/check_shadow.py",
+      "label": "Six synthetic tests for rejection and fallback"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

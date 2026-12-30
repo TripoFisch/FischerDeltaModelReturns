@@ -1,0 +1,78 @@
+{
+  "id": "ssc216-collisions-20261230",
+  "title": "Can mud particles settle faster when they meet?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Faster settling helped Holland Cut but hurt Turner Cut. The three concentration-dependent alternatives could not repair both.",
+  "question": "Can changing the settling speed with concentration and current help both Holland Cut and Turner Cut?",
+  "method": [
+    "Estimate the chance of encountering another particle over one settling depth. Test sticking, breakup and a more energetic current while keeping water and erosion unchanged."
+  ],
+  "measured": [
+    "Check speed bounds and bed mass. Compare all five optical stations, both weeks and the same periods against a last-reading forecast."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "Particle concentration and current determine the assumed collision frequency. Floc breakage, sticking and the contribution from form drag were not independently measured."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 15:23 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 15:35 UTC. Reject all three encounter rules and both constant-speed changes. Seek observations that distinguish grain delivery from local settling."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_collisions_20261230/protocol.md"
+    },
+    {
+      "label": "All three starts and mass accounting",
+      "path": "tools/validation/ssc216_collisions_20261230/results.json"
+    },
+    {
+      "label": "Collision, breakup and drag laws",
+      "path": "tools/validation/ssc216_collisions_20261230/collide.py"
+    },
+    {
+      "label": "Bound and station checks",
+      "path": "tools/validation/ssc216_collisions_20261230/compare.py"
+    },
+    {
+      "label": "Exposure and speed tests",
+      "path": "tools/validation/ssc216_collisions_20261230/check_collide.py"
+    },
+    {
+      "label": "Common verification",
+      "path": "tools/validation/ssc216_memory_20261230/grade.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_memory_20261230/README.md"
+    },
+    {
+      "label": "Reproduction driver",
+      "path": "tools/validation/ssc216_memory_20261230/reproduce.py"
+    }
+  ],
+  "physics": "The estimated rate of particle encounters stayed within the tested settling-speed envelope. The strongest drag calculation produced a mean of about 0.16 mm/s at Turner Cut and 0.20 to 0.22 at Holland Cut.",
+  "prediction": "Using the total drag work reduced the regional root mean square error from 6.261 to 6.254 mg/L, but increased mean absolute error from 3.502 to 3.590 and worsened the paired comparison.",
+  "decision": "Reject all three encounter rules and both constant-speed changes. Seek observations that distinguish grain delivery from local settling.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "Holding settling at 0.38 mm/s reduced Holland Cut root mean square error from 2.895 to 2.515 mg/L but raised Turner Cut from 6.489 to 6.677. Holding 0.15 mm/s reversed that tradeoff.",
+    "Encounters alone gave 6.280 mg/L regional root mean square error. Allowing breakup gave 6.290. With the more energetic calculation Turner Cut improved to 6.202 while Holland Cut rose to 3.333.",
+    "All three candidates preserved mass. None approached the paired last-reading result of 4.799 mg/L."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, then replay and score the trusted archived inputs. The driver checks the numerical evidence against its recorded digest."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

@@ -1,0 +1,122 @@
+{
+  "id": "heat216-donorheat-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Do additional river thermometers improve downstream water temperature?",
+  "summary": "A 48-reading admission rule excludes hourly data. The only eligible launch cannot establish downstream gains.",
+  "question": "Can measured upstream and neighboring channel temperatures at issue repair forecast errors elsewhere when only the measured water volume receives extra heat?",
+  "method": [
+    "The additional-observation comparison found several monitored channels with stronger thermal errors than those of the six original sites. Separate a real thermal state error from point representativeness by using a full diurnal and near-semidiurnal window. Apply observed differences to water already present in the measured channel, then let the existing transport solver move that water. Do not alter a river temperature boundary, discharge, transfer coefficient or a downstream channel directly."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The first trial stopped before any score when it encountered zero eligible donors. The follow-up retained all such starts unchanged and checked exact array equality for each. The first six starts have 24 or 25 hourly observations at five stations rather than 48 or more quarter-hour records.",
+    "Only 19 November qualifies, using five additional donor channels. Weighted changes reduced the seven-start channel error from 0.81555 to 0.81549°C, and point error from 0.54180 to 0.54178°C. All changes occur in that one period. Inland channel error increased slightly.",
+    "The full difference produced a channel error of 0.81546°C and limiting changes to nearby transport cells gave 0.81554°C. No formulation passes the date, both-region or daily-change requirements."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The first five-minute checkpoint introduces the initialization after transport rather than rewriting previous state. No post-issue measurements drive the calculation. Historical receipt remains unproved."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_residence.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The trial accounts for the new thermal inventory on measured water and leaves all six verification channels untouched by the direct initialization. These small changes report numerical sensitivity and are below any demonstrated gauge precision.",
+  "prediction": "The missing conditions are informative. There is no opportunity to improve five dates if new data are admitted on only one.",
+  "decision": "Reject this sampling rule as a general update. Evaluate the independently registered hourly screen on unchanged observations.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:43:55.089621+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject this sampling rule as a general update. Evaluate the independently registered hourly screen on unchanged observations. Recorded at 2026-12-30T16:55:45.767905+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/donorheat.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Location support for the newly eligible stations",
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.json"
+    },
+    {
+      "label": "Earlier weighting of a single thermal offset",
+      "path": "tools/validation/delta_heat_influence_20261230/plan.md"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/batch.py",
+      "label": "Direct heat replay and exact restored control"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/donorheat.py",
+      "label": "Tested physical alternatives"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/measure_optics.py",
+      "label": "Identical measurements and earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/donorheat-levels.json",
+      "label": "Matched stations, source receipts and heat ledgers"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/donorheat-changes.json",
+      "label": "Daily temperature changes and timing"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/donorheat-checks.json",
+      "label": "Decisions under the registered criteria"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_residence.py",
+      "label": "Recompute safeguards from public evidence"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/donorhour.md",
+      "label": "Rule for retaining unsupported starts unchanged"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondchannels.py",
+      "label": "Geographic and clock screen"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

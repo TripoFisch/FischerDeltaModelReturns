@@ -1,0 +1,20 @@
+{
+  "id": "salt-phase-delivery-20261230",
+  "question": "When the station forecast and the hydraulic update both lose observations, are the benefits of timing-based salt adjustments still present?",
+  "method": [
+    "Use only the six previously authorized replays. Preserve the original hydraulic opening fixed to the original issue. Mask all readings later than that scenario permits in the historical launch arrays and pair the remaining slots one tidal day apart, without shifting the hydraulic clock or filling any missing inputs. Use the independently rebuilt station forecast as of one or six hours earlier, advanced to the issue time from salt-delivery-20261230. Also repeat the 30 percent isolated final-reading fault in both the station and hydraulic update histories. Keep the historical forcing limitation explicit.",
+    "Compare a uniform level correction against the two phase-confidence measures. Include one alternative using the minimum timing agreement across all available earlier days and another using the square of the proportion of the latest 25-hour history received as a reliability weight for continuous phase only. Both alternatives retain the standard launch mean. Require at least 75 pairs for a level adjustment and two supported cycles for shape. Freeze all predictions and compare nominal arrays exactly to the previous phase controls before opening historical targets.",
+    "Measure each scenario versus its own uniform adjustment on common readings and separately on the intersection across scenarios. Retain five days, full period, first and last days, matched QUAL subsets and omission sensitivities. Require improved average RMSE and MAE on both main horizons on four or more dates, no losses above 5 percent and no reduction of QUAL wins. Include failures and change in eligible coverage. Reused starts and a conditional hydraulic replay do not authorize an issued forecast change."
+  ],
+  "measured": [
+    "Absolute and squared errors by station, location of any losses and continuity at fixed block edges. Include acceleration or degradation under delayed readout."
+  ],
+  "limitations": [
+    "The delivery scenarios are hypothetical. Underlying historical forcing cannot establish what was actually available at launch."
+  ],
+  "reproduction": [
+    "Repeat with pinned fields, frozen station controls and launch histories. Use the common front and phase checks and a second private scratch directory."
+  ],
+  "registered_at": "2026-12-30T17:06:03.661257+00:00",
+  "baseline": "1ec4e1e55eb89cc184f660f826b64ed122bfc011"
+}

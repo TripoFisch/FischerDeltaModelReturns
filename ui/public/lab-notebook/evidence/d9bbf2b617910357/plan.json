@@ -1,0 +1,20 @@
+{
+  "id": "delta-shear-attribution-20261230",
+  "question": "Are the station differences due to initial or slow flow, tidal amplitude, timing, or a mismatch in the original forcing used by these archives?",
+  "method": [
+    "Use only the verified inputs and exact quarters from delta-shear-transfer-20261230. Reproduce the earlier Sutter discharge checkpoints and compare the two saved Sturgeon controls and the component discharge entering through Freeport. Inspect provenance of controls before interpreting the DSM2 comparison. Make no attribution from total score alone.",
+    "On common pairs for each of the three starts, separate squared error into mean, time trend, paired diurnal, paired semidiurnal and remaining components using an orthogonal least-squares decomposition. Fit only for diagnostics. Compare the start-to-start tidal amplitude and direction at every station. Compare simulated and measured Sutter to Steamboat variability, including slack and counts of exact repeated steps. Missing or flat readings alone cannot justify editing gauges.",
+    "For all full-support sites count directional losses above a common absolute 5 cubic metre per second magnitude on observations, original and shear. Test ±5% multiplicative observation stress and omitting one start at a time, no time shifting or post hoc selection of sites. Report both weeks even if thin. Stop at diagnosis."
+  ],
+  "measured": [
+    "Error shares, paired tide standard deviations, observed and modeled sign change counts, net supply, changed control differences, omission losses and opposing directions."
+  ],
+  "limitations": [
+    "The original archives were generated for different research questions. Energy at one frequency is not causal attribution. Measurement stresses are hypothetical, not estimated confidence intervals."
+  ],
+  "reproduction": [
+    "Use the three pinned seven-site extracts and score files in the preceding transfer study. Do not read outside the previously examined windows or open a new database."
+  ],
+  "registered_at": "2026-12-30T15:57:15.404518+00:00",
+  "baseline": "49d5bd45453daeb88d01d5e5df4611b8f65ffcbb"
+}

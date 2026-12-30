@@ -1,0 +1,64 @@
+{
+  "id": "ssc216-vernalis-transfer-20261230",
+  "title": "Can Freeport sampling bands describe repeat measurements on the San Joaquin?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The first cross-river comparison stopped because two laboratory results shared an activity identifier.",
+  "question": "Without recalibration, does the sampling rule derived from the Sacramento inlet predict adjacent field sample disagreements at Vernalis on a different river?",
+  "method": [
+    "Use only public USGS 11303500 routine total suspended sediment in the same verified response and dates as the Freeport study. Preserve every exclusion. Require the same collection method, number, timing and quality."
+  ],
+  "measured": [
+    "Check 90% band coverage, width and error, high and low concentration and reversed ordering. Separate temporal overlap from later dates."
+  ],
+  "limitations": [
+    "Vernalis is upstream of the actual optical source at Mossdale. A successful transfer would only describe sample disagreement, never validate that source or establish issued accuracy.",
+    "Several measurements can legitimately belong to one activity. No data quality fault is inferred."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:41 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:44 UTC. Preserve both records. Register a separate identity check on the specified single-vertical method."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_vernalis_transfer_20261230/protocol.md"
+    },
+    {
+      "label": "Exact station and frozen cross-river scoring",
+      "path": "tools/validation/ssc216_vernalis_transfer_20261230/transfer_station.py"
+    },
+    {
+      "label": "Station separation, training boundary and empty support",
+      "path": "tools/validation/ssc216_vernalis_transfer_20261230/check_transfer.py"
+    },
+    {
+      "label": "Separate inventory reproducing the halt",
+      "path": "tools/validation/ssc216_vernalis_single_20261230/check.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_vernalis_transfer_20261230/README.md"
+    }
+  ],
+  "physics": "Both results came from a multiple-vertical collection. The station is a plausible source for an independent test of sampling variation.",
+  "prediction": "The identity check stopped the run before a forecast or agreement score was computed.",
+  "decision": "Preserve both records. Register a separate identity check on the specified single-vertical method.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "The verified public selection has 391 unique result IDs at USGS 11303500 but only 390 activity IDs. The two results from a single activity were both collected on 24 March 2026."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

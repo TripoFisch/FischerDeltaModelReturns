@@ -1,0 +1,133 @@
+{
+  "id": "heat216-yearrobust-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "How sensitive is the 2024 heat impulse result to the choice of dates?",
+  "summary": "The 2024 improvement depended on the weather period and failed the stricter monthly check.",
+  "question": "Does retaining weather confidence at delivery still help in warm and cold launches, all calendar months, every phase of spaced, non-overlapping launch windows and on an hourly clock?",
+  "method": [
+    "Consecutive fortnight forecasts repeatedly encounter the same weather and temperatures. An apparent benefit can be concentrated in one cooling event. Keep the same pre-2023 gain and relaxation time. Use the air perturbation already available at launch, relative to the same issue climate curve, to label warming and cooling without using verification temperatures."
+  ],
+  "measured": [
+    "Compare 533,569 historical hourly readings on 22,471 site-days across 142 July to November 2024 launches at six interior gauges and six river or boundary gauges. Daily errors refer to means over identical observed hours."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "All fourteen start offsets improved at the interior stations, but only twelve improved at the rivers. The correction helped in both warming and cooling subsets.",
+    "Interior July error rose by 0.022°C and river October error rose by 0.015°C. The largest single-launch increases were 0.098°C and 0.104°C. Both five-month resampling ranges include losses."
+  ],
+  "limitations": [
+    "No established timely water receipts, instrumental uncertainty guarantees or timing-matched competitor forecast. Keep every protected period closed.",
+    "Many starts share the same weather, river events and instrument readings. Atmospheric guidance uses three issued air samples per day. The 2024 statistical water model cannot establish skill of the 2026 hydraulic forecast."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_tidal_20261230/audit_yearrobust.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Neighboring forecasts share many weather and temperature observations. Testing all phases of non-overlapping launch windows limits dependence on one chosen starting day.",
+  "prediction": "A small average gain conceals adverse months. Five launch months leave large uncertainty about transfer to the next season.",
+  "decision": "Reject adoption of the revised clock on present evidence. Keep its paired calculations for method comparison.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:53:48.606947+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject adoption of the revised clock on present evidence. Keep its paired calculations for method comparison. Recorded at 2026-12-30T17:58:25.038684+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_tidal_20261230/yearrobust.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_tidal_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Open 2024 thermometer dates and support",
+      "path": "tools/validation/heat216_margin_20261230/transfer.md"
+    },
+    {
+      "label": "Pre-issue climate control reconstruction",
+      "path": "tools/validation/heat216_margin_20261230/season.py"
+    },
+    {
+      "label": "Original fortnight air method",
+      "path": "tools/validation/bay_hybrid_20261228/extended_heat.py"
+    },
+    {
+      "label": "Historical issue and field provenance checks",
+      "path": "tools/validation/bay_hybrid_20261228/noaa_air.py"
+    },
+    {
+      "label": "2024 paired clocks and matched air-weather controls",
+      "path": "tools/validation/heat216_tidal_20261230/yearinputs.json"
+    },
+    {
+      "label": "Daily and tidal observation decomposition",
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.md"
+    },
+    {
+      "label": "Controls and first heat impulse experiment",
+      "path": "tools/validation/heat216_tidal_20261230/yearpulse.json"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearrobust.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearrobust.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearrobust-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_yearrobust.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/seasonal_check.py",
+      "label": "Checked archive and common support"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearinputs.py",
+      "label": "Issue clocks and frozen 2024 forecast"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/audit_yearsignal.py",
+      "label": "Paired daily and hourly criteria"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/yearpulse.py",
+      "label": "Heat pulse integration"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_tidal_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

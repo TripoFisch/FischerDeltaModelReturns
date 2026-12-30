@@ -1,0 +1,67 @@
+{
+  "id": "ssc216-current-20261230",
+  "title": "Do deeper currents really move more slowly?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Six available records show modestly slower net movement near the bed on flood. None supports the much slower return needed to mimic the doubled sediment reservoir.",
+  "question": "Do measured lower currents in neighboring channels support slower exchange or return on ebb?",
+  "method": [
+    "Use the approved summer and winter observation windows and match physically fixed upper and lower bins with simultaneous conductance."
+  ],
+  "measured": [
+    "Compare displacement, flood and ebb and opposing currents by fortnight and season, keeping missing records explicit."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "The nearest profile is about 15 km from the Benicia monitor. The upper and lower samples cover part of the vertical and a single point across the channel. A measured velocity ratio cannot establish the total branch flow."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 15:47 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:00 UTC. Keep the modest difference in mind when comparing possible transport rates. Do not halve near-bed velocity or transfer one station's current directly to Benicia."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_watercolumn_20261230/current.md"
+    },
+    {
+      "label": "Current and timing analysis",
+      "path": "tools/validation/ssc216_watercolumn_20261230/current.py"
+    },
+    {
+      "label": "Displacement ratios, reversals and incomplete profiles",
+      "path": "tools/validation/ssc216_watercolumn_20261230/current.json"
+    },
+    {
+      "label": "Profile, clock and missing metadata tests",
+      "path": "tools/validation/ssc216_watercolumn_20261230/check_column.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_watercolumn_20261230/README.md"
+    }
+  ],
+  "physics": "The lower half of the sampled current moved 92.4% to 99.0% as far inland as the mean of both halves. On ebb it moved 80.5% to 93.8% as far seaward. These are displacements at the instrument, each averaged over one direction.",
+  "prediction": "This comparison checks the physical explanation using independent historical observations. It does not judge a 2026 sediment forecast.",
+  "decision": "Keep the modest difference in mind when comparing possible transport rates. Do not halve near-bed velocity or transfer one station's current directly to Benicia.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "USGS profiles supported all three periods at Bay Point, two at CM31 and one at Toland. Three partial or missing records were ineligible. Both fortnights and both slack-water cutoffs agreed about the slower average lower flood current.",
+    "In August 2021 and August 2022 the Bay Point quarters with a distinctly saltier lower sensor showed lower flood displacement of 100.9% and 102.8% of the mean. The whole-record result does not carry over to every water condition.",
+    "Median lower-layer reversals toward the interior led the upper layer by 2 to 25 minutes across the six periods. Ebb leads ranged from 14 minutes behind to 6 minutes ahead. Some apparent offsets are smaller than the 15-minute sampling interval.",
+    "The second CM31 conductivity series had no height label. The initial calculation treated it as the other sensor. The corrected evidence withholds that pairing and keeps the acoustic currents."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

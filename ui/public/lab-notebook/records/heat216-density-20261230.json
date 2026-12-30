@@ -1,0 +1,111 @@
+{
+  "id": "heat216-density-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Do the incoming saltier and fresher waters have the same temperature?",
+  "summary": "Only six tidal blocks passed the quarter-hour salt and temperature checks. Every one was at Mallard Island on the same November start.",
+  "question": "Can temperature variation over one tidal excursion alter the density difference carried by salt, and do temperature forecasts get the direction right?",
+  "method": [
+    "Current stratification diagnostics convert the saltier and fresher water to density at one common temperature. If saltier water is cooler, the density contrast can increase. If warmer, it can weaken. Gauge pairs taken over a tidal day are an indirect horizontal diagnostic, with no information on vertical profiles or true simultaneous end members."
+  ],
+  "measured": [
+    "Pair specific conductance and temperature by CDEC station, channel and quarter. Compare modeled temperature effects with density calculated from observed high and low salinity groups on the same 25-hour block."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "There were 10,683 simultaneous readings among the six named stations. Fifty-four 25-hour blocks had sufficient coverage. Only six at Mallard Island on November 19 met the salinity contrast requirement. Beldon Landing had no paired conductance.",
+    "The mean absolute change from using the two measured temperatures was 0.04267 kg/m³, about 1.29% of the contrast. The saltier samples were warmer in all six cases. None of the density differences reversed. The middle four-fifths comparison gave 0.04029 kg/m³.",
+    "Using the earlier point temperatures gave density contrast error of 0.05715 kg/m³ against 0.06203 for the direct model, 0.03766 for holding and 0.04343 for the common measured temperature. The limited comparison cannot establish general skill."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "RVB, HOL, OH4 and TRN have differing nominal model distances for salt and temperature, even though each uses a common gauge code and channel. None supplied a qualifying block in this comparison.",
+    "PSS-78 from the specific conductance proxy and EOS-80 are approximations. Daily extremes do not prove simultaneous water masses."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_density.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The density change associated with temperature was modest relative to salinity on the supported Mallard Island days. A single station over time cannot resolve vertical density structure.",
+  "prediction": "The station and launch thresholds failed. Measured salinity endpoints entered the diagnostics, so none of these numbers measures a salt forecast.",
+  "decision": "Reject a change to the common-temperature density calculation from this evidence. Repeat at the actual reporting cadence.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T15:49:12.094990+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject a change to the common-temperature density calculation from this evidence. Repeat at the actual reporting cadence. Recorded at 2026-12-30T15:55:31.544329+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/density.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Density and salt contrast currently in use",
+      "path": "python/fdmr_plugins/stratification.py"
+    },
+    {
+      "label": "Specific conductance to practical salinity",
+      "path": "python/fdmr_plugins/salinity.py"
+    },
+    {
+      "label": "Instrument definitions and acceptable units",
+      "path": "python/fdmr_adapters/cdec.py"
+    },
+    {
+      "label": "Matching sensor and channel assignments",
+      "path": "regions/sf-bay-delta/dsm2.toml"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/density.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/density.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/density-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_density.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

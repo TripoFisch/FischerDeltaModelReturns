@@ -1,0 +1,70 @@
+{
+  "retrieved": "2026-12-30",
+  "url": "https://openet-api.org/openapi.json",
+  "sha256": "d3eb17026e6dc41043df66ab3bb1514d1271cb5a4b2d2ec0ab011c943d7bd1d4",
+  "api": "3.3",
+  "route": "/raster/timeseries/polygon",
+  "required": [
+    "date_range",
+    "interval",
+    "model",
+    "variable",
+    "reference_et",
+    "reducer",
+    "file_format"
+  ],
+  "options": {
+    "interval": [
+      "daily",
+      "monthly"
+    ],
+    "model": [
+      "disalexi",
+      "eemetric",
+      "ensemble",
+      "geesebal",
+      "ptjpl",
+      "sims",
+      "ssebop"
+    ],
+    "variable": [
+      "count",
+      "et",
+      "eto",
+      "etr",
+      "etof",
+      "et_mad_max",
+      "et_mad_min",
+      "model_count",
+      "ndvi",
+      "pr",
+      "etaw"
+    ],
+    "reference_et": [
+      "cimis",
+      "gridmet",
+      "era5land",
+      "fret"
+    ],
+    "reducer": [
+      "max",
+      "mean",
+      "median",
+      "min",
+      "mode",
+      "sum"
+    ],
+    "version": [
+      2.0,
+      2.1
+    ],
+    "units": [
+      "in",
+      "mm"
+    ],
+    "file_format": [
+      "csv",
+      "json"
+    ]
+  }
+}

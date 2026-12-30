@@ -1,0 +1,394 @@
+{
+ "metadata": {
+  "links": 8,
+  "dx": 99.9,
+  "forcing_sha256": "f06e84616650f1e3fcff8d21903cfe4456d506ac6d4fc986a3f150f3afe0367e",
+  "native_sha256": "f6191f5a50a056b786dd04747aaf8b2feb488947cd24175826de746ea2497db7",
+  "first_s": 1737360000,
+  "last_s": 1742108400,
+  "max_gap_s": 18000,
+  "peak": [
+   1739656800,
+   3.6789,
+   17250445.74646755,
+   26.93558444869333
+  ]
+ },
+ "inputs": {
+  "mccormack_williamson.json": "3f5e41ee47b4c35b44005bb2d03059740cea4e5f2758b40bce3c5fecf8fd38dd",
+  "tidal_pools.toml": "19115c30edfbb46cda13393044ee2f06b43066fd8552ca0597de3b2704474693",
+  "ground.toml": "be390fdec0466245cb07e0dad97f782dcea00116dc21abb8c6f9b1a13bcfcddc"
+ },
+ "time": "2025-02-22T19:03:55.979000Z",
+ "sha256": {
+  "hourly.json": "4fccc66b5d38c623ae0cb7f3c17fa94964af1901b070b3dabb268effaa0fcef1",
+  "volumes.json": "623ecc8054aaf0a2abbd4d2d0bd91f32a48a5658371fcabb896fb49191ff1008"
+ },
+ "hours": 1312,
+ "comparison_bracket": [
+  [
+   1740250800.0,
+   1.8776,
+   5882981.703935111,
+   84.53828249787179
+  ],
+  [
+   1740254400.0,
+   1.9233,
+   6181057.834821407,
+   83.34871759059112
+  ]
+ ],
+ "max_budget_m3": 1.257285475730896e-08,
+ "max_hourly_difference_m3": 9.313225746154785e-09,
+ "optical": {
+  "pixel_centres": 15711,
+  "support": 627,
+  "wet": 412,
+  "wet_fraction_area_km2": 4.118544013040561,
+  "wet_majority_area_km2": 4.111764120000001
+ },
+ "offset_s": {
+  "-3600": {
+   "volume": 5625437.5014504,
+   "external_m": 1.8319988264456855,
+   "flat_m": 1.8197878496415796,
+   "spill_m": 1.8197878496415796,
+   "jump_m3": 1.3539533938455861e-09,
+   "area_km2": 6.257466270000001,
+   "depth_m_quantiles": [
+    0.009583887174583472,
+    0.2960287108023837,
+    0.9245474762765824,
+    1.453897039747127,
+    1.9671402077700249
+   ],
+   "counts": {
+    "native": {
+     "support": 627,
+     "wet": 627,
+     "false_wet": 215,
+     "false_dry": 0,
+     "misses": 215,
+     "cell_fraction_l1": 214.3206526806527
+    },
+    "native_1mm": {
+     "support": 627,
+     "wet": 627,
+     "false_wet": 215,
+     "false_dry": 0,
+     "misses": 215,
+     "cell_fraction_l1": 214.3206526806527
+    },
+    "native_1cm": {
+     "support": 627,
+     "wet": 615,
+     "false_wet": 203,
+     "false_dry": 0,
+     "misses": 203,
+     "cell_fraction_l1": 202.3206526806527
+    },
+    "flat": {
+     "support": 627,
+     "wet": 615,
+     "false_wet": 203,
+     "false_dry": 0,
+     "misses": 203,
+     "cell_fraction_l1": 202.3206526806527
+    },
+    "connected": {
+     "support": 627,
+     "wet": 615,
+     "false_wet": 203,
+     "false_dry": 0,
+     "misses": 203,
+     "cell_fraction_l1": 202.3206526806527
+    },
+    "instantaneous": {
+     "support": 627,
+     "wet": 615,
+     "false_wet": 203,
+     "false_dry": 0,
+     "misses": 203,
+     "cell_fraction_l1": 202.3206526806527
+    },
+    "fixed": {
+     "support": 627,
+     "wet": 301,
+     "false_wet": 0,
+     "false_dry": 111,
+     "misses": 111,
+     "cell_fraction_l1": 114.15934731934732
+    }
+   }
+  },
+  "0": {
+   "volume": 5902596.555389487,
+   "external_m": 1.8805956223067177,
+   "flat_m": 1.864838103548522,
+   "spill_m": 1.864838103548522,
+   "jump_m3": 1.3544081411964726e-09,
+   "area_km2": 6.257466270000001,
+   "depth_m_quantiles": [
+    0.009583887174583472,
+    0.3403579753681453,
+    0.9692888416195689,
+    1.4997103117772623,
+    2.011390087361084
+   ],
+   "counts": {
+    "native": {
+     "support": 627,
+     "wet": 627,
+     "false_wet": 215,
+     "false_dry": 0,
+     "misses": 215,
+     "cell_fraction_l1": 214.3206526806527
+    },
+    "native_1mm": {
+     "support": 627,
+     "wet": 627,
+     "false_wet": 215,
+     "false_dry": 0,
+     "misses": 215,
+     "cell_fraction_l1": 214.3206526806527
+    },
+    "native_1cm": {
+     "support": 627,
+     "wet": 618,
+     "false_wet": 206,
+     "false_dry": 0,
+     "misses": 206,
+     "cell_fraction_l1": 205.3206526806527
+    },
+    "flat": {
+     "support": 627,
+     "wet": 618,
+     "false_wet": 206,
+     "false_dry": 0,
+     "misses": 206,
+     "cell_fraction_l1": 205.3206526806527
+    },
+    "connected": {
+     "support": 627,
+     "wet": 618,
+     "false_wet": 206,
+     "false_dry": 0,
+     "misses": 206,
+     "cell_fraction_l1": 205.3206526806527
+    },
+    "instantaneous": {
+     "support": 627,
+     "wet": 621,
+     "false_wet": 209,
+     "false_dry": 0,
+     "misses": 209,
+     "cell_fraction_l1": 208.3206526806527
+    },
+    "fixed": {
+     "support": 627,
+     "wet": 301,
+     "false_wet": 0,
+     "false_dry": 111,
+     "misses": 111,
+     "cell_fraction_l1": 114.15934731934732
+    }
+   },
+   "shifted_misses": {
+    "native": [
+     217,
+     216,
+     219,
+     210,
+     215,
+     214,
+     208,
+     209,
+     215
+    ],
+    "native_1mm": [
+     217,
+     216,
+     219,
+     210,
+     215,
+     214,
+     208,
+     209,
+     215
+    ],
+    "native_1cm": [
+     208,
+     207,
+     210,
+     201,
+     206,
+     205,
+     199,
+     200,
+     206
+    ],
+    "flat": [
+     208,
+     207,
+     210,
+     201,
+     206,
+     205,
+     199,
+     200,
+     206
+    ],
+    "connected": [
+     208,
+     207,
+     210,
+     201,
+     206,
+     205,
+     199,
+     200,
+     206
+    ],
+    "instantaneous": [
+     211,
+     210,
+     213,
+     204,
+     209,
+     208,
+     202,
+     203,
+     209
+    ],
+    "fixed": [
+     109,
+     110,
+     107,
+     116,
+     111,
+     112,
+     118,
+     117,
+     111
+    ]
+   },
+   "level_sensitivity": {
+    "flat_m": {
+     "-0.1": {
+      "support": 627,
+      "wet": 614,
+      "false_wet": 202,
+      "false_dry": 0,
+      "misses": 202,
+      "cell_fraction_l1": 201.3206526806527
+     },
+     "0.1": {
+      "support": 627,
+      "wet": 627,
+      "false_wet": 215,
+      "false_dry": 0,
+      "misses": 215,
+      "cell_fraction_l1": 214.3206526806527
+     }
+    },
+    "external_m": {
+     "-0.1": {
+      "support": 627,
+      "wet": 614,
+      "false_wet": 202,
+      "false_dry": 0,
+      "misses": 202,
+      "cell_fraction_l1": 201.3206526806527
+     },
+     "0.1": {
+      "support": 627,
+      "wet": 627,
+      "false_wet": 215,
+      "false_dry": 0,
+      "misses": 215,
+      "cell_fraction_l1": 214.3206526806527
+     }
+    }
+   },
+   "volume_optical_dry_m3": 1550542.4810590746,
+   "volume_optical_wet_m3": 4352054.074330412,
+   "capacity_wet_at_flat_m3": 4348193.537549658,
+   "capacity_wet_at_external_m3": 4412984.737799834,
+   "required_level_confined_m": 2.2428760873616183
+  },
+  "3600": {
+   "volume": 6200382.3590293145,
+   "external_m": 1.9254959156952964,
+   "flat_m": 1.9128544470716375,
+   "spill_m": 1.9128544470716375,
+   "jump_m3": 1.415855876985006e-09,
+   "area_km2": 6.257466270000001,
+   "depth_m_quantiles": [
+    0.009583887174583472,
+    0.3897349328823619,
+    1.0177231750785856,
+    1.5467153810142784,
+    2.061018207987359
+   ],
+   "counts": {
+    "native": {
+     "support": 627,
+     "wet": 627,
+     "false_wet": 215,
+     "false_dry": 0,
+     "misses": 215,
+     "cell_fraction_l1": 214.3206526806527
+    },
+    "native_1mm": {
+     "support": 627,
+     "wet": 627,
+     "false_wet": 215,
+     "false_dry": 0,
+     "misses": 215,
+     "cell_fraction_l1": 214.3206526806527
+    },
+    "native_1cm": {
+     "support": 627,
+     "wet": 622,
+     "false_wet": 210,
+     "false_dry": 0,
+     "misses": 210,
+     "cell_fraction_l1": 209.3206526806527
+    },
+    "flat": {
+     "support": 627,
+     "wet": 624,
+     "false_wet": 212,
+     "false_dry": 0,
+     "misses": 212,
+     "cell_fraction_l1": 211.3206526806527
+    },
+    "connected": {
+     "support": 627,
+     "wet": 624,
+     "false_wet": 212,
+     "false_dry": 0,
+     "misses": 212,
+     "cell_fraction_l1": 211.3206526806527
+    },
+    "instantaneous": {
+     "support": 627,
+     "wet": 627,
+     "false_wet": 215,
+     "false_dry": 0,
+     "misses": 215,
+     "cell_fraction_l1": 214.3206526806527
+    },
+    "fixed": {
+     "support": 627,
+     "wet": 301,
+     "false_wet": 0,
+     "false_dry": 111,
+     "misses": 111,
+     "cell_fraction_l1": 114.15934731934732
+    }
+   }
+  }
+ }
+}

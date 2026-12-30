@@ -1,0 +1,11 @@
+# What happens when every thermometer arrives late?
+
+Registered 2026-12-30T17:05:12.017691+00:00.
+
+Does the previously promising temperature transfer still beat holding when the donor temperatures and the target records are delayed together?
+
+A local delay alone omits a second route for late measurements to affect a forecast. Regional guidance draws on six temperature estimates built from observed thermal histories, near-term solar exposure and the modeled evolution. If the entire observation network is late, the estimate at every intermediate step has to be rebuilt.
+
+Reconstruct the earlier donor trajectories for the seven open dates using only the verified thermal, exposure and weather archives. Mask all temperatures measured after the issue minus the assumed delay before any forecast calculation. Use 0, 1, 2 or 4 hours. At zero delay recover all primary point scores and donor trajectories to 0.00001°C. Keep the earlier receipt-independent rules of the previous point estimator. Where the required latest reading in the final hour or 80 accepted pre-issue quarter hours are absent, exclude that donor. Remove the target's own channel and require three remaining estimates. If fewer remain, retain local modeled change from the latest target reading. Hold the latest measured target temperature in the four hours ending at each cutoff for comparison. Keep the hydrology, previous initial state, weather forecasts, original paired clocks and forecasts' physical damping fixed. Perturb readings strictly after the cutoff with a sentinel and require exact invariance of every recalculated earlier point estimate and transferred temperature. Record donor counts, omitted cases, common errors and full criteria separately for every delay. The primary is one hour, followed by the two longer outages. No claim of measured receipt times. Previous no-delay controls are context only. Require comparison against holding at the corresponding cutoff, against the unchanged water and against the local change estimate using the same delayed input. Test five launch wins and leave-one-out safeguards as declared in the shared plan. No extra correction to the underlying simulation.
+
+See [shared controls and decision criteria](design.md).

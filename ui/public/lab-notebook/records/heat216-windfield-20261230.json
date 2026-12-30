@@ -1,0 +1,111 @@
+{
+  "id": "heat216-windfield-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Is a single forecast wind direction representative across the Delta?",
+  "summary": "The local forecast reduced wind-direction error in the available records. Only four launches supplied data for the main comparison. Rush Ranch accounted for 281 of the 315 usable winds.",
+  "question": "Do native GFS wind vectors near each instrument better match observed directions than the common central vector used for heat exchange?",
+  "method": [
+    "The signed tide correction depends on both eastward and northward winds. The earlier air check isolated the eastward component. A small score at the regional scale can still hide a wind blowing toward the opposite bank. Airport data describe the atmosphere over land. Rush Ranch is an independent instrument in the western marsh, though its forecast grid cell is shared with Travis."
+  ],
+  "measured": [
+    "Angular difference, cosine loss and opposite-direction frequency on same-time speed and direction pairs at KSAC, KSCK, KSUU and SFXC1."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At measured wind speeds of at least 2 m/s and a 30-minute tolerance, equal-site, equal-date mean angular error fell from 73.4° with the central forecast to 67.4° locally. Mixing both forecasts gave 69.5°. Mean cosine loss was 0.782, 0.707 and 0.735 respectively.",
+    "Local error grew from 41.6° on day one to 60.0° on days two through seven and 75.3° after the first week. About 35% of the weighted local comparisons pointed more than a right angle away from the measured wind.",
+    "At 15 minutes, 278 pairs gave local error of 65.2° and central error of 72.9°. Retaining measured winds over 0.1 m/s gave 423 pairs at 30 minutes and 415 at 15 minutes. The local average remained lower, but no station supplied the required 50 matches on five starts.",
+    "The first three launches had no qualifying wind observations under the primary filter. The October 3, October 18, November 2 and November 19 launches contributed 36, 88, 72 and 119 matches respectively. Sacramento Executive supplied only eight measurements and locally performed worse."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The result weights each station and launch having data equally. Three absent launches cannot establish an improvement. Airports and marsh instruments do not measure wind over every channel. The archived point forecast source was retrieved later."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_windfield.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Air motion close to the Delta matters for heat exchange. A common forecast direction misses many local winds, particularly late in the forecast. There is little evidence over water away from Rush Ranch, and the western instruments share a GFS grid location.",
+  "prediction": "The comparison passed both main lead bands and every date omission with data. It could not satisfy the five-start or station support requirements. The wind test makes no water-temperature claim.",
+  "decision": "Keep local wind direction experimental. Evaluate a direct thermal transfer without reading any later observed winds into the forecast.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:13:53.010379+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep local wind direction experimental. Evaluate a direct thermal transfer without reading any later observed winds into the forecast. Recorded at 2026-12-30T16:17:07.122499+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/windfield.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Archived native GFS receipts",
+      "path": "tools/validation/delta_marine_air_20261230/sources.json"
+    },
+    {
+      "label": "Earlier instrument filters",
+      "path": "tools/validation/delta_marine_air_20261230/freeze.py"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/windfield.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/windfield.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/windfield-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_windfield.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip.py",
+      "label": "Native forecast and cycle checks"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/density.json",
+      "label": "Observation archive digest"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

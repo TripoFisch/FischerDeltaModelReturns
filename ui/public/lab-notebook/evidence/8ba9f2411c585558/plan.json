@@ -1,0 +1,20 @@
+{
+  "id": "salt-phase-trust-20261230",
+  "question": "Does a predictable tide justify changing its amplitude, and does checking that prediction prevent the large losses left by the three-day consensus?",
+  "method": [
+    "Use the same six replays and three preceding 25-hour blocks as the distribution experiment. Establish the common shape departure and compare it with the prior results before using steering or weighting. Keep the original uniform level correction. Treat every site identically. Do not use a site or comparator outcome to set any parameter.",
+    "First, multiply the common departure by the median of the squared positive correlations between each preceding measured tidal day and the opening hydraulic wave on their paired slots. No delay search. Second, project residuals onto the proposed change in each earlier day and use the least supported fraction of that change between zero and one. Third, test an independent moving-window version. Evaluate the shared rank change on local centered 25-hour windows, weighted by the first timing test and tapered as modeled tidal variance contracts. The moving version removes the jump between fixed blocks. Keep tied values equal and do not create a pulse in flat water. Repeat clipping and temporal variation diagnostics.",
+    "Repeat both hydraulic and station combinations against unchanged observations, timing and DSM2 subsets. Require five-day and full-window mean RMSE and MAE reductions, gains on at least four dates per horizon, no individual deterioration over 5 percent and no lost competitor wins. Show both launch groups and all earlier loss sites, and drop one date or site at a time. Inspect daily error even on failure. Do not promote these retrospective comparisons to issued forecasts."
+  ],
+  "measured": [
+    "Point-error statistics, temporal variation and clipping, weight distribution, RMSE wins against QUAL and holding."
+  ],
+  "limitations": [
+    "The projection is a consistency test. It cannot independently validate tidal phase, represent local salt mass or remove the influence of reconstructed forcing."
+  ],
+  "reproduction": [
+    "Use the registered rank experiment runner, rerun every transfer score from new forecast receipts and separately recheck the known original controls."
+  ],
+  "registered_at": "2026-12-30T17:01:58.477125+00:00",
+  "baseline": "7d4752aa97297cf49c9315bf1dc46bcd05eaef41"
+}

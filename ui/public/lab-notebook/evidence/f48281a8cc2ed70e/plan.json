@@ -1,0 +1,20 @@
+{
+  "id": "shoreline-pool-replay-20261230",
+  "question": "Can an exact, verified change to the ambient bank packet let particles move naturally inside their own mapped pool while protecting dry land?",
+  "method": [
+    "Use only already approved local map and geometry files. Locate the original nine-region pool-drift point inputs by digest. If any are unavailable, report the absence and test the local source samples and mapped reference lines separately. Keep the maps, display-water membership, active reaches, diffusivity, pool proximity and all hydraulic and tracer state unchanged. No live data fetch.",
+    "Use a portable, offline difference between the raw edges and the exposed union from the registered bank filter. Keep invalid input edges and all sides of the coverage box. Verify complete source and result packet identities. Missing or stale inputs, missing validation support and malformed updates must return the original packet. Retest the registered crossings and quantify extra footprint and loading cost.",
+    "Run one hour of paired native pool walks with 60 s and 1.1 square metres per second, using the historical sequence and an independent seed. Split alternating start points. Count unsupported starts explicitly. Require no increase in stationary walkers or dry endpoints in either split of each source, no loss of accepted steps in the pooled independent sample, and a gain for Bay pools. Confirm every released path remains inside the combined mapped water whenever starting inside its valid boundary. Independently test changed geometry, wrong payload and missing update fallback. If any region fails, withhold that region. Keep the reference packet for any untested source."
+  ],
+  "measured": [
+    "Initially dry seeds, supported seeds, dry endpoints, blocked and accepted steps and immobile walkers by map. Geometry hash checks and fallback, bundle size and browser tests."
+  ],
+  "limitations": [
+    "The walker rerun is a controlled display experiment, with shared map inputs and altered random draws. It cannot establish shoreline truth or forecast performance. The map alone cannot establish wetting depth or hydraulic exchange."
+  ],
+  "reproduction": [
+    "Build in scratch space. Hash the original map assets and samples, run paired native walks and the TypeScript adapter from the checked-in sources, and repeat the numerical decisions independently."
+  ],
+  "registered_at": "2026-12-30T18:11:25.242876+00:00",
+  "baseline": "8a6d22ae3c30ebdcc8b5e6e05f7cca9a76aee27c"
+}

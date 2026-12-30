@@ -1,0 +1,126 @@
+{
+  "id": "heat216-pondoutline-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Are the archived pool outlines safe as geographic masks?",
+  "summary": "Franks Tract and Discovery Bay fail as station masks. Closing the displayed pieces independently does not recover the original water footprint.",
+  "question": "Can a thermometer be put inside the wrong storage pool by using individually simplified map edges without checking whether the boundary closes?",
+  "method": [
+    "The six archived map outlines describe water bodies intended for display. Some retain loose edges. Odd endpoint degree can leave a parity ray from a distant point with one crossing. The first instrument audit put Mallard Island inside Franks Tract despite a 23 km gap."
+  ],
+  "measured": [
+    "Six stored pool outlines, 6,963 water sample points and exterior ray probes between successive edge latitudes."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "A source crossing count falsely marked 20 of 312 exterior probes wet near Franks Tract and 3 of 418 near Discovery Bay. The outlines have eight and six unmatched endpoints respectively.",
+    "Retaining only closed loops kept 6 of 1,500 Franks Tract samples and 296 of 645 Discovery Bay samples. Closing each piece separately under a single odd-crossing rule retained 1,374 and 376 respectively.",
+    "The other four mapped pools passed the exterior and 99% sample coverage checks. The visualization uses its own exterior-ring convention and needs a separate test."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "Published sample points were selected using unsimplified geometry. They test the stored representation, not an independent shoreline survey."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_residence_20261230/audit_pondoutline.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Sampling a water body's interior from connected edges requires a closed boundary. A single unmatched piece can make the side of a ray matter even well outside that water body.",
+  "prediction": "This checks the suitability of stored outlines as geographic masks. It does not test hydraulic flow or the final rendered pixels.",
+  "decision": "Reject both shortcut reconstructions and test the geometry consumed by the viewer.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:33:17.198387+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject both shortcut reconstructions and test the geometry consumed by the viewer. Recorded at 2026-12-30T16:41:06.067152+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Pinned the measured outlines, generator and browser consumers to their exact source when the audit ran. Repeated the analysis from the snapshots and verified identical results."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_residence_20261230/pondoutline.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_residence_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Published pool outlines and water samples",
+      "path": "docs/lab-notebook/snapshots/heat216-pondoutline-20261230/regions/sf-bay-delta/pool_water.json"
+    },
+    {
+      "label": "Existing display builder",
+      "path": "docs/lab-notebook/snapshots/heat216-pondoutline-20261230/python/fdmr_runner/pool_water.py"
+    },
+    {
+      "label": "Candidate thermometer audit",
+      "path": "tools/validation/heat216_residence_20261230/pondsites.py"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondoutline.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondoutline.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondoutline-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_pondoutline.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/pondsites.json",
+      "label": "Station mask and geometry provenance"
+    },
+    {
+      "path": "docs/lab-notebook/snapshots/heat216-pondoutline-20261230/ui/src/ui/editor/model.ts",
+      "label": "Frozen ui/src/ui/editor/model.ts"
+    },
+    {
+      "path": "docs/lab-notebook/snapshots/heat216-pondoutline-20261230/ui/src/ui/editor/parts.ts",
+      "label": "Frozen ui/src/ui/editor/parts.ts"
+    },
+    {
+      "path": "docs/lab-notebook/snapshots/heat216-pondoutline-20261230/ui/src/ui/map.ts",
+      "label": "Frozen ui/src/ui/map.ts"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/checks.py",
+      "label": "Synthetic residence and thermal tests"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

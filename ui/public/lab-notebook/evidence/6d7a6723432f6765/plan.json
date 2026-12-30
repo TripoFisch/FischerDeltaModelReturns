@@ -1,0 +1,19 @@
+{
+  "id": "forecast-provenance-20261230",
+  "question": "Does the published index preserve enough information to distinguish an older sea update from the main forecast, and does the map describe the solver that actually supplied each quantity?",
+  "method": [
+    "Trace the issue status and time through the region index and viewer. Exercise an older offshore component, a missing component, a different issue, an unparseable clock, a clean issue and a legacy index. Display only controlled text with validated public timestamps.",
+    "Trace Delta temperature, sediment and X2 across both solver selections before editing the explanations. Verify the built interface and its contract in a browser. Preserve numeric output."
+  ],
+  "measured": [
+    "Correct source and time, absence of raw problem messages, compatibility with older data, tests and production build."
+  ],
+  "limitations": [
+    "This checks communication of input provenance. It cannot establish forecast accuracy or repair an upstream data gap."
+  ],
+  "reproduction": [
+    "Inspect the current region index producer, type definitions and viewer. Run the registered viewer fixtures, the contract checks and a production build on the dedicated guest."
+  ],
+  "registered_at": "2026-12-30T15:21:20.095375+00:00",
+  "baseline": "ad6920403c666f5dec688aae105592552732a3d3"
+}

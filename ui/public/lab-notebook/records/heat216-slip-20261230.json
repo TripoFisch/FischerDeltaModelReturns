@@ -1,0 +1,127 @@
+{
+  "id": "heat216-slip-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Should water heat exchange use the wind relative to a moving tide?",
+  "summary": "Accounting for wind over moving water improved five of seven forecast starts. Three stations also got worse. The evidence points toward a real mechanism to investigate, with too little coverage for a forecast change.",
+  "question": "Do mapped channel directions and predicted water currents produce a measurable improvement in air-water heat transfer when we account for motion on both sides?",
+  "method": [
+    "When wind and water move in opposite directions their relative speed rises. With a following wind it falls. The timing reverses as the tide turns. An unsigned speed change cannot represent this effect, and reversing the channel direction is a useful negative control."
+  ],
+  "measured": [
+    "Pair exact quarter-hour temperature measurements from six Delta sites on seven historical development starts, August through November 2026. Compare the leading previous point method, the simulated channels and holding on the same observations."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The registered current direction gave 0.81396°C channel RMSE and 0.53922°C station RMSE against 0.81555°C and 0.54180°C previously. Holding gave 0.84688°C. Station error remained lower on every date omission. In the second week it fell from 0.64055°C to 0.63714°C.",
+    "The perpendicular approximation returned 0.81528°C and 0.54032°C. Reversing the flow direction returned 0.81680°C and 0.54219°C. Keeping the predicted sign beat both alternatives for both temperatures.",
+    "Channel error fell by 0.00522°C in the western group and rose by 0.00251°C inland. Station estimates improved at MAL, RVB and BDL but worsened at HOL, OH4 and TRN. Day-one station RMSE rose by 0.05%. Daily change error still improved to 0.25109°C.",
+    "The frozen maps covered 98.72–99.18% of the available wet surface over time. RMS relative-wind adjustments were 0.188–0.224 m/s. Two unresolved axes and 35 forecast steps outside native GFS coverage per run received no adjustment."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "Vector directions use one archived weather location. The root mean square speed treatment is exact for the squared headwind term and approximate for linear wind dependence. Directional wave and surface measurements are missing."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_optics_20261230/audit_optics.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "A relative wind vector matters in the heat laws. Its predicted sign is consistent with this small western gain. The archived current is a cross-sectional average and the weather model cannot resolve local gusts, vegetation or near-surface velocity.",
+  "prediction": "The sign check and five launch wins support follow-up. The channel station count, inland sign and previous forecast comparison gate failed, even before allowing for instrument uncertainty.",
+  "decision": "Retain the mapped relative-wind calculation as an experiment only. Test wind shelter independently and keep the forecast unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T16:00:28.795620+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the mapped relative-wind calculation as an experiment only. Test wind shelter independently and keep the forecast unchanged. Recorded at 2026-12-30T16:08:56.054823+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_optics_20261230/slip.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_optics_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier GFS source, timing and wind-direction evidence",
+      "path": "tools/validation/delta_marine_air_20261230/sources.json"
+    },
+    {
+      "label": "Frozen grid digest",
+      "path": "tools/validation/delta_turner_maps_20261230/map.json"
+    },
+    {
+      "label": "Original heat exchange method",
+      "path": "python/fdmr_plugins/transport/surface_exchange.py"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/batch.py",
+      "label": "Direct heat replay and exact restored control"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip.py",
+      "label": "Tested physical alternatives"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/measure_optics.py",
+      "label": "Identical measurements and earlier controls"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip-levels.json",
+      "label": "Matched stations, source receipts and heat ledgers"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip-changes.json",
+      "label": "Daily temperature changes and timing"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/slip-checks.json",
+      "label": "Decisions under the registered criteria"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_optics.py",
+      "label": "Recompute safeguards from public evidence"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/chainage.py",
+      "label": "Check and orient DWR channels"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/chainage.json",
+      "label": "Registered projection receipt"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/checks.py",
+      "label": "Synthetic optics and temperature tests"
+    },
+    {
+      "path": "tools/validation/heat216_optics_20261230/audit_summary.py",
+      "label": "Replay count and common support checks"
+    }
+  ]
+}

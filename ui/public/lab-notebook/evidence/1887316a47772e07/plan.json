@@ -1,0 +1,20 @@
+{
+  "id": "sea-component-retry-20261230",
+  "question": "A file can contain every expected hour and still omit northward currents. Does recognizing the failed input at the wet mesh let the next scheduled cycle recover without replacing the last good forecast early?",
+  "method": [
+    "Use the 2.1.5 sea runner and the repository synthetic Copernicus toolbox. Reproduce a clock-complete gap across 24 extension hours. Hold a previously published forecast fixed and offer the missing field again on the following cycle. Never read or change a real forecast cache.",
+    "Compare the original timestamp check with excluding only the source files responsible for missing wet-node fields. Test currents, salinity, temperature, sea level and multiple independent gaps. Test old files, a missing surface at one wet point, valid land and dry lower cells, repeated failure, elapsed request budgets and normal renewal.",
+    "Retain only if the bad cycle leaves the last publication and issue time untouched, healthy input kinds remain reusable, all newly published values are supported, replacement does not shorten the horizon, and a complete retry uses the oldest participating forecast input clock. No zero fill or fabricated clock. No change to scientifically valid columns."
+  ],
+  "measured": [
+    "Count subset requests, rejected files, stored timestamps, served times and failures against the original runner. Require all existing synthetic sea and refresh tests to pass."
+  ],
+  "limitations": [
+    "The original incident motivated the test. This controlled replay uses generated fields and a fixed clock. It cannot establish provider availability, ocean accuracy or real-time forecast skill. No protected data or future measurements are used."
+  ],
+  "reproduction": [
+    "Run the sea and refresh test suites in Python with the repository native binding and h5py. The evidence will describe the original and candidate runs."
+  ],
+  "registered_at": "2026-12-30T15:16:11.582219+00:00",
+  "baseline": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

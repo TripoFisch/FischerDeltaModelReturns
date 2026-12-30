@@ -1,0 +1,5 @@
+# Pool memory implementation guard
+
+Before evaluating the sensitivity, exclude a no-export treatment that would imply a temperature outside −2 to 45°C. Its hypothetical energy remains stored through stage changes, diluting as volume increases and concentrating when volume falls. A physically unsupported proposal at any pool and earlier step disables that whole launch for this arm. Do not clip individual pools. Record the rejected launch and reproduce the earlier cold start to keep common clocks for the machinery. Reject the arm if even one launch has to use this fallback. The primary and initial-only trials must pass this bound on their own.
+
+The primary uses the gross volume outward through all openings plus direct withdrawals to carry the earlier anomaly out of storage. At the five-minute interval treat the export as well mixed with the previous pool and verify that the exported fraction stays between zero and one. Measure the 143 hours of earlier memory after the frozen 25-hour thermal restart. Only a pool state is overwritten at issue. The initial inventory adjustment is an explicit addition in the transport ledger.

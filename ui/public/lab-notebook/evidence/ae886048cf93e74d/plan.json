@@ -1,0 +1,21 @@
+{
+  "id": "turner-routes-20261230",
+  "question": "Does resolving the position of water held along each reach or the motion of that stored water improve reversal timing across the Delta?",
+  "method": [
+    "Use precisely the seven development windows, unchanged discharge and stage clocks, five-minute baseline water, source identities, quarter-hour supports, hold references, and passage and neighbor thresholds in turner-shear-20261230. Report both positive and negative outcomes. No closed observations or parameter fitting.",
+    "First alternative. Use linear water-level interpolation along each subcritical channel. Integrate the two end basis functions against the level rate rather than assigning each half of the surface to one node. Apply the consistent storage difference to the simulated end stages and the correction, with zero total inventory change. Check a uniform level ramp and sign-reversed gradient. Compare with and without the prior shear law.",
+    "Second alternative. Account for the kinetic energy of a linear variation of discharge between the ends. A volume rate S implies Q(x) = Qmean + (1/2 - x) S. Relative to plug flow the squared discharge integral increases by S squared over twelve. Couple the additional vertical water motion through equal pressures at the two adjacent nodes. Solve with nonnegative dissipation and report any numerical instability. Require zero correction in the uniform steady test and no spurious creation of water.",
+    "Require improved flow RMSE and MAE, lower absolute timing error, improvement on five starts or more, no station flow or centered stage RMSE more than 1% worse, October rise and retreat direction at least 90% correct and both gross passage ratios within 0.8 to 1.2. A linearized response is only a diagnostic."
+  ],
+  "measured": [
+    "Local, neighboring and early versus late errors, sign conflicts, continuity residuals and limiting tests."
+  ],
+  "limitations": [
+    "A network discretization experiment is not a calibrated new rating. Prescribed hydraulic states and historical inputs contain hindsight. These experiments do not test a new issued forecast."
+  ],
+  "reproduction": [
+    "Recreate the verified prior seven archives from the earlier Turner Cut protocol. Run the storage and energy tests with the same forcing and gauge masks."
+  ],
+  "registered_at": "2026-12-30T15:42:01.950839+00:00",
+  "baseline": "eaf51e1666a54d6ce5a37b06dc1d9b72441c36ec"
+}

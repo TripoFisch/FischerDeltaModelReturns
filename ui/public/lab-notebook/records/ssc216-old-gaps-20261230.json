@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-old-gaps-20261230",
+  "title": "Are the largest readings missing their flow context?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Old River's flow record became sparse precisely when the optical instrument was high in the last period. The other November period did not show this effect.",
+  "question": "Do high optical readings coincide with reporting gaps in discharge, and which older readings actually reached the archive by the forecast deadline?",
+  "method": [
+    "Compare discharge gaps during high and ordinary readings. Repeat after one event omission, time displacement and with a different archive vintage."
+  ],
+  "measured": [
+    "Count co-occurrence, sensitivity to one excursion, agreement between archived vintages and receipts available before issue."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "A circular displacement assumes stationarity that a broken instrument or a long reporting outage can violate. A later stored receipt does not prove when an earlier version reached the team."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 16:37 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:59 UTC. Keep all events visible but withhold a general claim about hardware or a forecast depending on timely receipt. Check water temperature and the reason codes on these same dates."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_old_river_20261230/availability.md"
+    },
+    {
+      "label": "Timing null, matched sensors and separate receipt vintages",
+      "path": "tools/validation/ssc216_old_river_20261230/availability.py"
+    },
+    {
+      "label": "Contiguous event and deadline checks",
+      "path": "tools/validation/ssc216_old_river_20261230/check_availability.py"
+    },
+    {
+      "label": "Coincidence and original receipt counts",
+      "path": "tools/validation/ssc216_old_river_20261230/availability.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_old_river_20261230/README.md"
+    }
+  ],
+  "physics": "In the 19 November period, 44 of 70 high quarters lacked measured discharge, against 30 of 1,236 ordinary ones. Both nearby discharge sites still reported at all 70 high quarters.",
+  "prediction": "The original issue collection has 100 earlier Old River optical readings for 19 November. Every stored receipt is later than the forecast issue. These timestamps do not establish the real availability needed to issue the retrospective station forecasts.",
+  "decision": "Keep all events visible but withhold a general claim about hardware or a forecast depending on timely receipt. Check water temperature and the reason codes on these same dates.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "Only 1.51% of circularly shifted discharge gap patterns coincided with as many high quarters. Excluding the longest optical episode left 22 gaps in 33 high quarters, with a shift fraction of 2.11%.",
+    "On 2 November the discharge was present for all 159 high quarters. The second-period requirement failed, and neither alternate cutoff produced repeated evidence.",
+    "The frozen verification and later CDEC optical vintages agreed on 617 overlapping quarters for the 2 November window and 1,358 including earlier history on 19 November. They are versions of the same instrument."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

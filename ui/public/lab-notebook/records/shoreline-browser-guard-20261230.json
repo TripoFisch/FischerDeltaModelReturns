@@ -1,0 +1,66 @@
+{
+  "id": "shoreline-browser-guard-20261230",
+  "title": "Can the browser select the right banks for each map and keep working with older cycles?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "summary": "All nine built map pages transferred the intended shoreline edges to a browser worker. Only the four maps with better movement downloaded an edit. The other five retained their original edges.",
+  "question": "Will the built viewer load only the tested bank edits, keep the original guard on failure and deliver the correct edges to a network worker?",
+  "method": [
+    "Integrate the four successful edits from the paired walk using their complete unmodified source and output identities. Keep the other regions, original map assets, archived historical tests, reaches, physics and all sample locations unchanged. Make edits optional and region independent, limited by input identity. Ensure an optional download cannot stall normal use indefinitely.",
+    "Build locally. Exercise the production packet creation, selected asset retrieval, application and transfer with regional display inputs and compare each digest to the walk receipts for the four accepted and to the original for the remaining five. Exercise stale, unavailable, malformed and delayed files. Test a changed map. Repeat under a real headless browser if available. Confirm there are no unexpected asset loads or mutation of the input file.",
+    "Require safe fallback and no packet mismatch. Run UI tests and type checks plus the local production build. Record failures and defer if the compiled viewer cannot load the correct file or changes the projection, hydraulic or tracer path. Check the real viewer page path and region subdirectories separately."
+  ],
+  "measured": [
+    "Browser input and output fingerprints, per-map loads, fallback packets, build results and test totals."
+  ],
+  "results": [
+    "The Bay, Columbia, New York Harbor and Rhine each requested exactly one matching edit. Their workers received 131,829, 40,269, 37,999 and 575,182 edges respectively. Browser digests matched the tested packets. All five unchanged regions requested zero edits.",
+    "The generic Bay page and the regional Bay page produced the same packet. Missing, unreadable, stale and stalled edits returned all 161,805 original Bay edges. A changed coastline skipped the asset request and transferred the exact new unedited geometry. The optional request expires after three seconds.",
+    "Chromium loaded the local viewer bundle, transferred the packet into a test worker and instantiated the real WebAssembly bank guard in all 15 cases. A second pass produced identical receipts. The four packaged files matched independently regenerated files. All 87 Node tests passed. The production UI build succeeded and the type checker reported no errors or warnings."
+  ],
+  "limitations": [
+    "The original two-seed geometry replay established coverage under the archived sample positions only. Testing viewer plumbing does not establish a forecast gain."
+  ],
+  "reproduction": [
+    "Follow the offline browser guide with the matching geometry receipts. Compare the compiled viewer output and both repeated browser runs to chromium.json."
+  ],
+  "physics": "Only the edges protecting ambient pool symbols are affected. The water mask, channel paths, pool samples, release coordinates and numerical model remain unchanged.",
+  "prediction": "These were offline browser checks with archived geometry, a minimal cycle index and a receiving worker fixture. A live forecast and external basemap services were outside the test.",
+  "decision": "Keep the verified four-region update in the local viewer. Other maps and unmatched historical cycles retain the full original guard. No deployment in this study.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Recorded controls, acceptance criteria and exclusions before inspecting the new test results."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Integrated the successful packets and tested safe behavior for unavailable or changed inputs. No model state changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered design",
+      "path": "tools/validation/shoreline_browser_guard_20261230/plan.json"
+    },
+    {
+      "label": "Build, archived input and browser test guide",
+      "path": "tools/validation/shoreline_browser_guard_20261230/README.md"
+    },
+    {
+      "label": "Offline viewer and WebAssembly integration check",
+      "path": "tools/validation/shoreline_browser_guard_20261230/browser.py"
+    },
+    {
+      "label": "Fifteen worker receipts",
+      "path": "tools/validation/shoreline_browser_guard_20261230/chromium.json"
+    },
+    {
+      "label": "Verified asset generator",
+      "path": "tools/validation/shoreline_browser_guard_20261230/generate.py"
+    }
+  ]
+}

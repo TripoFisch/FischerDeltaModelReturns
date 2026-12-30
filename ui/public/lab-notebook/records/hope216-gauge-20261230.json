@@ -1,0 +1,75 @@
+{
+  "id": "hope216-gauge-20261230",
+  "title": "Did the state and federal gauges report the same stage during the floods?",
+  "question": "Can the named California YBY zero be tied directly to the USGS 11453000 readings in all three development winters?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Two agency feeds agree closely on most overpass heights, with one date lacking a usable state bracket.",
+  "method": [
+    "Read archived CDEC YBY metadata for stage sensor code, reporting interval and units. Query only a short period on the twenty approved Woodland image dates, with the site, parameter and time explicit. Do not request other years. Match CDEC timestamps to USGS observations, using documented reporting offset or two explicit Pacific-time clock interpretations if ambiguous. Require support on both sides within 30 minutes for interpolation and no undocumented imputation.",
+    "Compare stage as published in feet. Repeat after adding the stated vertical zero as if values were published on a geodetic datum, only as a sensitivity. Use official references and field measurements from the first study. Report missing archive intervals explicitly."
+  ],
+  "measured": [
+    "Report per-winter coverage, median signed difference and worst disagreement, field support and possible clock ambiguity. To call stage scales consistent require median discrepancy under one tenth foot and no undocumented step over half a foot each year. A shared gauge cannot validate itself."
+  ],
+  "limitations": [
+    "The same physical sensor may supply both networks. Independent water level records remain valuable, especially during backwater and rapid changes.",
+    "Only blank state quality flags qualify. Agreement between agencies cannot resolve the historical vertical reference."
+  ],
+  "physics": "The shared stage scale is plausible. Comparing agency copies helps catch timing and unit errors but does not test sensor drift against an independent staff gauge.",
+  "prediction": "The comparison uses paired observations only and fills no gaps.",
+  "decision": "Retain fixed standard time as the working interpretation and test the seasonal clock separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The first request using identical start and end dates supplied no daily interval. Ending the request at the next midnight gave both brackets on 19 of 20 dates. The unsupported date was 27 January 2019.",
+    "Interpreting the state clock at fixed Pacific standard time, mean absolute disagreement was 0.0278 foot or 8.5 mm and worst disagreement about 18.5 mm. Seasonal Pacific time gave 0.0388 foot on average and as much as 0.15 foot.",
+    "In 2023 the median difference was near 0.04 foot. The state and federal records may be drawn from the same sensor."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_margin_20261230/verify216.py STUDY_CACHE EARLIER_ROOT with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T15:57:26.277168+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T16:21:14.933261+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_margin_20261230/gauge.md"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/comparison216.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/gauge.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/state216.py",
+      "label": "Bounded YBY event reads"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_margin_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

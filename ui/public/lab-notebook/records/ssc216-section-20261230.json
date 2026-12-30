@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-section-20261230",
+  "title": "Is there enough connected water near Benicia to hold the deeper material?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The extra volume that helped one sediment score has no support in the mapped inlet. Most of the nearby deep water already belongs to modeled channels.",
+  "question": "Do the real shoreline and bathymetry support the extra temporary volume suggested by the sediment test?",
+  "method": [
+    "Intersect the archived channel map, the ten-metre terrain and the shoreline at fixed elevations. Check connected wet ground and storage after excluding modeled channels."
+  ],
+  "measured": [
+    "Measure station distances, depth, volume, channel and side-water overlap and sensitivity to shoreline and water level."
+  ],
+  "limitations": [
+    "Archived boundary and flow records can include later revisions. Optical estimates are indirect. Three reused development windows do not establish live forecast accuracy.",
+    "Fixed water levels and nominal channel widths only bound the geometry. No tidal or velocity observation assigns exchange to a particular shoreline. The offline survey used a mapped water polygon and separate state shorelines."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 15:44 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 16:00 UTC. Reject the doubled reservoir. Keep the actual shoreline and channel water as a constraint on the next sediment experiment."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_section_20261230/protocol.md"
+    },
+    {
+      "label": "Connected water survey",
+      "path": "tools/validation/ssc216_section_20261230/section.py"
+    },
+    {
+      "label": "Terrain and shoreline evidence",
+      "path": "tools/validation/ssc216_section_20261230/results.json"
+    },
+    {
+      "label": "Connectivity tests",
+      "path": "tools/validation/ssc216_section_20261230/check_section.py"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_section_20261230/README.md"
+    }
+  ],
+  "physics": "USGS station 11455780 lies 1.53 km from the stage boundary at node 361. The earlier sensitivity assumed a four-kilometre approach. Even over that longer distance the measured lower half contains only 37.1 to 41.3 million cubic metres before removing existing channels.",
+  "prediction": "No forecast scores were used in this location check. The larger trial would need about 82 million cubic metres of additional lower water.",
+  "decision": "Reject the doubled reservoir. Keep the actual shoreline and channel water as a constraint on the next sediment experiment.",
+  "physics_verdict": "rejected",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "results": [
+    "Within the 5 km wide strip from the stage to the sensor, the lower half contains 15.43 to 16.78 million cubic metres over the three elevation cuts. Removing the union of nominal channel footprints leaves only 2.20 to 2.53 million.",
+    "Extending the channel chord to 4 km leaves 1.44 to 1.74 million cubic metres outside existing footprints. The terrain-only result also falls short. A continuous passage deeper than 19 feet exists at each cut.",
+    "The monitoring station lies 200 m from the centerline of channel 454 and 635 m from channel 441. Terrain elevation at the station is about 19.98 m below NAVD88. The nominal strips may overlap."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

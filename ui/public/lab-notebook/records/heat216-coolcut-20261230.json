@@ -1,0 +1,184 @@
+{
+  "id": "heat216-coolcut-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "How does weather availability change the thermometer guidance?",
+  "summary": "The extra days of weather helped the rolling estimate in week two at the original six. The same gain remains uncertain on the other ten and did not extend to changes over a day.",
+  "question": "If the long-range air and wind forecast stops at week one, does the rolling thermal estimate remain helpful?",
+  "method": [
+    "A local point estimate can rely on the weather twice. The channel model responds to heat and drainage, while the point formula uses forecast thermal exchange and smoothed predictions at other channels. Truncating only the local air series would leave a long-range weather signal in the donor forecasts."
+  ],
+  "measured": [
+    "Pair the fixed seven launch windows and exact UTC readings on separate additional and earlier groups of ten and six Delta gauges. The 18,031 and 50,345 observations cover 40 and 39 station-launch pairs. Each station's temperature root mean square error in °C is averaged within its start, then over the seven starts equally. The same sample support applies to channel, point and holding.",
+    "Use the shorter of archived water and meteorological support. This reaches hour 334 at six starts or hour 332 on 19 November. The final day is partial. Test day-to-day changes only between actual readings 24 hours apart."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At the earlier instruments, second-week error was 0.603°C for all available air and wind, 0.660°C with seven forecast days and 0.965°C holding. The full estimate led both on five of seven starts. The launch-resampled difference from seven days was −0.128 to −0.009°C.",
+    "At the additional gauges the same comparison gave 0.856, 0.898 and 1.130°C. Full weather led on four starts. The difference from seven days ranged from −0.119 to +0.018°C across the resampled windows.",
+    "Across the whole period error at the earlier gauges was 0.531°C with full weather, 0.617°C after three days, 0.564°C after seven, 0.530°C after ten and 0.588°C with the previous week alone. The additional sites gave 0.723, 0.830, 0.747, 0.709 and 0.745°C.",
+    "The full horizon increased error in 24-hour changes from 0.241 to 0.249°C at the original sites and from 0.338 to 0.354°C at the additional sites compared with seven days."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The earlier comparator trajectories and water tags keep their original missing-weather inputs. Forecast meteorology is deliberately repeated beyond each truncated scenario. The original evaluation support is still restricted to simulation and weather overlap."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_weather_20261230/audit_coolcut.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Weather affects direct water heating, drainage and the estimate of how long a local temperature difference should persist. Recreating both the donor and recipient forecasts allows this sensitivity to propagate.",
+  "prediction": "Week-two skill at the earlier gauges differs from the overall and daily-change results. This small set cannot justify choosing a forecast provider or timing cutoff.",
+  "decision": "Retain the original weather evidence and the earlier and additional gauges as separate checks. Seek independent weather cycles before proposing a longer-range operational forecast.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:29:52.529074+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the original weather evidence and the earlier and additional gauges as separate checks. Seek independent weather cycles before proposing a longer-range operational forecast. Recorded at 2026-12-30T17:31:28.350186+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_weather_20261230/coolcut.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_weather_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Direct simulation weather controls",
+      "path": "tools/validation/heat216_weather_20261230/shortweather.md"
+    },
+    {
+      "label": "Frozen thermometer guidance under weather changes",
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.md"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolcut.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolcut.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolcut-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_coolcut.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/campaign.py",
+      "label": "Exact water, contact temperature and thermal sensitivities"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather_review.py",
+      "label": "Common launch, station, omission and daily change tests"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/networklag.py",
+      "label": "Earlier point model and delayed data controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/heatimpulse.py",
+      "label": "Thermal response for forecast increments"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.py",
+      "label": "Admissible pre-issue gap treatment"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.py",
+      "label": "Paired daily and tidal estimate"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.json",
+      "label": "Identical forecast comparison"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/clockgrid.py",
+      "label": "Separated donor and target inputs"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/pointbias.py",
+      "label": "Exact separation of point changes and offsets"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_pointbias.py",
+      "label": "Matched launch comparisons and block uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermblocks.py",
+      "label": "Launch resampling procedure"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/convective.py",
+      "label": "Exact source flux and derivative"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder.py",
+      "label": "Thermal window integration"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder.json",
+      "label": "Historical thermal response controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py",
+      "label": "Standalone NumPy estimate and clock checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/cooldonors.py",
+      "label": "Matched earlier and extra-site controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_cooldonors.py",
+      "label": "Support, omissions and paired uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolwindow.json",
+      "label": "Earlier rolling forecast comparison"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/shortweather.json",
+      "label": "Water replays at each cutoff"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/run_weather.py",
+      "label": "Direct changed-weather inputs and sentinel checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather-tail.md",
+      "label": "Actual horizon support"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}
