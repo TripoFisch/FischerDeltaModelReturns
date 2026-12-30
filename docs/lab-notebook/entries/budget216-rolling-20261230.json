@@ -1,0 +1,71 @@
+{
+  "id": "budget216-rolling-20261230",
+  "title": "Does the phase comparison help during ordinary flow, too?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "A tide-clock analogue cut Freeport error in every open start. Applying it indiscriminately damaged most ordinary river comparisons.",
+  "question": "How does an anchored tidal-day projection fare on every new measurement across previously opened rivers, releases and bypasses?",
+  "method": [
+    "Use the frozen 34-station panel on both clocks and every admitted advance. Compare a raw hold, the repeated-swing projection, an unrestricted tide analogue, and a narrow event trigger.",
+    "Verify subsequent unaltered quarter readings over one, six and twelve hours and compare error, coverage and daily variation between starts."
+  ],
+  "measured": [
+    "Report RMSE, MAE, paired wins and losses, coverage and false transfer outside Freeport. Reproduce earlier eligible one-hour raw scores exactly."
+  ],
+  "limitations": [
+    "The clock scenarios overlap and issue histories may be missing. A rolling point-gauge score is distinct from the Delta filtered boundary condition.",
+    "Historical write times do not reconstruct first receipt. This point-flow comparison is separate from the 25-hour mean in the operational fallback."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:46 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:49 UTC. Reject unrestricted use across rivers. Test whether earlier measured periodicity can distinguish a tide without a station exception."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_rolling_20261230/protocol.md"
+    },
+    {
+      "label": "One-sided forecast variants",
+      "path": "tools/validation/budget216_rolling_20261230/phase_projection.py"
+    },
+    {
+      "label": "Comparison with subsequent observed flow",
+      "path": "tools/validation/budget216_rolling_20261230/rolling_flow.py"
+    },
+    {
+      "label": "No-leakage, support and equivalence controls",
+      "path": "tools/validation/budget216_rolling_20261230/check_rolling.py"
+    },
+    {
+      "label": "All horizons, groups and station comparisons",
+      "path": "tools/validation/budget216_rolling_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_rolling_20261230/README.md"
+    }
+  ],
+  "physics": "Freeport has a large recurring tidal signal. A same-phase historical change can add noise to a river dominated by releases, rainfall or a changing base flow.",
+  "prediction": "The unrestricted analogue lowered one-hour Freeport RMSE from 37.43 to 19.48 m³/s at uniform delay and from 98.67 to 46.52 on surviving write stamps. It did not transfer safely.",
+  "decision": "Reject unrestricted use across rivers. Test whether earlier measured periodicity can distinguish a tide without a station exception.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "Using a uniform 15-minute delay at Freeport, six-hour RMSE fell from 110.55 to 47.82 m³/s and twelve-hour RMSE from 117.20 to 54.44.",
+    "The unrestricted method breached one-hour station tolerances on 21 keys with uniform delay. Restricting to repeating swings still breached tolerances on surviving write clocks.",
+    "Restricting to the largest movements protected other sites but missed the required 5% improvement at Freeport."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

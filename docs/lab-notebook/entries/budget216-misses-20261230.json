@@ -1,0 +1,67 @@
+{
+  "id": "budget216-misses-20261230",
+  "title": "Which missed zeros actually occurred near slack flow?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "None of the three missed controlled zeros coincided with a measured crossing. The guess that all three were near slack water failed.",
+  "question": "Do the controlled zeros missed by the relative warning coincide with a real zero crossing or with any warning from the uncomplicated natural record?",
+  "method": [
+    "Replay all original schedules and warning counts. Before looking at later outcomes, record the prior and present strengths of the observed flow for each missed large zero, using only previous available values for the screening scale.",
+    "Separately inspect unaltered readings over two hours either side of each miss to count true observed sign changes and similar levels. Compare every natural alert to the next update and hour of measured flow."
+  ],
+  "measured": [
+    "Record support and detection, proximity to zero, missed transitions and error against ordinary hold including all natural readings."
+  ],
+  "limitations": [
+    "Later changes are descriptive only and cannot support the decision available at an earlier measurement. A crossing at a gauge is not an observation of velocity through the full cross-section.",
+    "The subsequent measurements used to check the interpretation were never part of the warning decision."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:51 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:52 UTC. Withdraw the near-slack explanation. Preserve the original flow and quantify the cost of a shorter-lead revision after a new report."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_misses_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_misses_20261230/event_misses.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_misses_20261230/check_misses.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_misses_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_misses_20261230/README.md"
+    }
+  ],
+  "physics": "Two misses occurred at substantial observed flow, 127.43 and 131.11 m³/s in magnitude. Only one had both endpoints small relative to the prior flow.",
+  "prediction": "Of 58 ordinary relative warnings with uniform 15-minute latency, simple prior substitution improved seven one-hour estimates and worsened 51. It also worsened both surviving-clock estimates.",
+  "decision": "Withdraw the near-slack explanation. Preserve the original flow and quantify the cost of a shorter-lead revision after a new report.",
+  "physics_verdict": "rejected",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "results": [
+    "All three controlled misses were at Freeport. Each had 16 uninterrupted quarter-hour pairs around the event, with no observed sign change or zero.",
+    "Only one ordinary warning of 58 returned close to the previous flow at the next update. Twelve stayed near the changed reading.",
+    "Under uniform 15-minute latency, replacing every flagged measurement by its predecessor raised one-hour RMSE from 70.79 to 71.46 m³/s."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
