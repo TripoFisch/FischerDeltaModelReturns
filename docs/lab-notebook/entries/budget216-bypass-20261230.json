@@ -1,0 +1,67 @@
+{
+  "id": "budget216-bypass-20261230",
+  "title": "Does the Sacramento deficit change with gauge revision or the upper Feather section?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Different copies of the gauges agreed. A surplus of 84.47 cubic metres per second persisted even after removing both interior gauges from the exterior balance.",
+  "question": "How much of the Verona residual comes from ingress below Boyd's Landing, upstream Feather accounting or differences between archived instrument copies?",
+  "method": [
+    "Use the 284-hour overlap of the open November 19 start with the prior independent bypass archive. Pair only the same timestamps and stations across files.",
+    "Reconcile the reach from Gridley and Marysville to Boyd's Landing, the reach to Verona and the lower reach to Freeport. Keep CDR, RCS and Big Notch as distinct measured boundaries."
+  ],
+  "measured": [
+    "Test source support, clock congruence, opposing 5% instrument effects, flagged or missing points, Big Notch uncertainty and the cancellation of each internal through-flow."
+  ],
+  "limitations": [
+    "The two station records may represent different copies of the same instruments. This overlap alone does not attribute withdrawals, provide true forecasts or report a whole season.",
+    "Separate archive copies do not provide independent instruments. Simultaneous budgets include physical storage changes and unresolved flows."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:14 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:16 UTC. Reject different instrument archives as the main explanation. Check whether storage change or unmeasured external water can account for the discrepancy."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_bypass_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_bypass_20261230/overlap.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_bypass_20261230/check_overlap.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_bypass_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_bypass_20261230/README.md"
+    }
+  ],
+  "physics": "The signed bypass terms remove part of the discrepancy. Expanding the reach above Boyd's Landing adds only 2.04 cubic metres per second to it. Internal transfers cancel to numerical precision.",
+  "prediction": "These simultaneous outlet and inlet measurements diagnose a discrepancy. They do not establish a change in forecast error.",
+  "decision": "Reject different instrument archives as the main explanation. Check whether storage change or unmeasured external water can account for the discrepancy.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "All 6,818 paired readings from six instruments agreed to within 1.2 times ten to the minus thirteen cubic metres per second.",
+    "On the exact quarter-hour mask the initial Verona gap was 103.70 cubic metres per second. Direct drainage and bypass flows reduced it to 86.99, equivalent to 78.52 million cubic metres in 250.75 measured hours.",
+    "Using the exterior budget through Freeport left 84.47 cubic metres per second, with a lower stress estimate of 50.48 at opposing 5% errors. No Fremont crest measurements were valid."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
