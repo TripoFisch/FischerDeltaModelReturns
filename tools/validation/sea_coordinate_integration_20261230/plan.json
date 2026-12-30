@@ -1,0 +1,19 @@
+{
+  "id": "sea-coordinate-integration-20261230",
+  "question": "Can the coordinate checks established in the isolated hourly product trial be used safely with the combined runner?",
+  "method": [
+    "Pin the current control and the coordinate trial patch, preserve the previous evidence, then test fresh and already stored synthetic datasets for each missing coordinate. Compare with the earlier missing-variable and retention checks. Include valid depth-free level fields and invalid shifted grids.",
+    "Adopt only if the 68 synthetic cases and the existing sea and Copernicus reader checks pass. Rerun the package suite, keep the original study reproducible and reject any change that could shift a forecast clock or substitute data."
+  ],
+  "measured": [
+    "Isolated versus integrated pass counts, targeted recovery, preserved publication, file and clock guards."
+  ],
+  "limitations": [
+    "The package test cannot establish live service availability or accuracy of the values in a complete file."
+  ],
+  "reproduction": [
+    "Run the coordinate study checks with Python tests on the import path, followed by the package sea and reader tests. Use only temporary synthetic files."
+  ],
+  "registered_at": "2026-12-30T19:34:52.347578+00:00",
+  "baseline": "6f1a7257b7c6f0d0a00238b16919d35d8492bfc6"
+}

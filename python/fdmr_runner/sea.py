@@ -197,6 +197,12 @@ def to_fetch(cfg: dict, done: list[dict], hours: np.ndarray, now: int) -> list[t
     return out
 
 
+def required_axes(dataset: dict) -> tuple[str, ...]:
+    """Hourly products share horizontal coordinates and time. Only 3D fields need depth."""
+    common = ("longitude", "latitude", "time")
+    return common + ("depth",) if dataset.get("3d", True) else common
+
+
 def fetch(cfg: dict, work: Path, cmd: str, todo: list[tuple[str, int, int]], deadline: float | None, run=None,
           now: int | None = None, *, created: set[str] | None = None) -> int:
     """Fetch each window (module docstring); returns how many were fetched."""
@@ -215,7 +221,7 @@ def fetch(cfg: dict, work: Path, cmd: str, todo: list[tuple[str, int, int]], dea
                          **({"run": run} if run else {}))
             # A catalogue can briefly lead the subset service. A short file
             # must not become a cache hit for times it does not contain.
-            times = cmems.read(work / "files" / name, [], tuple(ds["variables"])).get("time")
+            times = cmems.read(work / "files" / name, [], (*ds["variables"], *required_axes(ds))).get("time")
             if not np.array_equal(times, np.arange(t0, t1 + 1, HOUR)):
                 raise ValueError("subset does not contain the requested hourly times")
         except (cmems.Failed, ValueError, OSError, KeyError) as e:
@@ -307,7 +313,8 @@ def assemble(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, hours: np.ndarra
             if len(cache) > 4:  # a few files read at once at most
                 cache.clear()
             try:
-                cache[e["file"]] = cmems.read(work / "files" / e["file"], cfg["datasets"][kind]["variables"])
+                ds = cfg["datasets"][kind]
+                cache[e["file"]] = cmems.read(work / "files" / e["file"], ds["variables"], required_axes(ds))
             except cmems.MissingVariable:
                 # A complete-clock file may predate key checks at ingestion.
                 missing_keys.add(e["file"])
