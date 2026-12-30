@@ -1,0 +1,78 @@
+{
+  "id": "delta-heat-neighbors-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Did nearby thermometers see the same changes as Gridley?",
+  "question": "Is a large upstream temperature swing confined to one instrument or shared across a branch?",
+  "summary": "The large cooling at Gridley also appeared at two nearby Feather River thermometers. Removing the reading as an isolated instrument error would discard a regional signal.",
+  "method": [
+    "Use the same seven starts. Compare temperature changes over the preceding nominal travel interval at Gridley with FTA below Thermalito Afterbay and FOW. Repeat at Fair Oaks, William B Pond Park and below Watt Avenue on the American River. Locate all six stations on their mapped channels.",
+    "Compare daily means on simultaneous clocks, then adjust the comparison windows for estimated movement along the channel at half a metre per second. End all windows by issue. Flag a shared large change only when the primary instrument changes at least one degree and both others agree in sign with at least half its magnitude on both comparisons."
+  ],
+  "measured": [
+    "Screen temperature units, qualifiers and daily coverage as in the original study. Compare absolute differences between each neighbor and the reference instrument on each branch. Use no later measurements and do not remove observations from any forecast."
+  ],
+  "results": [
+    "For the September 3 issue, Gridley cooled 3.71°C over the preceding 77-hour travel interval. FTA and FOW cooled 3.67 and 3.66°C on simultaneous clocks. On estimated parcel clocks their declines were 3.82 and 3.72°C.",
+    "The large-change check also passed on the Feather for September 18 and November 19. Across all dates the mean difference in the measured changes was 0.086°C on simultaneous clocks and 0.106°C on parcel clocks.",
+    "No American River issue passed the large-change criterion. Average differences were 0.201°C and 0.207°C on the two clocks. Adjusting for travel did not reduce the average difference on either river."
+  ],
+  "limitations": [
+    "This comparison followed inspection of Gridley's decline. Agreement among nearby instruments does not exclude common measurement error or prove that the cooling reached Freeport. The differences also include genuine spatial variation. They are not uncertainty limits for the gauges.",
+    "Publication time was unverified and the nominal speed is an assumption. We did not identify a comparable pair of nearby sensors for Wilkins Slough in the same registry."
+  ],
+  "reproduction": [
+    "Run review_upstream.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "The decline was shared over the measured Feather reach. Mixing, subsequent heating and the duration of the change remain plausible explanations for the downstream mismatch.",
+  "prediction": "This observation check did not produce a new forecast.",
+  "decision": "Keep the observations. Follow the pulse through downstream tributary inflows and investigate its duration before assuming it persists for the forecast.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered this follow-up after seeing the Gridley decline, before examining either pair of neighboring stations."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Both neighboring Feather stations confirmed substantial cooling. No sensor was excluded or corrected."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_heat_upstream_20261230/neighbors.md",
+      "label": "Station selection and support rules"
+    },
+    {
+      "path": "tools/validation/delta_heat_upstream_20261230/plan.md",
+      "label": "Original upstream propagation hypothesis"
+    },
+    {
+      "label": "Station locations, time alignment and comparisons",
+      "path": "tools/validation/delta_heat_upstream_20261230/neighbors.py"
+    },
+    {
+      "label": "Station coverage and temperature changes",
+      "path": "tools/validation/delta_heat_upstream_20261230/neighbors.json"
+    },
+    {
+      "label": "Shared-change tests and spatial spread",
+      "path": "tools/validation/delta_heat_upstream_20261230/decisions.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_upstream_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests of source mixing, timing and coverage rules",
+      "path": "tools/validation/delta_heat_upstream_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_upstream_20261230/review_upstream.py"
+    }
+  ]
+}

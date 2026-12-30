@@ -1,0 +1,160 @@
+{
+  "id": "delta-flood-roundoff-20261230",
+  "title": "Are inconsistent low velocities just rounded?",
+  "question": "Does the stored precision of USGS velocities explain differences between a measured flow and cross-section area times speed?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The numbers printed by the station are too coarse for a strict two-percent velocity check in much of the low-flow record.",
+  "method": [
+    "Keep original field values in US customary units. Compute half-unit bins from the returned text, and independently test a two-decimal velocity display. Never declare a site faulty on this evidence."
+  ],
+  "measured": [
+    "Compare nominal and interval consistency, station versus section agreement, rating groups, exact zero entries and repeat visits. Keep derived and measured velocities separate."
+  ],
+  "results": [
+    "Only 35 of 76 channel measurements closed within 2% using the transmitted speed directly. Allowing half a printed speed step alone explained 63. A half-step plus 2% covered all 76, including four reported zeros.",
+    "All 14 simultaneous components passed the original two-percent test. Only 21 of 62 single-channel records did. Three same-visit repeat pairs separated by 27 to 104 minutes showed flow changes up to 8%.",
+    "Interpolation velocity error was 0.0322 m/s against the printed value and 0.0307 m/s against the rounding interval on 62 single-channel measurements."
+  ],
+  "limitations": [
+    "Displayed precision is not a confidence interval or a field calibration. Reported Poor ratings remain visible. Differences between sweeps include actual changes in water."
+  ],
+  "physics": "Much apparent nonclosure is consistent with numeric precision. This does not establish that instruments were accurate.",
+  "prediction": "Historical floodway diagnostic only. No operational or forecast score changed.",
+  "decision": "Preserve the original readings and pairing. Do not discard low velocities solely because area times the printed speed misses flow.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Follow README.md in tools/validation/delta_flood_onset_20261230. Fetch the channel and visit records, then run verify.py offline. The complete acquisition cache remains outside the repository. The numerical replay matched all nine result files."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered after observing four 0.00 readings and weak two-percent closure. The interval checks and repeat-visit differences have not been computed."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered study and repeated the shared diagnostics offline. All 91 ambiguity, 650 geometry and 70 split checks passed. No operating assumptions changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_onset_20261230/roundoff.md"
+    },
+    {
+      "label": "Method, limitations and reproduction",
+      "path": "tools/validation/delta_flood_onset_20261230/README.md"
+    },
+    {
+      "label": "Year exclusions and bounded alternatives",
+      "path": "tools/validation/delta_flood_onset_20261230/bounded.json"
+    },
+    {
+      "label": "bounded.md",
+      "path": "tools/validation/delta_flood_onset_20261230/bounded.md"
+    },
+    {
+      "label": "bounded.py",
+      "path": "tools/validation/delta_flood_onset_20261230/bounded.py"
+    },
+    {
+      "label": "Component order and calibration",
+      "path": "tools/validation/delta_flood_onset_20261230/collision.json"
+    },
+    {
+      "label": "development.py",
+      "path": "tools/validation/delta_flood_onset_20261230/development.py"
+    },
+    {
+      "label": "discharge.py",
+      "path": "tools/validation/delta_flood_onset_20261230/discharge.py"
+    },
+    {
+      "label": "Flow split and conservation",
+      "path": "tools/validation/delta_flood_onset_20261230/division.json"
+    },
+    {
+      "label": "USGS timing and position evidence",
+      "path": "tools/validation/delta_flood_onset_20261230/inputs.json"
+    },
+    {
+      "label": "Single-sector comparisons",
+      "path": "tools/validation/delta_flood_onset_20261230/onset.json"
+    },
+    {
+      "label": "onset.md",
+      "path": "tools/validation/delta_flood_onset_20261230/onset.md"
+    },
+    {
+      "label": "overflow.md",
+      "path": "tools/validation/delta_flood_onset_20261230/overflow.md"
+    },
+    {
+      "label": "overflow.py",
+      "path": "tools/validation/delta_flood_onset_20261230/overflow.py"
+    },
+    {
+      "label": "Parallel section geometry",
+      "path": "tools/validation/delta_flood_onset_20261230/paired.json"
+    },
+    {
+      "label": "paired.md",
+      "path": "tools/validation/delta_flood_onset_20261230/paired.md"
+    },
+    {
+      "label": "paired.py",
+      "path": "tools/validation/delta_flood_onset_20261230/paired.py"
+    },
+    {
+      "label": "Rounding audit and repeats",
+      "path": "tools/validation/delta_flood_onset_20261230/precision.json"
+    },
+    {
+      "label": "precision.py",
+      "path": "tools/validation/delta_flood_onset_20261230/precision.py"
+    },
+    {
+      "label": "Continuous rating controls",
+      "path": "tools/validation/delta_flood_onset_20261230/rating.json"
+    },
+    {
+      "label": "rating.md",
+      "path": "tools/validation/delta_flood_onset_20261230/rating.md"
+    },
+    {
+      "label": "rating.py",
+      "path": "tools/validation/delta_flood_onset_20261230/rating.py"
+    },
+    {
+      "label": "simultaneous.md",
+      "path": "tools/validation/delta_flood_onset_20261230/simultaneous.md"
+    },
+    {
+      "label": "simultaneous.py",
+      "path": "tools/validation/delta_flood_onset_20261230/simultaneous.py"
+    },
+    {
+      "label": "Source code and evidence hashes",
+      "path": "tools/validation/delta_flood_onset_20261230/verified.json"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/delta_flood_onset_20261230/verify.py"
+    },
+    {
+      "label": "Earlier stage comparisons",
+      "path": "tools/validation/delta_flood_onset_20261230/waterline.json"
+    },
+    {
+      "label": "waterline.md",
+      "path": "tools/validation/delta_flood_onset_20261230/waterline.md"
+    },
+    {
+      "label": "waterline.py",
+      "path": "tools/validation/delta_flood_onset_20261230/waterline.py"
+    }
+  ]
+}

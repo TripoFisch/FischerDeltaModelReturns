@@ -1,0 +1,109 @@
+{
+  "id": "delta-clock-storage-20261230",
+  "title": "Can a storage check keep a local flow clock physically consistent?",
+  "question": "Can a storage check keep a local flow clock physically consistent?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Restoring detailed records when storage or branch shares drifted kept every flow direction with about 56% of the original active flow values.",
+  "method": [
+    "Restore finer records at both ends when timing distorts channel storage. Also test for changes in how a junction divides the water."
+  ],
+  "measured": [
+    "Compare the water passing each connection and the amount stored against the known five-minute calculations."
+  ],
+  "limitations": [
+    "The test uses the complete calculated water history. The counts are not compressed file sizes, and a flow share is not a measured particle trajectory.",
+    "The reference is the five-minute hydraulic calculation on three development starts. There is no independent forecast comparison."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before comparing water clocks."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep shared timing with both checks for a storage and playback prototype. Require actual serialization, runtime, closure and parcel routing checks before changing any public data."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered questions and decision criteria",
+      "path": "tools/validation/delta_event_clock_20261230/protocol.md"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_event_clock_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_event_clock_20261230/README.md"
+    },
+    {
+      "label": "archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_event_clock_20261230/checks.py"
+    },
+    {
+      "label": "forcing.json",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.json"
+    },
+    {
+      "label": "forcing.md",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.md"
+    },
+    {
+      "label": "forcing.py",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.py"
+    },
+    {
+      "label": "pools.json",
+      "path": "tools/validation/delta_event_clock_20261230/pools.json"
+    },
+    {
+      "label": "pools.md",
+      "path": "tools/validation/delta_event_clock_20261230/pools.md"
+    },
+    {
+      "label": "pools.py",
+      "path": "tools/validation/delta_event_clock_20261230/pools.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_event_clock_20261230/results.txt"
+    },
+    {
+      "label": "system.py",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "trial.py",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "A current can turn around between two reports. An average can preserve net volume while losing a trip in each direction.",
+  "prediction": "No field forecast is being scored.",
+  "decision": "Keep shared timing with both checks for a storage and playback prototype. Require actual serialization, runtime, closure and parcel routing checks before changing any public data.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "With a 0.1% storage limit and a one percentage point limit on outgoing shares, the method kept 56.21%, 56.75% and 56.15% of the active water numbers.",
+    "All three starts preserved gross and net volume to numerical precision. No wet store became dry and no peak junction mismatch rose above its original maximum.",
+    "Individual junction residuals could change by up to 0.002 cubic metres per second. Tightening the storage limit tenfold took roughly 91% of active values."
+  ],
+  "reproduction": [
+    "Run the standard library checks on saved evidence or repeat all three replays with the verified input histories."
+  ]
+}

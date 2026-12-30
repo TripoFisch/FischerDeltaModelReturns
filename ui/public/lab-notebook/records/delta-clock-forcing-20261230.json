@@ -1,0 +1,109 @@
+{
+  "id": "delta-clock-forcing-20261230",
+  "title": "Did the tracer receive the same water as the Clifton Court pumps?",
+  "question": "Did the tracer receive the same water as the Clifton Court pumps?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Using the existing hydraulic pump weights brought every Clifton Court storage discrepancy inside the rounding bound.",
+  "method": [
+    "Compare the hydraulic time weights against unweighted pumping on the unchanged saved histories."
+  ],
+  "measured": [
+    "Measure original changes in pool storage against the recorded opening and direct external transfers."
+  ],
+  "limitations": [
+    "This is a retrospective water-balance test. The effect on downstream salinity and sediment remains unknown.",
+    "The reference is the five-minute hydraulic calculation on three development starts. There is no independent forecast comparison."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before comparing water clocks."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Prioritize a driver-specific test of the transfer to transport. Preserve instantaneous tidefile values and verify adaptive steps before retaining a code change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered questions and decision criteria",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.md"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_event_clock_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_event_clock_20261230/README.md"
+    },
+    {
+      "label": "archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_event_clock_20261230/checks.py"
+    },
+    {
+      "label": "forcing.json",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.json"
+    },
+    {
+      "label": "forcing.py",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.py"
+    },
+    {
+      "label": "pools.json",
+      "path": "tools/validation/delta_event_clock_20261230/pools.json"
+    },
+    {
+      "label": "pools.md",
+      "path": "tools/validation/delta_event_clock_20261230/pools.md"
+    },
+    {
+      "label": "pools.py",
+      "path": "tools/validation/delta_event_clock_20261230/pools.py"
+    },
+    {
+      "label": "protocol.md",
+      "path": "tools/validation/delta_event_clock_20261230/protocol.md"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_event_clock_20261230/results.txt"
+    },
+    {
+      "label": "system.py",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "trial.py",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "The opening and a pump may both change storage. A time weight applied to the pumps in the water calculation must also be reflected in what the water carries.",
+  "prediction": "No field forecast is being scored.",
+  "decision": "Prioritize a driver-specific test of the transfer to transport. Preserve instantaneous tidefile values and verify adaptive steps before retaining a code change.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Using 60% of the new pump value and 40% of the previous one reduced peak discrepancies from 3,330 to 1.93 cubic metres, from 3,919 to 1.96 and from 20.73 to 2.00.",
+    "The count outside the rounding envelope fell from 33 to zero. Equal weights and reversed weights both left violations on each start.",
+    "The direct pump columns are also used as instantaneous values in other outputs. Replacing them everywhere could apply the weights twice."
+  ],
+  "reproduction": [
+    "Run the standard library checks on saved evidence or repeat all three replays with the verified input histories."
+  ]
+}

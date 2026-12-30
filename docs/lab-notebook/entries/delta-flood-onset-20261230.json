@@ -1,0 +1,161 @@
+{
+  "id": "delta-flood-onset-20261230",
+  "title": "Do the Woodland floodway shapes transfer to later field surveys?",
+  "question": "Can a rule from ten historical visits predict width, section area and velocity at known discharges in the project's open channel-development years?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "No single-channel visit in the later survey archive tested floodway activation. All seven broad measurements had multiple simultaneous records.",
+  "method": [
+    "Freeze 1998, 2006 and 2011 training sections. Evaluate USGS Woodland field geometry from 2015–2023, inside the ten-year development interval specified by channel_hinge. Exclude 2024 and later. Compare exact same discharges and quality classes."
+  ],
+  "measured": [
+    "Retain date coverage, component identities, prediction errors, bank crossings, uncertainty screens and all adverse results."
+  ],
+  "results": [
+    "There were 76 measured sections, 69 distinct measurement times and 66 field visit identifiers at Woodland in 2015–2023. Of 62 single-channel measurements, four reported 0.00 velocity. The 58 positive-speed cases were all narrow.",
+    "Refitting the current code on ten historical visits gave 38.81 m width, 52.18 m² area and 0.128 m/s velocity errors on the narrow measurements. Direct interpolation gave 12.62 m, 31.87 m² and 0.033 m/s. Only nine cases fell within the historical flow range.",
+    "The smooth width transition averaged 12.85 m error. It could not be evaluated on actual flood onset with single sections alone."
+  ],
+  "limitations": [
+    "The added records are channel-development observations. Some may have informed prior engineering. Known discharge is an input to geometry, not a forecast.",
+    "No broad test case remained under the initial single-section rule."
+  ],
+  "physics": "The assumed distinction between a low channel and a wide floodway requires preserving simultaneous paths.",
+  "prediction": "Historical floodway diagnostic only. No operational or forecast score changed.",
+  "decision": "Retain the failed support check. Investigate the adapter and paired measurements separately.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Follow README.md in tools/validation/delta_flood_onset_20261230. Fetch the channel and visit records, then run verify.py offline. The complete acquisition cache remains outside the repository. The numerical replay matched all nine result files."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered with 10 earlier visit outcomes known before downloading any new channel observations. Existing production fits and reports may already use the development interval."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered study and repeated the shared diagnostics offline. All 91 ambiguity, 650 geometry and 70 split checks passed. No operating assumptions changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_onset_20261230/onset.md"
+    },
+    {
+      "label": "Method, limitations and reproduction",
+      "path": "tools/validation/delta_flood_onset_20261230/README.md"
+    },
+    {
+      "label": "Year exclusions and bounded alternatives",
+      "path": "tools/validation/delta_flood_onset_20261230/bounded.json"
+    },
+    {
+      "label": "bounded.md",
+      "path": "tools/validation/delta_flood_onset_20261230/bounded.md"
+    },
+    {
+      "label": "bounded.py",
+      "path": "tools/validation/delta_flood_onset_20261230/bounded.py"
+    },
+    {
+      "label": "Component order and calibration",
+      "path": "tools/validation/delta_flood_onset_20261230/collision.json"
+    },
+    {
+      "label": "development.py",
+      "path": "tools/validation/delta_flood_onset_20261230/development.py"
+    },
+    {
+      "label": "discharge.py",
+      "path": "tools/validation/delta_flood_onset_20261230/discharge.py"
+    },
+    {
+      "label": "Flow split and conservation",
+      "path": "tools/validation/delta_flood_onset_20261230/division.json"
+    },
+    {
+      "label": "USGS timing and position evidence",
+      "path": "tools/validation/delta_flood_onset_20261230/inputs.json"
+    },
+    {
+      "label": "Single-sector comparisons",
+      "path": "tools/validation/delta_flood_onset_20261230/onset.json"
+    },
+    {
+      "label": "overflow.md",
+      "path": "tools/validation/delta_flood_onset_20261230/overflow.md"
+    },
+    {
+      "label": "overflow.py",
+      "path": "tools/validation/delta_flood_onset_20261230/overflow.py"
+    },
+    {
+      "label": "Parallel section geometry",
+      "path": "tools/validation/delta_flood_onset_20261230/paired.json"
+    },
+    {
+      "label": "paired.md",
+      "path": "tools/validation/delta_flood_onset_20261230/paired.md"
+    },
+    {
+      "label": "paired.py",
+      "path": "tools/validation/delta_flood_onset_20261230/paired.py"
+    },
+    {
+      "label": "Rounding audit and repeats",
+      "path": "tools/validation/delta_flood_onset_20261230/precision.json"
+    },
+    {
+      "label": "precision.py",
+      "path": "tools/validation/delta_flood_onset_20261230/precision.py"
+    },
+    {
+      "label": "Continuous rating controls",
+      "path": "tools/validation/delta_flood_onset_20261230/rating.json"
+    },
+    {
+      "label": "rating.md",
+      "path": "tools/validation/delta_flood_onset_20261230/rating.md"
+    },
+    {
+      "label": "rating.py",
+      "path": "tools/validation/delta_flood_onset_20261230/rating.py"
+    },
+    {
+      "label": "roundoff.md",
+      "path": "tools/validation/delta_flood_onset_20261230/roundoff.md"
+    },
+    {
+      "label": "simultaneous.md",
+      "path": "tools/validation/delta_flood_onset_20261230/simultaneous.md"
+    },
+    {
+      "label": "simultaneous.py",
+      "path": "tools/validation/delta_flood_onset_20261230/simultaneous.py"
+    },
+    {
+      "label": "Source code and evidence hashes",
+      "path": "tools/validation/delta_flood_onset_20261230/verified.json"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/delta_flood_onset_20261230/verify.py"
+    },
+    {
+      "label": "Earlier stage comparisons",
+      "path": "tools/validation/delta_flood_onset_20261230/waterline.json"
+    },
+    {
+      "label": "waterline.md",
+      "path": "tools/validation/delta_flood_onset_20261230/waterline.md"
+    },
+    {
+      "label": "waterline.py",
+      "path": "tools/validation/delta_flood_onset_20261230/waterline.py"
+    }
+  ]
+}

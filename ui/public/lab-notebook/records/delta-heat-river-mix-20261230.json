@@ -1,0 +1,91 @@
+{
+  "id": "delta-heat-river-mix-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Does the changing blend of three rivers alter Freeport temperature?",
+  "question": "Does accounting for the flow on each parcel's departure day improve temperature predictions?",
+  "summary": "Changing the blend of the three rivers every day did not improve the forecast. The more promising result came from letting earlier temperature changes fade once the last measured water had passed.",
+  "method": [
+    "For the day of water arriving at Freeport and the day arriving at each future lead, pair upstream hourly temperature and positive discharge. Require 18 matched hours. Estimate each river's temperature difference from Freeport, allowing for heat exchange. Compare the mixture arriving now to the future mixture using flow fractions from those departure days.",
+    "Test changing fractions alone, a faster transit, and letting the temperature difference fade over one additional travel time after the last observed parcel. Calculate the fading alternative for both changing and fixed shares. Carry the main changing mixture through the full solver. Use shifted pulses only as estimates for alternatives."
+  ],
+  "measured": [
+    "Reproduce the earlier 6,547 measured positive-flow intervals at Freeport and 50,345 downstream station comparisons. Keep all seven starts. Require gains against the previous branch forecast and the original temperature controls, as well as passing the earlier downstream tests."
+  ],
+  "results": [
+    "Daily mixtures gave 0.937°C error at Freeport compared with 0.929°C for fixed weekly fractions and 0.862°C for holding. Faster travel gave 0.805°C but beat the existing constant on only four starts. Changing fractions alone gave 0.919°C.",
+    "Fading the change gave 0.8594°C with daily fractions or 0.8587°C with fixed fractions. Both beat the existing constant on all seven dates, but beat holding on just four. Dropping a date could reverse the advantage.",
+    "The full Delta forecast worsened from 0.8156 to 0.8333°C. The exact station correction worsened 0.5418 to 0.5603°C. No station improved on average in the solver. Error in the daily change rose from 0.2512 to 0.2526°C for the corrected stations.",
+    "The approximate station estimate with changing fractions alone beat the previous combined estimate on six starts, averaging 0.5405°C instead of 0.5418°C. This difference is too small to rely on. For the main mixture, the approximate change at Rio Vista differed from the full rerun by up to 0.173°C."
+  ],
+  "limitations": [
+    "This follow-up reused the original seven starts after the first comparison. The gauge data were retrieved after issue. No independently issued forecast or unseen season was available.",
+    "Flow shares neglect later diversions, exchange with storage and remaining tributaries. Faster estimates and fading changes have not been verified through direct transport."
+  ],
+  "reproduction": [
+    "Run review_upstream.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "The day of departure matters for heat transport. Earlier anomalies need not persist indefinitely once the last observed parcel has passed.",
+  "prediction": "The full changing mixture and all alternatives missed at least one safeguard. Fading limited an important error without consistently beating the latest observation.",
+  "decision": "Keep the current model. Check flow fractions alone by direct transport and estimate how long a measured upstream change persists from independent release records.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered changing shares and travel memory after seeing the first source scores and before inspecting these new estimates."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "All seven full mixture replays completed. Recorded the benefit from finite memory and the failed persistence tests."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_heat_upstream_20261230/mix.md",
+      "label": "Changing-share protocol"
+    },
+    {
+      "path": "tools/validation/delta_heat_upstream_20261230/plan.md",
+      "label": "Earlier controls and source gates"
+    },
+    {
+      "label": "Matched departure days and memory alternatives",
+      "path": "tools/validation/delta_heat_upstream_20261230/changing.py"
+    },
+    {
+      "label": "Departure mixtures and uncertainty from missing observations",
+      "path": "tools/validation/delta_heat_upstream_20261230/mix.json"
+    },
+    {
+      "label": "Independent downstream effects",
+      "path": "tools/validation/delta_heat_upstream_20261230/routed.py"
+    },
+    {
+      "label": "Paired station and period errors",
+      "path": "tools/validation/delta_heat_upstream_20261230/levels.json"
+    },
+    {
+      "label": "Daily change tests",
+      "path": "tools/validation/delta_heat_upstream_20261230/changes.json"
+    },
+    {
+      "label": "All comparisons and safeguards",
+      "path": "tools/validation/delta_heat_upstream_20261230/decisions.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_upstream_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests of source mixing, timing and coverage rules",
+      "path": "tools/validation/delta_heat_upstream_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_upstream_20261230/review_upstream.py"
+    }
+  ]
+}

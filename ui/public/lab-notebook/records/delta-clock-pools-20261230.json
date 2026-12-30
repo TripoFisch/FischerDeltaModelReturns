@@ -1,0 +1,109 @@
+{
+  "id": "delta-clock-pools-20261230",
+  "title": "Why does the water in one Delta pool fail to balance?",
+  "question": "Why does the water in one Delta pool fail to balance?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The biggest pool discrepancy was already present before the water was sampled for display. It occurred at Clifton Court, the only pool here with direct external flows.",
+  "method": [
+    "Audit original pool changes against openings and direct freshwater or withdrawal records before changing the reporting clock."
+  ],
+  "measured": [
+    "Measure original changes in pool storage against the recorded opening and direct external transfers."
+  ],
+  "limitations": [
+    "The rounding test only covers final file precision. Hydraulic tolerances and prior arithmetic can also leave differences.",
+    "The reference is the five-minute hydraulic calculation on three development starts. There is no independent forecast comparison."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before comparing water clocks."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the original values and check how the hydraulic driver weights each direct transfer before passing it to transport."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered questions and decision criteria",
+      "path": "tools/validation/delta_event_clock_20261230/pools.md"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_event_clock_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_event_clock_20261230/README.md"
+    },
+    {
+      "label": "archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_event_clock_20261230/checks.py"
+    },
+    {
+      "label": "forcing.json",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.json"
+    },
+    {
+      "label": "forcing.md",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.md"
+    },
+    {
+      "label": "forcing.py",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.py"
+    },
+    {
+      "label": "pools.json",
+      "path": "tools/validation/delta_event_clock_20261230/pools.json"
+    },
+    {
+      "label": "pools.py",
+      "path": "tools/validation/delta_event_clock_20261230/pools.py"
+    },
+    {
+      "label": "protocol.md",
+      "path": "tools/validation/delta_event_clock_20261230/protocol.md"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_event_clock_20261230/results.txt"
+    },
+    {
+      "label": "system.py",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "trial.py",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "The opening and a pump may both change storage. A time weight applied to the pumps in the water calculation must also be reflected in what the water carries.",
+  "prediction": "No field forecast is being scored.",
+  "decision": "Keep the original values and check how the hydraulic driver weights each direct transfer before passing it to transport.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Across 12,048 five-minute steps at Clifton Court, 33 exceeded the volume and flow rounding bound. Of these, 21 exceeded 100 cubic metres. The largest was 3,919 cubic metres.",
+    "Shifting openings or direct inputs by one row did not consistently restore the balance. Omitting the external inputs made the error larger.",
+    "Two other pools, Tule Red and Yolo Flyway, had smaller discrepancies outside rounding bounds. Neither had these direct transfers."
+  ],
+  "reproduction": [
+    "Run the standard library checks on saved evidence or repeat all three replays with the verified input histories."
+  ]
+}

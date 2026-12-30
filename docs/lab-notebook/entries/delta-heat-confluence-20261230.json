@@ -1,0 +1,86 @@
+{
+  "id": "delta-heat-confluence-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Does an earlier tributary signal help downstream at Rio Vista?",
+  "question": "Does a transported three-river signal improve the Delta, and could the upstream placement of the inflow affect the result?",
+  "summary": "The main tributary estimate helped Rio Vista on September 18, yet increased average error across the Delta. Repeating a single pulse also gave misleading estimates of a persistent upstream change.",
+  "method": [
+    "Change the Sacramento inflow in seven full thermal replays. Keep archived forecasts, flows, earlier thermal histories and all other sources unchanged. Separately estimate the same effect by adding shifted copies of the previously measured response to one day of warmer water.",
+    "Apply the resulting changes to the earlier combined station estimate over a 25-hour handoff. Test the travel distance to the American River join as an alternative endpoint because the model takes the Freeport input upstream of the actual gauge. Keep all observation clocks fixed."
+  ],
+  "measured": [
+    "Use the earlier 50,345 matched station observations over seven starts. Average errors across sites within each start and then across starts equally. Require gains on five dates, four sites and both regions with no serious regressions. Check the earlier station and daily change safeguards separately."
+  ],
+  "results": [
+    "On September 18 the full rerun cut Rio Vista error by 34 percent. Across the seven starts Rio Vista worsened from 0.493 to 0.526°C. The full Delta error rose from 0.8156 to 0.8329°C. Only three starts improved and no station improved on average.",
+    "Adding the exact change to the previous station estimate took its error from 0.5418 to 0.5594°C. The correction beat the simpler starting estimate on three of seven dates. Error in 24-hour changes increased from 0.2512 to 0.2525°C.",
+    "At Rio Vista the shifted pulse missed the exact change by more than 0.05°C on five dates and by 0.169°C on September 3. Shortening the route reduced approximate station error from 0.5570 to 0.5554°C. It still lost to the original estimate."
+  ],
+  "limitations": [
+    "This is a historical replay with no verified delivery time for the gauge archive. The two regional representations differ. The tidal network describes roughly 19 km from its upstream node to Freeport, while the river geometry used here gives 23.43 km from the American join.",
+    "The original weak perturbations tested a smaller range of changes. Their 0.028°C maximum approximation error cannot be used as a bound on stronger pulses. The previous retrospective attribution needs a full rerun."
+  ],
+  "reproduction": [
+    "Run review_upstream.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "Strong temperature changes can encounter different currents on later days. A single impulse response can give the wrong downstream amplitude when repeated for two weeks.",
+  "prediction": "One date's improvement did not persist across either region. The approximate calculations are insufficient to select an operating forecast.",
+  "decision": "Keep the previous forecast. Rerun measured-input attribution through full transport as a retrospective test before assigning errors to an upstream source.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the downstream comparison and confluence geometry test before checking new forecast scores."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Seven full replays failed the aggregate checks. Recorded the approximation failure separately."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_heat_upstream_20261230/travel.md",
+      "label": "Downstream selection and comparison rules"
+    },
+    {
+      "path": "tools/validation/delta_heat_pulses_20261230/pulses.json",
+      "label": "Previously measured one-day responses"
+    },
+    {
+      "label": "Direct branch replay",
+      "path": "tools/validation/delta_heat_upstream_20261230/simulate.py"
+    },
+    {
+      "label": "Thermal transport comparisons",
+      "path": "tools/validation/delta_heat_upstream_20261230/routed.py"
+    },
+    {
+      "label": "Station levels and pulse discrepancies",
+      "path": "tools/validation/delta_heat_upstream_20261230/levels.json"
+    },
+    {
+      "label": "Daily changes, events and timing",
+      "path": "tools/validation/delta_heat_upstream_20261230/changes.json"
+    },
+    {
+      "label": "Downstream safeguards",
+      "path": "tools/validation/delta_heat_upstream_20261230/decisions.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_upstream_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests of source mixing, timing and coverage rules",
+      "path": "tools/validation/delta_heat_upstream_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_upstream_20261230/review_upstream.py"
+    }
+  ]
+}

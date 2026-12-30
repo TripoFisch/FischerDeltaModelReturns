@@ -1,0 +1,109 @@
+{
+  "id": "delta-clock-events-20261230",
+  "title": "Must every channel report whenever a single current turns?",
+  "question": "Must every channel report whenever a single current turns?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "At least one current started, stopped or reversed in every quarter hour. Less than two percent of individual flow connections changed direction or switched on or off in an average quarter.",
+  "method": [
+    "Compare network-wide timing, separate faces and groups of connections that share a junction."
+  ],
+  "measured": [
+    "Compare the water passing each connection and the amount stored against the known five-minute calculations."
+  ],
+  "limitations": [
+    "Connection counts omit links that never carried water in a case. Clock and index overhead are not counted.",
+    "The reference is the five-minute hydraulic calculation on three development starts. There is no independent forecast comparison."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before comparing water clocks."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject independent clocks for individual connections. Test joint timing with a separate check on storage."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered questions and decision criteria",
+      "path": "tools/validation/delta_event_clock_20261230/protocol.md"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_event_clock_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_event_clock_20261230/README.md"
+    },
+    {
+      "label": "archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_event_clock_20261230/checks.py"
+    },
+    {
+      "label": "forcing.json",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.json"
+    },
+    {
+      "label": "forcing.md",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.md"
+    },
+    {
+      "label": "forcing.py",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.py"
+    },
+    {
+      "label": "pools.json",
+      "path": "tools/validation/delta_event_clock_20261230/pools.json"
+    },
+    {
+      "label": "pools.md",
+      "path": "tools/validation/delta_event_clock_20261230/pools.md"
+    },
+    {
+      "label": "pools.py",
+      "path": "tools/validation/delta_event_clock_20261230/pools.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_event_clock_20261230/results.txt"
+    },
+    {
+      "label": "system.py",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "trial.py",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "A current can turn around between two reports. An average can preserve net volume while losing a trip in each direction.",
+  "prediction": "No field forecast is being scored.",
+  "decision": "Reject independent clocks for individual connections. Test joint timing with a separate check on storage.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Changes affected 146,800 of 8,325,184 active connection intervals. A screen for changes involving over 0.01 cubic metres per second still flagged 3,995 of 4,016 quarters.",
+    "A clock for each connection separately caused an imbalance of up to 1,084 cubic metres per second. Keeping connections together at each junction brought peak imbalance below 0.002 cubic metres per second.",
+    "Local grouping used about 37% of the active flow values. Some channel or pool storage still differed by 17.5% inside the quarter."
+  ],
+  "reproduction": [
+    "Run the standard library checks on saved evidence or repeat all three replays with the verified input histories."
+  ]
+}

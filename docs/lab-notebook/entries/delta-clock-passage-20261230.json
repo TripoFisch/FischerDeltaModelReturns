@@ -1,0 +1,109 @@
+{
+  "id": "delta-clock-passage-20261230",
+  "title": "How much Delta water movement disappears between map records?",
+  "question": "How much Delta water movement disappears between map records?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Quarter-hour map samples can miss a current that turns twice. On these replays the absolute error in signed passage was 1.81% of gross water movement across channel ends.",
+  "method": [
+    "Compare ordinary samples, interval averages and the full channel, pool and external water histories over three development starts."
+  ],
+  "measured": [
+    "Compare the water passing each connection and the amount stored against the known five-minute calculations."
+  ],
+  "limitations": [
+    "The actual published external flows can be pooled and rounded. Both flood grids have zero exchange here.",
+    "The reference is the five-minute hydraulic calculation on three development starts. There is no independent forecast comparison."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before comparing water clocks."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the comparison as a reporting check and test event timing. Leave the hydraulic forecast untouched."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered questions and decision criteria",
+      "path": "tools/validation/delta_event_clock_20261230/protocol.md"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_event_clock_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_event_clock_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_event_clock_20261230/README.md"
+    },
+    {
+      "label": "archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_event_clock_20261230/checks.py"
+    },
+    {
+      "label": "forcing.json",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.json"
+    },
+    {
+      "label": "forcing.md",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.md"
+    },
+    {
+      "label": "forcing.py",
+      "path": "tools/validation/delta_event_clock_20261230/forcing.py"
+    },
+    {
+      "label": "pools.json",
+      "path": "tools/validation/delta_event_clock_20261230/pools.json"
+    },
+    {
+      "label": "pools.md",
+      "path": "tools/validation/delta_event_clock_20261230/pools.md"
+    },
+    {
+      "label": "pools.py",
+      "path": "tools/validation/delta_event_clock_20261230/pools.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_event_clock_20261230/results.txt"
+    },
+    {
+      "label": "system.py",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "trial.py",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "A current can turn around between two reports. An average can preserve net volume while losing a trip in each direction.",
+  "prediction": "No field forecast is being scored.",
+  "decision": "Retain the comparison as a reporting check and test event timing. Leave the hydraulic forecast untouched.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The water histories included 553 channels and 4,016 complete quarter hours. At every start the real day writer reproduced all 7,742 inspected channel-end samples.",
+    "Ordinary interpolation had 129,956 five-minute connection samples moving the opposite way from the source. Holding the true mean restored signed volume, but raised that count to 153,218 across channel ends, openings and external flows.",
+    "The mean still missed 0.076% of gross volume across channel ends. This counts crossings, not distinct water lost from the system."
+  ],
+  "reproduction": [
+    "Run the standard library checks on saved evidence or repeat all three replays with the verified input histories."
+  ]
+}
