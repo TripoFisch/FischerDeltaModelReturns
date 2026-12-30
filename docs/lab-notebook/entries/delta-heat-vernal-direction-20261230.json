@@ -1,0 +1,76 @@
+{
+  "id": "delta-heat-vernal-direction-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Was the water moving the right way when the pulse arrived?",
+  "question": "Do the independent direction and movement checks hold during the simulated passage, or only when the marker is absent?",
+  "summary": "Turner Cut flowed the opposite way from the model on over half the quarters when the simulated October pulse was growing. Direction usually agreed as the pulse declined.",
+  "method": [
+    "Pair each modeled source fraction above one percent with measured discharge on the same quarter. Compare rising with falling or steady simulated fractions. Preserve the original flow direction and clock.",
+    "Check at least 48 matched quarters, 75 percent coverage, 90 percent direction agreement and mean absolute discharge within 20 percent."
+  ],
+  "measured": [
+    "During the October pulse there were 515 usable quarters of 520 at Turner and 373 of 383 at Old River. Repeat all comparisons where a marker crossed the threshold, retaining insufficient cases."
+  ],
+  "results": [
+    "At Turner, signs opposed on 145 of 278 rising quarters and 8 of 237 falling or steady quarters. On the rise, 127 of 248 still disagreed with both magnitudes above five cubic metres per second. Mean absolute discharge on rising quarters was 86 percent too high.",
+    "Old River signs disagreed on six of 195 rising October quarters. Overall passage at Old River met the checks on October 18 and November 2. November 19 had only three marked quarters. No Turner passage met all checks."
+  ],
+  "limitations": [
+    "The simulated marker selects the samples. The flow gauge checks movement only. Quarter-hour samples within a tide are correlated. No gauge measures the modeled marker, and a point reading cannot resolve both ways around an island."
+  ],
+  "reproduction": [
+    "Run review_returns.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "Transport can fail at a junction even if net flow for the whole fortnight appears reasonable.",
+  "prediction": "The predicted Turner pulse lacks hydraulic support during its rise. Old River agreement does not verify a river fraction.",
+  "decision": "Investigate the two flow paths at the Turner mouth, their stage difference and observed velocity during the rising marker. Preserve this timing as a development diagnostic.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Measured discharge rules out trusting the Turner passage without a hydraulic check. Both Old River successes are retained separately."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_heat_returns_20261230/direction.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_heat_returns_20261230/cohorts.json",
+      "label": "Full and partial marker releases"
+    },
+    {
+      "label": "Matched current and marker classification",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.py"
+    },
+    {
+      "label": "Measured direction through each passage",
+      "path": "tools/validation/delta_heat_returns_20261230/direction.json"
+    },
+    {
+      "label": "Qualifying runs and field support",
+      "path": "tools/validation/delta_heat_returns_20261230/summary.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_returns_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_heat_returns_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_returns_20261230/review_returns.py"
+    }
+  ]
+}

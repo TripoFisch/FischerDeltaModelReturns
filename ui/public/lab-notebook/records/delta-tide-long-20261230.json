@@ -1,0 +1,128 @@
+{
+  "id": "delta-tide-long-20261230",
+  "title": "Does a better clock improve parcel tracks after a whole tide?",
+  "question": "Does a better clock improve parcel tracks after a whole tide?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The early improvement shrank after a full tide. A separate failure at the daily file boundary complicated the result.",
+  "method": [
+    "Trace all channels for thirteen hours through midnight, keeping both flow directions and the original water."
+  ],
+  "measured": [
+    "Compare five-minute solver output with reduced time histories on three previously checked development starts."
+  ],
+  "limitations": [
+    "Each date represents one thirteen-hour interval. Comparing the distribution across channel tenths is different from following individual parcels.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the original result as a failed control. Resolve the file boundary before judging a new clock."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_tidal_routes_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_tidal_routes_20261230/README.md"
+    },
+    {
+      "label": "analyse.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/analyse.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/checks.py"
+    },
+    {
+      "label": "long.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/long.py"
+    },
+    {
+      "label": "pooled.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/pooled.py"
+    },
+    {
+      "label": "precision.md",
+      "path": "tools/validation/delta_tidal_routes_20261230/precision.md"
+    },
+    {
+      "label": "precision.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/precision.py"
+    },
+    {
+      "label": "seeds-10-18.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-10-18.json"
+    },
+    {
+      "label": "seeds-11-02.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-11-02.json"
+    },
+    {
+      "label": "seeds-11-19.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-11-19.json"
+    },
+    {
+      "label": "seeds.md",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds.md"
+    },
+    {
+      "label": "seeds.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds.py"
+    },
+    {
+      "label": "summary.txt",
+      "path": "tools/validation/delta_tidal_routes_20261230/summary.txt"
+    },
+    {
+      "label": "tools/validation/delta_event_clock_20261230/archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "tools/validation/delta_routing_codec_20261230/compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "tools/validation/delta_routing_codec_20261230/packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Keep the original result as a failed control. Resolve the file boundary before judging a new clock.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "With the original writer and six seeds, the mean fine distribution difference fell from 7.19% with quarter-hour sampling to 1.14% with the checked straight change after one hour.",
+    "After thirteen hours the corresponding distances were 24.34% and 19.01%. Only four of six date and direction groups passed the full movement rules. The curved change also passed four."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}

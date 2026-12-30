@@ -1,0 +1,137 @@
+{
+  "id": "delta-tide-precision-20261230",
+  "title": "Does saving the same tide on two dates change the currents?",
+  "question": "Does saving the same tide on two dates change the currents?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Preserving channel areas and external water transfers made tracks independent of the daily file boundary.",
+  "method": [
+    "Compare area alone, external flows alone, and both at single precision with the current scaled daily values."
+  ],
+  "measured": [
+    "Compare five-minute solver output with reduced time histories on three previously checked development starts."
+  ],
+  "limitations": [
+    "The byte comparison excludes water quality and disconnected dry grids. Existing archives retain their earlier precision. Other writers need their own checks.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep 32-bit areas and external transfers in the solver transport writer. Keep the existing file specification and clock."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_tidal_routes_20261230/precision.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_tidal_routes_20261230/README.md"
+    },
+    {
+      "label": "analyse.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/analyse.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/checks.py"
+    },
+    {
+      "label": "long.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/long.py"
+    },
+    {
+      "label": "pooled.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/pooled.py"
+    },
+    {
+      "label": "precision.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/precision.py"
+    },
+    {
+      "label": "protocol.md",
+      "path": "tools/validation/delta_tidal_routes_20261230/protocol.md"
+    },
+    {
+      "label": "seeds-10-18.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-10-18.json"
+    },
+    {
+      "label": "seeds-11-02.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-11-02.json"
+    },
+    {
+      "label": "seeds-11-19.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-11-19.json"
+    },
+    {
+      "label": "seeds.md",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds.md"
+    },
+    {
+      "label": "seeds.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds.py"
+    },
+    {
+      "label": "summary.txt",
+      "path": "tools/validation/delta_tidal_routes_20261230/summary.txt"
+    },
+    {
+      "label": "tools/validation/delta_event_clock_20261230/archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "tools/validation/delta_routing_codec_20261230/compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "tools/validation/delta_routing_codec_20261230/packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    },
+    {
+      "label": "python/fdmr_plugins/transport/reach.py",
+      "path": "python/fdmr_plugins/transport/reach.py"
+    },
+    {
+      "label": "python/tests/test_reach_precision.py",
+      "path": "python/tests/test_reach_precision.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Keep 32-bit areas and external transfers in the solver transport writer. Keep the existing file specification and clock.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "Changing only area restored exact agreement at 83 of 90 checkpoints. Changing only junction quantities matched 24. Preserving both matched all 90 and every decoded field across layouts.",
+    "Across the three quarter-hour cases, original rounding erased 795, 795 and 1,087 nonzero external values. All survived at 32 bits. Area rounding alone changed computed speed by as much as 0.0092 m/s.",
+    "Four small-channel tests failed before the change and passed afterwards. All 42 files from the installed writer matched the precision control. The wider suite passed 525 tests. Compressed quarter-hour water files in the test grew from about 283 to 343 kB."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}

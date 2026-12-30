@@ -1,0 +1,59 @@
+{
+  "id": "delta-franks-admittance-20261230",
+  "title": "Does the Franks Tract pressure response depend on assumed opening size or time step?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Stress the local pressure closure by varying how strongly an opening responds and solving the momentum balance more often than the archived reporting clock.",
+  "question": "Do the hydraulic agreement and conservation screens still pass at both widths when opening admittance or the number of internal steps changes?",
+  "method": [
+    "Repeat the local hydraulic response without refitting any observations. Treat the archived flows as interval means. Check both unmodified exterior budgets and pressure energy on the substeps."
+  ],
+  "measured": [
+    "Apply the same flow and storage gates against every eligible date. Compare integrated face flow, sign, altered pressure and gross exchange at the two openings. Require storage aggregation to roundoff. No new sediment score on alternative admittance."
+  ],
+  "results": [
+    "Both widths passed all 27 hydraulic combinations each. The smallest opening sign agreement is 90.55% at 100 m and 92.51% at 200 m.",
+    "The maximum face RMSE between the one-step and four-step nominal responses is 0.113 cubic metres per second or less. Reaggregated channel balances close to within 1e-11 cubic metres."
+  ],
+  "limitations": [
+    "No local pressure records validate the assumed opening admittance. Internal pressure samples are interpolated. The archive has five-minute averages only."
+  ],
+  "reproduction": [
+    "Use the same water inputs and follow the stress-test instructions. All 54 cases share their parent clock and starting conditions."
+  ],
+  "physics": "Every opening response and time step kept both face and opening budgets within the registered limits. At twice the reference admittance, the minimum direction agreement of 90.55% barely clears the 90% threshold.",
+  "prediction": "Only simulated hydraulic robustness was tested here. The field comparison is in the companion sediment study.",
+  "decision": "Keep the local response for further experiments. Obtain opening geometry or water-level measurements before treating this parameter as a calibrated field property.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "After both nominal pressure modes passed the internal water gates, registered a separate robustness test before assessing other opening responses or shorter momentum intervals."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "All 54 checks completed without changing the aperture or choosing a preferred admittance from the results."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_franks_coupled_20261230/stress-plan.md",
+      "label": "Pressure sensitivity protocol"
+    },
+    {
+      "path": "tools/validation/delta_franks_coupled_20261230/stress.md",
+      "label": "Opening uncertainty and time-step sensitivity"
+    },
+    {
+      "path": "tools/validation/delta_franks_coupled_20261230/stress268.py",
+      "label": "Substeps and altered pressure response"
+    },
+    {
+      "path": "tools/validation/delta_franks_coupled_20261230/stress.json",
+      "label": "Every width, opening response and duration"
+    }
+  ]
+}

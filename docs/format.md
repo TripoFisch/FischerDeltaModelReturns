@@ -354,6 +354,8 @@ A network may also have pools: well-mixed bodies of water, such as flooded islan
 - `exports` names the external flows that are exports: water pumped out of the network. Each sits at a `node` or in a `pool`.
 - `gates` (optional, issue #177) lists the network's gates, for the model editor to show: each with its `name`, the junction it stands at (`node`), and the `channel` end or `pool` it closes, where it closes one. A network with `gates` and none listed has no gates.
 
+The solver transport writer keeps channel cross-sectional area, external inflow, export and withdrawal at 32-bit floating-point precision alongside channel and opening flows. A single integer scale for a whole day can erase small tributaries or change speeds when the same tide is split across files. Older files still decode using their own declared field encodings. See the [day boundary comparison](../tools/validation/delta_tidal_routes_20261230/README.md).
+
 Each day of a network reach then has two more field files beside `<day>.fdf`:
 
 - **`<day>.nodes.fdf`** has one element per junction, in `nodes` order, then one per pool, in `pools` order. Its fields:

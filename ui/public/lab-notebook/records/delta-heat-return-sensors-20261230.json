@@ -1,0 +1,75 @@
+{
+  "id": "delta-heat-return-sensors-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Can existing thermometers measure incoming agricultural returns?",
+  "question": "Do any temperature observations belong to a specific receiving drain before mixing?",
+  "summary": "No thermometer in the available archive could be tied to an individual agricultural return before its water mixed with a channel.",
+  "method": [
+    "Read the model's drainage routing and temperature assignments. Compare the receiving port names with every water-temperature series identifier and check for documented source links. Exclude measurements in the mixed channels.",
+    "Sum positive flow at each receiving port every five minutes over each common comparison period and reproduce earlier tracer volumes."
+  ],
+  "measured": [
+    "The catalog listed 93 temperature series across all its networks, including stations outside the Delta. The model has 362 configured drainage ports. Between 330 and 332 received water on each start."
+  ],
+  "results": [
+    "Across seven open periods the modeled positive return volume was 347.69 million cubic metres. Zero of that volume had a documented pre-mixing temperature match. There was no valid comparison between a drain thermometer, the daily air approximation and the shallow store."
+  ],
+  "limitations": [
+    "The catalog has identifiers and units but no complete outlet survey. This result describes the available records only. The modeled volume is neither a measured volume nor an estimate of annual return flow."
+  ],
+  "reproduction": [
+    "Run review_returns.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "Temperature in the Delta channel combines previous water and new releases. It need not equal the temperature of the incoming drainage.",
+  "prediction": "No direct temperature score can be calculated at these outlets.",
+  "decision": "Seek outlet coordinates, discharge and a thermometer before mixing. Test downstream sensitivity separately.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the source audit. No station could be verified at an unmixed return."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_heat_returns_20261230/returns.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_heat_branches_20261230/decision.json",
+      "label": "Earlier return-water comparisons"
+    },
+    {
+      "label": "Source matching and volume accounting",
+      "path": "tools/validation/delta_heat_returns_20261230/observations.py"
+    },
+    {
+      "label": "Temperature catalog and coverage on each start",
+      "path": "tools/validation/delta_heat_returns_20261230/ports.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_returns_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_heat_returns_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_returns_20261230/review_returns.py"
+    },
+    {
+      "label": "Coverage and matched summaries",
+      "path": "tools/validation/delta_heat_returns_20261230/summary.json"
+    }
+  ]
+}

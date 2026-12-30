@@ -1,0 +1,3 @@
+# Test a lateral break without claiming a road crest
+
+Keep the previous terrain geometry and known limitations from toposill.md. At the first passing height of each 30 and 60 m west-side aperture, find new cells in the through-going passage. For each new row and narrow cluster check whether removing access prevents connection. Document number and extent, direction relative to the station and whether these contacts depend on the edge or a link through the hydro-flattened surface. Verify each replayed threshold and test both along- and across-channel limits. A path of permissible strip centers is not a field velocity map. Do not equate it with a real opening or an absolute hydraulic threshold.

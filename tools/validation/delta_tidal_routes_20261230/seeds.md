@@ -1,0 +1,5 @@
+# Challenge the apparent long-duration result with new independent draws
+
+In the first six seeds using single precision, the curved tide beat the ordinary clocks on the mean movement rules in all six groups, but a squared-distance check did not survive every omitted seed. The straight reconstruction passed only four movement groups. The reference disagreed with independent draws of itself by about 20% of bin mass.
+
+Use the [same start, end, releases and six groups](protocol.md), with the repaired daily records. Keep the same reference and both ordinary clocks, the straight and curved checks. Use twelve additional seeds, 401 through 412 inclusive, separated into an independent group and also combined with the first six. Preserve every endpoint evaluation. Require all original movement and omitted-seed requirements on the twelve new draws and in the combined set, at both resolutions and on every date and direction. No further selections by seed. This tests randomness alone on the same model waters. No forecast or production clock claim.

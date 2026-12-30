@@ -90,9 +90,12 @@ def _day_fields(net: Network, lay: Layout, water: State, rows: np.ndarray, qext_
     steps = len(rows)
     q = np.asarray(water.flow[rows], dtype=float)
     area = np.asarray(water.volume[rows], dtype=float) / np.asarray(net.length)[None, :]
+    # Preserve both velocity denominators and branch choices. A shared
+    # daily integer scale can erase a small supply or change a narrow
+    # channel's speed when the largest section changes across midnight.
     channels = [("flow_up", "m3/s", False, q[:, :, 0].ravel().tolist()),
                 ("flow_down", "m3/s", False, q[:, :, 1].ravel().tolist()),
-                ("area", "m2", True, area.ravel().tolist())]
+                ("area", "m2", False, area.ravel().tolist())]
     n_aux = lay.nodes + lay.pools
     inflow, export, withdrawal = (np.zeros((steps, n_aux)) for _ in range(3))
     volume = np.full((steps, n_aux), np.nan)
@@ -113,9 +116,9 @@ def _day_fields(net: Network, lay: Layout, water: State, rows: np.ndarray, qext_
         pair[:, 0::2] = qf  # out of cell a's pool into the face's junction
         pair[:, 1::2] = -qf  # and out of the junction into cell b's
         links += [pair, -qb]  # the bank: into the area is out of the junction
-    junctions = [("inflow", "m3/s", True, inflow.ravel().tolist()),
-                 ("export", "m3/s", True, export.ravel().tolist()),
-                 ("withdrawal", "m3/s", True, withdrawal.ravel().tolist()),
+    junctions = [("inflow", "m3/s", False, inflow.ravel().tolist()),
+                 ("export", "m3/s", False, export.ravel().tolist()),
+                 ("withdrawal", "m3/s", False, withdrawal.ravel().tolist()),
                  ("volume", "m3", False, volume.ravel().tolist())]
     link = np.concatenate(links, axis=1)
     return channels, junctions, [("flow", "m3/s", False, link.ravel().tolist())]

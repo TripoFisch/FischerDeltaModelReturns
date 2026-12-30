@@ -1,0 +1,77 @@
+{
+  "id": "delta-flood-toposill-20261230",
+  "title": "Is there a measurable ridge controlling overflow near the station?",
+  "question": "Does the one-metre terrain preserve an actual extra barrier to a second path or just a continuous flattened wet surface?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "A thin western path could cross the entire terrain window on the flat mapped surface. Requiring a 30 m span put the longer crossing more than three metres higher.",
+  "method": [
+    "Find threshold elevations for a four-neighbor north-south traverse outside the main channel. Challenge with a wider aperture, longer traverse, diagonal paths and lateral positions. Compare independently with field stage differences over the gap, avoiding datum alignment."
+  ],
+  "measured": [
+    "Report relative heights, path widths, right and left controls and edge dependence. Quantify flattened surfaces and changes when they are withheld from the search."
+  ],
+  "results": [
+    "At the 300 m traverse the western crossing was at 3.89 m NAVD88 for all three spans. At traverses of 600 and 1,200 m the one-metre span still crossed at 3.89 m, the 30 m span needed 7.05 m and the 60 m span needed 7.23 m.",
+    "Blocking the 3.89 m class eliminated every western crossing. The eastern 30 m span changed from 6.88 to 9.99 m when the 300 m traverse was narrowed laterally.",
+    "The measured gauge change from the highest single discharge to inferred overflow was 0.226 m. Neither the zero rise at the short western traverse nor the 3.16 m rise at the longer traverse is a measured equivalent of that increment."
+  ],
+  "limitations": [
+    "Hydro-flattened pixels mark unavailable bed evidence. Removing them is a sensitivity check. The terrain and local gauge have different references, and no absolute alignment was attempted.",
+    "Crossing a static horizontal level with a connected strip does not imply a feasible discharge."
+  ],
+  "physics": "The width of the required passage and the length of channel being crossed both affect apparent opening. Replacing submerged terrain with a flat surface obscures the actual bed.",
+  "prediction": "Development diagnostic with observed hydraulic inputs. No forecast, independent production benchmark or competitor was scored.",
+  "decision": "Retain the aperture test as a geometry diagnostic. Reject a transferred terrain threshold and examine where the wider western paths connect.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Use the offline steps in tools/validation/delta_flood_thresholds_20261230/README.md. The replay requires the previously checked Woodland imagery, terrain, mapping and daily discharge caches. Seven numerical reports were reproduced byte for byte."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before testing minimum traversable heights or ridge support. The earlier broad hydro-flattened plateau is known."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and repeated the offline checks. All seven result files reproduced. No operational configuration or issued forecast changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_thresholds_20261230/toposill.md"
+    },
+    {
+      "label": "Methods, limits and reproduction",
+      "path": "tools/validation/delta_flood_thresholds_20261230/README.md"
+    },
+    {
+      "label": "Image and gauge eligibility",
+      "path": "tools/validation/delta_flood_thresholds_20261230/checksources.py"
+    },
+    {
+      "label": "Spatial controls",
+      "path": "tools/validation/delta_flood_thresholds_20261230/belt.py"
+    },
+    {
+      "label": "Profile thresholds",
+      "path": "tools/validation/delta_flood_thresholds_20261230/sill.py"
+    },
+    {
+      "label": "Observed terrain sensitivity",
+      "path": "tools/validation/delta_flood_thresholds_20261230/thresholds.json"
+    },
+    {
+      "label": "Offline replay and checks",
+      "path": "tools/validation/delta_flood_thresholds_20261230/verify.py"
+    },
+    {
+      "label": "Source and result digests",
+      "path": "tools/validation/delta_flood_thresholds_20261230/verified.json"
+    }
+  ]
+}

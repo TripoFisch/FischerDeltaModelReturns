@@ -1,0 +1,81 @@
+{
+  "id": "delta-heat-vernal-flow-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Does measured flow support the October Vernalis pulse?",
+  "question": "Is the modeled October 18 Vernalis arrival supported by independent records of river discharge or nearby channel conditions?",
+  "summary": "The October 18 period had the greatest measured river inflow among seven starts. The river record is the model's own boundary input. Independent channels show a much larger timing and direction problem at Turner Cut.",
+  "method": [
+    "Match Vernalis discharge at USGS 11303500 and the independent CDEC flow records at Turner Cut, Old River at Highway 4 and Holland Cut at identical quarter hours. Keep the published directions and configured locations. Compare with the last reading through issue when the reference archive supplies one within a day.",
+    "Compare equal 24-hour windows before and after simulated arrival. Use 192 hours on control starts and the October one-percent crossing at each exposed site."
+  ],
+  "measured": [
+    "Across the seven starts there were 9,311 matched Vernalis readings and 9,252 at Turner Cut, 8,999 at Old River and 9,331 at Holland Cut. These are archived measurements, obtained later."
+  ],
+  "results": [
+    "October 18 averaged 57.762 cubic metres per second measured versus 57.760 supplied at Vernalis. The first six source errors were 0.048 to 0.084 cubic metres per second RMS. November 19 differed by 16.83, worse than 15.06 holding.",
+    "Direction matched 79.8 percent at Turner, 91.7 percent at Old River and 94.4 percent at Holland on average. Old River error averaged 58.29 cubic metres per second versus 193.75 holding. Only November 19 had reference readings in time to calculate a hold for Turner and Holland.",
+    "In the day after the modeled Turner crossing, gross flow averaged 65.43 modeled and 48.23 measured cubic metres per second. Direction agreed 72.9 percent of the time. Turner water cooled 0.25°C between adjacent days, but there was no matched October conductivity record or sufficient Old River temperature support."
+  ],
+  "limitations": [
+    "The river is a prescribed input. Its close match cannot establish independent forecast skill. A single day's cooling can reflect atmosphere or tides. No direct observation identifies the river fraction."
+  ],
+  "reproduction": [
+    "Run review_returns.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "A water fraction can rise when source runoff increases or when local dilution changes. An upstream gauge alone cannot establish downstream transport.",
+  "prediction": "These results are retrospective. The downstream evidence does not verify the claimed amount of new river water.",
+  "decision": "Keep the source forcing separate from independent validation. Test exact direction and timing during passage.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and comparison rules before examining the new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed all seven source and downstream comparisons. Treat the source as forcing, not independent prediction."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_heat_returns_20261230/pulse.md",
+      "label": "Registered research protocol"
+    },
+    {
+      "path": "tools/validation/delta_heat_branches_20261230/delivery.json",
+      "label": "Earlier tracer arrival records"
+    },
+    {
+      "label": "Flow, temperature and conductivity matches",
+      "path": "tools/validation/delta_heat_returns_20261230/observations.py"
+    },
+    {
+      "label": "Coverage and synchronized measurements",
+      "path": "tools/validation/delta_heat_returns_20261230/discharge.json"
+    },
+    {
+      "label": "Earlier CDEC receipt hashes",
+      "path": "tools/validation/delta_turner_maps_20261230/flow.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_returns_20261230/README.md"
+    },
+    {
+      "label": "Tests of volume, timing and coverage rules",
+      "path": "tools/validation/delta_heat_returns_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_returns_20261230/review_returns.py"
+    },
+    {
+      "label": "Coverage and matched summaries",
+      "path": "tools/validation/delta_heat_returns_20261230/summary.json"
+    }
+  ]
+}

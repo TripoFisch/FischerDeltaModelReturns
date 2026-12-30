@@ -1,0 +1,129 @@
+{
+  "id": "delta-tide-seeds-20261230",
+  "title": "Do the apparent gains last with twelve different random draws?",
+  "question": "Do the apparent gains last with twelve different random draws?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The straight reconstruction passed the full movement comparison on twelve fresh seeds and on all eighteen together.",
+  "method": [
+    "Repeat all endpoints in a new group of seeds and pool all eighteen as a convergence check."
+  ],
+  "measured": [
+    "Compare five-minute solver output with reduced time histories on three previously checked development starts."
+  ],
+  "limitations": [
+    "New random draws do not create new tides. The initial six-draw failure remains part of the record.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Advance the straight reconstruction for evaluation with independent water histories and a real reader. Leave the map clock unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_tidal_routes_20261230/README.md"
+    },
+    {
+      "label": "analyse.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/analyse.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/checks.py"
+    },
+    {
+      "label": "long.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/long.py"
+    },
+    {
+      "label": "pooled.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/pooled.py"
+    },
+    {
+      "label": "precision.md",
+      "path": "tools/validation/delta_tidal_routes_20261230/precision.md"
+    },
+    {
+      "label": "precision.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/precision.py"
+    },
+    {
+      "label": "protocol.md",
+      "path": "tools/validation/delta_tidal_routes_20261230/protocol.md"
+    },
+    {
+      "label": "seeds-10-18.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-10-18.json"
+    },
+    {
+      "label": "seeds-11-02.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-11-02.json"
+    },
+    {
+      "label": "seeds-11-19.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-11-19.json"
+    },
+    {
+      "label": "seeds.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds.py"
+    },
+    {
+      "label": "summary.txt",
+      "path": "tools/validation/delta_tidal_routes_20261230/summary.txt"
+    },
+    {
+      "label": "tools/validation/delta_event_clock_20261230/archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "tools/validation/delta_routing_codec_20261230/compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "tools/validation/delta_routing_codec_20261230/packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Advance the straight reconstruction for evaluation with independent water histories and a real reader. Leave the map clock unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "With new seeds the fine distribution difference averaged 24.33% on quarter-hour samples and 19.46% on the straight method. Across all eighteen, it fell from 24.37% to 19.50%.",
+    "The straight method passed every date and direction in both sets, including the squared-distance tests with each seed omitted. The curved alternative passed five movement groups in each set.",
+    "Independent reference draws still differed by 20.15% on average. With all seeds analyzed in groups of six the fine differences averaged 14.90% on ordinary samples and 9.31% on the straight version."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}

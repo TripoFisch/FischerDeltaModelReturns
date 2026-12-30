@@ -1,0 +1,5 @@
+# Can existing thermometers measure incoming agricultural returns?
+
+Use only the seven previously open development histories and the same reference archive, from each issue to its common end (332 or 334 hours). Identify every configured drainage source and positive inflow volume. Check the declared source configuration, admissible station metadata and archive water-temperature series for exact identifiers and documented links. Report near matches separately. Do not infer return temperature from a neighboring channel, downstream mixture, station initials alone or a proxy for air temperature.
+
+Require a source-specific outlet link before mixing, units and verified conversion to Celsius, and at least 48 exact valid times per positive-flow site and start. Use matched quarter hours only, weighted by previous receiving volume. If direct evidence exists compare the prior daily air proxy, mixed-store estimate and last measurement, and report missing support. Otherwise document the gap and the fraction of the modeled positive receiving volume that has independent evidence. This is an audit only. No post-issue measurements enter predictions.

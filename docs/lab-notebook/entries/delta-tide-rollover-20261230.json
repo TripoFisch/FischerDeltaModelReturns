@@ -1,0 +1,128 @@
+{
+  "id": "delta-tide-rollover-20261230",
+  "title": "Does the daily file boundary alter the tide?",
+  "question": "Does the daily file boundary alter the tide?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A change of file boundary changed the reported tracks even when the physical tide was identical.",
+  "method": [
+    "Move the same thirteen hours of currents across a file boundary and compare the original trajectories in both directions."
+  ],
+  "measured": [
+    "Compare five-minute solver output with reduced time histories on three previously checked development starts."
+  ],
+  "limitations": [
+    "Only the first random seed is needed to expose this deterministic failure. The shift is a software test and does not represent a different tide.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Isolate rounding in each field before treating the timing result as a reliable comparison."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_tidal_routes_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_tidal_routes_20261230/README.md"
+    },
+    {
+      "label": "analyse.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/analyse.py"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/checks.py"
+    },
+    {
+      "label": "long.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/long.py"
+    },
+    {
+      "label": "pooled.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/pooled.py"
+    },
+    {
+      "label": "precision.md",
+      "path": "tools/validation/delta_tidal_routes_20261230/precision.md"
+    },
+    {
+      "label": "precision.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/precision.py"
+    },
+    {
+      "label": "seeds-10-18.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-10-18.json"
+    },
+    {
+      "label": "seeds-11-02.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-11-02.json"
+    },
+    {
+      "label": "seeds-11-19.json",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds-11-19.json"
+    },
+    {
+      "label": "seeds.md",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds.md"
+    },
+    {
+      "label": "seeds.py",
+      "path": "tools/validation/delta_tidal_routes_20261230/seeds.py"
+    },
+    {
+      "label": "summary.txt",
+      "path": "tools/validation/delta_tidal_routes_20261230/summary.txt"
+    },
+    {
+      "label": "tools/validation/delta_event_clock_20261230/archive.py",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "tools/validation/delta_routing_codec_20261230/compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "tools/validation/delta_routing_codec_20261230/packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Isolate rounding in each field before treating the timing result as a reliable comparison.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "All nine original comparisons failed exact endpoint equality. Only 24 of the 90 individual checkpoints matched, including both directions.",
+    "Translating the entire window by seven hours kept every relative time the same but changed the range of values stored in each file."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}

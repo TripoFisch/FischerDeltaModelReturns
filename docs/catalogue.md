@@ -3818,6 +3818,17 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_flood_sections_20261230/sectionreader.md`](../tools/validation/delta_flood_sections_20261230/sectionreader.md)
 - [`tools/validation/delta_flood_sections_20261230/sections.md`](../tools/validation/delta_flood_sections_20261230/sections.md)
 
+## Validation archive / delta_flood_thresholds_20261230
+
+- [`tools/validation/delta_flood_thresholds_20261230/README.md`](../tools/validation/delta_flood_thresholds_20261230/README.md)
+- [`tools/validation/delta_flood_thresholds_20261230/corridor.md`](../tools/validation/delta_flood_thresholds_20261230/corridor.md)
+- [`tools/validation/delta_flood_thresholds_20261230/crosscheck.md`](../tools/validation/delta_flood_thresholds_20261230/crosscheck.md)
+- [`tools/validation/delta_flood_thresholds_20261230/cutset.md`](../tools/validation/delta_flood_thresholds_20261230/cutset.md)
+- [`tools/validation/delta_flood_thresholds_20261230/expansion.md`](../tools/validation/delta_flood_thresholds_20261230/expansion.md)
+- [`tools/validation/delta_flood_thresholds_20261230/openingwidth.md`](../tools/validation/delta_flood_thresholds_20261230/openingwidth.md)
+- [`tools/validation/delta_flood_thresholds_20261230/toposill.md`](../tools/validation/delta_flood_thresholds_20261230/toposill.md)
+- [`tools/validation/delta_flood_thresholds_20261230/wetbelt.md`](../tools/validation/delta_flood_thresholds_20261230/wetbelt.md)
+
 ## Validation archive / delta_flood_tracer_20261230
 
 - [`tools/validation/delta_flood_tracer_20261230/README.md`](../tools/validation/delta_flood_tracer_20261230/README.md)
@@ -3849,6 +3860,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_franks_channels_20261230/README.md`](../tools/validation/delta_franks_channels_20261230/README.md)
 - [`tools/validation/delta_franks_channels_20261230/plan.md`](../tools/validation/delta_franks_channels_20261230/plan.md)
+
+## Validation archive / delta_franks_coupled_20261230
+
+- [`tools/validation/delta_franks_coupled_20261230/README.md`](../tools/validation/delta_franks_coupled_20261230/README.md)
+- [`tools/validation/delta_franks_coupled_20261230/paired.md`](../tools/validation/delta_franks_coupled_20261230/paired.md)
+- [`tools/validation/delta_franks_coupled_20261230/plan.md`](../tools/validation/delta_franks_coupled_20261230/plan.md)
+- [`tools/validation/delta_franks_coupled_20261230/stress-plan.md`](../tools/validation/delta_franks_coupled_20261230/stress-plan.md)
+- [`tools/validation/delta_franks_coupled_20261230/stress.md`](../tools/validation/delta_franks_coupled_20261230/stress.md)
 
 ## Validation archive / delta_franks_edge_20261230
 
@@ -3966,6 +3985,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_heat_renewal_20261230/contrast.md`](../tools/validation/delta_heat_renewal_20261230/contrast.md)
 - [`tools/validation/delta_heat_renewal_20261230/plan.md`](../tools/validation/delta_heat_renewal_20261230/plan.md)
 - [`tools/validation/delta_heat_renewal_20261230/shares.md`](../tools/validation/delta_heat_renewal_20261230/shares.md)
+
+## Validation archive / delta_heat_returns_20261230
+
+- [`tools/validation/delta_heat_returns_20261230/README.md`](../tools/validation/delta_heat_returns_20261230/README.md)
+- [`tools/validation/delta_heat_returns_20261230/bounds.md`](../tools/validation/delta_heat_returns_20261230/bounds.md)
+- [`tools/validation/delta_heat_returns_20261230/cohorts.md`](../tools/validation/delta_heat_returns_20261230/cohorts.md)
+- [`tools/validation/delta_heat_returns_20261230/direction.md`](../tools/validation/delta_heat_returns_20261230/direction.md)
+- [`tools/validation/delta_heat_returns_20261230/pulse.md`](../tools/validation/delta_heat_returns_20261230/pulse.md)
+- [`tools/validation/delta_heat_returns_20261230/returns.md`](../tools/validation/delta_heat_returns_20261230/returns.md)
 
 ## Validation archive / delta_heat_sources_20261230
 
@@ -4164,6 +4192,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / delta_tidal_initial_20261230
 
 - [`tools/validation/delta_tidal_initial_20261230/delta-channel-start.md`](../tools/validation/delta_tidal_initial_20261230/delta-channel-start.md)
+
+## Validation archive / delta_tidal_routes_20261230
+
+- [`tools/validation/delta_tidal_routes_20261230/README.md`](../tools/validation/delta_tidal_routes_20261230/README.md)
+- [`tools/validation/delta_tidal_routes_20261230/precision.md`](../tools/validation/delta_tidal_routes_20261230/precision.md)
+- [`tools/validation/delta_tidal_routes_20261230/protocol.md`](../tools/validation/delta_tidal_routes_20261230/protocol.md)
+- [`tools/validation/delta_tidal_routes_20261230/seeds.md`](../tools/validation/delta_tidal_routes_20261230/seeds.md)
 
 ## Validation archive / delta_travel_heat_20261230
 
