@@ -1,0 +1,169 @@
+{
+  "bands": {
+    "B03": 10,
+    "B08": 10,
+    "B11": 20,
+    "SCL": 20
+  },
+  "grid": "10SFH",
+  "source": {
+    "sha256": "13093275ed4d06eeda73b679b857ea98b86b664df1f1f88bffb53636074520aa",
+    "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a"
+  },
+  "years": {
+    "2017": {
+      "cloud_lt40": 4,
+      "discarded": [],
+      "items": 8,
+      "levels": {
+        "02.12": 7,
+        "03.00": 1
+      },
+      "platforms": {
+        "Sentinel-2A": 8
+      },
+      "source": {
+        "sha256": "91081941b3f6b3fca4d8868e6e4f3f54b19d85377cea77e60f0a0f92c1caff97",
+        "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=180&intersects=%7B%22type%22%3A+%22Point%22%2C+%22coordinates%22%3A+%5B-121.64409243%2C+38.67765721%5D%7D&datetime=2017-01-01T08%3A00%3A00Z%2F2017-05-31T23%3A59%3A59Z"
+      }
+    },
+    "2018": {
+      "cloud_lt40": 10,
+      "discarded": [],
+      "items": 27,
+      "levels": {
+        "02.12": 27
+      },
+      "platforms": {
+        "Sentinel-2A": 13,
+        "Sentinel-2B": 14
+      },
+      "source": {
+        "sha256": "74a8e635e387131b7a0115000a6bf593697d4e7370a86f06feae8438efb5f3c5",
+        "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=180&intersects=%7B%22type%22%3A+%22Point%22%2C+%22coordinates%22%3A+%5B-121.64409243%2C+38.67765721%5D%7D&datetime=2018-01-01T08%3A00%3A00Z%2F2018-05-31T23%3A59%3A59Z"
+      }
+    },
+    "2019": {
+      "cloud_lt40": 11,
+      "discarded": [
+        "S2A_MSIL2A_20190311T185201_R113_T10SFH_20201007T053200"
+      ],
+      "items": 28,
+      "levels": {
+        "02.12": 27,
+        "05.00": 1
+      },
+      "platforms": {
+        "Sentinel-2A": 16,
+        "Sentinel-2B": 12
+      },
+      "source": {
+        "sha256": "d4d0e66555209ef919ba4cc978951e760adbd4a4c39af45673d13681ab8df58d",
+        "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=180&intersects=%7B%22type%22%3A+%22Point%22%2C+%22coordinates%22%3A+%5B-121.64409243%2C+38.67765721%5D%7D&datetime=2019-01-01T08%3A00%3A00Z%2F2019-05-31T23%3A59%3A59Z"
+      }
+    },
+    "2020": {
+      "cloud_lt40": 18,
+      "discarded": [],
+      "items": 30,
+      "levels": {
+        "02.12": 29,
+        "03.00": 1
+      },
+      "platforms": {
+        "Sentinel-2A": 15,
+        "Sentinel-2B": 15
+      },
+      "source": {
+        "sha256": "4abe85f32180160abd6022822ab46f2a10a3528f1456f68804737870ccb307a8",
+        "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=180&intersects=%7B%22type%22%3A+%22Point%22%2C+%22coordinates%22%3A+%5B-121.64409243%2C+38.67765721%5D%7D&datetime=2020-01-01T08%3A00%3A00Z%2F2020-05-31T23%3A59%3A59Z"
+      }
+    },
+    "2021": {
+      "cloud_lt40": 19,
+      "discarded": [],
+      "items": 30,
+      "levels": {
+        "02.12": 30
+      },
+      "platforms": {
+        "Sentinel-2A": 15,
+        "Sentinel-2B": 15
+      },
+      "source": {
+        "sha256": "ed1764959b98065694e23e544d1b4b72a8555a271b12891231774a0b5c976ff5",
+        "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=180&intersects=%7B%22type%22%3A+%22Point%22%2C+%22coordinates%22%3A+%5B-121.64409243%2C+38.67765721%5D%7D&datetime=2021-01-01T08%3A00%3A00Z%2F2021-05-31T23%3A59%3A59Z"
+      }
+    },
+    "2022": {
+      "cloud_lt40": 25,
+      "discarded": [
+        "S2A_MSIL2A_20220223T185401_R113_T10SFH_20220301T045124",
+        "S2A_MSIL2A_20220305T185251_R113_T10SFH_20220306T083702",
+        "S2A_MSIL2A_20220414T184921_R113_T10SFH_20220415T112301",
+        "S2A_MSIL2A_20220424T184921_R113_T10SFH_20220425T180633",
+        "S2A_MSIL2A_20220514T184921_R113_T10SFH_20220517T012729",
+        "S2B_MSIL2A_20220310T185109_R113_T10SFH_20220311T171202",
+        "S2B_MSIL2A_20220320T184959_R113_T10SFH_20220321T072505",
+        "S2B_MSIL2A_20220330T184929_R113_T10SFH_20220331T055418",
+        "S2B_MSIL2A_20220409T184919_R113_T10SFH_20220410T163550",
+        "S2B_MSIL2A_20220509T184919_R113_T10SFH_20220510T213511",
+        "S2B_MSIL2A_20220529T184919_R113_T10SFH_20220530T071739"
+      ],
+      "items": 41,
+      "levels": {
+        "03.00": 4,
+        "04.00": 26,
+        "05.10": 11
+      },
+      "platforms": {
+        "Sentinel-2A": 20,
+        "Sentinel-2B": 21
+      },
+      "source": {
+        "sha256": "eefc23c0c7bfa2db06575e5c02099fe29518772e60702a6a2ca0792cdddfd37f",
+        "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=180&intersects=%7B%22type%22%3A+%22Point%22%2C+%22coordinates%22%3A+%5B-121.64409243%2C+38.67765721%5D%7D&datetime=2022-01-01T08%3A00%3A00Z%2F2022-05-31T23%3A59%3A59Z"
+      }
+    },
+    "2023": {
+      "cloud_lt40": 26,
+      "discarded": [
+        "S2A_MSIL2A_20230109T185751_R113_T10SFH_20230110T102517",
+        "S2A_MSIL2A_20230119T185711_R113_T10SFH_20230121T144633",
+        "S2A_MSIL2A_20230208T185531_R113_T10SFH_20230209T160108",
+        "S2A_MSIL2A_20230310T185201_R113_T10SFH_20230311T020235",
+        "S2A_MSIL2A_20230330T184951_R113_T10SFH_20230331T081135",
+        "S2A_MSIL2A_20230419T184921_R113_T10SFH_20230420T014701",
+        "S2A_MSIL2A_20230429T184921_R113_T10SFH_20230430T032151",
+        "S2A_MSIL2A_20230509T184921_R113_T10SFH_20230510T011419",
+        "S2A_MSIL2A_20230529T184921_R113_T10SFH_20230530T014406",
+        "S2B_MSIL2A_20230104T185759_R113_T10SFH_20230105T060837",
+        "S2B_MSIL2A_20230114T185729_R113_T10SFH_20230115T050312",
+        "S2B_MSIL2A_20230124T185649_R113_T10SFH_20230126T032737",
+        "S2B_MSIL2A_20230203T185559_R113_T10SFH_20230204T135530",
+        "S2B_MSIL2A_20230213T185459_R113_T10SFH_20230214T050223",
+        "S2B_MSIL2A_20230305T185249_R113_T10SFH_20230306T155110",
+        "S2B_MSIL2A_20230315T185139_R113_T10SFH_20230316T041550",
+        "S2B_MSIL2A_20230325T185029_R113_T10SFH_20230326T011928",
+        "S2B_MSIL2A_20230404T184919_R113_T10SFH_20230405T044511",
+        "S2B_MSIL2A_20230414T184919_R113_T10SFH_20230415T004428",
+        "S2B_MSIL2A_20230424T184919_R113_T10SFH_20230425T163108",
+        "S2B_MSIL2A_20230524T184919_R113_T10SFH_20230525T003459"
+      ],
+      "items": 51,
+      "levels": {
+        "04.00": 10,
+        "05.09": 18,
+        "05.10": 23
+      },
+      "platforms": {
+        "Sentinel-2A": 24,
+        "Sentinel-2B": 27
+      },
+      "source": {
+        "sha256": "e669cfddefe1a63ad3d3645c076ea813eb5b26654cc607a9a33f14cb7e311664",
+        "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&limit=180&intersects=%7B%22type%22%3A+%22Point%22%2C+%22coordinates%22%3A+%5B-121.64409243%2C+38.67765721%5D%7D&datetime=2023-01-01T08%3A00%3A00Z%2F2023-05-31T23%3A59%3A59Z"
+      }
+    }
+  }
+}

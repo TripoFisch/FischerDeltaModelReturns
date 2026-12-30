@@ -1,0 +1,75 @@
+{
+  "id": "hope216-channels-wiring-20261230",
+  "title": "Could a separately operated gate be mistaken for this channel?",
+  "question": "Do current reach wiring, mapped flow paths and dated controls support any local gate operation or double-counted inflow?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The lower mapped channel follows the independently named Tule Canal. The site has one flow source and no verified local gate schedule.",
+  "method": [
+    "Read only the existing region configuration, active channel metadata, reaches, upstream and downstream flow roles and the gauge position. Check the official flow features and standing water polygons on the established reach. Project the stored start of the modeled line, gauge, official point, and mapped canal into the same horizontal grid. Compare along-channel location and any left or right offsets. Verify the model version and source files by checksum.",
+    "Inspect existing static public structure and channel records for named gates, weirs, culverts and regulation attributes inside the optical footprint. Do not infer historical operation from static presence. Look specifically for whether a controlled flow joins above or below this station and whether it would already be measured in the total. No new station archives, operation dates, assumed pump rates or changes to any inflow."
+  ],
+  "measured": [
+    "Report horizontal offsets against 10 and 30 m sensor footprints, the operating evidence actually available, flow handoff semantics and what would need independent confirmation. Only consider a new boundary where a measured simultaneous operation or distinct measured external flow is verified in this window."
+  ],
+  "limitations": [
+    "Configuration comments may be incomplete and survey coordinates can be on the bank. Static structure data are neither operational instructions nor evidence of a sluice opening.",
+    "The checked layers are not a complete inventory of drainage structures. Gauge placement and lower-reach conveyance remain uncertain."
+  ],
+  "physics": "Adding upstream contributions again at the modeled mouth would risk counting water twice. Parcel links do not necessarily add hydraulic inflow.",
+  "prediction": "The study uses observed conditions or field sections to test a mechanism. It does not measure an issued forecast or performance against a competitor.",
+  "decision": "Keep the existing discharge input. Seek simultaneous levels at structures or actual gate histories before prescribing new operating states.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The federal station is 23.21 m from the named canal line and 28.58 m from the modeled line. The model covers about 993 m of the 2,014 m named segment in this frame.",
+    "The maximum separation among 101 points along the lower overlap was below 5 cm. Centerline agreement does not establish the flowing width at a given stage.",
+    "The documented Woodland input already includes water from Fremont Weir and Cache Creek. Sacramento Weir enters downstream. The local features supplied no dated gate records."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_channels_20261230/verify216.py STUDY_CACHE EARLIER_ROOT MODERATE_CACHE CHANNEL_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T17:03:40.452568+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T17:31:03.696956+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_channels_20261230/channels-wiring.md"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/wiring.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/wiring.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/geometry.json",
+      "label": "Named reach and scoped masks"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_channels_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

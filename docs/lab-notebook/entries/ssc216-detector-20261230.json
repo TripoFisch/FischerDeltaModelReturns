@@ -1,0 +1,65 @@
+{
+  "id": "ssc216-detector-20261230",
+  "title": "If the bottle concentration were known, could we predict the instrument reading?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Knowing the actual bottle concentration did not make a single optical rule transferable. A local historical ratio reduced error sharply at Holland but increased error at Turner.",
+  "question": "Can a rule trained on earlier direct concentrations predict later raw turbidity better than reversing the ordinary rating?",
+  "method": [
+    "Use strictly earlier available training days within each station. Keep FNU and NTU separate and measure how often historical concentrations support this direction."
+  ],
+  "measured": [
+    "Compare an analytical inverse with historical ratio, robust slope and bounded local interpolation against 93 later-day targets."
+  ],
+  "limitations": [
+    "This conditional field test can check a measurement operator but is not the prediction of a future reading. The optical instrument and bottle sample need not represent the same part of a river.",
+    "The 93 comparisons are conditional on already knowing the mass concentration. A changed instrument, local grain distribution or site mismatch could all matter."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:26 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:29 UTC. Reject a universal optical adjustment. Keep the Holland discrepancy visible as an observation issue, separate from transport."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_detector_20261230/protocol.md"
+    },
+    {
+      "label": "Inverse, local ratio, robust slope and monotone interpolation",
+      "path": "tools/validation/ssc216_detector_20261230/detector.py"
+    },
+    {
+      "label": "Nonnegative inverse, tied values and support checks",
+      "path": "tools/validation/ssc216_detector_20261230/check_detector.py"
+    },
+    {
+      "label": "Every historical test site and delay in original optical units",
+      "path": "tools/validation/ssc216_detector_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_detector_20261230/README.md"
+    }
+  ],
+  "physics": "The laboratory and optical measurement concern different properties of suspended particles. An inverse of a regional rating need not give an unbiased reading. Raw sensor units remained separate across sites.",
+  "prediction": "Across 20 later Holland visits, the ordinary inversion missed by 18.35 FNU root mean square. The historical ratio reduced this to 3.43 FNU with 90 days after analysis and 3.28 FNU with 180. At Turner Cut the 90-day comparison rose from 5.03 to 7.61 FNU.",
+  "decision": "Reject a universal optical adjustment. Keep the Holland discrepancy visible as an observation issue, separate from transport.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "Old River improved from 3.43 to 2.88 FNU using the full comparison with an earlier ratio. Only nine active later cases had enough support on the 180-day rule.",
+    "Neither the robust slope nor the bounded monotone interpolation qualified across all stations. Eight of 20 later Holland visits were outside the earlier calibrated mass range at 90 days."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

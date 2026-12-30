@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-detector-replay-20261230",
+  "title": "Are we still losing when judged in the instrument's own units?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Comparing the existing model with raw optical instruments gave the same broad tally as converted concentrations. The Holland discrepancy shrank with historical calibration but holding still did better.",
+  "question": "What would the unchanged channel concentrations imply on the original optical scale at each site, and how much would a historical gauge adjustment change the comparison?",
+  "method": [
+    "Map concentrations back through the original regional rule. Separately test the historical ratio with the same minimum training and time constraints. Never change an observation or a last reading."
+  ],
+  "measured": [
+    "Check both raw optical errors against holding, probe out-of-calibration support, calendar delays and issue precedence."
+  ],
+  "limitations": [
+    "Reading a sensor is not a measurement of the whole cross-section. The conditional historical ratio was weaker at Turner Cut and is a sensitivity case only.",
+    "The historical ratios do not identify which time-varying optical calibration applies today. A result stable across three specific multipliers may still change over the wider continuous stress ranges tested separately."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:27 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:29 UTC. Keep the raw instrument comparison as a separate diagnostic. Retain the model and the ordinary station relationships and investigate why Turner Cut falls outside the historical range."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_detector_20261230/replay.md"
+    },
+    {
+      "label": "Raw optical scores and dated conversion alternatives",
+      "path": "tools/validation/ssc216_detector_20261230/optical_cases.py"
+    },
+    {
+      "label": "Analysis date cutoff and missing support controls",
+      "path": "tools/validation/ssc216_detector_20261230/check_optical_cases.py"
+    },
+    {
+      "label": "Every comparison in measured units plus original mass equivalents",
+      "path": "tools/validation/ssc216_detector_20261230/replay.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_detector_20261230/README.md"
+    }
+  ],
+  "physics": "At Turner Cut, 3,450 of 3,904 simulated values on matched quarters lay outside the concentration range of the earlier accepted bottles. A reliable adjustment at that scale has little measurement support.",
+  "prediction": "The original inversion beat holding in 3 of 13 paired station-periods on both errors. Holding won 8, with 2 split. The counts stayed the same under each dated ratio scenario. Two model wins at Mallard and eight losses held through the weekly and single-reading stresses.",
+  "decision": "Keep the raw instrument comparison as a separate diagnostic. Retain the model and the ordinary station relationships and investigate why Turner Cut falls outside the historical range.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "results": [
+    "At Holland the 90-day historical multiplier was 0.514. It reduced raw root mean square errors from 1.71 to 0.77 FNU, 3.98 to 1.89 and 3.41 to 1.31. Holding achieved 0.50, 1.00 and 0.46 respectively.",
+    "The last Turner run gave 2.16 FNU original, 2.12 under the ratio and 0.94 holding. No field method supplies a direct score for the issued channel mass on those dates.",
+    "The first script stopped when no optical records were available during the October Old River comparison. That condition now produces an explicit zero support result and is covered by a test."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
