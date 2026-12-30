@@ -1,0 +1,75 @@
+{
+  "id": "delta-transfer-join-20261230",
+  "title": "Does smoothing the switch to forecast weather improve water temperatures?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Removing the air-temperature adjustment helped three western stations and hurt the three eastern stations. Removing the wind adjustment helped the mean slightly, while the Rio Vista difference persisted.",
+  "question": "Is the transition from an observed temperature to the first weather forecast holding back the water calculation?",
+  "method": [
+    "Remove the air and wind adjustments separately and together, then repeat the air change with drainage unchanged. Keep all water, heat and clock controls."
+  ],
+  "measured": [
+    "Heat budgets and paired Delta thermometer errors by day, start and station."
+  ],
+  "limitations": [
+    "Seven reused development starts with reconstructed hydrology and later retrievals. These are retrospective tests, with weather and water support through hour 334 or 332. No protected period was opened.",
+    "The single-cycle weather field is common to the entire network. The earlier travel-based initialization and subsequent corrections at gauges were deliberately excluded."
+  ],
+  "results": [
+    "The 35 heat calculations preserved the entire warmup and reproduced all seven weather controls. Relative heat imbalance stayed below four parts per billion.",
+    "On 50,954 readings, the earlier L weather scored 0.8696 °C. Removing the air correction scored 0.8724. The same surface change without adjusting the drainage input scored 0.8721. Removing wind adjustment alone scored 0.8668, and removing both scored 0.8694 °C.",
+    "On day one, removing air adjustment increased error from 0.8716 to 0.8772 °C. Removing only the wind adjustment reduced it to 0.8644 and helped in five of seven complete replays. Even with a date omitted its overall advantage stayed positive.",
+    "Removing the air adjustment lowered errors at Mallard Island, Rio Vista and Beldon Landing but raised Old River at Highway 4 from 0.897 to 0.924 °C. At Rio Vista on September 18 the air and wind alternatives scored 0.503 and 0.513 against 0.221 °C for fallback.",
+    "On 50,345 common observations, holding scored 0.8469 °C and even the wind-only alternative averaged 0.8685 °C."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "The change reaches water through the surface budget and the trailing-day air proxy for drainage. The surface-only and combined air experiments produced very similar errors.",
+  "prediction": "The small wind gain did not resolve the western station loss. No alternative passed the controls against both L and fallback.",
+  "decision": "Retain the earlier weather behavior. Check whether the forecast adjustment uses air valid at the same time as the measurement.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain the earlier weather behavior. Check whether the forecast adjustment uses air valid at the same time as the measurement."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_temp_transfer_20261230/delta-transfer-join.md"
+    },
+    {
+      "label": "Replay guide and score definitions",
+      "path": "tools/validation/delta_temp_transfer_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and comparison checks",
+      "path": "tools/validation/delta_temp_transfer_20261230/checks.py"
+    },
+    {
+      "label": "Frozen support and scoring",
+      "path": "tools/validation/delta_temp_cycles_20261230/clock_scores.py"
+    },
+    {
+      "label": "Heat forcing and switch experiment",
+      "path": "tools/validation/delta_temp_transfer_20261230/join.py"
+    },
+    {
+      "label": "Full budgets and matched errors",
+      "path": "tools/validation/delta_temp_transfer_20261230/join.json"
+    },
+    {
+      "label": "Frozen water and weather driver checks",
+      "path": "tools/validation/delta_light_20261230/sky.py"
+    }
+  ]
+}

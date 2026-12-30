@@ -21,6 +21,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Could actual mapped canals connect the New Hope ponds?](https://tripofisch.com/sturgeon/lab-notebook/new-hope-partition-lines-20261230.html) · 2026-12-30 · completed
 - [Can stranded pools explain the missing and excess floodwater at New Hope?](https://tripofisch.com/sturgeon/lab-notebook/new-hope-partition-20261230.html) · 2026-12-30 · completed
 - [Can mapped drainage routes and finite pumping explain the New Hope retreat?](https://tripofisch.com/sturgeon/lab-notebook/new-hope-outlet-20261230.html) · 2026-12-30 · completed
+- [What evidence survives of New Hope drainage in 1986?](https://tripofisch.com/sturgeon/lab-notebook/new-hope-history-20261230.html) · 2026-12-30 · completed
 - [Can a finer survey trace a missing flood path without inventing a river?](https://tripofisch.com/sturgeon/lab-notebook/new-hope-event-terrain-20261230.html) · 2026-12-30 · completed
 - [Can a survey-based storage curve reproduce an intermediate flood outline?](https://tripofisch.com/sturgeon/lab-notebook/new-hope-event-storage-20261230.html) · 2026-12-30 · completed
 - [How sensitive is an image-derived drainage rate to subsidence and vertical datum?](https://tripofisch.com/sturgeon/lab-notebook/new-hope-event-relief-20261230.html) · 2026-12-30 · completed
@@ -45,6 +46,13 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Two routes around Turner Cut's island reduce flow error but worsen timing](https://tripofisch.com/sturgeon/lab-notebook/delta-turner-fork-20261230.html) · 2026-12-30 · completed
 - [Can water travel time protect a river when its thermometer drops out?](https://tripofisch.com/sturgeon/lab-notebook/delta-travel-temperature-20261230.html) · 2026-12-30 · completed
 - [Does weather forecasting help water initialized from nearby thermometers?](https://tripofisch.com/sturgeon/lab-notebook/delta-travel-sky-20261230.html) · 2026-12-30 · completed
+- [Does spatial weather improve forecasts of temperature change?](https://tripofisch.com/sturgeon/lab-notebook/delta-transfer-space-20261230.html) · 2026-12-30 · completed
+- [Can the model tell when it already agrees with a thermometer?](https://tripofisch.com/sturgeon/lab-notebook/delta-transfer-need-20261230.html) · 2026-12-30 · completed
+- [Does smoothing the switch to forecast weather improve water temperatures?](https://tripofisch.com/sturgeon/lab-notebook/delta-transfer-join-20261230.html) · 2026-12-30 · completed
+- [Would historical error ranges contain the next measured water temperature?](https://tripofisch.com/sturgeon/lab-notebook/delta-transfer-intervals-20261230.html) · 2026-12-30 · completed
+- [Can a temperature screen distinguish a bad reading from a real front?](https://tripofisch.com/sturgeon/lab-notebook/delta-transfer-instrument-20261230.html) · 2026-12-30 · completed
+- [How much does a late or faulty thermometer change the prediction?](https://tripofisch.com/sturgeon/lab-notebook/delta-transfer-delay-20261230.html) · 2026-12-30 · completed
+- [Does matching the weather and observation clocks improve water heat?](https://tripofisch.com/sturgeon/lab-notebook/delta-transfer-clock-20261230.html) · 2026-12-30 · completed
 - [Does Benicia's tide-dependent sediment supply transfer to an earlier period?](https://tripofisch.com/sturgeon/lab-notebook/delta-tide-origin-20261230.html) · 2026-12-30 · completed
 - [Will the November heat repair survive other weather?](https://tripofisch.com/sturgeon/lab-notebook/delta-thermal-transfer-20261230.html) · 2026-12-30 · completed
 - [How much of the cold Delta replay came from its weather?](https://tripofisch.com/sturgeon/lab-notebook/delta-temperature-weather-diagnostic-20261230.html) · 2026-12-30 · completed
@@ -83,7 +91,9 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can heat stored in Delta water explain errors at unobserved stations?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-pulse-20261230.html) · 2026-12-30 · completed
 - [Do connected channels share temperature errors?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-neighborhood-20261230.html) · 2026-12-30 · completed
 - [Do thermometers still help when the bed stores heat?](https://tripofisch.com/sturgeon/lab-notebook/delta-memory-bed-20261230.html) · 2026-12-30 · completed
+- [Can forecasts track the movement of marine air across the Delta?](https://tripofisch.com/sturgeon/lab-notebook/delta-marine-air-20261230.html) · 2026-12-30 · completed
 - [Do flooded cells reach the browser at their real terrain locations?](https://tripofisch.com/sturgeon/lab-notebook/delta-inundation-view-20261230.html) · 2026-12-30 · completed
+- [Does Holland Cut's sediment pulse start locally or arrive with the current?](https://tripofisch.com/sturgeon/lab-notebook/delta-holland-mud-20261230.html) · 2026-12-30 · completed
 - [Does the temperature signal arrive by air or by irrigation drains?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-switch-20261230.html) · 2026-12-30 · completed
 - [Can Sturgeon carry heat and fine sediment through its own tidal channels?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-mud-20261230.html) · 2026-12-30 · completed
 - [How do we avoid carrying a storm through the next two weeks?](https://tripofisch.com/sturgeon/lab-notebook/delta-heat-ensemble-20261230.html) · 2026-12-30 · completed
@@ -107,6 +117,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Does heat stored in river sediment change the forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-bed-heat-20261230.html) · 2026-12-30 · completed
 - [Can the mud bed explain the loss of suspended sediment?](https://tripofisch.com/sturgeon/lab-notebook/delta-bed-cycle-20261230.html) · 2026-12-30 · completed
 - [How much does light wind matter for Delta water temperatures?](https://tripofisch.com/sturgeon/lab-notebook/delta-air-transfer-20261230.html) · 2026-12-30 · completed
+- [Does smoothing the first weather forecast help the Delta?](https://tripofisch.com/sturgeon/lab-notebook/delta-air-join-20261230.html) · 2026-12-30 · completed
 - [Can shallow flats hold only the water they actually contain?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-wet-20261229.html) · 2026-12-29 · completed
 - [Can a two-dimensional tide reveal an omitted hydraulic shortcut?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-wave-20261229.html) · 2026-12-29 · completed
 - [Can a public survey recover the missing tidal channels at Marollegat?](https://tripofisch.com/sturgeon/lab-notebook/zeeland-terrain-20261229.html) · 2026-12-29 · completed

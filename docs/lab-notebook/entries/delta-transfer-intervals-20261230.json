@@ -1,0 +1,74 @@
+{
+  "id": "delta-transfer-intervals-20261230",
+  "title": "Would historical error ranges contain the next measured water temperature?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "An intended 80% range covered 76.4% of the next four windows' readings. It was narrower than the fallback range and scored better overall, but covered only 51.3% of readings on one start.",
+  "question": "How often would an 80 percent temperature range inferred from earlier periods have covered the next readings?",
+  "method": [
+    "Train intervals in order on fully elapsed earlier windows, separately by lead. Check local-history and model-disagreement alternatives against holding and fallback."
+  ],
+  "measured": [
+    "Coverage, width and interval score across gauges, windows and the incomplete last day."
+  ],
+  "limitations": [
+    "Seven reused development starts with reconstructed hydrology and later retrievals. These are retrospective tests, with weather and water support through hour 334 or 332. No protected period was opened.",
+    "The four windows reuse data already seen during model development. Adjacent observations are correlated. Chronological ordering by measurement time cannot establish historical availability."
+  ],
+  "results": [
+    "The first three completed windows supplied the earliest training set. Each later start used only past periods ending at least 26 hours before issue. The four target windows had 26,382 readings. None of the earlier training measurements had verified timely retrieval in this archive.",
+    "The main range covered 20,166 of those readings. Its mean full width was 1.56 °C against 1.90 for holding and 2.97 for fallback. Their coverage was 76.4%, 53.4% and 81.1% respectively. The interval scores were 2.35, 4.96 and 3.76 °C. Lower scores reward narrower ranges while charging for misses.",
+    "Coverage was 78.0% on day one, 72.7% on days two through seven, 80.5% on days eight through thirteen and 73.5% on the incomplete last day. Mean widths grew from 0.64 to 2.38 °C. Beldon Landing was covered only 58.5% of the time. Turner Cut reached 93.7%.",
+    "Separate local ranges covered 73.1% overall. Scaling by model spread and recent variability covered 87.4% but increased full width to 2.86 °C. The scale calculation initially scored the scale itself as an error. That lookup was corrected, a counterexample added and the scores recomputed."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "Historical spread describes disagreement with a thermometer. It includes uncertainty in forcing, observations and the representation of the channel.",
+  "prediction": "No interval met all coverage and width rules. Differences between dates were much larger than the overall average suggests.",
+  "decision": "Do not publish the ranges as calibrated forecast uncertainty. Accumulate verification from genuinely archived issues and measured arrival times.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Do not publish the ranges as calibrated forecast uncertainty. Accumulate verification from genuinely archived issues and measured arrival times."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_temp_transfer_20261230/delta-transfer-intervals.md"
+    },
+    {
+      "label": "Replay guide and score definitions",
+      "path": "tools/validation/delta_temp_transfer_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and comparison checks",
+      "path": "tools/validation/delta_temp_transfer_20261230/checks.py"
+    },
+    {
+      "label": "Frozen support and scoring",
+      "path": "tools/validation/delta_temp_cycles_20261230/clock_scores.py"
+    },
+    {
+      "label": "Earlier-window interval construction",
+      "path": "tools/validation/delta_temp_transfer_20261230/interval.py"
+    },
+    {
+      "label": "Coverage, width and prior retrieval audit",
+      "path": "tools/validation/delta_temp_transfer_20261230/interval.json"
+    },
+    {
+      "label": "Forecast controls",
+      "path": "tools/validation/delta_temp_transfer_20261230/combined.json"
+    }
+  ]
+}

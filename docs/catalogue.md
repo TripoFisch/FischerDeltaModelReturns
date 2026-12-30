@@ -3715,6 +3715,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_heat_weather_20261230/delta-weather-archive.md`](../tools/validation/delta_heat_weather_20261230/delta-weather-archive.md)
 
+## Validation archive / delta_holland_mud_20261230
+
+- [`tools/validation/delta_holland_mud_20261230/README.md`](../tools/validation/delta_holland_mud_20261230/README.md)
+- [`tools/validation/delta_holland_mud_20261230/plan.md`](../tools/validation/delta_holland_mud_20261230/plan.md)
+
 ## Validation archive / delta_inundation_view_20261230
 
 - [`tools/validation/delta_inundation_view_20261230/delta-inundation-view.md`](../tools/validation/delta_inundation_view_20261230/delta-inundation-view.md)
@@ -3728,6 +3733,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_light_20261230/delta-fish-change.md`](../tools/validation/delta_light_20261230/delta-fish-change.md)
 - [`tools/validation/delta_light_20261230/delta-fish-days.md`](../tools/validation/delta_light_20261230/delta-fish-days.md)
 - [`tools/validation/delta_light_20261230/delta-forecast-light.md`](../tools/validation/delta_light_20261230/delta-forecast-light.md)
+
+## Validation archive / delta_marine_air_20261230
+
+- [`tools/validation/delta_marine_air_20261230/README.md`](../tools/validation/delta_marine_air_20261230/README.md)
+- [`tools/validation/delta_marine_air_20261230/join.md`](../tools/validation/delta_marine_air_20261230/join.md)
+- [`tools/validation/delta_marine_air_20261230/plan.md`](../tools/validation/delta_marine_air_20261230/plan.md)
+- [`tools/validation/delta_marine_air_20261230/source-note.md`](../tools/validation/delta_marine_air_20261230/source-note.md)
 
 ## Validation archive / delta_mud_clock_20261230
 
@@ -3814,6 +3826,18 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_temp_cycles_20261230/delta-temperature-routed.md`](../tools/validation/delta_temp_cycles_20261230/delta-temperature-routed.md)
 - [`tools/validation/delta_temp_cycles_20261230/delta-temperature-source.md`](../tools/validation/delta_temp_cycles_20261230/delta-temperature-source.md)
 - [`tools/validation/delta_temp_cycles_20261230/delta-temperature-waves.md`](../tools/validation/delta_temp_cycles_20261230/delta-temperature-waves.md)
+
+## Validation archive / delta_temp_transfer_20261230
+
+- [`tools/validation/delta_temp_transfer_20261230/README.md`](../tools/validation/delta_temp_transfer_20261230/README.md)
+- [`tools/validation/delta_temp_transfer_20261230/clock-note.md`](../tools/validation/delta_temp_transfer_20261230/clock-note.md)
+- [`tools/validation/delta_temp_transfer_20261230/delta-transfer-clock.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-clock.md)
+- [`tools/validation/delta_temp_transfer_20261230/delta-transfer-delay.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-delay.md)
+- [`tools/validation/delta_temp_transfer_20261230/delta-transfer-instrument.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-instrument.md)
+- [`tools/validation/delta_temp_transfer_20261230/delta-transfer-intervals.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-intervals.md)
+- [`tools/validation/delta_temp_transfer_20261230/delta-transfer-join.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-join.md)
+- [`tools/validation/delta_temp_transfer_20261230/delta-transfer-need.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-need.md)
+- [`tools/validation/delta_temp_transfer_20261230/delta-transfer-space.md`](../tools/validation/delta_temp_transfer_20261230/delta-transfer-space.md)
 
 ## Validation archive / delta_thermal_20261227
 
@@ -4255,6 +4279,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/new_hope_events_20261230/relief.md`](../tools/validation/new_hope_events_20261230/relief.md)
 - [`tools/validation/new_hope_events_20261230/storage.md`](../tools/validation/new_hope_events_20261230/storage.md)
 - [`tools/validation/new_hope_events_20261230/terrain.md`](../tools/validation/new_hope_events_20261230/terrain.md)
+
+## Validation archive / new_hope_history_20261230
+
+- [`tools/validation/new_hope_history_20261230/README.md`](../tools/validation/new_hope_history_20261230/README.md)
+- [`tools/validation/new_hope_history_20261230/boundary.md`](../tools/validation/new_hope_history_20261230/boundary.md)
+- [`tools/validation/new_hope_history_20261230/design.md`](../tools/validation/new_hope_history_20261230/design.md)
+- [`tools/validation/new_hope_history_20261230/plan.md`](../tools/validation/new_hope_history_20261230/plan.md)
 
 ## Validation archive / new_hope_outlet_20261230
 

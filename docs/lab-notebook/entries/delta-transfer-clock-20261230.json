@@ -1,0 +1,83 @@
+{
+  "id": "delta-transfer-clock-20261230",
+  "title": "Does matching the weather and observation clocks improve water heat?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Correcting the weather time improved the first day of measured air at all 24 available station and date pairs. Water errors rose by 0.0011 °C overall. The small opposite responses warrant checking local heat exchange.",
+  "question": "Does the air timing repair survive the heat budget and transport?",
+  "method": [
+    "Use the forecast air valid at issue rather than a later target to calculate the weather adjustment. Separate the interpolation and drainage pathways."
+  ],
+  "measured": [
+    "Checked weather times, energy and paired temperature errors at the six interior gauges."
+  ],
+  "limitations": [
+    "Seven reused development starts with reconstructed hydrology and later retrievals. These are retrospective tests, with weather and water support through hour 334 or 332. No protected period was opened.",
+    "A single numerical weather point serves the whole Delta. The temperature changes are too small to establish field accuracy to the precision printed here."
+  ],
+  "results": [
+    "For six starts the earlier air adjustment had compared a measurement with a forecast valid one hour later. It was three hours later on November 19. Matching the forecast time lowered the first day's mean air input by 0.30 to 0.37 °C in the first six cases and raised it by 0.13 °C in the last.",
+    "All 21 new water integrations retained the full prior channel temperatures through issue. The seven L control digests matched the earlier weather experiment. The maximum relative heat mismatch was below four parts per billion.",
+    "Across 50,954 readings the earlier L error was 0.86964 °C. With aligned air it reached 0.87078. The version correcting only the offset scored 0.87079 and leaving drainage unchanged scored 0.87068 °C. November 19 was the only improved start in the primary test.",
+    "First-day error moved from 0.8716 to 0.8742 °C. Western means improved, but Turner Cut rose from 1.1172 to 1.1224 °C. Rio Vista on September 18 scored 0.5086 against 0.2208 °C under fallback.",
+    "The common 50,345 readings gave 0.8724 °C with aligned air versus 0.8469 °C holding the earlier measurement."
+  ],
+  "reproduction": [
+    "Follow the linked guide from the project root. Use the frozen archive and trusted replays for numerical reproduction. The synthetic and table checks run without private inputs."
+  ],
+  "physics": "A simultaneous air comparison avoids attributing part of the next hour's temperature change to the initial weather bias. Better air inputs can expose compensating errors in surface heat or upstream supply.",
+  "prediction": "The small water differences did not pass the independent water criteria. The first-day air results are reported separately in the station experiment.",
+  "decision": "Keep the time correction in the research weather driver only. Investigate heat exchange separately before moving it into an operational water calculation.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the time correction in the research weather driver only. Investigate heat exchange separately before moving it into an operational water calculation."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/delta_temp_transfer_20261230/delta-transfer-clock.md"
+    },
+    {
+      "label": "Replay guide and score definitions",
+      "path": "tools/validation/delta_temp_transfer_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests and comparison checks",
+      "path": "tools/validation/delta_temp_transfer_20261230/checks.py"
+    },
+    {
+      "label": "Frozen support and scoring",
+      "path": "tools/validation/delta_temp_cycles_20261230/clock_scores.py"
+    },
+    {
+      "label": "Clock-aware interpolation and thermal transfer",
+      "path": "tools/validation/delta_temp_transfer_20261230/aligned.py"
+    },
+    {
+      "label": "Interior errors and aligned input changes",
+      "path": "tools/validation/delta_temp_transfer_20261230/aligned.json"
+    },
+    {
+      "label": "Prior heat and time controls",
+      "path": "tools/validation/delta_temp_transfer_20261230/join.json"
+    },
+    {
+      "label": "Air measurements and transition check",
+      "path": "tools/validation/delta_marine_air_20261230/join-summary.json"
+    },
+    {
+      "label": "Single-cycle source digests",
+      "path": "tools/validation/delta_marine_air_20261230/sources.json"
+    }
+  ]
+}
