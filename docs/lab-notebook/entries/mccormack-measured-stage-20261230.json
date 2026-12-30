@@ -4,7 +4,7 @@
   "date": "2026-12-30",
   "phase": "Whole-system quality assessment",
   "status": "completed",
-  "summary": "A measured river level fills substantially more of McCormack-Williamson than appears as open water from above. Neither a one-hour timing shift nor separating depressions at their entrance sills closes the gap.",
+  "summary": "In the isolated flooded block, a measured river level fills substantially more of McCormack-Williamson than appears as open water from above. Neither a one-hour timing shift nor separating depressions at their entrance sills closes the gap.",
   "question": "With the observed river level and the original opening elevations, can the surveyed basin explain open water seen on the one overlapping optical scene?",
   "method": [
     "Use only the original January 20 through March 15 2025 hourly BEN record in the earlier flooded-ground study. Reuse its Saint-Venant single-tract experiment with no new forcing. Pass in the actual dated structures, use the recorded five-minute step and stop scoring at the February 22 Sentinel-2 acquisition. Reject any accidental substitution of modelled river levels. Document the difference between total water stored and the footprint inferred from a level surface.",
@@ -21,8 +21,10 @@
     "Moving the comparison by an hour gave 203 to 212 flat-area misses. Moving the inferred surface by 10 cm gave 202 to 215. All nine 20 m image placements gave more native disagreements than the fixed map. Two runs matched byte for byte. Four hourly checks against the independent step interface agreed within 0.000001 m³. Net exchange closed within 0.000001 m³ throughout the comparison window."
   ],
   "limitations": [
+    "The prescribed-stage calculation isolates a two-dimensional flooded block. In the regional configuration a tidal pool represents this tract instead. The wet cells reported here do not score the operational pool.",
     "A camera can miss water below vegetation. The river gauge is about 6 km above Dead Horse Cut. Each opening was driven by that single level. This does not reconstruct observed local gradients. The longest interval between recorded levels was five hours, interpolated as in the baseline.",
-    "One overlapping scene does not identify the actual wet area, depth or discharge. The 10 cm sensitivity shifts a calculated plane only. It does not rerun the hydraulics. The hourly peak and whole run are reproducibility checks, not independent performance scores."
+    "One overlapping scene does not identify the actual wet area, depth or discharge. The 10 cm sensitivity shifts a calculated plane only. It does not rerun the hydraulics. The hourly peak and whole run are reproducibility checks, not independent performance scores.",
+    "The 2025 BEN archive assumes a zero gauge datum of 0 ft NAVD88. This replay inherits that assumption. The 10 cm sensitivity is not a bound on datum uncertainty. No historical gauge correction was transferred."
   ],
   "reproduction": [
     "From the project root, set PYTHONPATH to include tools/validation/mccormack_flood_order_20261230 and tools/validation/bay_marsh_residual_water_20261230 with the project and native package installed. Use the frozen optical archive and the same prepared support directory as the flood-order study, with a writable stage subfolder.",
@@ -46,6 +48,14 @@
     {
       "date": "2026-12-30",
       "note": "Both native paths and the image scoring replicated independently. No operating change."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Independent review identified the need to distinguish this test from the active tidal pool. Clarified scope without changing results."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Made the inherited BEN vertical datum assumption explicit after source review."
     }
   ],
   "evidence": [
