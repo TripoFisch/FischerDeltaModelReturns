@@ -1,0 +1,66 @@
+{
+  "id": "budget216-bank-20261230",
+  "title": "Could an explicit bank store replace the unknown water implied by an uncertainty rule?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "A reversible bank kept the water budget closed but failed most of the sensitivity tests.",
+  "question": "Can temporary water storage and later return improve the discharge forecast while exactly preserving the earlier inferred exchange at every hour?",
+  "method": [
+    "Give the conventional reservoir an explicit starting inventory in equilibrium with the cutoff flow. Give the two pulse alternatives zero initial water.",
+    "Account for inflow, signed exchange, outstanding travel, bank storage and return on every hour. Apply the same rules at every station without new parameters per site."
+  ],
+  "measured": [
+    "Retest each stable-step comparator and candidate through the original timing, sensor and omitted-date checks. Report every change in bank volume and response, with separate adverse stations."
+  ],
+  "limitations": [
+    "These are hydraulic sensitivity experiments. The original signed exchange is a model assumption. Measured availability of temporary bank storage is unknown.",
+    "The allowed storage percentages and residence clocks remain exploratory. Actual capacity and persistence of the water in each bank are unknown."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:24 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:26 UTC. Keep these storage rules out of operations. They offer no reliable gain over the simpler step forecast."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_bank_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_bank_20261230/bank_test.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_bank_20261230/check_bank.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_bank_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_bank_20261230/README.md"
+    }
+  ],
+  "physics": "The valve could lend only stored water. At Colusa the peak inventory was 0.625 million cubic metres. A synthetic pulse exposed and corrected recapture of the passive release before the measured trials.",
+  "prediction": "The reversible case lowered primary first-day error by 20.04% and 14-day error by 1.03% against holding. Only three of twelve clock and instrument panels and three of seven deleted-date panels passed.",
+  "decision": "Keep these storage rules out of operations. They offer no reliable gain over the simpler step forecast.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "The reversible rule retained first-day gains of 54.55% at Vernalis and 55.99% at Ripon. The Stevinson first-day loss shrank from 10.88% to 6.59%.",
+    "At Colusa the spill rule increased full error by 13.70% against holding. The equilibrated reservoir needed as much as 10.05 million cubic metres of initial water there."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
