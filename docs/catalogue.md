@@ -3706,12 +3706,28 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_early_water_20261230/cdec-replay.md`](../tools/validation/delta_early_water_20261230/cdec-replay.md)
 - [`tools/validation/delta_early_water_20261230/plan.md`](../tools/validation/delta_early_water_20261230/plan.md)
 
+## Validation archive / delta_flood_clock_20261230
+
+- [`tools/validation/delta_flood_clock_20261230/README.md`](../tools/validation/delta_flood_clock_20261230/README.md)
+- [`tools/validation/delta_flood_clock_20261230/budget.md`](../tools/validation/delta_flood_clock_20261230/budget.md)
+- [`tools/validation/delta_flood_clock_20261230/impulse.md`](../tools/validation/delta_flood_clock_20261230/impulse.md)
+- [`tools/validation/delta_flood_clock_20261230/protocol.md`](../tools/validation/delta_flood_clock_20261230/protocol.md)
+
 ## Validation archive / delta_flood_crest_20261230
 
 - [`tools/validation/delta_flood_crest_20261230/README.md`](../tools/validation/delta_flood_crest_20261230/README.md)
 - [`tools/validation/delta_flood_crest_20261230/jet-plan.md`](../tools/validation/delta_flood_crest_20261230/jet-plan.md)
 - [`tools/validation/delta_flood_crest_20261230/plan.md`](../tools/validation/delta_flood_crest_20261230/plan.md)
 - [`tools/validation/delta_flood_crest_20261230/support.md`](../tools/validation/delta_flood_crest_20261230/support.md)
+
+## Validation archive / delta_flood_drainage_20261230
+
+- [`tools/validation/delta_flood_drainage_20261230/README.md`](../tools/validation/delta_flood_drainage_20261230/README.md)
+- [`tools/validation/delta_flood_drainage_20261230/drainage.md`](../tools/validation/delta_flood_drainage_20261230/drainage.md)
+- [`tools/validation/delta_flood_drainage_20261230/groundsurvey.md`](../tools/validation/delta_flood_drainage_20261230/groundsurvey.md)
+- [`tools/validation/delta_flood_drainage_20261230/pockets.md`](../tools/validation/delta_flood_drainage_20261230/pockets.md)
+- [`tools/validation/delta_flood_drainage_20261230/storage.md`](../tools/validation/delta_flood_drainage_20261230/storage.md)
+- [`tools/validation/delta_flood_drainage_20261230/topology.md`](../tools/validation/delta_flood_drainage_20261230/topology.md)
 
 ## Validation archive / delta_flood_field_20261230
 
@@ -3779,6 +3795,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_franks_edge_20261230/README.md`](../tools/validation/delta_franks_edge_20261230/README.md)
 - [`tools/validation/delta_franks_edge_20261230/plan.md`](../tools/validation/delta_franks_edge_20261230/plan.md)
 
+## Validation archive / delta_franks_momentum_20261230
+
+- [`tools/validation/delta_franks_momentum_20261230/README.md`](../tools/validation/delta_franks_momentum_20261230/README.md)
+- [`tools/validation/delta_franks_momentum_20261230/plan.md`](../tools/validation/delta_franks_momentum_20261230/plan.md)
+
 ## Validation archive / delta_franks_routes_20261230
 
 - [`tools/validation/delta_franks_routes_20261230/README.md`](../tools/validation/delta_franks_routes_20261230/README.md)
@@ -3801,6 +3822,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_heat_change_20261230/column.md`](../tools/validation/delta_heat_change_20261230/column.md)
 - [`tools/validation/delta_heat_change_20261230/plan.md`](../tools/validation/delta_heat_change_20261230/plan.md)
 - [`tools/validation/delta_heat_change_20261230/projection.md`](../tools/validation/delta_heat_change_20261230/projection.md)
+
+## Validation archive / delta_heat_events_20261230
+
+- [`tools/validation/delta_heat_events_20261230/README.md`](../tools/validation/delta_heat_events_20261230/README.md)
+- [`tools/validation/delta_heat_events_20261230/combined.md`](../tools/validation/delta_heat_events_20261230/combined.md)
+- [`tools/validation/delta_heat_events_20261230/daylight.md`](../tools/validation/delta_heat_events_20261230/daylight.md)
+- [`tools/validation/delta_heat_events_20261230/events.md`](../tools/validation/delta_heat_events_20261230/events.md)
+- [`tools/validation/delta_heat_events_20261230/smoothing.md`](../tools/validation/delta_heat_events_20261230/smoothing.md)
 
 ## Validation archive / delta_heat_flux_20261230
 

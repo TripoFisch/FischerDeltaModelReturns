@@ -1,0 +1,81 @@
+{
+  "id": "delta-flood-clock-budget-20261230",
+  "title": "Does saving records at flow reversals beat saving the same number at even intervals?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Even with the same number of records per quarter hour, saving changes in flow direction protected parcels from entering too early.",
+  "question": "Does saving records at flow reversals beat saving the same number at even intervals?",
+  "method": [
+    "Match the count in each quarter hour for regular sampling and minimax passage error. Test dry occupancy, entry and retention."
+  ],
+  "measured": [
+    "Compare stored and transported water and count differences from a known or fully resolved path."
+  ],
+  "limitations": [
+    "The matched schedules already know how many events each quarter contains. The two synthetic waves share the same geometry and release design.",
+    "These synthetic runs use the native engine with minute-aligned releases. They do not measure field accuracy, forecast skill or actual browser traffic."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before comparing release and flow records."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Advance the combined timing rule to independent checks. Direction changes alone did not consistently minimize count errors. Leave the public writer unchanged."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Equal-count decision rule",
+      "path": "tools/validation/delta_flood_clock_20261230/budget.md"
+    },
+    {
+      "label": "Methods, results and reproduction",
+      "path": "tools/validation/delta_flood_clock_20261230/README.md"
+    },
+    {
+      "label": "experiment.py",
+      "path": "tools/validation/delta_flood_clock_20261230/experiment.py"
+    },
+    {
+      "label": "adaptive.py",
+      "path": "tools/validation/delta_flood_clock_20261230/adaptive.py"
+    },
+    {
+      "label": "adaptive.json",
+      "path": "tools/validation/delta_flood_clock_20261230/adaptive.json"
+    },
+    {
+      "label": "matched.py",
+      "path": "tools/validation/delta_flood_clock_20261230/matched.py"
+    },
+    {
+      "label": "matched.json",
+      "path": "tools/validation/delta_flood_clock_20261230/matched.json"
+    },
+    {
+      "label": "partitions.txt",
+      "path": "tools/validation/delta_flood_clock_20261230/partitions.txt"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_flood_clock_20261230/compare.py"
+    }
+  ],
+  "physics": "The instant a route opens can matter more to a parcel than a small error in the running total volume. The two criteria need separate tests.",
+  "prediction": "No field prediction is scored.",
+  "decision": "Advance the combined timing rule to independent checks. Direction changes alone did not consistently minimize count errors. Leave the public writer unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The combined timing rule made zero entry mistakes against the minute reference in 360 releases. With identical counts, nearly even spacing made 18 and minimizing the largest passage discrepancy made 24.",
+    "The combined rule sampled zero dry parcel-minutes. The matched alternatives sampled 88 and 6. Both numerical schemes and wave lengths favored combined timing for average occupancy.",
+    "The shorter wave exposed a tradeoff. Optimizing passage alone beat direction-only cuts on average counts. With the larger combined budget it also gave a smaller final count error, 3.21 parcels against 3.88."
+  ],
+  "reproduction": [
+    "Run the supplied paired scripts or check the saved outcomes as described in the guide."
+  ]
+}

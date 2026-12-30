@@ -1,0 +1,82 @@
+{
+  "id": "delta-heat-smoothing-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "title": "Does uncertainty in travel time blur rapid temperature changes?",
+  "question": "Can averaging nearby arrival times preserve the temperature level while improving one-day changes?",
+  "summary": "Using a one-day spread in the slow part of the forecast narrowed errors in both temperature and one-day changes. The wider travel-based estimate lost too much detail in the strongest events.",
+  "method": [
+    "Average nearby predicted arrival times around the original forecast time. Use a symmetric exponential filter with the modelled hours in channels at day seven as its nominal standard deviation. First apply it only to the slowly changing part of the forecast. Compare applying it to the whole series and using a fixed 24-hour spread in the slow part.",
+    "Extract the slow component with a centred 25-hour mean. Fade in the difference over the first 25 forecast hours. Use only forecast values available to each historical simulation. Restart neither gauge nor model clocks."
+  ],
+  "measured": [
+    "Compare 50,345 common measured quarters, 46,089 paired 24-hour changes and 39 strongest events. Weight each site equally per date and weight each of the seven dates equally. Use the earlier fixed projection as the direct control."
+  ],
+  "results": [
+    "The earlier point estimate gave 0.5466°C temperature error and 0.2553°C error in one-day changes. Smoothing the slowly changing part over the channel time gave 0.5443 and 0.2584°C. Smoothing the entire forecast gave 0.5635 and 0.2542°C.",
+    "With a 24-hour spread the errors were 0.5439 and 0.2514°C. It predicted the correct direction on 26 of 39 strongest days. The forecast peak was within one day 14 times. The earlier projection got 28 signs right and 13 dates within one day.",
+    "The one-day rule passed the event check against the corrected channel simulation and holding. But it improved absolute temperature on only four starts each against the earlier projection and holding. The wider slow rule beat holding on five dates yet predicted only 24 strongest-event signs correctly."
+  ],
+  "limitations": [
+    "A mean channel time is not a measured spread of arrival times. Symmetric averaging is a forecast sensitivity test. It cannot represent actual propagation or provide evidence of a clock offset.",
+    "The seven development dates and historical thermometer records were reused. Instrument error may exceed some of these small differences."
+  ],
+  "reproduction": [
+    "Run check_public.py in the evidence folder to check scores and controls without private measurements. README.md describes how to rerun the measurements with the original private archives."
+  ],
+  "physics": "The wider filter reduced the magnitude of abrupt changes. Keeping the faster component preserved more of the measured variation than smoothing everything.",
+  "prediction": "One-day smoothing passed the event test but failed the full temperature comparison. A smaller mean error does not remove the problem with the direction and timing of large changes.",
+  "decision": "Retain the one-day spread as a comparison. Test it together with the transport of sunlight while preserving the event and level requirements.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered three timing-spread controls and the level and event checks before evaluating them."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Both travel-time alternatives and the daily control were scored without changing clocks. No combined test passed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Timing spread protocol",
+      "path": "tools/validation/delta_heat_events_20261230/smoothing.md"
+    },
+    {
+      "label": "Forecast day and event definitions",
+      "path": "tools/validation/delta_heat_events_20261230/events.md"
+    },
+    {
+      "label": "Forecast-only smoothing rules",
+      "path": "tools/validation/delta_heat_events_20261230/spread.py"
+    },
+    {
+      "label": "Temperature errors by date and site",
+      "path": "tools/validation/delta_heat_events_20261230/spread.json"
+    },
+    {
+      "label": "One-day errors and strongest events",
+      "path": "tools/validation/delta_heat_events_20261230/spread-events.json"
+    },
+    {
+      "label": "Level and event checks",
+      "path": "tools/validation/delta_heat_events_20261230/decisions.json"
+    },
+    {
+      "label": "Methods, limitations and reproduction",
+      "path": "tools/validation/delta_heat_events_20261230/README.md"
+    },
+    {
+      "label": "Synthetic tests of exposure, timing and coverage rules",
+      "path": "tools/validation/delta_heat_events_20261230/tests.py"
+    },
+    {
+      "label": "Recompute public evidence and decisions",
+      "path": "tools/validation/delta_heat_events_20261230/check_public.py"
+    }
+  ]
+}

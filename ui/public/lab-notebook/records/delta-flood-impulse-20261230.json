@@ -1,0 +1,81 @@
+{
+  "id": "delta-flood-impulse-20261230",
+  "title": "Can a few well-timed river records preserve the flooding front?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Saving a record when a bank starts or stops flowing preserved every entry decision on both test waves.",
+  "question": "Can a few well-timed river records preserve the flooding front?",
+  "method": [
+    "Compare equal pieces, optimized cuts and whole-network cuts at changes of direction and wetting or drying."
+  ],
+  "measured": [
+    "Compare stored and transported water and count differences from a known or fully resolved path."
+  ],
+  "limitations": [
+    "The fixed five-minute control uses fewer records. More channels could force near-continuous sampling.",
+    "These synthetic runs use the native engine with minute-aligned releases. They do not measure field accuracy, forecast skill or actual browser traffic."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before comparing release and flow records."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the combined clock as a candidate. Check equal record counts, partially shared clocks and larger river systems before operational changes."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered timing and storage comparison",
+      "path": "tools/validation/delta_flood_clock_20261230/impulse.md"
+    },
+    {
+      "label": "Methods, results and reproduction",
+      "path": "tools/validation/delta_flood_clock_20261230/README.md"
+    },
+    {
+      "label": "experiment.py",
+      "path": "tools/validation/delta_flood_clock_20261230/experiment.py"
+    },
+    {
+      "label": "adaptive.py",
+      "path": "tools/validation/delta_flood_clock_20261230/adaptive.py"
+    },
+    {
+      "label": "adaptive.json",
+      "path": "tools/validation/delta_flood_clock_20261230/adaptive.json"
+    },
+    {
+      "label": "matched.py",
+      "path": "tools/validation/delta_flood_clock_20261230/matched.py"
+    },
+    {
+      "label": "matched.json",
+      "path": "tools/validation/delta_flood_clock_20261230/matched.json"
+    },
+    {
+      "label": "partitions.txt",
+      "path": "tools/validation/delta_flood_clock_20261230/partitions.txt"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_flood_clock_20261230/compare.py"
+    }
+  ],
+  "physics": "Changing the reporting time together on all faces preserves the junction balance. Separating flood from drainage keeps the two directions distinct.",
+  "prediction": "No field prediction is scored.",
+  "decision": "Keep the combined clock as a candidate. Check equal record counts, partially shared clocks and larger river systems before operational changes.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "With five-minute pieces the 60-minute wave had 34 entry disagreements and 731 dry parcel-minutes. For the 90-minute wave the counts were 27 and 310.",
+    "Keeping changes of direction and bracketing wetting and drying removed both errors in both waves. It also recovered the gross volume entering the bank.",
+    "Adding times chosen for cumulative passage reduced mean absolute occupancy error from 11.23 to 2.21 parcels and from 10.42 to 2.40 in the two schemes on the shorter wave. The combined schedule used 562 pieces across both waves compared with 1,500 one-minute pieces."
+  ],
+  "reproduction": [
+    "Run the supplied paired scripts or check the saved outcomes as described in the guide."
+  ]
+}

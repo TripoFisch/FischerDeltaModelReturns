@@ -1,0 +1,69 @@
+{
+  "id": "delta-flood-clock-20261230",
+  "title": "Does a river pulse move a parcel the right distance?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A pulse between saved times left no trace in the sampled current. Using the full amount of water passed in each interval restored the travel distance at every saved time.",
+  "question": "Does a river pulse move a parcel the right distance?",
+  "method": [
+    "Test exact travel through a uniform channel with known currents, changes of direction, and pulses between stored records."
+  ],
+  "measured": [
+    "Compare stored and transported water and count differences from a known or fully resolved path."
+  ],
+  "limitations": [
+    "A correct endpoint cannot resolve opposing currents between reports. The controlled pulse sizes do not estimate real river displacement errors.",
+    "These synthetic runs use the native engine with minute-aligned releases. They do not measure field accuracy, forecast skill or actual browser traffic."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before comparing release and flow records."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the exact displacement test. Only apply interval rules to sources that explicitly declare interval means."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered protocol and criteria",
+      "path": "tools/validation/delta_flood_clock_20261230/protocol.md"
+    },
+    {
+      "label": "Methods, results and reproduction",
+      "path": "tools/validation/delta_flood_clock_20261230/README.md"
+    },
+    {
+      "label": "experiment.py",
+      "path": "tools/validation/delta_flood_clock_20261230/experiment.py"
+    },
+    {
+      "label": "straight.json",
+      "path": "tools/validation/delta_flood_clock_20261230/straight.json"
+    },
+    {
+      "label": "table.txt",
+      "path": "tools/validation/delta_flood_clock_20261230/table.txt"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_flood_clock_20261230/checks.py"
+    }
+  ],
+  "physics": "The water sent over an interval sets the displacement in a constant-area channel. Interpolating it as a value at the end of the interval shifts a pulse later.",
+  "prediction": "No field prediction is scored.",
+  "decision": "Keep the exact displacement test. Only apply interval rules to sources that explicitly declare interval means.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Of 36 straight-channel tests per method, 30 missed at least one saved position by over 10 centimetres with ordinary sampling. Averaging and then interpolating also failed 30.",
+    "Holding each average over its actual interval or preserving its integral with a limited slope passed all 36. The largest endpoint discrepancy was below a millimetre.",
+    "With fifteen-minute records the average of the twelve within-run minute RMS errors was 129.56 metres for ordinary sampling, 172.94 for averaging and interpolating, 45.68 for holding and 41.44 for limited slopes."
+  ],
+  "reproduction": [
+    "Run the supplied paired scripts or check the saved outcomes as described in the guide."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "delta-flood-groundsurvey-20261230",
+  "title": "Does an independent ground survey recover the flattened Yolo floodway?",
+  "question": "Can modern bare-earth elevations or source point returns distinguish the floodway relief erased by the regional raster?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "A USGS one-metre surface reproduces the same artificial plateau over the Yolo Bypass. Increasing grid resolution cannot recover submerged relief here.",
+  "method": [
+    "Query source catalogs near USGS 11453000. Preserve provenance, avoid broad point-cloud downloads and use georeferenced ground samples only where survey support is documented."
+  ],
+  "measured": [
+    "Check coverage, identifiers, dates, missing ground and clearance over the plateau. Compare to Landsat 7 at matched area only after source checks."
+  ],
+  "results": [
+    "The catalog returned one bare-earth tile and fourteen point-cloud records. Only the small elevation window and public metadata were retrieved. A timed-out query for point-cloud metadata succeeded on retry.",
+    "The USGS source is marked Hydro-Flattened. Its survey window ran from August 2018 to March 2019. Heights are NAVD88 metres. Of 5,940,000 registered metre samples, 3,068,169 matched 3.89 m to centimetre precision.",
+    "All 2,790,900 one-metre samples underlying the earlier 3,101 level cells were also at 3.89 m. The source failed the non-water relief check, so no new wetting order was scored."
+  ],
+  "limitations": [
+    "A bare-earth designation does not mean bathymetry. A water surface can have a constant nominal elevation by construction. The survey follows each historical winter.",
+    "The two products may share lineage. The point archive availability does not establish a usable measurement of submerged ground."
+  ],
+  "physics": "The catalog documents why the observed plateau is a mapping limitation. No additional bed capacity can be inferred from its flatness.",
+  "prediction": "Historical floodway diagnostic only. No operational or forecast score changed.",
+  "decision": "Reject an automatic upgrade to the finer grid for this plateau. Seek a dry-period survey, independent terrain or bathymetry before adjusting physical storage.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Follow README.md in tools/validation/delta_flood_drainage_20261230. Fetch the station and image windows, then run verify.py offline. The complete acquisition cache remains outside the repository. The numerical replay matched all eight result files."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered with regional ground known to be level over large portions. No higher resolution local survey data or coverage had been inspected."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered study and repeated the shared diagnostics offline. All 1,531 count checks passed. No operating assumptions changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_drainage_20261230/groundsurvey.md"
+    },
+    {
+      "label": "Evidence, sources and reproduction",
+      "path": "tools/validation/delta_flood_drainage_20261230/README.md"
+    },
+    {
+      "label": "acquire.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/acquire.py"
+    },
+    {
+      "label": "Hydrographs and conservation",
+      "path": "tools/validation/delta_flood_drainage_20261230/budgets.json"
+    },
+    {
+      "label": "catalog.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/catalog.py"
+    },
+    {
+      "label": "connect.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/connect.py"
+    },
+    {
+      "label": "drainage.md",
+      "path": "tools/validation/delta_flood_drainage_20261230/drainage.md"
+    },
+    {
+      "label": "elevations.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/elevations.py"
+    },
+    {
+      "label": "metadata.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/metadata.py"
+    },
+    {
+      "label": "Area and placement scores",
+      "path": "tools/validation/delta_flood_drainage_20261230/metrics.json"
+    },
+    {
+      "label": "pockets.md",
+      "path": "tools/validation/delta_flood_drainage_20261230/pockets.md"
+    },
+    {
+      "label": "Interior pools and diagonal links",
+      "path": "tools/validation/delta_flood_drainage_20261230/pools.json"
+    },
+    {
+      "label": "pools.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/pools.py"
+    },
+    {
+      "label": "Rank and connectivity checks",
+      "path": "tools/validation/delta_flood_drainage_20261230/positions.json"
+    },
+    {
+      "label": "Earlier studies and sensor receipts",
+      "path": "tools/validation/delta_flood_drainage_20261230/sources.json"
+    },
+    {
+      "label": "Outlets and performance",
+      "path": "tools/validation/delta_flood_drainage_20261230/storage.json"
+    },
+    {
+      "label": "storage.md",
+      "path": "tools/validation/delta_flood_drainage_20261230/storage.md"
+    },
+    {
+      "label": "storage.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/storage.py"
+    },
+    {
+      "label": "Elevation and survey checks",
+      "path": "tools/validation/delta_flood_drainage_20261230/survey.json"
+    },
+    {
+      "label": "survey.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/survey.py"
+    },
+    {
+      "label": "topology.md",
+      "path": "tools/validation/delta_flood_drainage_20261230/topology.md"
+    },
+    {
+      "label": "False and missed water by date",
+      "path": "tools/validation/delta_flood_drainage_20261230/transfer.json"
+    },
+    {
+      "label": "transfer.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/transfer.py"
+    },
+    {
+      "label": "Source and output checksums",
+      "path": "tools/validation/delta_flood_drainage_20261230/verified.json"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/verify.py"
+    }
+  ]
+}

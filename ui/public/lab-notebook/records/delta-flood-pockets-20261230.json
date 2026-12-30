@@ -1,0 +1,145 @@
+{
+  "id": "delta-flood-pockets-20261230",
+  "title": "Do apparent islands of water need connecting?",
+  "question": "Can narrower connections or separate persistent pools preserve the repeatable flood pattern?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Retaining independently visible water pockets cut disagreement from 13.18% to 7.74%. Diagonal contact alone did almost nothing. The advantage over unconstrained placement was small.",
+  "method": [
+    "Allow diagonal pixel adjacency or start independent water components where every valid historical comparison found water, retaining a minimum of two measurements."
+  ],
+  "measured": [
+    "Compare identified water, newly created connectors and missed floodwater with the earlier unrestricted and upstream-only ranks. Keep equal estimated total area."
+  ],
+  "results": [
+    "For locations wet in at least two clear training observations and never seen dry, independent pools missed 7.74% compared with 13.18% for a single inlet and 7.80% for free ordering. Stricter repeated-water support produced the same errors. Against the 80% clear sample the pool result was 9.06% versus 9.13% unrestricted.",
+    "Of 2,296 pool pixels without a four-way path to the inlet, 1,666 were visibly wet. The separate diagonal-connection test missed 13.18%. Counting corner touches alone did not explain the gain.",
+    "Adding every clear training photograph reduced persistent starting cells from 1,845 to 213 for 2006 and 2,717 to 267 for 2011. Despite this large change the placement error was 7.93%, slightly worse than the unrestricted 7.89% using those images. The pool rule also worsened one measured day by one cell versus the restricted training map."
+  ],
+  "limitations": [
+    "Flood-season images overstate the evidence of permanent water. The first and second winters do not supply a stable estimate of the extent of separate pools.",
+    "The candidate adds locations to an equal-area ordering. It assigns no water supply, depth, discharge or storage. Alternative labels share the same optical measurement."
+  ],
+  "physics": "Retained wet locations explain more of the spatial error than allowing diagonal adjacency. Field confirmation of isolation and local storage is still missing.",
+  "prediction": "Historical floodway diagnostic only. No operational or forecast score changed.",
+  "decision": "Keep the repeated-water hypothesis for an independent survey or volume test. No operating, display or model defaults change.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Follow README.md in tools/validation/delta_flood_drainage_20261230. Fetch the station and image windows, then run verify.py offline. The complete acquisition cache remains outside the repository. The numerical replay matched all eight result files."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered after finding that the north-only front missed repeatable isolated water, before testing either alternative."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered study and repeated the shared diagnostics offline. All 1,531 count checks passed. No operating assumptions changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_drainage_20261230/pockets.md"
+    },
+    {
+      "label": "Evidence, sources and reproduction",
+      "path": "tools/validation/delta_flood_drainage_20261230/README.md"
+    },
+    {
+      "label": "acquire.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/acquire.py"
+    },
+    {
+      "label": "Hydrographs and conservation",
+      "path": "tools/validation/delta_flood_drainage_20261230/budgets.json"
+    },
+    {
+      "label": "catalog.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/catalog.py"
+    },
+    {
+      "label": "connect.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/connect.py"
+    },
+    {
+      "label": "drainage.md",
+      "path": "tools/validation/delta_flood_drainage_20261230/drainage.md"
+    },
+    {
+      "label": "elevations.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/elevations.py"
+    },
+    {
+      "label": "groundsurvey.md",
+      "path": "tools/validation/delta_flood_drainage_20261230/groundsurvey.md"
+    },
+    {
+      "label": "metadata.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/metadata.py"
+    },
+    {
+      "label": "Area and placement scores",
+      "path": "tools/validation/delta_flood_drainage_20261230/metrics.json"
+    },
+    {
+      "label": "Interior pools and diagonal links",
+      "path": "tools/validation/delta_flood_drainage_20261230/pools.json"
+    },
+    {
+      "label": "pools.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/pools.py"
+    },
+    {
+      "label": "Rank and connectivity checks",
+      "path": "tools/validation/delta_flood_drainage_20261230/positions.json"
+    },
+    {
+      "label": "Earlier studies and sensor receipts",
+      "path": "tools/validation/delta_flood_drainage_20261230/sources.json"
+    },
+    {
+      "label": "Outlets and performance",
+      "path": "tools/validation/delta_flood_drainage_20261230/storage.json"
+    },
+    {
+      "label": "storage.md",
+      "path": "tools/validation/delta_flood_drainage_20261230/storage.md"
+    },
+    {
+      "label": "storage.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/storage.py"
+    },
+    {
+      "label": "Elevation and survey checks",
+      "path": "tools/validation/delta_flood_drainage_20261230/survey.json"
+    },
+    {
+      "label": "survey.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/survey.py"
+    },
+    {
+      "label": "topology.md",
+      "path": "tools/validation/delta_flood_drainage_20261230/topology.md"
+    },
+    {
+      "label": "False and missed water by date",
+      "path": "tools/validation/delta_flood_drainage_20261230/transfer.json"
+    },
+    {
+      "label": "transfer.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/transfer.py"
+    },
+    {
+      "label": "Source and output checksums",
+      "path": "tools/validation/delta_flood_drainage_20261230/verified.json"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/delta_flood_drainage_20261230/verify.py"
+    }
+  ]
+}
