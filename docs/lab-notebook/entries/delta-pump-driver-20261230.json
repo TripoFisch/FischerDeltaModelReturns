@@ -1,0 +1,121 @@
+{
+  "id": "delta-pump-driver-20261230",
+  "title": "Does a changing pump remove the same water in both calculations?",
+  "question": "Does a changing pump remove the same water in both calculations?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Changing withdrawals were counted at different times. Matching the pump volume in the two calculations restored an almost uniform tracer.",
+  "method": [
+    "Test a changing pump in a gated pond with the operating driver and a tracer of known concentration."
+  ],
+  "measured": [
+    "Check volume changes, pump transfer and tracer behavior under paired forcing."
+  ],
+  "limitations": [
+    "The synthetic pond uses linearly interpolated 15-minute inputs. Initial harness attempts had a missing variable and an unsupported five-minute source interval. Those runs yielded no comparison.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the new comparison."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the correction for readers that prepare weighted pump rates. Preserve the instantaneous input records."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered tests and decision rule",
+      "path": "tools/validation/delta_pump_clock_20261230/protocol.md"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_pump_clock_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_pump_clock_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_pump_clock_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_pump_clock_20261230/README.md"
+    },
+    {
+      "label": "after.json",
+      "path": "tools/validation/delta_pump_clock_20261230/after.json"
+    },
+    {
+      "label": "before.json",
+      "path": "tools/validation/delta_pump_clock_20261230/before.json"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_pump_clock_20261230/checks.py"
+    },
+    {
+      "label": "fixture.py",
+      "path": "tools/validation/delta_pump_clock_20261230/fixture.py"
+    },
+    {
+      "label": "replay.py",
+      "path": "tools/validation/delta_pump_clock_20261230/replay.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_pump_clock_20261230/results.txt"
+    },
+    {
+      "label": "python/fdmr_plugins/transport/state.py",
+      "path": "python/fdmr_plugins/transport/state.py"
+    },
+    {
+      "label": "python/fdmr_plugins/tidal_network/__init__.py",
+      "path": "python/fdmr_plugins/tidal_network/__init__.py"
+    },
+    {
+      "label": "python/fdmr_plugins/dsm2/driver.py",
+      "path": "python/fdmr_plugins/dsm2/driver.py"
+    },
+    {
+      "label": "python/fdmr_plugins/dsm2/network.py",
+      "path": "python/fdmr_plugins/dsm2/network.py"
+    },
+    {
+      "label": "python/fdmr_plugins/dsm2/operate.py",
+      "path": "python/fdmr_plugins/dsm2/operate.py"
+    },
+    {
+      "label": "python/tests/test_dsm2_driver.py",
+      "path": "python/tests/test_dsm2_driver.py"
+    },
+    {
+      "label": "python/tests/test_dsm2_network.py",
+      "path": "python/tests/test_dsm2_network.py"
+    },
+    {
+      "label": "python/tests/test_transport_adaptive_flow.py",
+      "path": "python/tests/test_transport_adaptive_flow.py"
+    }
+  ],
+  "physics": "A pump must remove the same volume in the water calculation and in the calculation for material carried by the water.",
+  "prediction": "No forecast skill is inferred.",
+  "decision": "Keep the correction for readers that prepare weighted pump rates. Preserve the instantaneous input records.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "All 12 changing cases improved. In the other 12 cases the rates were steady or the full current value was already correct. Those results matched exactly.",
+    "With double precision the worst step missed 47.57 cubic metres before and less than a millionth afterwards. The starting storage error fell from 26.05 cubic metres to zero. Single precision left up to 0.0076 cubic metres per step.",
+    "The worst departure from concentration 300 fell from 3.8342 to below 0.000026. The relative tracer budget error stayed below 0.000000012. Neither the current rate alone nor a simple average matched the pump in the affected cases."
+  ],
+  "reproduction": [
+    "Follow the methods to verify the saved numbers, run the paired pond and automated tests, or replay the verified histories."
+  ]
+}

@@ -856,6 +856,7 @@ Used in:
 - `crates/fdmr-math/src/saint_venant/mod.rs:617`: (hydrolib/check_fixed_hydro.f90, ref:dsm2). Without a middle section,
 - `crates/fdmr-math/src/saint_venant/mod.rs:620`: The weight of a reach's middle, in the same quadrature (ref:dsm2).
 - `crates/fdmr-math/src/saint_venant/tests.rs:645`: Gates: DSM2's device laws (hydrolib/gate_calc.f90, ref:dsm2).
+- `docs/lab-notebook/snapshots/delta-flood-parts-20261230/python/fdmr_plugins/tidal_network/__init__.py:52`: by default, common/common_vars.f90; ref:dsm2)."""
 - `python/fdmr_plugins/dsm2/driver.py:11`: DSM2's input system** (DSM2 8.5.1, `input_storage`, ref:dsm2), followed
 - `python/fdmr_plugins/dsm2/layout.py:11`: follows DSM2 8.5.1's code (ref:dsm2; paths under its dsm2/src):
 - `python/fdmr_plugins/dsm2/layout.py:65`: The format's version and DSM2's fixed limits, as HYDRO v8.5.1 writes them (ref:dsm2).
@@ -5636,7 +5637,8 @@ Checked: PDF read from eScholarship (item 0vm955tw), 29 Nov 2026: abstract, conc
 
 Used in:
 
-- `python/fdmr_plugins/tidal_network/__init__.py:110`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+- `docs/lab-notebook/snapshots/delta-flood-parts-20261230/python/fdmr_plugins/tidal_network/__init__.py:110`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
+- `python/fdmr_plugins/tidal_network/__init__.py:114`: wide (#41; Sridharan et al. 2018, appendix C, ref:sridharan2018dsm2):
 - `tools/validation/solver/README.md:105`: Why.** Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) found two things about DSM2's grid:
 - `tools/validation/solver/resolution_41.py:4`: Sridharan et al. (2018, appendix C, ref:sridharan2018dsm2) find DSM2's points
 
@@ -5725,7 +5727,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (2837)</a><h3>On this page</h3><ul><
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (2847)</a><h3>On this page</h3><ul><
 - `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md:5`: Executed four Wave-2 follow-up experiments (C88-C91) testing the specific numerical and physical hypotheses raised by C83-C86 across 5-climate California and Rotterdam suites. (1) C88 added 2nd-order
 
 ## sweet2018htf
@@ -6114,6 +6116,15 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
+- `docs/lab-notebook/snapshots/survey-visits-components-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `docs/lab-notebook/snapshots/survey-visits-hydraulic-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `docs/lab-notebook/snapshots/survey-visits-level-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `docs/lab-notebook/snapshots/survey-visits-matching-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `docs/lab-notebook/snapshots/survey-visits-opposed-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `docs/lab-notebook/snapshots/survey-visits-precision-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `docs/lab-notebook/snapshots/survey-visits-record-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `docs/lab-notebook/snapshots/survey-visits-reverse-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
+- `docs/lab-notebook/snapshots/survey-visits-source-20261229/python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
 - `docs/regions/columbia.md:59`: All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provisional, public domain. **No active site in the area reports salinity (00480) or a water-surface elevation on NAVD88 (6262
 - `python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
 - `regions/columbia/blocks/willamette.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=willamette]", source = "ref:usgs_waterdata" }
@@ -6847,7 +6858,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (2837)</a><h3>On this page</h
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:28`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (2847)</a><h3>On this page</h
 - `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md:5`: Executed five multi-climate post-v1.4.0 physics and attribution campaigns (C83-C87) across California, the Columbia River, Rotterdam, and Istanbul's Bosphorus. (1) C84 filled the missing cell in the 2
 - `ui/public/lab-notebook/index.html:28`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 

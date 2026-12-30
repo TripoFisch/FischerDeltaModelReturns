@@ -1,0 +1,120 @@
+{
+  "id": "delta-pump-steps-20261230",
+  "title": "Does a divided step change which pump rate a tracer should use?",
+  "question": "Does a divided step change which pump rate a tracer should use?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Both Delta readers need to tell the transport solver how they prepared the pump rate.",
+  "method": [
+    "Compare the two Delta input paths with direct parameters and uneven, consecutive hydraulic steps."
+  ],
+  "measured": [
+    "Check volume changes, pump transfer and tracer behavior under paired forcing."
+  ],
+  "limitations": [
+    "The unequal steps use prescribed subdivisions to check arithmetic. The small pond did not require adaptive subdivisions.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the new comparison."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep explicit pump weighting through both readers and the operation and refinement steps. Keep direct end values for other drivers."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered tests and decision rule",
+      "path": "tools/validation/delta_pump_clock_20261230/protocol.md"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_pump_clock_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_pump_clock_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_pump_clock_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_pump_clock_20261230/README.md"
+    },
+    {
+      "label": "after.json",
+      "path": "tools/validation/delta_pump_clock_20261230/after.json"
+    },
+    {
+      "label": "before.json",
+      "path": "tools/validation/delta_pump_clock_20261230/before.json"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_pump_clock_20261230/checks.py"
+    },
+    {
+      "label": "fixture.py",
+      "path": "tools/validation/delta_pump_clock_20261230/fixture.py"
+    },
+    {
+      "label": "replay.py",
+      "path": "tools/validation/delta_pump_clock_20261230/replay.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_pump_clock_20261230/results.txt"
+    },
+    {
+      "label": "python/fdmr_plugins/transport/state.py",
+      "path": "python/fdmr_plugins/transport/state.py"
+    },
+    {
+      "label": "python/fdmr_plugins/tidal_network/__init__.py",
+      "path": "python/fdmr_plugins/tidal_network/__init__.py"
+    },
+    {
+      "label": "python/fdmr_plugins/dsm2/driver.py",
+      "path": "python/fdmr_plugins/dsm2/driver.py"
+    },
+    {
+      "label": "python/fdmr_plugins/dsm2/network.py",
+      "path": "python/fdmr_plugins/dsm2/network.py"
+    },
+    {
+      "label": "python/fdmr_plugins/dsm2/operate.py",
+      "path": "python/fdmr_plugins/dsm2/operate.py"
+    },
+    {
+      "label": "python/tests/test_dsm2_driver.py",
+      "path": "python/tests/test_dsm2_driver.py"
+    },
+    {
+      "label": "python/tests/test_dsm2_network.py",
+      "path": "python/tests/test_dsm2_network.py"
+    },
+    {
+      "label": "python/tests/test_transport_adaptive_flow.py",
+      "path": "python/tests/test_transport_adaptive_flow.py"
+    }
+  ],
+  "physics": "A pump must remove the same volume in the water calculation and in the calculation for material carried by the water.",
+  "prediction": "No forecast skill is inferred.",
+  "decision": "Keep explicit pump weighting through both readers and the operation and refinement steps. Keep direct end values for other drivers.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "results": [
+    "Four new regression cases exposed the old behavior. The control using only the current flow already passed. The focused set then passed all 46 checks.",
+    "The accepted intervals use the right endpoint of the prepared pump parameter. A first divided step holds its first value. Unequal adjacent subdivisions are independent. Raw input samples stay unchanged."
+  ],
+  "reproduction": [
+    "Follow the methods to verify the saved numbers, run the paired pond and automated tests, or replay the verified histories."
+  ]
+}

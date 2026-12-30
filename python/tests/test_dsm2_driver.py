@@ -343,3 +343,28 @@ def test_our_transport_block_runs_on_the_drivers_own_water(study):
     assert abs(check["unaccounted"]) < 1e-4 * check["in"]
     _, _, _, check = qual_driver.run(water, src, g, 1, steps, sts, 300.0, every=1)
     assert abs(check["unaccounted"]) < 1e-7 * check["in"]
+
+
+@pytest.mark.parametrize("theta", [0.6, 0.75, 1.0])
+def test_varying_pump_matches_gated_storage_and_preserves_instantaneous_records(study, theta):
+    from fdmr_plugins.dsm2 import operate
+    from fdmr_plugins.transport import state
+
+    flows = study.parent / "flows.inp"
+    flows.write_text(flows.read_text().replace(
+        "pump pond -1 last constant 10", "pump pond -1 linear series.dss /A/PUMP/FLOW//15MIN/V1/"))
+    study.write_text(study.read_text().replace("theta 0.6", f"theta {theta}"))
+    reader = Reader()
+    reader.series["/A/PUMP/FLOW//15MIN/V1/"] = (
+        lambda t: 30.0 if (t - T0) // 900 % 2 else 0.0, "CFS", "INST-VAL", 900)
+    d = driver.drive(driver.read(study), T0, 24, reader)
+    _, _, elements, points = driver.run(d, points=True)
+    raw = d.run_op.qext.copy()
+    assert not points.flow_parts
+    water = state.from_solver(d.net_op, d.run_op, elements, points, operate.pool_sizes(d.net_op, d.specs),
+                              [-1, -1, 0], dtype=np.float64)
+    expected = theta * raw[1:, 2] + (1.0 - theta) * raw[:-1, 2]
+    np.testing.assert_allclose(water.qext[1:, 2], expected, atol=1e-12)
+    np.testing.assert_allclose(np.diff(water.pool_volume[:, 0]),
+                               300.0 * (water.opening_flow[1:].sum(axis=1) + expected), atol=1e-5)
+    np.testing.assert_array_equal(d.run_op.qext, raw)

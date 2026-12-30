@@ -92,3 +92,19 @@ def test_pool_only_has_no_channel_endpoints():
     assert w.flow.shape == (2,0,2)
     assert w.opening_flow[1,0] == pytest.approx(.1*6 + .25*7 + .35*11 + .3*6)
 
+
+
+def test_pool_uses_prepared_endpoints_across_consecutive_divided_steps():
+    net = SimpleNamespace(pools=[(None, ['inlet'])], flooded=[])
+    run = SimpleNamespace(t0=0, steps=3, dt=4., theta=.6, initial=(None, None, [[0., 6.]]),
+                          qext=np.array([[0., 2.], [10., 7.], [14., 12.], [30., 22.]]), pool_qext_theta=.6)
+    points = SimpleNamespace(q=[np.array([[10., 4.]]*4)], volume=np.array([[100.]]*4),
+                             flow_parts={1: PARTS, 2: PARTS, 3: PARTS}, blocks=[])
+    e = np.array([[0., 6., 120.]]*3)
+    raw = run.qext.copy()
+    w = state.from_solver(net, run, e, points, qext_pool=[-1, 0], dtype=np.float64)
+    # The actual pump parameters are 5, 10 and 18. The first one is held.
+    # Later steps interpolate to the ends of subintervals lasting 1, 1 and 2 seconds.
+    expected = [2., 5., (6.25 + 7.5 + 2*10)/4, (12 + 14 + 2*18)/4]
+    np.testing.assert_allclose(w.qext[:, 1], expected)
+    np.testing.assert_array_equal(run.qext, raw)

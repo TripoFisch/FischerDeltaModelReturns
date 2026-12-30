@@ -3814,6 +3814,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_flood_tracer_20261230/adaptive.md`](../tools/validation/delta_flood_tracer_20261230/adaptive.md)
 - [`tools/validation/delta_flood_tracer_20261230/protocol.md`](../tools/validation/delta_flood_tracer_20261230/protocol.md)
 
+## Validation archive / delta_flood_visits_20261230
+
+- [`tools/validation/delta_flood_visits_20261230/README.md`](../tools/validation/delta_flood_visits_20261230/README.md)
+- [`tools/validation/delta_flood_visits_20261230/visits.md`](../tools/validation/delta_flood_visits_20261230/visits.md)
+
 ## Validation archive / delta_franks_arms_20261230
 
 - [`tools/validation/delta_franks_arms_20261230/README.md`](../tools/validation/delta_franks_arms_20261230/README.md)
@@ -3838,6 +3843,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_franks_momentum_20261230/README.md`](../tools/validation/delta_franks_momentum_20261230/README.md)
 - [`tools/validation/delta_franks_momentum_20261230/plan.md`](../tools/validation/delta_franks_momentum_20261230/plan.md)
+
+## Validation archive / delta_franks_ports_20261230
+
+- [`tools/validation/delta_franks_ports_20261230/README.md`](../tools/validation/delta_franks_ports_20261230/README.md)
+- [`tools/validation/delta_franks_ports_20261230/aperture-plan.md`](../tools/validation/delta_franks_ports_20261230/aperture-plan.md)
+- [`tools/validation/delta_franks_ports_20261230/aperture.md`](../tools/validation/delta_franks_ports_20261230/aperture.md)
+- [`tools/validation/delta_franks_ports_20261230/plan.md`](../tools/validation/delta_franks_ports_20261230/plan.md)
 
 ## Validation archive / delta_franks_routes_20261230
 
@@ -3887,6 +3899,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_heat_mud_20261230/plan.md`](../tools/validation/delta_heat_mud_20261230/plan.md)
 - [`tools/validation/delta_heat_mud_20261230/start.md`](../tools/validation/delta_heat_mud_20261230/start.md)
+
+## Validation archive / delta_heat_origins_20261230
+
+- [`tools/validation/delta_heat_origins_20261230/README.md`](../tools/validation/delta_heat_origins_20261230/README.md)
+- [`tools/validation/delta_heat_origins_20261230/clock.md`](../tools/validation/delta_heat_origins_20261230/clock.md)
+- [`tools/validation/delta_heat_origins_20261230/diagnosis.md`](../tools/validation/delta_heat_origins_20261230/diagnosis.md)
+- [`tools/validation/delta_heat_origins_20261230/registration.md`](../tools/validation/delta_heat_origins_20261230/registration.md)
+- [`tools/validation/delta_heat_origins_20261230/shares.md`](../tools/validation/delta_heat_origins_20261230/shares.md)
+- [`tools/validation/delta_heat_origins_20261230/sign.md`](../tools/validation/delta_heat_origins_20261230/sign.md)
+- [`tools/validation/delta_heat_origins_20261230/windows.md`](../tools/validation/delta_heat_origins_20261230/windows.md)
 
 ## Validation archive / delta_heat_pulses_20261230
 
@@ -3986,6 +4008,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_mud_clock_20261230/README.md`](../tools/validation/delta_mud_clock_20261230/README.md)
 - [`tools/validation/delta_mud_clock_20261230/plan.md`](../tools/validation/delta_mud_clock_20261230/plan.md)
+
+## Validation archive / delta_pump_clock_20261230
+
+- [`tools/validation/delta_pump_clock_20261230/README.md`](../tools/validation/delta_pump_clock_20261230/README.md)
+- [`tools/validation/delta_pump_clock_20261230/protocol.md`](../tools/validation/delta_pump_clock_20261230/protocol.md)
 
 ## Validation archive / delta_quality_paths_20261230
 

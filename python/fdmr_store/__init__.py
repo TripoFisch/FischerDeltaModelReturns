@@ -10,11 +10,13 @@ The store depends on nothing else in the project; data adapters depend only on i
 from __future__ import annotations
 
 import functools
+import math
 import sqlite3
 import threading
 import time
+from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import astuple, dataclass
 from pathlib import Path
 
 SCHEMA = """
@@ -45,6 +47,26 @@ CREATE TABLE IF NOT EXISTS channel_measurements (
     fetched_at INTEGER NOT NULL,
     PRIMARY KEY (source, site, t)
 );
+-- Signed field sections, including successive dated corrections of one feature.
+-- Never infer a section key from the station clock or field visit alone.
+CREATE TABLE IF NOT EXISTS channel_components (
+    source TEXT NOT NULL, site TEXT NOT NULL,
+    feature_id TEXT NOT NULL, modified_utc TEXT NOT NULL,
+    t INTEGER NOT NULL, observed_utc TEXT NOT NULL,
+    field_visit_id TEXT, measurement_number TEXT, channel_name TEXT,
+    offset_m REAL, direction TEXT, method TEXT, instrument TEXT,
+    flow REAL, area REAL, width REAL, velocity REAL,
+    fetched_at INTEGER NOT NULL,
+    PRIMARY KEY (source, site, feature_id, modified_utc)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS channel_component_times ON channel_components(source, site, t);
+-- Before the first component refresh, save any row created by an older store.
+-- If a second arm arrives later, recover the original calibration unchanged.
+CREATE TABLE IF NOT EXISTS channel_originals (
+    source TEXT NOT NULL, site TEXT NOT NULL, t INTEGER NOT NULL,
+    flow REAL NOT NULL, area REAL, width REAL, velocity REAL, fetched_at INTEGER NOT NULL,
+    PRIMARY KEY (source, site, t)
+) WITHOUT ROWID;
 """
 
 
@@ -62,6 +84,46 @@ class ChannelMeasurement:
     area: float | None
     width: float | None
     velocity: float | None
+
+
+@dataclass(frozen=True)
+class ChannelComponent:
+    """One provider feature in SI, with its field link and section location.
+
+    Times retain fractional seconds in fixed-width UTC ISO format. An empty
+    modification clock denotes an undated version, never a guessed revision.
+    A missing signed discharge is not zero.
+    """
+
+    feature_id: str
+    modified_utc: str
+    t: int
+    observed_utc: str
+    field_visit_id: str | None
+    measurement_number: str | None
+    channel_name: str | None
+    offset_m: float | None
+    direction: str | None
+    method: str | None
+    instrument: str | None
+    flow: float | None
+    area: float | None
+    width: float | None
+    velocity: float | None
+
+    @property
+    def identity(self) -> tuple:
+        return self.t, self.observed_utc, self.field_visit_id, self.measurement_number
+
+
+def _active_sections(revisions: dict[str, dict[str, ChannelComponent]], touched: set[int]):
+    """Latest revision per feature at each station clock in this refresh."""
+    groups = defaultdict(list)
+    for versions in revisions.values():
+        current = versions[max(versions)]
+        if current.t in touched:
+            groups[current.t].append(current)
+    return groups
 
 
 def _locked(method):
@@ -214,19 +276,36 @@ class Store:
 
     @_locked
     def put_channel_measurements(self, source: str, site: str, ms: Iterable[ChannelMeasurement]) -> int:
+        """Explicit calibration imports keyed by time. For field sections use put_channel_components."""
         now = int(time.time())
         rows = [(source, site, m.t, m.flow, m.area, m.width, m.velocity, now) for m in ms]
         with self._db:
+            # A direct import is an explicit calibration record. Preserve it
+            # if the component reader subsequently encounters another arm.
             self._db.executemany(
-                "INSERT INTO channel_measurements VALUES (?,?,?,?,?,?,?,?) "
-                "ON CONFLICT (source, site, t) DO UPDATE SET flow=excluded.flow, area=excluded.area, "
-                "width=excluded.width, velocity=excluded.velocity, fetched_at=excluded.fetched_at",
-                rows,
+                "INSERT OR REPLACE INTO channel_originals SELECT ?,?,?,?,?,?,?,? "
+                "WHERE EXISTS (SELECT 1 FROM channel_components WHERE source=? AND site=? AND t=?)",
+                (row + row[:3] for row in rows),
             )
+            self._write_measurements(rows)
         return len(rows)
+
+    def _write_measurements(self, rows):
+        self._db.executemany(
+            "INSERT INTO channel_measurements (source, site, t, flow, area, width, velocity, fetched_at) "
+            "VALUES (?,?,?,?,?,?,?,?) "
+            "ON CONFLICT (source, site, t) DO UPDATE SET flow=excluded.flow, area=excluded.area, "
+            "width=excluded.width, velocity=excluded.velocity, fetched_at=excluded.fetched_at",
+            rows,
+        )
 
     @_locked
     def channel_measurements(self, source: str, site: str) -> list[ChannelMeasurement]:
+        """Calibration rows. Use channel_components to inspect actual sections.
+
+        Existing rows may predate component storage. Their origin cannot be
+        inferred from a station clock. See ambiguous_channel_times after refresh.
+        """
         return [
             ChannelMeasurement(*r)
             for r in self._db.execute(
@@ -235,3 +314,102 @@ class Store:
                 (source, site),
             )
         ]
+
+    @_locked
+    def channel_components(self, source: str, site: str, *, history: bool = False) -> list[ChannelComponent]:
+        """Return distinct signed sections in clock and feature order.
+
+        Request history to include superseded revisions for audit only.
+        """
+        rows = self._db.execute(
+            "SELECT feature_id, modified_utc, t, observed_utc, field_visit_id, measurement_number, "
+            "channel_name, offset_m, direction, method, instrument, flow, area, width, velocity "
+            "FROM channel_components WHERE source=? AND site=? ORDER BY t, feature_id, modified_utc",
+            (source, site),
+        )
+        records = [ChannelComponent(*row) for row in rows]
+        if history:
+            return records
+        return list({r.feature_id: r for r in records}.values())
+
+    @_locked
+    def ambiguous_channel_times(self, source: str, site: str) -> list[int]:
+        """Clocks with multiple sections. Any calibration row here is legacy."""
+        return [
+            t for (t,) in self._db.execute(
+                "SELECT t FROM channel_components WHERE source=? AND site=? "
+                "GROUP BY t HAVING COUNT(DISTINCT feature_id)>1 ORDER BY t",
+                (source, site),
+            )
+        ]
+
+    @_locked
+    def put_channel_components(self, source: str, site: str, sections: Iterable[ChannelComponent]) -> int:
+        """Atomically ingest a complete fetch. Count distinct features, not revisions.
+
+        A visit can contain several measurements. A simultaneous survey can
+        contain several sections. Only an unambiguous measured section can
+        refresh the calibration table. Preserve the previous baseline otherwise.
+        """
+        batch = list(sections)
+        if not batch:
+            return 0
+        now = int(time.time())
+        with self._db:
+            # Acquire SQLite's writer lock before reading the previous snapshot.
+            self._db.execute("BEGIN IMMEDIATE")
+            touched = {r.t for r in batch}
+            revisions = defaultdict(dict)
+            for r in self.channel_components(source, site, history=True):
+                revisions[r.feature_id][r.modified_utc] = r
+            previous = _active_sections(revisions, touched)
+            pending = []
+            for r in batch:
+                if not r.feature_id or any(
+                    v is not None and not math.isfinite(v) for v in (r.flow, r.area, r.width, r.velocity, r.offset_m)
+                ):
+                    raise ValueError("invalid channel component")
+                versions = revisions[r.feature_id]
+                if versions:
+                    if next(iter(versions.values())).identity != r.identity:
+                        raise ValueError("channel feature changed field identity")
+                    if r.modified_utc in versions:
+                        if versions[r.modified_utc] != r:
+                            raise ValueError("conflicting channel revision")
+                        continue
+                    if not r.modified_utc or "" in versions:
+                        raise ValueError("unknown channel revision order")
+                versions[r.modified_utc] = r
+                pending.append((source, site, *astuple(r), now))
+
+            self._db.executemany(
+                "INSERT OR IGNORE INTO channel_originals "
+                "SELECT source, site, t, flow, area, width, velocity, fetched_at FROM channel_measurements AS m "
+                "WHERE source=? AND site=? AND t=? AND NOT EXISTS "
+                "(SELECT 1 FROM channel_components c WHERE c.source=m.source AND c.site=m.site AND c.t=m.t)",
+                ((source, site, t) for t in touched),
+            )
+            self._db.executemany("INSERT INTO channel_components VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", pending)
+            projected = []
+            for t, group in _active_sections(revisions, touched).items():
+                r = group[0]
+                if len(group) == 1 and r.flow is not None:
+                    projected.append((source, site, t, r.flow, r.area, r.width, r.velocity, now))
+                elif len(previous[t]) == 1 and previous[t][0].flow is not None:
+                    # Only undo a previously generated singleton. Never delete
+                    # and reinsert an untouched legacy record on a mixed fetch.
+                    key = (source, site, t)
+                    original = self._db.execute(
+                        "SELECT * FROM channel_originals WHERE source=? AND site=? AND t=?", key,
+                    ).fetchone()
+                    if original:
+                        projected.append(original)
+                    else:
+                        old = previous[t][0]
+                        self._db.execute(
+                            "DELETE FROM channel_measurements WHERE source=? AND site=? AND t=? "
+                            "AND flow IS ? AND area IS ? AND width IS ? AND velocity IS ?",
+                            (*key, old.flow, old.area, old.width, old.velocity),
+                        )
+            self._write_measurements(projected)
+        return len({r.feature_id for r in batch})

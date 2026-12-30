@@ -4244,7 +4244,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/transport/land.py:227](../python/fdmr_plugins/transport/land.py#L227) | `YEAR_S` | `365.25 * 86_400.0` |  |
 | [python/fdmr_plugins/transport/reach.py:38](../python/fdmr_plugins/transport/reach.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/transport/salt_restart.py:15](../python/fdmr_plugins/transport/salt_restart.py#L15) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_plugins/transport/state.py:72](../python/fdmr_plugins/transport/state.py#L72) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
+| [python/fdmr_plugins/transport/state.py:74](../python/fdmr_plugins/transport/state.py#L74) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
 | [python/fdmr_adapters/cdec.py:34](../python/fdmr_adapters/cdec.py#L34) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
 | [python/fdmr_adapters/cdec.py:50](../python/fdmr_adapters/cdec.py#L50) | `MISSING` | `(-9999, -9998, -9997)` | CDEC's markers for a reading that is missing or not reported (seen live: -9999, and -9997 at the Tuolumne below La Grange, 26 Nov 2026). Flow sensors allow negative values (tidal channels run both ways), so the range check alone does not catch them. |
 | [python/fdmr_adapters/cdec_reports.py:38](../python/fdmr_adapters/cdec_reports.py#L38) | `INCH` | `25.4` | mm |

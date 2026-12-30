@@ -13,10 +13,11 @@ from __future__ import annotations
 
 import os
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlencode
 
-from fdmr_store import ChannelMeasurement, Store, Value
+from fdmr_store import ChannelComponent, Store, Value
 
 from .http import HttpJsonClient, JsonClient
 from .units import CFS, FT, PST, iso_utc
@@ -69,6 +70,43 @@ def _num(props: dict, key: str, units: dict[str, float]) -> float | None:
     return float(raw) * units[unit]
 
 
+def _section_time(value: str) -> str:
+    """Normalize provider clocks for subsecond comparison across UTC offsets."""
+    dt = datetime.fromisoformat(value.strip())
+    if dt.tzinfo is None:
+        raise ValueError("channel timestamp requires a UTC offset")
+    return dt.astimezone(UTC).isoformat(timespec="microseconds")
+
+
+def _section(feature: dict, site: str) -> ChannelComponent:
+    p = feature["properties"]
+    uid = feature.get("id") or p.get("id")
+    if not uid or (p.get("id") is not None and p["id"] != uid):
+        raise ValueError("missing or conflicting channel feature ID")
+    if p.get("monitoring_location_id", f"USGS-{site}") != f"USGS-{site}":
+        raise ValueError("unexpected channel measurement site")
+    modified = p.get("last_modified")
+    number = p.get("measurement_number")
+    visit = p.get("field_visit_id")
+    return ChannelComponent(
+        feature_id=str(uid),
+        modified_utc=_section_time(modified) if modified else "",
+        t=iso_utc(p["time"]),
+        observed_utc=_section_time(p["time"]),
+        field_visit_id=str(visit) if visit is not None else None,
+        measurement_number=str(number) if number is not None else None,
+        channel_name=p.get("channel_name"),
+        offset_m=_num(p, "channel_location_distance", LENGTH),
+        direction=p.get("channel_location_direction"),
+        method=p.get("measurement_type"),
+        instrument=p.get("channel_measurement_type"),
+        flow=_num(p, "channel_flow", FLOW),
+        area=_num(p, "channel_area", AREA),
+        width=_num(p, "channel_width", LENGTH),
+        velocity=_num(p, "channel_velocity", SPEED),
+    )
+
+
 class UsgsAdapter:
     def __init__(self, store: Store, client: JsonClient | None = None, page_size: int = 10000) -> None:
         self.store = store
@@ -117,9 +155,13 @@ class UsgsAdapter:
             p = f["properties"]
             end = p.get("end_utc") or p.get("end")
             # "00011" is the instantaneous statistic: continuous values, not daily means.
-            if p.get("statistic_id") == "00011" and p.get("parameter_code") in codes and end:
-                if iso_utc(end) >= cutoff:
-                    found.add(codes[p["parameter_code"]])
+            if (
+                p.get("statistic_id") == "00011"
+                and p.get("parameter_code") in codes
+                and end
+                and iso_utc(end) >= cutoff
+            ):
+                found.add(codes[p["parameter_code"]])
         return found
 
     def sensors(self, site: str, parameter: str) -> dict[str, str]:
@@ -207,20 +249,12 @@ class UsgsAdapter:
         return self.store.put_values(SOURCE, site, parameter, si_unit, values)
 
     def fetch_channel_measurements(self, site: str) -> int:
-        """Fetch every channel measurement for one gauge into the store. Returns the number stored."""
-        ms = []
-        for f in self._features("channel-measurements", {"monitoring_location_id": f"USGS-{site}"}):
-            p = f["properties"]
-            flow = _num(p, "channel_flow", FLOW)
-            if flow is None:
-                continue
-            ms.append(
-                ChannelMeasurement(
-                    t=iso_utc(p["time"]),
-                    flow=flow,
-                    area=_num(p, "channel_area", AREA),
-                    width=_num(p, "channel_width", LENGTH),
-                    velocity=_num(p, "channel_velocity", SPEED),
-                )
-            )
-        return self.store.put_channel_measurements(SOURCE, site, ms)
+        """Retain individual sections and return the number of distinct features.
+
+        Exhaust all pages before writing. A later page can contain an overflow
+        section observed at exactly the same time as the main channel.
+        """
+        features = self._features("channel-measurements", {"monitoring_location_id": f"USGS-{site}"})
+        # Network paging must complete outside the store lock.
+        sections = [_section(feature, site) for feature in features]
+        return self.store.put_channel_components(SOURCE, site, sections)

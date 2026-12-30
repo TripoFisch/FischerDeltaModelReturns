@@ -248,6 +248,7 @@ def read(tidefile: Path, first: int, steps: int) -> tuple[Network, Run]:
     run = Run(
         t_first, dt, steps, theta, stage, inflow, params,
         (nz.tolist(), chan_init, el_init), q_end, z_end, truth_pool, q_now, [_s(r["name"]).lower() for r in qext_geo],
+        pool_qext_theta=theta,
     )
     return net, run
 

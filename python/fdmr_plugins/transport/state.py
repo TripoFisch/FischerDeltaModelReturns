@@ -15,8 +15,10 @@ duration when the stepped solver supplies them:
   solver's own count of it;
 - a flow from outside at a node is weighted the same way (the node passes it
   straight into the channels' weighted end flows), and one straight into a
-  pool is as the pool took it, the step's end value: as
-  `fdmr_plugins.dsm2.tidefile.from_solver` writes them for QUAL.
+  pool uses the hydraulic parameter at the end of each accepted interval.
+  When the driver supplies instantaneous pump samples, first prepare the
+  same weighted parameters it sent to the pool. The raw records stay intact
+  for `fdmr_plugins.dsm2.tidefile.from_solver`.
 
 The solver balances each node at each record, so the step means balance too,
 from the first step's end: its start is the region's own (DWR's CHANNEL_IC,
@@ -126,7 +128,15 @@ def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = 
     where = np.full(qx.shape[1], -1, dtype=int) if qext_pool is None else np.asarray(qext_pool, dtype=int)
     qext = _blended(qx, theta, dtype)
     at_pool = where >= 0
-    qext[:, at_pool] = np.asarray(qx, dtype=float)[:, at_pool]  # into a pool: as the pool took it
+    # The two Delta readers retain instantaneous records for the tidefile,
+    # but pass weighted direct inflows to the hydraulic pool. Other drivers
+    # may supply those parameters directly. Keep the prepared endpoints
+    # separate: a divided step must not change the next step's starting rate.
+    pool_rates = np.asarray(qx[:, at_pool], dtype=float)
+    pump_weight = getattr(run, "pool_qext_theta", None)
+    if pump_weight is not None and pool_rates.size:
+        pool_rates = _blended(pool_rates, pump_weight, np.float64)
+    qext[:, at_pool] = pool_rates
     # Without subdivision the original vectorized blend stays bit-for-bit
     # unchanged. The time integral of an adaptive step needs its inner states.
     parts = {}
@@ -139,8 +149,10 @@ def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = 
         parts[i] = left, el
         # Forcings vary linearly between records. The solver holds the first
         # forcing through its first step. A pool uses the right-end value.
-        old = np.asarray(qx[max(1, i-1)], dtype=float)
-        qext[i] = old + np.where(at_pool, pool_weight, node_weight) * (qx[i] - old)
+        prior = max(1, i - 1)
+        old = np.asarray(qx[prior], dtype=float)
+        qext[i] = old + node_weight * (qx[i] - old)
+        qext[i, at_pool] = pool_rates[prior] + pool_weight * (pool_rates[i] - pool_rates[prior])
     pool_volume = np.empty((n, len(net.pools)), dtype=dtype)
     cols = _opening_columns(net)
     opening_flow = np.zeros((n, sum(len(c) for c in cols)), dtype=dtype)

@@ -75,6 +75,10 @@ class Run:
     # pools' flows above are made from (#138).
     qext: np.ndarray | None = None
     qext_names: list[str] = field(default_factory=list)  # external flow identity in each qext column
+    # None means the direct pool columns already contain hydraulic parameters.
+    # Otherwise the driver prepared them from instantaneous records with this
+    # weight, which can differ from the channel scheme after grid refinement.
+    pool_qext_theta: float | None = None
 
 
 def _section_at(sec: tuple, levels: list) -> tuple:
@@ -161,7 +165,7 @@ def refine(net: Network, run: Run, max_dx: float | None = None, substeps: int = 
         [(e, j, finer(s)) for e, j, s in run.params],
         (run.initial[0], inits, run.initial[2]), run.truth_flow, run.truth_stage, run.truth_pool,
         run.qext,  # on the run's own records: written back only from runs on them
-        run.qext_names,
+        run.qext_names, pool_qext_theta=run.pool_qext_theta,
     )
     return net2, run2
 

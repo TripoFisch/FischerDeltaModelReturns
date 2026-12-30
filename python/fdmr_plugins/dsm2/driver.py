@@ -509,7 +509,7 @@ def drive(inputs: Inputs, start: int, steps: int, tool) -> Driven:
     net = Network(len(node_ids), channels, [tuple(p) for p in pools], links, node_ids, [c[0] for c in chans], res_names,
                   gate_names, pool_columns=columns, midpoints=midpoints)
     run = Run(int(start), float(dt), steps, theta, stage, inflow, params, (nz.tolist(), chan_init, el_init),
-              qext=qext, qext_names=names)
+              qext=qext, qext_names=names, pool_qext_theta=theta)
     ops = operate.Inputs(int(start), dt, steps + 1, {n: inst[n] for n in controlled},
                          {n: given_cfs[n] for n in controlled}, at, {}, chan_index, [float(c[1]) for c in chans],
                          {n: names.index(n) for n in controlled})

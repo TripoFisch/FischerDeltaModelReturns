@@ -1,0 +1,88 @@
+{
+  "id": "delta-pump-return-20261230",
+  "title": "How far does the Clifton Court correction carry through the Delta?",
+  "question": "How far does the Clifton Court correction carry through the Delta?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The correction mattered at Clifton Court. No change reached the other sampled locations on these three starts.",
+  "method": [
+    "Use unchanged development water for paired tracer trials with and without the existing pump time weights."
+  ],
+  "measured": [
+    "Check volume changes, pump transfer and tracer behavior under paired forcing."
+  ],
+  "limitations": [
+    "Quarter-hour samples can miss brief changes. These are artificial tracers in existing water histories. The last record spans four hours less than the first two.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the new comparison."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the local balance test. Continue looking elsewhere for the missing salt signal."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered tests and decision rule",
+      "path": "tools/validation/delta_pump_clock_20261230/protocol.md"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_pump_clock_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_pump_clock_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_pump_clock_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_pump_clock_20261230/README.md"
+    },
+    {
+      "label": "after.json",
+      "path": "tools/validation/delta_pump_clock_20261230/after.json"
+    },
+    {
+      "label": "before.json",
+      "path": "tools/validation/delta_pump_clock_20261230/before.json"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_pump_clock_20261230/checks.py"
+    },
+    {
+      "label": "fixture.py",
+      "path": "tools/validation/delta_pump_clock_20261230/fixture.py"
+    },
+    {
+      "label": "replay.py",
+      "path": "tools/validation/delta_pump_clock_20261230/replay.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_pump_clock_20261230/results.txt"
+    }
+  ],
+  "physics": "A pump must remove the same volume in the water calculation and in the calculation for material carried by the water.",
+  "prediction": "No forecast skill is inferred.",
+  "decision": "Keep the local balance test. Continue looking elsewhere for the missing salt signal.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "For October 18, November 2 and November 19 the original RMS departures from one were 0.00008174, 0.00005589 and 0.00000038. The corrected errors were all below 0.000000031.",
+    "The largest change in the initial water tag was 0.000118 or less. No change appeared at the 562 other sample locations in either trial. Relative mass residuals stayed below one part per billion."
+  ],
+  "reproduction": [
+    "Follow the methods to verify the saved numbers, run the paired pond and automated tests, or replay the verified histories."
+  ]
+}

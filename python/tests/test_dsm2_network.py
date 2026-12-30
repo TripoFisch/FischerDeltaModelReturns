@@ -129,3 +129,19 @@ def test_the_solver_takes_middles_for_every_channel_or_none():
     assert narrow[0][-1] == pytest.approx(1000.0 * (0.25 * 300.0 * 2 + 0.5 * 60.0))
     with pytest.raises(ValueError, match="middle section"):
         fdmr_py.saint_venant_run(*args, midpoints=[_channel([10.0, 10.0])])
+
+
+def test_replayed_pump_carries_the_hydraulic_weights_through_refinement(tmp_path):
+    from types import SimpleNamespace
+
+    from fdmr_plugins.transport import state
+
+    tidefile(tmp_path / "hydro.h5", theta=0.7)
+    net, run = network.read(tmp_path / "hydro.h5", 1, 3)
+    # Changing the channel scheme does not change already supplied pool forcing.
+    net, run = refine(net, run, max_dx=1e5, substeps=1, theta=0.9)
+    expected = next(s for e, k, s in run.params if e == 0 and k == net.pools[0][2])
+    points = SimpleNamespace(q=[np.ones((4, 2))], volume=np.ones((4, 1)))
+    water = state.from_solver(net, run, np.ones((3, 3)), points, qext_pool=[-1, 0], dtype=np.float64)
+    np.testing.assert_allclose(water.qext[1:, 1], expected)
+    np.testing.assert_allclose(water.qext[1:, 0], 0.9 * run.qext[1:, 0] + 0.1 * run.qext[:-1, 0])
