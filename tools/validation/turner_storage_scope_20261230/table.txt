@@ -1,0 +1,94 @@
+Station, quantity, n, RMSE by mode, last value RMSE for flows
+Modes identity distributed_all distributed_all_memory distributed_direct distributed_direct_memory distributed_adjacent distributed_adjacent_memory dynamic_all dynamic_all_memory dynamic_direct dynamic_direct_memory dynamic_adjacent dynamic_adjacent_memory
+TRN flow 9293 43.328019 43.306729 42.399445 43.386467 42.480883 43.386465 42.480881 43.293868 42.382708 43.293488 42.387237 43.293488 42.387237 55.750095
+TRN stage 9385 0.097626 0.098152 0.100066 0.097858 0.099756 0.097858 0.099756 0.097637 0.099539 0.097638 0.099532 0.097638 0.099532
+HOL flow 9378 95.074355 95.213471 93.807457 95.319437 93.910671 95.319438 93.910671 94.968109 93.541178 94.967695 93.548175 94.967694 93.548174 587.739799
+HOL stage 9382 0.073218 0.073258 0.071902 0.073332 0.071965 0.073332 0.071965 0.073146 0.071759 0.073145 0.071769 0.073145 0.071769
+OH4 flow 9046 59.805962 59.811595 59.174866 59.864617 59.22186 59.864616 59.22186 59.777215 59.130214 59.777152 59.131576 59.777152 59.131576 194.297454
+OH4 stage 9046 0.096853 0.096726 0.094892 0.096898 0.095059 0.096898 0.095059 0.096783 0.094923 0.096782 0.094932 0.096782 0.094932
+RRI flow 0 - - - - - - - - - - - - - -
+RRI stage 9281 0.082659 0.082661 0.080097 0.082798 0.080221 0.082798 0.080221 0.082477 0.079879 0.082477 0.079887 0.082477 0.079887
+PPT flow 0 - - - - - - - - - - - - - -
+PPT stage 0 - - - - - - - - - - - - -
+MDM flow 9355 137.576907 137.298403 136.127567 137.433325 136.259266 137.433324 136.259266 137.573063 136.402229 137.573085 136.401771 137.573085 136.401771 403.209535
+MDM stage 9355 0.079183 0.07918 0.077609 0.079279 0.077697 0.079279 0.077697 0.0791 0.077494 0.0791 0.077504 0.0791 0.077504
+OBI flow 9346 63.319564 63.292667 62.580821 63.419444 62.703418 63.419443 62.703417 63.26849 62.540839 63.268197 62.545953 63.268196 62.545952 392.034614
+OBI stage 9346 0.084958 0.084924 0.083196 0.085056 0.083321 0.085056 0.083321 0.084878 0.08312 0.084877 0.083131 0.084877 0.083131
+identity MAE RMSE abs lag wrong wins worst ratio 32.546211 43.328019 85.810749 1885 0 1.0
+Early and late Turner RMSE 39.461646 46.014276
+rising 145 278 1.85948 strong opposition 127 248
+falling_or_steady 8 237 1.17212 strong opposition 2 226
+Pass False
+Max residuals 0 0 0 0
+distributed_all MAE RMSE abs lag wrong wins worst ratio 32.515897 43.306729 85.377961 1873 5 1.005382
+Early and late Turner RMSE 39.463195 45.978197
+rising 145 278 1.86027 strong opposition 127 248
+falling_or_steady 8 237 1.17683 strong opposition 2 226
+Pass False
+Max residuals 9.206e-13 4.441e-16 0 1.309
+distributed_all_memory MAE RMSE abs lag wrong wins worst ratio 31.856911 42.399445 83.425701 1847 7 1.024987
+Early and late Turner RMSE 38.66926 44.993807
+rising 145 278 1.82892 strong opposition 125 246
+falling_or_steady 7 237 1.18281 strong opposition 2 229
+Pass False
+Max residuals 1.285e-12 8.882e-16 3.425e-15 1.308
+distributed_direct MAE RMSE abs lag wrong wins worst ratio 32.57725 43.386467 85.725068 1879 0 1.002578
+Early and late Turner RMSE 39.518153 46.074242
+rising 145 278 1.86156 strong opposition 127 248
+falling_or_steady 8 237 1.1737 strong opposition 2 226
+Pass False
+Max residuals 1.634e-13 2.082e-17 0 0.05084
+distributed_direct_memory MAE RMSE abs lag wrong wins worst ratio 31.919004 42.480883 83.779341 1850 7 1.021818
+Early and late Turner RMSE 38.726148 45.091427
+rising 145 278 1.83031 strong opposition 125 246
+falling_or_steady 7 237 1.17969 strong opposition 2 229
+Pass False
+Max residuals 1.279e-13 4.049e-16 3.132e-15 0.05459
+distributed_adjacent MAE RMSE abs lag wrong wins worst ratio 32.577249 43.386465 85.725066 1879 0 1.002578
+Early and late Turner RMSE 39.518152 46.07424
+rising 145 278 1.86156 strong opposition 127 248
+falling_or_steady 8 237 1.1737 strong opposition 2 226
+Pass False
+Max residuals 1.563e-13 2.776e-17 0 0.05084
+distributed_adjacent_memory MAE RMSE abs lag wrong wins worst ratio 31.919004 42.480881 83.779339 1850 7 1.021818
+Early and late Turner RMSE 38.726147 45.091425
+rising 145 278 1.83031 strong opposition 125 246
+falling_or_steady 7 237 1.17969 strong opposition 2 229
+Pass False
+Max residuals 1.581e-13 3.989e-16 4.239e-15 0.05459
+dynamic_all MAE RMSE abs lag wrong wins worst ratio 32.527424 43.293868 85.782531 1881 7 1.000111
+Early and late Turner RMSE 39.427819 45.97976
+rising 145 278 1.85813 strong opposition 127 248
+falling_or_steady 8 237 1.17178 strong opposition 2 226
+Pass False
+Max residuals 3.197e-14 2.776e-17 3.515e-15 0.2437
+dynamic_all_memory MAE RMSE abs lag wrong wins worst ratio 31.86245 42.382708 83.823625 1851 7 1.019589
+Early and late Turner RMSE 38.630109 44.99143
+rising 145 278 1.82676 strong opposition 125 246
+falling_or_steady 7 237 1.17778 strong opposition 2 229
+Pass False
+Max residuals 1.044e-13 4.163e-16 6.486e-15 0.2466
+dynamic_direct MAE RMSE abs lag wrong wins worst ratio 32.527125 43.293488 85.78167 1881 7 1.000116
+Early and late Turner RMSE 39.427328 45.97945
+rising 145 278 1.85811 strong opposition 127 248
+falling_or_steady 8 237 1.17177 strong opposition 2 226
+Pass False
+Max residuals 4.263e-14 3.903e-18 4.434e-15 0.0159
+dynamic_direct_memory MAE RMSE abs lag wrong wins worst ratio 31.866825 42.387237 83.833718 1851 7 1.019526
+Early and late Turner RMSE 38.63471 44.995935
+rising 145 278 1.8269 strong opposition 125 246
+falling_or_steady 7 237 1.17779 strong opposition 2 229
+Pass False
+Max residuals 1.145e-13 4.022e-16 8.909e-15 0.02107
+dynamic_adjacent MAE RMSE abs lag wrong wins worst ratio 32.527125 43.293488 85.781668 1881 7 1.000116
+Early and late Turner RMSE 39.427327 45.97945
+rising 145 278 1.85811 strong opposition 127 248
+falling_or_steady 8 237 1.17177 strong opposition 2 226
+Pass False
+Max residuals 3.242e-14 4.337e-18 5.274e-15 0.0159
+dynamic_adjacent_memory MAE RMSE abs lag wrong wins worst ratio 31.866825 42.387237 83.833716 1851 7 1.019526
+Early and late Turner RMSE 38.634709 44.995935
+rising 145 278 1.8269 strong opposition 125 246
+falling_or_steady 7 237 1.17779 strong opposition 2 229
+Pass False
+Max residuals 1.155e-13 4.061e-16 5.263e-15 0.02107

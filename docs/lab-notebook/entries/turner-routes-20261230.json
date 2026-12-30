@@ -1,0 +1,99 @@
+{
+  "id": "turner-routes-20261230",
+  "title": "Can the channel layout explain the part of the flow error that shear misses?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "summary": "Both changes in how channels fill left the current going the wrong way on 145 of 278 rising readings at Turner. The largest pressure responses occurred away from the gauges.",
+  "question": "Does resolving the position of water held along each reach or the motion of that stored water improve reversal timing across the Delta?",
+  "method": [
+    "Use precisely the seven development windows, unchanged discharge and stage clocks, five-minute baseline water, source identities, quarter-hour supports, hold references, and passage and neighbor thresholds in turner-shear-20261230. Report both positive and negative outcomes. No closed observations or parameter fitting.",
+    "First alternative. Use linear water-level interpolation along each subcritical channel. Integrate the two end basis functions against the level rate rather than assigning each half of the surface to one node. Apply the consistent storage difference to the simulated end stages and the correction, with zero total inventory change. Check a uniform level ramp and sign-reversed gradient. Compare with and without the prior shear law.",
+    "Second alternative. Account for the kinetic energy of a linear variation of discharge between the ends. A volume rate S implies Q(x) = Qmean + (1/2 - x) S. Relative to plug flow the squared discharge integral increases by S squared over twelve. Couple the additional vertical water motion through equal pressures at the two adjacent nodes. Solve with nonnegative dissipation and report any numerical instability. Require zero correction in the uniform steady test and no spurious creation of water.",
+    "Require improved flow RMSE and MAE, lower absolute timing error, improvement on five starts or more, no station flow or centered stage RMSE more than 1% worse, October rise and retreat direction at least 90% correct and both gross passage ratios within 0.8 to 1.2. A linearized response is only a diagnostic."
+  ],
+  "measured": [
+    "Local, neighboring and early versus late errors, sign conflicts, continuity residuals and limiting tests."
+  ],
+  "results": [
+    "Using the location of stored water reduced Turner root mean square flow error from 43.328 to 43.307 cubic metres per second. Including the inertia of water filling the reach reached 43.294. The latter improved all seven starts. Neither corrected the 86-minute lead.",
+    "Adding the earlier shear response gave 42.399 and 42.383 respectively. Shear alone scored 42.421. All four combinations failed the rising-pulse direction and gross passage tests.",
+    "Free-node and total boundary water balance errors remained below 1e-7 cubic metres per second. All twenty tests passed after separately checking that three slowly decaying responses continued to damp. Both seven-run tables repeated exactly."
+  ],
+  "limitations": [
+    "A network discretization experiment is not a calibrated new rating. Prescribed hydraulic states and historical inputs contain hindsight. These experiments do not test a new issued forecast."
+  ],
+  "reproduction": [
+    "Use the derivation and repeat commands under tools/validation/turner_routes_20261230/README.md. The standard-library reviewer can recreate the table from the saved summaries."
+  ],
+  "physics": "The distributed storage operator conserves total capacity and the filling law has nonnegative added dissipation. Their largest head corrections reached 1.309 and 0.244 m, too large to treat as small perturbations without locating the cause.",
+  "prediction": "These are development replays with historical inputs. The test does not establish a new forecast or competitor score.",
+  "decision": "Reject both unrestricted applications. Check the high pressure locations before interpreting the small station gains.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Recorded controls, acceptance criteria and exclusions before inspecting the new test results."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "The first 300-step transient did not meet the asymptotic tolerance in three cases. Kept the decay check there and verified the original tolerance at twice the duration."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered design",
+      "path": "tools/validation/turner_routes_20261230/plan.json"
+    },
+    {
+      "label": "Derivation and repeat instructions",
+      "path": "tools/validation/turner_routes_20261230/README.md"
+    },
+    {
+      "label": "Momentum and storage equations",
+      "path": "tools/validation/turner_routes_20261230/reach_storage.py"
+    },
+    {
+      "label": "Historical comparison",
+      "path": "tools/validation/turner_routes_20261230/storage_replay.py"
+    },
+    {
+      "label": "Manufactured controls",
+      "path": "tools/validation/turner_routes_20261230/test_routes.py"
+    },
+    {
+      "label": "All stations and passage checks",
+      "path": "tools/validation/turner_routes_20261230/table.txt"
+    },
+    {
+      "label": "Development replay 08-19",
+      "path": "tools/validation/turner_routes_20261230/08-19.json"
+    },
+    {
+      "label": "Development replay 09-03",
+      "path": "tools/validation/turner_routes_20261230/09-03.json"
+    },
+    {
+      "label": "Development replay 09-18",
+      "path": "tools/validation/turner_routes_20261230/09-18.json"
+    },
+    {
+      "label": "Development replay 10-03",
+      "path": "tools/validation/turner_routes_20261230/10-03.json"
+    },
+    {
+      "label": "Development replay 10-18",
+      "path": "tools/validation/turner_routes_20261230/10-18.json"
+    },
+    {
+      "label": "Development replay 11-02",
+      "path": "tools/validation/turner_routes_20261230/11-02.json"
+    },
+    {
+      "label": "Development replay 11-19",
+      "path": "tools/validation/turner_routes_20261230/11-19.json"
+    }
+  ]
+}

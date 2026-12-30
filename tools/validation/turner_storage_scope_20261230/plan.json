@@ -1,0 +1,20 @@
+{
+  "id": "turner-storage-scope-20261230",
+  "question": "Where do the unexpectedly large head perturbations arise, and does a physical domain restriction remove them?",
+  "method": [
+    "Use the identical open development set and five-minute state checks as in the previous storage study. Identify the first largest absolute correction per replay with its adjacent channel IDs, original hydraulic geometry and Froude number. Do not choose channels using the gauge errors.",
+    "Compare two predefined restrictions against the unchanged all-channel storage diagnostic. The first keeps only numeric channels where both section end speed proxies remain subcritical on every reviewed step, using area and hydraulic depth from the original hydraulic geometry. Require the same for all directly attached channels as a second conservative sensitivity. Restore the original storage relation elsewhere. Do not omit flows or remove nodes.",
+    "Compare peak absolute head and fraction of steps with corrections above 0.10 m, a diagnostic scale roughly equal to the original Turner stage error. Report pressure, momentum and mass checks, gauge RMSE, timing, and the unchanged passage and neighbor guards. Flag larger corrections as outside the small-perturbation interpretation. Do not promote either diagnostic mask."
+  ],
+  "measured": [
+    "Head peaks and persistence, excluded channels, common station scores, residuals and sign errors."
+  ],
+  "limitations": [
+    "A diagnostic screen computed over a replay is noncausal. Hydraulic mean areas cannot establish actual instantaneous flow regime. No protected data or forecasting claims."
+  ],
+  "reproduction": [
+    "Run the restricted calculations and compare against the same seven archived windows used by turner-routes-20261230."
+  ],
+  "registered_at": "2026-12-30T15:47:53.367720+00:00",
+  "baseline": "5ac1acf9059bc828be53b6bb74287b06640bb172"
+}
