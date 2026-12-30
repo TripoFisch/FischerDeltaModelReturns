@@ -1,0 +1,66 @@
+{
+  "id": "ssc216-grain-clock-20261230",
+  "title": "Can optical timing explain the gap from a laboratory bottle?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Shifting the optical reading within a quarter hour could explain only a small fraction of the typical gap between the instrument and a physical bottle.",
+  "question": "Would a nearby reading plausibly account for disagreement between an exact paired CDEC reading and suspended sediment concentration?",
+  "method": [
+    "Recover the exact prescribed station, date, units, flag and quarter-hour value from the original response. Check alternate time windows without searching for the best clock offset."
+  ],
+  "measured": [
+    "For each gauge measure the time-window spread and the residual unexplained even if the clock were chosen after seeing the sample."
+  ],
+  "limitations": [
+    "Historical station pairs are reused. Optical time shifts cannot identify instrument accuracy, grain type or an actual shift.",
+    "The best envelope assumes the answer is known. Complete neighboring data are needed and different arms have different support. The stationary instrument and the sampler can be separated horizontally and vertically."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 17:11 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 17:19 UTC. Keep exact collection times. Do not change timing or smooth every recorded value as a remedy for differences in concentration."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/clock.md"
+    },
+    {
+      "label": "Approved matched optical windows and bottle scoring",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/grain_clock.py"
+    },
+    {
+      "label": "Duplicates, units, missing neighbors and sensitivity tests",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/check_grain_clock.py"
+    },
+    {
+      "label": "All clock comparisons by station, season and method",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/clock.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/ssc216_grain_evidence_20261230/README.md"
+    }
+  ],
+  "physics": "The historical exact comparisons include 184 accepted bottle and optical matches. Even with the freedom to choose any value inside the converted fifteen-minute envelope, 74% to 92% of the original mean absolute error remained at each site.",
+  "prediction": "A trailing hour median helped at Turner Cut and Rio Vista but failed to travel across the five stations. The centered alternative also failed. Neither was used to substitute a time for the actual sample.",
+  "decision": "Keep exact collection times. Do not change timing or smooth every recorded value as a remedy for differences in concentration.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "results": [
+    "None of the 23 complete fifteen-minute windows at Old River could cover its bottle measurement. Only 2 of 37 did at Holland Cut. At Turner Cut it was 5 of 38, at Rio Vista 4 of 26 and at Mallard Island 15 of 52.",
+    "At Holland Cut the original conversion averaged 4.91 mg/L below measured concentration. At Old River the conversion averaged 3.68 mg/L above the measurement.",
+    "Even allowing for a full hour to either side, 85% of the Holland Cut absolute error and 63% of the Old River error remained in the complete-window comparison."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
