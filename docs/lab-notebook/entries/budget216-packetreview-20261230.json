@@ -1,0 +1,67 @@
+{
+  "id": "budget216-packetreview-20261230",
+  "title": "How much earlier packet coverage survives outside the four checkpoints?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Across all complementary measurement times, reviewing earlier packet values preserved most controlled detections. Real final-write histories had six older warnings and none on the current advances.",
+  "question": "Revisit every new arrival in measurement order without letting a late sample become the current forecast. Does it retain the same alerts on all open gauges?",
+  "method": [
+    "Assess every in-panel measurement with the frozen standalone warning. Admit records in effective receipt batches. Process each submitted observation in chronological order with only earlier measurements known by that batch cutoff.",
+    "Contrast current alerts with older packet alerts at surviving receipt times and 15, 60 and 180 minute reporting intervals. Compare one-point controlled tenfold changes and zeros on the complementary measured set."
+  ],
+  "measured": [
+    "Require exact agreement with previous latest advances and the original 15-minute time-of-day schedule, count short context, natural, single spikes, imposed zeros, timing and overlap."
+  ],
+  "limitations": [
+    "Review of completed batches happens only at the actual or hypothesized later receipt. No earlier forecast is revised. Repeated tests of a measured hydrograph are not independent sensor fault events.",
+    "Surviving final writes cannot establish first receipt or true fault rates. Measurements and raw scores remain unchanged."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 19:17 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 19:21 UTC. Keep separate historical review for a bounded prototype. Do not treat it as a new current warning or a retrospective forecast gain."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_packetreview_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_packetreview_20261230/packet_history.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_packetreview_20261230/check_packets.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_packetreview_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_packetreview_20261230/README.md"
+    }
+  ],
+  "physics": "Several earlier quarter-hour values may arrive alongside a later value. A fluctuation within that interval can disappear before the final reading reaches a forecaster.",
+  "prediction": "At hourly reporting the current sample caught 65,853 of 254,948 imposed tenfold changes. Review of each arriving measurement caught 254,844, at a mean arrival lag of 37.7 minutes across all readings.",
+  "decision": "Keep separate historical review for a bounded prototype. Do not treat it as a new current warning or a retrospective forecast gain.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The hourly latest-only rule raised 12 of 38 natural warnings. On the three-hour clock it raised five of the same 38.",
+    "Reviewing all hourly packet values flagged 194,437 of 194,799 substantial imposed zeros. Current reporting alone caught 50,578.",
+    "The surviving write clock had 34,746 arrivals and 5,409 latest advances. All six natural warnings were on older readings."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
