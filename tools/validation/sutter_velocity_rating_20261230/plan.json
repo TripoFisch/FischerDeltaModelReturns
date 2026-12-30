@@ -1,0 +1,19 @@
+{
+  "id": "sutter-velocity-rating-20261230",
+  "question": "Is the seasonal difference in measured discharge compatible with the measured velocity and level or is it introduced during conversion to flow?",
+  "method": [
+    "On the original unmodified paired sensor clocks, keep the measured velocity as an index, not a guaranteed cross-section mean. Compute the 12.4206 h velocity oscillation, full-range signed associations and strong sign disagreements. Estimate a linearized rating from the first 7 days of September only, Q = a + b h + c v + d hv with h centered on the September training mean. Compare against an origin-constrained velocity-only rating and a first-week mean. Do not deploy the rating. Test the second September week plus both later starts without refitting. If training support or field ranges are insufficient, report that.",
+    "Quantify cross-date errors separately inside the training ranges of level and velocity and outside. Report median discharge-to-velocity ratios away from slack (|v| ≥ 0.1 m/s) as a provisional effective area, never infer bed depth. Count demonstrably unsupported comparisons and preserve failed cases. Report reversed velocity and discharge, clock and original evidence limits. Validate with known synthetic area and bias."
+  ],
+  "measured": [
+    "Velocity amplitude, provisional ratios, coverage, bias, RMS and directions."
+  ],
+  "limitations": [
+    "Both records may share measurement hardware or a rating. Regression is diagnostic and cannot prove physical gain or validate a gauge."
+  ],
+  "reproduction": [
+    "Use only the previously fetched CDEC event channels and paired clock checks from sutter-meter-coverage-20261230."
+  ],
+  "registered_at": "2026-12-30T16:09:56.819038+00:00",
+  "baseline": "ed9bfca79a042c3bfa4f7196e4e1bf5d17dcc82d"
+}

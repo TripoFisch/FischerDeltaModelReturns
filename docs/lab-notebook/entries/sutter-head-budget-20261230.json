@@ -1,0 +1,78 @@
+{
+  "id": "sutter-head-budget-20261230",
+  "title": "Does a common tidal error explain the two sloughs?",
+  "date": "2026-12-30",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "summary": "Even granting the model the measured common tide did not resolve Sutter. It made the Steamboat tide substantially worse.",
+  "question": "Can an excessive incoming tide alone explain the seasonal flow swings at Sutter and Steamboat, or is their local response to head also different?",
+  "method": [
+    "Use the clean pair and all unedited season clocks of sutter-meter-physics-20261230, with identical coverage gates. Resolve the twice-daily harmonic into a common elevation signal (mean of the two levels), a differential one and the local flow at each station. Decompose complex flow error into a stage contribution and a transfer contribution at the measured head. Use the two opposite factor orderings and their midpoint. Never apply a reconstruction to an actual forecast or fit a coefficient to the result.",
+    "As an optimistic diagnostic only, impose the observed complex common level wave on the modeled flow using the simulation's unchanged flow-to-level transfer. Also impose local level and the two-station difference separately. Compute complex error per start versus unchanged flow amplitude and phase. Report small differential denominators below 1 cm as unresolved. Test both model archives and each week. A level-only explanation requires at least a halving of excess at Sutter on all supported starts, without an increase at Steamboat.",
+    "Check linear continuity of the decomposition, exact clock, measurement sensitivity at ±1 cm of harmonic head, and direct comparison with per-site flow at the two forks. Attribute no cause in the presence of ambiguity."
+  ],
+  "measured": [
+    "Signed complex harmonic residuals, flow amplitude and phase, attribution under both orderings and uncertainty."
+  ],
+  "results": [
+    "Sutter vector error in the 12.42-hour discharge component changed from 10.68 to 14.40 m³/s in September, 40.67 to 30.26 in October and 52.08 to 33.45 in November. No start reached the required halving. The one-centimetre stress bounds were 1.63, 2.18 and 2.71 m³/s.",
+    "At Steamboat the same substitution raised error from 15.27 to 44.89 and 20.95 to 50.53 m³/s on the two supported dates. Both weeks lost on each date. The archived DSM2 wave also got worse there.",
+    "Using only the local level left Sutter errors of 11.64, 27.42 and 31.71 m³/s. The difference between the two inland levels was a poor proxy for the local pressure drop."
+  ],
+  "limitations": [
+    "These hypothetical tide substitutions require future measurements. The two sloughs are not a straight connecting reach and their mean water level is only a shared signal proxy."
+  ],
+  "reproduction": [
+    "Follow tools/validation/sutter_meter_coverage_20261230/README.md. Check the input digests before interpreting any new publication."
+  ],
+  "physics": "The branch response and the incoming wave can partly cancel each other's errors. Improving the shared signal in isolation can expose a local mismatch.",
+  "prediction": "These retrospective records are useful for diagnosing the tide. They do not demonstrate an issued forecast or an independent model victory.",
+  "decision": "Reject a shared elevation correction. Test actual pathways, branch storage and local response instead. The observed wave is unavailable at forecast time.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Recorded controls, acceptance criteria and exclusions before inspecting the new test results."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Tested common, local and differential head, two product orders, weekly stability and head uncertainty. No simulation changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered design",
+      "path": "tools/validation/sutter_head_budget_20261230/plan.json"
+    },
+    {
+      "label": "Agency sources",
+      "path": "tools/validation/sutter_meter_coverage_20261230/SOURCES.md"
+    },
+    {
+      "label": "Procedure and results guide",
+      "path": "tools/validation/sutter_meter_coverage_20261230/README.md"
+    },
+    {
+      "label": "Public event page collector",
+      "path": "tools/validation/sutter_meter_coverage_20261230/get_meter.py"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/sutter_meter_coverage_20261230/test_meters.py"
+    },
+    {
+      "label": "Diagnostic calculation",
+      "path": "tools/validation/sutter_head_budget_20261230/head_budget.py"
+    },
+    {
+      "label": "Full results and counts",
+      "path": "tools/validation/sutter_head_budget_20261230/paired.json"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/sutter_meter_coverage_20261230/paired.json"
+    }
+  ]
+}

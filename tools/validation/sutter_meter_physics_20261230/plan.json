@@ -1,0 +1,20 @@
+{
+  "id": "sutter-meter-physics-20261230",
+  "question": "Do both controls exaggerate tidal stage, tidal current or the coupling between them at the two forks, and is the original velocity-profile correction still a candidate on recovered pairs?",
+  "method": [
+    "Freeze the three exact development clocks, sites and hashes from sutter-meter-coverage-20261230. Use only clean post-issue samples with stage, velocity and discharge all present. Compare against the existing base, shear, earlier Sturgeon and DSM2 time series without tuning. Keep reference offsets out of level errors by removing the mean over each whole start. Split by week. Include original matched support separately. Require at least 1,008 observations plus both weeks to count a date.",
+    "Report stage and flow RMS, sign conflict between gauges and simulations with velocity and discharge confirmation, and the ratio and phase of 12.4206 h flow to stage amplitude after jointly fitting a daily cycle, linear drift and mean. No phase correction. A ratio can describe hydraulic response but cannot estimate section area alone. Treat indicators from the same station as dependent. Check if observed and modeled stage differences between the two sloughs carry a coherent lateral pressure gradient after removing unknown datum offsets.",
+    "Evaluate frozen method on both sites and both fields with no over 1% station loss and keep prior Turner controls. Record adverse results. Archive no raw records. No new dates or changes to operations."
+  ],
+  "measured": [
+    "Discharge and demeaned stage RMS, amplitude, timing, direction, spatial differences and station conflicts."
+  ],
+  "limitations": [
+    "A later publication cannot establish operational accuracy or validate a rating curve independently. Gauge locations do not coincide with channel midpoints."
+  ],
+  "reproduction": [
+    "Use the original northern fork projections and the meter study's bounded public input receipts."
+  ],
+  "registered_at": "2026-12-30T16:08:07.943047+00:00",
+  "baseline": "ed9bfca79a042c3bfa4f7196e4e1bf5d17dcc82d"
+}
