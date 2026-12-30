@@ -175,6 +175,49 @@ def cells_of(region_dir: Path, src: dict) -> tuple[list, float, int, str]:
                                  + (f" at or below {below:g} m NAVD88" if below < math.inf else ""))
 
 
+def terrain_outline(region_dir: Path, src: dict) -> list | None:
+    """Use exact terrain pixel edges only when its declared source grid matches."""
+    from fdmr_plugins.flooded import KX, KY, ground
+
+    path = Path(src["cells"])
+    if path.parent != Path("ground") or not (region_dir / "ground.toml").is_file():
+        return None
+    data = json.loads((region_dir / path).read_bytes())
+    if "bins" in data or not all(
+        key in data
+        for key in (
+            "lon0",
+            "lat0",
+            "nx",
+            "ny",
+            "dx",
+            "bed",
+            "manning",
+            "breaches",
+            "assumptions",
+        )
+    ):
+        return None
+    block = ground.read_block(region_dir / path)
+    kx = ground.raster_longitude_m(region_dir, path.stem, block)
+    if kx == KX:
+        return None
+    # Use shared integer grid lines so adjacent cells have identical corners.
+    # The original raster's angular spacing survives any discarded edge rows.
+    import shapely as sh
+
+    limit = float(src.get("below_m", math.inf))
+    xs = [block.lon0 + i * block.dx / kx for i in range(block.nx + 1)]
+    ys = [block.lat0 + j * block.dx / KY for j in range(block.ny + 1)]
+    cells = []
+    for cell, z in enumerate(data["bed"]):
+        if z is not None and z <= limit:
+            j, i = divmod(cell, block.nx)
+            cells.append(sh.box(xs[i], ys[j], xs[i + 1], ys[j + 1]))
+    merged = sh.coverage_union_all(cells)
+    return [list(r.coords) for r in sh.get_rings(sh.get_parts(merged))]
+
+
 def polygons(edges: list) -> list:
     """Make GeoJSON MultiPolygon coordinates from the *same* edges as points.
 
@@ -247,6 +290,7 @@ def build(region_dir: Path, osm_get=osm.query, nhd_get=nhd.get_json, only: list[
     for pool, src in cfg.get("pool_water", {}).items():
         if only and pool not in only:
             continue
+        surveyed_area = None
         if "osm" in src:
             edges = osm.outlines(list(src["osm"]), get=osm_get)
             source = f"OpenStreetMap {', '.join(src['osm'])}; {osm.ATTRIBUTION}"
@@ -255,11 +299,18 @@ def build(region_dir: Path, osm_get=osm.query, nhd_get=nhd.get_json, only: list[
             source = f"NHD Waterbody - Large Scale {attrs.get('permanent_identifier', '')}; {nhd.ATTRIBUTION}"
         elif "cells" in src:
             centres, size, close, source = cells_of(region_dir, src)
-            edges = cells_outline(centres, size, close=close)
+            edges = terrain_outline(region_dir, src)
+            if edges is None:
+                edges = cells_outline(centres, size, close=close)
+            else:
+                # Cell area is known. Counting sampled dots only estimates it.
+                surveyed_area = len(centres) * size**2
         else:
             raise ValueError(f"[pool_water] {pool}: give osm, nhd_at or cells")
         shapes = polygons(edges)
         pts, area = points(edges)
+        if surveyed_area is not None:
+            area = surveyed_area
         out["pools"][pool] = {"source": source, "area_m2": round(area), "points": pts, "polygons": shapes,
                               **({"built": datetime.now(timezone.utc).strftime("%Y-%m-%d")} if only else {})}
     return out

@@ -1,0 +1,20 @@
+{
+  "id": "terrain-outline-builder-20261230",
+  "question": "Can terrain preparation generate the exact verified cell outline and report its physical plan area without changing legacy sampling or any stored map?",
+  "method": [
+    "Confine the change to offline builds of matching surveyed cells. Use the native source-grid rule to identify terrain. Keep the generic cell helper and existing survey bin preparation reproducible. Use the same candidate for signed terrain across latitudes. Stale or missing grid information must fall back to the current format. No new operational point files or edits to regions.",
+    "Verify all eligible samples and areas against the archived candidate, compare legacy and surveyed bin outputs, test unsupported and missing metadata, holes and shared cells, and exercise a multi-latitude synthetic grid. Compare every regional map byte before and after. Run preparation tests and relevant publication and grid regression tests, retain negative controls and note any remaining uncertainty.",
+    "Adopt only the offline preparation code on exact agreement and no installed map changes. Requiring a later map review before using a regenerated point set follows the failed water-support comparison."
+  ],
+  "measured": [
+    "Candidate coordinates, cell footprint, area, protected geometry identities, regression totals and runtime dependencies."
+  ],
+  "limitations": [
+    "Correct preparation does not establish better hydrology or display support. Archive comparisons stay on their original coordinates."
+  ],
+  "reproduction": [
+    "Use the prior candidate, read-only regional sources and separate scratch outputs. Repeat the audit even when unit tests pass."
+  ],
+  "registered_at": "2026-12-30T18:44:02.392567+00:00",
+  "baseline": "3d2c84be1ab7b193b64464d05b8e1517e336b682"
+}
