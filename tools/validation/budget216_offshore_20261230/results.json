@@ -1,0 +1,1023 @@
+{
+  "after": {
+    "aged_held": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2024-12-31T13:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "budget_elapsed": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "custom_key": {
+      "message": "Some parts of this forecast may be missing or out of date.",
+      "problems": [
+        {
+          "step": "linked reach shelf"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "fetch_only": {
+      "message": "Some parts of this forecast may be missing or out of date.",
+      "problems": [
+        {
+          "step": "fetch"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 1,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          false
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "first_success": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2025-01-01T00:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "fresh_held": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2024-12-31T23:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "interrupted": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 1,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          false
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_file": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_tool": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_tool_and_fetch": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "fetch"
+        },
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 1,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          false
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_tool_full": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_tool_nightly": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "calibrate",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "noaa_unconfigured": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "partial_directory": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "partial_zero_exit": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "refresh": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2025-01-01T00:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "river": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "river_extra_file": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "stale": {
+      "message": "Offshore update delayed. Showing offshore data from 2024-12-31 00:00 UTC.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2024-12-31T00:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "stale_interrupted": {
+      "message": "Offshore update delayed. Showing offshore data from 2024-12-31 00:00 UTC.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        },
+        {
+          "step": "sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2024-12-31T00:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 1,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          false
+        ]
+      ],
+      "unsafe_problem": false
+    }
+  },
+  "baseline_missing_message": 1,
+  "before": {
+    "aged_held": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2024-12-31T13:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "budget_elapsed": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "custom_key": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "fetch_only": {
+      "message": "Some parts of this forecast may be missing or out of date.",
+      "problems": [
+        {
+          "step": "fetch"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 1,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          false
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "first_success": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2025-01-01T00:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "fresh_held": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2024-12-31T23:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "interrupted": {
+      "message": "Offshore forecast unavailable for this update.",
+      "problems": [
+        {
+          "step": "sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 1,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          false
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_file": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_tool": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_tool_and_fetch": {
+      "message": "Some parts of this forecast may be missing or out of date.",
+      "problems": [
+        {
+          "step": "fetch"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 1,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          false
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_tool_full": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "no_tool_nightly": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "calibrate",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "noaa_unconfigured": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "partial_directory": {
+      "message": "Some parts of this forecast may be missing or out of date.",
+      "problems": [
+        {
+          "step": "linked reach [path]"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          true
+        ]
+      ],
+      "unsafe_problem": true
+    },
+    "partial_zero_exit": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "refresh": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2025-01-01T00:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "river": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "river_extra_file": {
+      "message": "",
+      "problems": [],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "ok",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "stale": {
+      "message": "Offshore update delayed. Showing offshore data from 2024-12-31 00:00 UTC.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2024-12-31T00:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 0,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ]
+      ],
+      "unsafe_problem": false
+    },
+    "stale_interrupted": {
+      "message": "Offshore update delayed. Showing offshore data from 2024-12-31 00:00 UTC.",
+      "problems": [
+        {
+          "step": "linked reach sea"
+        },
+        {
+          "step": "sea"
+        }
+      ],
+      "reaches": [
+        {
+          "id": "river",
+          "now": null
+        },
+        {
+          "id": "sea",
+          "now": "2024-12-31T00:00Z"
+        }
+      ],
+      "river": "59fb0518b66e004a727e02d5307a4c991f0189036815db59f69b07e3ad0edfbb",
+      "runner_status": 1,
+      "status": "degraded",
+      "steps": [
+        [
+          "fetch",
+          true
+        ],
+        [
+          "sea",
+          false
+        ]
+      ],
+      "unsafe_problem": false
+    }
+  },
+  "changed": [
+    "no_tool",
+    "no_tool_full",
+    "no_tool_nightly",
+    "budget_elapsed",
+    "no_tool_and_fetch",
+    "partial_zero_exit",
+    "partial_directory",
+    "custom_key"
+  ],
+  "configured_missing_standard_key": [
+    "no_tool",
+    "no_tool_full",
+    "no_tool_nightly",
+    "budget_elapsed",
+    "no_tool_and_fetch",
+    "interrupted",
+    "partial_zero_exit",
+    "partial_directory"
+  ],
+  "proposed_missing_message": 8,
+  "sources": {
+    "cycle": "ac553d977f29d55acab0b234da8acc33113875b05ec973a25a6775256210d951",
+    "drivers": "28acffbd5c022d0f0d626faaa7f4bcc1f9256e101d8df4d43468dff82c26da2e",
+    "geometry": "a64294f98c1ef9a7db5265181c19fc1a847571e03ca94132c5016cade6a2e464",
+    "proposed_publisher": "1667fedcd44967318529ea24f80369270b4609d0108505d5f34dae1670e33b81",
+    "publisher": "314b66e5c1db96aaac74bceef6a2499c6c633af77600a4676728508a7607c3dc",
+    "region": "585239449c94c2710e32be66e1770f39a1d21df4442c869714fea74c8abe81c7",
+    "stepstat": "de79118090de3aeaaa6aa44544823afbe66e99d582836d4cb97352ae297875d7",
+    "ui": "cb1782ac83b9e99c02cf21c63c058797b9aaad6532c86e4a56f49317387be0b2"
+  }
+}
