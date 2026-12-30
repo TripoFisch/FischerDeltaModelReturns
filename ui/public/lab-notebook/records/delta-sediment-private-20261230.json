@@ -1,0 +1,78 @@
+{
+  "id": "delta-sediment-private-20261230",
+  "title": "Do point comparisons stay separate from the published sediment forecast?",
+  "date": "2026-12-30",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "summary": "Station estimates travelled into public cycles in both versions. The public copy now carries the channel field and omits the separate research comparison.",
+  "question": "Can the model retain point comparisons for researchers without including them in public cycles?",
+  "method": [
+    "Use generated solver data crossing midnight. Check the existing path, explicitly enabled and disabled paths and the handling of a previous local output."
+  ],
+  "measured": [
+    "Check filenames, metadata, the modelled point and channel values, quarter-hour alignment and the published files."
+  ],
+  "results": [
+    "The initial two checks failed. The private solver folder contained a station file, and the public cycle also included it. The first observation is expected under the existing local layout. The second violated the decision to keep the diagnostic private.",
+    "Filtering the station file and index kept the original data intact. A further check found the same station status in the separate solver summary. Both the tagged summary and a malformed summary failed the additional controls before that route was addressed.",
+    "In both model versions the assembled cycle now omits the side file, its link and the point status. The original solver folders retain all three. The public field bytes, issue time, sediment layer and other budget entries agree with the controls. The private five-step fixture still exports point estimates of 13, 14 and 15 mg/L against means of 2, 4 and 6 mg/L at the three selected quarters.",
+    "All 68 focused checks passed across solver publication, alternative versions, cycle writing, comparison summaries and water quality."
+  ],
+  "limitations": [
+    "This controls newly assembled cycles. Keep raw solver folders private. The study did not inspect prior deployed data or change existing archives. The proposed alternative storage location was deferred and its write failure behavior remains untested.",
+    "No original measurements enter the fixture. The values compare two ways of reading a model field, with no claim about environmental skill."
+  ],
+  "reproduction": [
+    "Run python -m pytest from the repository root with the six test files named in the attached test receipt. For the original publication failure, use a disposable checkout of e5bba70e6a377b2476980e8db70cbaa292af2289 with the new test_versions.py controls. The first-test text preserves a separate unadopted location test."
+  ],
+  "physics": "Station estimates and channel averages describe different parts of the same computed concentration field.",
+  "prediction": "This is a publication check. No forecast skill is evaluated.",
+  "decision": "Retain the narrower filter at cycle assembly. Keep the optional research data in the existing private reach folder. Do not adopt the proposed second write location or alter the channel forecasts.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the controls and separation criteria before synthetic checks."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Both checks exposed publication of a private diagnostic. The broader alternate write location was deferred. Registered the narrower cycle boundary check before testing a remedy."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "After the first boundary checks, registered the separate summary path. Observed both additional failures and then checked the narrowed remedy on generated data. No existing issued cycle was rewritten."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Question, controls and separation criteria",
+      "path": "tools/validation/delta_private_sediment_20261230/plan.md"
+    },
+    {
+      "label": "Cycle boundary follow-up",
+      "path": "tools/validation/delta_private_sediment_20261230/cycle.md"
+    },
+    {
+      "label": "Original relocation control, deferred",
+      "path": "tools/validation/delta_private_sediment_20261230/first-test.txt"
+    },
+    {
+      "label": "Test receipt",
+      "path": "tools/validation/delta_private_sediment_20261230/checks.json"
+    },
+    {
+      "label": "Cycle boundary",
+      "path": "python/fdmr_runner/publish.py"
+    },
+    {
+      "label": "Default and alternate publication checks",
+      "path": "python/tests/test_versions.py"
+    },
+    {
+      "label": "Private clock and channel control",
+      "path": "python/tests/test_solver_publish.py"
+    }
+  ]
+}

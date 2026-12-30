@@ -260,6 +260,8 @@ export interface SubstanceFrame {
   skimFrom: number | null;
   /** Its partition coefficient here, L/kg (none: carried dissolved). */
   kd: number | null;
+  /** Some releases lack a model of settling and return from the bed. */
+  withoutBed: boolean;
   /** For the latest release of a volume over a time (an outfall, #160), where its
    * own flow is more than a few percent of the channel's where it enters: both,
    * m³/s (src/compute/outfall.ts); null otherwise. */

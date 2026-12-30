@@ -16,6 +16,7 @@ import init, { Engine, MeshEngine, NetworkEngine, PoolBanks, Region, Substance, 
 import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, dayStart, held, stores } from "./days";
 import { CHANNEL_WINDOW_S, channelTimes, outfallFlows, outfallSaid, type Outfall } from "./outfall";
 import { groundCells, wetCells, type GroundCell } from "../compute-interface/floodplain";
+import { bedCoefficient, bindingReport } from "./sediment";
 import { frameTransfers } from "./frameTransfers";
 import { riverEntry, type RiverEntry } from "./riverEntry";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
@@ -362,7 +363,7 @@ let fishing: { species: Record<string, { name: string; kind: string; days: { dat
 let skimming: { start: number; capacity: number } | null = null;
 
 /** Every release's Substance, freed once the releases are cleared. */
-function allReleases(): { substance: Substance }[] {
+function allReleases(): { substance: Substance; kd?: number | null }[] {
   return [...riverReleases, ...lines.flatMap((l) => l.releases), ...nets.flatMap((n) => n.releases), ...meshes.flatMap((m) => m.releases)];
 }
 function clearReleases(): void {
@@ -551,7 +552,7 @@ function substanceFrame(t: number): SubstanceFrame | undefined {
     risk: riskAt(t, d),
     riskWhat: d.risk?.tissue ? (riskOf(d).tissue?.what ?? null) : (riskOf(d).water?.what ?? null),
     skimFrom: skimming?.start ?? null,
-    kd: kdOf(d),
+    ...bindingReport(kdOf(d), allReleases()),
     outfall: outfallSaid(released.outfall) ? released.outfall : null,
   };
 }
@@ -1677,9 +1678,10 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
           l.releases.push({ ...base, x: r.line.x });
           releaseFickian = fickianAt(l.starts, l.fickian, r.line.x);
         } else if (r.network && net) {
-          // A pollutant that sticks to sediment needs the sediment fields where it is released.
-          if (r.kd && !net.quality) await loadQuality();
-          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd: def ? kdOf(def) : (r.kd ?? null) });
+          const reach = index?.reaches.find((entry) => entry.id === net.id);
+          const kd = bedCoefficient(reach, net.widths?.[r.network.element], def ? kdOf(def) : (r.kd ?? null));
+          if (kd && !net.quality) await loadQuality();
+          net.releases.push({ ...base, element: r.network.element, fraction: r.network.fraction, parcels: PARCELS_PER_RELEASE, kd });
         } else {
           riverReleases.push({ ...base, x: r.x });
           releaseFickian = fickianAt(starts, fickian, r.x);

@@ -1,0 +1,267 @@
+{
+  "baseline": "e5bba70e6a377b2476980e8db70cbaa292af2289",
+  "earlier_source_sha256": {
+    "crates/fdmr-compute/src/network/mod.rs": "0c4b5d62902721cd89b249e5371fee60215e9758f43714dbecc8aa2f072d7ab0",
+    "crates/fdmr-compute/src/network/routing.rs": "0e2ac5a9724d37b34b277780417516e5565f70ac2c3a23a45214f79cde26ec59",
+    "crates/fdmr-compute/src/network/joins.rs": "1f9b4dd69dbeed43ae7d70eb22048c3445b1b3401b9f08a0e18efe709fca45a3"
+  },
+  "corrected_source_sha256": {
+    "crates/fdmr-compute/src/network/mod.rs": "34798b9daf5185c527e9da74e93acde111655e5ebbe462ebd604da0b788f5938",
+    "crates/fdmr-compute/src/network/routing.rs": "468d383f546b10fa2a559b9c62d6398e828176d9413b7fa0d12075f7393c0975",
+    "crates/fdmr-compute/src/network/joins.rs": "807e8ade42b589c84f89528ce932858cd9c44a47ca5da587272701141b5b2cf6",
+    "crates/fdmr-compute/src/network/animation.rs": "2d93bc117bd1111a292dbcaf391be9443aa12c7fc96ccb09b092f7c29467a712"
+  },
+  "before": {
+    "controls": {
+      "split": {
+        "count": 786,
+        "next_draws": "46f5c9e4d2efd9df, 3ff2a13e0fd9129e, 35c34acba2321674",
+        "in_water_kg": 1.5
+      },
+      "spread": {
+        "count": 782,
+        "next_draws": "46f5c9e4d2efd9df, 3ff2a13e0fd9129e, 35c34acba2321674",
+        "in_water_kg": 1.5
+      },
+      "pool": {
+        "count": 242,
+        "next_draws": "da3a672b4e478e71, 3ffaceca46fb1d1c, 4a4bc6d0c163597e",
+        "in_water_kg": 0.236328125
+      }
+    },
+    "comparisons": {
+      "split-32-Plain": {
+        "changed_vs_no_markers": 376,
+        "changed_vs_32_plain": 0,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "split-1024-Plain": {
+        "changed_vs_no_markers": 377,
+        "changed_vs_32_plain": 365,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "split-32-Drift": {
+        "changed_vs_no_markers": 376,
+        "changed_vs_32_plain": 392,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "split-32-Tidal": {
+        "changed_vs_no_markers": 376,
+        "changed_vs_32_plain": 392,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "split-32-Handoff": {
+        "changed_vs_no_markers": 382,
+        "changed_vs_32_plain": 368,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-32-Plain": {
+        "changed_vs_no_markers": 1025,
+        "changed_vs_32_plain": 0,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-1024-Plain": {
+        "changed_vs_no_markers": 1025,
+        "changed_vs_32_plain": 1025,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-32-Drift": {
+        "changed_vs_no_markers": 1025,
+        "changed_vs_32_plain": 1025,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-32-Tidal": {
+        "changed_vs_no_markers": 1025,
+        "changed_vs_32_plain": 1025,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-32-Handoff": {
+        "changed_vs_no_markers": 1025,
+        "changed_vs_32_plain": 1025,
+        "draws_match": false,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "pool-32-Plain": {
+        "changed_vs_no_markers": 379,
+        "changed_vs_32_plain": 0,
+        "draws_match": false,
+        "balance_matches": false,
+        "in_water_kg": 0.2314453125
+      },
+      "pool-1024-Plain": {
+        "changed_vs_no_markers": 359,
+        "changed_vs_32_plain": 376,
+        "draws_match": false,
+        "balance_matches": false,
+        "in_water_kg": 0.2470703125
+      },
+      "pool-32-Drift": {
+        "changed_vs_no_markers": 382,
+        "changed_vs_32_plain": 305,
+        "draws_match": false,
+        "balance_matches": false,
+        "in_water_kg": 0.23046875
+      },
+      "pool-32-Tidal": {
+        "changed_vs_no_markers": 382,
+        "changed_vs_32_plain": 305,
+        "draws_match": false,
+        "balance_matches": false,
+        "in_water_kg": 0.23046875
+      },
+      "pool-32-Handoff": {
+        "changed_vs_no_markers": 376,
+        "changed_vs_32_plain": 327,
+        "draws_match": false,
+        "balance_matches": false,
+        "in_water_kg": 0.23046875
+      }
+    }
+  },
+  "after": {
+    "controls": {
+      "split": {
+        "count": 786,
+        "next_draws": "46f5c9e4d2efd9df, 3ff2a13e0fd9129e, 35c34acba2321674",
+        "in_water_kg": 1.5
+      },
+      "spread": {
+        "count": 782,
+        "next_draws": "46f5c9e4d2efd9df, 3ff2a13e0fd9129e, 35c34acba2321674",
+        "in_water_kg": 1.5
+      },
+      "pool": {
+        "count": 242,
+        "next_draws": "da3a672b4e478e71, 3ffaceca46fb1d1c, 4a4bc6d0c163597e",
+        "in_water_kg": 0.236328125
+      }
+    },
+    "comparisons": {
+      "split-32-Plain": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "split-1024-Plain": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "split-32-Drift": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "split-32-Tidal": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "split-32-Handoff": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-32-Plain": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-1024-Plain": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-32-Drift": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-32-Tidal": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "spread-32-Handoff": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 1.5
+      },
+      "pool-32-Plain": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 0.236328125
+      },
+      "pool-1024-Plain": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 0.236328125
+      },
+      "pool-32-Drift": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 0.236328125
+      },
+      "pool-32-Tidal": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 0.236328125
+      },
+      "pool-32-Handoff": {
+        "changed_vs_no_markers": 0,
+        "changed_vs_32_plain": 0,
+        "draws_match": true,
+        "balance_matches": true,
+        "in_water_kg": 0.236328125
+      }
+    }
+  },
+  "network_release_passed": 63
+}

@@ -1353,7 +1353,10 @@
                 {#if d.emulsion} · {s.emulsionFrom !== null && t >= s.emulsionFrom ? text.substance_emulsion_forming.replace("{pct}", (100 * d.emulsion.y_max).toFixed(0)) : s.emulsionFrom !== null ? text.substance_emulsion_from.replace("{when}", fmt(s.emulsionFrom)) : text.substance_emulsion_never}{/if}
                 {#if d.floats && !ready.banksTyped} · {text.substance_no_banks}{/if}
                 {#if s.skimFrom !== null} · {text.cleanup_skim_from.replace("{when}", fmt(s.skimFrom))}{/if}
-                {#if d.kd_l_kg || d.koc_l_kg} · {s.kd ? text.substance_kd.replace("{kd}", Math.round(s.kd).toLocaleString("en-US")) : text.substance_no_kd}{/if}
+                {#if d.kd_l_kg || d.koc_l_kg}
+                  · {s.kd ? text.substance_kd.replace("{kd}", Math.round(s.kd).toLocaleString("en-US")) : s.withoutBed ? text.substance_no_bed : text.substance_no_kd}
+                  {#if s.kd && s.withoutBed} · {text.substance_partial_bed}{/if}
+                {/if}
               </div>
               {#if s.outfall}
                 <div class="balance" role="note">{text.substance_outfall_share.replace("{flow}", m3s(s.outfall.flow)).replace("{pct}", s.outfall.channel > 0 ? (100 * s.outfall.flow / s.outfall.channel).toFixed(0) : "∞").replace("{channel}", m3s(s.outfall.channel))}</div>

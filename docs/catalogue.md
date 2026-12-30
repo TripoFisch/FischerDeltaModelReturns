@@ -3700,6 +3700,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md`](../tools/validation/delta_bed_heat_20261230/delta-bed-seasons.md)
 - [`tools/validation/delta_bed_heat_20261230/plan.md`](../tools/validation/delta_bed_heat_20261230/plan.md)
 
+## Validation archive / delta_bed_scope_20261230
+
+- [`tools/validation/delta_bed_scope_20261230/design.md`](../tools/validation/delta_bed_scope_20261230/design.md)
+
+## Validation archive / delta_cdec_recurring_20261230
+
+- [`tools/validation/delta_cdec_recurring_20261230/README.md`](../tools/validation/delta_cdec_recurring_20261230/README.md)
+- [`tools/validation/delta_cdec_recurring_20261230/plan.md`](../tools/validation/delta_cdec_recurring_20261230/plan.md)
+- [`tools/validation/delta_cdec_recurring_20261230/queue-plan.md`](../tools/validation/delta_cdec_recurring_20261230/queue-plan.md)
+
 ## Validation archive / delta_cdec_screen_20261230
 
 - [`tools/validation/delta_cdec_screen_20261230/README.md`](../tools/validation/delta_cdec_screen_20261230/README.md)
@@ -4116,6 +4126,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/delta_mud_clock_20261230/README.md`](../tools/validation/delta_mud_clock_20261230/README.md)
 - [`tools/validation/delta_mud_clock_20261230/plan.md`](../tools/validation/delta_mud_clock_20261230/plan.md)
+
+## Validation archive / delta_parcel_rng_20261230
+
+- [`tools/validation/delta_parcel_rng_20261230/README.md`](../tools/validation/delta_parcel_rng_20261230/README.md)
+- [`tools/validation/delta_parcel_rng_20261230/rng.md`](../tools/validation/delta_parcel_rng_20261230/rng.md)
+
+## Validation archive / delta_private_sediment_20261230
+
+- [`tools/validation/delta_private_sediment_20261230/cycle.md`](../tools/validation/delta_private_sediment_20261230/cycle.md)
+- [`tools/validation/delta_private_sediment_20261230/plan.md`](../tools/validation/delta_private_sediment_20261230/plan.md)
 
 ## Validation archive / delta_pump_clock_20261230
 

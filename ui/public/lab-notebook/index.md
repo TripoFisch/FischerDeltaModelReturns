@@ -95,6 +95,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [What happens to a flood pulse when a parcel starts halfway through a minute?](https://tripofisch.com/sturgeon/lab-notebook/delta-series-offsets-20261230.html) · 2026-12-30 · completed
 - [If the right amount of water passes a fork, will a release take the right branch?](https://tripofisch.com/sturgeon/lab-notebook/delta-series-forks-20261230.html) · 2026-12-30 · completed
 - [How can the next Delta run preserve a fair point comparison?](https://tripofisch.com/sturgeon/lab-notebook/delta-sensor-pairs-20261230.html) · 2026-12-30 · completed
+- [Do point comparisons stay separate from the published sediment forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-sediment-private-20261230.html) · 2026-12-30 · completed
 - [Can we infer the changing tide between reports without losing a reversal?](https://tripofisch.com/sturgeon/lab-notebook/delta-route-slope-20261230.html) · 2026-12-30 · completed
 - [How many bytes does it take to protect the split at a fork?](https://tripofisch.com/sturgeon/lab-notebook/delta-route-size-20261230.html) · 2026-12-30 · completed
 - [Do the reconstructed currents send parcels to the same places?](https://tripofisch.com/sturgeon/lab-notebook/delta-route-motion-20261230.html) · 2026-12-30 · completed
@@ -111,6 +112,7 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Can fast currents at the mouth of Turner Cut steer the tidal reversal?](https://tripofisch.com/sturgeon/lab-notebook/delta-pressure-inflow-20261230.html) · 2026-12-30 · completed
 - [Is the change in pressure delayed while the main river sweeps past the cut?](https://tripofisch.com/sturgeon/lab-notebook/delta-pressure-crossing-20261230.html) · 2026-12-30 · completed
 - [Can the daily expansion of the wet banks change which way Turner Cut flows?](https://tripofisch.com/sturgeon/lab-notebook/delta-pressure-banks-20261230.html) · 2026-12-30 · completed
+- [Does changing the number of dots change where a spill travels?](https://tripofisch.com/sturgeon/lab-notebook/delta-parcel-rng-20261230.html) · 2026-12-30 · completed
 - [Can we distinguish a late satellite update from a broken OpenET feed?](https://tripofisch.com/sturgeon/lab-notebook/delta-openet-refresh-20261230.html) · 2026-12-30 · completed
 - [Do measured Delta floc speeds work at channel scale?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-flocs-20261230.html) · 2026-12-30 · completed
 - [How much channel drag actually erodes the bed?](https://tripofisch.com/sturgeon/lab-notebook/delta-mud-drag-20261230.html) · 2026-12-30 · completed
@@ -300,9 +302,12 @@ Research results can describe a rejected trial. Check the decision before using 
 - [Must every channel report whenever a single current turns?](https://tripofisch.com/sturgeon/lab-notebook/delta-clock-events-20261230.html) · 2026-12-30 · completed
 - [Can a temperature gauge improve its own forecasts?](https://tripofisch.com/sturgeon/lab-notebook/delta-channel-start-20261230.html) · 2026-12-30 · completed
 - [Does predicting the change help at every quarter hour?](https://tripofisch.com/sturgeon/lab-notebook/delta-change-native-20261230.html) · 2026-12-30 · completed
+- [Can a scheduled gauge update recognize a temporarily empty response?](https://tripofisch.com/sturgeon/lab-notebook/delta-cdec-recurring-20261230.html) · 2026-12-30 · completed
 - [Does recovering a missing river reading change which spikes pass?](https://tripofisch.com/sturgeon/lab-notebook/delta-cdec-recovery-screen-20261230.html) · 2026-12-30 · completed
+- [Can a delayed gauge check preserve the batch already entitled to retry?](https://tripofisch.com/sturgeon/lab-notebook/delta-cdec-queue-20261230.html) · 2026-12-30 · completed
 - [Can the California gauge reader detect an empty success without flooding the service?](https://tripofisch.com/sturgeon/lab-notebook/delta-cdec-empty-20261230.html) · 2026-12-30 · completed
 - [Does storing heat in the bed help in other seasons?](https://tripofisch.com/sturgeon/lab-notebook/delta-bed-seasons-20261230.html) · 2026-12-30 · completed
+- [Can suspended sediment alone activate the full pollutant pathway on the map?](https://tripofisch.com/sturgeon/lab-notebook/delta-bed-scope-20261230.html) · 2026-12-30 · completed
 - [Does heat stored in river sediment change the forecast?](https://tripofisch.com/sturgeon/lab-notebook/delta-bed-heat-20261230.html) · 2026-12-30 · completed
 - [Can the mud bed explain the loss of suspended sediment?](https://tripofisch.com/sturgeon/lab-notebook/delta-bed-cycle-20261230.html) · 2026-12-30 · completed
 - [How much does light wind matter for Delta water temperatures?](https://tripofisch.com/sturgeon/lab-notebook/delta-air-transfer-20261230.html) · 2026-12-30 · completed

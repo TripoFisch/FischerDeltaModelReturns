@@ -25,6 +25,8 @@ use fdmr_math::{parcel, rng::Rng};
 use crate::particles::{FlowParticles, NetFlow};
 use crate::{series::Series, MAX_DT};
 
+#[cfg(test)]
+mod animation;
 mod backward;
 mod banks;
 #[cfg(test)]
@@ -240,6 +242,8 @@ pub struct NetworkTracer {
     dispersion: f64,
     time: f64,
     rng: Rng,
+    /// Display seeding, renewal, drift and handoffs must never consume spill draws.
+    flow_rng: Rng,
     parcels: Vec<Parcel>,
     /// The flow particles: each one's place, age and life, s (`crate::PARTICLE_LIFE_S`).
     flow: FlowParticles<Place>,
@@ -305,7 +309,21 @@ pub struct NetworkTracer {
     came_from: Vec<crate::backtrace::Arrival>,
 }
 
+/// A parcel can have zero dispersion too. Select the random stream by purpose.
+#[derive(Clone, Copy)]
+enum Stream {
+    Parcel,
+    Marker,
+}
+
 impl NetworkTracer {
+    fn draws(&mut self, stream: Stream) -> &mut Rng {
+        match stream {
+            Stream::Parcel => &mut self.rng,
+            Stream::Marker => &mut self.flow_rng,
+        }
+    }
+
     /// `dispersion`, m²/s, is the spreading coefficient for every channel.
     #[must_use]
     pub fn new(topo: Topology, start_time: f64, seed: u64, dispersion: f64) -> Self {
@@ -341,6 +359,7 @@ impl NetworkTracer {
             dispersion,
             time: start_time,
             rng: Rng::new(seed),
+            flow_rng: Rng::new(seed ^ 0xD1B5_4A32_D192_ED03),
             parcels: Vec::new(),
             flow: FlowParticles::default(),
             handed_particles: Vec::new(),
@@ -890,7 +909,7 @@ impl NetworkTracer {
     fn move_particles(&mut self, dt: f64, now: &Now) {
         for i in 0..self.flow.len() {
             let old = self.flow.age(i, dt);
-            let p = self.advance(self.flow.places[i], dt, now, 0.0);
+            let p = self.advance_using(self.flow.places[i], dt, now, 0.0, Stream::Marker);
             // A particle that leaves or has lived its life starts again
             // elsewhere. In a pool it stays, well mixed, until the water
             // carries it out (`advance`) or its life ends.
@@ -905,7 +924,7 @@ impl NetworkTracer {
             };
             if renew {
                 let place = self.random_place(now);
-                self.flow.renew(i, place, &mut self.rng);
+                self.flow.renew(i, place, &mut self.flow_rng);
             } else {
                 self.flow.places[i] = p;
             }
@@ -940,11 +959,11 @@ impl NetworkTracer {
             })
             .collect();
         let total: f64 = own.iter().sum::<f64>() + pools.iter().sum::<f64>();
-        let mut r = self.rng.uniform() * total;
+        let mut r = self.flow_rng.uniform() * total;
         for (c, v) in own.iter().enumerate() {
             if r < *v {
                 let (a, b) = self.own_part(c);
-                return Place::Channel(c, a + self.rng.uniform() * (b - a));
+                return Place::Channel(c, a + self.flow_rng.uniform() * (b - a));
             }
             r -= v;
         }
@@ -964,7 +983,7 @@ impl NetworkTracer {
             return;
         };
         let places = (0..n).map(|_| self.random_place(&now)).collect();
-        self.flow.seed(places, &mut self.rng);
+        self.flow.seed(places, &mut self.flow_rng);
         self.handed_particles.clear();
         self.pool_at.clear();
         self.drift_in_pools(0.0);
@@ -1192,7 +1211,7 @@ mod tests {
     }
 
     /// A junction where one channel (0) splits into two (1, 2), 3 to 1.
-    fn split() -> NetworkTracer {
+    pub(super) fn split() -> NetworkTracer {
         let topo = Topology {
             up: vec![0, 1, 1],
             down: vec![1, 2, 3],

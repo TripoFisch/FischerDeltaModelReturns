@@ -116,7 +116,7 @@ impl NetworkTracer {
         let Some(place) = self.at_cut(k) else {
             return false;
         };
-        self.flow.take_in(&mut self.rng, |_| place)
+        self.flow.take_in(&mut self.flow_rng, |_| place)
     }
 
     /// Parcels passed to another reach since the last call.
@@ -146,7 +146,9 @@ impl NetworkTracer {
         bound: bool,
     ) -> Result<(), HandoffError> {
         self.check_handoff_phase(bound)?;
-        let place = self.entry(node).ok_or(HandoffError::NoEntry)?;
+        let place = self
+            .entry(node, Stream::Parcel)
+            .ok_or(HandoffError::NoEntry)?;
         self.take_parcel_in_place(place, mass, &weathering, bound);
         Ok(())
     }
@@ -187,10 +189,10 @@ impl NetworkTracer {
     /// as a parcel would come (`take_parcel`): it takes the place of the
     /// particle furthest through its life, so the number here stays the same.
     pub fn take_particle(&mut self, node: usize) -> bool {
-        let Some(place) = self.entry(node) else {
+        let Some(place) = self.entry(node, Stream::Marker) else {
             return false;
         };
-        self.flow.take_in(&mut self.rng, |_| place)
+        self.flow.take_in(&mut self.flow_rng, |_| place)
     }
 
     /// Flow particles passed to another reach since the last call: the junction each reached.
@@ -211,7 +213,7 @@ impl NetworkTracer {
     /// one of the network's own channels there, in proportion to the flow
     /// leaving the junction into each (or, if none is leaving, any of them
     /// evenly), at the junction's end. None if the junction has none.
-    pub(super) fn entry(&mut self, node: usize) -> Option<Place> {
+    fn entry(&mut self, node: usize, stream: Stream) -> Option<Place> {
         let ours: Vec<(usize, End)> = self.at_node.get(node).map_or_else(Vec::new, |v| {
             v.iter()
                 .copied()
@@ -246,7 +248,7 @@ impl NetworkTracer {
                 w.1 = 1.0;
             }
         }
-        let u = self.rng.uniform();
+        let u = self.draws(stream).uniform();
         super::routing::pick(u, &ways)
     }
 }

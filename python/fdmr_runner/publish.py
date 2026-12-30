@@ -249,15 +249,52 @@ def corrections(calibration: dict | None, reach: str, gauges) -> tuple[list[floa
     return [p.get("wave_scale", 1.0) for p in pairs], [p.get("water_factor", 1.0) for p in pairs]
 
 
+def _omit_station_samples(checks: object) -> None:
+    """The solver stores this same summary in reach.json and shadow.json."""
+    quality = checks.get("operated_quality") if isinstance(checks, dict) else None
+    mud = quality.get("ssc") if isinstance(quality, dict) else None
+    if isinstance(mud, dict):
+        mud.pop("point_samples", None)
+
+
+def _cycle_entry(src: Path) -> dict:
+    """Read a fresh copy. Keep point comparisons in the private solver folder."""
+    entry = json.loads((src / "reach.json").read_text(encoding="utf-8"))
+    entry.pop("sediment_diagnostic", None)
+    _omit_station_samples(entry.get("transport_checks"))
+    return entry
+
+
+def _link_reach_files(src: Path, target: Path) -> None:
+    """Use one public boundary for default, alternative and older cached reaches."""
+    src = src.resolve()
+    for f in src.rglob("*"):
+        if not f.is_file() or f.name in ("reach.json", "sediment-pairs.json") or f.name.endswith(".tmp"):
+            continue
+        dest = target / f.relative_to(src)
+        if f.name == "shadow.json":
+            # This optional report can be replaced concurrently. Read once and
+            # publish a separate, filtered copy. Never mutate a hard link.
+            try:
+                shadow = json.loads(f.read_bytes())
+                if isinstance(shadow, dict):
+                    _omit_station_samples(shadow.get("transport"))
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    _write(dest, shadow)
+            except (FileNotFoundError, ValueError):
+                # A missing or malformed comparison must not lose the water.
+                continue
+        else:
+            _link(f, dest)
+
+
 def add_reach(cdir: Path, src: Path, index: dict) -> None:
     """Add a reach published on its own schedule (such as the Delta's DSM2 run,
     every 6 hours) to this cycle: its files hard-linked in, its entry, with its
     own time axis, added to the index (format 1.1)."""
     src = src.resolve()
-    entry = json.loads((src / "reach.json").read_text(encoding="utf-8"))
-    for f in src.rglob("*"):
-        if f.is_file() and f.name != "reach.json":
-            _link(f, cdir / f.relative_to(src))
+    entry = _cycle_entry(src)
+    _link_reach_files(src, cdir)
     index["reaches"].append(entry)
 
 
@@ -436,7 +473,7 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
             for src in given[vid]:
                 if not (src / "reach.json").exists():
                     raise ValueError(f"not published: no reach.json in {src}")
-                e = json.loads((src / "reach.json").read_text(encoding="utf-8"))
+                e = _cycle_entry(src)
                 base = by_id.get(e["id"])
                 if base is None:
                     raise ValueError(f"its reach {e['id']} is not in this cycle")
@@ -452,9 +489,7 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                     continue
                 _link(f, vdir / rel)
             for src in given[vid]:
-                for f in src.resolve().rglob("*"):
-                    if f.is_file() and f.name != "reach.json":
-                        _link(f, vdir / f.relative_to(src.resolve()))
+                _link_reach_files(src, vdir)
             vindex = json.loads(json.dumps(index))
             vproblems = list(problems)  # the cycle's own, so far
             chosen = {r["id"]: r.get("maths") for r in region.reaches}

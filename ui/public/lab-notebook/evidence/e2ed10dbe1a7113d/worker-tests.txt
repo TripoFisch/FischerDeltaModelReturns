@@ -1,0 +1,61 @@
+import type { ReachEntry } from "../compute-interface/format";
+
+/** Suspended concentration supports the sediment layer on its own. A map
+ * release also needs exchange with the bed and a width to compute depth.
+ * Pools lack a channel width. Leave native suspension-only trials available. */
+export function bedCoefficient(
+  reach: Pick<ReachEntry, "quality_fields" | "sediment"> | undefined,
+  width: number | undefined,
+  kd: number | null,
+): number | null {
+  const ws = reach?.sediment?.settling_velocity_m_s;
+  if (!kd || !Number.isFinite(kd) || kd <= 0 || !ws || !Number.isFinite(ws) || ws <= 0) return null;
+  if (!width || !Number.isFinite(width) || width <= 0) return null;
+  return ["ssc", "bed_mud", "erosion"].every((f) => reach?.quality_fields?.includes(f)) ? kd : null;
+}
+
+/** One substance can be released in several places before the user clears it.
+ * Eligibility does not imply any mass bound at a particular concentration. */
+export function bindingReport(coefficient: number | null, releases: { kd?: number | null }[]) {
+  const eligible = releases.filter((r) => r.kd != null).length;
+  return {
+    kd: eligible ? coefficient : null,
+    withoutBed: coefficient !== null && eligible < releases.length,
+  };
+}
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { bedCoefficient, bindingReport } from "./sediment.ts";
+
+const quality_fields = ["ssc", "bed_mud", "erosion"];
+const reach = { quality_fields, sediment: { settling_velocity_m_s: 0.0001 } };
+
+test("suspended sediment alone or one missing bed field leaves a release dissolved", () => {
+  assert.equal(bedCoefficient({ quality_fields: ["ssc"] }, 10, 5000), null);
+  for (const field of quality_fields) {
+    const partial = { ...reach, quality_fields: quality_fields.filter((f) => f !== field) };
+    assert.equal(bedCoefficient(partial, 10, 5000), null);
+  }
+  assert.equal(bedCoefficient(undefined, 10, 5000), null);
+  assert.equal(bedCoefficient(reach, undefined, 5000), null);
+});
+
+test("a channel needs valid geometry, settling and a positive coefficient", () => {
+  for (const bad of [0, -1, NaN, Infinity]) {
+    assert.equal(bedCoefficient(reach, bad, 5000), null);
+    assert.equal(bedCoefficient(reach, 10, bad), null);
+    assert.equal(bedCoefficient({ ...reach, sediment: { settling_velocity_m_s: bad } }, 10, 5000), null);
+  }
+  assert.equal(bedCoefficient(reach, 10, null), null);
+  assert.equal(bedCoefficient(reach, 10, 5000), 5000);
+});
+
+test("the explanation accounts for all locations and distinguishes a missing coefficient", () => {
+  assert.deepEqual(bindingReport(null, [{}]), { kd: null, withoutBed: false });
+  assert.deepEqual(bindingReport(30, [{ kd: null }]), { kd: null, withoutBed: true });
+  assert.deepEqual(bindingReport(30, [{ kd: 30 }]), { kd: 30, withoutBed: false });
+  for (const group of [[{ kd: 30 }, {}], [{}, { kd: 30 }]]) {
+    assert.deepEqual(bindingReport(30, group), { kd: 30, withoutBed: true });
+  }
+});

@@ -1,0 +1,47 @@
+diff --git a/python/tests/test_solver_publish.py b/python/tests/test_solver_publish.py
+index 01ca38486..05fd7e2ab 100644
+--- a/python/tests/test_solver_publish.py
++++ b/python/tests/test_solver_publish.py
+@@ -153,11 +153,23 @@ def test_sediment_pairs_keep_reference_clock_and_channel_mean(tmp_path):
+     _, folder, _, solver, result, rivers, ground = example(tmp_path)
+     point = Sensor("test", "source", "turbidity_fnu", 20, 0, 50., 0, 1, .5, np.arange(5) + 12.)
+     result.quality = {"ssc": Layer(np.arange(10).reshape(5, 2), np.zeros((5, 3)), "mg/L", [point])}
+-    pub = solver_publish.publish({"reach": "delta"}, tmp_path, tmp_path / "run", folder, result,
+-                                 solver, rivers, ground, tmp_path / "ours")
+-    entry = json.loads((pub / "reach.json").read_text())
+-    assert entry["sediment_diagnostic"] == "delta/sediment-pairs.json"
+-    data = json.loads((pub / entry["sediment_diagnostic"]).read_text())
++    result.checks["operated_quality"] = {"ssc": {"unit": "mg/L m3", "point_samples": {
++        "count": 1, "unavailable": [{"site": "private-site"}]}}}
++    run = tmp_path / "run"
++    run.mkdir()
++    args = tmp_path, run, folder, result, solver, rivers, ground, tmp_path / "ours"
++    default = solver_publish.publish({"reach": "delta"}, *args)
++    assert not (run / "sediment-pairs.json").exists()
++    assert not list(default.rglob("sediment-pairs.json"))
++    cfg = {"reach": "delta", "shadow": {"sediment_sensor_pairs": True}}
++    pub = solver_publish.publish(cfg, *args)
++    assert not list(pub.rglob("sediment-pairs.json"))
++    assert "sediment_diagnostic" not in (pub / "reach.json").read_text()
++    assert "private-site" not in (pub / "reach.json").read_text()
++    for item in default.rglob("*"):
++        if item.is_file():
++            assert item.read_bytes() == (pub / item.relative_to(default)).read_bytes()
++    data = json.loads((run / "sediment-pairs.json").read_text())
+     assert data["issue"] == writer.utc(DAY)
+     assert data["start"] == writer.utc(DAY - 900)
+     assert data["step_s"] == 900 and data["unit"] == "mg/L"
+@@ -165,6 +177,13 @@ def test_sediment_pairs_keep_reference_clock_and_channel_mean(tmp_path):
+     assert site["point"] == [13, 14, 15]
+     assert site["mean"] == [2, 4, 6]
+     assert site["observed_parameter"] == "turbidity_fnu"
++    assert data["point_samples"]["unavailable"] == [{"site": "private-site"}]
++    # A failed optional diagnostic cannot turn an otherwise good layer off.
++    broken = tmp_path / "absent"
++    broken.write_text("not a folder")
++    again = solver_publish.publish(cfg, tmp_path, broken, *args[2:])
++    assert "ssc" in json.loads((again / "reach.json").read_text())["quality_fields"]
++    assert not list(again.rglob("sediment-pairs.json"))
+
+
+ def test_published_day_files_and_failed_replacement(tmp_path, monkeypatch):

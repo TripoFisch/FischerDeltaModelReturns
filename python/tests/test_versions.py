@@ -82,6 +82,46 @@ def read(p: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def test_previous_station_diagnostics_never_join_public_cycles(tmp_path):
+    """The last reach on disk may still follow an older publication contract."""
+    now = int(time.time()) // STEP * STEP - 2 * STEP
+    store = seeded(tmp_path / "store" / "fdmr.sqlite", now)
+    rdir = region_with_versions(tmp_path)
+    extra = dict(quality_fields=["ssc"], sediment_diagnostic="lake/sediment-pairs.json", transport_checks={"operated_quality": {
+        "ssc": {"unit": "mg/L m3", "point_samples": {"unavailable": [{"site": "private-site"}]}}}})
+    lake = linked_reach(tmp_path / "lake", now, "the first model", b"FIRST", **extra)
+    ours = linked_reach(tmp_path / "ours", now, "another model", b"OURS", **extra)
+    for src in (lake, ours):
+        (src / "lake/sediment-pairs.json").write_text("diagnostic")
+        (src / "shadow.json.tmp").write_text("partial")
+        (src / "shadow.json").write_text(json.dumps({"ok": True, "transport": extra["transport_checks"]}))
+    cycle = publish.publish(rdir, store, tmp_path / "out", days=2, datums={}, ahead=2,
+                            extra_reaches=[lake], versions={"ours": [ours]})
+    assert not list(cycle.rglob("sediment-pairs.json"))
+    assert not list(cycle.rglob("shadow.json.tmp"))
+    for folder, src in [(cycle, lake), (cycle / "versions/ours", ours)]:
+        entry, = [r for r in read(folder / "index.json")["reaches"] if r["id"] == "lake"]
+        assert "sediment_diagnostic" not in entry
+        assert entry["quality_fields"] == ["ssc"]
+        assert entry["now"] == publish.utc(now)
+        assert (folder / "lake/2026-11-30.fdf").read_bytes() == (src / "lake/2026-11-30.fdf").read_bytes()
+        assert entry["transport_checks"]["operated_quality"]["ssc"] == {"unit": "mg/L m3"}
+        assert (src / "lake/sediment-pairs.json").read_text() == "diagnostic"
+        assert "sediment_diagnostic" in read(src / "reach.json")
+        assert read(folder / "shadow.json") == {"ok": True, "transport": entry["transport_checks"]}
+        assert "point_samples" in read(src / "shadow.json")["transport"]["operated_quality"]["ssc"]
+
+
+def test_unreadable_optional_shadow_does_not_publish_or_stop_the_reach(tmp_path):
+    src = linked_reach(tmp_path / "lake", 2 * 86400, "test", b"water")
+    (src / "shadow.json").write_text("not JSON")
+    index = {"reaches": []}
+    publish.add_reach(tmp_path / "cycle", src, index)
+    assert index["reaches"][0]["id"] == "lake"
+    assert not (tmp_path / "cycle/shadow.json").exists()
+    assert (tmp_path / "cycle/lake/2026-11-30.fdf").read_bytes() == b"water"
+
+
 def test_each_version_is_a_whole_cycle_and_the_default_stays_where_it_was(two):
     now, out, cdir, lake, ours = two
     index = read(cdir / "index.json")

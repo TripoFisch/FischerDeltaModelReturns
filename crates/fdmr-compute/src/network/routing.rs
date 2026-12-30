@@ -230,8 +230,19 @@ impl NetworkTracer {
         }
     }
 
+    pub(super) fn advance(&mut self, place: Place, dt: f64, now: &Now, k: f64) -> Place {
+        self.advance_using(place, dt, now, k, Stream::Parcel)
+    }
+
     /// Move one thing for `dt` s under `now`. `k` is its dispersion (0 for flow particles).
-    pub(super) fn advance(&mut self, mut place: Place, dt: f64, now: &Now, k: f64) -> Place {
+    pub(super) fn advance_using(
+        &mut self,
+        mut place: Place,
+        dt: f64,
+        now: &Now,
+        k: f64,
+        stream: Stream,
+    ) -> Place {
         let mut left = dt;
         // Thin cells can flush many times in a minute. Bound rapid
         // recirculation, keeping the previous limit on channel crossings.
@@ -260,12 +271,12 @@ impl NetworkTracer {
                     if out <= 0.0 || left <= 0.0 {
                         return place;
                     }
-                    let wait = now.wait_for_exit(p, left, out, self.rng.uniform());
+                    let wait = now.wait_for_exit(p, left, out, self.draws(stream).uniform());
                     if wait >= left {
                         return place;
                     }
                     left -= wait;
-                    let (u1, u2) = (self.rng.uniform(), self.rng.uniform());
+                    let (u1, u2) = (self.draws(stream).uniform(), self.draws(stream).uniform());
                     match pick(u1, &ways) {
                         // Leaving by a link: arrive at its junction and carry on from there.
                         Some(PoolExit::Link(node)) => match self.route(now, node, u2) {
@@ -284,7 +295,7 @@ impl NetworkTracer {
                     let len = self.topo.length[c];
                     let f = (x / len).clamp(0.0, 1.0);
                     let u = now.u_up[c] * (1.0 - f) + now.u_down[c] * f;
-                    let nx = parcel::step_along_channel(x, u, k, left, &mut self.rng);
+                    let nx = parcel::step_along_channel(x, u, k, left, self.draws(stream));
                     if let Some((at, down, id)) = self.cut.get(c).copied().flatten() {
                         let s = at * len;
                         let past = |p: f64| if down { p >= s } else { p <= s };
@@ -331,7 +342,7 @@ impl NetworkTracer {
                     };
                     let moved = (nx - x).abs().max(f64::EPSILON);
                     left *= (over / moved).clamp(0.0, 1.0);
-                    let u = self.rng.uniform();
+                    let u = self.draws(stream).uniform();
                     match self.route(now, node, u) {
                         Some(next) => place = next,
                         // Nothing leaving: wait at the end of the channel.

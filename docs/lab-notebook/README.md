@@ -12,6 +12,22 @@ missing evidence and invalid records. Public evidence is copied byte for byte;
 manifest.json records its SHA-256 hashes. Large native archives stay on compute;
 publish compact receipts and state that access limitation.
 
+## Replaying earlier results
+
+When a cited source file changes, preserve the tested bytes under
+`docs/lab-notebook/snapshots/<entry-id>/<original-path>` before regenerating.
+The manifest records the actual source path and checksum. A later checkout
+may have a different live copy of that module. Use the experiment's recorded
+revision or restore the listed snapshots at their original paths **in a
+separate scratch copy**. Include related entries when two experiments used
+the same receipt. Verify the stored checksum before running the instructions.
+
+For example, the missing-interval and changing-field checks share a receipt.
+Use revision `e5bba70e6` for their exact source checks. To check movement on
+a newer engine, capture the focused Rust output on that engine and pass the
+resulting log to the earlier verifier in the scratch copy. The verifier checks
+the original source hashes as well as the numerical results.
+
 ## Experiment first
 
 Record every study, including operational and reporting checks. Put routine

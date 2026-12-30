@@ -67,8 +67,11 @@ own flows. They still need independent forecast validation.
 * **Sediment.** Observations use turbidity converted to estimated sediment
   concentration. A [longer warm-up with updated inputs](../tools/validation/delta_holland_remap_20261230/README.md)
   reduced the error at Holland Cut but made Rio Vista worse. That change
-  remains outside the model. The optional station file compares two
-  modeled values at a gauge, a local sample and the channel mean.
+  remains outside the model. A private station file compares the local
+  model estimate to the channel mean. Public cycles keep the mean.
+  Showing suspended sediment does not establish a pollutant's fate on
+  the bed. At releases without support for settling and erosion the map
+  treats the pollutant as dissolved and labels this approximation.
 * **Tidal currents.** [Turner Cut](../tools/validation/delta_turner_pressure_20261230/README.md)
   reversed too early. Changing the island geometry and storage reduced
   the average flow error while leaving the wrong direction on 144 of
@@ -116,6 +119,12 @@ Historical experiments and the 67-study `v2.0.0` program (`E1` + `C1–C150`, in
 | Habitat and floods | Sourced habitat rules, stage categories, terrain/connected-water diagnostics and satellite comparisons where supported | Habitat scores are not catch probabilities. Gauge stage and a terrain mask are not a validated inundation forecast or surveyed levee crest. Missing depth/stage and unknown water must remain distinguishable from dry ground. |
 
 ## Particle mathematics and clocks
+
+The network uses separate random streams for display markers and modeled
+releases. In the [seeded check](../tools/validation/delta_parcel_rng_20261230/README.md)
+the same spill followed the same route even as the display density and
+animation time changed. This check held the water, clock and physical
+step schedule fixed. It does not test accuracy against a field spill.
 
 The default internal maximum step is **60 seconds**. On a mesh, deterministic
 velocity uses a spatial midpoint step with the fields held at the outer step's
