@@ -1,0 +1,71 @@
+{
+  "extent": [
+    -121.661,
+    38.667,
+    -121.652,
+    38.672
+  ],
+  "noaa": {
+    "count": 1706,
+    "extent": [
+      -122.14430194114661,
+      37.62385873999355,
+      -121.19534485254651,
+      38.5901376233912
+    ],
+    "reaches_south_edge": false,
+    "sha256": "697f904c72c9fcd887028e62b8e663bd386bd8404809d44c7ee377485a783a1b",
+    "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Sacramento_DEM_2017_9368/tileindex_CA_Sacramento_DEM_2017.zip"
+  },
+  "products": {
+    "dem": {
+      "bytes": 4384,
+      "items": [
+        {
+          "boundingBox": {
+            "maxX": -121.62071617214825,
+            "maxY": 38.751901174292314,
+            "minX": -121.73417175971173,
+            "minY": 38.660396774925125
+          },
+          "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CA_NoCAL_Wildfires_B5a_2018/TIFF/USGS_1m_x61y429_CA_NoCAL_Wildfires_B5a_2018.tif",
+          "publicationDate": "2020-01-08",
+          "title": "USGS one meter x61y429 CA NoCAL Wildfires B5a 2018"
+        }
+      ],
+      "sha256": "96c1704868d5506792d16f3c403d625b0661cdab6de778335653d508a2062681",
+      "total": 1,
+      "url": "https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Digital+Elevation+Model+%28DEM%29+1+meter&bbox=-121.661%2C38.667%2C-121.652%2C38.672&max=100&outputFormat=JSON"
+    },
+    "laser": {
+      "bytes": 7624,
+      "items": [
+        {
+          "boundingBox": {
+            "maxX": -121.64791647554988,
+            "maxY": 38.67231851317481,
+            "minX": -121.66219232173992,
+            "minY": 38.666099260400976
+          },
+          "downloadURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_NoCAL_3DEP_Supp_Funding_2018_D18/CA_NoCAL_Wildfires_B5a_2018/LAZ/USGS_LPC_CA_NoCAL_3DEP_Supp_Funding_2018_D18_w2185n2034.laz",
+          "publicationDate": "2020-01-07",
+          "title": "USGS Lidar Point Cloud CA_NoCAL_3DEP_Supp_Funding_2018_D18 w2185n2034"
+        },
+        {
+          "boundingBox": {
+            "maxX": -121.6590976674495,
+            "maxY": 38.669938016982655,
+            "minX": -121.67337400020372,
+            "minY": 38.663720056689755
+          },
+          "downloadURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_NoCAL_3DEP_Supp_Funding_2018_D18/CA_NoCAL_Wildfires_B5a_2018/LAZ/USGS_LPC_CA_NoCAL_3DEP_Supp_Funding_2018_D18_w2186n2034.laz",
+          "publicationDate": "2020-01-07",
+          "title": "USGS Lidar Point Cloud CA_NoCAL_3DEP_Supp_Funding_2018_D18 w2186n2034"
+        }
+      ],
+      "sha256": "999f578ca78bf2e510adafbf1406133072175c620bbe66fb7b77323161746749",
+      "total": 2,
+      "url": "https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Lidar+Point+Cloud+%28LPC%29&bbox=-121.661%2C38.667%2C-121.652%2C38.672&max=100&outputFormat=JSON"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "hope216-fields-planting-20261230",
+  "title": "Could regional rice planting dates distinguish irrigation from flood recession?",
+  "question": "Can public weekly California rice progress constrain the seasonal timing of newly supplied field water independently of the satellite labels?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Regional planting accelerated between the two May recessions. The state figures cannot identify an individual field delivery.",
+  "method": [
+    "Use publicly archived USDA National Agricultural Statistics Service Crop Progress reports or the California crop report. Extract California rice percentage planted and emerged where published. Restrict to May optical windows in 2020 to 2023. Use the latest weekly release strictly before the given image date, never a later report for the previous week. Preserve report date, week ending, table, units, status and digest. Restrict acquisition to complete public files of at most two megabytes each. No credentials, account, protected outcomes or large archive.",
+    "Require a complete and separately checked California row in the national or state report with known week ending and publication time. Compare current result with the same seasonal progress one year earlier or the supplied five-year average, separately labeled. Skip missing reports and unsupported periods without substituting assumptions."
+  ],
+  "measured": [
+    "Record number of available pre-image releases, percentage point differences and limits on inferred standing water. The planted fraction is regional timing evidence only. No operating rule, field date or delivery rate may be inferred as fact."
+  ],
+  "limitations": [
+    "Individual dates and cultivation methods vary by farm and annual crop choice. Emergence need not imply standing water. Field use maps can be revised after the observation.",
+    "These percentages describe all California rice. A later statewide release can cover a survey week that predates the target, so only releases already issued are used."
+  ],
+  "physics": "The interval between planting and emergence is a possible indicator of recent agricultural supply. A rice crop can also be established using different practices.",
+  "prediction": "The study uses observed conditions or field sections to test a mechanism. It does not measure an issued forecast or performance against a competitor.",
+  "decision": "Keep this as an adverse seasonal control, without assigning any specific delivery or diversion.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Nine USDA reports supported ten May images. Each release date was one to seven days before the image. California rows in the text and PDF versions agreed.",
+    "On 8, 15 and 22 May 2023 the statewide share of rice planted was 15, 40 and 60 percent. The emerged share was 1, 2 and 15 percent."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_fields_20261230/verify216.py STUDY_CACHE EARLIER_ROOT MODERATE_CACHE CHANNEL_CACHE FIELDS_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T17:48:15.462889+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T18:04:11.916657+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_fields_20261230/fields-planting.md"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/progress.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/planting.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/cropseason.py",
+      "label": "USDA report catalog and dates"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/releasetimes.py",
+      "label": "Paired source retrieval"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}

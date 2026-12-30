@@ -1,0 +1,87 @@
+{
+  "id": "hope216-fields-atlas-20261230",
+  "title": "Can California field inventories independently identify the wet boundary?",
+  "question": "Which official irrigated land, field, channel, levee and outlet layers actually cover the target, and how current are they?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Public maps identify field divisions and candidate waterways, with no dated gate states for the selected site.",
+  "method": [
+    "Use anonymous official data and public agency metadata only, with bounded requests and no account, signed archive, rate-limit retry or protected outcomes. Look for pre-February 2023 crop or physical field boundaries on the California water agency or state land repositories. Include recent revisions only as clearly labeled retrospective checks. Seek an independent water network or hydraulic structure description that might explain a division in the floodway.",
+    "Filter candidates by the registered study footprint, source, year and available metadata independently of location fit. Read only public feature geometry and scientific categories, omitting ownership and incidental attributes. Preserve official URLs, coordinate systems and digests for all selected sources and record unavailable services."
+  ],
+  "measured": [
+    "Report the number and vintage of useful mapped layers, scale limitations, key failures and whether their data include hydraulic states or dated discharge. Record which evidence dates predate the target."
+  ],
+  "limitations": [
+    "A map of agricultural uses can derive from similar imagery and may have later revisions. It cannot measure gate position, a pump schedule or realized irrigation.",
+    "A missing feature or unavailable endpoint cannot establish that a controlling structure is absent."
+  ],
+  "physics": "The field and channel sources have different definitions and survey dates. A map feature is a candidate for an independently checked connection.",
+  "prediction": "The study uses observed conditions or field sections to test a mechanism. It does not measure an issued forecast or performance against a competitor.",
+  "decision": "Restrict the crop comparison to these four documented sources and label later revisions clearly. Carry mapped control locations as geographic evidence only.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "The state inventory listed 33 crop resources. The 2020 to 2023 polygon services worked. Our requests for earlier 2016, 2018 and 2019 services did not resolve their metadata.",
+    "The four service items were created in March 2023, April 2024, March 2025 and April 2026. Even the earlier crop years are retrospective evidence for the February 2023 event.",
+    "The earlier emergency-services mapping included 27 local waterway records, 28 levee records and two gates. We found no pump or weir record in that selection."
+  ],
+  "reproduction": [
+    "Use the Woodland archive and earlier Woodland inputs described in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_fields_20261230/verify216.py STUDY_CACHE EARLIER_ROOT MODERATE_CACHE CHANNEL_CACHE FIELDS_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T17:32:19.381891+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T18:04:11.916657+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_fields_20261230/fields-atlas.md"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/atlas.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/atlas.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/official.py",
+      "label": "Public source inventory"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/directories.py",
+      "label": "State item metadata"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/layers.py",
+      "label": "Field layer metadata"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/field_sources.py",
+      "label": "Reproducible source and cache checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_fields_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}
