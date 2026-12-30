@@ -1,0 +1,52 @@
+{
+  "id": "hope216-equilibrium-20261230",
+  "title": "Can a pool that nearly matches river level still reverse flow?",
+  "question": "Why does the isolated gate solver stall at tight tolerances near equal heads? Can the same physical equations be satisfied without changing operating tolerances or abandoning small reversing flows?",
+  "phase": "Whole-system quality assessment",
+  "status": "running",
+  "summary": "Six prior numerical stops occurred on flat imposed stages. Test whether the constitutive law, floating-point subtraction or iteration across parallel devices explains these stops.",
+  "method": [
+    "Use only the six all-gates stops previously reported in pool-precision-transition, backed by the same prescribed BEN stages and operating geometry from the local archive. Do not read new field or image outcomes, closed-gate results for selection or any protected period. This is a numerical replay, with no forecast issue or withheld score. Reproduce the pre-stop state and native failure before interpreting it. Keep the same time step, theta, gravity, storage curve, geometry and original diagnostic tolerances. Do not change operational settings.",
+    "At a common prescribed boundary, reduce the opening equations to one scalar volume balance after exactly evaluating the device laws. Compare ordinary bisection in absolute stage, an independent signed square-root head coordinate with a safeguarded root or bracket and a high-precision reference where geometry permits. Check head quantization with adjacent representable stages and conservation with a local integral of storage. Check exact balance, positive and negative ordinary heads, reversals and small differences. Compare laws directly against native flows and include at least one case away from equal heads.",
+    "Independently eliminate linearized device increments at an imposed common stage to inspect the role of the flow derivative floor and stage or volume cancellation. Compare the original slope, a local unfloored derivative diagnostic where nonsingular and a separate remedy based on a common head. Check whether the coupled error saturates or decays, retaining inconclusive cases. Attribute an adaptive failure specifically to a reproduced path only. A full-step calculation alone cannot prove the cause of a subdivided retry.",
+    "Keep exact-rest and regular flow controls. Prefer a proposed scalar reference only if it preserves the constitutive law in both directions, a unique bracket for admissible inputs and storage closure. Require flow agreement within 1e-8 cubic metres per second and absolute one-step closure within 1e-6 cubic metres in the reduced comparison, report any failure, and report the separate error when converting back to absolute stage. No general solver, tolerance or scientific model change here."
+  ],
+  "measured": [
+    "First native failure, stage and flow state, adjacent level spacing, signed exchange by opening, device consistency, remaining flow update after 40 iterations, stepwise water error and differences among candidate roots. Report both the numerical and physical scale of the differences."
+  ],
+  "limitations": [
+    "This is the prescribed single-pool problem with fixed settings and no intervening channels. It has no independent observation of local head or flow. Numerical precision alone cannot establish field accuracy or a benefit for connected networks."
+  ],
+  "reproduction": [
+    "Run the bounded offline comparisons on the existing native extension. Preserve source and input hashes and repeat against the frozen receipts."
+  ],
+  "physics": "This is a numerical consistency check on existing equations.",
+  "physics_verdict": "diagnostic",
+  "prediction": "No forecast score or comparison to another model.",
+  "prediction_verdict": "not-evaluated",
+  "decision": "Retain all current settings pending evidence.",
+  "decision_verdict": "research",
+  "results": [
+    "Pending offline checks."
+  ],
+  "date": "2026-12-30",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T19:14:29.199221+00:00 before evaluating new results."
+    }
+  ],
+  "inputs": {
+    "tools/validation/pool_precision_transition_20261230/precision.json": "9c7e027d2ee19a80a472785dd5f0d81d8f35eedecd7aacc9e204519e2fe9620b",
+    "tools/validation/pool_precision_transition_20261230/precision.py": "048d71a77892c381ba56f6fc440cffe771c10c75250cb8d5b71fc8687cc78abd",
+    "tools/validation/pool_precision_transition_20261230/plan.json": "fbf5f30bd8101778678d82cbb00b280a0ead6401a7cb15662e4b4e32fe90b2a7",
+    "tools/validation/mccormack_live_pool_20261230/pool.py": "d1d36553500b6c148d970d65219a6ec04015b3208810e251561a8b7d1441515b",
+    "crates/fdmr-math/src/saint_venant/gate.rs": "c531e6794930907131208c2f1cb1848e70fa1bd1cebede26c905db7e5c47c7de",
+    "crates/fdmr-math/src/saint_venant/mod.rs": "a16fa947449c9bd01a2439774f1d5a51bfbdaa8834d2d40b962111d4b6555f7e",
+    "crates/fdmr-math/src/saint_venant/section.rs": "85821c623ad16a68e03b1e1d0cbc8b8449e6007f647d82a9bda9683a696a9df8",
+    "crates/fdmr-py/src/lib.rs": "2bde89b7efd88900fb92aa218420a3eeb6ca3d313808d8663d2de1f0792ff9b7",
+    "tools/validation/flooded_ground/stage_ben.json": "f06e84616650f1e3fcff8d21903cfe4456d506ac6d4fc986a3f150f3afe0367e",
+    "python/fdmr_plugins/dsm2/operate.py": "ccacced7faabc30a7e9cac5abcdbd166fc6ce9874ea1d9d8148e18e960b31cb3",
+    "crates/fdmr-math/src/lib.rs": "e06372121b0633ee34cbc8797dc55c3eea7897c8f0421061ebd4136421eb3632"
+  }
+}
