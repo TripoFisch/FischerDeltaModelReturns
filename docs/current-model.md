@@ -55,6 +55,12 @@ comparisons. These historical periods overlap.
 The 2.1.4 Delta map lacks temperature and sediment. The local experiment adds
 independent temperature and suspended sediment layers from Sturgeon's flows when
 inputs and conservation checks pass. These layers still need forecast validation.
+Six development replays support testing an alternative heat calculation when
+weather forecasts are missing. The last thermometer reading still wins overall
+where both are available. Sediment checks use a turbidity conversion. The
+optional station file pairs local estimates with the existing channel means.
+Floodplain display now follows changing cell volume. A controlled New Hope
+test verified display and drawdown, while actual flood timing remains unverified.
 NOAA supplies the Bay and
 offshore currents. Copernicus supplies the sea off the Rhine–Meuse.
 The other eight tidal networks all use Sturgeon. See the

@@ -58,6 +58,7 @@
   let displayWater: DisplayWater | undefined;
   let waterSupportState = $state<"loading" | "ready" | "unavailable" | null>(null);
   let supportMismatch = $state(false);
+  let wetGround = $state(0);
   let missingInterfaces = $state<InterfaceGap[]>([]);
   const FLOW_PARTICLES = 900;
   const NOW_SPEEDUP = 900; // in "Now", 1 s on screen shows 15 min of the water's motion
@@ -577,6 +578,7 @@
       const noBanks = waterSupportState === "loading" || waterSupportState === "unavailable";
       const s = drawFrame(map, reach, f, nets, meshes, lineReaches, displayWater, noBanks, particleCanvas);
       supportMismatch = s.omitted > 0 || s.unmatchedParcels > 0;
+      wetGround = f.networks.reduce((total, nf) => total + (nf.wetGround?.length ?? 0), 0);
     }
   });
   onDestroy(() => {
@@ -1083,6 +1085,7 @@
         {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
         {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
         {#if missingInterfaces.length}<p class="release-line" title={text.interface_support_detail}>{text.interface_support_missing}</p>{/if}
+        {#if wetGround > 0}<p class="release-line">Modelled floodplain water · {wetGround.toLocaleString()} cells over 1 cm deep. Each dot marks a cell centre.</p>{/if}
         {#if solverOnly(region)}<p class="release-line">Delta · Sturgeon solver{qualityNote ? " · " + qualityNote : ""}</p>{/if}
         {#if versionMissing && versionShown}<p class="release-line version-missing">{text.version_missing.replace("{asked}", versionMissing).replace("{shown}", versionShown.name)}</p>{/if}
         {#if whatifId}

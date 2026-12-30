@@ -89,7 +89,7 @@ def geometry(base, region_dir, grid, solver, rivers, ground):
         points = [block.where(int(cell)) for cell in cells]
         for cell, (lon, lat) in zip(cells, points):
             pools.append({"id": f"{name}:{cell}", "lon": lon, "lat": lat, "points": [[lon, lat]], "nodes": [],
-                          "area_m2": block.dx ** 2, "bottom_m": block.bed[cell]})
+                          "area_m2": block.dx ** 2, "bottom_m": block.bed[cell], "floodplain_cell": True})
         for a, b in zip(basin.face_a, basin.face_b, strict=True):
             ax, ay = points[a]
             bx, by = points[b]
@@ -161,12 +161,17 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
         omit.append("inflow sediment")
     assumptions = [a for a in reference.get("assumptions", []) if a.get("input") not in ("flows", "salinity")
                    and not a.get("input", "").startswith(tuple(omit))]
+    heat_check = result.checks.get("operated_quality", {}).get("temperature", {})
+    if "temperature" in layers and heat_check.get("weather_extension") == "equal_flux_weekly_cycle":
+        assumptions.append({"input": "weather for experimental temperature",
+                            "how": "No forecast available. The model averages heat flux from the last 25 hours "
+                                   "of weather and a second estimate from the previous week by time of day."})
     if layers:
         assumptions.append({"input": "experimental channel water quality",
                             "how": "Each extra layer starts at its mean incoming concentration or temperature. "
                                    "Channels exchange heat with the air or mud with an initially bare bed. "
                                    "Pools and flooded areas transport these properties without local exchange. "
-                                   "Accuracy against independent readings remains untested."})
+                                   "Historical comparisons are preliminary. Issued accuracy remains unverified."})
     assumptions.extend([{"input": "flows", "how": "Our Saint-Venant solver from the reference run's starting water, with operated gates."},
                         {"input": "salinity", "how": "Our network transport carries EC on the solver's water. Salinity is PSS-78 from EC."}])
     for source, report in result.checks.get("salt_supply", {}).items():
@@ -233,6 +238,17 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
         reach.write(grid.net, result.water, stage / rid, grid.qext_at, grid.qext_pool, exports, STEP, rid,
                     records=water_rows, quality=(ec_rows, result.channel_ec, result.pool_ec, result.basin_ec),
                     tracers=layers, level=result.channel_level[ec_rows], write_geometry=False)
+        if "ssc" in layers and layers["ssc"].samples:
+            # Measurement experiment only. Existing map fields and forecast ledger keep channel means.
+            mud = layers["ssc"]
+            entry["sediment_diagnostic"] = f"{rid}/sediment-pairs.json"
+            _write_json(stage / rid / "sediment-pairs.json", {
+                "schema": 1, "issue": reference["now"], "start": start, "step_s": STEP,
+                "unit": mud.unit, "method": "linear between cell centres, constant to end faces",
+                "stations": [{"site": p.site, "source": p.source, "observed_parameter": p.parameter,
+                              "channel": p.channel, "distance_m": p.distance_m,
+                              "point": p.values[ec_rows].tolist(),
+                              "mean": mud.channels[ec_rows, p.column].tolist()} for p in mud.samples]})
         _write_json(stage / "reach.json", entry)
         dest = out_root / stamp
         if dest.exists():

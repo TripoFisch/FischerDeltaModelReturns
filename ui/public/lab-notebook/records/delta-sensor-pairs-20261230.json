@@ -1,0 +1,72 @@
+{
+  "id": "delta-sensor-pairs-20261230",
+  "title": "How can the next Delta run preserve a fair point comparison?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The model can now keep an estimated sediment concentration at each gauge alongside the channel mean without changing the water or sediment simulation.",
+  "question": "Can the solver retain channel averages and the estimated sediment at each instrument without changing predictions used for the existing score?",
+  "method": [
+    "Write a separate experimental sediment series inside the local solver output. Preserve all ordinary water-quality fields, issue times and existing ledger series."
+  ],
+  "measured": [
+    "Compare paired output against the independently recomputed values in all three available replays. Require exact channel identity, no invented series for invalid stations, correct publication time alignment, no changes to reference score history and a tested legacy path."
+  ],
+  "results": [
+    "For October 18, November 2 and November 19, compare five point estimates per timestamp against an independent interpolation through the solved channel cells. The 30,255 model samples agreed to within 3.6 times ten to the minus fifteen mg/L.",
+    "The channel and storage arrays remained identical in all three replays. A test crossing midnight checked that the exported point and mean use the same issue time, first timestamp, quarter-hour spacing and partial-day bounds."
+  ],
+  "limitations": [
+    "The instrument measures turbidity. Field validation still requires independent suspended sediment concentrations and representative sampling depths.",
+    "Retrospective hydraulic inputs and later measurement retrievals limit this to development testing. No reserved forecast period was opened."
+  ],
+  "reproduction": [
+    "Start with the development bundle and the separate verification archive. The attached replay instructions specify the commands, origin times, filters and summary files."
+  ],
+  "physics": "The extra calculation only reads the current concentration field. It converts the configured distance from feet to metres and interpolates at cell centres, holding the closest centre out to either end.",
+  "prediction": "Agreement here verifies extraction and timing. The 30,255 checks compare two calculations on the same model water. They are separate from measurements.",
+  "decision": "Keep paired values as an optional private diagnostic. Leave the map, ledger and headline comparison on the original channel mean.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before candidate evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and recorded the results. Keep paired values as an optional private diagnostic. Leave the map, ledger and headline comparison on the original channel mean."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Controls, candidates and acceptance rules",
+      "path": "tools/validation/delta_quality_paths_20261230/delta-sensor-pairs.md"
+    },
+    {
+      "label": "Replay instructions and data requirements",
+      "path": "tools/validation/delta_quality_paths_20261230/replay.md"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/delta_quality_paths_20261230/verify.py"
+    },
+    {
+      "label": "Integrated solver checks and budgets",
+      "path": "tools/validation/delta_quality_paths_20261230/wired.json"
+    },
+    {
+      "label": "operated_quality.py",
+      "path": "python/fdmr_plugins/dsm2/operated_quality.py"
+    },
+    {
+      "label": "test_solver_publish.py",
+      "path": "python/tests/test_solver_publish.py"
+    },
+    {
+      "label": "test_delta_quality_paths.py",
+      "path": "python/tests/test_delta_quality_paths.py"
+    }
+  ]
+}

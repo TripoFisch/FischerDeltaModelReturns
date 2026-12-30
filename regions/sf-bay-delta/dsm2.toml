@@ -601,6 +601,10 @@ held_out = [
 [shadow]
 # Local trial. Use the same issue-time inputs, never reference model output.
 transport_quality = true
+# Side-by-side diagnostics only. The ledger continues to use channel means.
+sediment_sensor_pairs = true
+# Only when all forecast weather is missing and the preceding week is supported.
+missing_weather_flux = true
 days = 21
 version = "ours"
 # Only a dry section in this added river may trigger a full-window restart

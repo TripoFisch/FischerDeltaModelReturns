@@ -203,7 +203,8 @@ def ssc_series(store: Store, f: dict, t0: int, n: int, now: int) -> tuple[list[f
 WEATHER = ("air_temperature", "dew_point", "wind_speed", "cloud_cover", "air_pressure")
 
 
-def weather(store: Store, tcfg: dict, t0: int, n: int, now: int, use_forecast: bool) -> tuple[dict[str, list[float]], dict[str, str]]:
+def weather(store: Store, tcfg: dict, t0: int, n: int, now: int, use_forecast: bool,
+            *, support: dict | None = None) -> tuple[dict[str, list[float]], dict[str, str]]:
     """The Delta's weather on the 15-minute grid from t0: the mean of the
     region's weather stations up to now (NOAA's archive and the Weather
     Service's recent observations of each), then the Weather Service's forecast,
@@ -231,6 +232,7 @@ def weather(store: Store, tcfg: dict, t0: int, n: int, now: int, use_forecast: b
         if not known:
             raise ValueError(f"no weather data for {p}")
         i_now = known[-1]
+        week_samples = sum(v is not None for v in g[-7 * DAY // STEP:])
         g += [None] * (n - len(g))
         last = None
         if fc:
@@ -244,6 +246,8 @@ def weather(store: Store, tcfg: dict, t0: int, n: int, now: int, use_forecast: b
             day = [v for v in g[max(0, i_now - 99) : i_now + 1] if v is not None]
             g = g[: i_now + 1] + [sum(day) / len(day)] * (n - i_now - 1)
             how[p] = "held at its 25 h mean"
+        if support is not None:
+            support[p] = dict(forecast=last is not None, week_samples=week_samples, age_steps=i_cut - i_now)
         out[p] = filled(g)
     return out, how
 
@@ -754,12 +758,13 @@ def main(argv: list[str] | None = None) -> int:
     # operated transport must never import a QUAL or GTM output field.
     own_quality = not hindcast and cfg.get("shadow", {}).get("transport_quality", False)
     forcing_weather = forcing_temp = forcing_sed = None
+    weather_support = {}
     tcfg = cfg.get("temperature")
     if tcfg and len(settings.mains) > 1:
         from fdmr_plugins.dsm2 import temperature
 
         try:
-            wx, how = weather(store, tcfg, t0, n, now, use_forecast=not hindcast)
+            wx, how = weather(store, tcfg, t0, n, now, use_forecast=not hindcast, support=weather_support)
             measured = [carried_on(store, f, t0, n, now, use_river_forecasts=False) for f in tcfg["water"]]
         except ValueError as error:
             # Missing optional heat inputs must not discard EC or the independent mud run.
@@ -815,7 +820,8 @@ def main(argv: list[str] | None = None) -> int:
     if own_quality:
         from fdmr_plugins.dsm2 import operated_quality
 
-        operated_quality.write_inputs(run_dir, t0, now // STEP * STEP, forcing_weather, forcing_temp, forcing_sed)
+        operated_quality.write_inputs(run_dir, t0, now // STEP * STEP, forcing_weather, forcing_temp, forcing_sed,
+                                      weather_support=weather_support)
     t_side = time.time()
     done = study.side_by_side([(p, m, big) for p, m, big, _, _ in jobs], run_dir, settings.temp_dir)
     for _, main, _, label, required in jobs:

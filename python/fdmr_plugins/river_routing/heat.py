@@ -73,17 +73,22 @@ def _doy(t: float) -> int:
     return time.gmtime(t).tm_yday
 
 
+def radiation(tw, ta, e_air, rs, cloud):
+    """Net short- and long-wave flux into the water (W/m²), air vapour pressure in mmHg."""
+    sky = (SIGMA * (ta + 273.15) ** 4 * (BRUNT_A + BRUNT_B * np.sqrt(np.clip(e_air, 0, None))) * (1 - LONGWAVE_REFLECTED)
+           * (1 + CLOUD_LONGWAVE * np.clip(cloud, 0, 1) ** 2))
+    back = EMISSIVITY * SIGMA * (tw + 273.15) ** 4
+    return (1 - ALBEDO) * rs + sky - back
+
+
 def net_flux(tw: np.ndarray, ta: np.ndarray, td: np.ndarray, wind_10m: np.ndarray, rs: np.ndarray,
              cloud: np.ndarray | float = 0.0) -> np.ndarray:
     """Net heat into the water through its surface, W/m2 (positive warms)."""
     e_air = vapour_mmhg(td)
     f_u = (19.0 + 0.95 * (wind_10m * WIND_7M) ** 2) * CAL_CM2_D  # W/m2 per mmHg
-    sky = (SIGMA * (ta + 273.15) ** 4 * (BRUNT_A + BRUNT_B * np.sqrt(np.clip(e_air, 0, None))) * (1 - LONGWAVE_REFLECTED)
-           * (1 + CLOUD_LONGWAVE * np.clip(cloud, 0, 1) ** 2))
-    back = EMISSIVITY * SIGMA * (tw + 273.15) ** 4
     conduction = BOWEN * f_u * (tw - ta)
     evaporation = f_u * (vapour_mmhg(tw) - e_air)
-    return (1 - ALBEDO) * rs + sky - back - conduction - evaporation
+    return radiation(tw, ta, e_air, rs, cloud) - conduction - evaporation
 
 
 def _tributary_mix(inflows, i, flow, area, dx, speed):

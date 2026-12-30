@@ -269,6 +269,8 @@ export interface NetworkGeometry {
     area_m2: number;
     /** Its bottom's elevation, m. */
     bottom_m?: number;
+    /** Finite-volume ground cell. Its area is a footprint, wet only at a given time. */
+    floodplain_cell?: boolean;
     lon?: number;
     lat?: number;
     points?: [number, number][];

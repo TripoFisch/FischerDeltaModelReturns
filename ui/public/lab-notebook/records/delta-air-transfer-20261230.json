@@ -1,0 +1,73 @@
+{
+  "id": "delta-air-transfer-20261230",
+  "title": "How much does light wind matter for Delta water temperatures?",
+  "summary": "Weather held constant through a cooling spell accounted for more of the November error than changing the wind law alone.",
+  "question": "Does the fixed evaporation rate in calm air cool channels too rapidly?",
+  "method": [
+    "Replace only turbulent heat exchange and retain the radiative balance, then separately restore daily variation in missing weather."
+  ],
+  "measured": [
+    "Check channel temperature at the six configured sites, including missing readings, bias and errors by lead. Compare with persistence and the original surface law."
+  ],
+  "evidence": [
+    {
+      "label": "Controls, candidates and acceptance rules",
+      "path": "tools/validation/delta_quality_paths_20261230/delta-air-transfer.md"
+    },
+    {
+      "label": "Replay instructions and data requirements",
+      "path": "tools/validation/delta_quality_paths_20261230/replay.md"
+    },
+    {
+      "label": "trials.py",
+      "path": "tools/validation/delta_quality_paths_20261230/trials.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_quality_paths_20261230/compare.py"
+    },
+    {
+      "label": "Heat and sediment budgets",
+      "path": "tools/validation/delta_quality_paths_20261230/budgets.json"
+    },
+    {
+      "label": "Scores by station, interval and mechanism",
+      "path": "tools/validation/delta_quality_paths_20261230/comparisons.json"
+    },
+    {
+      "label": "delta-thermal-transfer.md",
+      "path": "tools/validation/delta_quality_paths_20261230/delta-thermal-transfer.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before candidate evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and recorded the results. Keep the individual mechanisms in the experiment. Test the selected pattern on multiple dates before changing any default."
+    }
+  ],
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "results": [
+    "On the November 19 replay the original temperature had a pooled root mean square error of 2.174 °C across 6,571 matches. Holding the most recent temperature scored 1.094 °C. Changing the turbulent coefficients alone produced 1.527 °C for the neutral law and 1.535 °C for the lake law.",
+    "The original heat law with a daily weather pattern from the preceding week scored 0.573 °C. The mean station error fell from 1.493 to 0.532 °C in the first week and from 2.555 to 0.610 °C thereafter. All six sites improved in the latter interval.",
+    "The combined neutral law and weekly pattern scored 0.557 °C when pooled. It lost the first-week selection to the weekly pattern alone."
+  ],
+  "physics": "The alternative transfer laws reduce cooling in weak winds but omit a free-convection contribution at zero wind. This test cannot uniquely identify a heat-transfer coefficient.",
+  "prediction": "The weekly pattern passed the November split. Five earlier replays in the transfer experiment subsequently ruled out using that pattern alone.",
+  "decision": "Keep the individual mechanisms in the experiment. Test the selected pattern on multiple dates before changing any default.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "reproduction": [
+    "Start with the development bundle and the separate verification archive. The attached replay instructions specify the commands, origin times, filters and summary files."
+  ],
+  "limitations": [
+    "This replay extends historical weather without an agency forecast. All three laws use the same hydraulic trajectory.",
+    "Retrospective hydraulic inputs and later measurement retrievals limit this to development testing. No reserved forecast period was opened."
+  ]
+}

@@ -101,6 +101,9 @@ export interface NetworkFrame {
   /** Each particle's place on its pool's water, flat (lon, lat); NaN where it
    * is not in a pool with mapped water. A pool's particles drift there. */
   particlePool: Float64Array;
+  /** Only active floodplain cell pool indices, and corresponding layer values. */
+  wetGround?: Uint32Array;
+  groundValue?: Float32Array;
   parcelElement: Uint32Array;
   parcelFraction: Float32Array;
   /** Concentration where each parcel is, kg/m3. */

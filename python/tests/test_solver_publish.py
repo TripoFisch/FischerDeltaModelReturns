@@ -78,7 +78,9 @@ def test_solver_geometry_preserves_tracer_column_order_and_map_positions(tmp_pat
     assert geo["nodes"][1].get("kind") != "flow_boundary"
     assert geo["pools"][0]["points"] == [[.022, 0]]
     block = ground[0][1]
+    assert "floodplain_cell" not in geo["pools"][0]
     for cell in (1, 2):
+        assert geo["pools"][cell]["floodplain_cell"] is True
         assert geo["pools"][cell]["points"][0] == pytest.approx(block.where(cell))
     face = geo["nodes"][3]
     assert [face["lon"], face["lat"]] == pytest.approx(np.mean([block.where(1), block.where(2)], axis=0))
@@ -141,6 +143,28 @@ def test_operated_layers(tmp_path, wanted):
     with pytest.raises(ValueError, match="finite"):
         solver_publish.publish(*args)
     assert (tmp_path / "ours/latest").resolve() == pub
+
+
+def test_sediment_pairs_keep_reference_clock_and_channel_mean(tmp_path):
+    pytest.importorskip("fdmr_py")
+    from fdmr_plugins.dsm2.operated_quality import Layer, Sensor
+    from fdmr_runner import solver_publish
+
+    _, folder, _, solver, result, rivers, ground = example(tmp_path)
+    point = Sensor("test", "source", "turbidity_fnu", 20, 0, 50., 0, 1, .5, np.arange(5) + 12.)
+    result.quality = {"ssc": Layer(np.arange(10).reshape(5, 2), np.zeros((5, 3)), "mg/L", [point])}
+    pub = solver_publish.publish({"reach": "delta"}, tmp_path, tmp_path / "run", folder, result,
+                                 solver, rivers, ground, tmp_path / "ours")
+    entry = json.loads((pub / "reach.json").read_text())
+    assert entry["sediment_diagnostic"] == "delta/sediment-pairs.json"
+    data = json.loads((pub / entry["sediment_diagnostic"]).read_text())
+    assert data["issue"] == writer.utc(DAY)
+    assert data["start"] == writer.utc(DAY - 900)
+    assert data["step_s"] == 900 and data["unit"] == "mg/L"
+    site, = data["stations"]
+    assert site["point"] == [13, 14, 15]
+    assert site["mean"] == [2, 4, 6]
+    assert site["observed_parameter"] == "turbidity_fnu"
 
 
 def test_published_day_files_and_failed_replacement(tmp_path, monkeypatch):

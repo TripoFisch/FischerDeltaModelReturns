@@ -14,6 +14,8 @@ export function frameTransfers(frame: Frame): Transferable[] {
       buffers.add(part.parcelTriangle.buffer).add(part.parcelWeights.buffer);
     } else {
       buffers.add(part.velocity.buffer).add(part.particleElement.buffer).add(part.particleFraction.buffer);
+      if (part.wetGround) buffers.add(part.wetGround.buffer);
+      if (part.groundValue) buffers.add(part.groundValue.buffer);
       buffers.add(part.particlePool.buffer).add(part.parcelElement.buffer).add(part.parcelFraction.buffer);
     }
     buffers.add(part.parcelConcentration.buffer);

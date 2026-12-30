@@ -23,6 +23,7 @@ import { layers, namedFlavor } from "@protomaps/basemaps";
 setWorkerUrl(mapWorkerUrl);
 // The basemap is one PMTiles file on our own server, read in pieces (specification 5.1).
 addProtocol("pmtiles", new Protocol().tile);
+import { isGroundCell } from "../compute-interface/floodplain";
 import type { Frame } from "../compute-interface/messages";
 import { colour, fade, FLOOD_OVER, FLOOD_WATER, POLLUTANT_STOPS } from "./layers";
 import type { Catchment, MeshGeometry, NetworkGeometry, TimeScaleMaps, UnmodelledWater } from "../compute-interface/format";
@@ -534,10 +535,23 @@ export function drawFrame(
   for (const nf of f.networks) {
     const net = nets.find((x) => x.id === nf.id);
     if (!net) continue;
+    // Floodplain footprints are conditional. Plot once at each active cell
+    // centre, including over normally dry land. Never spread these marks as
+    // permanent pool particles or use them to relocate a contaminant.
+    if (nf.wetGround?.length) {
+      const groundCol = paint(nf.groundValue, nf.certainty);
+      for (let j = 0; j < nf.wetGround.length; j++) {
+        const p = net.geometry.pools?.[nf.wetGround[j]];
+        if (p && isGroundCell(p) && Number.isFinite(p.lon) && Number.isFinite(p.lat)) {
+          emitFlow([p.lon!, p.lat!], 0, groundCol(j), volumeShapeFor("pool", 0));
+        }
+      }
+    }
     const netCol = paint(nf.particleValue, nf.certainty, nf.particleFlood);
     for (let i = 0; i < nf.particleElement.length; i++) {
       const e = nf.particleElement[i];
       if (net.hidden.has(e)) continue; // another reach shows that water
+      if (e >= net.channels && isGroundCell(net.geometry.pools?.[e - net.channels])) continue;
       const lateral = ((i * 2654435761) % 1000) / 500 - 1;
       const inPool = Number.isFinite(nf.particlePool[2 * i]);
       // Pool coordinates are physical positions: only omit unsupported ambient

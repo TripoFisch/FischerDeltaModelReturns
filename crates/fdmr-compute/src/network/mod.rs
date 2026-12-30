@@ -439,6 +439,20 @@ impl NetworkTracer {
         self.particle_snapshot(&[name], false).2
     }
 
+    /// Raw values at every pool including the flooded cells, excluding junctions.
+    /// Use actual volumes for wetting and drying, even on a mean-subtracted layer.
+    /// Missing support is distinct from a known dry cell.
+    #[must_use]
+    pub fn pool_field(&self, name: &str) -> Vec<f64> {
+        if !self.nodes.covered(self.time) {
+            return Vec::new();
+        }
+        let Some(mut values) = self.nodes.at(self.time, name) else {
+            return Vec::new();
+        };
+        values.split_off(self.topo.nodes)
+    }
+
     /// The flow particles as `particles()` gives them, and each named field's
     /// value where each is, as `particle_values` gives it, interleaved
     /// (`names.len()` values per particle, in the order of `names`): one pass
@@ -1768,6 +1782,33 @@ mod tests {
         t.set_widths(&[100.0]);
         t.set_pool_areas(&[area]);
         t
+    }
+
+    #[test]
+    fn current_pool_fields_exclude_junctions_and_require_real_support() {
+        let mut t = with_pool(1.0e4, 0.0);
+        t.seed_flow_particles(500);
+        t.add_release(NetRelease {
+            at: Place::Pool(0),
+            start: 0.0,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: Weathering::default(),
+            parcels: 32,
+        });
+        t.step_to(300.0);
+        let released = t.parcels();
+        assert_eq!(released.0.len(), 32);
+        assert_eq!(t.balance().in_water, 1.0);
+        let previous = t.particles();
+        assert_eq!(t.pool_field("volume"), vec![2.0e6]);
+        assert_eq!(t.pool_field("ec"), vec![750.0]);
+        assert_eq!(t.pool_field("missing"), [] as [f64; 0]);
+        assert_eq!(t.particles(), previous);
+        assert_eq!(t.parcels(), released);
+        assert_eq!(t.balance().in_water, 1.0);
+        t.time = 1.0e10;
+        assert_eq!(t.pool_field("volume"), [] as [f64; 0]);
     }
 
     #[test]

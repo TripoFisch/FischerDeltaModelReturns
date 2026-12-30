@@ -1,0 +1,81 @@
+{
+  "id": "delta-heat-ensemble-20261230",
+  "title": "How do we avoid carrying a storm through the next two weeks?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "When forecast weather was missing, combining two heat calculations cut mean station error by 17% across six replays. Holding the last temperature still won overall.",
+  "question": "Can we reduce exposure to a single measurement day and a single heat-transfer law when no weather forecast survives?",
+  "method": [
+    "Compare three fixed, equally weighted combinations of plausible forcing and turbulent transfer mechanisms, then test their heat budgets. Do not change a real weather forecast."
+  ],
+  "measured": [
+    "Use the six known development periods, station and period balance, full-channel accounting and last readings separately. No fitted weights or future weather."
+  ],
+  "results": [
+    "Across 43,219 thermometer matches the mean of station root mean square errors, weighted equally across six periods, fell from 1.268 to 1.052 °C. Four starts improved. October 3 rose from 1.17315 to 1.17369 °C and October 18 from 0.684 to 0.748 °C. Each station improved on average across all starts.",
+    "Excluding November 19, the result improved from 1.112 to 1.009 °C with three wins in five periods. The worst station increase was 1.1%. Combining only weather patterns scored 1.152 °C across all six dates. Combining only transfer laws scored 1.201 °C. Neither passed all safeguards.",
+    "On the common subset with a usable starting thermometer, the control scored 1.242 °C, the combined method 1.032 °C and holding the last reading 0.920 °C. The integrated solver matched all six trial channel digests exactly. The largest relative heat or sediment budget error in these runs was below 4 parts per billion."
+  ],
+  "limitations": [
+    "The two fluxes have fixed equal weights. Their physical assumptions remain uncertain in calm air. Verify prospectively on new weather regimes before any public change.",
+    "Retrospective hydraulic inputs and later measurement retrievals limit this to development testing. No reserved forecast period was opened."
+  ],
+  "reproduction": [
+    "Start with the development bundle and the separate verification archive. The attached replay instructions specify the commands, origin times, filters and summary files."
+  ],
+  "physics": "After issue, evaluate two surface heat fluxes at the same current water temperature and average them. One uses the existing law on the 25-hour mean. The other uses the prior week by time of day with separate bulk heat and evaporation coefficients. Initial conditions and river inflows stay fixed.",
+  "prediction": "The prespecified combination passed the internal transfer test. Reusing development dates makes it unsuitable for an independent skill claim.",
+  "decision": "Retain the experimental fallback privately. Require no agency forecast in any field, a recent and sufficiently complete preceding week and flat extensions. Keep the original law before issue, with forecast weather and for legacy inputs.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before candidate evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and recorded the results. Retain the experimental fallback privately. Require no agency forecast in any field, a recent and sufficiently complete preceding week and flat extensions. Keep the original law before issue, with forecast weather and for legacy inputs."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Controls, candidates and acceptance rules",
+      "path": "tools/validation/delta_quality_paths_20261230/delta-heat-ensemble.md"
+    },
+    {
+      "label": "Replay instructions and data requirements",
+      "path": "tools/validation/delta_quality_paths_20261230/replay.md"
+    },
+    {
+      "label": "mixture.py",
+      "path": "tools/validation/delta_quality_paths_20261230/mixture.py"
+    },
+    {
+      "label": "mixture_summary.py",
+      "path": "tools/validation/delta_quality_paths_20261230/mixture_summary.py"
+    },
+    {
+      "label": "Temperature errors by station and start date",
+      "path": "tools/validation/delta_quality_paths_20261230/mixture.json"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/delta_quality_paths_20261230/verify.py"
+    },
+    {
+      "label": "Integrated solver checks and budgets",
+      "path": "tools/validation/delta_quality_paths_20261230/wired.json"
+    },
+    {
+      "label": "delta-air-transfer.md",
+      "path": "tools/validation/delta_quality_paths_20261230/delta-air-transfer.md"
+    },
+    {
+      "label": "test_delta_quality_paths.py",
+      "path": "python/tests/test_delta_quality_paths.py"
+    }
+  ]
+}

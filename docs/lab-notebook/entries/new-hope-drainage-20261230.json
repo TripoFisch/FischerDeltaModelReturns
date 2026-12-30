@@ -1,0 +1,66 @@
+{
+  "id": "new-hope-drainage-20261230",
+  "title": "Where does stored water go after a levee spill?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Four farm returns near New Hope already supply river water while the simulated floodplain is dry. Assigning them to flood pumps would risk counting water twice.",
+  "question": "Can a measured drainage route be connected without counting the same returning water twice?",
+  "method": [
+    "The district reports three stations draining to the Mokelumne and one to Beaver Slough. Compare this physical network with the solver's mapped links, current agricultural returns, stage control and the earlier controlled drawdown test."
+  ],
+  "measured": [
+    "Check signed drainage at the receiving bank nodes in the archived November run, the provenance of any imposed returns and whether they directly withdraw the equivalent volume from the correct ground cells. Calculate an order-of-magnitude minimum discharge required to remove simulated residual storage over one and fourteen days. Treat these as arithmetic demands only."
+  ],
+  "results": [
+    "The reclamation district report describes three stations draining toward the Mokelumne and one toward Beaver Slough. No pump operating series was established.",
+    "Four modeled agricultural returns at nodes 257, 260, 262 and 274 supplied 1,305,996 cubic metres over 21 days, averaging 0.720 cubic metres per second. Overbank storage stayed zero throughout.",
+    "Removing the controlled pulse residual in isolation would require an average 445.69 cubic metres per second over one day or 31.84 over 14 days."
+  ],
+  "limitations": [
+    "The November 2026 issue is a retrospective diagnostic only. No protected periods or production data are used. Fixed terrain and synthetic forcing cannot demonstrate flood prediction skill.",
+    "These rates are arithmetic demands. They do not estimate installed capacity or imply any correspondence between the four nodes and four pumps."
+  ],
+  "reproduction": [
+    "Run returns.py against the same hydraulic cache after the controlled stages. Compare with the district report linked in the replay guide.",
+    "The replay guide lists commands, inputs and source restrictions."
+  ],
+  "physics": "An imposed agricultural return cannot by itself establish a withdrawal from a flooded cell.",
+  "prediction": "No independent forecast skill comparison. No scorecard change.",
+  "decision": "Withhold pump routing until intakes, outlets and operating records are verified. Reconcile imposed returns and conserve water and transported mass before enabling it.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the question and checks before evaluating this candidate."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the private controls and preserved the evidence and limitations."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/new_hope_20261230/new-hope-drainage.md"
+    },
+    {
+      "label": "returns.py",
+      "path": "tools/validation/new_hope_20261230/returns.py"
+    },
+    {
+      "label": "return-flows.json",
+      "path": "tools/validation/new_hope_20261230/return-flows.json"
+    },
+    {
+      "label": "replay.md",
+      "path": "tools/validation/new_hope_20261230/replay.md"
+    },
+    {
+      "label": "sources.json",
+      "path": "tools/validation/new_hope_20261230/sources.json"
+    }
+  ]
+}

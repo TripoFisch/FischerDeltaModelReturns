@@ -15,6 +15,7 @@
 import init, { Engine, MeshEngine, NetworkEngine, PoolBanks, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
 import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, dayStart, held, stores } from "./days";
 import { CHANNEL_WINDOW_S, channelTimes, outfallFlows, outfallSaid, type Outfall } from "./outfall";
+import { groundCells, wetCells, type GroundCell } from "../compute-interface/floodplain";
 import { frameTransfers } from "./frameTransfers";
 import { riverEntry, type RiverEntry } from "./riverEntry";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
@@ -164,6 +165,7 @@ interface Net {
   banks: { types: Int32Array; manning: Float64Array } | null;
   /** Each pool's water surface, m² (flooded islands, forebays): flow particles live there too. */
   poolAreas: Float64Array;
+  ground: GroundCell[];
   /** Each pool's id, in the engine's order. */
   poolIds: string[];
   /** Each pool's mapped water as flat (lon, lat) points, if published: its particles drift over it. */
@@ -720,6 +722,7 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
     outlets: [],
     widths: g.elements.every((e) => e.width_m !== undefined) ? Float64Array.from(g.elements.map((e) => e.width_m!)) : null,
     banks: channelBanks(g),
+    ground: groundCells(g.pools),
     poolAreas: Float64Array.from((g.pools ?? []).map((p) => p.area_m2 ?? 0)),
     poolIds: (g.pools ?? []).map((p) => p.id),
     poolWater: (g.pools ?? []).map((p) => (p.points?.length ? Float64Array.from(p.points.flat()) : null)),
@@ -1442,7 +1445,14 @@ function networkFrame(n: Net, t: number, cats: Int8Array): NetworkFrame {
   if (layer === "speed") shown = { particleValue: Float32Array.from(out.particleElement, (k) => (k < v.length ? Math.abs(v[k]) : NaN)) };
   else if (FIELD[layer]) shown = { particleValue: values };
   const fl = particleFlood(n.id, cats, out.particleElement.length, (i) => out.particleElement[i]);
-  return { ...out, ...shown, ...(fl ? { particleFlood: fl } : {}) };
+  // Separate read-only observations of the cells, independent of particle
+  // sampling density, tide averaging and the release simulation's RNG.
+  const field = FIELD[layer];
+  const water = n.ground.length ? wetCells(
+    n.ground, n.engine!.pool_field("volume"), n.poolAreas.length, layer,
+    field && ["temperature", "salinity", "ssc"].includes(field) ? n.engine!.pool_field(field) : undefined,
+  ) : {};
+  return { ...out, ...shown, ...water, ...(fl ? { particleFlood: fl } : {}) };
 }
 
 /** A mesh reach at this moment, from its engine's one frame (#98). */

@@ -1,0 +1,68 @@
+{
+  "id": "delta-bed-cycle-20261230",
+  "title": "Can the mud bed explain the loss of suspended sediment?",
+  "summary": "Reducing deposition in moving water helped the first week and then increased the Old River error by 58%. The existing sediment exchange stays in place.",
+  "question": "How do timing of deposition, shear and initial deposits affect the water column?",
+  "method": [
+    "Keep incoming concentrations fixed and test simultaneous exchange, shear-limited deposition and a bed inherited from the warm-up."
+  ],
+  "measured": [
+    "Test all paired suspended sediment proxy observations on identical clocks. Report errors, mass balance and locations that worsen."
+  ],
+  "evidence": [
+    {
+      "label": "Controls, candidates and acceptance rules",
+      "path": "tools/validation/delta_quality_paths_20261230/delta-bed-cycle.md"
+    },
+    {
+      "label": "Replay instructions and data requirements",
+      "path": "tools/validation/delta_quality_paths_20261230/replay.md"
+    },
+    {
+      "label": "trials.py",
+      "path": "tools/validation/delta_quality_paths_20261230/trials.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_quality_paths_20261230/compare.py"
+    },
+    {
+      "label": "Heat and sediment budgets",
+      "path": "tools/validation/delta_quality_paths_20261230/budgets.json"
+    },
+    {
+      "label": "Scores by station, interval and mechanism",
+      "path": "tools/validation/delta_quality_paths_20261230/comparisons.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before candidate evaluation."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and recorded the results. Reject the change to bed exchange. Keep the channel control and seek measured inflow and bed inventory before attributing residuals to erosion."
+    }
+  ],
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "results": [
+    "Across 4,624 November matches, mean station root mean square error was 4.366 mg/L for the control, 4.368 for simultaneous exchange, 4.324 with inherited deposits and 4.248 when deposition was strongest at slack water. Holding the last observation scored 3.774.",
+    "The slack-water choice won the first week at 4.471 versus 4.578 mg/L. In the remainder it lost at 3.452 versus 3.403. Error rose by 58.4% at Old River and 15.3% at Holland Cut. All three trial budgets closed inside the specified tolerance."
+  ],
+  "physics": "The time of deposition changes later resuspension. A lower pooled error can conceal an adverse shift at individual sites.",
+  "prediction": "The winning first-week mechanism failed the later station guard. The inherited-bed result is exploratory.",
+  "decision": "Reject the change to bed exchange. Keep the channel control and seek measured inflow and bed inventory before attributing residuals to erosion.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "reproduction": [
+    "Start with the development bundle and the separate verification archive. The attached replay instructions specify the commands, origin times, filters and summary files."
+  ],
+  "limitations": [
+    "All sediment targets are derived from turbidity. We did not observe the initial mass of the bed.",
+    "Retrospective hydraulic inputs and later measurement retrievals limit this to development testing. No reserved forecast period was opened."
+  ]
+}

@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field as data_field
 from pathlib import Path
 
 import numpy as np
@@ -23,16 +23,58 @@ LAYERS = {"temperature": ("temperature", "degC"), "ssc": ("sediment", "mg/L")}
 
 
 @dataclass
+class Sensor:
+    """A read-only sample on the original finite-volume grid, at a recorded channel distance."""
+
+    site: str
+    source: str
+    parameter: str
+    channel: int
+    column: int
+    distance_m: float
+    left: int
+    right: int
+    weight: float
+    values: np.ndarray
+
+
+def sensors(grid, checks, times, initial):
+    """Never move a gauge to a nearby channel. Unsupported chainages are reported."""
+    result, missing = [], []
+    columns = {cid: i for i, cid in enumerate(grid.channel_ids)}
+    for spec in checks:
+        try:
+            j = columns[spec["channel"]]
+            length = float(grid.net.length[j])
+            x = float(spec["distance"]) * .3048  # regional station distances in feet
+            if not 0 <= x <= length or not np.isfinite(length) or length <= 0:
+                raise ValueError("outside channel")
+            n = int(grid.net.n[j])
+            first = int(grid.net.first[j])
+            pos = min(n - 1., max(0., x / length * n - .5))
+            k = int(pos)
+            result.append(Sensor(spec["site"], spec["source"], spec["parameter"], spec["channel"],
+                                 j, x, first + k, first + min(k + 1, n - 1), pos - k,
+                                 np.full(len(times), initial, dtype=float)))
+        except (KeyError, TypeError, ValueError, OverflowError) as error:
+            missing.append({"site": spec.get("site"), "reason": f"invalid location or identifier ({error})"})
+    return result, missing
+
+
+@dataclass
 class Layer:
     channels: np.ndarray
     pools: np.ndarray
     unit: str
+    samples: list[Sensor] = data_field(default_factory=list)
 
 
-def write_inputs(folder, t0, issue, weather, temperatures, sediment):
+def write_inputs(folder, t0, issue, weather, temperatures, sediment, *, weather_support=None):
     """Archive already extended input vectors with this run, never read a newer store."""
     data = dict(start=int(t0), issue=int(issue), step=STEP, weather=weather,
                 temperature=temperatures, ssc=sediment)
+    if weather_support:
+        data["weather_support"] = weather_support
     dest = folder / INPUT
     tmp = dest.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, allow_nan=False, separators=(",", ":"), default=float), encoding="utf-8")
@@ -43,6 +85,39 @@ def clock_of(g, w):
     if g.t0 != w.t0 or g.dt != w.dt or g.dt <= 0 or w.records < 2:
         raise ValueError("water and tracer clocks differ")
     return g.t0 + np.arange(w.records) * g.dt
+
+
+def weekly_weather(data, resample):
+    """Construct a second hourly pattern only from a well-supported, pre-issue week.
+
+    Keep the supplied forecast whenever any field was extended by an agency.
+    A legacy input file cannot establish support, even if the forecast looks flat.
+    """
+    support = data.get("weather_support") or {}
+    span = 7 * 86400 // STEP
+    per_day = 86400 // STEP
+    cut, remainder = divmod(data["issue"] - data["start"], STEP)
+    if remainder or cut < span - 1:
+        return None
+    alt = {}
+    for name in ("air_temperature", "dew_point", "wind_speed", "cloud_cover", "air_pressure"):
+        item = support.get(name)
+        if (not item or item.get("forecast", True) or item.get("week_samples", 0) < .9 * span
+                or not 0 <= item.get("age_steps", -1) <= 6 * 3600 // STEP):
+            return None
+        values = np.array(data["weather"].get(name, []), dtype=float)
+        if values.ndim != 1 or len(values) <= cut + 1 or not np.isfinite(values).all():
+            return None
+        # A non-flat future is external information even if a manifest is stale.
+        if np.ptp(values[cut+1:]) > 0:
+            return None
+        week = values[cut-span+1:cut+1]
+        if name == "air_pressure" and (week.min() < 700 or week.max() > 1100):
+            return None
+        cycle = week.reshape(7, per_day).mean(axis=0)
+        values[cut+1:] = np.resize(cycle, len(values) - cut - 1)
+        alt[name] = resample(values)
+    return alt
 
 
 def forcing(data, cfg, field, g, clock):
@@ -76,7 +151,11 @@ def forcing(data, cfg, field, g, clock):
         right = np.arange(1, len(air) + 1)
         left = np.maximum(0, right - 96)
         values["drainage"] = resample(np.maximum(0.5, (sums[right] - sums[left]) / (right - left)))
-        surface = surface_exchange.Atmosphere(weather, clock, section["scalars"])
+        alt = weekly_weather(data, resample) if cfg.get("shadow", {}).get("missing_weather_flux") else None
+        if alt is None:
+            surface = surface_exchange.Atmosphere(weather, clock, section["scalars"])
+        else:
+            surface = surface_exchange.MissingWeather(weather, alt, clock, section["scalars"], data["issue"])
     else:
         for k, v in section.get("constants", {}).items():
             values[k] = np.full(clock.shape, float(v))
@@ -100,7 +179,7 @@ def forcing(data, cfg, field, g, clock):
     return qd.Sources(ports, boundary, list(ports)), initial, surface
 
 
-def carry(field, g, water, times, sections, inputs, *, first=0):
+def carry(field, g, water, times, sections, inputs, *, first=0, checks=()):
     """Return volume means and a budget for water plus bed, or water minus atmospheric heat."""
     clock = clock_of(g, water)
     records = np.searchsorted(clock, times)
@@ -110,6 +189,7 @@ def carry(field, g, water, times, sections, inputs, *, first=0):
     rows = dict(zip(records, range(len(times))))
     source, initial, surface = inputs
     units = LAYERS[field][1]
+    points, missing = sensors(g, checks, times, initial) if checks else ([], [])
     channels = np.full((len(rows), len(g.channel_ids)), initial, dtype=np.float32)
     pools = np.full((len(rows), g.net.pools + sum(b.cells for b in g.net.basins)), initial, dtype=np.float32)
     channel = g.net.channel_of
@@ -126,6 +206,9 @@ def carry(field, g, water, times, sections, inputs, *, first=0):
                 raise ValueError("empty model channel")
             channels[i] = mass / held
             pools[i] = np.concatenate([tr.cp, *tr.cb])
+            for point in points:
+                left = tr.c[point.left]
+                point.values[i] = left + point.weight * (tr.c[point.right] - left)
 
     _, _, _, check = qd.run(water, source, g, first, water.records - 1, [], initial, every=water.records,
                             concentration_unit=units, tally=tally)
@@ -140,7 +223,9 @@ def carry(field, g, water, times, sections, inputs, *, first=0):
     report = {k: float(check[k]) for k in ("mass_start", "mass_end", "in", "out")}
     report.update(initialized_at=int(clock[first]), unit=units + " m3", initial=initial, exchange=surface.transferred,
                   unaccounted=residual, relative_error=relative, **surface.budget())
-    return Layer(channels, pools, units), report
+    if checks:
+        report["point_samples"] = {"count": len(points), "unavailable": missing}
+    return Layer(channels, pools, units, points), report
 
 
 def calculate(cfg, path: Path, issue, result, channels, stages):
@@ -168,7 +253,10 @@ def calculate(cfg, path: Path, issue, result, channels, stages):
             continue
         try:
             inputs = forcing(data, cfg, field, grid, clock)
-            layers[field], report[field] = carry(field, grid, water, result.times, geometry, inputs, first=1)
+            sample = field == "ssc" and cfg.get("shadow", {}).get("sediment_sensor_pairs")
+            checks = cfg.get("sediment_checks", []) if sample else ()
+            layers[field], report[field] = carry(field, grid, water, result.times, geometry, inputs,
+                                                 first=1, checks=checks)
         except (KeyError, TypeError, ValueError, FloatingPointError) as error:
             report[field] = {"unavailable": str(error)[:180]}
     return layers

@@ -57,6 +57,10 @@ class Atmosphere:
         self.sun = heat.sunlight(clock, scalars["lat"], -scalars["long"], scalars["elev"] * 0.3048, self.cloud)
         self.transferred = 0.
 
+    def flux(self, record, water):
+        return heat.net_flux(water, self.air[record], self.dew[record], self.wind[record],
+                             self.sun[record], self.cloud[record])
+
     def step(self, record, tr, geometry, flow, dt):
         area = geometry.surface[record, tr.net.channel_of] / tr.net.n[tr.net.channel_of]
         # Very shallow cells need shorter surface updates. No heat through a dry face.
@@ -65,14 +69,54 @@ class Atmosphere:
         if steps > 1000:
             raise ValueError("thermal exchange unresolved at nearly dry section")
         for _ in range(steps):
-            flux = heat.net_flux(tr.c, self.air[record], self.dew[record], self.wind[record],
-                                 self.sun[record], self.cloud[record])
+            flux = self.flux(record, tr.c)
             delta = flux * rate * (dt / steps)
             self.transferred += float(delta @ tr.v)
             tr.c += delta
 
     def budget(self):
         return {"heat_J": self.transferred * heat.RHO_CP}
+
+
+class MissingWeather(Atmosphere):
+    """Post-issue equal flux blend for missing forecast weather only.
+
+    Both laws see the same water column. The second uses the previous week's
+    diurnal meteorology and neutral high-wind lake coefficients (Guseva et al.,
+    doi:10.1029/2022JD037219). Free convection remains unresolved by that term.
+    No change to the surface flux during initialization.
+    """
+
+    def __init__(self, weather, hourly, clock, scalars, issue):
+        super().__init__(weather, clock, scalars)
+        self.other = Atmosphere(hourly, clock, scalars)
+        self.pressure = hourly["air_pressure"] * 100.  # hPa to Pa
+        self.future = clock > issue
+
+    def flux(self, record, water):
+        original = super().flux(record, water)
+        if not self.future[record]:
+            return original
+        other = self.other
+        ta = other.air[record]
+        cloud = other.cloud[record]
+        air_vapour = heat.vapour_mmhg(other.dew[record])
+        pressure = self.pressure[record]
+
+        def humidity(mmhg):
+            e = 133.322368 * mmhg
+            return .622 * e / (pressure - .378 * e)
+
+        q = humidity(air_vapour)
+        rho = pressure / (287.05 * (ta + 273.15) * (1 + .608 * q))
+        sensible = .0014 * 1005. * (water - ta)
+        latent = .001 * (2.501e6 - 2370. * water) * (humidity(heat.vapour_mmhg(water)) - q)
+        radiation = heat.radiation(water, ta, air_vapour, other.sun[record], cloud)
+        alternate = radiation - rho * other.wind[record] * (sensible + latent)
+        return .5 * (original + alternate)
+
+    def budget(self):
+        return {**super().budget(), "weather_extension": "equal_flux_weekly_cycle"}
 
 
 class FineBed:

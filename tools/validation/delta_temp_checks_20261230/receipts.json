@@ -1,0 +1,30 @@
+{
+  "baseline": "bac46efdce3f08a0c78f3aa712ed290d44c2248f",
+  "controls": {
+    "python/fdmr_plugins/transport/surface_exchange.py": "dc7d004258363dbc0423d06168154b6623bbf57068363f77695cafe05b971b89",
+    "python/fdmr_plugins/dsm2/operated_quality.py": "f33b0f8d9c68db4519b1972f1684f97efb598c5ba5c2b21c32a182b96235a512",
+    "regions/sf-bay-delta/dsm2.toml": "d1f46dc55bd8bcdff27686062ba651ce4a08c0167e6384b97188ab07868b36a8",
+    "python/fdmr_plugins/river_routing/heat.py": "b0c0ee83276f3d16f5e98691db71dcbbafb44752c888f410b75319fef3ac3704",
+    "python/fdmr_runner/delta.py": "67bcf67a86c8cbbb7483f53262ef659a07544f1e95640987a2a35d50e4e5f689"
+  },
+  "study_files": {
+    "attribution.py": "1c79c94d0ca572a6536197e9b1c978b9041976076dabeaa9cc854eccf8e0ede3",
+    "checks.py": "82f6e3c3b9215d33624a3bd6b8c4b9bf149042b65e92679bbfb08e44d54809c6",
+    "cross.py": "7cce6af709ff42ef6256d657771dc9c3a1bf43a69d9e57b2136e18303b5b5f11",
+    "diagnose.py": "320fee2545d6419cfdbf6f029e5573b8f267f2bea10f1adb91993549ed9b850d",
+    "locate.py": "a9a1ba0a1c999ebd43a0664951f8779741afcc6930266ee8c896d2c810279fae",
+    "read_thermometers.py": "9ef34dde31e0544411128488a3917ef8a3639a5ad738f7eb65453abfc9c42428",
+    "score.py": "d9a993edef587728fc32608d1bd5ebd3db13f5410f09cf1a4bf03d725228d9b0",
+    "channel_ids.json": "67c07e7c684314fa32c4aec9067b8d0daa9f443125ce422c43a73191a6ec9c9e",
+    "locations.json": "0a581d6a83284660853a5346f79ae2beba0ad0c08b15cd5b2ee8446479006402",
+    "thermometers-inputs.json": "1bf49d15f375262492c3a290d384eae45a404a8cd3c326918fe9d42370eddcee",
+    "thermometers.json": "d7fdb55b8d8b88ab4c3f44720d37c93bf1d8c062e32100d4536fe1cdbc9985f4",
+    "weather-contrasts.json": "7b012206a0c5b522faf02dae9e5e5091fcc78d1af1111167dd83dc4bded85e22",
+    "plan.md": "853410a8dee7eab4a63331ecc5a0044d7a17372ea3f8fcebfefc46d38a786ba0",
+    "weather-plan.md": "ba69d881b69a1f3f0872e357f2267d8b76bfb3e6d7cf0964c14a3588f27d663d"
+  },
+  "companion_methods": {
+    "inputs": "def inputs(work, base):\n    # Never load an untrusted pickle. Build in private scratch with the previous water.py.\n    with (work / 'network.pickle').open('rb') as f:\n        digest = hashlib.file_digest(f, 'sha256').hexdigest()\n        if 'Private cache ' + digest not in (work / 'water.log').read_text():\n            raise ValueError('cache identity mismatch')\n        f.seek(0)\n        g, w, channels, z = pickle.load(f)\n    data = (base / oq.INPUT).read_bytes()\n    receipt = json.loads(Path('tools/validation/delta_heat_mud_20261230/results.json').read_bytes())\n    assert hashlib.sha256(data).hexdigest() == receipt['inputs']['input_sha256']\n    assert json.loads((work / 'channels.json').read_bytes()) == json.loads(json.dumps(g.channel_ids, default=int))\n    return g, w, oq.surface_exchange.sections(channels, z, w), json.loads(data)\n",
+    "bulk": "def bulk(surface, data, clock, ch, ce):\n    p = 100. * np.interp(clock, data['start'] + data['step']*np.arange(len(data['weather']['air_pressure'])),\n                         data['weather']['air_pressure'])\n    if np.any((p < 70000) | (p > 110000)):\n        raise ValueError('unsupported pressure units')\n    original = surface.step\n    flux = heat.net_flux\n    # Use the identical shortwave and longwave radiation; substitute bulk sensible and latent terms.\n    def exchange(tw, ta, td, wind, rs, cloud):\n        air = heat.vapour_mmhg(td)\n        legacy = (19. + .95 * (wind * heat.WIND_7M)**2) * heat.CAL_CM2_D\n        radiation = flux(tw, ta, td, wind, rs, cloud) + legacy * (heat.BOWEN * (tw-ta) +\n                                                                  heat.vapour_mmhg(tw) - air)\n        pressure = p[surface.r]\n\n        def humidity(e):\n            v = e*133.322368\n            return .622*v/(pressure-.378*v)\n\n        q = humidity(air)\n        density = pressure / (287.05*(ta+273.15)*(1.+.608*q))\n        sensible = ch*1005.*(tw-ta)\n        latent = ce*(2.501e6 - 2370.*tw)*(humidity(heat.vapour_mmhg(tw))-q)\n        return radiation - density*wind*(sensible+latent)\n\n    def apply(r, *a):\n        surface.r = r\n        original(r, *a)\n\n    heat.net_flux = exchange  # isolated process, restored by caller\n    surface.step = apply\n    return flux\n"
+  }
+}

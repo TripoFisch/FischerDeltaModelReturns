@@ -528,6 +528,12 @@ impl NetworkEngine {
         self.core.borrow().time()
     }
 
+    /// Raw pool rows in geometry order for conditional floodplain display.
+    #[must_use]
+    pub fn pool_field(&self, name: &str) -> Vec<f64> {
+        self.core.borrow().pool_field(name)
+    }
+
     /// Everything a frame draws of this reach, each worked out once (#98):
     /// the channels' velocities, the flow particles and parcels, and each
     /// of `fields` where each flow particle is, `fields.len()` values per

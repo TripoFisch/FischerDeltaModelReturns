@@ -270,11 +270,11 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
             sha = digest(data)
             # Supporting prose and code are readable as plain text in any browser.
             checksum_list = source.name == "SHA256SUMS"
-            suffix = ".txt" if checksum_list or source.suffix in {".md", ".py", ".toml", ".sh", ".rs", ".log", ".sha256"} else ""
+            suffix = ".txt" if checksum_list or source.suffix in {".md", ".py", ".toml", ".sh", ".rs", ".mjs", ".log", ".sha256"} else ""
             public = f"evidence/{sha[:16]}/{source.name}{suffix}"
             if len(data) > 8_000_000:
                 raise ValueError(f"Use a compact public receipt, not a large archive: {source}")
-            if not checksum_list and source.suffix not in {".md", ".json", ".toml", ".py", ".sh", ".rs", ".log", ".sha256", ".png", ".csv", ".txt", ".gz", ".npz"}:
+            if not checksum_list and source.suffix not in {".md", ".json", ".toml", ".py", ".sh", ".rs", ".mjs", ".log", ".sha256", ".png", ".csv", ".txt", ".gz", ".npz"}:
                 raise ValueError(f"Unsupported public evidence type: {source}")
             files[public] = data
             record["evidence"].append({"source": name, "url": public, "sha256": sha})

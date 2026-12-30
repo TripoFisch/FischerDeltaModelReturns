@@ -3699,6 +3699,31 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/delta_heat_mud_20261230/plan.md`](../tools/validation/delta_heat_mud_20261230/plan.md)
 - [`tools/validation/delta_heat_mud_20261230/start.md`](../tools/validation/delta_heat_mud_20261230/start.md)
 
+## Validation archive / delta_quality_paths_20261230
+
+- [`tools/validation/delta_quality_paths_20261230/delta-air-transfer.md`](../tools/validation/delta_quality_paths_20261230/delta-air-transfer.md)
+- [`tools/validation/delta_quality_paths_20261230/delta-bed-cycle.md`](../tools/validation/delta_quality_paths_20261230/delta-bed-cycle.md)
+- [`tools/validation/delta_quality_paths_20261230/delta-heat-ensemble.md`](../tools/validation/delta_quality_paths_20261230/delta-heat-ensemble.md)
+- [`tools/validation/delta_quality_paths_20261230/delta-sensor-pairs.md`](../tools/validation/delta_quality_paths_20261230/delta-sensor-pairs.md)
+- [`tools/validation/delta_quality_paths_20261230/delta-thermal-transfer.md`](../tools/validation/delta_quality_paths_20261230/delta-thermal-transfer.md)
+- [`tools/validation/delta_quality_paths_20261230/plan.md`](../tools/validation/delta_quality_paths_20261230/plan.md)
+- [`tools/validation/delta_quality_paths_20261230/replay.md`](../tools/validation/delta_quality_paths_20261230/replay.md)
+
+## Validation archive / delta_ssc_checks_20261230
+
+- [`tools/validation/delta_ssc_checks_20261230/bed-plan.md`](../tools/validation/delta_ssc_checks_20261230/bed-plan.md)
+- [`tools/validation/delta_ssc_checks_20261230/boundary-plan.md`](../tools/validation/delta_ssc_checks_20261230/boundary-plan.md)
+- [`tools/validation/delta_ssc_checks_20261230/plan.md`](../tools/validation/delta_ssc_checks_20261230/plan.md)
+- [`tools/validation/delta_ssc_checks_20261230/prior-plan.md`](../tools/validation/delta_ssc_checks_20261230/prior-plan.md)
+- [`tools/validation/delta_ssc_checks_20261230/pulse-plan.md`](../tools/validation/delta_ssc_checks_20261230/pulse-plan.md)
+- [`tools/validation/delta_ssc_checks_20261230/replay.md`](../tools/validation/delta_ssc_checks_20261230/replay.md)
+
+## Validation archive / delta_temp_checks_20261230
+
+- [`tools/validation/delta_temp_checks_20261230/README.md`](../tools/validation/delta_temp_checks_20261230/README.md)
+- [`tools/validation/delta_temp_checks_20261230/plan.md`](../tools/validation/delta_temp_checks_20261230/plan.md)
+- [`tools/validation/delta_temp_checks_20261230/weather-plan.md`](../tools/validation/delta_temp_checks_20261230/weather-plan.md)
+
 ## Validation archive / delta_thermal_20261227
 
 - [`tools/validation/delta_thermal_20261227/README.md`](../tools/validation/delta_thermal_20261227/README.md)
@@ -4061,6 +4086,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/network_weather_20261227/paired.md`](../tools/validation/network_weather_20261227/paired.md)
 - [`tools/validation/network_weather_20261227/protocol.md`](../tools/validation/network_weather_20261227/protocol.md)
 - [`tools/validation/network_weather_20261227/reopening.md`](../tools/validation/network_weather_20261227/reopening.md)
+
+## Validation archive / new_hope_20261230
+
+- [`tools/validation/new_hope_20261230/new-hope-coverage.md`](../tools/validation/new_hope_20261230/new-hope-coverage.md)
+- [`tools/validation/new_hope_20261230/new-hope-display.md`](../tools/validation/new_hope_20261230/new-hope-display.md)
+- [`tools/validation/new_hope_20261230/new-hope-drainage.md`](../tools/validation/new_hope_20261230/new-hope-drainage.md)
+- [`tools/validation/new_hope_20261230/new-hope-satellite.md`](../tools/validation/new_hope_20261230/new-hope-satellite.md)
+- [`tools/validation/new_hope_20261230/new-hope-state.md`](../tools/validation/new_hope_20261230/new-hope-state.md)
+- [`tools/validation/new_hope_20261230/replay.md`](../tools/validation/new_hope_20261230/replay.md)
 
 ## Validation archive / newberg_portability_20261227
 
