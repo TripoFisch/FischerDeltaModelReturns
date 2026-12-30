@@ -12,6 +12,7 @@
   import { addMesh, addPoolWater, addUnmodelledWater, addUnmodelledConnections, showCatchment, showTimeScales, showUnmodelledWater, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, PLAIN, setFlavor, setWaterFillOpacity, widenView, type Flavor } from "./map";
   import { ParticleCanvas } from "./particleCanvas";
   import { DisplayWater } from "./displayWater";
+  import { mappedBanks } from "./mappedBanks";
   import { interfaceGaps, type InterfaceGap } from "./interfaceSupport";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
@@ -777,7 +778,7 @@
             addUnmodelledConnections(map, displayWater);
             if (r.networks.length) {
               const reaches = r.networks.filter((id) => displayWater!.reaches.has(id));
-              const segments = reaches.length ? displayWater.poolBankSegments() : new Float64Array();
+              const segments = reaches.length ? await mappedBanks(displayWater.poolBankSegments()) : new Float64Array();
               engine.send({ type: "pool-banks", reaches, segments });
             }
             waterSupportState = "ready";
