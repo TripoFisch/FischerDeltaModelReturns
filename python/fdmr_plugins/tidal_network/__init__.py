@@ -423,6 +423,17 @@ class BlockWater:
             history[index] = values
 
 
+def _output_arrays(net: Network, z: list, q: list, e: list) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Pack completed records, retaining the schema when the first output is not due."""
+    if not z:
+        # The wrapper uses ungated pools, links and flooded blocks. Each
+        # element returns its public unknowns followed by stored volume.
+        width = sum(2 + len(pool[1]) for pool in net.pools) + 2 * len(net.links)
+        width += sum(1 + len(block[5]) for block in net.flooded)
+        return np.empty((0, net.nodes)), np.empty((0, len(net.channels), 2)), np.empty((0, width))
+    return np.array(z), np.array(q).reshape(len(q), len(net.channels), 2), np.array(e)
+
+
 def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, points: bool = False,
              flooded_scheme: str = "semi-implicit"):
     """Run our solver over the window: node levels (outputs, nodes), channel
@@ -444,7 +455,7 @@ def simulate(net: Network, run: Run, every: int = 1, tolerance: float = 1e-4, po
         run.theta, tolerance, run.stage, run.inflow, run.params, points=points, midpoints=net.midpoints,
         flooded_scheme=flooded_scheme,
     )
-    out = np.array(z), np.array(q).reshape(len(q), -1, 2), np.array(e)
+    out = _output_arrays(net, z, q, e)
     if not points:
         return out
     flat = np.array(p)
@@ -493,7 +504,7 @@ def _stepped(net: Network, run: Run, tolerance: float, flooded_scheme: str):
     pts = points_from(flat, net.channels)
     pts.blocks = blocks
     pts.flow_parts = flow_parts
-    return np.array(zs), np.array(qs).reshape(n, -1, 2), np.array(es), pts
+    return (*_output_arrays(net, zs, qs, es), pts)
 
 
 def points_from(flat: np.ndarray, channels: list) -> Points:
@@ -510,5 +521,5 @@ def points_from(flat: np.ndarray, channels: list) -> Points:
         off += 2 * m + 3
     if off != flat.shape[1]:
         raise ValueError(f"the channel state has {flat.shape[1]} values a record, the channels {off}")
-    ends = np.stack(ends, axis=1)  # (records, channels, 3)
+    ends = np.stack(ends, axis=1) if ends else np.empty((len(flat), 0, 3), dtype=flat.dtype)
     return Points(zs, qs, ends[:, :, :2], ends[:, :, 2])

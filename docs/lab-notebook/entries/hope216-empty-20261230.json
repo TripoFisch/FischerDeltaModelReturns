@@ -1,0 +1,88 @@
+{
+  "id": "hope216-empty-20261230",
+  "title": "Can a hydraulic run end before its first output interval?",
+  "question": "Does the tidal-network wrapper preserve the native zero-output convention, its array widths and its initial point row when the requested window is shorter than the output interval?",
+  "phase": "Whole-system quality assessment",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The hydraulic solver can finish before its first scheduled output. The Python wrapper raised an error while formatting those empty results. A separate conversion also failed when the network had no channels. An isolated correction passed all 88 valid cases and preserved the 51 previously successful results byte for byte.",
+  "method": [
+    "Use deterministic constructed networks only. Record the baseline source identity, the installed native package and the prior output-clock test. Exercise the current wrapper before drafting a solution. Use at least one nonempty channel and no channels, a case with a pool, positive elapsed time, both settings of the point output, whole and partially completed intervals, and a request longer than the available steps. The native binding is the timing reference. Inspect element-summary widths for other valid element types and check input validation. No site observations, current archive or reserved dates.",
+    "If the failure appears, keep the original implementation untouched. Apply a candidate only to a private copy of the wrapper. Run the same cases and compare all overlapping arrays, including channel ends, element storage and initial points, with original values or the native interface. Never fabricate a post-step record. Preserve nonempty return shapes and data exactly. Check whether zero steps or the separately stepped flooded route are accepted before proposing a claim about those routes.",
+    "Preserve the failure, method, inputs, residuals and limitations in a local record. Require correct empty shapes, no change to ordinary runs and no new solver behavior before recommending the candidate for review. No shared source changes in this experiment."
+  ],
+  "measured": [
+    "Record completed output counts, stage, channel-flow, element and point shapes, matched values, expected or unexpected exceptions and source digests. Time is measured in seconds. Reject overbroad operational or forecast conclusions."
+  ],
+  "limitations": [
+    "An API contract test cannot validate hydraulic realism. A simulation returning no completed intervals differs from a hydraulic state with no water.",
+    "The explicit element widths apply to the ungated pools, links and flood blocks exposed by this wrapper. Other APIs can add gate unknowns. Keep the width checks alongside any change to this interface."
+  ],
+  "physics": "These failures occurred while converting solver output. The solver clock, stored water and exchange calculations stayed intact. Empty output still needs the correct number of columns.",
+  "prediction": "The comparison used constructed networks only. It gives no estimate of forecast accuracy and uses no field observations.",
+  "decision": "Recommend the isolated correction for review. This experiment ran it on a private copy and changed no shared model source or settings.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "In 98 constructed cases the unchanged wrapper returned 51 expected results and correctly restricted 10 requests. It failed 25 times when asked to infer the number of channels from zero records. It failed another 12 times trying to stack an empty list of channel points, including 11 cases with completed intervals.",
+    "The candidate returned the requested arrays in all 88 valid cases. Fourteen runs took zero steps. Another 12 took 29 five-second steps with the first output due at step 30. No extra sample appeared at the end of an incomplete interval. Initial point data remained available. Ten restrictions on sparse point output for flooded blocks remained in place.",
+    "All 51 previously successful outputs matched exactly in shape, data type and values. Tests covered forced water levels, prescribed pool storage, channel points, individual cell volumes and exchange, malformed inputs and both float sizes for empty point conversions.",
+    "A separate 40-case check compared widths with and without completed output. One link returned two columns, a pool with two openings returned four, and a flooded block with five faces across two breaches returned three. All three together returned nine. All 34 permitted cases passed and six restrictions held. This matrix overlaps the main comparison."
+  ],
+  "reproduction": [
+    "From the project root use the environment recorded in before.json and the native build identified in checks.json. Pass an existing private scratch directory outside the checkout to python -B tools/validation/hope216_empty_20261230/verify216.py. The method guide gives the optional argument for a preserved wrapper source."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T19:04:44.159011+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T19:12:11.050088+00:00 after reproducing the original errors, checking the isolated correction and verifying both source identities."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_empty_20261230/empty.md"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/README.md",
+      "label": "Method and scope of the correction"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/contract.py",
+      "label": "Constructed networks and native comparisons"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/before.json",
+      "label": "Results before changes"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/candidate.py",
+      "label": "Isolated wrapper proposal and comparison checks"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/after.json",
+      "label": "Candidate results"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/element_widths.py",
+      "label": "Column tests for links, pools and flooded blocks"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/widths.json",
+      "label": "Completed intervals compared with empty output"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/verify216.py",
+      "label": "Offline reproduction checks"
+    },
+    {
+      "path": "tools/validation/hope216_empty_20261230/checks.json",
+      "label": "Verification counts and source digests"
+    }
+  ]
+}
