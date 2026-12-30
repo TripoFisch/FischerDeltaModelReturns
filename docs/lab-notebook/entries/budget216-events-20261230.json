@@ -1,0 +1,67 @@
+{
+  "id": "budget216-events-20261230",
+  "title": "Did the other river warnings identify real changes in flow?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Gridley showed a sustained change without a comparable shift at nearby monitoring points. Most Freeport ratio alerts coincided with normal-looking reversals.",
+  "question": "Can the exceptional Gridley, Tuolumne and Freeport changes be distinguished physically from an isolated Vernalis departure?",
+  "method": [
+    "Use the previous fixed 15-minute latency alert list unchanged. Verify clocks and measurement flags, adjacent readings, flat runs and the duration of departures.",
+    "Compare each release indication with the closest supported gauge and test whether the tidal events recur at the same phase. Keep timing evidence distinct from a confirmed source."
+  ],
+  "measured": [
+    "Report events, paired support, previous level and direction, median post-change persistence, physically plausible travel intervals, reach comparisons and missing windows."
+  ],
+  "limitations": [
+    "Upstream or downstream agreement can be absent because of lateral water, rating curves, new operations, clock differences or incomplete support. Neighbor comparisons are retrospective and cannot justify rejecting a reading.",
+    "Timing checks reuse known historical incidents. A missing corroborating reading does not establish malfunction."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:40 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:41 UTC. Retain every observed change. Test a separate causal alert for disagreement with upstream information. Avoid treating an oscillation or a reported change as proof of bad hardware."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_events_20261230/protocol.md"
+    },
+    {
+      "label": "Method and measurement comparison",
+      "path": "tools/validation/budget216_events_20261230/event_check.py"
+    },
+    {
+      "label": "Numerical and support tests",
+      "path": "tools/validation/budget216_events_20261230/check_events.py"
+    },
+    {
+      "label": "Matched evidence and uncertainty",
+      "path": "tools/validation/budget216_events_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_events_20261230/README.md"
+    }
+  ],
+  "physics": "The Gridley discrepancy agrees with the earlier November stage and corroboration studies. The downstream comparison includes the Yuba contribution and the tested travel uncertainty.",
+  "prediction": "Matching a sustained local gauge change and reproducing its upstream cause are different questions. No new forecast adjustment was applied here.",
+  "decision": "Retain every observed change. Test a separate causal alert for disagreement with upstream information. Avoid treating an oscillation or a reported change as proof of bad hardware.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "results": [
+    "Gridley dropped 28.600 cubic metres per second and varied by only 0.227 over the next day. Thermalito and Boyd's Landing showed no change of the same size in the tested travel windows.",
+    "Thirteen of fourteen Freeport ratio alerts occurred within two hours of a sign change. Twelve repeated the earlier near-daily direction.",
+    "The October 1 Tuolumne change was too near the end of the open panel to establish its full downstream response."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

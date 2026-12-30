@@ -1,0 +1,71 @@
+{
+  "id": "budget216-flags-20261230",
+  "title": "Can a warning distinguish an isolated jump from a tidal reversal?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "The previous-day envelope avoided the fourteen Freeport indications raised by a simple ratio. With the surviving clocks the Vernalis event lacked usable context.",
+  "question": "Will a portable history-aware signal avoid the false near-zero alarms of a simple ratio while keeping exceptional values visible?",
+  "method": [
+    "Compare a last-value ratio with a prior-day scale and an allowance for observed motion. Mark an insufficient-history state explicitly. No warning changes a reading or a forecast.",
+    "Use all established discharge panels with eligible measurement clocks, plus the separate fixed-delay sensitivity. Assess later return and persistence only after the decisions are frozen."
+  ],
+  "measured": [
+    "Report coverage, warning burden, subsequent return, confirmation latency, drift and the effect of holding the prior value on identical targets. Keep discovery and transfer sites separate."
+  ],
+  "limitations": [
+    "No external fault labels are available. Sustained shifts can still be instrumental and fast returns can represent real operations.",
+    "Apparent confirmations in these overlapping windows are not independent fault labels. All raw outcomes and comparison losses remain explicitly reported."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:37 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:39 UTC. Keep an advisory history state distinct from a value alarm. Test the release and tide events physically, then challenge the warning with controlled faults before considering any automated action."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_flags_20261230/protocol.md"
+    },
+    {
+      "label": "Strictly causal classification and separate target assessment",
+      "path": "tools/validation/budget216_flags_20261230/warning_clock.py"
+    },
+    {
+      "label": "Measured warning comparison",
+      "path": "tools/validation/budget216_flags_20261230/warnings_eval.py"
+    },
+    {
+      "label": "Step, tide and eligibility checks",
+      "path": "tools/validation/budget216_flags_20261230/check_warning.py"
+    },
+    {
+      "label": "All raw and paired effects",
+      "path": "tools/validation/budget216_flags_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_flags_20261230/README.md"
+    }
+  ],
+  "physics": "A true tide or release change can look abrupt. The movement rule flagged both the exceptional Vernalis point and its following return under uniform latency.",
+  "prediction": "Blindly substituting earlier readings after simple ratio alerts raised the next-hour Freeport error from 70.25 to 82.83 cubic metres per second. At one Gridley movement alert substitution raised it from 0.127 to 28.515.",
+  "decision": "Keep an advisory history state distinct from a value alarm. Test the release and tide events physically, then challenge the warning with controlled faults before considering any automated action.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "results": [
+    "No numerical warning fired on 5,408 prior-supported surviving updates. One additional update at Vernalis lacked enough context.",
+    "In the 15-minute sensitivity the previous-day envelope raised one alert in 9,368 supported Vernalis updates and none elsewhere.",
+    "The measured earlier reference at the identified alert would reduce next-day error from 535.177 to 0.303 cubic metres per second only under the assumed delay."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
