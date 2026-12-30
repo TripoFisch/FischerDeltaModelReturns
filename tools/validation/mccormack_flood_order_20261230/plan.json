@@ -1,0 +1,20 @@
+{
+  "id": "mccormack-flood-order-20261230",
+  "question": "How much of the remaining difference can the surveyed bed and mapped tidal openings explain if the total wet area were known?",
+  "method": [
+    "Use only the pinned eight Sentinel classifications in the marsh residual study. Start independently with all 627 nonempty USGS 3DEP cells in the existing McCormack-Williamson ground block. Compare with the 1,500 marker positions separately. Confirm projected cell centres, sizes, sample alignment, coverage and total areas. Use the full classified views without using subsequent dates to calibrate earlier labels.",
+    "For each independent date measure open water on all grid cells with a majority of pixel centres observable. Score the wet fraction and a majority binary label. Record both sides of the error for the fixed 1.46 m reference surface even though it is an initial condition, never a reconstruction of the observed stage. Compare three orderings. Fill in increasing bed elevation, then from the configured openings using minimum spill elevations along four-connected ground, then follow shortest channel-connected cost with local bed elevation as a tie breaker. Handle tied cells proportionally. Flag unreachable terrain and ambiguity in openings. No informal adjustment to levels, locations, parameters or source geometry.",
+    "Compare each ordering at identical observed total wet count, clearly marked as an oracle diagnostic. Add an independent chronology check with 2025 counts transferred by month to 2026, fallback to prior median where needed. Compare to a prior-year binary per-cell template and the existing fixed map. Count missing coverage, mixed pixels and ties, test a full-pixel displacement and retain all dates. Only support an ordering if improvement over bed alone survives all four forward months, neither direction deteriorates substantially and each spatial shift agrees. Otherwise isolate the dominant uncertainty or the real seasonally varying process for follow-up."
+  ],
+  "measured": [
+    "Errors in square kilometres and cells, reachability, rank, false dry, false wet and fractions by image. Separate equal-count diagnostics from chronological transfer."
+  ],
+  "limitations": [
+    "Land cover, mixed pixels and viewing conditions limit apparent open water. A long-term starting level need not equal surveyed water stage on any image date. No new date, independent forecast validation or station record is implied."
+  ],
+  "reproduction": [
+    "Use the archived inputs in read-only mode, record model asset identities and repeat the analysis independently in fresh output folders."
+  ],
+  "registered_at": "2026-12-30T18:34:53.084570+00:00",
+  "baseline": "75fc23609f15342bcbbc81c22c081ebdff493435"
+}
