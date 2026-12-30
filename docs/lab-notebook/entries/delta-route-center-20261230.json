@@ -1,0 +1,121 @@
+{
+  "id": "delta-route-center-20261230",
+  "title": "Does centering each flow at the time it represents improve parcel travel?",
+  "question": "Does centering each flow at the time it represents improve parcel travel?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Centering the flow on the period it represents helped even with a single stored sample. It could still miss the direction around slack water.",
+  "method": [
+    "Shift the time assigned to a mean flow by half of its own interval. Preserve the time of storage measurements and run the same releases."
+  ],
+  "measured": [
+    "Compare the distributions of hourly endpoints across channels and tenths of channels. Check the water mass left and the fraction in pools or gone."
+  ],
+  "limitations": [
+    "Each hour holds the outermost rate if interpolation needs an unavailable neighbor. The test uses the native engine and synthetic release positions, without browser rendering.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep time alignment as a separate control. Do not shift storage times or assume that a clock correction alone preserves reversals."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_routing_codec_20261230/followup.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_routing_codec_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_routing_codec_20261230/checks.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "motion-10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-10-18.json"
+    },
+    {
+      "label": "motion-11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-02.json"
+    },
+    {
+      "label": "motion-11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-19.json"
+    },
+    {
+      "label": "motion.py",
+      "path": "tools/validation/delta_routing_codec_20261230/motion.py"
+    },
+    {
+      "label": "packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    },
+    {
+      "label": "protocol.md",
+      "path": "tools/validation/delta_routing_codec_20261230/protocol.md"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_routing_codec_20261230/results.txt"
+    },
+    {
+      "label": "test_packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/test_packet.py"
+    },
+    {
+      "label": "Reference archive",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "Reference system",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "Reference trial",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Keep time alignment as a separate control. Do not shift storage times or assume that a clock correction alone preserves reversals.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "With a 150-second correction to the flow clock alone, the average difference in the fine endpoint distribution fell from 7.94% to 2.37% at quarter-hour spacing and from 8.03% to 1.60% at five-minute spacing.",
+    "Interpolating centered quarter averages yielded 2.06%. All three beat both original schedules on the group movement tests, but individual differences in mass gone reached 0.286 percentage points.",
+    "Compared with the held reference at minute midpoints, the centered samples disagreed on direction or zero flow 9,608 and 6,365 times. Centered quarter averages disagreed 12,312 times."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}

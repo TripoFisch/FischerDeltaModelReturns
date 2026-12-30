@@ -1,0 +1,121 @@
+{
+  "id": "delta-route-size-20261230",
+  "title": "How many bytes does it take to protect the split at a fork?",
+  "question": "How many bytes does it take to protect the split at a fork?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "A changing tide can be stored in less than half the full flow bytes, with higher cost than one sample per quarter.",
+  "method": [
+    "Compress and read back complete daily streams with masks, identifiers and exceptions. Compare the cost with a single sample and all solver transfers."
+  ],
+  "measured": [
+    "Count all compressed daily transfer bytes in the two encodings, including masks and active feature identifiers."
+  ],
+  "limitations": [
+    "These are compressed active transfers. A map would still need geometry, storage, water properties, software support and loading tests.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the compressed comparison for research. Require the local balance follow-up before considering a new representation."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_routing_codec_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_routing_codec_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_routing_codec_20261230/checks.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "followup.md",
+      "path": "tools/validation/delta_routing_codec_20261230/followup.md"
+    },
+    {
+      "label": "motion-10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-10-18.json"
+    },
+    {
+      "label": "motion-11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-02.json"
+    },
+    {
+      "label": "motion-11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-19.json"
+    },
+    {
+      "label": "motion.py",
+      "path": "tools/validation/delta_routing_codec_20261230/motion.py"
+    },
+    {
+      "label": "packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_routing_codec_20261230/results.txt"
+    },
+    {
+      "label": "test_packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/test_packet.py"
+    },
+    {
+      "label": "Reference archive",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "Reference system",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "Reference trial",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Keep the compressed comparison for research. Require the local balance follow-up before considering a new representation.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Grouping like bytes together reduced size on all three histories. Full five-minute transfer streams took 13.05 to 13.30 million bytes. Sampled controls took 4.90 to 4.99 million.",
+    "The first guarded slope took 6.22 to 6.38 million bytes, or 47.66 to 48.09% of the full stream. The older guarded constant took 66.57 to 67.17%. Both the ordinary and grouped bytes reproduced their intended values.",
+    "The slope saved enough space on all three histories but cleared the initial water tests on only two."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "delta-franks-219-20261230",
+  "title": "Can the full Franks Tract connection to node 219 carry the modeled currents?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "The wet route reaches 219. Even all the pressure over the 326 m entrance would carry only 28% of the original flow at a fixed zero-metre surface.",
+  "question": "Does using the complete channel and full boundary level difference resolve the apparent 268 entrance deficit, or does the modeled water require a different connection or cross section?",
+  "method": [
+    "Trace the existing line and actual wet connections between 216 and 219. Hold the observed bed terrain and verified original water archive fixed. Use the full simulated level differences to drive independent pathways over the wet grid."
+  ],
+  "measured": [
+    "Compare alternative routes, limiting depths and unit-head flow over multiple lateral extents. Evaluate direction, volume, pressure and conservation over only the three open development periods. No forecast or observational win is inferred from parent flow agreement."
+  ],
+  "results": [
+    "The mapped deep route measures 2,809 m. The archived drawing measures 2,695 m and the modeled length is 2,513 m.",
+    "A continuous route at 1.244 m depth exists. About 24% of the inferred path is outside the archived half-width. Full branch gross exchange at zero stage reaches only 13.5 to 16.7% across the tested widths."
+  ],
+  "limitations": [
+    "Hydraulic boundary water levels and original face flows are simulated. Fixed depth, no tidal inundation and spatial registration limit interpretation."
+  ],
+  "reproduction": [
+    "Follow the study's terrain and stage procedure."
+  ],
+  "physics": "The apparent restriction persists across both masks and both anchors at this trial stage. The absolute simulated levels are much higher.",
+  "prediction": "This checks simulated hydraulic consistency. No independent forecast or sediment score was claimed.",
+  "decision": "Keep the present topology. Test the actual simulated water levels before interpreting the mismatch.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered whole-route mapping, pressure and flow checks before inspecting basin geometry or new results."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the three development periods and retained failures and controls. No settings changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_franks_219_20261230/plan.md",
+      "label": "Initial plan and eligibility gates"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/README.md",
+      "label": "Whole-branch results and reproduction"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/ground219.py",
+      "label": "Geography and route extraction"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/terrain.json",
+      "label": "Archived and wet centerlines"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/branch.png",
+      "label": "Branch, bed profile and flow"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/draw219.py",
+      "label": "Map and hydrograph"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/water219.py",
+      "label": "Verified water reader"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/archive.json",
+      "label": "Clock and volume checks"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/cell219.py",
+      "label": "Mapped wet-face pressure solve"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/grid.json",
+      "label": "Stage-dependent grid solutions"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/reference.json",
+      "label": "Fixed-level comparisons"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/check219.py",
+      "label": "Thirteen checks"
+    }
+  ]
+}

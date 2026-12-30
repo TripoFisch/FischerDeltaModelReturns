@@ -1,0 +1,121 @@
+{
+  "id": "delta-route-slope-20261230",
+  "title": "Can we infer the changing tide between reports without losing a reversal?",
+  "question": "Can we infer the changing tide between reports without losing a reversal?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Keeping the original detail at turns of the tide protected direction. The estimated slope still raised the worst flow imbalance on November 19.",
+  "method": [
+    "Reconstruct a local slope and keep five-minute detail at direction changes, uneven flow splits and sensitive storage."
+  ],
+  "measured": [
+    "Compare five-minute solver output with reduced time histories on three previously checked development starts."
+  ],
+  "limitations": [
+    "The archive measures transfers at five-minute intervals. Behavior within those intervals remains unknown.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject the first slope as a general replacement. Test a local junction balance check."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_routing_codec_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_routing_codec_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_routing_codec_20261230/checks.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "followup.md",
+      "path": "tools/validation/delta_routing_codec_20261230/followup.md"
+    },
+    {
+      "label": "motion-10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-10-18.json"
+    },
+    {
+      "label": "motion-11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-02.json"
+    },
+    {
+      "label": "motion-11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-19.json"
+    },
+    {
+      "label": "motion.py",
+      "path": "tools/validation/delta_routing_codec_20261230/motion.py"
+    },
+    {
+      "label": "packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_routing_codec_20261230/results.txt"
+    },
+    {
+      "label": "test_packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/test_packet.py"
+    },
+    {
+      "label": "Reference archive",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "Reference system",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "Reference trial",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Reject the first slope as a general replacement. Test a local junction balance check.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Across 4,016 quarter hours, taking one end sample produced 137,008 sign disagreements including zero versus moving water. Inferring a straight change alone still left 72,804. Saving the full transfers at sensitive junctions removed all of them.",
+    "The older constant method could miss a reverse split by 69.85 percentage points. With both directions checked, each split stayed within one point. Storage changes stayed below 0.1%.",
+    "On November 19 the worst flow imbalance rose from 0.002352 to 0.003124 cubic metres per second. The increase exceeded the limit of 0.0005."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}

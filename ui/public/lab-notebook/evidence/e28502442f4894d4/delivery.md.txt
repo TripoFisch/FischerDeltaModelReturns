@@ -1,0 +1,7 @@
+# Can incoming Vernalis or return water reach the thermometers?
+
+This question follows the small direct response to measured Vernalis temperature. On each of the same seven frozen water histories place a unit passive marker in the named Vernalis inflow from issue to common end, zero in other inflows and boundaries. Run again using every drainage source in the regional rule instead of Vernalis, separately. Initialize every channel and storage at zero. Compare model volume fractions at all six station channels each quarter. This is a tracer simulation independent of measured temperatures, not a forecast or an observed tracer experiment.
+
+Use the five-minute flows without cancelling withdrawals. Verify the marker budget below 1e-7 relative and compare reported incoming tracer volume with summing positive receiving flows. A water source is materially represented within the modeled horizon for a site if peak volume fraction exceeds 1 percent on five starts. This is a declared diagnostic scale, not an instrument threshold. Report every peak, time average, endpoint and first crossing when any. Compare fractions after issue only. They cannot estimate how much water from the same river was already stored before issue.
+
+If resources prevent completing both full sources, run the Vernalis set first. Retain every completed receipt and explicitly label any incomplete set. No new dates or operating choices.

@@ -1,0 +1,59 @@
+{
+  "id": "delta-franks-tidal-20261230",
+  "title": "How much does the tide change the capacity of channel 268?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Using simulated absolute stages closes much of the flow gap. Wider corridors then assign too much water to the channel.",
+  "question": "Can the simulated absolute stage, current inertia and mapped storage explain discrepancies in both end flows that are invisible at a zero-metre water surface?",
+  "method": [
+    "Use the same three unsealed development periods and verified wet path. Compare an unchanging zero-metre surface to stage-dependent depth with friction alone, then inertia and conservative storage. Keep the simulated gradients and volume changes separate."
+  ],
+  "measured": [
+    "Compare conductance, wetted area, storage, inertia, mismatch, direction and gross exchanged water at both ends across all three dates. Preserve the prior 90% directional and 20% volume checks."
+  ],
+  "results": [
+    "Simulated water levels span 0.87 to 2.48 m NAVD88. At 100 m lateral extent the unit-pressure discharge rises from 53 to 278 cubic metres per second between zero and 1.5 m.",
+    "The 100 m pressure split gives 79 to 91% of the original gross flow and at least 98% direction agreement. The 200 m variant passes both face checks but stores over 2.5 times the water."
+  ],
+  "limitations": [
+    "A pressure-based reduction can miss lateral acceleration and nonuniform free surfaces. The mapped shoreline need not match a given tide. This test concerns simulated water. It cannot verify field accuracy."
+  ],
+  "reproduction": [
+    "Follow the study's terrain and stage procedure."
+  ],
+  "physics": "Stage matters more than simple widening. Excess volume makes a face-only screen inadequate.",
+  "prediction": "This checks simulated hydraulic consistency. No independent forecast or sediment score was claimed.",
+  "decision": "Do not transfer these currents. Audit where the adjacent reservoir and channel overlap.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "During the archive audit, the October 18 water levels lay above the fixed 0 m surface. Registered a separate stage-sensitive test before calculating new conductances."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the three development periods and retained failures and controls. No settings changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_franks_219_20261230/tidal-plan.md",
+      "label": "Registered variable-stage test"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/tidal.md",
+      "label": "Pressure, momentum and storage"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/response219.py",
+      "label": "Hydraulic response"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/response.json",
+      "label": "Three dates at both ends"
+    }
+  ]
+}

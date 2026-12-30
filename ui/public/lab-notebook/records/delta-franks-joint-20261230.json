@@ -1,0 +1,59 @@
+{
+  "id": "delta-franks-joint-20261230",
+  "title": "Can the channel and the reservoir share a current without counting water twice?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Assigning the margin to existing reservoir storage clears the internal channel and opening checks at both wider footprints on every date.",
+  "question": "Does a common pressure response with non-overlapping storage improve throughflow without creating channel or pool volume?",
+  "method": [
+    "Use the archived nominal 79.4 m channel width to divide the mapped footprint into two volumes. Charge the outer portion to a subvolume of the existing pool and keep every other pool transaction in its budget."
+  ],
+  "measured": [
+    "Check channel directions, gross flow and storage on all three open periods. Report the margin withdrawal from the two simulated openings and verify the arithmetic of the remaining pool. No new flux can be invented."
+  ],
+  "results": [
+    "Pressure support out to 200 m gives 85.7 to 89.4% of original channel exchange. At least 98.6% of modeled directions agree. The 40 m case remains too restrictive.",
+    "Mean channel volume is within 2.5% and gross storage change within 4.2%. The partition changes the original reservoir budget residual by less than eight billionths of a cubic metre."
+  ],
+  "limitations": [
+    "A submerged bank can exchange momentum and water both laterally and along the reach. These imposed-head calculations do not solve the complete network. Nominal width does not define the surveyed pool."
+  ],
+  "reproduction": [
+    "Follow the study's terrain and stage procedure."
+  ],
+  "physics": "Sharing a pressure response without counting margin water twice is feasible in this isolated diagnostic. Adjacent branch balances still need a coupled solution.",
+  "prediction": "This checks simulated hydraulic consistency. No independent forecast or sediment score was claimed.",
+  "decision": "Advance to a coupled experiment only. Keep current defaults and require station evidence before promotion.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "The narrow footprint nearly reproduced storage while the wider one approached the flow requirement. Registered a joint ownership alternative before calculating any new allocation or opening budgets."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Corrected an assumed direct input index by reading the explicit pool target mapping. Repeated all three widths. No defaults changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/delta_franks_219_20261230/joint-plan.md",
+      "label": "Joint ownership plan"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/joint.md",
+      "label": "Partition of channel and pool volumes"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/joint219.py",
+      "label": "Conservative ownership experiment"
+    },
+    {
+      "path": "tools/validation/delta_franks_219_20261230/joint.json",
+      "label": "Channel and pool checks"
+    }
+  ]
+}

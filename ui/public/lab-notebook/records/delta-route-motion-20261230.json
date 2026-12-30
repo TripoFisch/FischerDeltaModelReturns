@@ -1,0 +1,121 @@
+{
+  "id": "delta-route-motion-20261230",
+  "title": "Do the reconstructed currents send parcels to the same places?",
+  "question": "Do the reconstructed currents send parcels to the same places?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "More frequent end samples alone did little. Respecting the interval that carried the water changed where parcels arrived.",
+  "method": [
+    "Track parcels forward and backward through three development histories with the native engine and several representations of the tide."
+  ],
+  "measured": [
+    "Compare the distributions of hourly endpoints across channels and tenths of channels. Check the water mass left and the fraction in pools or gone."
+  ],
+  "limitations": [
+    "These are distributions across a first hour and four hours rich in turning currents per start. Random branch selection can amplify small differences even with paired seeds.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Pursue interval-aware movement. The water balance limitation still prevents a map change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_routing_codec_20261230/protocol.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_routing_codec_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_routing_codec_20261230/checks.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "followup.md",
+      "path": "tools/validation/delta_routing_codec_20261230/followup.md"
+    },
+    {
+      "label": "motion-10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-10-18.json"
+    },
+    {
+      "label": "motion-11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-02.json"
+    },
+    {
+      "label": "motion-11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-19.json"
+    },
+    {
+      "label": "motion.py",
+      "path": "tools/validation/delta_routing_codec_20261230/motion.py"
+    },
+    {
+      "label": "packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_routing_codec_20261230/results.txt"
+    },
+    {
+      "label": "test_packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/test_packet.py"
+    },
+    {
+      "label": "Reference archive",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "Reference system",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "Reference trial",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Pursue interval-aware movement. The water balance limitation still prevents a map change.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Against a reference using the original flow throughout each five minutes, the average difference in the distribution across tenths of channels was 7.94% for quarter-hour samples and 8.03% for five-minute samples.",
+    "Using the quarter-hour average gave 2.02%. Protecting the forward split gave 1.68%. The slope with both splits protected gave 1.31%, or 1.36% with less frequent volume data.",
+    "The guarded slope improved average place and bin differences in all six date and direction groups. Mean difference in the mass fraction gone was 0.049 percentage points. The worst individual difference was 0.181 points."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}

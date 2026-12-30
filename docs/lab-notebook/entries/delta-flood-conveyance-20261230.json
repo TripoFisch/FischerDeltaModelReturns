@@ -1,0 +1,73 @@
+{
+  "id": "delta-flood-conveyance-20261230",
+  "title": "Can branch geometry predict the flood split and water level?",
+  "question": "When a season is left out, can physical wet widths and depths recover both Woodland branches and transfer to the ten earlier station levels?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "Reconstructing separate submerged strips nearly halved overflow error on seven flood surveys. The same geometry failed to predict ordinary water levels.",
+  "method": [
+    "Use only the measured total at prediction. Compare constant-width and distributed-bed reconstructions, branch-specific and common effective resistance and frozen rating controls. Invert summed conveyance, conserving total flow."
+  ],
+  "measured": [
+    "Measure withheld component flow, stage, area and width and check earlier intermediate stages separately. Include agency ratings, offsets and nonclosure."
+  ],
+  "results": [
+    "With one whole water year omitted at a time, mean absolute error in each branch fell from 22.78 m³/s under the earlier two-channel law to 11.64 with smooth strips, 13.07 with sparse strips and 13.34 with rectangles. The affine and constant-share controls missed by 30.36 and 204.95 m³/s.",
+    "The smooth reconstruction reduced split error in all four tested seasons, including 18.61 to 5.68 m³/s on the three Good or Fair pairs. Across all seven, level error increased from 7.44 to 11.1 cm. The 2019 level error rose from 6.1 to 18.6 cm.",
+    "For the four earlier high-flow visits, stage error fell from 40.8 cm under the earlier joined curve to 13.2 cm with smooth strips. For the four earlier low flows the error grew from 17.3 cm to 2.25 m. Forcing a common resistance multiplier missed branch flow by 107.06 m³/s. Using mean channel depth produced downward jumps and failed the inversion check."
+  ],
+  "limitations": [
+    "This is a split conditional on the observed total flow, with four Poor ratings among seven flood pairs. Only three pairs have matching offsets. The fitted strip elevations are inferred coordinates relative to the gauge and can place small amounts of width implausibly deep.",
+    "The earlier ten visits independently measure total section properties, with no earlier paired branch discharge. Width and area sums for offset sections remain descriptive, not a survey of one line."
+  ],
+  "physics": "Integrating conveyance over depth strips preserves increased transport when new shallow ground gets wet. Flood measurements alone do not determine the bed under ordinary water levels. A common effective resistance coefficient cannot represent the two observed paths in this test.",
+  "prediction": "Development diagnostic with observed hydraulic inputs. No forecast, independent production benchmark or competitor was scored.",
+  "decision": "Keep the separate hydraulic paths for further tests. Reject the stand-alone flood fit at ordinary levels and test a lower-channel connection separately.",
+  "physics_verdict": "limited",
+  "decision_verdict": "followup",
+  "prediction_verdict": "not-evaluated",
+  "reproduction": [
+    "Use the offline steps in tools/validation/delta_flood_sections_20261230/README.md. The replay requires the previously checked Woodland source responses and one-metre terrain cache. Six numerical reports were reproduced byte for byte."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting submerged section or conveyance outcomes."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed the registered comparison and repeated the offline checks. All six result files reproduced. No operational configuration or issued forecast changed."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Study design",
+      "path": "tools/validation/delta_flood_sections_20261230/conveyance.md"
+    },
+    {
+      "label": "Methods, limits and reproduction",
+      "path": "tools/validation/delta_flood_sections_20261230/README.md"
+    },
+    {
+      "label": "Field links and integrated width",
+      "path": "tools/validation/delta_flood_sections_20261230/identity.py"
+    },
+    {
+      "label": "Branch discharge and mass balance",
+      "path": "tools/validation/delta_flood_sections_20261230/parallel.py"
+    },
+    {
+      "label": "Branch and earlier-stage errors",
+      "path": "tools/validation/delta_flood_sections_20261230/parallel.json"
+    },
+    {
+      "label": "Offline replay and checks",
+      "path": "tools/validation/delta_flood_sections_20261230/verify.py"
+    },
+    {
+      "label": "Manifest and numerical verification",
+      "path": "tools/validation/delta_flood_sections_20261230/verified.json"
+    }
+  ]
+}

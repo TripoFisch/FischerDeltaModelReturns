@@ -1,0 +1,821 @@
+{
+  "40": {
+    "sections": {
+      "0.0": {
+        "valid": true,
+        "channel": 369668.00001915544,
+        "channel_area": 184600.0,
+        "channel_share": 0.22039857573165827,
+        "margin": 2529.9999870359898,
+        "margin_area": 2700.0,
+        "margin_share": 0.21633500492319763
+      },
+      "0.5": {
+        "valid": true,
+        "channel": 465536.0000105575,
+        "channel_area": 195300.0,
+        "channel_share": 0.2633537404871658,
+        "margin": 4043.99998690933,
+        "margin_area": 3100.0,
+        "margin_share": 0.29585756861838525
+      },
+      "1.0": {
+        "valid": true,
+        "channel": 564691.0000355914,
+        "channel_area": 200100.0,
+        "channel_share": 0.2927266079068523,
+        "margin": 5748.999994061887,
+        "margin_area": 3600.0,
+        "margin_share": 0.34722038171889463
+      },
+      "1.5": {
+        "valid": true,
+        "channel": 664950.0000389293,
+        "channel_area": 200900.0,
+        "channel_share": 0.3160195924950105,
+        "margin": 7557.999997399747,
+        "margin_area": 3700.0,
+        "margin_share": 0.3765471892939367
+      },
+      "2.0": {
+        "valid": true,
+        "channel": 765725.0000508502,
+        "channel_area": 201800.0,
+        "channel_share": 0.3354955033329926,
+        "margin": 9445.99999692291,
+        "margin_area": 3800.0,
+        "margin_share": 0.3841778119411325
+      },
+      "2.5": {
+        "valid": true,
+        "channel": 866712.0000394061,
+        "channel_area": 202100.0,
+        "channel_share": 0.3519117215642603,
+        "margin": 11393.999998830259,
+        "margin_area": 3900.0,
+        "margin_share": 0.39419814977946677
+      }
+    },
+    "cases": {
+      "10-18": {
+        "channel": {
+          "max_residual_m3": 3.183231456205249e-12,
+          "relative_error": 2.7710213219778988e-17,
+          "total_wet_volume_m3": 674534.6031485762,
+          "storage_bias_m3": -16497.262413660384,
+          "storage_change_m3": 36222.24250073603,
+          "storage_rmse_m3": 16683.117126171153,
+          "storage_rate_rmse_m3_s": 0.29826347170599626,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.7196344957700743,
+              "agreement": 0.9982638888888888,
+              "pairs": 4032,
+              "gross_m3": 38754273.52812111,
+              "net_m3": 1040714.0887119826,
+              "mae_m3_s": 12.50501688731274,
+              "rmse_m3_s": 13.154700097103712,
+              "passed": false
+            },
+            "219": {
+              "gross_ratio": 0.7492967466188526,
+              "agreement": 0.9920634920634921,
+              "pairs": 4032,
+              "gross_m3": 45550422.066300504,
+              "net_m3": 1004491.8462112456,
+              "mae_m3_s": 12.725400787937506,
+              "rmse_m3_s": 13.403700506856422,
+              "passed": false
+            }
+          },
+          "passed": false
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.9974138308706828,
+            "agreement": 0.9990079365079365,
+            "pairs": 4032,
+            "gross_m3": 18602347.849102538,
+            "net_m3": 4101969.083830883,
+            "mae_m3_s": 0.0473994138091081,
+            "rmse_m3_s": 0.05098792373808994,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.999079296683367,
+            "agreement": 1.0,
+            "pairs": 4032,
+            "gross_m3": 103254783.12814075,
+            "net_m3": -7920767.480380355,
+            "mae_m3_s": 0.07976355380021609,
+            "rmse_m3_s": 0.08568437980174998,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9761266256509925,
+        "gross_storage_change_ratio": 0.9667608173207909,
+        "peak_margin_ratio": 0.00022118561785172474,
+        "minimum_remaining_pool_m3": 29936774.09451532,
+        "margin_gross_m3": [
+          57334.330943497276,
+          96481.9946767412
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.9909934997558594,
+        "after_peak_volume_residual_m3": 3.990993496699957,
+        "max_budget_change_m3": 7.363269105553627e-09,
+        "relative_coupled_residual": 2.6443505450832477e-15,
+        "channel_gate": false,
+        "passed": false
+      },
+      "11-02": {
+        "channel": {
+          "max_residual_m3": 2.7284841053187847e-12,
+          "relative_error": 2.8203565122507824e-17,
+          "total_wet_volume_m3": 677225.6772189186,
+          "storage_bias_m3": -16604.004004736285,
+          "storage_change_m3": -66290.53695837944,
+          "storage_rmse_m3": 16791.554803086274,
+          "storage_rate_rmse_m3_s": 0.2899412288836686,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.7200314545062193,
+              "agreement": 0.9972718253968254,
+              "pairs": 4032,
+              "gross_m3": 38371760.4825145,
+              "net_m3": 1144639.1652350058,
+              "mae_m3_s": 12.35803334556545,
+              "rmse_m3_s": 12.981886483341446,
+              "passed": false
+            },
+            "219": {
+              "gross_ratio": 0.749364474025564,
+              "agreement": 0.9910714285714286,
+              "pairs": 4032,
+              "gross_m3": 44999133.681863904,
+              "net_m3": 1210929.7021933855,
+              "mae_m3_s": 12.572546114467594,
+              "rmse_m3_s": 13.222231124516563,
+              "passed": false
+            }
+          },
+          "passed": false
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.9975709435045567,
+            "agreement": 0.9992559523809523,
+            "pairs": 4032,
+            "gross_m3": 19532705.79055102,
+            "net_m3": 4156033.1478748303,
+            "mae_m3_s": 0.04688976517040751,
+            "rmse_m3_s": 0.05046830898243033,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.9990825759469849,
+            "agreement": 1.0,
+            "pairs": 4032,
+            "gross_m3": 102222995.72936593,
+            "net_m3": -8564310.84720313,
+            "mae_m3_s": 0.0788903548501919,
+            "rmse_m3_s": 0.08488403029412363,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9760690491426468,
+        "gross_storage_change_ratio": 0.9666893034086206,
+        "peak_margin_ratio": 0.00022265901996084122,
+        "minimum_remaining_pool_m3": 30339203.823882617,
+        "margin_gross_m3": [
+          56717.859950124715,
+          95425.77322679202
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.9416961669921875,
+        "after_peak_volume_residual_m3": 3.94169617103762,
+        "max_budget_change_m3": 7.377821020781994e-09,
+        "relative_coupled_residual": 2.744740814738234e-15,
+        "channel_gate": false,
+        "passed": false
+      },
+      "11-19": {
+        "channel": {
+          "max_residual_m3": 4.547473508864641e-12,
+          "relative_error": 2.796616628227301e-17,
+          "total_wet_volume_m3": 698766.5365823406,
+          "storage_bias_m3": -17538.539186166377,
+          "storage_change_m3": 105146.8562230015,
+          "storage_rmse_m3": 17835.75048923147,
+          "storage_rate_rmse_m3_s": 0.3786413345870935,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.7348002083722445,
+              "agreement": 0.9972389558232931,
+              "pairs": 3984,
+              "gross_m3": 42101702.226913884,
+              "net_m3": -496999.3074518616,
+              "mae_m3_s": 12.734080429942988,
+              "rmse_m3_s": 13.440190643616836,
+              "passed": false
+            },
+            "219": {
+              "gross_ratio": 0.760635461289349,
+              "agreement": 0.992218875502008,
+              "pairs": 3984,
+              "gross_m3": 48997434.70580533,
+              "net_m3": -602146.163674862,
+              "mae_m3_s": 13.01001849151222,
+              "rmse_m3_s": 13.75791059830516,
+              "passed": false
+            }
+          },
+          "passed": false
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.9975953099345934,
+            "agreement": 0.998995983935743,
+            "pairs": 3984,
+            "gross_m3": 22287897.208992846,
+            "net_m3": 1623755.1990240419,
+            "mae_m3_s": 0.050108232283884155,
+            "rmse_m3_s": 0.05424977161368016,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.9990605045643375,
+            "agreement": 1.0,
+            "pairs": 3984,
+            "gross_m3": 103696613.37061092,
+            "net_m3": -5462701.44038751,
+            "mae_m3_s": 0.08293180407265957,
+            "rmse_m3_s": 0.08960929174439623,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9755152660794012,
+        "gross_storage_change_ratio": 0.9587285779489682,
+        "peak_margin_ratio": 0.00022430556963095165,
+        "minimum_remaining_pool_m3": 31808704.922941532,
+        "margin_gross_m3": [
+          59889.359225698565,
+          99120.09222764254
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.883434295654297,
+        "after_peak_volume_residual_m3": 3.8834342970803846,
+        "max_budget_change_m3": 7.392372936010361e-09,
+        "relative_coupled_residual": 2.4236699769615904e-15,
+        "channel_gate": false,
+        "passed": false
+      }
+    }
+  },
+  "100": {
+    "sections": {
+      "0.0": {
+        "valid": true,
+        "channel": 369668.00001915544,
+        "channel_area": 184600.0,
+        "channel_share": 0.21274915441971015,
+        "margin": 90660.00013947487,
+        "margin_area": 84900.0,
+        "margin_share": 0.18088519512003357
+      },
+      "0.5": {
+        "valid": true,
+        "channel": 465536.0000105575,
+        "channel_area": 195300.0,
+        "channel_share": 0.25046094372141936,
+        "margin": 145933.00013504922,
+        "margin_area": 114300.0,
+        "margin_share": 0.18045843487733687
+      },
+      "1.0": {
+        "valid": true,
+        "channel": 564691.0000355914,
+        "channel_area": 200100.0,
+        "channel_share": 0.277245939241059,
+        "margin": 208079.0001956746,
+        "margin_area": 129100.0,
+        "margin_share": 0.20103120151511067
+      },
+      "1.5": {
+        "valid": true,
+        "channel": 664950.0000389293,
+        "channel_area": 200900.0,
+        "channel_share": 0.3000053435297505,
+        "margin": 273952.00014989823,
+        "margin_area": 134100.0,
+        "margin_share": 0.2232975250675797
+      },
+      "2.0": {
+        "valid": true,
+        "channel": 765725.0000508502,
+        "channel_area": 201800.0,
+        "channel_share": 0.3189621990617284,
+        "margin": 341933.0001560971,
+        "margin_area": 137100.0,
+        "margin_share": 0.2418488299133458
+      },
+      "2.5": {
+        "valid": true,
+        "channel": 866712.0000394061,
+        "channel_area": 202100.0,
+        "channel_share": 0.33459925001037744,
+        "margin": 410955.00015895814,
+        "margin_area": 138700.0,
+        "margin_share": 0.25888132498916683
+      }
+    },
+    "cases": {
+      "10-18": {
+        "channel": {
+          "max_residual_m3": 3.637978807091713e-12,
+          "relative_error": 2.7698991467851346e-17,
+          "total_wet_volume_m3": 674534.6031485762,
+          "storage_bias_m3": -16497.262413660384,
+          "storage_change_m3": 36222.24250073603,
+          "storage_rmse_m3": 16683.117126171153,
+          "storage_rate_rmse_m3_s": 0.29826347170599626,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.8121549857542791,
+              "agreement": 0.9955357142857143,
+              "pairs": 4032,
+              "gross_m3": 43736753.37987805,
+              "net_m3": 1158472.99999733,
+              "mae_m3_s": 8.471914097005563,
+              "rmse_m3_s": 8.948231518383695,
+              "passed": true
+            },
+            "219": {
+              "gross_ratio": 0.8318606024126552,
+              "agreement": 0.9910714285714286,
+              "pairs": 4032,
+              "gross_m3": 50569552.999137595,
+              "net_m3": 1122250.7574965933,
+              "mae_m3_s": 8.683292789356035,
+              "rmse_m3_s": 9.175490260695295,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.9445351549324605,
+            "agreement": 0.9833829365079365,
+            "pairs": 4032,
+            "gross_m3": 17616129.798823353,
+            "net_m3": 4096737.4654287654,
+            "mae_m3_s": 1.029729524287876,
+            "rmse_m3_s": 1.108312474721889,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.9588574044307084,
+            "agreement": 0.9987599206349206,
+            "pairs": 4032,
+            "gross_m3": 99097853.06729501,
+            "net_m3": -7939189.717308802,
+            "mae_m3_s": 3.5660618000556137,
+            "rmse_m3_s": 3.8320108073621504,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9761266256509925,
+        "gross_storage_change_ratio": 0.9667608173207909,
+        "peak_margin_ratio": 0.007986095453565828,
+        "minimum_remaining_pool_m3": 29749726.078569073,
+        "margin_gross_m3": [
+          1245560.832578615,
+          4313508.353347272
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.9909934997558594,
+        "after_peak_volume_residual_m3": 3.9909934988827445,
+        "max_budget_change_m3": 7.392372936010361e-09,
+        "relative_coupled_residual": 2.603617817614036e-15,
+        "channel_gate": true,
+        "passed": true
+      },
+      "11-02": {
+        "channel": {
+          "max_residual_m3": 4.547473508864641e-12,
+          "relative_error": 2.680262649550806e-17,
+          "total_wet_volume_m3": 677225.6772189186,
+          "storage_bias_m3": -16604.004004736285,
+          "storage_change_m3": -66290.53695837944,
+          "storage_rmse_m3": 16791.554803086274,
+          "storage_rate_rmse_m3_s": 0.2899412288836686,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.8128035083418714,
+              "agreement": 0.9947916666666666,
+              "pairs": 4032,
+              "gross_m3": 43315748.702715,
+              "net_m3": 1273417.1517706153,
+              "mae_m3_s": 8.358225676418963,
+              "rmse_m3_s": 8.848943844318274,
+              "passed": true
+            },
+            "219": {
+              "gross_ratio": 0.8322832495785155,
+              "agreement": 0.9905753968253969,
+              "pairs": 4032,
+              "gross_m3": 49978383.69327617,
+              "net_m3": 1339707.6887289947,
+              "mae_m3_s": 8.56364460871264,
+              "rmse_m3_s": 9.068446796690566,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.9481709568866656,
+            "agreement": 0.9831349206349206,
+            "pairs": 4032,
+            "gross_m3": 18565440.844687033,
+            "net_m3": 4165578.5298371855,
+            "mae_m3_s": 1.0189155379448724,
+            "rmse_m3_s": 1.0964200697440092,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.9590118435113639,
+            "agreement": 0.9985119047619048,
+            "pairs": 4032,
+            "gross_m3": 98123084.06114721,
+            "net_m3": -8530720.85260152,
+            "mae_m3_s": 3.527998402110105,
+            "rmse_m3_s": 3.798293113670001,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9760690491426468,
+        "gross_storage_change_ratio": 0.9666893034086206,
+        "peak_margin_ratio": 0.008035646551784265,
+        "minimum_remaining_pool_m3": 30148459.490463976,
+        "margin_gross_m3": [
+          1232480.2346981193,
+          4267466.867192388
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.9416961669921875,
+        "after_peak_volume_residual_m3": 3.9416961710667238,
+        "max_budget_change_m3": 7.392372936010361e-09,
+        "relative_coupled_residual": 2.6760264800976796e-15,
+        "channel_gate": true,
+        "passed": true
+      },
+      "11-19": {
+        "channel": {
+          "max_residual_m3": 4.547473508864641e-12,
+          "relative_error": 2.7053108016866914e-17,
+          "total_wet_volume_m3": 698766.5365823406,
+          "storage_bias_m3": -17538.539186166377,
+          "storage_change_m3": 105146.8562230015,
+          "storage_rmse_m3": 17835.75048923147,
+          "storage_rate_rmse_m3_s": 0.3786413345870935,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.8333577165202417,
+              "agreement": 0.9942269076305221,
+              "pairs": 3984,
+              "gross_m3": 47748732.28079152,
+              "net_m3": -572190.9830817366,
+              "mae_m3_s": 8.097152409841105,
+              "rmse_m3_s": 8.61168038220352,
+              "passed": true
+            },
+            "219": {
+              "gross_ratio": 0.8488524602349533,
+              "agreement": 0.9914658634538153,
+              "pairs": 3984,
+              "gross_m3": 54680060.438837096,
+              "net_m3": -677337.839304738,
+              "mae_m3_s": 8.360366672314118,
+              "rmse_m3_s": 8.896057463621899,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.94777042708358,
+            "agreement": 0.9882028112449799,
+            "pairs": 3984,
+            "gross_m3": 21174728.515861854,
+            "net_m3": 1608771.008059732,
+            "mae_m3_s": 1.0983499489703725,
+            "rmse_m3_s": 1.190533766917227,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.9581405363045179,
+            "agreement": 0.9992469879518072,
+            "pairs": 3984,
+            "gross_m3": 99449360.96858893,
+            "net_m3": -5515891.9630088275,
+            "mae_m3_s": 3.6963150801399585,
+            "rmse_m3_s": 3.9936332871588514,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9755152660794012,
+        "gross_storage_change_ratio": 0.9587285779489682,
+        "peak_margin_ratio": 0.008091235236887278,
+        "minimum_remaining_pool_m3": 31603893.21072095,
+        "margin_gross_m3": [
+          1312747.8590093881,
+          4417835.783783284
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.883434295654297,
+        "after_peak_volume_residual_m3": 3.883434294228209,
+        "max_budget_change_m3": 7.363269105553627e-09,
+        "relative_coupled_residual": 2.4631306926213135e-15,
+        "channel_gate": true,
+        "passed": true
+      }
+    }
+  },
+  "200": {
+    "sections": {
+      "0.0": {
+        "valid": true,
+        "channel": 369668.00001915544,
+        "channel_area": 184600.0,
+        "channel_share": 0.2098616434991436,
+        "margin": 424706.0003263876,
+        "margin_area": 354100.0,
+        "margin_share": 0.09453402232214203
+      },
+      "0.5": {
+        "valid": true,
+        "channel": 465536.0000105575,
+        "channel_area": 195300.0,
+        "channel_share": 0.24110328938625758,
+        "margin": 615132.0002816617,
+        "margin_area": 402000.0,
+        "margin_share": 0.1070077287319678
+      },
+      "1.0": {
+        "valid": true,
+        "channel": 564691.0000355914,
+        "channel_area": 200100.0,
+        "channel_share": 0.2560428392150731,
+        "margin": 823041.0003893077,
+        "margin_area": 427400.0,
+        "margin_share": 0.11838115487349316
+      },
+      "1.5": {
+        "valid": true,
+        "channel": 664950.0000389293,
+        "channel_area": 200900.0,
+        "channel_share": 0.2649542835775076,
+        "margin": 1039526.0003224015,
+        "margin_area": 437000.0,
+        "margin_share": 0.12508038730506996
+      },
+      "2.0": {
+        "valid": true,
+        "channel": 765725.0000508502,
+        "channel_area": 201800.0,
+        "channel_share": 0.2716226800451339,
+        "margin": 1260233.0003365874,
+        "margin_area": 443300.0,
+        "margin_share": 0.1304850093476803
+      },
+      "2.5": {
+        "valid": true,
+        "channel": 866712.0000394061,
+        "channel_area": 202100.0,
+        "channel_share": 0.276458096020538,
+        "margin": 1483084.0003356338,
+        "margin_area": 447500.0,
+        "margin_share": 0.13515888151952127
+      }
+    },
+    "cases": {
+      "10-18": {
+        "channel": {
+          "max_residual_m3": 4.092726157978177e-12,
+          "relative_error": 2.7212315448921493e-17,
+          "total_wet_volume_m3": 674534.6031485762,
+          "storage_bias_m3": -16497.262413660384,
+          "storage_change_m3": 36222.24250073603,
+          "storage_rmse_m3": 16683.117126171153,
+          "storage_rate_rmse_m3_s": 0.29826347170599626,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.8566875936655595,
+              "agreement": 0.9888392857142857,
+              "pairs": 4032,
+              "gross_m3": 46134955.35332227,
+              "net_m3": 1336195.8550216025,
+              "mae_m3_s": 7.05797317199257,
+              "rmse_m3_s": 7.475019265810674,
+              "passed": true
+            },
+            "219": {
+              "gross_ratio": 0.8726685161984479,
+              "agreement": 0.9871031746031746,
+              "pairs": 4032,
+              "gross_m3": 53050302.72209561,
+              "net_m3": 1299973.612520867,
+              "mae_m3_s": 7.239053125310671,
+              "rmse_m3_s": 7.656325315825019,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.9013925854744328,
+            "agreement": 0.9563492063492064,
+            "pairs": 4032,
+            "gross_m3": 16811495.79504007,
+            "net_m3": 4092273.535131386,
+            "mae_m3_s": 1.878407537292579,
+            "rmse_m3_s": 2.0191479515641766,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.8488032562607951,
+            "agreement": 0.9962797619047619,
+            "pairs": 4032,
+            "gross_m3": 87723763.70385775,
+            "net_m3": -7989540.449847891,
+            "mae_m3_s": 13.122482944773086,
+            "rmse_m3_s": 14.099883975286117,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9761266256509925,
+        "gross_storage_change_ratio": 0.9667608173207909,
+        "peak_margin_ratio": 0.02900237909774107,
+        "minimum_remaining_pool_m3": 29171618.99258537,
+        "margin_gross_m3": [
+          2272121.757109113,
+          15872955.369997505
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.9909934997558594,
+        "after_peak_volume_residual_m3": 3.9909934976603836,
+        "max_budget_change_m3": 7.450580596923828e-09,
+        "relative_coupled_residual": 4.2259473607292306e-15,
+        "channel_gate": true,
+        "passed": true
+      },
+      "11-02": {
+        "channel": {
+          "max_residual_m3": 4.547473508864641e-12,
+          "relative_error": 2.7164024297500527e-17,
+          "total_wet_volume_m3": 677225.6772189186,
+          "storage_bias_m3": -16604.004004736285,
+          "storage_change_m3": -66290.53695837944,
+          "storage_rmse_m3": 16791.554803086274,
+          "storage_rate_rmse_m3_s": 0.2899412288836686,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.8575867286449387,
+              "agreement": 0.9893353174603174,
+              "pairs": 4032,
+              "gross_m3": 45702326.389495954,
+              "net_m3": 1454340.736347485,
+              "mae_m3_s": 6.963630177246413,
+              "rmse_m3_s": 7.4077195561157785,
+              "passed": true
+            },
+            "219": {
+              "gross_ratio": 0.8734688528870334,
+              "agreement": 0.9866071428571429,
+              "pairs": 4032,
+              "gross_m3": 52451568.01584252,
+              "net_m3": 1520631.2733058655,
+              "mae_m3_s": 7.1367230314390415,
+              "rmse_m3_s": 7.581989438977286,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.907754582943253,
+            "agreement": 0.9603174603174603,
+            "pairs": 4032,
+            "gross_m3": 17774077.43690353,
+            "net_m3": 4173746.746267905,
+            "mae_m3_s": 1.8588649482786646,
+            "rmse_m3_s": 1.9994928456785148,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.8493793688323426,
+            "agreement": 0.9945436507936508,
+            "pairs": 4032,
+            "gross_m3": 86905833.09438819,
+            "net_m3": -8438693.519811576,
+            "mae_m3_s": 12.98431221631258,
+            "rmse_m3_s": 13.974497032128195,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9760690491426468,
+        "gross_storage_change_ratio": 0.9666893034086206,
+        "peak_margin_ratio": 0.029103042916193627,
+        "minimum_remaining_pool_m3": 29561438.152177613,
+        "margin_gross_m3": [
+          2248483.0414378727,
+          15705824.056851715
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.9416961669921875,
+        "after_peak_volume_residual_m3": 3.9416961648967117,
+        "max_budget_change_m3": 7.450580596923828e-09,
+        "relative_coupled_residual": 4.3303091262553184e-15,
+        "channel_gate": true,
+        "passed": true
+      },
+      "11-19": {
+        "channel": {
+          "max_residual_m3": 4.547473508864641e-12,
+          "relative_error": 2.6975969250885477e-17,
+          "total_wet_volume_m3": 698766.5365823406,
+          "storage_bias_m3": -17538.539186166377,
+          "storage_change_m3": 105146.8562230015,
+          "storage_rmse_m3": 17835.75048923147,
+          "storage_rate_rmse_m3_s": 0.3786413345870935,
+          "faces": {
+            "216": {
+              "gross_ratio": 0.8823753546020014,
+              "agreement": 0.9899598393574297,
+              "pairs": 3984,
+              "gross_m3": 50557286.196360655,
+              "net_m3": -471673.09802680206,
+              "mae_m3_s": 6.455873546094402,
+              "rmse_m3_s": 6.947132851164298,
+              "passed": true
+            },
+            "219": {
+              "gross_ratio": 0.8938528088801683,
+              "agreement": 0.9869477911646586,
+              "pairs": 3984,
+              "gross_m3": 57578823.06126977,
+              "net_m3": -576819.9542498029,
+              "mae_m3_s": 6.6668628946774,
+              "rmse_m3_s": 7.151330552605669,
+              "passed": true
+            }
+          },
+          "passed": true
+        },
+        "opening_remainder": {
+          "216": {
+            "gross_ratio": 0.9067934134312835,
+            "agreement": 0.9784136546184738,
+            "pairs": 3984,
+            "gross_m3": 20259235.570858173,
+            "net_m3": 1595812.6408382633,
+            "mae_m3_s": 1.9780946978507985,
+            "rmse_m3_s": 2.139699931901078,
+            "passed": true
+          },
+          "219": {
+            "gross_ratio": 0.8457598773483893,
+            "agreement": 0.9952309236947792,
+            "pairs": 3984,
+            "gross_m3": 87784908.52665208,
+            "net_m3": -5661666.276209972,
+            "mae_m3_s": 13.634427129439253,
+            "rmse_m3_s": 14.731636292614876,
+            "passed": true
+          }
+        },
+        "mean_volume_ratio": 0.9755152660794012,
+        "gross_storage_change_ratio": 0.9587285779489682,
+        "peak_margin_ratio": 0.029225267625592716,
+        "minimum_remaining_pool_m3": 30983096.801017523,
+        "margin_gross_m3": [
+          2364218.782871274,
+          16295867.305105865
+        ],
+        "peak_direct_m3_s": 0.0,
+        "prior_peak_volume_residual_m3": 3.883434295654297,
+        "after_peak_volume_residual_m3": 3.8834342929767445,
+        "max_budget_change_m3": 7.450580596923828e-09,
+        "relative_coupled_residual": 4.033258646104627e-15,
+        "channel_gate": true,
+        "passed": true
+      }
+    }
+  }
+}

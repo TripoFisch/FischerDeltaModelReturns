@@ -1,0 +1,121 @@
+{
+  "id": "delta-route-balance-20261230",
+  "title": "Does checking each junction protect the tide through a fast turn?",
+  "question": "Does checking each junction protect the tide through a fast turn?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water pathways",
+  "status": "completed",
+  "summary": "Restoring the whole junction when its flow balance shifts kept every tested direction and passed the remaining water and size checks.",
+  "method": [
+    "Test an explicit limit on the change in local flow balance, with straight and curved changes in current. Recheck direction, storage, file cost and parcel motion."
+  ],
+  "measured": [
+    "Compare five-minute solver output with reduced time histories on three previously checked development starts."
+  ],
+  "limitations": [
+    "This is a second experiment using the same development histories. It does not establish an advantage on independent tides, wet floodplains or real tracks.",
+    "This tests numerical consistency. Forecast improvement remains unverified."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before inspecting the comparisons."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Take the simpler straight reconstruction with the local check into a longer test. Keep the curved alternative as a control. No public format changes."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Test plan and limits",
+      "path": "tools/validation/delta_routing_codec_20261230/followup.md"
+    },
+    {
+      "label": "Input receipts",
+      "path": "tools/validation/delta_mud_clock_20261230/report.json"
+    },
+    {
+      "label": "10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/10-18.json"
+    },
+    {
+      "label": "11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-02.json"
+    },
+    {
+      "label": "11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/11-19.json"
+    },
+    {
+      "label": "Methods and limitations",
+      "path": "tools/validation/delta_routing_codec_20261230/README.md"
+    },
+    {
+      "label": "checks.py",
+      "path": "tools/validation/delta_routing_codec_20261230/checks.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/delta_routing_codec_20261230/compare.py"
+    },
+    {
+      "label": "motion-10-18.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-10-18.json"
+    },
+    {
+      "label": "motion-11-02.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-02.json"
+    },
+    {
+      "label": "motion-11-19.json",
+      "path": "tools/validation/delta_routing_codec_20261230/motion-11-19.json"
+    },
+    {
+      "label": "motion.py",
+      "path": "tools/validation/delta_routing_codec_20261230/motion.py"
+    },
+    {
+      "label": "packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/packet.py"
+    },
+    {
+      "label": "protocol.md",
+      "path": "tools/validation/delta_routing_codec_20261230/protocol.md"
+    },
+    {
+      "label": "results.txt",
+      "path": "tools/validation/delta_routing_codec_20261230/results.txt"
+    },
+    {
+      "label": "test_packet.py",
+      "path": "tools/validation/delta_routing_codec_20261230/test_packet.py"
+    },
+    {
+      "label": "Reference archive",
+      "path": "tools/validation/delta_event_clock_20261230/archive.py"
+    },
+    {
+      "label": "Reference system",
+      "path": "tools/validation/delta_event_clock_20261230/system.py"
+    },
+    {
+      "label": "Reference trial",
+      "path": "tools/validation/delta_event_clock_20261230/trial.py"
+    }
+  ],
+  "physics": "A reversal can send water back toward a different branch. The branches need consistent flows and a shared clock to carry water through a junction.",
+  "prediction": "No field forecast skill is inferred.",
+  "decision": "Take the simpler straight reconstruction with the local check into a longer test. Keep the curved alternative as a control. No public format changes.",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Both straight and curved reconstructions passed the local balance, direction, storage, split and byte requirements on all three starts. Neither produced a sign disagreement. The maximum aggregate passage discrepancy was below 0.018 parts per million of gross passage.",
+    "The straight version required 48.34 to 48.71% of the full transfer bytes. The curved one required 48.25 to 48.55%. Endpoint distribution differences in tenths of channels averaged 1.315% and 1.388%, respectively, against 7.940% for sampled water.",
+    "Both improved mean channel and position distributions in all six groups. For the straight version, the mean difference in mass gone was 0.048 percentage points and the largest individual difference was 0.181."
+  ],
+  "reproduction": [
+    "Follow the methods to check the summaries or repeat the encoded transfers and native releases using the three verified water histories."
+  ]
+}
