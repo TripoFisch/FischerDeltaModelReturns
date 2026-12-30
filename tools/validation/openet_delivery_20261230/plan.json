@@ -1,0 +1,20 @@
+{
+  "id": "openet-delivery-20261230",
+  "question": "When all six Delta boxes are late, can one scheduled request per box use the most recent supported day instead of repeating the same three endpoints?",
+  "method": [
+    "Trace the public product description and request schema first. Do not use a key, send a provider data request or change real caches. Use the last documented date counts only to initialize synthetic boxes. No issued hydrology or holdouts enter the replay.",
+    "Compare the current 0, 7, 14 day cutoff rotation with a longer fixed ladder and a bounded per-site interval search using only previous responses. Replay a complete 31-day month in two-day slots starting 30 December. Simulate delays from zero through 35 completed days inclusive, a later recovery, staggered boxes, sparse holes, overlap-only service, empty replies, unavailable network, HTTP 404 and quota failures. No extra calls. No query for a day in progress. Score seven days over all boxes. Repeat with shifted start and a second variable lag sequence before a decision.",
+    "Check operational reporting separately for retained days and ambiguity when a scheduled poll fails. Retain a candidate only for demonstrated gains under delay without worse common support in the current short-lag or service-restored controls. No fitted threshold or attribution of the observed 404 response to a specific cause."
+  ],
+  "measured": [
+    "Mean and worst loss of common end date relative to available complete readings, time to first advance, total calls, refusals and unchanged previous data. Report missing weeks separately and end dates as inclusive days."
+  ],
+  "limitations": [
+    "Provider errors are ambiguous. These simulations are about data availability and reporting, not forecast skill. No live probes or protected data."
+  ],
+  "reproduction": [
+    "Replay the frozen schedules on the compute guest. Record schema and source notes, script, fixture versions and result tables. Test the implemented decision against the adapter, store and collector if it clears the controls."
+  ],
+  "registered_at": "2026-12-30T15:26:25.934058+00:00",
+  "baseline": "51f0dfb474483c39ddb4fe6374f32724c60859f9"
+}

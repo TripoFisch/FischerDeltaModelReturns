@@ -15,7 +15,10 @@ def test_daily_et_from_the_day_after_the_last_stored():
     a = openet.OpenEtAdapter(store, key="k", post=post)
     area = {"site": "area:d", "box": [-121.9, 37.6, -121.2, 38.5]}
     assert a.fetch(area, 1790812800, 1791072000) == 2  # 1 to 4 Oct 2026
-    assert asked[0]["geometry"][:4] == [-121.9, 37.6, -121.2, 37.6] and asked[0]["model"] == "Ensemble"
+    assert asked[0]["geometry"][:4] == [-121.9, 37.6, -121.2, 37.6]
+    assert {k: asked[0][k] for k in ("model", "variable", "reference_et", "file_format")} == {
+        "model": "ensemble", "variable": "et", "reference_et": "gridmet", "file_format": "json"
+    }
     a.fetch(area, 1790812800, 1791072000)
     assert asked[1]["date_range"][0] == "2026-10-04"
 

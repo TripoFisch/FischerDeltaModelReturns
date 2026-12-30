@@ -93,8 +93,8 @@ class OpenEtAdapter:
             if first > end:
                 return 0
         rows = self.post({"date_range": [_day(first), _day(end)], "interval": "daily", "geometry": outline(area),
-                          "model": "Ensemble", "variable": "ET", "reference_et": "gridMET", "reducer": "mean",
-                          "units": "mm", "file_format": "JSON"}, self.key)
+                          "model": "ensemble", "variable": "et", "reference_et": "gridmet", "reducer": "mean",
+                          "units": "mm", "file_format": "json"}, self.key)
         values = _read(rows, first, end)
         if repair_gaps and not values:
             raise NoReadings("OpenET returned no usable daily records")

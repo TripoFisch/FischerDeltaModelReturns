@@ -68,10 +68,25 @@ async function get(name) {
       minutes: r.started && r.finished ? Math.round((r.finished - r.started) / 60) : "" })));
   }
 
+  const daySeconds = 86400;
+  const utcDay = seconds => Number.isFinite(seconds) && Number.isFinite(new Date(seconds * 1000).getTime())
+    ? new Date(seconds * 1000).toISOString().slice(0, 10) : "";
+  const issueDay = Math.floor(Date.parse(index.now) / (daySeconds * 1000)) * daySeconds;
+  const etLag = end => Number.isFinite(end) && Number.isFinite(issueDay) && end <= issueDay
+    ? (issueDay - end) / daySeconds : "";
   const fsx = index.fetch_status;
   if (fsx) {
     h += `<p>Last fetch: ${fmt(fsx.attempts)} fetches, <b>${fmt(fsx.failures)} failed</b>, finished ${new Date(fsx.finished * 1000).toISOString().slice(0, 16)}Z.</p>`;
     if (fsx.failed.length) h += table(fsx.failed);
+    const et = fsx.openet;
+    if (et?.samples && Object.keys(et.samples).length) {
+      h += "<h3>OpenET water loss from land</h3>";
+      h += '<p>Last scheduled poll on ' + esc(utcDay(et.attempted)) + ' UTC. A failed request leaves earlier estimates in place. Weekly totals require seven days shared by all sample areas.</p>';
+      h += table(Object.entries(et.samples).map(([sample, x]) => ({
+        sample, result: x.result, "requested through": utcDay(x.through),
+        "latest stored day": utcDay(x.latest_day) || "unknown",
+      })));
+    }
   }
   const assumed = index.reaches.flatMap((r) => (r.assumptions || []).map((a) => ({ reach: r.id, input: a.input, "carried on": a.how,
     "last reading": a.last_reading ? new Date(a.last_reading * 1000).toISOString().slice(0, 16) + "Z" : "", "daily figure held flat": a.daily_held_flat ? "yes" : "" })));
@@ -120,7 +135,9 @@ async function get(name) {
         percentile: a.percentile, "root zone, 7-day change": a.rootzone_change_7d,
         "rain, day to": a.rain_day_end ? new Date(a.rain_day_end * 1000).toISOString().slice(0, 13) + "Z" : "", "rain 24 h, mm": a.rain_24h_mm, "rain 7 days, mm": a.rain_7d_mm,
         "rain 7 days, % of normal": a.rain_7d_percent_normal, "snowmelt 7 days, mm": a.snowmelt_7d_mm, "snow water, mm": a.snow_water_mm,
-        "evapotranspiration 7 days, mm (OpenET, mean of samples)": a.et_7d_mm, "ET samples": a.et_samples, "ET to": a.et_day_end ? new Date(a.et_day_end * 1000).toISOString().slice(0, 10) : "" })));
+        "evapotranspiration 7 days, mm (OpenET, mean of samples)": a.et_7d_mm, "ET samples": a.et_samples,
+        "ET last included day (UTC)": Number.isFinite(a.et_day_end) ? utcDay(a.et_day_end - daySeconds) : "",
+        "ET days behind last complete UTC day": etLag(a.et_day_end) })));
       h += "<p class='note'>Rain: the National Weather Service's daily analysis (radar adjusted to gauges, 24 hours to 12:00 UTC), against PRISM's 1991-2020 normal. Snowmelt and snow water: SNODAS, the Weather Service's snow model nudged to observations (24 hours to 06:00 UTC).</p>";
     } else h += "<p class='note'>(none yet)</p>";
 

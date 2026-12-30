@@ -51,6 +51,11 @@ def _save(path: Path, state: dict) -> None:
 
 def _sample(run: PollRun, area: dict, start: int, end: int, status: dict) -> int:
     """Record only date support and counts. HTTP failures still reach Run.ask."""
+    # Keep the stored date even on failure. Neither the requested
+    # cutoff nor the poll time establishes when water was measured.
+    today = int(run.now) // DAY * DAY
+    prior = run.store.last_value(openet.SOURCE, area["site"], openet.PARAMETER, start, today)
+    status["latest_day"] = prior.t if prior else None
     try:
         n = openet.OpenEtAdapter(run.store).fetch(area, start, end, repair_gaps=True)
     except openet.NoReadings:
@@ -62,7 +67,7 @@ def _sample(run: PollRun, area: dict, start: int, end: int, status: dict) -> int
     except Exception:
         status["result"] = "failed"
         raise
-    latest = run.store.last_value(openet.SOURCE, area["site"], openet.PARAMETER, start, int(run.now) // DAY * DAY)
+    latest = run.store.last_value(openet.SOURCE, area["site"], openet.PARAMETER, start, today)
     status.update(result="updated" if n else "unchanged", stored=n,
                   latest_day=latest.t if latest else None)
     return n
