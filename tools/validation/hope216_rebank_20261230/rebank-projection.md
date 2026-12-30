@@ -1,0 +1,15 @@
+# Can exact projected overlap improve the flood observation calculation?
+
+Registered 2026-12-30T18:19:48.493525+00:00 on the 2.1.5 research tree.
+
+Will integrating the physical support of each mapped wet fine cell reproduce satellite coverage more accurately than nine point samples?
+
+Use the same seven archival images, twelve hydraulic realizations, fixed dry controls, alternating target cells and shared camera coordinates. Assign wet area to its stored fine-cell owner and keep every hydraulic volume and transfer unchanged. Project each active angular cell into the 30 m camera plane using its four actual corners. Distribute by polygon intersection and verify the sum of all camera contributions against the projected input area for each cell. Reject unsupported clipping, overlap or empty grids. Report the difference between planar projected area and the area convention of the hydraulic ledger without adjusting flux. Compare the projected boundary against the previous single-owner sampler.
+
+First test analytic square, rotated and partial cases, duplicate and nested overlap rejection, conservation under resolution change and translation, and an independent comparison against a direct clipping method on synthetic non-axis-aligned cases. Check sparse dimensions and maximum weights. Use double precision and bounded memory. A general observation component must have no site, seasonal or hydraulic parameters.
+
+Apply the same full-area weights at every mapped level. Compare the original nine-point fraction, the earlier symmetric footprint, the single-owner sampler, and the new area fraction on identical target support. Keep fractional loss and both types of binary error in the full footprint, core, margin and far fringe. Require a conserved projected sum to within one ten-thousandth of a pixel and physically valid bounds. For a prediction improvement require both April dates to improve under both hydraulic rates without worse false or missed wet or any loss in May. Do not alter any benchmark or default.
+
+Report geometry tests, sparse footprint, per-step projected area residual, optical error, source-area conventions and every failed criterion.
+
+Planar quadrilateral support treats the short projected edges as straight. Optical response is not a perfect square optical collector. The upper bound is geometric consistency rather than a new depth measurement.

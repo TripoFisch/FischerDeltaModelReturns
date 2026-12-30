@@ -1,0 +1,615 @@
+{
+  "available": 41461,
+  "methods": [],
+  "normally_dry": 38358,
+  "observed": {
+    "1985-09-26": "71eb0226810fc31ac2a82a58ebc1567a2e29cba7f0185839d805a2b2d80c1d41",
+    "1985-11-06": "3f27bd575fd65d4e434b68b616a5049939bc0752cbc8b5997058ca7d4922eee9",
+    "1986-03-14": "995666ae567ceaecf551ea20c4be72fd69010ee1b540a5fe272aae19c3c9638a",
+    "1986-03-21": "1bcff336cc8ff72bb75a87bf8535b84fbafbc3d4f22f32c3c3a77f05e4a48322",
+    "1986-04-06": "4941e682bb21ab53902a2f820994a52022c36dd367e3d4e9bc3aa65c9512e8a2",
+    "1986-04-22": "4e8d6ee43db1a95d7e618610461c5227b89f7288e732aab665e19872015d843a",
+    "1986-05-08": "6b636d029dac0ba921ba9ebb6438013b47f0bda8165f09af4a9bb3176bbef278"
+  },
+  "receipts": {
+    "event": "1bbe09a867d2f5ceed6b0d88413f6c23341401f51fe414d1b95d9a1335623978",
+    "inputs": {
+      "delta_flood_front_20261230": {
+        "edge.py": "7cdd07e335ef03686d206361a580d8ce4e20e420b22dbbfdc6c0b81bb8c85b04",
+        "extra.py": "c27d5a8b323921ba10fd213a8d50bc78be7d22eb4d7a0d2dc0f567501c686186",
+        "fields.py": "8e5dbe4a4bbe59877afaa6a0a4ced2c9da6e0b9bec6380730d5409bab8ed8087",
+        "forward.py": "7f959ee283adbc2cb7c6f49c04f58033264fa0c16e75f648d69ee43a9b514a4f",
+        "optics.py": "ab7696512975e4056445f724ecb342373412b03c2eafebf832218a99a17f48d5",
+        "overlap.py": "2e861717e98c969a9595cbfcbd3f76c209b35ff4b065de49b55752e810698e7e",
+        "spectral.py": "05cdb09760a366f34d858ee3394fa10bda5a67ef5cc4b9aa7f32823c59826803",
+        "verify.py": "b6a0cd430404421cccaabf8ac149b7a25bf17b7e1cdd8a6f1c977684677ddd85",
+        "windows.py": "28d5ebce87c261908ba2480d72a31668b3ebb4e527dd6ef61f83ab48b555c20b"
+      },
+      "new_hope_outlet_20261230": {
+        "address.py": "b8bf51f580584f4d380be002aac9bccc449c7a330f21794fe835ee0ce9de5c3d",
+        "budget.py": "b95c151ba5270e6eb4e095a5135af4ba5f05d86fc6d47709f0f0c8b2b0eb504f",
+        "contacts.py": "eb18290975d83e6f52a2f02f37982d4619e959f505734f34bf8680dc44a64fc6",
+        "frame.py": "003786538cdb199c390b78356c9a7679b79deed00e1adca442d93163c14a4aaa",
+        "receivers.py": "feb769a91dcf5fa2b263ce8405bc1c718ae5ce227a8545c7267ab87c442c9ce1",
+        "route.py": "d129cbd4674c079b5cc9002bf2a26a436e8ed59432b87d5831b232266cc548d7",
+        "verify.py": "eb65b58ad8b231387e38087a3fa64db1bf7de9d28b65dd880c6ce1b69ef8a1ae"
+      }
+    },
+    "raw_catalog": "bed3a5a30e968cf1269d0e50a7d9a43ed47e1d4dd473b7429daa09df4f449bff",
+    "terrain": "5aef31a8b4cabe535b1698020a949fccca271a4db6cd43dcb4e6c0d4d5246ace",
+    "water": "97d5b0d78f5d9a2e425e42a413689512aaa2ea05980ea86734696d34878aeb43"
+  },
+  "scores": {
+    "jones": {
+      "1986-04-06": {
+        "symmetric": {
+          "mapped": {
+            "core": {
+              "false": 508,
+              "missed": 347,
+              "n": 27771,
+              "square": 692.2393904320987,
+              "wrong": 855
+            },
+            "far": {
+              "false": 0,
+              "missed": 68,
+              "n": 5458,
+              "square": 67.55150462962963,
+              "wrong": 68
+            },
+            "fringe": {
+              "false": 2,
+              "missed": 88,
+              "n": 5994,
+              "square": 87.7548225308642,
+              "wrong": 90
+            },
+            "total": {
+              "false": 510,
+              "missed": 435,
+              "n": 33765,
+              "square": 779.994212962963,
+              "wrong": 945
+            }
+          }
+        },
+        "vote": {
+          "mapped": {
+            "core": {
+              "false": 518,
+              "missed": 351,
+              "n": 27771,
+              "square": 733.679012345679,
+              "wrong": 869
+            },
+            "far": {
+              "false": 0,
+              "missed": 68,
+              "n": 5458,
+              "square": 67.85185185185185,
+              "wrong": 68
+            },
+            "fringe": {
+              "false": 2,
+              "missed": 88,
+              "n": 5994,
+              "square": 88.82716049382717,
+              "wrong": 90
+            },
+            "total": {
+              "false": 520,
+              "missed": 439,
+              "n": 33765,
+              "square": 822.5061728395062,
+              "wrong": 959
+            }
+          }
+        }
+      },
+      "1986-04-22": {
+        "symmetric": {
+          "mapped": {
+            "core": {
+              "false": 668,
+              "missed": 651,
+              "n": 30655,
+              "square": 1122.4342206790125,
+              "wrong": 1319
+            },
+            "far": {
+              "false": 0,
+              "missed": 11,
+              "n": 6967,
+              "square": 10.649305555555557,
+              "wrong": 11
+            },
+            "fringe": {
+              "false": 4,
+              "missed": 21,
+              "n": 7698,
+              "square": 21.335841049382715,
+              "wrong": 25
+            },
+            "total": {
+              "false": 672,
+              "missed": 672,
+              "n": 38353,
+              "square": 1143.7700617283951,
+              "wrong": 1344
+            }
+          }
+        },
+        "vote": {
+          "mapped": {
+            "core": {
+              "false": 681,
+              "missed": 644,
+              "n": 30655,
+              "square": 1171.4938271604938,
+              "wrong": 1325
+            },
+            "far": {
+              "false": 0,
+              "missed": 11,
+              "n": 6967,
+              "square": 10.567901234567902,
+              "wrong": 11
+            },
+            "fringe": {
+              "false": 4,
+              "missed": 21,
+              "n": 7698,
+              "square": 21.567901234567902,
+              "wrong": 25
+            },
+            "total": {
+              "false": 685,
+              "missed": 665,
+              "n": 38353,
+              "square": 1193.061728395062,
+              "wrong": 1350
+            }
+          }
+        }
+      },
+      "1986-05-08": {
+        "symmetric": {
+          "mapped": {
+            "core": {
+              "false": 0,
+              "missed": 22,
+              "n": 30660,
+              "square": 22.0,
+              "wrong": 22
+            },
+            "far": {
+              "false": 0,
+              "missed": 5,
+              "n": 6967,
+              "square": 5.0,
+              "wrong": 5
+            },
+            "fringe": {
+              "false": 0,
+              "missed": 10,
+              "n": 7698,
+              "square": 10.0,
+              "wrong": 10
+            },
+            "total": {
+              "false": 0,
+              "missed": 32,
+              "n": 38358,
+              "square": 32.0,
+              "wrong": 32
+            }
+          }
+        },
+        "vote": {
+          "mapped": {
+            "core": {
+              "false": 0,
+              "missed": 22,
+              "n": 30660,
+              "square": 22.0,
+              "wrong": 22
+            },
+            "far": {
+              "false": 0,
+              "missed": 5,
+              "n": 6967,
+              "square": 5.0,
+              "wrong": 5
+            },
+            "fringe": {
+              "false": 0,
+              "missed": 10,
+              "n": 7698,
+              "square": 10.0,
+              "wrong": 10
+            },
+            "total": {
+              "false": 0,
+              "missed": 32,
+              "n": 38358,
+              "square": 32.0,
+              "wrong": 32
+            }
+          }
+        }
+      }
+    },
+    "volume": {
+      "1986-04-06": {
+        "symmetric": {
+          "mapped": {
+            "core": {
+              "false": 4718,
+              "missed": 22,
+              "n": 27771,
+              "square": 4414.7181712962965,
+              "wrong": 4740
+            },
+            "far": {
+              "false": 1,
+              "missed": 68,
+              "n": 5458,
+              "square": 68.0287422839506,
+              "wrong": 69
+            },
+            "fringe": {
+              "false": 13,
+              "missed": 87,
+              "n": 5994,
+              "square": 95.67843364197532,
+              "wrong": 100
+            },
+            "total": {
+              "false": 4731,
+              "missed": 109,
+              "n": 33765,
+              "square": 4510.396604938272,
+              "wrong": 4840
+            }
+          }
+        },
+        "vote": {
+          "mapped": {
+            "core": {
+              "false": 4724,
+              "missed": 24,
+              "n": 27771,
+              "square": 4475.728395061728,
+              "wrong": 4748
+            },
+            "far": {
+              "false": 2,
+              "missed": 68,
+              "n": 5458,
+              "square": 68.60493827160494,
+              "wrong": 70
+            },
+            "fringe": {
+              "false": 13,
+              "missed": 88,
+              "n": 5994,
+              "square": 97.5679012345679,
+              "wrong": 101
+            },
+            "total": {
+              "false": 4737,
+              "missed": 112,
+              "n": 33765,
+              "square": 4573.296296296296,
+              "wrong": 4849
+            }
+          }
+        }
+      },
+      "1986-04-22": {
+        "symmetric": {
+          "mapped": {
+            "core": {
+              "false": 606,
+              "missed": 1029,
+              "n": 30655,
+              "square": 1400.7636959876545,
+              "wrong": 1635
+            },
+            "far": {
+              "false": 0,
+              "missed": 11,
+              "n": 6967,
+              "square": 10.606288580246915,
+              "wrong": 11
+            },
+            "fringe": {
+              "false": 4,
+              "missed": 21,
+              "n": 7698,
+              "square": 21.222608024691358,
+              "wrong": 25
+            },
+            "total": {
+              "false": 610,
+              "missed": 1050,
+              "n": 38353,
+              "square": 1421.9863040123457,
+              "wrong": 1660
+            }
+          }
+        },
+        "vote": {
+          "mapped": {
+            "core": {
+              "false": 617,
+              "missed": 1023,
+              "n": 30655,
+              "square": 1453.061728395062,
+              "wrong": 1640
+            },
+            "far": {
+              "false": 0,
+              "missed": 11,
+              "n": 6967,
+              "square": 10.530864197530864,
+              "wrong": 11
+            },
+            "fringe": {
+              "false": 4,
+              "missed": 21,
+              "n": 7698,
+              "square": 21.40740740740741,
+              "wrong": 25
+            },
+            "total": {
+              "false": 621,
+              "missed": 1044,
+              "n": 38353,
+              "square": 1474.469135802469,
+              "wrong": 1665
+            }
+          }
+        }
+      },
+      "1986-05-08": {
+        "symmetric": {
+          "mapped": {
+            "core": {
+              "false": 0,
+              "missed": 22,
+              "n": 30660,
+              "square": 22.0,
+              "wrong": 22
+            },
+            "far": {
+              "false": 0,
+              "missed": 5,
+              "n": 6967,
+              "square": 5.0,
+              "wrong": 5
+            },
+            "fringe": {
+              "false": 0,
+              "missed": 10,
+              "n": 7698,
+              "square": 10.0,
+              "wrong": 10
+            },
+            "total": {
+              "false": 0,
+              "missed": 32,
+              "n": 38358,
+              "square": 32.0,
+              "wrong": 32
+            }
+          }
+        },
+        "vote": {
+          "mapped": {
+            "core": {
+              "false": 0,
+              "missed": 22,
+              "n": 30660,
+              "square": 22.0,
+              "wrong": 22
+            },
+            "far": {
+              "false": 0,
+              "missed": 5,
+              "n": 6967,
+              "square": 5.0,
+              "wrong": 5
+            },
+            "fringe": {
+              "false": 0,
+              "missed": 10,
+              "n": 7698,
+              "square": 10.0,
+              "wrong": 10
+            },
+            "total": {
+              "false": 0,
+              "missed": 32,
+              "n": 38358,
+              "square": 32.0,
+              "wrong": 32
+            }
+          }
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "change_m3s": 8.495053977600001,
+      "first": "1986-03-14",
+      "h": 1.1866692488216848,
+      "initial_m3": 27626773.652861353,
+      "issue": "1986-03-21",
+      "lead_s": 1382380.037938,
+      "rate": "jones",
+      "remaining_m3": 15883380.613021307,
+      "removed_m3": 11743393.039840046,
+      "residual_m3": 1.862645149230957e-09,
+      "target": "1986-04-06",
+      "training": 0
+    },
+    {
+      "change_m3s": 0.13217739223508887,
+      "first": "1986-03-14",
+      "h": 1.726395438581523,
+      "initial_m3": 27626773.652861353,
+      "issue": "1986-03-21",
+      "lead_s": 1382380.037938,
+      "rate": "volume",
+      "remaining_m3": 27444054.264368866,
+      "removed_m3": 182719.38849248804,
+      "residual_m3": 1.1175870895385742e-08,
+      "target": "1986-04-06",
+      "training": 0
+    },
+    {
+      "change_m3s": 8.495053977600001,
+      "first": "1986-03-14",
+      "h": 1.159540023199467,
+      "initial_m3": 27117053.39287984,
+      "issue": "1986-03-21",
+      "lead_s": 1382380.037938,
+      "rate": "jones",
+      "remaining_m3": 15373660.353039794,
+      "removed_m3": 11743393.039840046,
+      "residual_m3": 0.0,
+      "target": "1986-04-06",
+      "training": 1
+    },
+    {
+      "change_m3s": 2.4210206119939905,
+      "first": "1986-03-14",
+      "h": 1.5684114970217435,
+      "initial_m3": 27117053.39287984,
+      "issue": "1986-03-21",
+      "lead_s": 1382380.037938,
+      "rate": "volume",
+      "remaining_m3": 23770282.82742291,
+      "removed_m3": 3346770.5654569324,
+      "residual_m3": 0.0,
+      "target": "1986-04-06",
+      "training": 1
+    },
+    {
+      "change_m3s": 8.495053977600001,
+      "first": "1986-03-21",
+      "h": 0.21118794524061923,
+      "initial_m3": 14948071.743544012,
+      "issue": "1986-04-06",
+      "lead_s": 1382378.018012,
+      "rate": "jones",
+      "remaining_m3": 3204695.8630843647,
+      "removed_m3": 11743375.880459648,
+      "residual_m3": 4.656612873077393e-10,
+      "target": "1986-04-22",
+      "training": 0
+    },
+    {
+      "change_m3s": 8.848387855776567,
+      "first": "1986-03-21",
+      "h": 0.12748804581097578,
+      "initial_m3": 14948071.743544012,
+      "issue": "1986-04-06",
+      "lead_s": 1382378.018012,
+      "rate": "volume",
+      "remaining_m3": 2716254.8768741507,
+      "removed_m3": 12231816.866669862,
+      "residual_m3": 0.0,
+      "target": "1986-04-22",
+      "training": 0
+    },
+    {
+      "change_m3s": 8.495053977600001,
+      "first": "1986-03-21",
+      "h": 0.22653693817034787,
+      "initial_m3": 15045951.829536945,
+      "issue": "1986-04-06",
+      "lead_s": 1382378.018012,
+      "rate": "jones",
+      "remaining_m3": 3302575.949077297,
+      "removed_m3": 11743375.880459648,
+      "residual_m3": 0.0,
+      "target": "1986-04-22",
+      "training": 1
+    },
+    {
+      "change_m3s": 8.503259931983031,
+      "first": "1986-03-21",
+      "h": 0.22478012315556073,
+      "initial_m3": 15045951.829536945,
+      "issue": "1986-04-06",
+      "lead_s": 1382378.018012,
+      "rate": "volume",
+      "remaining_m3": 3291232.218121389,
+      "removed_m3": 11754719.611415556,
+      "residual_m3": 0.0,
+      "target": "1986-04-22",
+      "training": 1
+    },
+    {
+      "change_m3s": 8.495053977600001,
+      "first": "1986-04-06",
+      "h": -2.2200000286102295,
+      "initial_m3": 2999950.590648137,
+      "issue": "1986-04-22",
+      "lead_s": 1382375.758044,
+      "rate": "jones",
+      "remaining_m3": 0.0,
+      "removed_m3": 2999950.590648137,
+      "residual_m3": 0.0,
+      "target": "1986-05-08",
+      "training": 0
+    },
+    {
+      "change_m3s": 8.643164892102732,
+      "first": "1986-04-06",
+      "h": -2.2200000286102295,
+      "initial_m3": 2999950.590648137,
+      "issue": "1986-04-22",
+      "lead_s": 1382375.758044,
+      "rate": "volume",
+      "remaining_m3": 0.0,
+      "removed_m3": 2999950.590648137,
+      "residual_m3": 0.0,
+      "target": "1986-05-08",
+      "training": 0
+    },
+    {
+      "change_m3s": 8.495053977600001,
+      "first": "1986-04-06",
+      "h": -2.2200000286102295,
+      "initial_m3": 2994530.1913592974,
+      "issue": "1986-04-22",
+      "lead_s": 1382375.758044,
+      "rate": "jones",
+      "remaining_m3": 0.0,
+      "removed_m3": 2994530.1913592974,
+      "residual_m3": 0.0,
+      "target": "1986-05-08",
+      "training": 1
+    },
+    {
+      "change_m3s": 8.71789154713905,
+      "first": "1986-04-06",
+      "h": -2.2200000286102295,
+      "initial_m3": 2994530.1913592974,
+      "issue": "1986-04-22",
+      "lead_s": 1382375.758044,
+      "rate": "volume",
+      "remaining_m3": 0.0,
+      "removed_m3": 2994530.1913592974,
+      "residual_m3": 0.0,
+      "target": "1986-05-08",
+      "training": 1
+    }
+  ],
+  "surface_m2": 900
+}

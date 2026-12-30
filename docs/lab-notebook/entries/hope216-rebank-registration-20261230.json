@@ -1,0 +1,72 @@
+{
+  "id": "hope216-rebank-registration-20261230",
+  "title": "Would registering the earlier shore to the terrain improve the next photo?",
+  "question": "Does an independently estimated horizontal shift explain repeat mismatches between Landsat and the mapped topography?",
+  "phase": "Bay-Delta water pathways",
+  "date": "2026-12-30",
+  "status": "completed",
+  "summary": "The preferred camera shift changed across prior views and did not transfer reliably to the next one.",
+  "method": [
+    "Retain all open dates of the 1986 case and the two historical withdrawal proxies. At the issue date use the independently estimated earlier mapped level and original alternating training cells. Among the five earlier footprint views, choose the center or a half-pixel offset west, east, south or north by least mean squared water-fraction error using the issue image only. Require at least 100 clear training samples on previously dry ground. Keep ties at center when possible, retain ties in order otherwise. Compare the opposite displacement at the target, and a separate rule accepting an offset only when the issue and preceding views agree. Never fit a shift to the target.",
+    "The controls are the unmodified nine-sample view and symmetric occupied fraction across all five offsets. Score both moves on the complementary target half using the same projected land, water and group support. Preserve physical level and volume and disclose any change in total visible area due to camera alignment. Test an unshifted original synthetic example, exact shift recovery, time order, support failure and symmetric integration.",
+    "Require lower binary and fractional errors than the original on both April targets at both rates, no increase in either error type or margin harm, no loss on May, and consistency of the selected direction across earlier observations before attributing an offset. Positions alone cannot establish geodetic error."
+  ],
+  "measured": [
+    "Report selected offsets, earlier direction support, fit improvements, target errors and cover changes. Keep worst-case opposite direction as a sensitivity. No new image dates or timing claims."
+  ],
+  "limitations": [
+    "Changing flood geometry, different satellite instruments, changing scenes and survey age can imitate a static offset. The spatial test does not supply hydraulic observations or another flood year.",
+    "The procedure estimates a viewing displacement, not an absolute survey correction. Some earlier covered areas necessarily differ under shifted samples even at identical hydraulic volume."
+  ],
+  "physics": "A change in visible water level and a change in the apparent horizontal edge can imitate one another. There was no stable displacement to carry across dates.",
+  "prediction": "The study uses observed conditions or field sections to test a mechanism. It does not measure an issued forecast or performance against a competitor.",
+  "decision": "Reject deterministic image shifts. Preserve the fixed coordinates and compare geometric overlap under explicit camera uncertainty.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "results": [
+    "Both spatial halves favored the west offset on 14 March and north on 21 March. On 6 April one still favored north and the other selected the unshifted image. By 22 April both chose the unshifted view.",
+    "Carrying the last direction raised the fixed-loss error from 959 to 991 on 6 April and from 1,350 to 1,375 on 22 April. The same direction helped the previous-loss comparison on 6 April by 50 samples but cost 27 on 22 April.",
+    "The opposite offset was worse on both April dates with fixed loss. Requiring two consecutive directions to match retained the first result but did not repair the second."
+  ],
+  "reproduction": [
+    "Use the New Hope survey, terrain and historical event inputs documented in the field guide. Keep raw observations outside the source tree. Pin the input versions and use the listed Python environment.",
+    "From the repository root run python -B tools/validation/hope216_rebank_20261230/verify216.py SURVEY_CACHE EVENT_CACHE with network access disabled. The verifier replays the unchanged controls and checks all study results."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered 2026-12-30T18:17:07.522525+00:00 before examining new evidence."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Completed 2026-12-30T18:30:32.234689+00:00. The common offline replay verified the source and results against preserved inputs. No operational change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen question and controls",
+      "path": "tools/validation/hope216_rebank_20261230/rebank-registration.md"
+    },
+    {
+      "path": "tools/validation/hope216_rebank_20261230/README.md",
+      "label": "Field guide, sources and reproducible commands"
+    },
+    {
+      "path": "tools/validation/hope216_rebank_20261230/image_shift.py",
+      "label": "Methods and checks"
+    },
+    {
+      "path": "tools/validation/hope216_rebank_20261230/registration.json",
+      "label": "Measurements, support and comparison results"
+    },
+    {
+      "path": "tools/validation/hope216_rebank_20261230/verify216.py",
+      "label": "Offline checks"
+    },
+    {
+      "path": "tools/validation/hope216_rebank_20261230/checks.json",
+      "label": "Replay record and source checksums"
+    }
+  ]
+}
