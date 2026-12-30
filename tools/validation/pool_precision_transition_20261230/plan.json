@@ -1,0 +1,20 @@
+{
+  "id": "pool-precision-transition-20261230",
+  "question": "The default Sturgeon run succeeded but two tighter tolerances stopped near the same step. Is this a timing issue, a new gate opening or a failure to conserve water?",
+  "method": [
+    "Reproduce the isolated three-node case with the original time series. Run the default tolerance, both failures and an intermediate value on 300, 150 and 75 second steps. Use native exchanges and record the first reported failure, neighboring input samples, prior successful state, three node flows and opening crests. Check if interruptions coincide with any opening elevation. Do not force a solution or change the operating tolerance.",
+    "As a diagnostic for a discontinuity at opening rather than a regional calibration, test three distinct gates one at a time by repeating the same forcing with that gate disabled, only when the full set fails. Keep the same basin. Compare error timing and conditional behavior without using these counterfactuals for production.",
+    "Check sensitivity to output sampling at the satellite pass and maximum cumulative water error on successful runs. Reject a claim of harmless convergence based on a single successful coarser run. Keep prior failures in the report."
+  ],
+  "measured": [
+    "First failed time, crest proximity, solver errors, water budget, success count, time-step sensitivity, condition at each gate."
+  ],
+  "limitations": [
+    "A disabled gate changes basin storage and therefore the timing of the other flows. Its behavior is diagnostic only. No operating change from the test."
+  ],
+  "reproduction": [
+    "Reuse benchmark stage and installed tidal pool geometry. Run only local guest controls and compare identical evidence twice."
+  ],
+  "registered_at": "2026-12-30T19:11:19.006470+00:00",
+  "baseline": "eb8c116e2f66a20442300746825cf6ac99624a55"
+}

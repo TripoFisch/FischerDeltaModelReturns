@@ -1,0 +1,20 @@
+{
+  "id": "surveyed-storage-20261230",
+  "question": "The model compresses many ground elevations into a few points for its area table. Can a portable alternative preserve volume and tidal storage changes more closely without increasing the row budget?",
+  "method": [
+    "Use equal-area bed samples as a mathematical reference, not direct measurements of current water. Freeze the full set of already available regional ground and bathymetry JSON sources with finite cells or soundings. Include only the stored geometry convention of each table. Separate ground cells from soundings. Retain dry starts and shallow bins.",
+    "Test the existing equal-share table and two distinct alternatives. Place the same rank boundaries around each representative level but center discrete steps between count changes, or construct a monotone table from secants of exact volume on successive level intervals. No sensor fitting or names in either method. Keep the lowest and highest bed, nonnegative increasing area, constant area above top, at most 49 rows and all serialized feet distinct.",
+    "Check absolute volume error, error in surface area and volume exchanged across small level swings over the bed range, both before rounding and after the actual feet and acre precision. Include shallow levels and report the worst site. Withhold the non-McCormack surveys from any redesign and score separate equal-site summaries. A candidate must reduce typical and worst volume error and typical storage-swing error without increasing worst surface error, changing active inputs, or violating area/precision constraints. Require a separate hydraulic regression before adopting a new rule."
+  ],
+  "measured": [
+    "Row count, level spacing, area, volume and tidal exchange errors in physical units and as fractions of full footprint and capacity, after unit conversion."
+  ],
+  "limitations": [
+    "The integration reference is the stored bed, not observed volume. Soundings in some pools inform only part of a blended table. No improvement here independently establishes a forecast gain."
+  ],
+  "reproduction": [
+    "Use the installed local survey snapshot and current surveyed_areas implementation. Write only compact diagnostics and repeat on the research guest."
+  ],
+  "registered_at": "2026-12-30T19:08:40.796305+00:00",
+  "baseline": "eb8c116e2f66a20442300746825cf6ac99624a55"
+}
