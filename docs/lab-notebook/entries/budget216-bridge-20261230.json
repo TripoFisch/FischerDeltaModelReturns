@@ -1,0 +1,65 @@
+{
+  "id": "budget216-bridge-20261230",
+  "title": "Does moving the Stanislaus starting point to the bridge help?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Orange Blossom Bridge lies about 16 to 17 km below the proxy starting point. Moving the start alone increased the flow error at Ripon at the nominal speed.",
+  "question": "Is the Goodwin release proxy the reason the Ripon balance has a deficit, and does the map support the Vernalis gauge handoff?",
+  "method": [
+    "Project the archived NOAA OBBC1 and VNSC1 coordinates and the older state Orange Blossom and Ripon coordinates onto their river centerlines. Preserve off-axis distance, position along the line and the outlet endpoint."
+  ],
+  "measured": [
+    "Test seven matched hydrographs and hourly changes at Ripon with both bridge distances and the registered Goodwin proxy. Check timing and instrument sensitivity separately."
+  ],
+  "limitations": [
+    "Neither a close map position nor a similar station name establishes instrument identity. These are diagnostic replays with measured upstream inputs.",
+    "These map points may refer to different physical monitoring sections. The trial changed the start distance only and used measured future inflows."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:02 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:03 UTC. Retain the existing positions pending a joint station, speed and geometry check. Do not treat the upstream Goodwin diversion as a second observed loss."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_bridge_20261230/protocol.md"
+    },
+    {
+      "label": "Projection and common station test",
+      "path": "tools/validation/budget216_bridge_20261230/bridge_check.py"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/budget216_bridge_20261230/check_bridge.py"
+    },
+    {
+      "label": "Site positions and comparison",
+      "path": "tools/validation/budget216_bridge_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_bridge_20261230/README.md"
+    }
+  ],
+  "physics": "Both bridge coordinates project downstream of the proxy and both Ripon coordinates project upstream of the configured end gauge. The Vernalis point is about 1.43 km beyond the nearest river endpoint.",
+  "prediction": "At one metre per second, measured-input discharge RMSE rose from 4.16 to 4.61 or 4.58 cubic metres per second. Slower travel reversed the ranking but left the deficit.",
+  "decision": "Retain the existing positions pending a joint station, speed and geometry check. Do not treat the upstream Goodwin diversion as a second observed loss.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "retain",
+  "results": [
+    "The mask kept 2,319 of 2,352 hours and all seven starts. Only one nominal-speed start improved both hourly changes and mean gap for each bridge position.",
+    "The net deficit survived the opposing 5% gauge stress on all seven starts for both bridge placements at every tested speed."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}

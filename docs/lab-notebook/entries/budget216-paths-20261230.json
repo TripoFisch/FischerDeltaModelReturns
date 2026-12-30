@@ -1,0 +1,71 @@
+{
+  "id": "budget216-paths-20261230",
+  "title": "Can a small set of physically distinct travel paths carry the incoming pulses?",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta freshwater budgets",
+  "status": "completed",
+  "summary": "Parallel routes improved the first day at Ripon and Vernalis. The gains faded in the longer forecast and one start lacked enough history.",
+  "question": "Does a positive mixture of fast, ordinary and slow arrivals fix both the early and late delivery errors without putting more water in the reach?",
+  "method": [
+    "Split each upstream contribution over paths with speeds 2, 1 and 0.5 metres per second. Determine the observational weights from multi-hour changes in the available prefix only.",
+    "Compare against holding the receiver and the original anchored arrival wave. Require all candidate paths to conserve water and all scored cases to share exact support."
+  ],
+  "measured": [
+    "Report normalized RMSE and station errors for every primary and transfer group, daily errors, pre-issue path weights, coverage, volume and adverse slices."
+  ],
+  "limitations": [
+    "Mixture weights indicate an empirical travel distribution only. Limited variation or shared upstream operations can make an inverse solution nonunique.",
+    "No contemporaneous agency issue was available. The comparison uses reconstructed observation histories and a held receiver."
+  ],
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered before evaluation at 18:05 UTC."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Closed at 18:08 UTC. Keep the path mixture experimental. Test finite pulse duration and fallback behavior before using it to adjust any forecast."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Protocol",
+      "path": "tools/validation/budget216_paths_20261230/protocol.md"
+    },
+    {
+      "label": "Positive transit mixture and inverse",
+      "path": "tools/validation/budget216_paths_20261230/split_paths.py"
+    },
+    {
+      "label": "Common aggregate evidence writer",
+      "path": "tools/validation/budget216_paths_20261230/receipts.py"
+    },
+    {
+      "label": "Boundary and information tests",
+      "path": "tools/validation/budget216_paths_20261230/check_paths.py"
+    },
+    {
+      "label": "Daily scores, support, mixture weights and volumes",
+      "path": "tools/validation/budget216_paths_20261230/results.json"
+    },
+    {
+      "label": "Offline reproduction and evidence limits",
+      "path": "tools/validation/budget216_paths_20261230/README.md"
+    }
+  ],
+  "physics": "Each path carried a nonnegative fraction of the same water. Travel inventory and the inferred outlet exchange closed to better than 1.4 parts in a quadrillion.",
+  "prediction": "The recent-change mixture lowered normalized first-day error by 21.03% at the four deficit reaches and 19.56% across the other nine. It raised the four-reach error by 1.62% over two weeks.",
+  "decision": "Keep the path mixture experimental. Test finite pulse duration and fallback behavior before using it to adjust any forecast.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "results": [
+    "At Vernalis a slow arm improved the first day on all seven starts and reduced RMSE from 4.54 to 1.56 cubic metres per second. At Ripon the inferred mixture improved six starts and reduced first-day RMSE from 1.508 to 0.567.",
+    "At Colusa the inferred mixture worsened full-period error from 25.54 to 45.35 cubic metres per second. Only one start improved on the first day.",
+    "104 of 105 cases had common support. The November 19 Freeport input history could not cover every transit. Three of the remaining inverses used the fixed mixture."
+  ],
+  "reproduction": [
+    "Follow the offline reproduction guide. Run the synthetic checks, rerun the analysis on the trusted archives and compare the resulting aggregate files exactly."
+  ],
+  "source_commit": "ec061996c0a66ca42f8b67437160c7a8f47845d5"
+}
