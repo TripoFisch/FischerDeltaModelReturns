@@ -1,0 +1,20 @@
+{
+  "id": "native-element-time-20261230",
+  "question": "A small replay showed two element rows for two output hours, while an earlier flood study skipped one. Is this a local historical error or a current forecast problem?",
+  "method": [
+    "Inventory calls to saint_venant_run in first-party source at the baseline revision. Inspect which returned streams each caller consumes and whether time zero is included for that stream. Audit historical tools separately. Do not change old results or rerun legacy radar validation.",
+    "Run a small, deterministic controlled input through the callable native APIs with at least two different output spacings and a fractional final interval. Check against individually stepped water stored and net flow. Compare contrary one-step alignments without calibrating. Test excitation, flat forcing and a second physical block. Separate stream types and do not assert that one convention applies to all.",
+    "If a public operational caller uses affected output, add a minimal tested correction only after proving the clock and preserving linked evidence. Otherwise retain current model and record historical warnings and a regression test for the time contract."
+  ],
+  "measured": [
+    "Count of return rows, elapsed time, differences in water budget and storage for each alignment, callers affected, uncertainty for legacy summaries."
+  ],
+  "limitations": [
+    "A timestamp error cannot explain all map discrepancies. These tests cannot validate the stage or flux in the real world."
+  ],
+  "reproduction": [
+    "Read existing public source and run controlled deterministic checks in scratch only. Freeze summaries and include code."
+  ],
+  "registered_at": "2026-12-30T18:54:51.981432+00:00",
+  "baseline": "ac9ea847247659d4773e8d062c8678eb4d49893d"
+}
