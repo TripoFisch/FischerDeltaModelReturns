@@ -1,0 +1,144 @@
+{
+  "id": "heat216-convective-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can the sign of forecast heat exchange tell when local water will mix?",
+  "summary": "Limiting the local point adjustment to days of net cooling lowered temperature error to 0.729°C on the additional gauges and 0.537°C on the original six. The additional-site estimate still won only four of seven starts.",
+  "question": "When the local atmosphere heats the surface, should a point-scale temperature difference persist longer than during net cooling?",
+  "method": [
+    "For water warmer than the temperature of maximum density, surface cooling can promote convective overturning. Heating can isolate a shallow sensor. This suggests an asymmetric test of how rapidly a local point effect should fade. The hypothesis concerns mixing of a point difference. Conduction and radiation occur under either sign of heat exchange."
+  ],
+  "measured": [
+    "Pair the fixed seven launch windows and exact UTC readings on separate additional and earlier groups of ten and six Delta gauges. The 18,031 and 50,345 observations cover 40 and 39 station-launch pairs. Each station's temperature root mean square error in °C is averaged within its start, then over the seven starts equally. The same sample support applies to channel, point and holding.",
+    "Use the shorter of archived water and meteorological support. This reaches hour 334 at six starts or hour 332 on 19 November. The final day is partial. Test day-to-day changes only between actual readings 24 hours apart."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "On the ten additional gauges, fading the point difference only during cooling quarters gave 0.741°C. Using warming quarters instead gave 0.749°C. Days of net cooling gave 0.729°C and weighting by the cooling energy share gave 0.741°C. Continuous damping gave 0.769°C and holding was 0.983°C.",
+    "At six earlier gauges the daily cooling variant gave 0.537°C versus 0.542°C for the previous local point method, 0.816°C for water and 0.847°C holding. It beat water and holding at five of six sites and six of seven starts.",
+    "Second-week error with daily attenuation was 0.863°C on additional sites and 0.612°C on the earlier six. The fresh comparison with holding at the additional sites had a whole-launch interval of −0.529 to −0.045°C, yet missed the joint water and holding criterion on 3 September, 18 September and 3 October.",
+    "Four-hour delayed inputs gave 0.748°C and 0.545°C on the two groups. With the earlier holding reading the additional group won five starts, but only four against fresh holding. The two complementary quarter-time decay factors reproduced full attenuation within 1e-11."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The sign of forecast surface heat exchange is a diagnostic. There are no co-located vertical profiles here that demonstrate local convective mixing."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_weather_20261230/audit_convective.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Cooling can mix surface water downward, while heating can maintain a local stratified signal. Both signs improved over continuous damping, so the results could also reflect slower relaxation alone.",
+  "prediction": "The daily estimate beats the prior point mean in both groups. It was a secondary trial on known launches. A change of less than 0.005°C on the earlier six needs uncertainty and outage checks.",
+  "decision": "Keep the daily cooling method in research. Test constant exposure, reordered cooling, missing donors and the previous local point result on identical clocks.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:25:01.158539+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the daily cooling method in research. Test constant exposure, reordered cooling, missing donors and the previous local point result on identical clocks. Recorded at 2026-12-30T17:29:21.670683+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_weather_20261230/convective.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_weather_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Different failures under persistent and fading offsets",
+      "path": "tools/validation/heat216_weather_20261230/pointbias.md"
+    },
+    {
+      "label": "Paired periodic control",
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.md"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/convective.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/convective.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/convective-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_convective.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/campaign.py",
+      "label": "Exact water, contact temperature and thermal sensitivities"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather_review.py",
+      "label": "Common launch, station, omission and daily change tests"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/networklag.py",
+      "label": "Earlier point model and delayed data controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/heatimpulse.py",
+      "label": "Thermal response for forecast increments"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.py",
+      "label": "Admissible pre-issue gap treatment"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.py",
+      "label": "Paired daily and tidal estimate"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.json",
+      "label": "Identical forecast comparison"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/clockgrid.py",
+      "label": "Separated donor and target inputs"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/pointbias.py",
+      "label": "Exact separation of point changes and offsets"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_pointbias.py",
+      "label": "Matched launch comparisons and block uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermblocks.py",
+      "label": "Launch resampling procedure"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

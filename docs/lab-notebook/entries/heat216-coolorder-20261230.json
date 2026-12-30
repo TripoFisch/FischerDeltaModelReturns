@@ -1,0 +1,148 @@
+{
+  "id": "heat216-coolorder-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does the order of cooling days matter, or is slower relaxation enough?",
+  "summary": "A rolling 24-hour cooling estimate lowered the earlier six-site error to 0.531°C, but the evidence did not distinguish the sequence of cooling days from a lower average rate.",
+  "question": "Can a constant reduction in attenuation explain the apparent gain from cooling days alone?",
+  "method": [
+    "Both cooling-only and warming-only transfer had some benefit, so a reduced rate alone could look like physical evidence. A reversal or phase shift of the same cooling exposure preserves total attenuation while acting at different points in the forecast. An alternative one-day moving mean avoids switching at arbitrary daily boundaries."
+  ],
+  "measured": [
+    "Pair the fixed seven launch windows and exact UTC readings on separate additional and earlier groups of ten and six Delta gauges. The 18,031 and 50,345 observations cover 40 and 39 station-launch pairs. Each station's temperature root mean square error in °C is averaged within its start, then over the seven starts equally. The same sample support applies to channel, point and holding.",
+    "Use the shorter of archived water and meteorological support. This reaches hour 334 at six starts or hour 332 on 19 November. The final day is partial. Test day-to-day changes only between actual readings 24 hours apart."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "For the additional gauges the daily cooling rule gave 0.729°C. Equal total exposure spread at a constant fraction gave 0.741°C and the uniform half rate gave 0.744°C. Reversing the sequence gave 0.762°C and shifting exposure by seven days gave 0.752°C.",
+    "On the original sites those five estimates gave 0.537, 0.540, 0.555, 0.552 and 0.546°C respectively. The constant, reversed and shifted controls ended with the same cumulative attenuation within 1e-11.",
+    "At additional sites the central 95% launch-resampled range for daily minus matched constant error ran from −0.030 to +0.005°C. At earlier sites it ran from −0.018 to +0.013°C. Both span zero.",
+    "The rolling heat window gave 0.723°C and 0.531°C with fresh data and 0.742°C and 0.539°C with four hours delayed. It won only four starts against fresh water and holding in the additional group."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The first predicted 24-hour mean applies throughout day one. This uses only forecasts available to the historical calculation."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_weather_20261230/audit_coolorder.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Cooling days outperformed the opposite warming days on average. Controls with identical end-of-forecast attenuation were too close to establish a specific mixing sequence. A rolling exchange estimate changes less abruptly at the end of each day.",
+  "prediction": "The rolling rule was a sensitivity test on the same seven launches. The numerical gain is descriptive.",
+  "decision": "Do not attribute the improvement solely to the order of mixing events. Carry the trailing estimate into donor and clock checks as a selected research variant.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:26:12.182617+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Do not attribute the improvement solely to the order of mixing events. Carry the trailing estimate into donor and clock checks as a selected research variant. Recorded at 2026-12-30T17:29:25.955592+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_weather_20261230/coolorder.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_weather_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Registered signs and launch clocks",
+      "path": "tools/validation/heat216_weather_20261230/convective.md"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_coolorder.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/campaign.py",
+      "label": "Exact water, contact temperature and thermal sensitivities"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather_review.py",
+      "label": "Common launch, station, omission and daily change tests"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/networklag.py",
+      "label": "Earlier point model and delayed data controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/heatimpulse.py",
+      "label": "Thermal response for forecast increments"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.py",
+      "label": "Admissible pre-issue gap treatment"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.py",
+      "label": "Paired daily and tidal estimate"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.json",
+      "label": "Identical forecast comparison"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/clockgrid.py",
+      "label": "Separated donor and target inputs"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/pointbias.py",
+      "label": "Exact separation of point changes and offsets"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_pointbias.py",
+      "label": "Matched launch comparisons and block uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermblocks.py",
+      "label": "Launch resampling procedure"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/convective.py",
+      "label": "Heat flux reconstruction and daily reference"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/convective.json",
+      "label": "Frozen atmospheric input fingerprints"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

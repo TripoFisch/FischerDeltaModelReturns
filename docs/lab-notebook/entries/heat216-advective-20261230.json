@@ -1,0 +1,144 @@
+{
+  "id": "heat216-advective-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Does upstream replacement extinguish the local thermometer signal?",
+  "summary": "A heat pulse through the moving water did not improve the thermometer estimate. Treating a point difference as a water anomaly raised error from 0.769°C to 0.794°C.",
+  "question": "Do measured temperatures forecast better when their influence follows a heat pulse through the actual moving water?",
+  "method": [
+    "The atmosphere cools a channel but so does replacement by water from elsewhere. A fixed local derivative misses this replacement. A symmetric heat perturbation can measure the combined response without changing the hydraulic history or confusing it with an actual weather input."
+  ],
+  "measured": [
+    "Pair the fixed seven launch windows and exact UTC readings on separate additional and earlier groups of ten and six Delta gauges. The 18,031 and 50,345 observations cover 40 and 39 station-launch pairs. Each station's temperature root mean square error in °C is averaged within its start, then over the seven starts equally. The same sample support applies to channel, point and holding.",
+    "Use the shorter of archived water and meteorological support. This reaches hour 334 at six starts or hour 332 on 19 November. The final day is partial. Test day-to-day changes only between actual readings 24 hours apart."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "The 14 additional simulations applied equal and opposite changes to the liquid in channels, pools and bank storage five minutes after issue. The imposed heat had matching magnitude in each pair. Maximum relative budget error was under 3.7 parts per billion and maximum asymmetry was 0.0045°C.",
+    "Of 168,192 channel and time sensitivities, 59 exceeded the unit interval before limiting. The calculation kept the earlier heat and identical external inputs, including unperturbed incoming temperatures.",
+    "At the additional sites, full pulse decay produced 0.794°C, retaining the earlier treatment of local water cycles produced 0.793°C and applying transported memory only to borrowed changes gave 0.813°C. The common earlier estimate was 0.769°C and holding was 0.983°C. All three lost on day-to-day changes compared to holding.",
+    "With a four-hour reporting delay the three errors ranged from 0.806 to 0.831°C against 0.792°C before this change. All three fresh variants also lost at the earlier six gauges."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The impulse was added at the first five-minute water update. It is a diagnostic, not a real energy input. For each pulse the evidence separates input_J and surface_J from total_J."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_weather_20261230/audit_advective.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The symmetric derivative tracks the influence of a common water-temperature perturbation under transport and atmospheric heating. It does not track local differences between a bank thermometer and a whole channel.",
+  "prediction": "The reversible pulse was well resolved but hurt the intended prediction. The measurement correction may last even when incoming water replaces a local parcel.",
+  "decision": "Reject replacing the local decay with a transported pulse. Test a persistent location offset separately from movement of water.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:20:07.288773+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Reject replacing the local decay with a transported pulse. Test a persistent location offset separately from movement of water. Recorded at 2026-12-30T17:24:43.415605+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_weather_20261230/advective.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_weather_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Earlier registration of harmonic model",
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.md"
+    },
+    {
+      "label": "Prior reversible heat impulse accounting",
+      "path": "tools/validation/delta_water_tags_20261230/trace_heat.py"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/advective.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/advective.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/advective-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_advective.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/campaign.py",
+      "label": "Exact water, contact temperature and thermal sensitivities"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather_review.py",
+      "label": "Common launch, station, omission and daily change tests"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/networklag.py",
+      "label": "Earlier point model and delayed data controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/heatimpulse.py",
+      "label": "Thermal response for forecast increments"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.py",
+      "label": "Admissible pre-issue gap treatment"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.py",
+      "label": "Paired daily and tidal estimate"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.json",
+      "label": "Identical forecast comparison"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/clockgrid.py",
+      "label": "Separated donor and target inputs"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/run_advective.py",
+      "label": "Symmetric heat experiment and accounting"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/run_weather.py",
+      "label": "Exact matched water replay"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/shortweather.json",
+      "label": "Direct reference receipts"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

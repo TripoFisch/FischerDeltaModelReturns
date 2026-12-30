@@ -1,0 +1,120 @@
+{
+  "id": "heat216-gapbridge-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can thermal history survive a four-hour delay across the thermometer network?",
+  "summary": "A four-hour delay need not erase all temperature information. Keeping only genuinely measured earlier histories reduced additional-site error from 1.125°C to 0.794°C.",
+  "question": "When a four-hour observation delay leaves no qualifying upstream temperatures, can a short physical estimate of the missing hours restore a useful point prediction?",
+  "method": [
+    "Most of a 25-hour thermal history can still be present even when its last four hours arrive late. A clock rule might erase the whole network. The slow state might be recovered by admitting older measurements, carrying forward a previous day's change or using the water model's own prior tendency."
+  ],
+  "measured": [
+    "Pair the fixed seven launch windows and exact UTC readings on separate additional and earlier groups of ten and six Delta gauges. The 18,031 and 50,345 observations cover 40 and 39 station-launch pairs. Each station's temperature root mean square error in °C is averaged within its start, then over the seven starts equally. The same sample support applies to channel, point and holding.",
+    "Use the shorter of archived water and meteorological support. This reaches hour 334 at six starts or hour 332 on 19 November. The final day is partial. Test day-to-day changes only between actual readings 24 hours apart."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "At four hours the modeled donor bridge gave 0.798°C against delayed holding at 1.078°C and the channel at 0.979°C. Prior-day changes gave 0.797°C. The delayed local method alone had 1.125°C error.",
+    "A bridge using median donor increments gave 0.798°C, winning against both water and holding at nine of ten additional gauges but only four of seven starts. The modeled bridge alone won on three starts.",
+    "At two hours the four estimates ranged from 0.782°C to 0.788°C compared with 1.012°C holding. At four hours the original six ranged from 0.581°C to 0.586°C. None beat their earlier local point reference of 0.542°C.",
+    "At least four donor channels survived in every case and no matched station needed the minimum-donor fallback. Estimates were unchanged after poisoning every hidden temperature."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "Warm-up projections come from archived simulations and previous-day changes are sensitivity tests. Both use only inputs known by the registered launch under the replay assumptions."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_weather_20261230/audit_gapbridge.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The loss at the two-hour threshold reflects the freshness gate. Eighty real pre-cutoff samples still convey a slow thermal state. Explicitly projecting the missing temperatures showed little improvement over admitting earlier data directly.",
+  "prediction": "These methods recover much of the delayed forecast but do not consistently beat both controls. The synthetic gaps never counted as thermometer readings.",
+  "decision": "Retain genuine pre-cutoff history as a research control. Check whether measured daily and tidal swings can address the remaining local error before considering any delayed-data policy.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:14:20.267257+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Retain genuine pre-cutoff history as a research control. Check whether measured daily and tidal swings can address the remaining local error before considering any delayed-data policy. Recorded at 2026-12-30T17:22:51.435943+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_weather_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Observed delay failure and fixed clocks",
+      "path": "tools/validation/heat216_weather_20261230/networklag.md"
+    },
+    {
+      "label": "Incremental transfer proposal",
+      "path": "tools/validation/heat216_weather_20261230/heatimpulse.md"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_gapbridge.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/campaign.py",
+      "label": "Exact water, contact temperature and thermal sensitivities"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather_review.py",
+      "label": "Common launch, station, omission and daily change tests"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/networklag.py",
+      "label": "Earlier point model and delayed data controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/heatimpulse.py",
+      "label": "Thermal response for forecast increments"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/networklag.json",
+      "label": "Prior actual-clock delayed baselines"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

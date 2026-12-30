@@ -1,0 +1,135 @@
+{
+  "id": "heat216-bundletail-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Which forecast sample is needed for the end of day fourteen?",
+  "summary": "The historical data bundle stops at forecast hour 342. Air and wind are instantaneous, so the eight-hour-old cycles need the next valid knot to reach day fourteen.",
+  "question": "Do the missing meteorological hours come from the forecast product, its extraction window or an incorrectly interpreted interval?",
+  "method": [
+    "Instantaneous wind and temperature samples require a bracket to interpolate. An accumulated or averaged field instead describes an interval ending at a timestamp. Neither kind licenses holding the final value forward as observed forecast support. The existing analysis uses the two instantaneous fields, with previously observed cloud and humidity cycles."
+  ],
+  "measured": [
+    "Checked each saved field description at the last forecast knot, verified historical inventory completeness and compared a conservative interpolator against all interior air and wind quarters."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "All fourteen archived inventory pages are truncated after 390 entries, ending at the hour-342 index. The local data do not establish whether hour 345 was available at launch.",
+    "Every final surface index reports instantaneous two-metre temperature and ten-metre wind components. Its backward cloud average spans cycle hours 336 to 342. This interval cannot support a later time.",
+    "The six eight-hour offsets need at least 346 hourly values from cycle zero and a verified hour-345 knot to interpolate launch plus 336 hours. A six-hour offset needs only 343 values, but the archived water run stopped at hour 332.",
+    "An offline routine reproduced interpolation between the stored air and wind samples to within 1e-10 and refused the unsupported endpoint."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "A truncated inventory gives no evidence for or against publication beyond the last listed key. No new file was acquired."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_weather_20261230/audit_bundletail.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "The clock registered on the forecast is the time of the instantaneous air and wind samples. A trailing average is tied to a different interval. Neither extends the useful input duration by itself.",
+  "prediction": "The historical extraction length, inventory page size and validation loop bound the evidence. This is separate from NWS operations.",
+  "decision": "Preserve existing scores. Require a paginated or exact-key extraction with timely source and index evidence and an extra independent bracket when necessary. Keep unsupported water or weather marked as missing.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:10:25.707202+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Preserve existing scores. Require a paginated or exact-key extraction with timely source and index evidence and an extra independent bracket when necessary. Keep unsupported water or weather marked as missing. Recorded at 2026-12-30T17:22:10.157980+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_weather_20261230/bundletail.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_weather_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Point request range",
+      "path": "tools/validation/delta_sky_runs_20261230/single.py"
+    },
+    {
+      "label": "Driver stops",
+      "path": "tools/validation/delta_sky_runs_20261230/driver.py"
+    },
+    {
+      "label": "Product and index clock rules",
+      "path": "tools/validation/delta_sky_runs_20261230/native.py"
+    },
+    {
+      "label": "Cloud interval interpretation",
+      "path": "tools/validation/delta_sky_runs_20261230/cloud.py"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/bundletail.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/bundletail.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/bundletail-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_bundletail.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather-tail.md",
+      "label": "Temporal semantics, launch adjustment and extension procedure"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/run_weather.py",
+      "label": "Historical forcing reconstruction"
+    },
+    {
+      "path": "tools/validation/delta_sky_runs_20261230/driver.json",
+      "label": "Six archived weather cycles"
+    },
+    {
+      "path": "tools/validation/delta_sky_extra_20261230/driver.json",
+      "label": "September 18 weather cycle"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/metwindow.py",
+      "label": "Portable offline bracket and complete-interval checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/skyspan.json",
+      "label": "Historical weather coverage and receipts"
+    },
+    {
+      "path": "tools/validation/delta_sky_heat_20261230/forcing.py",
+      "label": "Earlier fixed sample count"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "heat216-cooldonors-20261230",
+  "date": "2026-12-30",
+  "phase": "Bay-Delta water temperature",
+  "status": "completed",
+  "title": "Can the cooling-day estimate survive losing any one donor?",
+  "summary": "Removing one donor can erase the small advantage at the original six. Daily cooling is useful for further study but fails the outage test.",
+  "question": "Does the promising temperature estimate hold against the earlier local forecast under thermometer outages and reporting delays?",
+  "method": [
+    "Assigning a point correction only when enough independent sources remain avoids extrapolating one gauge through an entire network. The original input set can be fragile if a known seasonal pattern depends entirely on one thermometer."
+  ],
+  "measured": [
+    "Pair the fixed seven launch windows and exact UTC readings on separate additional and earlier groups of ten and six Delta gauges. The 18,031 and 50,345 observations cover 40 and 39 station-launch pairs. Each station's temperature root mean square error in °C is averaged within its start, then over the seven starts equally. The same sample support applies to channel, point and holding.",
+    "Use the shorter of archived water and meteorological support. This reaches hour 334 at six starts or hour 332 on 19 November. The final day is partial. Test day-to-day changes only between actual readings 24 hours apart."
+  ],
+  "results": [
+    "Registered before comparing these estimates.",
+    "Verified the earlier point estimate against 50,345 measurements on exactly the same clocks, including the first hour, day, days two to seven and the late leads. Daily cooling averaged 0.537°C against 0.542°C for the earlier point reference. Four of seven launch averages were smaller. The launch-resampled difference spanned −0.046 to +0.041°C.",
+    "Dropping a donor moved the mean difference at the earlier sites between −0.010 and +0.004°C. Only four of six omissions cleared the joint tests. The four-hour input case gave 0.545°C versus 0.542°C for the earlier fresh reference.",
+    "The ten additional sites gave 0.729°C versus 0.789°C for their prior method. Their missing-donor differences were all favorable by 0.051 to 0.064°C. Only two of six omissions passed every release condition. Daily cooling beat the channel and fresh holding together in four of seven windows.",
+    "Twelve fallback situations under donor omission retained the local channel change and counted in scoring. The offline calculation reproduced the frozen daily scores and recorded that issue-time thermometer receipts remain unverified."
+  ],
+  "limitations": [
+    "No independent season, timely water observation receipts, instrument calibration error bounds or timing-matched competitor forecast. Keep every protected period closed.",
+    "The normalized label previous denotes the earlier six-site point method for those sites and the established damped transfer at the additional sites. They are different controls. No actual system outage was observed here."
+  ],
+  "reproduction": [
+    "Run python -IB tools/validation/heat216_weather_20261230/audit_cooldonors.py from the repository root to recheck the paired evidence. The reconstruction guide lists the earlier archive dependencies and replay commands."
+  ],
+  "physics": "Cooling-constrained response is a hypothesis for a thermometer position. If the upstream evidence is too sparse it is safer to retain an observable local change than to borrow from one or two remaining channels.",
+  "prediction": "The earlier slight advantage is smaller than the observed changes with donor support. This is insufficient to replace the earlier point estimate.",
+  "decision": "Keep the bounded calculation as an offline hypothesis. Do not add it to the model or issue forecasts from these clocks.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-30",
+      "note": "Registered the study before evaluating its new estimates at 2026-12-30T17:27:05.285221+00:00."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "Keep the bounded calculation as an offline hypothesis. Do not add it to the model or issue forecasts from these clocks. Recorded at 2026-12-30T17:31:03.969950+00:00."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen study plan",
+      "path": "tools/validation/heat216_weather_20261230/cooldonors.md"
+    },
+    {
+      "label": "Shared clocks and decision rules",
+      "path": "tools/validation/heat216_weather_20261230/design.md"
+    },
+    {
+      "label": "Reference scores and common support",
+      "path": "tools/validation/delta_heat_events_20261230/combined.json"
+    },
+    {
+      "label": "Archived weather and water input receipts",
+      "path": "tools/validation/delta_water_tags_20261230/paths.json"
+    },
+    {
+      "label": "Screening, instruments and archive receipt",
+      "path": "tools/validation/delta_thermal_memory_20261230/memory.py"
+    },
+    {
+      "label": "Daily cooling study",
+      "path": "tools/validation/heat216_weather_20261230/convective.md"
+    },
+    {
+      "label": "Original six-site temperature method",
+      "path": "tools/validation/heat216_margin_20261230/rebuild.py"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/cooldonors.py",
+      "label": "Paired analysis"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/cooldonors.json",
+      "label": "Support and paired comparisons"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/cooldonors-checks.json",
+      "label": "Aggregate checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_cooldonors.py",
+      "label": "Public summary verification"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/campaign.py",
+      "label": "Exact water, contact temperature and thermal sensitivities"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/weather_review.py",
+      "label": "Common launch, station, omission and daily change tests"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/networklag.py",
+      "label": "Earlier point model and delayed data controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/heatimpulse.py",
+      "label": "Thermal response for forecast increments"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/gapbridge.py",
+      "label": "Admissible pre-issue gap treatment"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.py",
+      "label": "Paired daily and tidal estimate"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/dailyrange.json",
+      "label": "Identical forecast comparison"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/clockgrid.py",
+      "label": "Separated donor and target inputs"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/pointbias.py",
+      "label": "Exact separation of point changes and offsets"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/audit_pointbias.py",
+      "label": "Matched launch comparisons and block uncertainty"
+    },
+    {
+      "path": "tools/validation/heat216_residence_20261230/thermblocks.py",
+      "label": "Launch resampling procedure"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/convective.py",
+      "label": "Exact source flux and derivative"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder.py",
+      "label": "Thermal window integration"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/coolorder.json",
+      "label": "Historical thermal response controls"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/point_shadow.py",
+      "label": "Standalone NumPy estimate and clock checks"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/README.md",
+      "label": "Reproduction and limitations"
+    },
+    {
+      "path": "tools/validation/heat216_weather_20261230/checks.py",
+      "label": "Synthetic timing and thermal controls"
+    }
+  ]
+}

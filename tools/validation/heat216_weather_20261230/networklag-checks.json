@@ -1,0 +1,754 @@
+{
+  "additional": {
+    "all": {
+      "n": 18031,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.9793103348399529,
+        "damped": 0.7887623125826698,
+        "local0": 0.9858915922860084,
+        "delayed1": 0.7844797940579202,
+        "local1": 1.000034782715287,
+        "hold1": 1.0022088073798006,
+        "delayed2": 1.0087235004988375,
+        "local2": 1.0087235004988375,
+        "hold2": 1.0115120166021432,
+        "delayed4": 1.1252116937101684,
+        "local4": 1.1252116937101684,
+        "hold4": 1.0775716715329726,
+        "hold": 0.9831816678090821
+      }
+    },
+    "hour_one": {
+      "n": 55,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.8819762023809988,
+        "damped": 0.05908322723405184,
+        "local0": 0.05783921004737652,
+        "delayed1": 0.08784680791171862,
+        "local1": 0.08887781141446408,
+        "hold1": 0.10648117378006654,
+        "delayed2": 0.12308582653434146,
+        "local2": 0.12308582653434146,
+        "hold2": 0.14196201077089504,
+        "delayed4": 0.2757437617918666,
+        "local4": 0.2757437617918666,
+        "hold4": 0.3038104614410527,
+        "hold": 0.0520097202786694
+      }
+    },
+    "day_one": {
+      "n": 1152,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.9246685116232352,
+        "damped": 0.3823566936554492,
+        "local0": 0.38723451607239373,
+        "delayed1": 0.38786739896064537,
+        "local1": 0.3955617125903226,
+        "hold1": 0.41638688015722697,
+        "delayed2": 0.4034146003920223,
+        "local2": 0.4034146003920223,
+        "hold2": 0.4165620579212198,
+        "delayed4": 0.4494218542057325,
+        "local4": 0.4494218542057325,
+        "hold4": 0.44315249099454146,
+        "hold": 0.4064482176738376
+      }
+    },
+    "days_2_7": {
+      "n": 7847,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.8428407606395302,
+        "damped": 0.58145046397354,
+        "local0": 0.7173114005723944,
+        "delayed1": 0.5844180470820721,
+        "local1": 0.7360871155289168,
+        "hold1": 0.8149972846294977,
+        "delayed2": 0.7461063081702878,
+        "local2": 0.7461063081702878,
+        "hold2": 0.8216178262247025,
+        "delayed4": 0.8668814632361773,
+        "local4": 0.8668814632361773,
+        "hold4": 0.8554470516373681,
+        "hold": 0.7934068860730309
+      }
+    },
+    "days_8_14": {
+      "n": 9032,
+      "pairs": 40,
+      "mean": {
+        "channel": 1.0127525534166713,
+        "damped": 0.9358082219286346,
+        "local0": 1.1737371382448745,
+        "delayed1": 0.9264961087771162,
+        "local1": 1.1870933813788123,
+        "hold1": 1.147788851820829,
+        "delayed2": 1.1944683814473578,
+        "local2": 1.1944683814473578,
+        "hold2": 1.1596896765958848,
+        "delayed4": 1.3200132862732465,
+        "local4": 1.3200132862732465,
+        "hold4": 1.2505916479146897,
+        "hold": 1.1297220827297234
+      }
+    },
+    "changes": {
+      "n": 16612,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.374014829062732,
+        "damped": 0.3597922041459289,
+        "local0": 0.37401482906273203,
+        "delayed1": 0.36074549383762233,
+        "local1": 0.374014829062732,
+        "hold1": 0.36209010578582157,
+        "delayed2": 0.374014829062732,
+        "local2": 0.374014829062732,
+        "hold2": 0.36209010578582157,
+        "delayed4": 0.37401482906273203,
+        "local4": 0.37401482906273203,
+        "hold4": 0.36209010578582157,
+        "hold": 0.36209010578582157
+      }
+    },
+    "tests": {
+      "damped": {
+        "full": {
+          "mean": -0.19054802225728307,
+          "dates": 3,
+          "stations": 7,
+          "date_omission": -0.026324181359976828,
+          "site_omission": -0.15356202072235126
+        },
+        "week": {
+          "mean": -0.0769443314880367,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": 0.021955375995742266,
+          "site_omission": -0.06202783380515031
+        },
+        "changes": {
+          "mean": -0.0022979016398926855,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.007864743130900131,
+          "site_omission": 0.0030358145052043484
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "delayed1": {
+        "full": {
+          "mean": -0.19483054078203266,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.05004790923333413,
+          "site_omission": -0.1563351985999928
+        },
+        "week": {
+          "mean": -0.08625644463955506,
+          "dates": 3,
+          "stations": 7,
+          "date_omission": -0.007083455561985197,
+          "site_omission": -0.06725531783706695
+        },
+        "changes": {
+          "mean": -0.001344611948199237,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.008679835115291912,
+          "site_omission": 0.003816482629588114
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "delayed2": {
+        "full": {
+          "mean": 0.029413165658884632,
+          "dates": 1,
+          "stations": 6,
+          "date_omission": 0.1020622779535667,
+          "site_omission": 0.08606698682920844
+        },
+        "week": {
+          "mean": 0.18171582803068653,
+          "dates": 1,
+          "stations": 3,
+          "date_omission": 0.24545360776928282,
+          "site_omission": 0.236504757099415
+        },
+        "changes": {
+          "mean": 0.01192472327691041,
+          "dates": 0,
+          "stations": 0,
+          "date_omission": 0.02428703080935618,
+          "site_omission": 0.018198253780992046
+        },
+        "criteria": {
+          "mean": false,
+          "week": false,
+          "event": false,
+          "launches": false,
+          "sites": true,
+          "omissions": false,
+          "point": false,
+          "fixed": false
+        },
+        "passes": false
+      },
+      "delayed4": {
+        "full": {
+          "mean": 0.1459013588702155,
+          "dates": 1,
+          "stations": 5,
+          "date_omission": 0.2038686530592958,
+          "site_omission": 0.18846439908258472
+        },
+        "week": {
+          "mean": 0.3072607328565753,
+          "dates": 1,
+          "stations": 3,
+          "date_omission": 0.39784265277961506,
+          "site_omission": 0.3786310116692595
+        },
+        "changes": {
+          "mean": 0.011924723276910465,
+          "dates": 0,
+          "stations": 0,
+          "date_omission": 0.02428703080935618,
+          "site_omission": 0.018198253780992046
+        },
+        "criteria": {
+          "mean": false,
+          "week": false,
+          "event": false,
+          "launches": false,
+          "sites": false,
+          "omissions": false,
+          "point": false,
+          "fixed": false
+        },
+        "passes": false
+      }
+    }
+  },
+  "fixed": {
+    "all": {
+      "n": 11659,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.9896132444839346,
+        "damped": 0.7947121149002702,
+        "local0": 0.9932237920241985,
+        "delayed1": 0.7928437624618427,
+        "local1": 1.021881468079886,
+        "hold1": 1.0237584316256294,
+        "delayed2": 1.0362782192871085,
+        "local2": 1.0362782192871085,
+        "hold2": 1.0281590969654275,
+        "delayed4": 1.14960441155023,
+        "local4": 1.14960441155023,
+        "hold4": 1.0831444672312305,
+        "hold": 0.9977888141114482
+      }
+    },
+    "hour_one": {
+      "n": 35,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.8709945981464686,
+        "damped": 0.06071149759432143,
+        "local0": 0.059599946037171135,
+        "delayed1": 0.09907890764338287,
+        "local1": 0.10023527599516321,
+        "hold1": 0.12063492063492062,
+        "delayed2": 0.12757510230654703,
+        "local2": 0.12757510230654703,
+        "hold2": 0.1492063492063491,
+        "delayed4": 0.26090461488754,
+        "local4": 0.26090461488754,
+        "hold4": 0.2920634920634915,
+        "hold": 0.0571428571428576
+      }
+    },
+    "day_one": {
+      "n": 822,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.912691394397789,
+        "damped": 0.3655645066880725,
+        "local0": 0.3742179306507495,
+        "delayed1": 0.3831976356142603,
+        "local1": 0.39536408959266384,
+        "hold1": 0.4186512860329669,
+        "delayed2": 0.4064279744155055,
+        "local2": 0.4064279744155055,
+        "hold2": 0.4179419985373681,
+        "delayed4": 0.4501376919222424,
+        "local4": 0.4501376919222424,
+        "hold4": 0.4413053357077573,
+        "hold": 0.3953234576938475
+      }
+    },
+    "days_2_7": {
+      "n": 5037,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.8492384886052797,
+        "damped": 0.5861875335216478,
+        "local0": 0.7408826432103878,
+        "delayed1": 0.597377718818908,
+        "local1": 0.7754008786037153,
+        "hold1": 0.8430131717007738,
+        "delayed2": 0.7913929002286565,
+        "local2": 0.7913929002286565,
+        "hold2": 0.8455471727766588,
+        "delayed4": 0.9063407693126121,
+        "local4": 0.9063407693126121,
+        "hold4": 0.8688818337968556,
+        "hold": 0.8139327688212915
+      }
+    },
+    "days_8_14": {
+      "n": 5800,
+      "pairs": 35,
+      "mean": {
+        "channel": 1.0272735297513156,
+        "damped": 0.942290770587222,
+        "local0": 1.1684890933067853,
+        "delayed1": 0.9314842980220183,
+        "local1": 1.1961368163686161,
+        "hold1": 1.165485202622355,
+        "delayed2": 1.2089916131977403,
+        "local2": 1.2089916131977403,
+        "hold2": 1.1719121443789422,
+        "delayed4": 1.3324813782388834,
+        "local4": 1.3324813782388834,
+        "hold4": 1.2497667022280778,
+        "hold": 1.1405996502677456
+      }
+    },
+    "changes": {
+      "n": 10816,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.3823731799800899,
+        "damped": 0.36714855795091356,
+        "local0": 0.3823731799800899,
+        "delayed1": 0.36835489177500474,
+        "local1": 0.3823731799800899,
+        "hold1": 0.36887281528801863,
+        "delayed2": 0.3823731799800899,
+        "local2": 0.3823731799800899,
+        "hold2": 0.36887281528801863,
+        "delayed4": 0.3823731799800899,
+        "local4": 0.3823731799800899,
+        "hold4": 0.36887281528801863,
+        "hold": 0.36887281528801863
+      }
+    }
+  },
+  "earlier": {
+    "all": {
+      "n": 50345,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.8155520208484716,
+        "damped": 0.5821855910972374,
+        "local0": 0.6710465784104016,
+        "delayed1": 0.5938673120994585,
+        "local1": 0.7010661266802192,
+        "hold1": 0.8688651753813206,
+        "delayed2": 0.7415500232003206,
+        "local2": 0.7415500232003206,
+        "hold2": 0.8884000793333897,
+        "delayed4": 0.8005788086047755,
+        "local4": 0.8005788086047755,
+        "hold4": 0.9402579537103417,
+        "hold": 0.846878807805946
+      }
+    },
+    "hour_one": {
+      "n": 156,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.689196682992017,
+        "damped": 0.039134870651244366,
+        "local0": 0.03900114398386499,
+        "delayed1": 0.07975571461005018,
+        "local1": 0.08007450081535047,
+        "hold1": 0.08494156777880849,
+        "delayed2": 0.13576374343780045,
+        "local2": 0.13576374343780045,
+        "hold2": 0.1417752559293625,
+        "delayed4": 0.21524038140436935,
+        "local4": 0.21524038140436935,
+        "hold4": 0.22373508674889678,
+        "hold": 0.040389423042963626
+      }
+    },
+    "day_one": {
+      "n": 3587,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.7456718033541321,
+        "damped": 0.22221916011783785,
+        "local0": 0.219908066223882,
+        "delayed1": 0.2348069501543359,
+        "local1": 0.23748099940225215,
+        "hold1": 0.27213601029939605,
+        "delayed2": 0.24324551714672013,
+        "local2": 0.24324551714672013,
+        "hold2": 0.2714354804238594,
+        "delayed4": 0.2930130233396298,
+        "local4": 0.2930130233396298,
+        "hold4": 0.29605618162370906,
+        "hold": 0.2588465086788544
+      }
+    },
+    "days_2_7": {
+      "n": 22081,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.7269350427238618,
+        "damped": 0.4479160555281468,
+        "local0": 0.45572763347327916,
+        "delayed1": 0.4636764273747919,
+        "local1": 0.48960561330752067,
+        "hold1": 0.7446974729202102,
+        "delayed2": 0.5212478404460159,
+        "local2": 0.5212478404460159,
+        "hold2": 0.7542199865401346,
+        "delayed4": 0.5974289249136769,
+        "local4": 0.5974289249136769,
+        "hold4": 0.8046748966897733,
+        "hold": 0.7224763060232465
+      }
+    },
+    "days_8_14": {
+      "n": 24677,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.8369098917769259,
+        "damped": 0.6849858825584656,
+        "local0": 0.8190241159859025,
+        "delayed1": 0.6948739746293722,
+        "local1": 0.8461024100969776,
+        "hold1": 0.9898646803787088,
+        "delayed2": 0.8927135567007347,
+        "local2": 0.8927135567007347,
+        "hold2": 1.02192106729693,
+        "delayed4": 0.9448684930782011,
+        "local4": 0.9448684930782011,
+        "hold4": 1.0802938759402692,
+        "hold": 0.9651610332618947
+      }
+    },
+    "changes": {
+      "n": 46089,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.25501573369409364,
+        "damped": 0.25045574278956245,
+        "local0": 0.25501573369409364,
+        "delayed1": 0.25046192950762425,
+        "local1": 0.25501573369409364,
+        "hold1": 0.26786537460488935,
+        "delayed2": 0.25501573369409364,
+        "local2": 0.25501573369409364,
+        "hold2": 0.26786537460488935,
+        "delayed4": 0.25501573369409364,
+        "local4": 0.25501573369409364,
+        "hold4": 0.26786537460488935,
+        "hold": 0.26786537460488935
+      }
+    },
+    "tests": {
+      "damped": {
+        "full": {
+          "mean": -0.23336642975123412,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.09215211899752285,
+          "site_omission": -0.18082441921401615
+        },
+        "week": {
+          "mean": -0.15192400921846028,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": -0.04247167787387929,
+          "site_omission": -0.12005448603580249
+        },
+        "changes": {
+          "mean": -0.004559990904531186,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.000786021806351761,
+          "site_omission": -0.004018901649370438
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "delayed1": {
+        "full": {
+          "mean": -0.22168470874901303,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.0976618417764401,
+          "site_omission": -0.16383446541903823
+        },
+        "week": {
+          "mean": -0.1420359171475537,
+          "dates": 3,
+          "stations": 4,
+          "date_omission": -0.05263657944488265,
+          "site_omission": -0.10620647024193197
+        },
+        "changes": {
+          "mean": -0.00455380418646939,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0008671145118916423,
+          "site_omission": -0.003951920872398401
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "delayed2": {
+        "full": {
+          "mean": -0.07400199764815096,
+          "dates": 2,
+          "stations": 3,
+          "date_omission": -0.02009783566224488,
+          "site_omission": -0.014784315733832432
+        },
+        "week": {
+          "mean": 0.05580366492380884,
+          "dates": 2,
+          "stations": 2,
+          "date_omission": 0.14085242942933007,
+          "site_omission": 0.08079444901365884
+        },
+        "changes": {
+          "mean": 0.0,
+          "dates": 0,
+          "stations": 0,
+          "date_omission": 0.0,
+          "site_omission": 0.0
+        },
+        "criteria": {
+          "mean": true,
+          "week": false,
+          "event": false,
+          "launches": false,
+          "sites": false,
+          "omissions": true,
+          "point": false,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "delayed4": {
+        "full": {
+          "mean": -0.014973212243696077,
+          "dates": 2,
+          "stations": 3,
+          "date_omission": 0.040260736704146094,
+          "site_omission": 0.02114564793948759
+        },
+        "week": {
+          "mean": 0.10795860130127521,
+          "dates": 2,
+          "stations": 2,
+          "date_omission": 0.19656609156401905,
+          "site_omission": 0.1373958070600182
+        },
+        "changes": {
+          "mean": 0.0,
+          "dates": 0,
+          "stations": 0,
+          "date_omission": 0.0,
+          "site_omission": 0.0
+        },
+        "criteria": {
+          "mean": true,
+          "week": false,
+          "event": false,
+          "launches": false,
+          "sites": false,
+          "omissions": false,
+          "point": false,
+          "original_point": false
+        },
+        "passes": false
+      }
+    }
+  },
+  "coverage": {
+    "08-19": {
+      "0": {
+        "donors": 6,
+        "target_fallback": 0
+      },
+      "1": {
+        "donors": 6,
+        "target_fallback": 0
+      },
+      "2": {
+        "donors": 0,
+        "target_fallback": 11
+      },
+      "4": {
+        "donors": 0,
+        "target_fallback": 11
+      }
+    },
+    "09-03": {
+      "0": {
+        "donors": 6,
+        "target_fallback": 0
+      },
+      "1": {
+        "donors": 6,
+        "target_fallback": 0
+      },
+      "2": {
+        "donors": 0,
+        "target_fallback": 11
+      },
+      "4": {
+        "donors": 0,
+        "target_fallback": 11
+      }
+    },
+    "09-18": {
+      "0": {
+        "donors": 6,
+        "target_fallback": 0
+      },
+      "1": {
+        "donors": 6,
+        "target_fallback": 0
+      },
+      "2": {
+        "donors": 0,
+        "target_fallback": 11
+      },
+      "4": {
+        "donors": 0,
+        "target_fallback": 11
+      }
+    },
+    "10-03": {
+      "0": {
+        "donors": 5,
+        "target_fallback": 0
+      },
+      "1": {
+        "donors": 5,
+        "target_fallback": 0
+      },
+      "2": {
+        "donors": 0,
+        "target_fallback": 10
+      },
+      "4": {
+        "donors": 0,
+        "target_fallback": 10
+      }
+    },
+    "10-18": {
+      "0": {
+        "donors": 5,
+        "target_fallback": 0
+      },
+      "1": {
+        "donors": 5,
+        "target_fallback": 0
+      },
+      "2": {
+        "donors": 0,
+        "target_fallback": 10
+      },
+      "4": {
+        "donors": 0,
+        "target_fallback": 10
+      }
+    },
+    "11-02": {
+      "0": {
+        "donors": 5,
+        "target_fallback": 0
+      },
+      "1": {
+        "donors": 5,
+        "target_fallback": 0
+      },
+      "2": {
+        "donors": 0,
+        "target_fallback": 10
+      },
+      "4": {
+        "donors": 0,
+        "target_fallback": 10
+      }
+    },
+    "11-19": {
+      "0": {
+        "donors": 6,
+        "target_fallback": 0
+      },
+      "1": {
+        "donors": 6,
+        "target_fallback": 0
+      },
+      "2": {
+        "donors": 0,
+        "target_fallback": 16
+      },
+      "4": {
+        "donors": 0,
+        "target_fallback": 16
+      }
+    }
+  }
+}

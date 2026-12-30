@@ -1,0 +1,988 @@
+{
+  "additional": {
+    "all": {
+      "n": 18031,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.9793103348399529,
+        "local2": 1.0087235004988375,
+        "hold2": 1.0115120166021432,
+        "admit2": 0.7867517059112268,
+        "repeat2": 0.7882106209367609,
+        "model2": 0.7870616937738334,
+        "impulse2": 0.782459445127888,
+        "local4": 1.1252116937101684,
+        "hold4": 1.0775716715329726,
+        "admit4": 0.7940299789504792,
+        "repeat4": 0.7968470529907911,
+        "model4": 0.7983895933598774,
+        "impulse4": 0.7979912233153712,
+        "hold": 0.9831816678090821
+      }
+    },
+    "hour_one": {
+      "n": 55,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.8819762023809988,
+        "local2": 0.12308582653434146,
+        "hold2": 0.14196201077089504,
+        "admit2": 0.12229566718123348,
+        "repeat2": 0.12289977638358225,
+        "model2": 0.12229566718123348,
+        "impulse2": 0.12229566718123348,
+        "local4": 0.2757437617918666,
+        "hold4": 0.3038104614410527,
+        "admit4": 0.272857842546274,
+        "repeat4": 0.16438998219213766,
+        "model4": 0.272857842546274,
+        "impulse4": 0.272857842546274,
+        "hold": 0.0520097202786694
+      }
+    },
+    "day_one": {
+      "n": 1152,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.9246685116232352,
+        "local2": 0.4034146003920223,
+        "hold2": 0.4165620579212198,
+        "admit2": 0.3919975976245955,
+        "repeat2": 0.3848768076468197,
+        "model2": 0.3925658692184605,
+        "impulse2": 0.3921497698118288,
+        "local4": 0.4494218542057325,
+        "hold4": 0.44315249099454146,
+        "admit4": 0.3897383016565283,
+        "repeat4": 0.3922093988097743,
+        "model4": 0.3940261167960798,
+        "impulse4": 0.39380698175963147,
+        "hold": 0.4064482176738376
+      }
+    },
+    "days_2_7": {
+      "n": 7847,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.8428407606395302,
+        "local2": 0.7461063081702878,
+        "hold2": 0.8216178262247025,
+        "admit2": 0.5940689058312268,
+        "repeat2": 0.5984483835521442,
+        "model2": 0.5957198437915542,
+        "impulse2": 0.6004371518988225,
+        "local4": 0.8668814632361773,
+        "hold4": 0.8554470516373681,
+        "admit4": 0.5939451474129477,
+        "repeat4": 0.6071442438201134,
+        "model4": 0.5947692991240546,
+        "impulse4": 0.6035146005658918,
+        "hold": 0.7934068860730309
+      }
+    },
+    "days_8_14": {
+      "n": 9032,
+      "pairs": 40,
+      "mean": {
+        "channel": 1.0127525534166713,
+        "local2": 1.1944683814473578,
+        "hold2": 1.1596896765958848,
+        "admit2": 0.9234059500429864,
+        "repeat2": 0.9237677432410129,
+        "model2": 0.9225862771916666,
+        "impulse2": 0.9138211594397145,
+        "local4": 1.3200132862732465,
+        "hold4": 1.2505916479146897,
+        "admit4": 0.9381258559245056,
+        "repeat4": 0.9368093161782091,
+        "model4": 0.9422810208691507,
+        "impulse4": 0.9381353327735649,
+        "hold": 1.1297220827297234
+      }
+    },
+    "changes": {
+      "n": 16612,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.374014829062732,
+        "local2": 0.374014829062732,
+        "hold2": 0.36209010578582157,
+        "admit2": 0.36079579557902397,
+        "repeat2": 0.36071828548533863,
+        "model2": 0.36074194225751866,
+        "impulse2": 0.35918424630867885,
+        "local4": 0.37401482906273203,
+        "hold4": 0.36209010578582157,
+        "admit4": 0.36055207077683255,
+        "repeat4": 0.3589255188627309,
+        "model4": 0.3602631539172809,
+        "impulse4": 0.3587522969650463,
+        "hold": 0.36209010578582157
+      }
+    },
+    "tests": {
+      "admit2": {
+        "full": {
+          "mean": -0.1925586289287261,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.05466809450128951,
+          "site_omission": -0.15829404077179698
+        },
+        "week": {
+          "mean": -0.08934660337368483,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.020781953699285816,
+          "site_omission": -0.07217675374985932
+        },
+        "changes": {
+          "mean": -0.0012943102067975998,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.009022297492446818,
+          "site_omission": 0.0038773082082289023
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "model2": {
+        "full": {
+          "mean": -0.1922486410661195,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.05549933046099742,
+          "site_omission": -0.1558674325239856
+        },
+        "week": {
+          "mean": -0.09016627622500462,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.02348887175215497,
+          "site_omission": -0.07388994319467002
+        },
+        "changes": {
+          "mean": -0.0013481635283029147,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.008972883478140237,
+          "site_omission": 0.0038619170337757525
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "impulse2": {
+        "full": {
+          "mean": -0.19685088971206488,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.0773572320656869,
+          "site_omission": -0.15998430412545417
+        },
+        "week": {
+          "mean": -0.09893139397695672,
+          "dates": 2,
+          "stations": 8,
+          "date_omission": -0.05819261920946417,
+          "site_omission": -0.08354786848455353
+        },
+        "changes": {
+          "mean": -0.002905859477142725,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.006874169954403986,
+          "site_omission": 0.0022083916529796466
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "repeat2": {
+        "full": {
+          "mean": -0.19109971390319203,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.05153528420479525,
+          "site_omission": -0.15924367758387392
+        },
+        "week": {
+          "mean": -0.0889848101756584,
+          "dates": 3,
+          "stations": 6,
+          "date_omission": -0.015710815556015945,
+          "site_omission": -0.0735733901062835
+        },
+        "changes": {
+          "mean": -0.00137182030048294,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.009177202710033305,
+          "site_omission": 0.004202947095607368
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "admit4": {
+        "full": {
+          "mean": -0.18528035588947367,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.10237178691985371,
+          "site_omission": -0.13589202553326996
+        },
+        "week": {
+          "mean": -0.07462669749216566,
+          "dates": 4,
+          "stations": 8,
+          "date_omission": -0.04689301159194115,
+          "site_omission": -0.05888547498311769
+        },
+        "changes": {
+          "mean": -0.001538035008989025,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.009223215995346257,
+          "site_omission": 0.0030207842643612537
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "model4": {
+        "full": {
+          "mean": -0.18092074148007553,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.10045308882090498,
+          "site_omission": -0.12723070183342455
+        },
+        "week": {
+          "mean": -0.07047153254752059,
+          "dates": 4,
+          "stations": 8,
+          "date_omission": -0.04450851854032789,
+          "site_omission": -0.055117437280458925
+        },
+        "changes": {
+          "mean": -0.0018269518685406494,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": 0.008944890282995,
+          "site_omission": 0.0029402896912127385
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "impulse4": {
+        "full": {
+          "mean": -0.1813191115245817,
+          "dates": 4,
+          "stations": 9,
+          "date_omission": -0.12184753960355565,
+          "site_omission": -0.12513117942477503
+        },
+        "week": {
+          "mean": -0.07461722064310639,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.04273869621991966,
+          "site_omission": -0.05838645491114314
+        },
+        "changes": {
+          "mean": -0.0033378088207752787,
+          "dates": 4,
+          "stations": 6,
+          "date_omission": 0.00683897922218768,
+          "site_omission": 0.001424036401640072
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      },
+      "repeat4": {
+        "full": {
+          "mean": -0.18246328184916183,
+          "dates": 3,
+          "stations": 8,
+          "date_omission": -0.0849337952857081,
+          "site_omission": -0.14601710852864536
+        },
+        "week": {
+          "mean": -0.07594323723846219,
+          "dates": 3,
+          "stations": 6,
+          "date_omission": -0.0529544688720226,
+          "site_omission": -0.05986663414058946
+        },
+        "changes": {
+          "mean": -0.0031645869230906842,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.0069435627275794,
+          "site_omission": 0.0021945614200802877
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true
+        },
+        "passes": false
+      }
+    }
+  },
+  "fixed": {
+    "all": {
+      "n": 11659,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.9896132444839346,
+        "local2": 1.0362782192871085,
+        "hold2": 1.0281590969654275,
+        "admit2": 0.7983171255774633,
+        "repeat2": 0.7966610409083495,
+        "model2": 0.7995941866576478,
+        "impulse2": 0.7970040525328633,
+        "local4": 1.14960441155023,
+        "hold4": 1.0831444672312305,
+        "admit4": 0.8094022982666281,
+        "repeat4": 0.8105084071723881,
+        "model4": 0.8144347101695496,
+        "impulse4": 0.8145532485625333,
+        "hold": 0.9977888141114482
+      }
+    },
+    "hour_one": {
+      "n": 35,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.8709945981464686,
+        "local2": 0.12757510230654703,
+        "hold2": 0.1492063492063491,
+        "admit2": 0.12666437752608758,
+        "repeat2": 0.11846846621914478,
+        "model2": 0.12666437752608758,
+        "impulse2": 0.12666437752608758,
+        "local4": 0.26090461488754,
+        "hold4": 0.2920634920634915,
+        "admit4": 0.2579624233232733,
+        "repeat4": 0.16441097078134942,
+        "model4": 0.2579624233232733,
+        "impulse4": 0.2579624233232733,
+        "hold": 0.0571428571428576
+      }
+    },
+    "day_one": {
+      "n": 822,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.912691394397789,
+        "local2": 0.4064279744155055,
+        "hold2": 0.4179419985373681,
+        "admit2": 0.38953738508393326,
+        "repeat2": 0.36699616534198665,
+        "model2": 0.3904875006542774,
+        "impulse2": 0.39022757475146946,
+        "local4": 0.4501376919222424,
+        "hold4": 0.4413053357077573,
+        "admit4": 0.3866044706642107,
+        "repeat4": 0.38591623392633145,
+        "model4": 0.3910529690842683,
+        "impulse4": 0.39085772816406567,
+        "hold": 0.3953234576938475
+      }
+    },
+    "days_2_7": {
+      "n": 5037,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.8492384886052797,
+        "local2": 0.7913929002286565,
+        "hold2": 0.8455471727766588,
+        "admit2": 0.6088822884677326,
+        "repeat2": 0.6041659293393213,
+        "model2": 0.6123130758128842,
+        "impulse2": 0.6200701670692882,
+        "local4": 0.9063407693126121,
+        "hold4": 0.8688818337968556,
+        "admit4": 0.6073725074782653,
+        "repeat4": 0.6159387996400877,
+        "model4": 0.6097188850030312,
+        "impulse4": 0.6205480367092316,
+        "hold": 0.8139327688212915
+      }
+    },
+    "days_8_14": {
+      "n": 5800,
+      "pairs": 35,
+      "mean": {
+        "channel": 1.0272735297513156,
+        "local2": 1.2089916131977403,
+        "hold2": 1.1719121443789422,
+        "admit2": 0.932208253819749,
+        "repeat2": 0.9339662349165193,
+        "model2": 0.9316906529551284,
+        "impulse2": 0.9231595694225095,
+        "local4": 1.3324813782388834,
+        "hold4": 1.2497667022280778,
+        "admit4": 0.9539522001009162,
+        "repeat4": 0.9526994518982618,
+        "model4": 0.9582372891152432,
+        "impulse4": 0.9535852963488417,
+        "hold": 1.1405996502677456
+      }
+    },
+    "changes": {
+      "n": 10816,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.3823731799800899,
+        "local2": 0.3823731799800899,
+        "hold2": 0.36887281528801863,
+        "admit2": 0.36831114234216317,
+        "repeat2": 0.36801385510543766,
+        "model2": 0.3683444712649026,
+        "impulse2": 0.3666122429229353,
+        "local4": 0.3823731799800899,
+        "hold4": 0.36887281528801863,
+        "admit4": 0.3677253161008028,
+        "repeat4": 0.3660777168103058,
+        "model4": 0.3674875320152226,
+        "impulse4": 0.36586180361958054,
+        "hold": 0.36887281528801863
+      }
+    }
+  },
+  "earlier": {
+    "all": {
+      "n": 50345,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.8155520208484716,
+        "local2": 0.7415500232003206,
+        "hold2": 0.8884000793333897,
+        "admit2": 0.5908865923911859,
+        "repeat2": 0.5850642330284114,
+        "model2": 0.5907448500800844,
+        "impulse2": 0.5859577192767741,
+        "local4": 0.8005788086047755,
+        "hold4": 0.9402579537103417,
+        "admit4": 0.5814415123013761,
+        "repeat4": 0.5809319051242842,
+        "model4": 0.5855550142099238,
+        "impulse4": 0.5849816793837272,
+        "hold": 0.846878807805946
+      }
+    },
+    "hour_one": {
+      "n": 156,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.689196682992017,
+        "local2": 0.13576374343780045,
+        "hold2": 0.1417752559293625,
+        "admit2": 0.135009223108328,
+        "repeat2": 0.09662979084607033,
+        "model2": 0.135009223108328,
+        "impulse2": 0.135009223108328,
+        "local4": 0.21524038140436935,
+        "hold4": 0.22373508674889678,
+        "admit4": 0.21429240375228617,
+        "repeat4": 0.10197625556729796,
+        "model4": 0.21429240375228617,
+        "impulse4": 0.21429240375228617,
+        "hold": 0.040389423042963626
+      }
+    },
+    "day_one": {
+      "n": 3587,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.7456718033541321,
+        "local2": 0.24324551714672013,
+        "hold2": 0.2714354804238594,
+        "admit2": 0.2278635726510912,
+        "repeat2": 0.23099690236902184,
+        "model2": 0.22870500931738952,
+        "impulse2": 0.2283567091041654,
+        "local4": 0.2930130233396298,
+        "hold4": 0.29605618162370906,
+        "admit4": 0.25039310605920334,
+        "repeat4": 0.2291154723265092,
+        "model4": 0.2550536316762608,
+        "impulse4": 0.2549145660503829,
+        "hold": 0.2588465086788544
+      }
+    },
+    "days_2_7": {
+      "n": 22081,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.7269350427238618,
+        "local2": 0.5212478404460159,
+        "hold2": 0.7542199865401346,
+        "admit2": 0.4558328448137449,
+        "repeat2": 0.45045661226929445,
+        "model2": 0.4549429292150609,
+        "impulse2": 0.4622633451131889,
+        "local4": 0.5974289249136769,
+        "hold4": 0.8046748966897733,
+        "admit4": 0.45338561657621984,
+        "repeat4": 0.45211844308336474,
+        "model4": 0.4578854225874333,
+        "impulse4": 0.4669412286208269,
+        "hold": 0.7224763060232465
+      }
+    },
+    "days_8_14": {
+      "n": 24677,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.8369098917769259,
+        "local2": 0.8927135567007347,
+        "hold2": 1.02192106729693,
+        "admit2": 0.695914698838215,
+        "repeat2": 0.6896210346624718,
+        "model2": 0.6942232180398952,
+        "impulse2": 0.6814198229111811,
+        "local4": 0.9448684930782011,
+        "hold4": 1.0802938759402692,
+        "admit4": 0.6783749569931709,
+        "repeat4": 0.6819903842497955,
+        "model4": 0.6792683409446002,
+        "impulse4": 0.6693830785539102,
+        "hold": 0.9651610332618947
+      }
+    },
+    "changes": {
+      "n": 46089,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.25501573369409364,
+        "local2": 0.25501573369409364,
+        "hold2": 0.26786537460488935,
+        "admit2": 0.2508749973432288,
+        "repeat2": 0.250755445765192,
+        "model2": 0.25050703318445844,
+        "impulse2": 0.24929829643429083,
+        "local4": 0.25501573369409364,
+        "hold4": 0.26786537460488935,
+        "admit4": 0.25134526461099665,
+        "repeat4": 0.24958427216548684,
+        "model4": 0.25106845645940323,
+        "impulse4": 0.24979449295848763,
+        "hold": 0.26786537460488935
+      }
+    },
+    "tests": {
+      "admit2": {
+        "full": {
+          "mean": -0.22466542845728565,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.11732680029793341,
+          "site_omission": -0.16308093853815642
+        },
+        "week": {
+          "mean": -0.14099519293871088,
+          "dates": 3,
+          "stations": 4,
+          "date_omission": -0.08244164331754089,
+          "site_omission": -0.10271110545240092
+        },
+        "changes": {
+          "mean": -0.004140736350864815,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.00020606968318354069,
+          "site_omission": -0.0032407954888217794
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "model2": {
+        "full": {
+          "mean": -0.2248071707683872,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.11888413775732576,
+          "site_omission": -0.16105774421446495
+        },
+        "week": {
+          "mean": -0.1426866737370307,
+          "dates": 3,
+          "stations": 4,
+          "date_omission": -0.08650038228582169,
+          "site_omission": -0.10288821424433126
+        },
+        "changes": {
+          "mean": -0.0045087005096351995,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.0005830281721013741,
+          "site_omission": -0.003589374900661302
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "impulse2": {
+        "full": {
+          "mean": -0.22959430157169747,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.13768209608387794,
+          "site_omission": -0.15943584565990354
+        },
+        "week": {
+          "mean": -0.1554900688657448,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": -0.11989200501478725,
+          "site_omission": -0.10750410495206464
+        },
+        "changes": {
+          "mean": -0.00571743725980281,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.002438081466109965,
+          "site_omission": -0.004549831257751741
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "repeat2": {
+        "full": {
+          "mean": -0.23048778782006019,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.12322173332498298,
+          "site_omission": -0.17022555766656267
+        },
+        "week": {
+          "mean": -0.14728885711445405,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": -0.08761961378540617,
+          "site_omission": -0.11173339326224185
+        },
+        "changes": {
+          "mean": -0.0042602879289016515,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.00046105882019237265,
+          "site_omission": -0.0032400493262055297
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "admit4": {
+        "full": {
+          "mean": -0.23411050854709547,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.17881926770378953,
+          "site_omission": -0.16876795753458063
+        },
+        "week": {
+          "mean": -0.15853493478375502,
+          "dates": 3,
+          "stations": 4,
+          "date_omission": -0.11802015739625282,
+          "site_omission": -0.120365209980273
+        },
+        "changes": {
+          "mean": -0.0036704690830969833,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": 0.00033951853477581784,
+          "site_omission": -0.0028258917593432797
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "model4": {
+        "full": {
+          "mean": -0.22999700663854772,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.17675584745131934,
+          "site_omission": -0.1601369972354595
+        },
+        "week": {
+          "mean": -0.15764155083232567,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": -0.11908462673891673,
+          "site_omission": -0.1155496592739862
+        },
+        "changes": {
+          "mean": -0.003947277234690405,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": 1.5996612611590688e-05,
+          "site_omission": -0.002957585367030169
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "impulse4": {
+        "full": {
+          "mean": -0.2305703414647443,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.1916200584379183,
+          "site_omission": -0.15316079770569913
+        },
+        "week": {
+          "mean": -0.16752681322301566,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": -0.13667436932450483,
+          "site_omission": -0.11721299132941176
+        },
+        "changes": {
+          "mean": -0.005221240735606009,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.0020271510151529393,
+          "site_omission": -0.004121246400941941
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      },
+      "repeat4": {
+        "full": {
+          "mean": -0.2346201157241874,
+          "dates": 5,
+          "stations": 5,
+          "date_omission": -0.17943077640186156,
+          "site_omission": -0.1795654337881326
+        },
+        "week": {
+          "mean": -0.15491950752713035,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.12015971955182336,
+          "site_omission": -0.12351833579420302
+        },
+        "changes": {
+          "mean": -0.005431461528606796,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0019954065100800666,
+          "site_omission": -0.00459654317403807
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": true,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false
+        },
+        "passes": false
+      }
+    }
+  },
+  "donors_and_fallbacks": {
+    "08-19": {
+      "2": [
+        6,
+        0
+      ],
+      "4": [
+        6,
+        0
+      ]
+    },
+    "09-03": {
+      "2": [
+        6,
+        0
+      ],
+      "4": [
+        6,
+        0
+      ]
+    },
+    "09-18": {
+      "2": [
+        6,
+        0
+      ],
+      "4": [
+        6,
+        0
+      ]
+    },
+    "10-03": {
+      "2": [
+        5,
+        0
+      ],
+      "4": [
+        5,
+        0
+      ]
+    },
+    "10-18": {
+      "2": [
+        5,
+        0
+      ],
+      "4": [
+        5,
+        0
+      ]
+    },
+    "11-02": {
+      "2": [
+        5,
+        0
+      ],
+      "4": [
+        4,
+        0
+      ]
+    },
+    "11-19": {
+      "2": [
+        6,
+        0
+      ],
+      "4": [
+        6,
+        0
+      ]
+    }
+  }
+}

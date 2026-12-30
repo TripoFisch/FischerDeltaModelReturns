@@ -1,0 +1,482 @@
+{
+  "additional": {
+    "all": {
+      "n": 18031,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.9793103348399529,
+        "routine": 0.8072040866101144,
+        "damped": 0.7887623125826698,
+        "inverse": 0.7856349298044731,
+        "surface": 0.7876408938219445,
+        "tendency": 0.7791304894328117,
+        "hold": 0.9831816678090821
+      }
+    },
+    "hour_one": {
+      "n": 55,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.8819762023809988,
+        "routine": 0.05783921004737652,
+        "damped": 0.05908322723405184,
+        "inverse": 0.05908322723405184,
+        "surface": 0.05908322723405184,
+        "tendency": 0.05908322723405184,
+        "hold": 0.0520097202786694
+      }
+    },
+    "day_one": {
+      "n": 1152,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.9246685116232352,
+        "routine": 0.37347317522324275,
+        "damped": 0.3823566936554492,
+        "inverse": 0.3828963907126548,
+        "surface": 0.3820880792585238,
+        "tendency": 0.3818964651260173,
+        "hold": 0.4064482176738376
+      }
+    },
+    "days_2_7": {
+      "n": 7847,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.8428407606395302,
+        "routine": 0.5478674085486466,
+        "damped": 0.58145046397354,
+        "inverse": 0.5985028861206292,
+        "surface": 0.581361935816053,
+        "tendency": 0.5851265974273551,
+        "hold": 0.7934068860730309
+      }
+    },
+    "days_8_14": {
+      "n": 9032,
+      "pairs": 40,
+      "mean": {
+        "channel": 1.0127525534166713,
+        "routine": 0.972623456799704,
+        "damped": 0.9358082219286346,
+        "inverse": 0.9183466943917062,
+        "surface": 0.9342280833460438,
+        "tendency": 0.9196620470938063,
+        "hold": 1.1297220827297234
+      }
+    },
+    "changes": {
+      "n": 16612,
+      "pairs": 40,
+      "mean": {
+        "channel": 0.374014829062732,
+        "routine": 0.35430661136452063,
+        "damped": 0.3597922041459289,
+        "inverse": 0.3604413673915267,
+        "surface": 0.35972638216858177,
+        "tendency": 0.35884312157194154,
+        "hold": 0.36209010578582157
+      }
+    },
+    "tests": {
+      "inverse": {
+        "full": {
+          "mean": -0.19367540503547975,
+          "dates": 3,
+          "stations": 7,
+          "date_omission": -0.02593269897834105,
+          "site_omission": -0.15618135134855415
+        },
+        "week": {
+          "mean": -0.09440585902496501,
+          "dates": 3,
+          "stations": 7,
+          "date_omission": 0.015886647590169112,
+          "site_omission": -0.07877700908794805
+        },
+        "changes": {
+          "mean": -0.0016487383942948575,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": 0.009050428346358497,
+          "site_omission": 0.003524040327711253
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true,
+          "direct": true,
+          "supported": true
+        },
+        "passes": false
+      },
+      "surface": {
+        "full": {
+          "mean": -0.19166944101800842,
+          "dates": 3,
+          "stations": 7,
+          "date_omission": -0.027289906566073552,
+          "site_omission": -0.15477399220153965
+        },
+        "week": {
+          "mean": -0.07852447007062746,
+          "dates": 3,
+          "stations": 6,
+          "date_omission": 0.0207132689043108,
+          "site_omission": -0.0630941457667159
+        },
+        "changes": {
+          "mean": -0.002363723617239799,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": 0.007935274918639434,
+          "site_omission": 0.0029013359903801716
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true,
+          "direct": true,
+          "supported": true
+        },
+        "passes": false
+      },
+      "tendency": {
+        "full": {
+          "mean": -0.20017984540714118,
+          "dates": 3,
+          "stations": 7,
+          "date_omission": -0.05441177587838264,
+          "site_omission": -0.16413971266162608
+        },
+        "week": {
+          "mean": -0.09309050632286497,
+          "dates": 2,
+          "stations": 8,
+          "date_omission": -0.022596173402309017,
+          "site_omission": -0.07533998902651162
+        },
+        "changes": {
+          "mean": -0.003246984213880033,
+          "dates": 4,
+          "stations": 6,
+          "date_omission": 0.006352449380877423,
+          "site_omission": 0.002113957135823852
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "fixed": true,
+          "direct": true,
+          "supported": true
+        },
+        "passes": false
+      }
+    }
+  },
+  "fixed": {
+    "all": {
+      "n": 11659,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.9896132444839346,
+        "routine": 0.8138407999166758,
+        "damped": 0.7947121149002702,
+        "inverse": 0.7934407438243365,
+        "surface": 0.7938218309154097,
+        "tendency": 0.786711477531876,
+        "hold": 0.9977888141114482
+      }
+    },
+    "hour_one": {
+      "n": 35,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.8709945981464686,
+        "routine": 0.059599946037171135,
+        "damped": 0.06071149759432143,
+        "inverse": 0.06071149759432143,
+        "surface": 0.06071149759432143,
+        "tendency": 0.06071149759432143,
+        "hold": 0.0571428571428576
+      }
+    },
+    "day_one": {
+      "n": 822,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.912691394397789,
+        "routine": 0.3573827622741111,
+        "damped": 0.3655645066880725,
+        "inverse": 0.3662343653807774,
+        "surface": 0.3653747340523295,
+        "tendency": 0.3652116052825515,
+        "hold": 0.3953234576938475
+      }
+    },
+    "days_2_7": {
+      "n": 5037,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.8492384886052797,
+        "routine": 0.555543541799228,
+        "damped": 0.5861875335216478,
+        "inverse": 0.601987700912512,
+        "surface": 0.5865737678879913,
+        "tendency": 0.5931877019345524,
+        "hold": 0.8139327688212915
+      }
+    },
+    "days_8_14": {
+      "n": 5800,
+      "pairs": 35,
+      "mean": {
+        "channel": 1.0272735297513156,
+        "routine": 0.9789472116503504,
+        "damped": 0.942290770587222,
+        "inverse": 0.9278465093876136,
+        "surface": 0.9407590977702343,
+        "tendency": 0.9265212795112456,
+        "hold": 1.1405996502677456
+      }
+    },
+    "changes": {
+      "n": 10816,
+      "pairs": 35,
+      "mean": {
+        "channel": 0.3823731799800899,
+        "routine": 0.36271099629348097,
+        "damped": 0.36714855795091356,
+        "inverse": 0.36732916469697185,
+        "surface": 0.36706100720383367,
+        "tendency": 0.3660454370395959,
+        "hold": 0.36887281528801863
+      }
+    }
+  },
+  "earlier": {
+    "all": {
+      "n": 50345,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.8155520208484716,
+        "routine": 0.5852809614735428,
+        "damped": 0.5821855910972374,
+        "inverse": 0.5891838190889738,
+        "surface": 0.5802275421527093,
+        "tendency": 0.5750857471967279,
+        "hold": 0.846878807805946
+      }
+    },
+    "hour_one": {
+      "n": 156,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.689196682992017,
+        "routine": 0.03900114398386499,
+        "damped": 0.039134870651244366,
+        "inverse": 0.039134870651244366,
+        "surface": 0.039134870651244366,
+        "tendency": 0.039134870651244366,
+        "hold": 0.040389423042963626
+      }
+    },
+    "day_one": {
+      "n": 3587,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.7456718033541321,
+        "routine": 0.21419585669263633,
+        "damped": 0.22221916011783785,
+        "inverse": 0.22351441956727514,
+        "surface": 0.22177678036198048,
+        "tendency": 0.22157652665521171,
+        "hold": 0.2588465086788544
+      }
+    },
+    "days_2_7": {
+      "n": 22081,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.7269350427238618,
+        "routine": 0.42943764408011137,
+        "damped": 0.4479160555281468,
+        "inverse": 0.4625134984395964,
+        "surface": 0.44614001536285874,
+        "tendency": 0.45267466931761796,
+        "hold": 0.7224763060232465
+      }
+    },
+    "days_8_14": {
+      "n": 24677,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.8369098917769259,
+        "routine": 0.7004128836005551,
+        "damped": 0.6849858825584656,
+        "inverse": 0.6835690475035952,
+        "surface": 0.6829682136026692,
+        "tendency": 0.6687032780191089,
+        "hold": 0.9651610332618947
+      }
+    },
+    "changes": {
+      "n": 46089,
+      "pairs": 39,
+      "mean": {
+        "channel": 0.25501573369409364,
+        "routine": 0.2493202249966417,
+        "damped": 0.25045574278956245,
+        "inverse": 0.25238702735310575,
+        "surface": 0.2502578585408564,
+        "tendency": 0.2493233915823664,
+        "hold": 0.26786537460488935
+      }
+    },
+    "tests": {
+      "inverse": {
+        "full": {
+          "mean": -0.2263682017594978,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.10044838837549919,
+          "site_omission": -0.18010517247280722
+        },
+        "week": {
+          "mean": -0.15334084427333072,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": -0.05980623946474317,
+          "site_omission": -0.13285824948833846
+        },
+        "changes": {
+          "mean": -0.0026287063409878852,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": 0.0011740055427727214,
+          "site_omission": -0.0014811723475371408
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": false,
+          "original_point": false,
+          "direct": false,
+          "supported": true
+        },
+        "passes": false
+      },
+      "surface": {
+        "full": {
+          "mean": -0.23532447869576223,
+          "dates": 4,
+          "stations": 4,
+          "date_omission": -0.09412144868610328,
+          "site_omission": -0.1827834170358401
+        },
+        "week": {
+          "mean": -0.15394167817425664,
+          "dates": 3,
+          "stations": 5,
+          "date_omission": -0.044652120705642284,
+          "site_omission": -0.12234568088363873
+        },
+        "changes": {
+          "mean": -0.004757875153237223,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0011059760146366338,
+          "site_omission": -0.003882908344133268
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false,
+          "direct": true,
+          "supported": true
+        },
+        "passes": false
+      },
+      "tendency": {
+        "full": {
+          "mean": -0.24046627365174367,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.11282978999891458,
+          "site_omission": -0.18151690913283758
+        },
+        "week": {
+          "mean": -0.16820661375781698,
+          "dates": 3,
+          "stations": 4,
+          "date_omission": -0.07953865683439165,
+          "site_omission": -0.12778570471383077
+        },
+        "changes": {
+          "mean": -0.005692342111727228,
+          "dates": 4,
+          "stations": 5,
+          "date_omission": -0.0022474431516794346,
+          "site_omission": -0.004498178210283754
+        },
+        "criteria": {
+          "mean": true,
+          "week": true,
+          "event": true,
+          "launches": false,
+          "sites": true,
+          "omissions": true,
+          "point": true,
+          "original_point": false,
+          "direct": true,
+          "supported": true
+        },
+        "passes": false
+      }
+    }
+  },
+  "maximum_inversion_error": 4.336808689942018e-19,
+  "fallback": {
+    "inverse": 0,
+    "surface": 0,
+    "tendency": 0
+  },
+  "peak_q95_and_max": {
+    "inverse": [
+      107.48216024720287,
+      170.7527651602309
+    ],
+    "surface": [
+      43.1626772972497,
+      51.40045901802886
+    ],
+    "tendency": [
+      0.0028867263470045753,
+      0.005972656295162082
+    ]
+  }
+}
